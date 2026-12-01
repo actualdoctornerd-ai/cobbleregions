@@ -9,10 +9,12 @@ sign-off gates) is in [ROADMAP.md](ROADMAP.md); this file is the work list under
   and so on. Later steps build on earlier ones.
 - **Say you're on it** before you start: set its status to `in progress (<your name>)` and name the files you
   expect to touch. Two people never edit the same files at once.
-- **Statuses:** `todo`, `in progress (<who>)`, `done`. A task is done only when its "Done when" check passes in a
+- **Statuses:** `todo`, `in progress (<who>)`, `done`. A task is done when its problem is fixed in a
   fresh test world on at least two random seeds (see [guides/testing.md](guides/testing.md)).
 - **Sizes:** `S` is about one sitting. `M` is a few sittings. `L` is too big to start as is: split it into S/M
   tasks here first.
+- **GitHub issues** group the tasks by area (#37-#46), in the maintainer's own words; each task links its area issue.
+- **Suggested checks** are proposals for how to verify a task, written by whoever filed it, not requirements from the maintainer. A task is done when its problem is fixed in fresh worlds on two seeds; agree any check with the maintainer if unsure.
 - **New problems** are reported with the GitHub bug-report template (coordinates, seed, screenshot). Once triaged,
   they get an ID and a place in this file. Group them by cause: one task per cause, not per sighting.
 - **IDs** never change or get reused. Prefixes: W water, H heights, R land routes, C caves, S sea routes,
@@ -31,6 +33,7 @@ Sinnoh -9760,8160 (cell [row, col] is at x = originX + col*80, z = originZ + row
 These two causes are behind many sightings in later steps. Finish them first.
 
 ### W-01 Find how water breaks roads and buildings
+- **Issue:** [#37](https://github.com/actualdoctornerd-ai/cobbleregions/issues/37)
 - **Status:** in progress (codex). Lakes and surface springs no longer start on routes, towns or levelled ground
   (`RoadClearanceMixin`); a planned building pad now wins over a river or lake crossing it (`Places.column`).
 - **Size:** M
@@ -38,19 +41,21 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Problem:** lakes, aquifers, springs and rivers remove road blocks, cut into routes and flood buildings.
   First test case: 09.18.19, north of Saffron. Also 09.23.00 (Celadon approach road) and 09.32.52 (water gap at
   Cinnabar's edge, centre about -1001,1214).
-- **Done when:** a road-surface audit (every road column has road blocks at the planned grade, no water on it)
+- **Suggested check:** a road-surface audit (every road column has road blocks at the planned grade, no water on it)
   passes for every route and city approach on two seeds.
 
 ### W-02 Saffron's edge road and gatehouse
+- **Issue:** [#37](https://github.com/actualdoctornerd-ai/cobbleregions/issues/37)
 - **Status:** in progress (codex). Pad-over-water fix is in `Places`; not yet verified in a world.
 - **Size:** S
 - **Where:** `world/Places`, `gen/SuburbBand` (gatehouses)
 - **Problem:** 09.20.34: at Saffron's edge the road surface is missing for a stretch (the straight grass strip
   between the inner and outer roads is intended). The gatehouse on the way out is underwater.
-- **Done when:** every city gatehouse stands dry with its doors at road level, and Saffron's outer road is
+- **Suggested check:** every city gatehouse stands dry with its doors at road level, and Saffron's outer road is
   continuous, on two seeds.
 
 ### H-01 Place buildings by their entrance floor, not their lowest block
+- **Issue:** [#38](https://github.com/actualdoctornerd-ai/cobbleregions/issues/38)
 - **Status:** in progress (codex). New `world/StructureReference` finds a template's entrance floor; city plots
   and the Day Cares use the new `"entrance"` anchor; `Grounding` and `StructureCheck` measure against it.
   **Open:** the three Day Care anchors were edited by hand in `regions/atlas*/kanto_johto.places.json` and
@@ -62,24 +67,26 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Problem:** buildings with basements are placed by their lowest block, so they stand too high. COBBLEVERSE's
   Pokémon Center everywhere it's used (Pallet 08.49.06, 3 blocks; Cianwood 09.41.18; a Sinnoh town 10.00.34);
   the Game Corners in Celadon (09.24.29) and Goldenrod (09.38.45); the Day Care south of Goldenrod (09.54.58).
-- **Done when:** the grounding audit (using the entrance floor) passes for every Center, Game Corner, Day Care and
+- **Suggested check:** the grounding audit (using the entrance floor) passes for every Center, Game Corner, Day Care and
   story building in all three regions on two seeds.
 
 ### H-02 Gyms stand on their town's ground
+- **Issue:** [#38](https://github.com/actualdoctornerd-ai/cobbleregions/issues/38)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/ChunkGeneratorMixin` (gym swap), `world/CobbleRegionsState`
 - **Problem:** 09.16.35: Cerulean's gym floats on a ball of rock just outside the city.
-- **Done when:** every gym in all regions is inside its town's levelled ground and passes the grounding audit.
+- **Suggested check:** every gym in all regions is inside its town's levelled ground and passes the grounding audit.
 
 ### H-03 Pacifidlog's wooden Pokémon Center
+- **Issue:** [#38](https://github.com/actualdoctornerd-ai/cobbleregions/issues/38)
 - **Status:** todo
 - **Size:** S
 - **Where:** `tools/convert_atlas.py` (Pacifidlog's buildings), `gen/WaterDecks`
 - **Problem:** 10.24.07: Pacifidlog's Center is raised, with a stub foundation hanging above the raft. Use the
   most wooden village Center (CTOV or BCA beach style) to match the log rafts, set on the deck (y 62) with posts
   reaching the deck or sea floor.
-- **Done when:** Pacifidlog's Center sits on the raft deck, grounded, in a wooden style.
+- **Suggested check:** Pacifidlog's Center sits on the raft deck, grounded, in a wooden style.
 
 ---
 
@@ -88,189 +95,210 @@ These two causes are behind many sightings in later steps. Finish them first.
 ### Land routes
 
 ### R-01 Route continuity: no gaps, jumps or shattered stretches
+- **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
 - **Status:** todo
 - **Size:** M
 - **Where:** `world/Places` (road geometry and grade), `mixin/SurfacePaintMixin`, `mixin/RoadCarverMixin`
 - **Problem:** routes have gaps or shattered surface: 08.54.17 (Route 22 west of Viridian), 09.04.59 (north of
   Viridian), 09.06.19, 10.10.34 (a sudden step just north of Oreburgh). May share a cause with W-01.
-- **Done when:** a route-continuity audit (walk each centreline; flag missing surface or steps over 1 block)
+- **Suggested check:** a route-continuity audit (walk each centreline; flag missing surface or steps over 1 block)
   passes on two seeds.
 
 ### R-02 No abrupt short surface swaps
+- **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/Palettes`, `mixin/SurfacePaintMixin`
 - **Problem:** 09.18.42, north of Saffron: the route switches to a very different surface for a short stretch,
   then back. Gradual biome-based change is fine.
-- **Done when:** the surface of a route only changes where its biome changes for a long stretch (a minimum run
+- **Suggested check:** the surface of a route only changes where its biome changes for a long stretch (a minimum run
   length), checked by the continuity audit.
 
 ### R-03 Routes join town and city streets
+- **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
 - **Status:** todo
 - **Size:** M
 - **Where:** `world/Places` (route ends), `gen/Cities` (exits), `gen/SuburbBand`
 - **Problem:** routes stop short of the streets: 09.04.16 (Viridian), 09.18.42 (outskirts of Saffron). Likely in
   every town and city.
-- **Done when:** an audit confirms each route end inside a town meets a street or city exit, for every town.
+- **Suggested check:** an audit confirms each route end inside a town meets a street or city exit, for every town.
 
 ### R-04 Smooth ground in village towns
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** M
 - **Where:** town levelling in `world/Places` and `gen/ShapeFunctions`; village street pieces
 - **Problem:** jagged roads and ground in village-based towns, all regions: 08.52.46 (Viridian), 09.08.04
   (Pewter), 09.27.34 (Fuchsia), 09.33.15 (Cinnabar), 09.53.44 (Azalea), 10.00.34 (a Sinnoh town). Big cities
   don't have it, so compare city levelling with village levelling.
-- **Done when:** a town-flatness audit (street blocks deviate at most 1 block from the town level, no single-block
+- **Suggested check:** a town-flatness audit (street blocks deviate at most 1 block from the town level, no single-block
   pits or spikes) passes for every village town on two seeds.
 
 ### R-05 Roadside Pokémon Centers on flat ground
+- **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/RouteCenters`
 - **Problem:** roadside Centers are placed on steep ground and need big mounds (09.36.20, 08.57.14). Score spots
   along the route by local slope and pick the flattest in the allowed range.
-- **Done when:** every roadside Center's pad needs at most a small height change from the natural ground (set a
+- **Suggested check:** every roadside Center's pad needs at most a small height change from the natural ground (set a
   threshold in the audit).
 
 ### R-06 Short tunnels instead of steep climbs
+- **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
 - **Status:** todo
 - **Size:** M
 - **Where:** route planning in `world/Places`; cave route code
 - **Problem:** routes climb steeply over ridges (09.14.41 near Mt. Moon's east exit, needing a stone bridge;
   09.35.06). Add a tunnel option to the route cost: tunnel cost grows with length, with a hard length cap, and
   steep surface steps get a penalty. Tunnels get gentle mouths (C-01).
-- **Done when:** no route stretch exceeds the grade limit unless no capped tunnel could replace it; logged per
+- **Suggested check:** no route stretch exceeds the grade limit unless no capped tunnel could replace it; logged per
   route.
 
 ### Bridges
 
 ### B-01 Bridges join the road at both ends
+- **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
 - **Status:** todo
 - **Size:** M
 - **Where:** `gen/Bridges`, bridge spans in `world/Places`, `gen/RoadDecorator`
 - **Problem:** stone route bridges connected at neither end: 08.55.17 (Route 22 by the roadside Center),
   08.57.48, 09.06.52, 09.26.42.
-- **Done when:** a bridge-end audit (both deck ends meet the road surface at the same height) passes for every
+- **Suggested check:** a bridge-end audit (both deck ends meet the road surface at the same height) passes for every
   bridge on two seeds.
 
 ### B-02 Bridges only over real gaps; smooth road cuts
+- **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
 - **Status:** todo
 - **Size:** M
 - **Where:** `world/Places` (cut and fill, bridge detection)
 - **Problem:** 09.07.13: a bridge spans a trench the road's own cut dug. Cuts must be smooth-sided and blended,
   and a bridge must never span a channel the road made.
-- **Done when:** every bridge spans natural terrain lower than the planned grade (river, ravine), checked in the
+- **Suggested check:** every bridge spans natural terrain lower than the planned grade (river, ravine), checked in the
   bridge audit.
 
 ### B-03 Simple park bridges
+- **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
 - **Status:** todo
 - **Size:** S
 - **Where:** city park pieces (`prototypes/skyscrapers/parks.py`, packaged by `tools/package_cities.py`)
 - **Problem:** 09.25.17: a small park bridge has too many fence gates, and they don't connect.
-- **Done when:** park bridges have no gates (or only where they meet a fence) and join the paths at both ends.
+- **Suggested check:** park bridges have no gates (or only where they meet a fence) and join the paths at both ends.
 
 ### B-04 Keep random structures off roads and bridges
+- **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/StructureMixin`, `world/StructureRules`
 - **Problem:** 10.14.35 (Lake Valor): a ruin generated on top of a route bridge.
-- **Done when:** random structure starts are refused on road and bridge footprints; StructureCheck finds none.
+- **Suggested check:** random structure starts are refused on road and bridge footprints; StructureCheck finds none.
 
 ### R-07 Artificial mounds blend into the terrain
+- **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
 - **Status:** todo
 - **Size:** M
 - **Where:** pads in `world/Places` (`landPadHeight`, pad blending), `gen/ShapeFunctions`
 - **Problem:** levelled pads read as smooth, round grassy mounds: under a roadside Center (08.57.14) and over a
   cave mouth (09.10.05, also the Oreburgh Gate mouth). Pads should blend like town levelling: irregular edges,
   slopes matching the surroundings, rock showing on hillsides.
-- **Done when:** pad edges follow the natural slope and surface material; reviewed on renders of 5 sample pads.
+- **Suggested check:** pad edges follow the natural slope and surface material; reviewed on renders of 5 sample pads.
 
 ### Cave routes
 
 ### C-01 Cave mouths open at gentle ground
+- **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
 - **Status:** todo
 - **Size:** M
 - **Where:** cave routes in `world/Places`, `mixin/SurfacePaintMixin`
 - **Problem:** mouths on steep ground don't reach the surface: the approach climbs to a crater above the tunnel
   (08.59.58 to 09.00.43; also south of Violet, and Oreburgh Gate). A correct mouth for reference: 09.09.27.
   Place mouths where the outside ground is gentle, or grade the approach from the real surface height.
-- **Done when:** a mouth-walkability audit (walk from the route into the tunnel without steps over 1 block)
+- **Suggested check:** a mouth-walkability audit (walk from the route into the tunnel without steps over 1 block)
   passes for every cave mouth on two seeds.
 
 ### C-02 Continuous tunnel floors
+- **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/SurfacePaintMixin` (tunnel finishing), `mixin/RoadCarverMixin`
 - **Problem:** 09.11.02: a natural cave cut through the tunnel floor after the route was made. Bridge real voids,
   fill small drops.
-- **Done when:** a floor-continuity audit along each tunnel passes on two seeds.
+- **Suggested check:** a floor-continuity audit along each tunnel passes on two seeds.
 
 ### C-03 Lanterns mark the path; dripstone off the corridor
+- **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/SurfacePaintMixin`, `mixin/LakeCleanupMixin` (for the clutter pattern)
 - **Problem:** caves have lanterns scattered over cavern floors and too many stalagmites and stalactites on the
   walkable corridor. Lanterns belong on the floor of the direct route only.
-- **Done when:** no lantern lies off the route corridor and no dripstone sits in the corridor or its headroom.
+- **Suggested check:** no lantern lies off the route corridor and no dripstone sits in the corridor or its headroom.
 
 ### C-04 Caverns as several natural chambers
+- **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
 - **Status:** todo
 - **Size:** L (split before starting: chamber layout, passages, surface entrances)
 - **Where:** caverns in `world/Places`, `gen/ShapeFunctions`
 - **Problem:** caverns are one huge, flat, regular room: 09.12.42 (east of Pewter), 09.29.20 (Seafoam Islands).
   Build them as several chambers of varied size with uneven floors and ceilings, joined by short route-like
   passages, each cave with a surface entrance (may spiral down).
-- **Done when:** the user approves renders of two rebuilt caves, and every cavern is reachable from the surface.
+- **Suggested check:** the user approves renders of two rebuilt caves, and every cavern is reachable from the surface.
 
 ### C-05 No lakes or water at cave mouths
+- **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/RoadClearanceMixin`, `mixin/RoadAquiferMixin`
 - **Problem:** 09.14.41: a floating lake where a cave route should come out (east end of the cave east of
   Pewter).
-- **Done when:** no water source lies within a set distance of any cave mouth, checked by the mouth audit.
+- **Suggested check:** no water source lies within a set distance of any cave mouth, checked by the mouth audit.
 
 ### C-06 Oreburgh Gate between Oreburgh and Jubilife
+- **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
 - **Status:** todo
 - **Size:** S
 - **Where:** `tools/convert_atlas.py` (Route 203 cave), cave routes in `world/Places`
 - **Problem:** the user didn't meet Oreburgh Gate on Route 203. Find out whether it generated, is too short, is
   bypassed, or has unreachable mouths. It should be a short tunnel the route passes through.
-- **Done when:** walking Route 203 from Jubilife leads through the Gate into Oreburgh.
+- **Suggested check:** walking Route 203 from Jubilife leads through the Gate into Oreburgh.
 
 ### Sea routes
 
 ### S-01 Sea routes reach the shore
+- **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
 - **Status:** todo
 - **Size:** M
 - **Where:** `gen/SeaRoutes`, `gen/PortDecorator`
 - **Problem:** sea routes stop short of land (Olivine's and others). Each must run to its town's pier or shore and
   meet the land route or street there.
-- **Done when:** every sea route end is within a few blocks of a pier, shore road or street, in all regions.
+- **Suggested check:** every sea route end is within a few blocks of a pier, shore road or street, in all regions.
 
 ### S-02 No orphan sea-route segments
+- **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/SeaRoutes` (chain building from `W` tiles), `tools/convert_atlas.py`
 - **Problem:** 09.32.00, about -1726,461 (sea west of Pallet): a lone elbow of seabed path that joins nothing.
-- **Done when:** an orphan-segment check (every chain connects places at both ends) passes in `validateRegions`.
+- **Suggested check:** an orphan-segment check (every chain connects places at both ends) passes in `validateRegions`.
 
 ### S-03 Sea structures keep clear of routes
+- **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
 - **Status:** todo
 - **Size:** S
 - **Where:** `SEA_STRUCTURES` in `tools/convert_atlas.py`
 - **Problem:** 10.27.02: Kyogre's site sits directly on Route 128. Keep a minimum distance from route
   centrelines; check Sky Pillar, Lugia and the other sea sites too.
-- **Done when:** the converter reports the distance of each sea site from the nearest route, all above the
+- **Suggested check:** the converter reports the distance of each sea site from the nearest route, all above the
   minimum.
 
 ### S-04 Identify the water column near Kyogre
+- **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
 - **Status:** todo
 - **Size:** S
 - **Where:** use `/cobbleregions here` and the chunk's structure starts
 - **Problem:** 10.26.20, about -1241,84,5320 (Hoenn sea east of Sootopolis): a twisting column of water standing
   above sea level, with a round feature just east of it on the minimap.
-- **Done when:** the cause is known and fixed (grounded at sea level, or removed if it doesn't belong).
+- **Suggested check:** the cause is known and fixed (grounded at sea level, or removed if it doesn't belong).
 
 ### Exit check for 1.1
 Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass on two seeds.
@@ -280,30 +308,33 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 ## 1.2 Large features
 
 ### M-01 Raise and widen Mt. Coronet
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** M
 - **Where:** `ELEVATION_FIXES` in `tools/convert_atlas.py`, `regions/atlas/sinnoh.elevation.txt`
 - **Problem:** Sinnoh's mountains should be unusually high and expansive, with a summit worthy of Spear Pillar
   (P-01). A deliberate exception to "keep mountain heights".
-- **Done when:** the user approves an oblique render of Coronet.
+- **Suggested check:** the user approves an oblique render of Coronet.
 
 ### M-02 Mt. Chimney as a huge volcano with a lava crater
+- **Issue:** [#44](https://github.com/actualdoctornerd-ai/cobbleregions/issues/44)
 - **Status:** todo
 - **Size:** L (split: elevation, lava crater lake, Groudon anchoring, rim path)
 - **Where:** `tools/convert_atlas.py` (elevation, lake definition), lakes in `world/Places`, `world/Anchoring`
 - **Problem:** 10.28.59: the summit is a green bowl with a water lake and Groudon's volcano sits low in it. Make a
   huge volcanic mountain, a lava crater well above today's lake (volcanic rock, magma, lava pools) and Groudon's
   cone rising out of it. Lava must not reach routes, the cable car or the Magma Hideout entrance.
-- **Done when:** the user approves an oblique render, before it goes into a full regeneration.
+- **Suggested check:** the user approves an oblique render, before it goes into a full regeneration.
 
 ### M-03 Decide on ridged mountains
 - **Status:** todo
 - **Size:** S (the decision); the work itself is deferred
 - **Where:** see the Deferred section
 - **Problem:** the ridged-mountains idea can be tried during 1.2 or left for later. Ask the project owner.
-- **Done when:** the decision is recorded here.
+- **Suggested check:** the decision is recorded here.
 
 ### L-01 One water level for map lakes and lake structures
+- **Issue:** [#45](https://github.com/actualdoctornerd-ai/cobbleregions/issues/45)
 - **Status:** in progress (codex). Lake-guardian structures (Verity, Valor, Acuity) get a new `"lake"` anchor that
   sets their own water surface to the planned lake's surface (`CobbleRegionsState`, `Anchoring`,
   `Places.lakeSurfaceAt`).
@@ -312,32 +343,35 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Problem:** Lake Acuity (10.03.08): the COBBLEVERSE lake sits at the bottom of the map's lake, half water and
   half ice, with floating stone and Uxie's island underwater. Lake Valor (10.14.35, about -5932,12248): the
   structure's lake stands raised inside the map's lake, held up by a grassy ring.
-- **Done when:** each guardian site sits on its island above one shared water surface; Acuity freezes evenly and
+- **Suggested check:** each guardian site sits on its island above one shared water surface; Acuity freezes evenly and
   its island is reachable; no floating stone.
 
 ### L-02 No inner rings in lakes
+- **Issue:** [#45](https://github.com/actualdoctornerd-ai/cobbleregions/issues/45)
 - **Status:** todo (may be fixed by L-01; check first)
 - **Size:** S
 - **Where:** lakes in `world/Places`, `mixin/LakeCleanupMixin`
 - **Problem:** 09.59.42: Sinnoh's lakes have a ring of land with trees inside them. Check Lake of Rage too.
-- **Done when:** every map lake is one body of water out to its shore.
+- **Suggested check:** every map lake is one body of water out to its shore.
 
 ### L-03 No route bridges into lakes
+- **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
 - **Status:** todo
 - **Size:** S
 - **Where:** route planning in `world/Places`
 - **Problem:** at Lake Valor a route bridge crosses the lake to the inner ring. Routes go round lake shores unless
   the games have a bridge.
-- **Done when:** no bridge ends inside a lake that the games don't bridge.
+- **Suggested check:** no bridge ends inside a lake that the games don't bridge.
 
 ### L-04 Rivers from the natural terrain
+- **Issue:** [#45](https://github.com/actualdoctornerd-ai/cobbleregions/issues/45)
 - **Status:** in progress (codex). New `gen/MaskedRidges` steers vanilla's ridge noise into a valley along atlas
   rivers; the old hand-carved parabolic channel and wide banks are replaced by a shallow bed clip
   (`Places`, `WorldMask`, `CobbleRegions`).
 - **Size:** M
 - **Where:** `gen/MaskedRidges`, `world/WorldMask`, rivers in `world/Places`, `gen/Bridges`
 - **Problem:** south of Violet: an unnaturally carved river. Rivers should look like Minecraft's own.
-- **Done when:** rivers follow the atlas line in natural valleys, with bridges and route crossings still working;
+- **Suggested check:** rivers follow the atlas line in natural valleys, with bridges and route crossings still working;
   the user approves renders of two rivers.
 
 ---
@@ -345,164 +379,183 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 ## 1.3 Cities and towns
 
 ### T-01 Service buildings face the town centre
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** S
 - **Where:** building swaps in `mixin/ChunkGeneratorMixin`
 - **Problem:** Pallet's Pokémon Center and Mart face away from the centre (Ash's house faces it correctly).
-- **Done when:** a facing audit confirms every Center, Mart and gym door faces the town centre or its street.
+- **Suggested check:** a facing audit confirms every Center, Mart and gym door faces the town centre or its street.
 
 ### T-02 Story-building yards count as footprint
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/ChunkGeneratorMixin` (overlap removal)
 - **Problem:** 08.51.08: a house overlaps the outer fence of Ash's house.
-- **Done when:** an overlap audit (boxes including fences and yards) passes for every story building.
+- **Suggested check:** an overlap audit (boxes including fences and yards) passes for every story building.
 
 ### T-03 City gyms take a whole plot
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/Cities` (gym plot), city metadata from `tools/package_cities.py`
 - **Problem:** 10.20.18 (or the next shot): Veilstone's gym cuts through another building.
-- **Done when:** the overlap audit passes for city plots too.
+- **Suggested check:** the overlap audit passes for city plots too.
 
 ### T-04 Every town has its minimum buildings, Center and Mart
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** M
 - **Where:** `mixin/ChunkGeneratorMixin`, village caps in `tools/convert_atlas.py`, `command/StructureCheck`
 - **Problem:** some Johto towns are too small and some lacked a Center. Rule: at least 10 buildings counting
   Center, Mart and gym, exactly one gym where the games have one.
-- **Done when:** a town-completeness audit (from generated structures, not the plan) passes for every town.
+- **Suggested check:** a town-completeness audit (from generated structures, not the plan) passes for every town.
 
-### T-05 Town sizes follow the games' order
+### T-05 New Bark smallest in Johto, Cherrygrove just above it
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo (Cherrygrove done)
-- **Size:** M
+- **Size:** S
 - **Where:** `VILLAGE_STYLE` and building caps in `tools/convert_atlas.py`
-- **Problem:** starting towns smallest, growing toward the cities. New Bark (09.42.40) must be Johto's smallest
-  and lose the huge structure in its middle (if it's Elm's lab, move it to the edge or use a smaller one).
-  Cherrygrove is now capped just above New Bark (done 2026-12-01). Write size targets per town into the converter.
-- **Done when:** each region's towns have size targets in the converter and the completeness audit reports sizes
-  in that order.
+- **Problem:** New Bark (09.42.40) "should not have the huge structure in the middle. It should be the smallest
+  one in that region." Cherrygrove "should be just a bit bigger than new bark town" (capped just above New Bark,
+  done 2026-12-01). No other size ordering was asked for.
+- **Suggested check:** New Bark has the fewest buildings in Johto and no large structure in its middle.
 
 ### T-06 Grow Ecruteak
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** S
 - **Where:** `tools/convert_atlas.py`
-- **Problem:** Ecruteak is too small for its two towers (both towers are correct).
-- **Done when:** Ecruteak has a larger village that the towers don't dwarf.
+- **Problem:** Ecruteak is "Still too small though. None of the towns should be that small." (Both towers are correct.)
+- **Suggested check:** Ecruteak has a larger village that the towers don't dwarf.
 
 ### T-07 Fill Eterna with small city buildings
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** M
 - **Where:** `TOWN_BUILDINGS` in `tools/convert_atlas.py`, kit structures under `data/cobbleregions/worldgen`
 - **Problem:** Eterna is too small. Fill it with Cobble Regions' low-rise city kit buildings so it reads as a
   small city around the Team Galactic building. Keep its gym, Center and Mart.
-- **Done when:** Eterna generates with kit buildings and passes the completeness audit.
+- **Suggested check:** Eterna generates with kit buildings and passes the completeness audit.
 
 ### T-08 Sunyshore built from matching city pieces
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo (partly done: 4 kit buildings added, beach style dropped)
 - **Size:** M
 - **Where:** `TOWN_BUILDINGS`, `TOWN_MAX_BUILDINGS` in `tools/convert_atlas.py`
 - **Problem:** 10.13.17: clashing styles. 3 ordinary BCA cottages remain. Everything should match the walkways,
   Center, Mart and gym; the full fix is a small kit-built town like Eterna.
-- **Done when:** no village cottage remains in Sunyshore.
+- **Suggested check:** no village cottage remains in Sunyshore.
 
 ### T-09 Big-city streets and car parks all connect
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** M
 - **Where:** `prototypes/skyscrapers/build_cities_dense.py`, `gen/Cities`
 - **Problem:** in the big cities, some streets and car parks are isolated. They may dead-end but must join the
   network.
-- **Done when:** a flood-fill check from the main roads reaches every street and car park, for every city.
+- **Suggested check:** a flood-fill check from the main roads reaches every street and car park, for every city.
 
 ### T-10 Harbours open to the sea
+- **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/SuburbBand`, `gen/CityHarbour`
 - **Problem:** 09.39.08: Goldenrod's outer band still cuts across part of the harbour. Check Slateport and
   Lilycove too.
-- **Done when:** the outer band stops at every harbour and the basin is open to the sea.
+- **Suggested check:** the outer band stops at every harbour and the basin is open to the sea.
 
 ### T-11 Pastoria in the marsh biome
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** S
 - **Where:** `BIOME_FIXES` in `tools/convert_atlas.py`
 - **Problem:** Pastoria sits in a different biome from the Great Marsh around it.
-- **Done when:** the marsh biome covers the town with buildable ground.
+- **Suggested check:** the marsh biome covers the town with buildable ground.
 
 ---
 
 ## 1.4 Points of interest
 
 ### P-01 Spear Pillar on Coronet's summit
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** M (after M-01)
 - **Where:** Spear Pillar entry in `tools/convert_atlas.py`, `world/Anchoring`
 - **Problem:** 10.07.14: Spear Pillar generated right next to a town. It must stand on one of Coronet's highest
   points, grounded.
-- **Done when:** it is on the summit and passes the grounding audit.
+- **Suggested check:** it is on the summit and passes the grounding audit.
 
 ### P-02 Cave route to Spear Pillar
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** M (after P-01 and C-01)
 - **Where:** `tools/convert_atlas.py` (caves), cave routes in `world/Places`
 - **Problem:** a cave route through Coronet should rise to an exit at the summit beside the pillar.
-- **Done when:** a player can walk from a Coronet route to Spear Pillar through the cave.
+- **Suggested check:** a player can walk from a Coronet route to Spear Pillar through the cave.
 
 ### P-03 Sinnoh League sequence
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** M
 - **Where:** League setup in `tools/convert_atlas.py`, `gen/RouteCenters`, cave routes
 - **Problem:** Route 223 from Sunyshore is right. Where it lands there should be a Pokémon Center, then the
   Victory Road cave route, exiting at the League, whose front faces south.
-- **Done when:** the sequence generates in order and the League is grounded and faces south.
+- **Suggested check:** the sequence generates in order and the League is grounded and faces south.
 
 ### P-04 Sprout Tower north of Violet
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** M
 - **Where:** `tools/convert_atlas.py` (landmark "Sprout Tower"), a placement-time block processor
 - **Problem:** the planned stand-in wasn't found or recognised. Reuse COBBLEVERSE's Bell Tower
   (`cobbleverse:bell_tower`) with the gold swapped out at placement time. Never copy or edit the COBBLEVERSE file.
   Keep any Ho-Oh spawner, NPC or loot out; map-placed only.
-- **Done when:** the tower stands on Violet's north side, grounded, joined to the streets, with no gold.
+- **Suggested check:** the tower stands on Violet's north side, grounded, joined to the streets, with no gold.
 
 ### P-05 Valley Windworks due east of Floaroma
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** S
 - **Where:** `tools/convert_atlas.py` (`cobbleverse:wind_plant`), `BIOME_FIXES`
 - **Problem:** it generated off the line east of Floaroma and in a different biome.
-- **Done when:** it stands due east of Floaroma on Route 205, inside Floaroma's flower biome.
+- **Suggested check:** it stands due east of Floaroma on Route 205, inside Floaroma's flower biome.
 
 ### P-06 Dynamax tree grounded without snow
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** S
 - **Where:** "Ramanas Park (2)" in `tools/convert_atlas.py` (pad, depth 15), surface painting
 - **Problem:** 10.09.34, about -7868,12877: `cobbleverse:dyna_tree` stands in a square sunken pit with snow on
   top. The tree and its place are fine.
-- **Done when:** it stands on blended ground with no pit and no snow.
+- **Suggested check:** it stands on blended ground with no pit and no snow.
 
 ### P-07 Mt. Chimney cable car that helps
+- **Issue:** [#44](https://github.com/actualdoctornerd-ai/cobbleregions/issues/44)
 - **Status:** todo
 - **Size:** M (with M-02)
 - **Where:** `gen/SetPieces`, `gen/LeagueLink` (teleport pattern)
 - **Problem:** 10.31.14: base -4254,64,4307 and summit -4254,117,4247 are only 60 blocks apart, far below the
   rim (ground up to Y 189). The base should be low near Lavaridge, the top near the crater rim, with a teleport
   button between them.
-- **Done when:** the user approves it in the M-02 render, and the teleport works both ways.
+- **Suggested check:** the user approves it in the M-02 render, and the teleport works both ways.
 
 ### P-08 Ilex Forest and an open Route 34
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** S
 - **Where:** `BIOME_FIXES` and the Ilex Forest area in `tools/convert_atlas.py`
 - **Problem:** west of Azalea should be heavy forest with Route 34 running through it; north of it, around the
   Day Care south of Goldenrod, open lowland.
-- **Done when:** the biome map shows dense forest round the route and open plains north of it.
+- **Suggested check:** the biome map shows dense forest round the route and open plains north of it.
 
 ### P-09 No tiny out-of-climate biomes
+- **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
 - **Status:** todo
 - **Size:** S
 - **Where:** biome placement and `SMOOTHING` in `tools/convert_atlas.py`
 - **Problem:** 10.06.14: small patches of dappled forest and plains in Sinnoh's frozen north.
-- **Done when:** the converter reports no biome patch below a minimum size or outside its climate band.
+- **Suggested check:** the converter reports no biome patch below a minimum size or outside its climate band.
 
 ### Exit check for 1.4
 Every map-placed site is grounded, reachable by a route, and in the right place against the games.
@@ -524,28 +577,28 @@ Repeat 1.x until a playtest finds only small things.
 - **Where:** `tools/render_cobbleregions_maps.py`, render scripts
 - **Problem:** top-down map and oblique views beside the game's map and key screenshots, plus an OK/change
   checklist for the owner.
-- **Done when:** the owner has marked every item.
+- **Suggested check:** the owner has marked every item.
 
 ### G-02 Review pack: Johto
 - **Status:** todo
 - **Size:** M
 - **Where:** as G-01
 - **Problem:** as G-01, for Johto.
-- **Done when:** the owner has marked every item.
+- **Suggested check:** the owner has marked every item.
 
 ### G-03 Review pack: Hoenn
 - **Status:** todo
 - **Size:** M
 - **Where:** as G-01
 - **Problem:** as G-01, for Hoenn.
-- **Done when:** the owner has marked every item.
+- **Suggested check:** the owner has marked every item.
 
 ### G-04 Review pack: Sinnoh
 - **Status:** todo
 - **Size:** M
 - **Where:** as G-01
 - **Problem:** as G-01, for Sinnoh.
-- **Done when:** the owner has marked every item.
+- **Suggested check:** the owner has marked every item.
 
 ### G-05 Cave checklist
 - **Status:** todo
@@ -553,7 +606,7 @@ Repeat 1.x until a playtest finds only small things.
 - **Where:** `tools/convert_atlas.py` (caves, caverns); `validateRegions` totals
 - **Problem:** check every game cave exists with entrances on the right routes. The list per region is in
   ROADMAP.md 2.2 (Mt. Moon to Turnback Cave).
-- **Done when:** each cave on the list is ticked or has its own task.
+- **Suggested check:** each cave on the list is ticked or has its own task.
 
 ### G-06 Elevation tuning
 - **Status:** todo
@@ -561,7 +614,7 @@ Repeat 1.x until a playtest finds only small things.
 - **Where:** `ELEVATION_FIXES` in `tools/convert_atlas.py`
 - **Problem:** mountain ranges where the games have them, at the right relative heights (Coronet and Silver the
   tallest; Kanto's lowlands gentle); lowlands lower than mountains everywhere.
-- **Done when:** the owner approves oblique renders of each range.
+- **Suggested check:** the owner approves oblique renders of each range.
 
 ### G-07 Biome tuning with the owner's feedback
 - **Status:** todo
@@ -569,14 +622,14 @@ Repeat 1.x until a playtest finds only small things.
 - **Where:** `BIOME_FIXES` in `tools/convert_atlas.py` (each change with the owner's reason)
 - **Problem:** some biomes look wrong in game though right on paper. Render a biome map and in-game screenshots
   of each area beside the game's look.
-- **Done when:** every area the owner marked is changed or explicitly kept.
+- **Suggested check:** every area the owner marked is changed or explicitly kept.
 
 ### G-08 Geography freeze
 - **Status:** todo
 - **Size:** S
 - **Where:** `regions/atlas`, converter settings
 - **Problem:** once every region is signed off, copy the atlas and converter settings to a dated folder.
-- **Done when:** the frozen copy exists; geography changes from then on need the owner's OK.
+- **Suggested check:** the frozen copy exists; geography changes from then on need the owner's OK.
 
 ---
 
@@ -588,33 +641,33 @@ Repeat 1.x until a playtest finds only small things.
 - **Where:** `command/StructureCheck`, `command/Grounding`, all audits added in phase 1
 - **Problem:** grounding, overlaps, facing, route continuity, bridge ends, cave floors and mouths, street
   connectivity and town completeness must all pass on 3 fresh seeds.
-- **Done when:** all pass; logs show no new errors (known COBBLEVERSE template noise excepted).
+- **Suggested check:** all pass; logs show no new errors (known COBBLEVERSE template noise excepted).
 
 ### Q-02 Generation speed without pregeneration
 - **Status:** todo
 - **Size:** S
 - **Problem:** players exploring a new world must not hit unacceptable chunk generation lag or memory use.
-- **Done when:** timings and memory are measured and recorded, and agreed as acceptable.
+- **Suggested check:** timings and memory are measured and recorded, and agreed as acceptable.
 
 ### Q-03 Layer tests
 - **Status:** todo
 - **Size:** M
 - **Problem:** new worlds with: Fabric API only; + Terralith; + Cobblemon; full COBBLEVERSE; COBBLEVERSE with the
   optional mods. Each must generate without errors and give what README promises.
-- **Done when:** each layer has a test world and a short result note.
+- **Suggested check:** each layer has a test world and a short result note.
 
 ### Q-04 Multiplayer and install
 - **Status:** todo
 - **Size:** S
 - **Problem:** dedicated server with a client joining: spawn in Pallet, teleporters (League link, cable car) work
   for several players. Install from the release files exactly as INSTALL.txt says.
-- **Done when:** both pass.
+- **Suggested check:** both pass.
 
 ### Q-05 Final playtest
 - **Status:** todo
 - **Size:** M
 - **Problem:** the owner plays each region in the games' route order and signs off.
-- **Done when:** signed off.
+- **Suggested check:** signed off.
 
 ### Q-06 Release prep
 - **Status:** todo
@@ -622,7 +675,7 @@ Repeat 1.x until a playtest finds only small things.
 - **Where:** `share/`, `CREDITS.md`, `fabric.mod.json`
 - **Problem:** release files, credits and licence check for every mod and datapack used (no COBBLEVERSE content
   shipped; Terralith credit), hear back from LUMYVERSE before posting publicly, listing text and screenshots.
-- **Done when:** all done.
+- **Suggested check:** all done.
 
 ---
 
@@ -636,34 +689,34 @@ Repeat 1.x until a playtest finds only small things.
   poi-audit-2026-11,ports-and-coastal-towns,biome-audit,biome-smoothing}.md`). The prototypes,
   `tools/package_cities.py` and `tools/render_biome_audit.py` are already updated.
 - **Problem:** those docs moved to `docs/research/` with the same file names.
-- **Done when:** `grep -rn "docs/" src tools` only finds paths that exist.
+- **Suggested check:** `grep -rn "docs/" src tools` only finds paths that exist.
 
 ### K-02 Split Places.java
 - **Status:** todo (after codex's batch lands)
 - **Size:** L (plan the split first: towns, roads, caves and caverns, lakes and rivers, pads)
 - **Where:** `world/Places.java` (2967 lines)
 - **Problem:** one file holds every kind of place; hard to navigate and to work on in parallel.
-- **Done when:** split into smaller classes with no behaviour change (same map renders and audit results on a
+- **Suggested check:** split into smaller classes with no behaviour change (same map renders and audit results on a
   fixed seed).
 
 ### K-03 Split CobbleRegionsState.java
 - **Status:** todo (after codex's batch lands)
 - **Size:** M
 - **Where:** `world/CobbleRegionsState.java` (1087 lines)
-- **Done when:** split with no behaviour change, as K-02.
+- **Suggested check:** split with no behaviour change, as K-02.
 
 ### K-04 Split ChunkGeneratorMixin.java
 - **Status:** todo (after codex's batch lands)
 - **Size:** M
 - **Where:** `mixin/ChunkGeneratorMixin.java` (821 lines): move the town and landmark logic into `gen/`, keep the
   mixin a thin hook.
-- **Done when:** split with no behaviour change, as K-02.
+- **Suggested check:** split with no behaviour change, as K-02.
 
 ### K-05 Split convert_atlas.py
 - **Status:** todo (after codex's batch lands)
 - **Size:** L (plan first: tables, biome passes, places, writers)
 - **Where:** `tools/convert_atlas.py` (3896 lines)
-- **Done when:** a package of modules; converting the atlas gives byte-identical output.
+- **Suggested check:** a package of modules; converting the atlas gives byte-identical output.
 
 ### K-06 Unit tests
 - **Status:** todo
@@ -671,27 +724,27 @@ Repeat 1.x until a playtest finds only small things.
 - **Where:** `src/test` (only holds the `ValidateRegions` tool today)
 - **Problem:** add JUnit tests for the pure parts: config parsing, matrix parsing, structure rules matching,
   route geometry, landmass sampling.
-- **Done when:** `./gradlew test` runs real tests and CI runs them.
+- **Suggested check:** `./gradlew test` runs real tests and CI runs them.
 
 ### K-07 Archive the agent notes
 - **Status:** todo (after the 2026-12-01 fixes land)
 - **Size:** S
 - **Where:** `docs/agent-notes/`
 - **Problem:** session handoffs with local paths; their content now lives in this file.
-- **Done when:** the folder is gone from the published repo.
+- **Suggested check:** the folder is gone from the published repo.
 
 ### K-08 Git, GitHub repo and CI
 - **Status:** done (github.com/actualdoctornerd-ai/cobbleregions; CI green on the first push)
 - **Size:** S
 - **Problem:** set up the repository. The CI workflow is written (`.github/workflows/build.yml`: build plus
   `validateRegions` on both atlases) but has never run.
-- **Done when:** CI is green on the default branch.
+- **Suggested check:** CI is green on the default branch.
 
 ### K-09 Contact links in fabric.mod.json
 - **Status:** done
 - **Size:** S
 - **Where:** `src/main/resources/fabric.mod.json`
-- **Done when:** homepage, sources and issues links point at the public repo.
+- **Suggested check:** homepage, sources and issues links point at the public repo.
 
 ---
 

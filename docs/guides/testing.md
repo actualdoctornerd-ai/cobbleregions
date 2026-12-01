@@ -89,6 +89,6 @@ screenshot, and what you expected instead.
 ## Before you open a pull request
 
 - `./gradlew build` and `validateRegions` (both atlases) pass.
-- The task's "Done when" check passes in a fresh world on two random seeds.
+- The task's problem is fixed in fresh worlds on two random seeds.
 - The structure check shows no new grounding flags in the areas you touched.
 - No new errors in the log (COBBLEVERSE's known `Tried to load invalid item` template noise is expected).
