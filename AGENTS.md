@@ -8,7 +8,7 @@ version; [CONTRIBUTING.md](CONTRIBUTING.md) has the full rules.
 
 1. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how a world gets generated, every class, and "where do I look
    for…".
-2. [docs/TASKS.md](docs/TASKS.md): the work list. Every task has an ID, status, files and a "done when" check.
+2. [docs/TASKS.md](docs/TASKS.md): the work list. Every task has an ID, status, files and a suggested check.
 3. [docs/guides/testing.md](docs/guides/testing.md): how to build, validate and test.
 
 ## How to work

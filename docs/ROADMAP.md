@@ -5,7 +5,7 @@ ends with a gate: the maintainer plays or reviews and signs off before the next 
 throughout.
 
 This page is the big picture (written 2026-12-01). The work itself is in [TASKS.md](TASKS.md): every step below
-is broken into bite-sized tasks there, with IDs, status, the files involved and a "done when" check. Playtest
+is broken into bite-sized tasks there, with IDs, status, the files involved and a suggested check. Playtest
 groups A-J from 2026-12-01 are mapped to those tasks.
 
 ## Working rules (all phases)
@@ -56,8 +56,8 @@ first, because later steps build on them.
 - Ground: smooth town ground (the jagged-ground bug is in ordinary village towns, not big cities).
 - Layout (group C): service buildings face the centre; story buildings' yards count as footprint; no overlaps
   (Ash's fence, Veilstone gym).
-- Size and style (group I): minimum 10 buildings; size order by game role (starting towns smallest, growing
-  toward cities); Ecruteak and Eterna filled out; Sunyshore built from matching city pieces (3 cottages left);
+- Size and style (group I): minimum 10 buildings; New Bark Johto's smallest with Cherrygrove just above it, no town as
+  small as Ecruteak was; Ecruteak and Eterna filled out; Sunyshore built from matching city pieces (3 cottages left);
   Pacifidlog's wooden Center.
 - Big cities: every street and car park joins the network; harbours open to the sea (Goldenrod outer band);
   edges and gatehouses dry and grounded.

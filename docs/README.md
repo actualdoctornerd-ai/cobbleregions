@@ -11,7 +11,7 @@
 
 - [ROADMAP.md](ROADMAP.md): the phases to a finished release, each ending in a sign-off.
 - [TASKS.md](TASKS.md): every known problem and planned piece of work, as bite-sized tasks with IDs, status,
-  size, files and a "done when" check. New problems go here once triaged.
+  size, files and a suggested check. New problems go here once triaged.
 
 ## Guides
 
