@@ -1,0 +1,953 @@
+{
+ "city": "Jubilife",
+ "region": "Sinnoh",
+ "game_version": "Platinum (Diamond/Pearl the same; BDSP keeps the plan). Mirrored east-west so the N and S routes hit the atlas tiles.",
+ "character": "Sinnoh's modern city: grey paving, a wide N-S avenue, Jubilife TV as a white cube with dishes, the Global Trade Station tower with fountains, round glass apartment towers and office blocks. Tallest skyline in Sinnoh.",
+ "city_seed": 107,
+ "footprint": {
+  "atlas_region": "sinnoh",
+  "tile_rows": [
+   102,
+   105
+  ],
+  "tile_cols": [
+   32,
+   35
+  ],
+  "tiles": [
+   [
+    102,
+    32
+   ],
+   [
+    102,
+    33
+   ],
+   [
+    102,
+    34
+   ],
+   [
+    102,
+    35
+   ],
+   [
+    103,
+    32
+   ],
+   [
+    103,
+    33
+   ],
+   [
+    103,
+    34
+   ],
+   [
+    103,
+    35
+   ],
+   [
+    104,
+    32
+   ],
+   [
+    104,
+    33
+   ],
+   [
+    104,
+    34
+   ],
+   [
+    104,
+    35
+   ],
+   [
+    105,
+    32
+   ],
+   [
+    105,
+    33
+   ],
+   [
+    105,
+    34
+   ],
+   [
+    105,
+    35
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 102, col 32)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Jubilife Avenue",
+   "kind": "boulevard",
+   "x": 50,
+   "z": 0,
+   "w": 19,
+   "d": 320
+  },
+  {
+   "name": "Upper Street",
+   "kind": "avenue",
+   "x": 0,
+   "z": 100,
+   "w": 320,
+   "d": 15
+  },
+  {
+   "name": "Lower Street",
+   "kind": "street",
+   "x": 69,
+   "z": 200,
+   "w": 238,
+   "d": 11
+  },
+  {
+   "name": "East Ring",
+   "kind": "street",
+   "x": 296,
+   "z": 115,
+   "w": 11,
+   "d": 195
+  },
+  {
+   "name": "South Lane",
+   "kind": "lane",
+   "x": 69,
+   "z": 296,
+   "w": 227,
+   "d": 7
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 204",
+   "side": "N",
+   "from": 50,
+   "to": 69,
+   "atlas_tile": [
+    101,
+    32
+   ]
+  },
+  {
+   "route": "Route 202",
+   "side": "S",
+   "from": 50,
+   "to": 69,
+   "atlas_tile": [
+    106,
+    32
+   ]
+  },
+  {
+   "route": "Route 218",
+   "side": "W",
+   "from": 100,
+   "to": 115,
+   "atlas_tile": [
+    103,
+    31
+   ]
+  },
+  {
+   "route": "Route 203",
+   "side": "E",
+   "from": 100,
+   "to": 115,
+   "atlas_tile": [
+    103,
+    36
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "x": 0,
+   "z": 0,
+   "w": 50,
+   "d": 100,
+   "front": "east",
+   "fill": "auto",
+   "name": "Condominiums"
+  },
+  {
+   "x": 69,
+   "z": 0,
+   "w": 251,
+   "d": 100,
+   "front": "south",
+   "fill": "auto",
+   "name": "North strip"
+  },
+  {
+   "x": 0,
+   "z": 115,
+   "w": 50,
+   "d": 205,
+   "front": "east",
+   "fill": "auto",
+   "name": "Avenue west"
+  },
+  {
+   "x": 69,
+   "z": 115,
+   "w": 227,
+   "d": 85,
+   "front": "south",
+   "fill": "auto",
+   "name": "Central block"
+  },
+  {
+   "x": 69,
+   "z": 211,
+   "w": 227,
+   "d": 85,
+   "front": "NS",
+   "fill": "auto",
+   "name": "South block"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Jubilife TV",
+   "game_building": "Jubilife TV",
+   "structure": "custom",
+   "kind": "building",
+   "x": 150,
+   "z": 22,
+   "w": 56,
+   "d": 64,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 40,
+   "notes": "White cube, dishes on the roof, big screen on the front. Kit C (broadcast) is an option but the game building is squat."
+  },
+  {
+   "id": "S2",
+   "name": "Poketch Company",
+   "game_building": "Poketch Company HQ",
+   "structure": "custom",
+   "kind": "building",
+   "x": 250,
+   "z": 30,
+   "w": 44,
+   "d": 40,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "Kit A (office) at 6-8 floors with a sign band."
+  },
+  {
+   "id": "S3",
+   "name": "Jubilife Condominiums",
+   "game_building": "Jubilife Condominiums",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 6,
+   "z": 20,
+   "w": 40,
+   "d": 60,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S4",
+   "name": "Poke Mart",
+   "game_building": "Poke Mart",
+   "structure": "cobbleregions:pokemart",
+   "kind": "building",
+   "x": 14,
+   "z": 120,
+   "w": 23,
+   "d": 22,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S5",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 14,
+   "z": 160,
+   "w": 22,
+   "d": 23,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S6",
+   "name": "Trainers' School",
+   "game_building": "Trainers' School",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 140,
+   "z": 166,
+   "w": 44,
+   "d": 30,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S7",
+   "name": "Global Trade Station",
+   "game_building": "Global Trade Station (DPPt) / Global Wonder Station (BDSP)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 224,
+   "z": 118,
+   "w": 50,
+   "d": 52,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 78,
+   "notes": "Glass tower with a spire: kit C (broadcast) in white/teal glass is the right stand-in."
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 373046,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "antenna_cluster",
+    "floors": 10
+   },
+   "lot": {
+    "x": 86,
+    "z": 64,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 9,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b02",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "edge",
+   "seed": 546371,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "antenna_cluster",
+    "floors": 10
+   },
+   "lot": {
+    "x": 14,
+    "z": 199,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "b03",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 534683,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "antenna_cluster",
+    "floors": 7
+   },
+   "lot": {
+    "x": 14,
+    "z": 235,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "b04",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "edge",
+   "seed": 845945,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 14,
+    "z": 271,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 7,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b05",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 751232,
+   "floors": 12,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 12
+   },
+   "lot": {
+    "x": 74,
+    "z": 164,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b06",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 204014,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 74,
+    "z": 211,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 9,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b07",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 4226,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 110,
+    "z": 211,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b08",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 566540,
+   "floors": 11,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "grey",
+    "roof": "antenna_cluster",
+    "floors": 11
+   },
+   "lot": {
+    "x": 146,
+    "z": 211,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b09",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "seed": 416248,
+   "floors": 9,
+   "variant": {
+    "base": "galactic",
+    "glass": "cyan",
+    "cladding": "grey",
+    "accent": "sky",
+    "roof": "default",
+    "floors": 9
+   },
+   "lot": {
+    "x": 182,
+    "z": 211,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b10",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 172325,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "helipad",
+    "floors": 10
+   },
+   "lot": {
+    "x": 218,
+    "z": 211,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b11",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 914474,
+   "floors": 11,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "antenna_cluster",
+    "floors": 11
+   },
+   "lot": {
+    "x": 254,
+    "z": 211,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b12",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "seed": 845189,
+   "floors": 9,
+   "variant": {
+    "base": "galactic",
+    "glass": "cyan",
+    "cladding": "grey",
+    "accent": "sky",
+    "roof": "default",
+    "floors": 9
+   },
+   "lot": {
+    "x": 74,
+    "z": 260,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b13",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 448798,
+   "floors": 13,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "helipad",
+    "floors": 13
+   },
+   "lot": {
+    "x": 110,
+    "z": 260,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b14",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 945889,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "antenna_cluster",
+    "floors": 10
+   },
+   "lot": {
+    "x": 146,
+    "z": 260,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 9,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b15",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 337159,
+   "floors": 14,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 14
+   },
+   "lot": {
+    "x": 182,
+    "z": 260,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b16",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 59272,
+   "floors": 14,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "grey",
+    "roof": "antenna_cluster",
+    "floors": 14
+   },
+   "lot": {
+    "x": 218,
+    "z": 260,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b17",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "seed": 139110,
+   "floors": 9,
+   "variant": {
+    "base": "galactic",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "sky",
+    "roof": "default",
+    "floors": 9
+   },
+   "lot": {
+    "x": 254,
+    "z": 260,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south"
+  }
+ ],
+ "parks": [],
+ "plazas": [
+  {
+   "name": "Fountain square",
+   "kind": "plaza",
+   "x": 75,
+   "z": 119,
+   "w": 56,
+   "d": 40
+  },
+  {
+   "name": "GTS fountain plaza",
+   "kind": "plaza",
+   "x": 210,
+   "z": 170,
+   "w": 86,
+   "d": 30
+  }
+ ],
+ "water": [],
+ "counts": {
+  "office": 11,
+  "apartments": 3,
+  "galactic": 3
+ },
+ "style": {
+  "mood": "Sinnoh's modern media city: TV station, the Poketch Company, the GTS, round glass towers and wide grey streets. Clean, busy, slightly corporate.",
+  "architecture": "Modern-to-futuristic. Cylindrical glass apartment towers, square office blocks with flat roofs and roof plant, Jubilife TV a white cube with dishes, the GTS a glass tower with a spire. Dense.",
+  "heights": "GTS 78; offices 50-70; round towers 45-65; TV 40; school 12.",
+  "palette": {
+   "main": [
+    {
+     "role": "walls",
+     "colour": "cool grey",
+     "blocks": [
+      "light_gray_concrete",
+      "polished_andesite",
+      "smooth_stone"
+     ]
+    },
+    {
+     "role": "towers",
+     "colour": "slate blue-grey",
+     "blocks": [
+      "gray_concrete",
+      "polished_deepslate",
+      "cyan_terracotta"
+     ]
+    },
+    {
+     "role": "trim",
+     "colour": "white",
+     "blocks": [
+      "white_concrete",
+      "smooth_quartz"
+     ]
+    },
+    {
+     "role": "paving",
+     "colour": "grey slab",
+     "blocks": [
+      "stone_bricks",
+      "polished_andesite_slab"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "glass",
+     "colour": "teal",
+     "blocks": [
+      "cyan_stained_glass",
+      "light_blue_stained_glass"
+     ]
+    },
+    {
+     "role": "roofs of civic buildings",
+     "colour": "orange (Trainers' School, PC)",
+     "blocks": [
+      "orange_terracotta"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "grey slab sidewalks, dark asphalt boulevard with white markings",
+   "greenery": "neat hedges in planters along every frontage, a tree in the fountain square",
+   "edges": "none (inland), forest beyond",
+   "lighting": "tall lamp posts at regular intervals, double-headed on the avenue",
+   "furniture": "fountains (square and GTS plaza), benches, bollards",
+   "signage": "TV screen on Jubilife TV, Poketch sign"
+  },
+  "signature": [
+   "Jubilife TV",
+   "GTS tower and its fountains",
+   "Trainers' School",
+   "round glass apartment towers",
+   "the Poketch campaign clowns"
+  ],
+  "kit": {
+   "scheme": "cool",
+   "office": {
+    "glass": [
+     "cyan",
+     "blue"
+    ],
+    "cladding": [
+     "white",
+     "grey"
+    ],
+    "accent": [
+     "cyan",
+     "grey"
+    ],
+    "roofs": [
+     "default",
+     "helipad",
+     "antenna_cluster"
+    ]
+   },
+   "galactic": {
+    "glass": [
+     "cyan"
+    ],
+    "cladding": [
+     "white",
+     "grey"
+    ],
+    "accent": [
+     "sky"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "cyan",
+     "blue"
+    ],
+    "cladding": [
+     "white",
+     "grey"
+    ],
+    "accent": [
+     "cyan",
+     "grey"
+    ],
+    "roofs": [
+     "default",
+     "antenna_cluster"
+    ]
+   },
+   "broadcast": {
+    "glass": [
+     "cyan"
+    ],
+    "cladding": [
+     "white"
+    ],
+    "accent": [
+     "cyan"
+    ],
+    "roofs": [
+     "default"
+    ]
+   }
+  },
+  "missing": [
+   "cylindrical glass tower (a new kit design; the round towers define the skyline)",
+   "Jubilife TV cube",
+   "Trainers' School"
+  ]
+ },
+ "mirrored": "east-west (game east = Cobble Regions west)",
+ "recommended_footprint": "current footprint fits"
+}

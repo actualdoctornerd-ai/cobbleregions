@@ -1,0 +1,156 @@
+{
+ "city": "mauville",
+ "name": "Mauville",
+ "template": "cobbleregions:cities/mauville",
+ "size": [
+  236,
+  30,
+  232
+ ],
+ "band": 63,
+ "entries": [
+  {
+   "route": "Route 111",
+   "side": "N",
+   "from": 114,
+   "to": 125,
+   "depth": 0,
+   "gate": false
+  },
+  {
+   "route": "Route 110",
+   "side": "S",
+   "from": 114,
+   "to": 125,
+   "depth": 1,
+   "gate": false
+  },
+  {
+   "route": "Route 117",
+   "side": "W",
+   "from": 178,
+   "to": 183,
+   "depth": 0,
+   "gate": false
+  },
+  {
+   "route": "Route 118",
+   "side": "E",
+   "from": 178,
+   "to": 183,
+   "depth": 0,
+   "gate": false
+  }
+ ],
+ "gym": {
+  "plot": [
+   4,
+   0,
+   39,
+   35
+  ],
+  "structure": "cobbleverse:walter",
+  "rotation": 180
+ },
+ "center": {
+  "plot": [
+   96,
+   50,
+   21,
+   23
+  ],
+  "door": {
+   "x": 106,
+   "y": 1,
+   "z": 67,
+   "side": "S"
+  },
+  "nurse": {
+   "x": 107,
+   "y": 1,
+   "z": 56
+  }
+ },
+ "marts": [
+  {
+   "kind": "pokemart",
+   "name": "Poke Mart (in complex)",
+   "plot": [
+    118,
+    50,
+    23,
+    22
+   ],
+   "merchants": [
+    {
+     "x": 131,
+     "y": 1,
+     "z": 61
+    }
+   ]
+  }
+ ],
+ "reserved": [
+  [
+   4,
+   0,
+   39,
+   35
+  ]
+ ],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Mauville City complex",
+   "structure": "cobbleregions:game_corner",
+   "as": "placeholder: park: maze_small+dogrun",
+   "plot": [
+    48,
+    42,
+    140,
+    128
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S2",
+   "name": "Mauville Gym",
+   "structure": "cobbleverse:walter",
+   "as": "placeholder: lawn (gym base)",
+   "plot": [
+    4,
+    0,
+    39,
+    35
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S3",
+   "name": "Pokemon Center (in complex)",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "plot": [
+    96,
+    50,
+    21,
+    23
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S4",
+   "name": "Poke Mart (in complex)",
+   "structure": "cobbleregions:pokemart",
+   "as": "ccs:pokemart",
+   "plot": [
+    118,
+    50,
+    23,
+    22
+   ],
+   "rotation": 180
+  }
+ ],
+ "entities": 0
+}

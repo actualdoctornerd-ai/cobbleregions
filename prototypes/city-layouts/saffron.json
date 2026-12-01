@@ -1,0 +1,1104 @@
+{
+ "city": "Saffron",
+ "region": "Kanto",
+ "game_version": "HeartGold/SoulSilver (FireRed/LeafGreen has the same plan; HGSS adds the Magnet Train station in the NW)",
+ "character": "Dense, uniform grid inside a ring road and a forest belt. Rows of 3-5 storey apartment blocks, Silph Co. the one tower in the middle. Four gatehouses, one per side. Almost no greenery inside the ring.",
+ "city_seed": 101,
+ "footprint": {
+  "atlas_region": "kanto_johto",
+  "tile_rows": [
+   43,
+   46
+  ],
+  "tile_cols": [
+   165,
+   168
+  ],
+  "tiles": [
+   [
+    43,
+    165
+   ],
+   [
+    43,
+    166
+   ],
+   [
+    43,
+    167
+   ],
+   [
+    43,
+    168
+   ],
+   [
+    44,
+    165
+   ],
+   [
+    44,
+    166
+   ],
+   [
+    44,
+    167
+   ],
+   [
+    44,
+    168
+   ],
+   [
+    45,
+    165
+   ],
+   [
+    45,
+    166
+   ],
+   [
+    45,
+    167
+   ],
+   [
+    45,
+    168
+   ],
+   [
+    46,
+    165
+   ],
+   [
+    46,
+    166
+   ],
+   [
+    46,
+    167
+   ],
+   [
+    46,
+    168
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 43, col 165)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Ring Road N",
+   "kind": "avenue",
+   "x": 10,
+   "z": 10,
+   "w": 300,
+   "d": 15
+  },
+  {
+   "name": "Ring Road S",
+   "kind": "avenue",
+   "x": 10,
+   "z": 295,
+   "w": 300,
+   "d": 15
+  },
+  {
+   "name": "Ring Road W",
+   "kind": "avenue",
+   "x": 10,
+   "z": 25,
+   "w": 15,
+   "d": 270
+  },
+  {
+   "name": "Ring Road E",
+   "kind": "avenue",
+   "x": 295,
+   "z": 25,
+   "w": 15,
+   "d": 270
+  },
+  {
+   "name": "West Street",
+   "kind": "street",
+   "x": 97,
+   "z": 25,
+   "w": 11,
+   "d": 270
+  },
+  {
+   "name": "East Street",
+   "kind": "street",
+   "x": 212,
+   "z": 25,
+   "w": 11,
+   "d": 270
+  },
+  {
+   "name": "North Cross Street",
+   "kind": "street",
+   "x": 25,
+   "z": 97,
+   "w": 270,
+   "d": 11
+  },
+  {
+   "name": "South Cross Street",
+   "kind": "street",
+   "x": 25,
+   "z": 212,
+   "w": 270,
+   "d": 11
+  },
+  {
+   "name": "Route 5 gate road",
+   "kind": "street",
+   "x": 212,
+   "z": 0,
+   "w": 11,
+   "d": 10
+  },
+  {
+   "name": "Route 6 gate road",
+   "kind": "street",
+   "x": 97,
+   "z": 310,
+   "w": 11,
+   "d": 10
+  },
+  {
+   "name": "Route 7 gate road",
+   "kind": "street",
+   "x": 0,
+   "z": 97,
+   "w": 10,
+   "d": 11
+  },
+  {
+   "name": "Route 8 gate road",
+   "kind": "street",
+   "x": 310,
+   "z": 97,
+   "w": 10,
+   "d": 11
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 5",
+   "side": "N",
+   "from": 212,
+   "to": 223,
+   "atlas_tile": [
+    42,
+    167
+   ],
+   "notes": "gatehouse"
+  },
+  {
+   "route": "Route 6",
+   "side": "S",
+   "from": 97,
+   "to": 108,
+   "atlas_tile": [
+    47,
+    166
+   ],
+   "notes": "gatehouse"
+  },
+  {
+   "route": "Route 7",
+   "side": "W",
+   "from": 97,
+   "to": 108,
+   "atlas_tile": [
+    44,
+    164
+   ],
+   "notes": "gatehouse"
+  },
+  {
+   "route": "Route 8",
+   "side": "E",
+   "from": 97,
+   "to": 108,
+   "atlas_tile": [
+    44,
+    169
+   ],
+   "notes": "gatehouse"
+  }
+ ],
+ "blocks": [
+  {
+   "x": 25,
+   "z": 25,
+   "w": 72,
+   "d": 72,
+   "front": "NS",
+   "fill": "auto"
+  },
+  {
+   "x": 108,
+   "z": 25,
+   "w": 104,
+   "d": 72,
+   "front": "NS",
+   "fill": "auto"
+  },
+  {
+   "x": 223,
+   "z": 25,
+   "w": 72,
+   "d": 72,
+   "front": "NS",
+   "fill": "auto"
+  },
+  {
+   "x": 25,
+   "z": 108,
+   "w": 72,
+   "d": 104,
+   "front": "NS",
+   "fill": "auto"
+  },
+  {
+   "x": 108,
+   "z": 108,
+   "w": 104,
+   "d": 104,
+   "front": "NS",
+   "fill": "auto"
+  },
+  {
+   "x": 223,
+   "z": 108,
+   "w": 72,
+   "d": 104,
+   "front": "NS",
+   "fill": "auto"
+  },
+  {
+   "x": 25,
+   "z": 223,
+   "w": 72,
+   "d": 72,
+   "front": "NS",
+   "fill": "auto"
+  },
+  {
+   "x": 108,
+   "z": 223,
+   "w": 104,
+   "d": 72,
+   "front": "NS",
+   "fill": "auto"
+  },
+  {
+   "x": 223,
+   "z": 223,
+   "w": 72,
+   "d": 72,
+   "front": "NS",
+   "fill": "auto"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Silph Co.",
+   "game_building": "Silph Co. Head Office",
+   "structure": "custom",
+   "kind": "building",
+   "x": 128,
+   "z": 128,
+   "w": 64,
+   "d": 64,
+   "rotation": 180,
+   "faces": "south",
+   "template": "ccs:houses/saffron/3x2/silph_co (33x22x44, fallback)",
+   "height_hint": 80,
+   "notes": "Tallest building in Kanto. Today cobbleverse:team_rocket_tower is swapped in; kit B (galactic) in grey/tan is the nearest kit stand-in."
+  },
+  {
+   "id": "S2",
+   "name": "Saffron Gym",
+   "game_building": "Sabrina's Gym",
+   "structure": "cobbleverse:sabrina",
+   "kind": "building",
+   "x": 258,
+   "z": 40,
+   "w": 27,
+   "d": 24,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S3",
+   "name": "Fighting Dojo",
+   "game_building": "Fighting Dojo",
+   "structure": "custom",
+   "kind": "building",
+   "x": 228,
+   "z": 40,
+   "w": 24,
+   "d": 24,
+   "rotation": 180,
+   "faces": "south",
+   "template": "ccs:houses/saffron/2x2/dojo (22x22)"
+  },
+  {
+   "id": "S4",
+   "name": "Magnet Train Station",
+   "game_building": "Magnet Train station (HGSS)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 29,
+   "z": 30,
+   "w": 64,
+   "d": 34,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "Platform runs E-W; a short elevated stub can leave toward the coast (Goldenrod line)."
+  },
+  {
+   "id": "S5",
+   "name": "Copycat's house",
+   "game_building": "Copycat's house",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 34,
+   "z": 70,
+   "w": 22,
+   "d": 22,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S6",
+   "name": "Poke Mart",
+   "game_building": "Poke Mart",
+   "structure": "cobbleregions:pokemart",
+   "kind": "building",
+   "x": 227,
+   "z": 112,
+   "w": 23,
+   "d": 22,
+   "rotation": 270,
+   "faces": "west"
+  },
+  {
+   "id": "S7",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 40,
+   "z": 226,
+   "w": 22,
+   "d": 23,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S8",
+   "name": "Mr. Psychic's house",
+   "game_building": "Mr. Psychic's house",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 262,
+   "z": 226,
+   "w": 22,
+   "d": 22,
+   "rotation": 0,
+   "faces": "north"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "seed": 814315,
+   "floors": 9,
+   "variant": {
+    "base": "galactic",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 9
+   },
+   "lot": {
+    "x": 124,
+    "z": 25,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b02",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 400453,
+   "floors": 8,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "terracotta",
+    "roof": "water_tank",
+    "floors": 8
+   },
+   "lot": {
+    "x": 160,
+    "z": 25,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b03",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "seed": 796526,
+   "floors": 9,
+   "variant": {
+    "base": "galactic",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 9
+   },
+   "lot": {
+    "x": 124,
+    "z": 61,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b04",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 407192,
+   "floors": 14,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "brown",
+    "roof": "default",
+    "floors": 14
+   },
+   "lot": {
+    "x": 160,
+    "z": 61,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b05",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 488453,
+   "floors": 13,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "quartz",
+    "accent": "brown",
+    "roof": "antenna_cluster",
+    "floors": 13
+   },
+   "lot": {
+    "x": 25,
+    "z": 108,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b06",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 329814,
+   "floors": 8,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "brown",
+    "roof": "water_tank",
+    "floors": 8
+   },
+   "lot": {
+    "x": 61,
+    "z": 108,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b07",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 687424,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "terracotta",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 25,
+    "z": 176,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b08",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 797109,
+   "floors": 14,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "brown",
+    "roof": "default",
+    "floors": 14
+   },
+   "lot": {
+    "x": 61,
+    "z": 176,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b09",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "seed": 648956,
+   "floors": 8,
+   "variant": {
+    "base": "galactic",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 8
+   },
+   "lot": {
+    "x": 259,
+    "z": 108,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b10",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 842425,
+   "floors": 13,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "quartz",
+    "accent": "brown",
+    "roof": "antenna_cluster",
+    "floors": 13
+   },
+   "lot": {
+    "x": 223,
+    "z": 176,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b11",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 413752,
+   "floors": 13,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "terracotta",
+    "roof": "default",
+    "floors": 13
+   },
+   "lot": {
+    "x": 259,
+    "z": 176,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b12",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 837104,
+   "floors": 8,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "terracotta",
+    "roof": "water_tank",
+    "floors": 8
+   },
+   "lot": {
+    "x": 25,
+    "z": 259,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b13",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 536327,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "brown",
+    "roof": "default",
+    "floors": 7
+   },
+   "lot": {
+    "x": 61,
+    "z": 259,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b14",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 843753,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "brown",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 124,
+    "z": 223,
+    "w": 36,
+    "d": 36,
+    "block": 7
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 9,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b15",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 713364,
+   "floors": 12,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "brown",
+    "roof": "default",
+    "floors": 12
+   },
+   "lot": {
+    "x": 160,
+    "z": 223,
+    "w": 36,
+    "d": 36,
+    "block": 7
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b16",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 828522,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "quartz",
+    "accent": "terracotta",
+    "roof": "antenna_cluster",
+    "floors": 10
+   },
+   "lot": {
+    "x": 124,
+    "z": 259,
+    "w": 36,
+    "d": 36,
+    "block": 7
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b17",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 395562,
+   "floors": 12,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "brown",
+    "roof": "water_tank",
+    "floors": 12
+   },
+   "lot": {
+    "x": 160,
+    "z": 259,
+    "w": 36,
+    "d": 36,
+    "block": 7
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b18",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 86711,
+   "floors": 8,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "terracotta",
+    "roof": "default",
+    "floors": 8
+   },
+   "lot": {
+    "x": 223,
+    "z": 223,
+    "w": 36,
+    "d": 36,
+    "block": 8
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b19",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 152084,
+   "floors": 10,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "terracotta",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 223,
+    "z": 259,
+    "w": 36,
+    "d": 36,
+    "block": 8
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b20",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 830129,
+   "floors": 9,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "terracotta",
+    "roof": "water_tank",
+    "floors": 9
+   },
+   "lot": {
+    "x": 259,
+    "z": 259,
+    "w": 36,
+    "d": 36,
+    "block": 8
+   },
+   "rotation": 180,
+   "faces": "south"
+  }
+ ],
+ "parks": [],
+ "plazas": [
+  {
+   "name": "Silph Co. forecourt",
+   "kind": "plaza",
+   "x": 108,
+   "z": 108,
+   "w": 104,
+   "d": 104
+  }
+ ],
+ "water": [],
+ "counts": {
+  "galactic": 3,
+  "apartments": 11,
+  "office": 6
+ },
+ "style": {
+  "mood": "Kanto's business capital behind a wall: orderly, a little stern, one corporate tower (Silph Co.) over a sea of matching flat-roofed blocks. In the anime it is a grey metropolis with a psychic, slightly eerie air.",
+  "architecture": "Modern (1990s) mid-rise. Rows of identical 3-6 storey apartment and office slabs with flat roofs and a slight parapet; Silph Co. a stepped glass-and-steel tower with a glazed barrel crown. Gatehouses with pitched grey roofs at the four entrances. Density high, heights even except Silph.",
+  "heights": "Silph 80; offices 40-70; apartments 25-50; houses 10-15.",
+  "palette": {
+   "main": [
+    {
+     "role": "walls",
+     "colour": "warm tan / sand",
+     "blocks": [
+      "smooth_sandstone",
+      "cut_sandstone",
+      "sandstone_wall"
+     ]
+    },
+    {
+     "role": "trim and floor bands",
+     "colour": "buff brown",
+     "blocks": [
+      "brown_terracotta",
+      "terracotta",
+      "stripped_spruce_log"
+     ]
+    },
+    {
+     "role": "roofs",
+     "colour": "muted grey-green",
+     "blocks": [
+      "green_terracotta",
+      "gray_terracotta",
+      "mossy_stone_brick_slab"
+     ]
+    },
+    {
+     "role": "ground and walls",
+     "colour": "warm grey stone",
+     "blocks": [
+      "stone_bricks",
+      "polished_andesite",
+      "smooth_stone"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "Silph and signs",
+     "colour": "magenta-purple (Silph crown, Gym sign)",
+     "blocks": [
+      "purple_concrete",
+      "purple_stained_glass"
+     ]
+    },
+    {
+     "role": "windows",
+     "colour": "pale blue",
+     "blocks": [
+      "light_blue_stained_glass_pane"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "grey stone setts on the ring road (andesite + stone bricks), smooth stone sidewalks",
+   "greenery": "almost none inside: a few planters; a dense spruce/oak forest belt outside the ring",
+   "edges": "a low perimeter wall with iron railing along the ring road (stone_brick_wall + iron_bars)",
+   "lighting": "lanterns on stone-brick wall posts every 12 blocks",
+   "furniture": "signposts at each block corner, benches only in the Silph forecourt",
+   "signage": "purple \"GYM\" boards, blue Mart sign, red Center sign"
+  },
+  "signature": [
+   "Silph Co. tower in the exact centre with a forecourt",
+   "the city wall and four gatehouses",
+   "Gym and Fighting Dojo side by side, rivals on the north row",
+   "Magnet Train station in the NW (HGSS)"
+  ],
+  "kit": {
+   "scheme": "warm",
+   "office": {
+    "glass": [
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "sandstone",
+     "quartz"
+    ],
+    "accent": [
+     "brown",
+     "terracotta"
+    ],
+    "roofs": [
+     "default",
+     "antenna_cluster"
+    ]
+   },
+   "galactic": {
+    "glass": [
+     "smoke"
+    ],
+    "cladding": [
+     "sand",
+     "grey"
+    ],
+    "accent": [
+     "orange"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "clear"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone"
+    ],
+    "accent": [
+     "brown",
+     "terracotta"
+    ],
+    "roofs": [
+     "default",
+     "water_tank"
+    ]
+   }
+  },
+  "missing": [
+   "Silph Co. (custom: stepped glass tower, barrel crown)",
+   "Magnet Train station",
+   "a flat-roof 3-5 storey apartment variant (kit D starts at 6 floors)",
+   "gatehouse piece",
+   "city wall/railing street piece"
+  ]
+ },
+ "recommended_footprint": "current footprint fits"
+}

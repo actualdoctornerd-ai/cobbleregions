@@ -1,0 +1,943 @@
+{
+ "city": "Goldenrod",
+ "region": "Johto",
+ "game_version": "HeartGold/SoulSilver (Gold/Silver/Crystal has the same skeleton; HGSS adds the Global Terminal and the elevated Magnet Train line)",
+ "character": "Cross-shaped core: a broad N-S avenue and an E-W avenue that ends on a pier in the sea at the Radio Tower. Dense blocks of 3-6 storey offices and flats; Department Store and Radio Tower are the tall ones. The Magnet Train runs east on a viaduct from the station by the crossing.",
+ "city_seed": 103,
+ "footprint": {
+  "atlas_region": "kanto_johto",
+  "tile_rows": [
+   67,
+   70
+  ],
+  "tile_cols": [
+   49,
+   52
+  ],
+  "tiles": [
+   [
+    67,
+    49
+   ],
+   [
+    67,
+    50
+   ],
+   [
+    67,
+    51
+   ],
+   [
+    67,
+    52
+   ],
+   [
+    68,
+    49
+   ],
+   [
+    68,
+    50
+   ],
+   [
+    68,
+    51
+   ],
+   [
+    68,
+    52
+   ],
+   [
+    69,
+    49
+   ],
+   [
+    69,
+    50
+   ],
+   [
+    69,
+    51
+   ],
+   [
+    69,
+    52
+   ],
+   [
+    70,
+    49
+   ],
+   [
+    70,
+    50
+   ],
+   [
+    70,
+    51
+   ],
+   [
+    70,
+    52
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 67, col 49)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Goldenrod Avenue",
+   "kind": "boulevard",
+   "x": 166,
+   "z": 0,
+   "w": 19,
+   "d": 320
+  },
+  {
+   "name": "Radio Tower Road",
+   "kind": "boulevard",
+   "x": 96,
+   "z": 140,
+   "w": 70,
+   "d": 19
+  },
+  {
+   "name": "Radio Tower Road (east)",
+   "kind": "boulevard",
+   "x": 185,
+   "z": 140,
+   "w": 125,
+   "d": 19
+  },
+  {
+   "name": "North Street",
+   "kind": "street",
+   "x": 185,
+   "z": 92,
+   "w": 125,
+   "d": 11
+  },
+  {
+   "name": "South Street",
+   "kind": "street",
+   "x": 96,
+   "z": 290,
+   "w": 70,
+   "d": 11
+  },
+  {
+   "name": "South Street (east)",
+   "kind": "street",
+   "x": 185,
+   "z": 290,
+   "w": 125,
+   "d": 11
+  },
+  {
+   "name": "East Lane",
+   "kind": "street",
+   "x": 250,
+   "z": 159,
+   "w": 11,
+   "d": 131
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 35",
+   "side": "N",
+   "from": 166,
+   "to": 185,
+   "atlas_tile": [
+    66,
+    51
+   ]
+  },
+  {
+   "route": "Route 34",
+   "side": "S",
+   "from": 166,
+   "to": 185,
+   "atlas_tile": [
+    71,
+    50
+   ],
+   "notes": "Atlas road arrives in tile column 50 (x 80-159); run the connector 10-20 blocks east along the edge."
+  }
+ ],
+ "blocks": [
+  {
+   "x": 96,
+   "z": 10,
+   "w": 70,
+   "d": 130,
+   "front": "east",
+   "fill": "auto",
+   "name": "Station block"
+  },
+  {
+   "x": 185,
+   "z": 10,
+   "w": 125,
+   "d": 82,
+   "front": "south",
+   "fill": "auto",
+   "name": "Gym block"
+  },
+  {
+   "x": 185,
+   "z": 103,
+   "w": 125,
+   "d": 37,
+   "front": "south",
+   "fill": "auto",
+   "name": "Viaduct row"
+  },
+  {
+   "x": 96,
+   "z": 159,
+   "w": 70,
+   "d": 131,
+   "front": "east",
+   "fill": "auto",
+   "name": "Game Corner block"
+  },
+  {
+   "x": 185,
+   "z": 159,
+   "w": 65,
+   "d": 131,
+   "front": "west",
+   "fill": "auto",
+   "name": "Department Store block"
+  },
+  {
+   "x": 261,
+   "z": 159,
+   "w": 49,
+   "d": 131,
+   "front": "west",
+   "fill": "auto",
+   "name": "East neighbourhood"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Radio Tower",
+   "game_building": "Goldenrod Radio Tower",
+   "structure": "cobbleverse:rocket_radio_tower",
+   "kind": "building",
+   "x": 40,
+   "z": 96,
+   "w": 41,
+   "d": 42,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 60,
+   "notes": "On the pier at the west end of the E-W avenue; twin fountains in the plaza in front. Kit C (broadcast) is a taller alternative."
+  },
+  {
+   "id": "S2",
+   "name": "Global Terminal",
+   "game_building": "Global Terminal (HGSS)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 98,
+   "z": 94,
+   "w": 32,
+   "d": 44,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "Dark glass block with a dish on the roof."
+  },
+  {
+   "id": "S3",
+   "name": "Magnet Train Station",
+   "game_building": "Magnet Train station",
+   "structure": "custom",
+   "kind": "building",
+   "x": 132,
+   "z": 94,
+   "w": 32,
+   "d": 44,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S4",
+   "name": "Magnet Train viaduct",
+   "game_building": "Magnet Train line",
+   "structure": "custom",
+   "kind": "overhead",
+   "x": 164,
+   "z": 110,
+   "w": 156,
+   "d": 6,
+   "rotation": 90,
+   "faces": "east",
+   "notes": "Elevated track at y~12 from the station east across the avenue and off the edge."
+  },
+  {
+   "id": "S5",
+   "name": "Goldenrod Gym",
+   "game_building": "Whitney's Gym",
+   "structure": "cobbleverse:chiara",
+   "kind": "building",
+   "x": 196,
+   "z": 20,
+   "w": 41,
+   "d": 32,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S6",
+   "name": "Flower Shop",
+   "game_building": "Flower shop",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 250,
+   "z": 24,
+   "w": 22,
+   "d": 22,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S7",
+   "name": "Name Rater",
+   "game_building": "Name Rater",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 136,
+   "z": 14,
+   "w": 22,
+   "d": 22,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S8",
+   "name": "Game Corner",
+   "game_building": "Goldenrod Game Corner",
+   "structure": "custom",
+   "kind": "building",
+   "x": 124,
+   "z": 166,
+   "w": 40,
+   "d": 34,
+   "rotation": 90,
+   "faces": "east",
+   "notes": "Across the avenue from the Department Store."
+  },
+  {
+   "id": "S9",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 140,
+   "z": 208,
+   "w": 22,
+   "d": 23,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S10",
+   "name": "Department Store",
+   "game_building": "Goldenrod Department Store",
+   "structure": "custom",
+   "kind": "building",
+   "x": 190,
+   "z": 166,
+   "w": 40,
+   "d": 44,
+   "rotation": 270,
+   "faces": "west",
+   "height_hint": 56,
+   "notes": "Kit E (department_store) at 8 floors is a good fit."
+  },
+  {
+   "id": "S11",
+   "name": "Bike Shop",
+   "game_building": "Miracle Cycle",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 270,
+   "z": 250,
+   "w": 24,
+   "d": 24,
+   "rotation": 270,
+   "faces": "west"
+  },
+  {
+   "id": "S12",
+   "name": "Bill's family house",
+   "game_building": "Bill's house",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 100,
+   "z": 262,
+   "w": 22,
+   "d": 22,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S13",
+   "name": "Underground entrance (north)",
+   "game_building": "Goldenrod Tunnel",
+   "structure": "custom",
+   "kind": "kiosk",
+   "x": 100,
+   "z": 60,
+   "w": 9,
+   "d": 9,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S14",
+   "name": "Underground entrance (south)",
+   "game_building": "Goldenrod Tunnel",
+   "structure": "custom",
+   "kind": "kiosk",
+   "x": 100,
+   "z": 240,
+   "w": 9,
+   "d": 9,
+   "rotation": 90,
+   "faces": "east",
+   "notes": "The tunnel links both kiosks and the Department Store basement."
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 483974,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "orange",
+    "roof": "antenna_cluster",
+    "floors": 10
+   },
+   "lot": {
+    "x": 130,
+    "z": 57,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b02",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 853812,
+   "floors": 11,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "orange",
+    "roof": "antenna_cluster",
+    "floors": 11
+   },
+   "lot": {
+    "x": 193,
+    "z": 56,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b03",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "seed": 417882,
+   "floors": 9,
+   "variant": {
+    "base": "galactic",
+    "glass": "smoke",
+    "cladding": "sand",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 9
+   },
+   "lot": {
+    "x": 229,
+    "z": 56,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b04",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 470311,
+   "floors": 11,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "orange",
+    "roof": "water_tank",
+    "floors": 11
+   },
+   "lot": {
+    "x": 265,
+    "z": 56,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b05",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "core",
+   "seed": 194467,
+   "floors": 12,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "brick",
+    "accent": "orange",
+    "roof": "water_tank",
+    "floors": 12
+   },
+   "lot": {
+    "x": 193,
+    "z": 104,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b06",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 546711,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 229,
+    "z": 104,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b07",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "seed": 723675,
+   "floors": 8,
+   "variant": {
+    "base": "galactic",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 8
+   },
+   "lot": {
+    "x": 265,
+    "z": 104,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b08",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 5237,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "brown",
+    "roof": "antenna_cluster",
+    "floors": 7
+   },
+   "lot": {
+    "x": 130,
+    "z": 242,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "b09",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 831899,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "brown",
+    "roof": "antenna_cluster",
+    "floors": 7
+   },
+   "lot": {
+    "x": 185,
+    "z": 242,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 270,
+   "faces": "west"
+  },
+  {
+   "id": "b10",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 741013,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "brick",
+    "accent": "orange",
+    "roof": "water_tank",
+    "floors": 6
+   },
+   "lot": {
+    "x": 261,
+    "z": 170,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b11",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 264032,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "orange",
+    "roof": "antenna_cluster",
+    "floors": 6
+   },
+   "lot": {
+    "x": 261,
+    "z": 206,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 3,
+   "needs": "short variant (kit minimum is 6)"
+  }
+ ],
+ "parks": [],
+ "plazas": [
+  {
+   "name": "Radio Tower pier plaza (twin fountains)",
+   "kind": "plaza",
+   "x": 30,
+   "z": 138,
+   "w": 66,
+   "d": 74
+  },
+  {
+   "name": "Radio Tower pier",
+   "kind": "pier",
+   "x": 30,
+   "z": 92,
+   "w": 66,
+   "d": 46
+  }
+ ],
+ "water": [
+  {
+   "name": "Sea",
+   "x": 0,
+   "z": 0,
+   "w": 30,
+   "d": 320
+  },
+  {
+   "name": "Sea inlet north",
+   "x": 30,
+   "z": 0,
+   "w": 66,
+   "d": 92
+  },
+  {
+   "name": "Sea inlet south",
+   "x": 30,
+   "z": 212,
+   "w": 66,
+   "d": 108
+  }
+ ],
+ "counts": {
+  "office": 2,
+  "apartments": 6,
+  "galactic": 2,
+  "lowrise": 1
+ },
+ "style": {
+  "mood": "The bustling commercial heart of Johto, the Osaka of the series: busy, golden, commercial, cheerful. Radio Tower, the Department Store, the Game Corner and the Underground mall.",
+  "architecture": "Modern dense mid-rise. 4-8 storey offices and flats with flat roofs, rooftop AC boxes and water tanks, a Department Store with a red-and-gold front, the Radio Tower on the pier, the Magnet Train viaduct. Roofs flat; facades with horizontal window bands and shop awnings at street level.",
+  "heights": "Radio Tower 60; Department Store 56; offices 35-65; flats 25-45.",
+  "palette": {
+   "main": [
+    {
+     "role": "walls",
+     "colour": "warm grey",
+     "blocks": [
+      "light_gray_concrete",
+      "polished_andesite",
+      "stone_bricks"
+     ]
+    },
+    {
+     "role": "walls, second tone",
+     "colour": "muted gold / ochre",
+     "blocks": [
+      "smooth_sandstone",
+      "yellow_terracotta",
+      "cut_sandstone"
+     ]
+    },
+    {
+     "role": "roofs and bands",
+     "colour": "slate",
+     "blocks": [
+      "gray_terracotta",
+      "polished_deepslate_slab"
+     ]
+    },
+    {
+     "role": "paving",
+     "colour": "terracotta-brown brick",
+     "blocks": [
+      "bricks",
+      "packed_mud",
+      "mud_bricks"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "Goldenrod gold",
+     "colour": "gold (signs, Radio Tower bands)",
+     "blocks": [
+      "gold_block",
+      "yellow_concrete"
+     ]
+    },
+    {
+     "role": "awnings",
+     "colour": "orange-red",
+     "blocks": [
+      "orange_terracotta",
+      "red_concrete"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "warm brick/mud-brick avenues with grey stone sidewalks",
+   "greenery": "low: street trees on the avenue, hedges at the Gym, pocket planters",
+   "edges": "the west pier and sea wall with railings and twin fountains in front of the Radio Tower",
+   "lighting": "lamp posts at every corner, lit shop signs, sea lanterns under awnings",
+   "furniture": "kiosks down to the Underground, vending machines, benches on the pier plaza",
+   "signage": "gold and orange shop boards, the Department Store sign band"
+  },
+  "signature": [
+   "Radio Tower on the pier with the twin-fountain plaza",
+   "Underground entrance kiosks",
+   "Magnet Train station and the viaduct running east",
+   "round Whitney Gym",
+   "Department Store across from the Game Corner"
+  ],
+  "kit": {
+   "scheme": "warm",
+   "office": {
+    "glass": [
+     "smoke",
+     "blue"
+    ],
+    "cladding": [
+     "sandstone",
+     "grey"
+    ],
+    "accent": [
+     "orange",
+     "brown"
+    ],
+    "roofs": [
+     "default",
+     "antenna_cluster"
+    ]
+   },
+   "galactic": {
+    "glass": [
+     "smoke"
+    ],
+    "cladding": [
+     "sand",
+     "grey"
+    ],
+    "accent": [
+     "orange"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "grey",
+     "brick"
+    ],
+    "accent": [
+     "orange",
+     "brown"
+    ],
+    "roofs": [
+     "water_tank",
+     "antenna_cluster"
+    ]
+   },
+   "dept": {
+    "glass": [
+     "clear"
+    ],
+    "cladding": [
+     "navy",
+     "quartz"
+    ],
+    "accent": [
+     "orange",
+     "red"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "broadcast": {
+    "glass": [
+     "blue"
+    ],
+    "cladding": [
+     "grey"
+    ],
+    "accent": [
+     "orange"
+    ],
+    "roofs": [
+     "default"
+    ]
+   }
+  },
+  "missing": [
+   "Global Terminal",
+   "Magnet Train station and viaduct",
+   "Game Corner",
+   "Underground kiosk + tunnel",
+   "shop-front ground floor for kit A/D"
+  ]
+ },
+ "recommended_footprint": "Keep 4 x 4, but the atlas column 48 should be coast: in the game the whole west edge is sea and the Radio Tower stands on a pier."
+}

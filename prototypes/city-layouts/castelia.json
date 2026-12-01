@@ -1,0 +1,1015 @@
+{
+ "city": "Castelia",
+ "region": "Unova",
+ "game_version": "Black/White (official guide map), Black 2/White 2 additions noted. Turned 90 degrees anticlockwise so the piers face the atlas sea on the east.",
+ "character": "Manhattan. Four streets fan out from the round Central Plaza to a wharf road that wraps the city, with five piers. Densest and tallest city in the series: glass towers 13-14 floors (kit cap), Battle Company the tallest.",
+ "city_seed": 110,
+ "footprint": {
+  "atlas_region": "unova",
+  "tile_rows": [
+   103,
+   106
+  ],
+  "tile_cols": [
+   78,
+   81
+  ],
+  "tiles": [
+   [
+    103,
+    78
+   ],
+   [
+    103,
+    79
+   ],
+   [
+    103,
+    80
+   ],
+   [
+    103,
+    81
+   ],
+   [
+    104,
+    78
+   ],
+   [
+    104,
+    79
+   ],
+   [
+    104,
+    80
+   ],
+   [
+    104,
+    81
+   ],
+   [
+    105,
+    78
+   ],
+   [
+    105,
+    79
+   ],
+   [
+    105,
+    80
+   ],
+   [
+    105,
+    81
+   ],
+   [
+    106,
+    78
+   ],
+   [
+    106,
+    79
+   ],
+   [
+    106,
+    80
+   ],
+   [
+    106,
+    81
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 103, col 78)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Route 4 Street",
+   "kind": "avenue",
+   "x": 60,
+   "z": 0,
+   "w": 15,
+   "d": 100
+  },
+  {
+   "name": "North Wharf Road",
+   "kind": "avenue",
+   "x": 75,
+   "z": 8,
+   "w": 245,
+   "d": 15
+  },
+  {
+   "name": "Plaza Avenue",
+   "kind": "avenue",
+   "x": 105,
+   "z": 23,
+   "w": 15,
+   "d": 275
+  },
+  {
+   "name": "Oceanfront Road",
+   "kind": "avenue",
+   "x": 250,
+   "z": 23,
+   "w": 15,
+   "d": 275
+  },
+  {
+   "name": "South Wharf Road",
+   "kind": "avenue",
+   "x": 0,
+   "z": 283,
+   "w": 265,
+   "d": 15
+  },
+  {
+   "name": "Castelia Street",
+   "kind": "avenue",
+   "x": 120,
+   "z": 59,
+   "w": 130,
+   "d": 15
+  },
+  {
+   "name": "Mode Street",
+   "kind": "street",
+   "x": 120,
+   "z": 146,
+   "w": 130,
+   "d": 11
+  },
+  {
+   "name": "Narrow Street",
+   "kind": "lane",
+   "x": 120,
+   "z": 193,
+   "w": 130,
+   "d": 7
+  },
+  {
+   "name": "Gym Street",
+   "kind": "street",
+   "x": 120,
+   "z": 236,
+   "w": 130,
+   "d": 11
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 4",
+   "side": "N",
+   "from": 60,
+   "to": 75,
+   "atlas_tile": [
+    102,
+    78
+   ]
+  },
+  {
+   "route": "Skyarrow Bridge",
+   "side": "E",
+   "from": 8,
+   "to": 23,
+   "atlas_tile": [
+    103,
+    82
+   ],
+   "notes": "The bridge lands on the North Wharf Road."
+  }
+ ],
+ "blocks": [
+  {
+   "x": 0,
+   "z": 0,
+   "w": 60,
+   "d": 100,
+   "front": "east",
+   "fill": "auto",
+   "name": "North-west"
+  },
+  {
+   "x": 120,
+   "z": 23,
+   "w": 130,
+   "d": 36,
+   "front": "south",
+   "fill": "auto",
+   "name": "Block A (Castelia St north)"
+  },
+  {
+   "x": 120,
+   "z": 74,
+   "w": 130,
+   "d": 72,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Block B"
+  },
+  {
+   "x": 120,
+   "z": 157,
+   "w": 130,
+   "d": 36,
+   "front": "north",
+   "fill": "auto",
+   "name": "Block C"
+  },
+  {
+   "x": 120,
+   "z": 200,
+   "w": 130,
+   "d": 36,
+   "front": "south",
+   "fill": "auto",
+   "name": "Block D (Narrow / Gym St)"
+  },
+  {
+   "x": 120,
+   "z": 247,
+   "w": 130,
+   "d": 36,
+   "front": "north",
+   "fill": "auto",
+   "name": "Block E (Gym St south)"
+  },
+  {
+   "x": 0,
+   "z": 100,
+   "w": 40,
+   "d": 183,
+   "front": "east",
+   "fill": "auto",
+   "name": "West of the plaza"
+  },
+  {
+   "x": 265,
+   "z": 23,
+   "w": 35,
+   "d": 260,
+   "front": "NS",
+   "fill": "plaza",
+   "name": "Wharf"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Central Plaza",
+   "game_building": "Castelia Central Plaza",
+   "structure": "custom",
+   "kind": "plaza",
+   "x": 40,
+   "z": 100,
+   "w": 65,
+   "d": 100,
+   "rotation": 90,
+   "faces": "east",
+   "notes": "Round fountain plaza where every street meets; vending machines."
+  },
+  {
+   "id": "S2",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 226,
+   "z": 30,
+   "w": 22,
+   "d": 23,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "At the wharf end of Castelia Street."
+  },
+  {
+   "id": "S3",
+   "name": "Game Freak HQ",
+   "game_building": "Game Freak building (22F)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 180,
+   "z": 23,
+   "w": 36,
+   "d": 36,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 80,
+   "notes": "Kit A (office) at 14 floors."
+  },
+  {
+   "id": "S4",
+   "name": "Studio Castelia",
+   "game_building": "Studio Castelia",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 200,
+   "z": 110,
+   "w": 30,
+   "d": 36,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S5",
+   "name": "Casteliacone stand",
+   "game_building": "Casteliacone",
+   "structure": "custom",
+   "kind": "kiosk",
+   "x": 130,
+   "z": 160,
+   "w": 8,
+   "d": 8,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S6",
+   "name": "Battle Company",
+   "game_building": "Battle Company (55F)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 214,
+   "z": 157,
+   "w": 34,
+   "d": 36,
+   "rotation": 90,
+   "faces": "east",
+   "height_hint": 80,
+   "notes": "The tallest tower; kit A (office) at the cap, or a custom 120+ block tower if the height cap is lifted."
+  },
+  {
+   "id": "S7",
+   "name": "Cafe Sonata",
+   "game_building": "Cafe Sonata",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 200,
+   "z": 200,
+   "w": 24,
+   "d": 24,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S8",
+   "name": "Medal Office",
+   "game_building": "Medal Office (B2W2)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 150,
+   "z": 200,
+   "w": 36,
+   "d": 36,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "Kit A (office)."
+  },
+  {
+   "id": "S9",
+   "name": "Castelia Gym",
+   "game_building": "Burgh's Gym (art gallery)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 150,
+   "z": 247,
+   "w": 44,
+   "d": 36,
+   "rotation": 0,
+   "faces": "north",
+   "notes": "No Unova gyms in the pack."
+  },
+  {
+   "id": "S10",
+   "name": "Passerby Analytics HQ",
+   "game_building": "Passerby Analytics HQ",
+   "structure": "custom",
+   "kind": "building",
+   "x": 214,
+   "z": 247,
+   "w": 34,
+   "d": 36,
+   "rotation": 0,
+   "faces": "north",
+   "notes": "Kit A (office)."
+  },
+  {
+   "id": "S11",
+   "name": "Thumb Pier",
+   "game_building": "Thumb Pier",
+   "structure": "custom",
+   "kind": "pier",
+   "x": 300,
+   "z": 26,
+   "w": 60,
+   "d": 10,
+   "rotation": 90,
+   "faces": "east",
+   "offsite": true
+  },
+  {
+   "id": "S12",
+   "name": "Cruise Dock",
+   "game_building": "Cruise Dock",
+   "structure": "custom",
+   "kind": "pier",
+   "x": 300,
+   "z": 56,
+   "w": 60,
+   "d": 22,
+   "rotation": 90,
+   "faces": "east",
+   "offsite": true
+  },
+  {
+   "id": "S13",
+   "name": "Royal Unova",
+   "game_building": "Royal Unova (cruise ship)",
+   "structure": "custom",
+   "kind": "ship",
+   "x": 322,
+   "z": 80,
+   "w": 80,
+   "d": 18,
+   "rotation": 90,
+   "faces": "east",
+   "offsite": true,
+   "notes": "Moored along the Cruise Dock, outside the footprint."
+  },
+  {
+   "id": "S14",
+   "name": "Prime Pier",
+   "game_building": "Prime Pier (Plasma ship B/W)",
+   "structure": "custom",
+   "kind": "pier",
+   "x": 300,
+   "z": 140,
+   "w": 60,
+   "d": 18,
+   "rotation": 90,
+   "faces": "east",
+   "offsite": true
+  },
+  {
+   "id": "S15",
+   "name": "Unity Pier",
+   "game_building": "Unity Pier (ferry to Unity Tower)",
+   "structure": "custom",
+   "kind": "pier",
+   "x": 300,
+   "z": 188,
+   "w": 60,
+   "d": 16,
+   "rotation": 90,
+   "faces": "east",
+   "offsite": true
+  },
+  {
+   "id": "S16",
+   "name": "Liberty Pier",
+   "game_building": "Liberty Pier (ferry to Liberty Garden)",
+   "structure": "custom",
+   "kind": "pier",
+   "x": 300,
+   "z": 232,
+   "w": 60,
+   "d": 16,
+   "rotation": 90,
+   "faces": "east",
+   "offsite": true
+  },
+  {
+   "id": "S17",
+   "name": "Skyarrow Bridge gate",
+   "game_building": "Castelia Gate / Skyarrow Bridge",
+   "structure": "custom",
+   "kind": "gate",
+   "x": 292,
+   "z": 0,
+   "w": 28,
+   "d": 8,
+   "rotation": 90,
+   "faces": "east"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 23943,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "deepslate",
+    "accent": "cyan",
+    "roof": "antenna_cluster",
+    "floors": 10
+   },
+   "lot": {
+    "x": 24,
+    "z": 14,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b02",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 378773,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "navy",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "mast",
+    "floors": 10
+   },
+   "lot": {
+    "x": 24,
+    "z": 50,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 9,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b03",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 40465,
+   "floors": 12,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "antenna_cluster",
+    "floors": 12
+   },
+   "lot": {
+    "x": 131,
+    "z": 23,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b04",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 835232,
+   "floors": 14,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "deepslate",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 14
+   },
+   "lot": {
+    "x": 131,
+    "z": 74,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b05",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 944757,
+   "floors": 11,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "deepslate",
+    "accent": "cyan",
+    "roof": "mast",
+    "floors": 11
+   },
+   "lot": {
+    "x": 167,
+    "z": 74,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b06",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 616652,
+   "floors": 14,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "mast",
+    "floors": 14
+   },
+   "lot": {
+    "x": 203,
+    "z": 74,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b07",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 716281,
+   "floors": 11,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "deepslate",
+    "accent": "brown",
+    "roof": "mast",
+    "floors": 11
+   },
+   "lot": {
+    "x": 131,
+    "z": 110,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b08",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 142101,
+   "floors": 11,
+   "variant": {
+    "base": "office",
+    "glass": "navy",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "antenna_cluster",
+    "floors": 11
+   },
+   "lot": {
+    "x": 167,
+    "z": 157,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b09",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 590642,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "navy",
+    "cladding": "sandstone",
+    "accent": "brown",
+    "roof": "antenna_cluster",
+    "floors": 10
+   },
+   "lot": {
+    "x": 4,
+    "z": 101,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "b10",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 800720,
+   "floors": 12,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "stone",
+    "roof": "antenna_cluster",
+    "floors": 12
+   },
+   "lot": {
+    "x": 4,
+    "z": 137,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "b11",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 883371,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "deepslate",
+    "accent": "grey",
+    "roof": "mast",
+    "floors": 10
+   },
+   "lot": {
+    "x": 4,
+    "z": 173,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b12",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 812705,
+   "floors": 12,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "grey",
+    "roof": "antenna_cluster",
+    "floors": 12
+   },
+   "lot": {
+    "x": 4,
+    "z": 209,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "b13",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 245331,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "deepslate",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 4,
+    "z": 245,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 9,
+   "needs": "short variant (kit minimum is 10)"
+  }
+ ],
+ "parks": [],
+ "plazas": [],
+ "water": [
+  {
+   "name": "Harbour (sea wall at x = 300)",
+   "x": 300,
+   "z": 23,
+   "w": 20,
+   "d": 297
+  }
+ ],
+ "counts": {
+  "office": 11,
+  "apartments": 2
+ },
+ "style": {
+  "mood": "The big city of the series (New York): canyons of skyscrapers, crowds at rush hour, piers and ferries, the Casteliacone queue, the Royal Unova.",
+  "architecture": "Modern high-rise. Glass and stone towers at the height cap on every lot, deep street canyons, a dark narrow alley, low pier sheds, a round plaza. Art-deco stone bases on some towers.",
+  "heights": "Battle Company and Game Freak 80; towers 55-80; pier sheds 8-12.",
+  "palette": {
+   "main": [
+    {
+     "role": "towers",
+     "colour": "grey stone and concrete",
+     "blocks": [
+      "light_gray_concrete",
+      "polished_andesite",
+      "stone_bricks"
+     ]
+    },
+    {
+     "role": "second tone",
+     "colour": "warm buff (older towers)",
+     "blocks": [
+      "smooth_sandstone",
+      "cut_sandstone"
+     ]
+    },
+    {
+     "role": "glass",
+     "colour": "blue-grey curtain wall",
+     "blocks": [
+      "light_blue_stained_glass",
+      "light_gray_stained_glass"
+     ]
+    },
+    {
+     "role": "streets",
+     "colour": "dark asphalt and grey slabs",
+     "blocks": [
+      "gray_concrete",
+      "smooth_stone",
+      "polished_deepslate"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "Castelia Street signs and taxis",
+     "colour": "yellow",
+     "blocks": [
+      "yellow_concrete"
+     ]
+    },
+    {
+     "role": "PC and shops",
+     "colour": "red-orange",
+     "blocks": [
+      "red_concrete",
+      "orange_terracotta"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "asphalt roads, grey slab sidewalks, wooden decking on the piers",
+   "greenery": "Mode Street trees, the plaza ring of trees, otherwise little",
+   "edges": "wharf road with railings round the whole waterfront; five piers",
+   "lighting": "tall black street lamps, lit tower windows (sea lanterns behind glass)",
+   "furniture": "vending machines in the plaza, dumpsters on Narrow Street, mooring posts and gangways on the piers",
+   "signage": "pier names on gate arches at each pier, Casteliacone sign"
+  },
+  "signature": [
+   "five piers with gate arches and the Royal Unova",
+   "Central Plaza fountain",
+   "Narrow Street alley",
+   "Casteliacone stand",
+   "Skyarrow Bridge gate"
+  ],
+  "kit": {
+   "scheme": "cool",
+   "office": {
+    "glass": [
+     "blue",
+     "smoke",
+     "navy"
+    ],
+    "cladding": [
+     "grey",
+     "sandstone",
+     "deepslate"
+    ],
+    "accent": [
+     "grey",
+     "cyan",
+     "brown"
+    ],
+    "roofs": [
+     "default",
+     "helipad",
+     "mast",
+     "antenna_cluster"
+    ]
+   },
+   "galactic": {
+    "glass": [
+     "smoke"
+    ],
+    "cladding": [
+     "grey",
+     "black"
+    ],
+    "accent": [
+     "sky"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "smoke"
+    ],
+    "cladding": [
+     "grey",
+     "brick"
+    ],
+    "accent": [
+     "grey",
+     "stone"
+    ],
+    "roofs": [
+     "water_tank",
+     "antenna_cluster"
+    ]
+   }
+  },
+  "missing": [
+   "corner-lot office with two street faces",
+   "pier, gate arch and wharf railing pieces",
+   "Royal Unova ship",
+   "Castelia Gym",
+   "towers above 80 if the cap is lifted (Battle Company is 55F in the game)"
+  ]
+ },
+ "rotated": "90 degrees anticlockwise (game south = Cobble Regions east). In the game the streets fan out; here they run parallel E-W.",
+ "recommended_footprint": "Keep 4 x 4 but make atlas column 82 open sea and let the piers reach 40-60 blocks past the edge."
+}

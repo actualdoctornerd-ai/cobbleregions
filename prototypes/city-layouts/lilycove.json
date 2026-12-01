@@ -1,0 +1,867 @@
+{
+ "city": "Lilycove",
+ "region": "Hoenn",
+ "game_version": "Omega Ruby/Alpha Sapphire (labelled guide map), Emerald for the terraces",
+ "character": "Seaside resort on terraces: an upper terrace with the Museum and the big Department Store, a middle terrace with the Pokemon Center, a lower one with the Contest Hall and Motel, a beach and rocky cove to the east. Mid-rise, white and sea-blue.",
+ "city_seed": 105,
+ "footprint": {
+  "atlas_region": "hoenn",
+  "tile_rows": [
+   39,
+   42
+  ],
+  "tile_cols": [
+   87,
+   90
+  ],
+  "tiles": [
+   [
+    39,
+    87
+   ],
+   [
+    39,
+    88
+   ],
+   [
+    39,
+    89
+   ],
+   [
+    40,
+    87
+   ],
+   [
+    40,
+    88
+   ],
+   [
+    40,
+    89
+   ],
+   [
+    41,
+    87
+   ],
+   [
+    41,
+    88
+   ],
+   [
+    41,
+    89
+   ],
+   [
+    41,
+    90
+   ],
+   [
+    42,
+    87
+   ],
+   [
+    42,
+    88
+   ],
+   [
+    42,
+    89
+   ],
+   [
+    42,
+    90
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 39, col 87)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Terrace Road",
+   "kind": "street",
+   "x": 10,
+   "z": 60,
+   "w": 220,
+   "d": 11
+  },
+  {
+   "name": "Centre Lane",
+   "kind": "street",
+   "x": 130,
+   "z": 71,
+   "w": 11,
+   "d": 101
+  },
+  {
+   "name": "Lilycove Road",
+   "kind": "avenue",
+   "x": 0,
+   "z": 172,
+   "w": 300,
+   "d": 15
+  },
+  {
+   "name": "Harbour Lane",
+   "kind": "street",
+   "x": 230,
+   "z": 187,
+   "w": 11,
+   "d": 60
+  },
+  {
+   "name": "Cliff Lane",
+   "kind": "lane",
+   "x": 10,
+   "z": 250,
+   "w": 230,
+   "d": 7
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 121",
+   "side": "W",
+   "from": 172,
+   "to": 187,
+   "atlas_tile": [
+    41,
+    86
+   ]
+  },
+  {
+   "route": "Route 124 (sea)",
+   "side": "E",
+   "from": 200,
+   "to": 210,
+   "atlas_tile": [
+    40,
+    91
+   ],
+   "notes": "From the harbour pier; Team Aqua/Magma hideout cave lies in the east cove."
+  }
+ ],
+ "blocks": [
+  {
+   "x": 10,
+   "z": 0,
+   "w": 230,
+   "d": 60,
+   "front": "south",
+   "fill": "auto",
+   "name": "Upper terrace"
+  },
+  {
+   "x": 10,
+   "z": 71,
+   "w": 120,
+   "d": 101,
+   "front": "south",
+   "fill": "auto",
+   "name": "Middle terrace west"
+  },
+  {
+   "x": 141,
+   "z": 71,
+   "w": 39,
+   "d": 101,
+   "front": "south",
+   "fill": "auto",
+   "name": "Middle terrace east"
+  },
+  {
+   "x": 10,
+   "z": 187,
+   "w": 220,
+   "d": 63,
+   "front": "north",
+   "fill": "auto",
+   "name": "Lower terrace"
+  },
+  {
+   "x": 241,
+   "z": 187,
+   "w": 69,
+   "d": 60,
+   "front": "west",
+   "fill": "auto",
+   "name": "Harbour"
+  },
+  {
+   "x": 10,
+   "z": 257,
+   "w": 300,
+   "d": 53,
+   "front": "north",
+   "fill": "auto",
+   "name": "South cliff houses"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Lilycove Museum",
+   "game_building": "Lilycove Museum",
+   "structure": "custom",
+   "kind": "building",
+   "x": 16,
+   "z": 10,
+   "w": 44,
+   "d": 40,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S2",
+   "name": "Lilycove Department Store",
+   "game_building": "Lilycove Department Store (largest in Hoenn)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 70,
+   "z": 4,
+   "w": 48,
+   "d": 52,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 56,
+   "notes": "Kit E (department_store) in white / sea-blue, with the rooftop square."
+  },
+  {
+   "id": "S3",
+   "name": "Move Deleter's house",
+   "game_building": "Move Deleter's house",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 130,
+   "z": 24,
+   "w": 22,
+   "d": 22,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S4",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 90,
+   "z": 140,
+   "w": 22,
+   "d": 23,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S5",
+   "name": "Trainer Fan Club",
+   "game_building": "Pokemon Trainer Fan Club (RSE) / Contest Spectacular Fan Club (ORAS)",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 146,
+   "z": 140,
+   "w": 26,
+   "d": 24,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S6",
+   "name": "Contest Hall",
+   "game_building": "Contest Hall",
+   "structure": "custom",
+   "kind": "building",
+   "x": 80,
+   "z": 192,
+   "w": 52,
+   "d": 40,
+   "rotation": 0,
+   "faces": "north",
+   "height_hint": 24
+  },
+  {
+   "id": "S7",
+   "name": "Cove Lily Motel",
+   "game_building": "Cove Lily Motel",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 150,
+   "z": 192,
+   "w": 36,
+   "d": 30,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S8",
+   "name": "Harbour terminal",
+   "game_building": "Lilycove Harbor (S.S. Tidal)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 250,
+   "z": 190,
+   "w": 56,
+   "d": 40,
+   "rotation": 270,
+   "faces": "west"
+  },
+  {
+   "id": "S9",
+   "name": "Ferry pier",
+   "game_building": "Harbor pier",
+   "structure": "custom",
+   "kind": "pier",
+   "x": 306,
+   "z": 200,
+   "w": 50,
+   "d": 10,
+   "rotation": 90,
+   "faces": "east",
+   "offsite": true
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 84363,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "blue",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 161,
+    "z": 24,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b02",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 652546,
+   "floors": 9,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 9
+   },
+   "lot": {
+    "x": 197,
+    "z": 24,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b03",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 406462,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "quartz",
+    "accent": "blue",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 16,
+    "z": 136,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b04",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 848145,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 52,
+    "z": 136,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b05",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 946099,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "blue",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 12,
+    "z": 187,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b06",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 700119,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 192,
+    "z": 187,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b07",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 184543,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 16,
+    "z": 257,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b08",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 473811,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 52,
+    "z": 257,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b09",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 845750,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "quartz",
+    "accent": "blue",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 88,
+    "z": 257,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b10",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 381025,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "blue",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 124,
+    "z": 257,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b11",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 42960,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 160,
+    "z": 257,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b12",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 688479,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "blue",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 196,
+    "z": 257,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b13",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 907629,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 232,
+    "z": 257,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b14",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 874649,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 268,
+    "z": 257,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "village house from the town pool"
+  }
+ ],
+ "parks": [
+  {
+   "name": "Lilycove Beach",
+   "kind": "beach",
+   "x": 180,
+   "z": 80,
+   "w": 60,
+   "d": 92
+  }
+ ],
+ "plazas": [],
+ "water": [
+  {
+   "name": "Sea (north-east cove)",
+   "x": 240,
+   "z": 0,
+   "w": 80,
+   "d": 160
+  }
+ ],
+ "counts": {
+  "lowrise": 9,
+  "apartments": 5
+ },
+ "style": {
+  "mood": "Elegant seaside resort at the end of the land: art museum, the biggest store in Hoenn, the Contest Hall, a beach, the open sea. Bright, airy, leisurely.",
+  "architecture": "Modern-classical. White stucco terraces with blue roofs stepping down a hill; a tall white Department Store with a rooftop square; a colonnaded Museum; a showy Contest Hall. 2-9 storeys.",
+  "heights": "Department Store 56; Museum 20; Contest Hall 24; houses 10-16; flats 25-35.",
+  "palette": {
+   "main": [
+    {
+     "role": "walls",
+     "colour": "white stucco",
+     "blocks": [
+      "white_concrete_powder",
+      "calcite",
+      "smooth_quartz"
+     ]
+    },
+    {
+     "role": "roofs",
+     "colour": "sea blue",
+     "blocks": [
+      "blue_terracotta",
+      "light_blue_terracotta",
+      "warped_slab"
+     ]
+    },
+    {
+     "role": "terrace walls",
+     "colour": "pale stone",
+     "blocks": [
+      "smooth_sandstone",
+      "sandstone_wall",
+      "end_stone_bricks"
+     ]
+    },
+    {
+     "role": "paving",
+     "colour": "light grey",
+     "blocks": [
+      "polished_diorite",
+      "smooth_stone"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "awnings and Contest Hall",
+     "colour": "coral and gold",
+     "blocks": [
+      "orange_terracotta",
+      "gold_block"
+     ]
+    },
+    {
+     "role": "windows",
+     "colour": "aqua",
+     "blocks": [
+      "light_blue_stained_glass"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "pale diorite terraces with stairs between levels",
+   "greenery": "hedges, palms, flower boxes on terraces; beach grass on the dunes",
+   "edges": "sea cliffs, a sandy beach and rock pools in the east cove, harbour quays",
+   "lighting": "white lamp posts, sea lanterns set in terrace walls",
+   "furniture": "benches facing the sea, sun umbrellas on the beach",
+   "signage": "blue and white shop signs; Contest Hall banner"
+  },
+  "signature": [
+   "Department Store on the upper terrace",
+   "Museum colonnade",
+   "Contest Hall",
+   "beach and the Team Aqua/Magma cove",
+   "harbour"
+  ],
+  "kit": {
+   "scheme": "cool",
+   "apartments": {
+    "glass": [
+     "blue",
+     "clear"
+    ],
+    "cladding": [
+     "white",
+     "quartz"
+    ],
+    "accent": [
+     "blue",
+     "cyan"
+    ],
+    "roofs": [
+     "roof_garden",
+     "default"
+    ]
+   },
+   "dept": {
+    "glass": [
+     "blue"
+    ],
+    "cladding": [
+     "quartz"
+    ],
+    "accent": [
+     "blue",
+     "teal"
+    ],
+    "roofs": [
+     "roof_garden"
+    ]
+   }
+  },
+  "missing": [
+   "terrace / retaining-wall street piece",
+   "blue-roof house set",
+   "Museum",
+   "Contest Hall",
+   "harbour terminal"
+  ]
+ },
+ "recommended_footprint": "Fine as is. In the game the harbour is south-west and the sea south; the atlas puts the sea north and east, so the harbour sits on the atlas port tile (41, 90) in the south-east."
+}

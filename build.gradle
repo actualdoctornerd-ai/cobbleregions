@@ -1,0 +1,97 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Optional: drop jars from your modpack into libs-test/ to test compatibility (e.g. C2ME, Lithium).
+    fileTree('libs-test').matching { include '*.jar' }.each { modLocalRuntime files(it) }
+}
+
+// The built-in map: the Pokemon regions in regions/atlas, packed into the jar at build time (cobbleregions_defaults/) with an
+// index of their names, so the default never goes stale. A config/cobbleregions/ folder with a cobbleregions.json still wins.
+def atlasDir = file('regions/atlas')
+def atlasIndexDir = layout.buildDirectory.dir('generated/atlasIndex')
+tasks.register('atlasIndex') {
+    def src = atlasDir
+    def out = atlasIndexDir
+    inputs.dir(src)
+    outputs.dir(out)
+    doLast {
+        def names = src.listFiles().findAll { it.isFile() && (it.name == 'cobbleregions.json' || it.name.endsWith('.txt') || it.name.endsWith('.places.json')) }*.name.sort()
+        if (!names.contains('cobbleregions.json')) throw new GradleException("regions/atlas has no cobbleregions.json: run tools/convert_atlas.py first")
+        def f = out.get().file('cobbleregions_defaults/index.txt').asFile
+        f.parentFile.mkdirs()
+        f.text = names.join('\n') + '\n'
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+    from(atlasDir) {   // atlas files only (no conversion report or preview PNGs)
+        include 'cobbleregions.json', '*.txt', '*.places.json'
+        into 'cobbleregions_defaults'
+    }
+    from(tasks.named('atlasIndex'))
+    from(rootProject.file('CREDITS.md'))   // credits and third-party licences ship inside the jar
+    from(rootProject.file('LICENSE')) { rename { 'LICENSE_cobbleregions' } }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+loom {
+    runs {
+        // Headless test: generates a preview map of a fresh world, then exits.
+        previewServer {
+            server()
+            name = 'Preview Server'
+            runDir = 'run-preview'
+            vmArg '-Xmx2G'  // keep test runs light
+            vmArg '-Dcobbleregions.previewOnStart=1536'
+            vmArg '-Dcobbleregions.exitAfterPreview=true'
+            vmArg '-Dcobbleregions.generateForced=true'
+            vmArg '-Dcobbleregions.oceanStats=' + (project.findProperty('cobbleregionsOceanStats') ?: 'false')
+            vmArg '-Dcobbleregions.testCommands=' + (project.findProperty('cobbleregionsTestCommands') ?: '')
+            vmArg '-Dcobbleregions.testCommandsFile=' + (project.findProperty('cobbleregionsTestCommandsFile') ?: '')
+        }
+    }
+}
+
+// Parse a Cobble Regions config folder (e.g. the converted atlas) with Cobble Regions' own parsers, without a world.
+// ./gradlew validateRegions -Pdir=regions/atlas
+tasks.register('validateRegions', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.cobbleregions.ValidateRegions'
+    args = [project.findProperty('dir') ?: 'regions/atlas']
+    maxHeapSize = '512m'
+    systemProperty 'cobbleregions.junctions', project.findProperty('junctions') ?: '' // -Pjunctions=<dir>: route junction audit CSVs
+    systemProperty 'cobbleregions.roadMaps', project.findProperty('roadMaps') ?: '' // -ProadMaps=<dir>: top-down route sketches
+    systemProperty 'cobbleregions.straightness', project.findProperty('straightness') ?: 'false' // -Pstraightness=true: longest straight stretch per route
+}
+
+// Copy the latest prototype city builds (and the suburb kit pieces) into the mod's resources and write their
+// placement metadata: ./gradlew packageCities  (or -Pcities=saffron,celadon for some). Needs Python 3.
+tasks.register('packageCities', Exec) {
+    workingDir = projectDir
+    def only = (project.findProperty('cities') ?: '').toString().split(',').findAll { it }
+    commandLine(['python', 'tools/package_cities.py'] + only)
+}
+
+// src/test only holds the ValidateRegions tool, not unit tests.
+tasks.named('test') { failOnNoDiscoveredTests = false }

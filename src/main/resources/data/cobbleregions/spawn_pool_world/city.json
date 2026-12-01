@@ -1,0 +1,1766 @@
+{
+  "enabled": true,
+  "neededInstalledMods": [],
+  "neededUninstalledMods": [],
+  "spawns": [
+    {
+      "id": "cobbleregions-city-rattata",
+      "pokemon": "rattata",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "1-25",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-raticate",
+      "pokemon": "raticate",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "20-41",
+      "weight": 0.8,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-pidgey",
+      "pokemon": "pidgey",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "1-25",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-pidgeotto",
+      "pokemon": "pidgeotto",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "18-35",
+      "weight": 0.8,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-pidgeot",
+      "pokemon": "pidgeot",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "36-48",
+      "weight": 0.12,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-pidove",
+      "pokemon": "pidove",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "1-26",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-tranquill",
+      "pokemon": "tranquill",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "21-36",
+      "weight": 0.8,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-unfezant",
+      "pokemon": "unfezant",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "32-49",
+      "weight": 0.12,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-meowth",
+      "pokemon": "meowth",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "4-29",
+      "weight": 9,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-persian",
+      "pokemon": "persian",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "28-44",
+      "weight": 0.9,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-purrloin",
+      "pokemon": "purrloin",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "3-28",
+      "weight": 8,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-liepard",
+      "pokemon": "liepard",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "20-45",
+      "weight": 0.8,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-lillipup",
+      "pokemon": "lillipup",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "3-28",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-herdier",
+      "pokemon": "herdier",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "16-37",
+      "weight": 0.6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-stoutland",
+      "pokemon": "stoutland",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "32-50",
+      "weight": 0.09,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-zigzagoon",
+      "pokemon": "zigzagoon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "1-24",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-linoone",
+      "pokemon": "linoone",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "20-42",
+      "weight": 0.6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-skwovet",
+      "pokemon": "skwovet",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "3-23",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-greedent",
+      "pokemon": "greedent",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "24-46",
+      "weight": 0.5,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-trubbish",
+      "pokemon": "trubbish",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-33",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-garbodor",
+      "pokemon": "garbodor",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "36-47",
+      "weight": 0.6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-grimer",
+      "pokemon": "grimer",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-33",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-muk",
+      "pokemon": "muk",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "38-50",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-magnemite",
+      "pokemon": "magnemite",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-33",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-magneton",
+      "pokemon": "magneton",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "30-47",
+      "weight": 0.5,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-magnezone",
+      "pokemon": "magnezone",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "42-58",
+      "weight": 0.075,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-voltorb",
+      "pokemon": "voltorb",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-33",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-electrode",
+      "pokemon": "electrode",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "30-49",
+      "weight": 0.3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-koffing",
+      "pokemon": "koffing",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "9-34",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-weezing",
+      "pokemon": "weezing",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "35-49",
+      "weight": 0.3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-minccino",
+      "pokemon": "minccino",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "5-30",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-cinccino",
+      "pokemon": "cinccino",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "25-47",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-yamper",
+      "pokemon": "yamper",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "2-27",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-boltund",
+      "pokemon": "boltund",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "25-49",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-fletchling",
+      "pokemon": "fletchling",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "3-16",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-fletchinder",
+      "pokemon": "fletchinder",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "17-34",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-talonflame",
+      "pokemon": "talonflame",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "35-50",
+      "weight": 0.06,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-bunnelby",
+      "pokemon": "bunnelby",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "1-19",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-diggersby",
+      "pokemon": "diggersby",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "20-42",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-patrat",
+      "pokemon": "patrat",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "1-26",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-watchog",
+      "pokemon": "watchog",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "20-42",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-espurr",
+      "pokemon": "espurr",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "11-36",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-meowstic",
+      "pokemon": "meowstic",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "25-47",
+      "weight": 0.3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-timburr",
+      "pokemon": "timburr",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "6-31",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-gurdurr",
+      "pokemon": "gurdurr",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "25-41",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-conkeldurr",
+      "pokemon": "conkeldurr",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "36-51",
+      "weight": 0.06,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-drowzee",
+      "pokemon": "drowzee",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "8-33",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-hypno",
+      "pokemon": "hypno",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "26-48",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-munna",
+      "pokemon": "munna",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "4-29",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-musharna",
+      "pokemon": "musharna",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "24-49",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-tandemaus",
+      "pokemon": "tandemaus",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "6-31",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-maushold",
+      "pokemon": "maushold",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "25-47",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-fidough",
+      "pokemon": "fidough",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "6-31",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-dachsbun",
+      "pokemon": "dachsbun",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "26-48",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-squawkabilly",
+      "pokemon": "squawkabilly",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "level": "17-42",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-empty-common",
+      "type": "empty",
+      "spawnablePositionType": "grounded",
+      "bucket": "common",
+      "weight": 56.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ]
+      }
+    },
+    {
+      "id": "cobbleregions-city-ralts",
+      "pokemon": "ralts",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "1-20",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-kirlia",
+      "pokemon": "kirlia",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-29",
+      "weight": 0.6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-gardevoir",
+      "pokemon": "gardevoir",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "30-52",
+      "weight": 0.09,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-gallade",
+      "pokemon": "gallade",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "30-52",
+      "weight": 0.09,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-indeedee",
+      "pokemon": "indeedee",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "35-57",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-furfrou",
+      "pokemon": "furfrou",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "22-47",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-audino",
+      "pokemon": "audino",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "19-47",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-skitty",
+      "pokemon": "skitty",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "1-35",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-delcatty",
+      "pokemon": "delcatty",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "15-55",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-glameow",
+      "pokemon": "glameow",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "6-31",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-purugly",
+      "pokemon": "purugly",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "38-45",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-eevee",
+      "pokemon": "eevee",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "5-33",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-growlithe",
+      "pokemon": "growlithe",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "10-35",
+      "weight": 5,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-arcanine",
+      "pokemon": "arcanine",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "30-56",
+      "weight": 0.5,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-snubbull",
+      "pokemon": "snubbull",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "5-30",
+      "weight": 4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-granbull",
+      "pokemon": "granbull",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "23-45",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-pichu",
+      "pokemon": "pichu",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "1-21",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-pikachu",
+      "pokemon": "pikachu",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "16-32",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-raichu",
+      "pokemon": "raichu",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "27-49",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-abra",
+      "pokemon": "abra",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "6-31",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-kadabra",
+      "pokemon": "kadabra",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "16-40",
+      "weight": 0.3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-alakazam",
+      "pokemon": "alakazam",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "35-50",
+      "weight": 0.045,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-electrike",
+      "pokemon": "electrike",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "5-30",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-manectric",
+      "pokemon": "manectric",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "26-48",
+      "weight": 0.3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-klefki",
+      "pokemon": "klefki",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "22-47",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-mimejr",
+      "pokemon": "mimejr",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "6-31",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-mrmime",
+      "pokemon": "mrmime",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "26-46",
+      "weight": 0.4,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-litleo",
+      "pokemon": "litleo",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "1-35",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-pyroar",
+      "pokemon": "pyroar",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "37-65",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-pancham",
+      "pokemon": "pancham",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "5-31",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-pangoro",
+      "pokemon": "pangoro",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "32-58",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-flabebe",
+      "pokemon": "flabebe",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "5-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-floette",
+      "pokemon": "floette",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "19-37",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-florges",
+      "pokemon": "florges",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "32-55",
+      "weight": 0.03,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "day"
+      }
+    },
+    {
+      "id": "cobbleregions-city-dedenne",
+      "pokemon": "dedenne",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "18-43",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-shuppet",
+      "pokemon": "shuppet",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "5-30",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-banette",
+      "pokemon": "banette",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "37-46",
+      "weight": 0.3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-drifloon",
+      "pokemon": "drifloon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "10-35",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-drifblim",
+      "pokemon": "drifblim",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "28-50",
+      "weight": 0.3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-varoom",
+      "pokemon": "varoom",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "5-38",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-revavroom",
+      "pokemon": "revavroom",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "40-55",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-toxel",
+      "pokemon": "toxel",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "1-29",
+      "weight": 1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-toxtricity",
+      "pokemon": "toxtricity",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "30-50",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-empty-uncommon",
+      "type": "empty",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "weight": 34.35,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ]
+      }
+    },
+    {
+      "id": "cobbleregions-city-happiny",
+      "pokemon": "happiny",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "1-22",
+      "weight": 6,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-chansey",
+      "pokemon": "chansey",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "17-45",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-blissey",
+      "pokemon": "blissey",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "40-54",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-porygon",
+      "pokemon": "porygon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "20",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-porygon2",
+      "pokemon": "porygon2",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "35-52",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-porygonz",
+      "pokemon": "porygonz",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "35",
+      "weight": 0.03,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-smeargle",
+      "pokemon": "smeargle",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "level": "1-25",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-empty-rare",
+      "type": "empty",
+      "spawnablePositionType": "grounded",
+      "bucket": "rare",
+      "weight": 5.76,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ]
+      }
+    },
+    {
+      "id": "cobbleregions-city-rotom",
+      "pokemon": "rotom",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "20-75",
+      "weight": 3,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-beldum",
+      "pokemon": "beldum",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "5-30",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-metang",
+      "pokemon": "metang",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "20-44",
+      "weight": 0.2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-metagross",
+      "pokemon": "metagross",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "45-65",
+      "weight": 0.03,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-mimikyu",
+      "pokemon": "mimikyu",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "level": "23-48",
+      "weight": 2,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true,
+        "timeRange": "night"
+      }
+    },
+    {
+      "id": "cobbleregions-city-empty-ultra-rare",
+      "type": "empty",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "weight": 3.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ]
+      }
+    },
+    {
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      },
+      "id": "cobbleregions-city-ditto",
+      "pokemon": "ditto",
+      "level": "15-45",
+      "weight": 2
+    },
+    {
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "ultra-rare",
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      },
+      "id": "cobbleregions-city-kecleon",
+      "pokemon": "kecleon",
+      "level": "15-45",
+      "weight": 2
+    }
+  ]
+}

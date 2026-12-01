@@ -1,0 +1,50 @@
+package dev.cobbleregions.mixin;
+
+import dev.cobbleregions.world.Places;
+import dev.cobbleregions.world.CobbleRegionsState;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.chunk.CarvingMask;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * Keeps ravines and caves (carvers run after the terrain is shaped and painted) from cutting through a route:
+ * before the carvers run, the blocks of the road corridor near its surface are marked as already carved in the
+ * chunk's carving mask, and carvers skip marked blocks. Cave routes (tunnels) are left alone.
+ */
+@Mixin(NoiseBasedChunkGenerator.class)
+public abstract class RoadCarverMixin {
+
+    private static final double CORRIDOR = 3;   // blocks beyond the road edge
+    private static final int BELOW = 10, ABOVE = 6;
+
+    @Inject(method = "applyCarvers", at = @At("HEAD"))
+    private void cobbleregions$protectRoads(WorldGenRegion region, long seed, RandomState randomState, BiomeManager biomes, StructureManager structures,
+                                       ChunkAccess chunk, GenerationStep.Carving step, CallbackInfo ci) {
+        CobbleRegionsState s = CobbleRegionsState.get();
+        if (s == null || s.places.isEmpty() || !(chunk instanceof ProtoChunk proto) || !CobbleRegionsState.isOverworld(this)) return;
+        ChunkPos cp = chunk.getPos();
+        CarvingMask mask = null;
+        int minY = chunk.getMinBuildHeight(), maxY = chunk.getMaxBuildHeight() - 1;
+        for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
+            int x = cp.getMinBlockX() + lx, z = cp.getMinBlockZ() + lz;
+            Places.Column c = s.column(x, z);
+            if (c.road() == null || c.roadEdge() > CORRIDOR) continue;
+            if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 2) continue;
+            int grade = c.onBridge() ? (int) c.deck() : Places.surfaceY(c.flatH());
+            int y0 = Math.max(minY, grade - (c.onBridge() ? 1 : BELOW)), y1 = Math.min(maxY, grade + ABOVE);
+            if (mask == null) mask = proto.getOrCreateCarvingMask(step);
+            for (int y = y0; y <= y1; y++) mask.set(x, y, z);
+        }
+    }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbleregions",
+  "version": "${version}",
+  "name": "Cobble Regions",
+  "description": "Play in the Pokémon regions: an ocean world with Kanto + Johto, Hoenn and Sinnoh, their routes, towns and cities, generated from a region map. Works on plain Fabric; Terralith improves the terrain, Cobblemon adds Pokémon, and COBBLEVERSE adds gyms, leagues and story buildings (COBBLEVERSE Compatible). Unofficial fan project, not affiliated with Nintendo, Creatures Inc., GAME FREAK inc. or The Pokémon Company.",
+  "authors": ["Doctor Nerd"],
+  "contact": {
+    "homepage": "",
+    "sources": "",
+    "issues": ""
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.cobbleregions.CobbleRegions"]
+  },
+  "mixins": ["cobbleregions.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "terralith": "*",
+    "cobblemon": "*",
+    "cobblemon_cities_structures": "*",
+    "rctmod": "*",
+    "ctov": "*",
+    "repurposed_structures": "*",
+    "legendarymonuments": "*",
+    "mega_showdown": "*",
+    "handcrafted": "*",
+    "cobblefurnies": "*",
+    "vanillabackport": "*",
+    "cobbledollars": "*",
+    "waystones": "*",
+    "mr_tidal_towns": "*"
+  }
+}

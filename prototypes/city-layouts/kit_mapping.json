@@ -1,0 +1,4589 @@
+{
+ "about": "Kit design + variant for every lot flagged `needs` in the city layouts. Each entry was built and checked to fit its lot and the 80-block cap. Variant(**variant) in gen_skyscrapers.py rebuilds it exactly.",
+ "cities": {
+  "castelia": {
+   "scheme": "cool",
+   "palette": "city:castelia",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 23943,
+      "scheme": "cool",
+      "palette": "city:castelia",
+      "dw": -4,
+      "dd": -4,
+      "floors": 8,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "quartz",
+      "accent": "cyan",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "light_gray_concrete",
+       "wall2": "cut_sandstone",
+       "glass": "light_gray_stained_glass",
+       "paving": "smooth_stone",
+       "accent": "orange_terracotta",
+       "trim": "stone_bricks",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 24,
+      "z": 14,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      25,
+      50,
+      27
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b02",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 9,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 9,
+     "variant": {
+      "base": "office",
+      "seed": 378773,
+      "scheme": "cool",
+      "palette": "city:castelia",
+      "dw": 1,
+      "dd": 1,
+      "floors": 9,
+      "roof": "mast",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "stone_bricks",
+       "wall2": "cut_sandstone",
+       "glass": "light_gray_stained_glass",
+       "paving": "gray_concrete",
+       "trim": "stone_bricks",
+       "awning": "red_wool"
+      }
+     },
+     "lot": {
+      "x": 24,
+      "z": 50,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      30,
+      62,
+      32
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b11",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 883371,
+      "scheme": "cool",
+      "palette": "city:castelia",
+      "dw": 0,
+      "dd": -2,
+      "floors": 8,
+      "roof": "antenna_cluster",
+      "glass": "blue",
+      "cladding": "grey",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "polished_andesite",
+       "wall2": "smooth_sandstone",
+       "glass": "light_blue_stained_glass",
+       "paving": "polished_deepslate",
+       "trim": "stone_bricks",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 4,
+      "z": 173,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      29,
+      50,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b13",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 9,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 9,
+     "variant": {
+      "base": "office",
+      "seed": 245331,
+      "scheme": "cool",
+      "palette": "city:castelia",
+      "dw": 4,
+      "dd": 1,
+      "floors": 9,
+      "roof": "mast",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "polished_andesite",
+       "wall2": "smooth_sandstone",
+       "glass": "light_gray_stained_glass",
+       "paving": "smooth_stone",
+       "trim": "stone_bricks",
+       "awning": "red_wool"
+      }
+     },
+     "lot": {
+      "x": 4,
+      "z": 245,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      33,
+      62,
+      32
+     ],
+     "fits_lot": true
+    }
+   ],
+   "waterfront_filler": "promenade_lot (kit_promenade_lot) for wharf / quay lots"
+  },
+  "celadon": {
+   "scheme": "cool",
+   "palette": "city:celadon",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 886017,
+      "scheme": "cool",
+      "palette": "city:celadon",
+      "dw": 0,
+      "dd": 4,
+      "floors": 8,
+      "roof": "antenna_cluster",
+      "glass": "blue",
+      "cladding": "grey",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "roof": "cyan_terracotta",
+       "trim": "birch_planks",
+       "paving": "polished_diorite",
+       "wall2": "calcite",
+       "awning": "magenta_wool"
+      }
+     },
+     "lot": {
+      "x": 162,
+      "z": 56,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      29,
+      45,
+      35
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "cafe",
+     "template": "kit_cafe",
+     "floors": 2,
+     "variant": {
+      "base": "cafe",
+      "seed": 556995,
+      "scheme": "cool",
+      "palette": "city:celadon",
+      "dw": 4,
+      "dd": 4,
+      "floors": 2,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "grey",
+      "accent": "red",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "light_gray_concrete",
+       "roof": "oxidized_cut_copper",
+       "trim": "smooth_quartz",
+       "paving": "smooth_stone",
+       "accent": "magenta_concrete",
+       "wall2": "smooth_stone",
+       "awning": "magenta_wool"
+      }
+     },
+     "lot": {
+      "x": 243,
+      "z": 117,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      32,
+      14,
+      27
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b05",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 527895,
+      "scheme": "cool",
+      "palette": "city:celadon",
+      "dw": -4,
+      "dd": 0,
+      "floors": 5,
+      "roof": "roof_garden",
+      "glass": "clear",
+      "cladding": "quartz",
+      "accent": "terracotta",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "roof": "warped_planks",
+       "trim": "white_terracotta",
+       "paving": "polished_diorite",
+       "accent": "magenta_concrete",
+       "wall2": "calcite",
+       "awning": "magenta_wool"
+      }
+     },
+     "lot": {
+      "x": 243,
+      "z": 153,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      25,
+      26,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b06",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 305863,
+      "scheme": "cool",
+      "palette": "city:celadon",
+      "dw": -1,
+      "dd": -1,
+      "floors": 2,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "grey",
+      "accent": "red",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "light_gray_concrete",
+       "roof": "cyan_terracotta",
+       "trim": "white_terracotta",
+       "paving": "polished_diorite",
+       "accent": "magenta_concrete",
+       "wall2": "smooth_stone",
+       "awning": "magenta_wool"
+      }
+     },
+     "lot": {
+      "x": 153,
+      "z": 211,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      16,
+      22
+     ],
+     "fits_lot": true
+    }
+   ],
+   "waterfront_filler": "promenade_lot (kit_promenade_lot) for wharf / quay lots"
+  },
+  "goldenrod": {
+   "scheme": "warm",
+   "palette": "city:goldenrod",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 483974,
+      "scheme": "warm",
+      "palette": "city:goldenrod",
+      "dw": 1,
+      "dd": 3,
+      "floors": 8,
+      "roof": "antenna_cluster",
+      "glass": "clear",
+      "cladding": "brick",
+      "accent": "brown",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "polished_andesite",
+       "wall2": "cut_sandstone",
+       "roof": "gray_terracotta",
+       "paving": "packed_mud",
+       "accent": "orange_terracotta",
+       "trim": "stone_bricks",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 130,
+      "z": 57,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      30,
+      50,
+      34
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b10",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "cafe",
+     "template": "kit_cafe",
+     "floors": 2,
+     "variant": {
+      "base": "cafe",
+      "seed": 741013,
+      "scheme": "warm",
+      "palette": "city:goldenrod",
+      "dw": -2,
+      "dd": 3,
+      "floors": 2,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "brick",
+      "accent": "red",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "polished_andesite",
+       "wall2": "cut_sandstone",
+       "roof": "polished_deepslate",
+       "paving": "mud_bricks",
+       "accent": "orange_terracotta",
+       "trim": "stone_bricks",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 261,
+      "z": 170,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      27,
+      13,
+      26
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b11",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 3,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 3,
+     "variant": {
+      "base": "shopflat",
+      "seed": 264032,
+      "scheme": "warm",
+      "palette": "city:goldenrod",
+      "dw": -3,
+      "dd": 0,
+      "floors": 3,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "timber",
+      "accent": "gold",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "stone_bricks",
+       "wall2": "smooth_sandstone",
+       "roof": "polished_deepslate",
+       "paving": "bricks",
+       "accent": "orange_terracotta",
+       "trim": "stone_bricks",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 261,
+      "z": 206,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      27,
+      17,
+      29
+     ],
+     "fits_lot": true
+    }
+   ],
+   "waterfront_filler": "promenade_lot (kit_promenade_lot) for wharf / quay lots"
+  },
+  "hearthome": {
+   "scheme": "warm",
+   "palette": "city:hearthome",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "cafe",
+     "template": "kit_cafe",
+     "floors": 3,
+     "variant": {
+      "base": "cafe",
+      "seed": 959975,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": 3,
+      "dd": -1,
+      "floors": 3,
+      "roof": "roof_garden",
+      "glass": "clear",
+      "cladding": "sandstone",
+      "accent": "gold",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "bricks",
+       "trim": "spruce_planks",
+       "roof": "deepslate_tiles",
+       "paving": "packed_mud",
+       "accent": "light_gray_concrete",
+       "wall2": "terracotta",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 86,
+      "z": 88,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      31,
+      18,
+      24
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b02",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 158690,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": -4,
+      "dd": -4,
+      "floors": 4,
+      "roof": "water_tank",
+      "glass": "clear",
+      "cladding": "sandstone",
+      "accent": "terracotta",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "mud_bricks",
+       "trim": "spruce_planks",
+       "roof": "deepslate_tiles",
+       "paving": "smooth_sandstone",
+       "accent": "light_gray_concrete",
+       "wall2": "terracotta",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 198,
+      "z": 88,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      25,
+      26,
+      25
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b03",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 277306,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": 0,
+      "dd": 2,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "brick",
+      "accent": "red",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "bricks",
+       "trim": "spruce_planks",
+       "roof": "deepslate_tiles",
+       "paving": "packed_mud",
+       "accent": "light_gray_concrete",
+       "wall2": "mud_bricks",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 57,
+      "z": 139,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      29,
+      22,
+      31
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "cafe",
+     "template": "kit_cafe",
+     "floors": 2,
+     "variant": {
+      "base": "cafe",
+      "seed": 177350,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": -1,
+      "dd": -4,
+      "floors": 2,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "timber",
+      "accent": "brown",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "mud_bricks",
+       "trim": "spruce_planks",
+       "roof": "deepslate_tiles",
+       "paving": "packed_mud",
+       "accent": "light_gray_concrete",
+       "wall2": "terracotta",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 57,
+      "z": 179,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      28,
+      14,
+      23
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b05",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 373533,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": 4,
+      "dd": -3,
+      "floors": 5,
+      "roof": "water_tank",
+      "glass": "smoke",
+      "cladding": "sandstone",
+      "accent": "red",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "mud_bricks",
+       "trim": "spruce_planks",
+       "roof": "dark_oak_planks",
+       "paving": "packed_mud",
+       "accent": "light_gray_concrete",
+       "wall2": "mud_bricks",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 124,
+      "z": 179,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      33,
+      30,
+      26
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b06",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 3,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 3,
+     "variant": {
+      "base": "apartments",
+      "seed": 966280,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": 1,
+      "dd": 3,
+      "floors": 3,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "sandstone",
+      "accent": "terracotta",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "mud_bricks",
+       "trim": "spruce_planks",
+       "roof": "brown_terracotta",
+       "paving": "smooth_sandstone",
+       "accent": "light_gray_concrete",
+       "wall2": "terracotta",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 160,
+      "z": 179,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      30,
+      22,
+      32
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b07",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 3,
+     "variant": {
+      "base": "townhouses",
+      "seed": 57953,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": -4,
+      "dd": 2,
+      "floors": 3,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "timber",
+      "accent": "gold",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "terracotta",
+       "trim": "spruce_planks",
+       "roof": "dark_oak_planks",
+       "paving": "smooth_sandstone",
+       "accent": "light_gray_concrete",
+       "wall2": "terracotta",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 14,
+      "z": 226,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      27,
+      21,
+      24
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b08",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 3,
+     "variant": {
+      "base": "shopflat",
+      "seed": 447087,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": 2,
+      "dd": -1,
+      "floors": 3,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "timber",
+      "accent": "green",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "mud_bricks",
+       "trim": "spruce_planks",
+       "roof": "dark_oak_planks",
+       "paving": "packed_mud",
+       "accent": "light_gray_concrete",
+       "wall2": "mud_bricks",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 50,
+      "z": 226,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      32,
+      18,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b09",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 281879,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": -1,
+      "dd": 1,
+      "floors": 5,
+      "roof": "roof_garden",
+      "glass": "clear",
+      "cladding": "cream",
+      "accent": "red",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "terracotta",
+       "trim": "spruce_planks",
+       "roof": "brown_terracotta",
+       "paving": "packed_mud",
+       "accent": "light_gray_concrete",
+       "wall2": "terracotta",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 234,
+      "z": 226,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      26,
+      30
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b10",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 462398,
+      "scheme": "warm",
+      "palette": "city:hearthome",
+      "dw": -3,
+      "dd": 0,
+      "floors": 2,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "cream",
+      "accent": "green",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "mud_bricks",
+       "trim": "spruce_planks",
+       "roof": "deepslate_tiles",
+       "paving": "smooth_sandstone",
+       "accent": "light_gray_concrete",
+       "wall2": "terracotta",
+       "awning": "light_gray_wool"
+      }
+     },
+     "lot": {
+      "x": 270,
+      "z": 226,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      27,
+      17,
+      23
+     ],
+     "fits_lot": true
+    }
+   ]
+  },
+  "jubilife": {
+   "scheme": "cool",
+   "palette": "city:jubilife",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 9,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 9,
+     "variant": {
+      "base": "office",
+      "seed": 373046,
+      "scheme": "cool",
+      "palette": "city:jubilife",
+      "dw": 3,
+      "dd": 2,
+      "floors": 9,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "grey",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "polished_andesite",
+       "wall2": "cyan_terracotta",
+       "trim": "smooth_quartz",
+       "paving": "polished_andesite",
+       "glass": "light_blue_stained_glass",
+       "accent": "orange_terracotta",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 86,
+      "z": 64,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      32,
+      55,
+      33
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 7,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 7,
+     "variant": {
+      "base": "office",
+      "seed": 845945,
+      "scheme": "cool",
+      "palette": "city:jubilife",
+      "dw": 0,
+      "dd": 0,
+      "floors": 7,
+      "roof": "helipad",
+      "glass": "smoke",
+      "cladding": "grey",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "light_gray_concrete",
+       "wall2": "polished_deepslate",
+       "trim": "smooth_quartz",
+       "paving": "stone_bricks",
+       "glass": "light_blue_stained_glass",
+       "accent": "orange_terracotta",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 14,
+      "z": 271,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      29,
+      40,
+      31
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b06",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 9,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 9,
+     "variant": {
+      "base": "office",
+      "seed": 204014,
+      "scheme": "cool",
+      "palette": "city:jubilife",
+      "dw": -3,
+      "dd": 0,
+      "floors": 9,
+      "roof": "mast",
+      "glass": "blue",
+      "cladding": "quartz",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_stone",
+       "wall2": "polished_deepslate",
+       "trim": "smooth_quartz",
+       "paving": "polished_andesite",
+       "glass": "light_blue_stained_glass",
+       "accent": "orange_terracotta",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 74,
+      "z": 211,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      26,
+      62,
+      31
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b14",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 9,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 9,
+     "variant": {
+      "base": "office",
+      "seed": 945889,
+      "scheme": "cool",
+      "palette": "city:jubilife",
+      "dw": -2,
+      "dd": 4,
+      "floors": 9,
+      "roof": "antenna_cluster",
+      "glass": "blue",
+      "cladding": "quartz",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_stone",
+       "wall2": "gray_concrete",
+       "trim": "white_concrete",
+       "paving": "stone_bricks",
+       "glass": "light_blue_stained_glass",
+       "accent": "orange_terracotta",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 146,
+      "z": 260,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      27,
+      53,
+      35
+     ],
+     "fits_lot": true
+    }
+   ]
+  },
+  "lilycove": {
+   "scheme": "cool",
+   "palette": "city:lilycove",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "cafe",
+     "template": "kit_cafe",
+     "floors": 2,
+     "variant": {
+      "base": "cafe",
+      "seed": 84363,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": 4,
+      "dd": 0,
+      "floors": 2,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "cream",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "roof": "warped_planks",
+       "wall2": "smooth_sandstone",
+       "paving": "smooth_stone",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 161,
+      "z": 24,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      32,
+      13,
+      25
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b03",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 3,
+     "variant": {
+      "base": "shopflat",
+      "seed": 406462,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": 3,
+      "dd": 1,
+      "floors": 3,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "white",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "roof": "light_blue_terracotta",
+       "wall2": "end_stone_bricks",
+       "paving": "polished_diorite",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 16,
+      "z": 136,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      33,
+      17,
+      30
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 848145,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": -2,
+      "dd": -1,
+      "floors": 2,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "teal",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "roof": "warped_planks",
+       "wall2": "end_stone_bricks",
+       "paving": "polished_diorite",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 52,
+      "z": 136,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      29,
+      16,
+      22
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b05",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 946099,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": 2,
+      "dd": -2,
+      "floors": 4,
+      "roof": "antenna_cluster",
+      "glass": "smoke",
+      "cladding": "grey",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "roof": "light_blue_terracotta",
+       "wall2": "end_stone_bricks",
+       "paving": "polished_diorite",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 12,
+      "z": 187,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      26,
+      27,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b06",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 2,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 2,
+     "variant": {
+      "base": "shopflat",
+      "seed": 700119,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": 2,
+      "dd": 3,
+      "floors": 2,
+      "roof": "antenna_cluster",
+      "glass": "clear",
+      "cladding": "stone",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "roof": "blue_terracotta",
+       "wall2": "end_stone_bricks",
+       "paving": "smooth_stone",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 192,
+      "z": 187,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      32,
+      15,
+      32
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b08",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "civic",
+     "template": "kit_civic",
+     "floors": 3,
+     "variant": {
+      "base": "civic",
+      "seed": 473811,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": -4,
+      "dd": 3,
+      "floors": 3,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "cream",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "roof": "warped_planks",
+       "wall2": "end_stone_bricks",
+       "paving": "smooth_stone",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 52,
+      "z": 257,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      26,
+      21,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b09",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 3,
+     "variant": {
+      "base": "shopflat",
+      "seed": 845750,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": 4,
+      "dd": -4,
+      "floors": 3,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "stone",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "roof": "light_blue_terracotta",
+       "wall2": "smooth_sandstone",
+       "paving": "polished_diorite",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 88,
+      "z": 257,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      34,
+      18,
+      25
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b10",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 381025,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": -2,
+      "dd": -3,
+      "floors": 5,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "terracotta",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "roof": "warped_planks",
+       "wall2": "smooth_sandstone",
+       "paving": "polished_diorite",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 124,
+      "z": 257,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      27,
+      26,
+      26
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b11",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 42960,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": -2,
+      "dd": 3,
+      "floors": 2,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "grey",
+      "accent": "red",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "roof": "blue_terracotta",
+       "wall2": "end_stone_bricks",
+       "paving": "polished_diorite",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 160,
+      "z": 257,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      31,
+      17,
+      24
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b12",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 688479,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": 2,
+      "dd": 3,
+      "floors": 2,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "teal",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "roof": "blue_terracotta",
+       "wall2": "end_stone_bricks",
+       "paving": "polished_diorite",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 196,
+      "z": 257,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      34,
+      17,
+      24
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b14",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 4,
+     "design": "hotel",
+     "template": "kit_hotel",
+     "floors": 4,
+     "variant": {
+      "base": "hotel",
+      "seed": 874649,
+      "scheme": "cool",
+      "palette": "city:lilycove",
+      "dw": 0,
+      "dd": -4,
+      "floors": 4,
+      "roof": "helipad",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "red",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "roof": "blue_terracotta",
+       "wall2": "smooth_sandstone",
+       "paving": "polished_diorite",
+       "accent": "orange_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 268,
+      "z": 257,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      26,
+      21,
+      24
+     ],
+     "fits_lot": true
+    }
+   ],
+   "waterfront_filler": "promenade_lot (kit_promenade_lot) for wharf / quay lots"
+  },
+  "mauville": {
+   "scheme": "neutral",
+   "palette": "city:mauville",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 7,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 7,
+     "variant": {
+      "base": "office",
+      "seed": 288354,
+      "scheme": "neutral",
+      "palette": "city:mauville",
+      "dw": 3,
+      "dd": -1,
+      "floors": 7,
+      "roof": "mast",
+      "glass": "blue",
+      "cladding": "quartz",
+      "accent": "terracotta",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "wall2": "light_gray_concrete",
+       "trim": "cut_copper",
+       "glass": "glass",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 192,
+      "z": 58,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      32,
+      52,
+      30
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b03",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 41577,
+      "scheme": "neutral",
+      "palette": "city:mauville",
+      "dw": 2,
+      "dd": 2,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "wall2": "light_gray_concrete",
+       "trim": "brown_terracotta",
+       "accent": "yellow_concrete",
+       "glass": "glass",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 192,
+      "z": 130,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      31,
+      22,
+      31
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 3,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 3,
+     "variant": {
+      "base": "apartments",
+      "seed": 474775,
+      "scheme": "neutral",
+      "palette": "city:mauville",
+      "dw": 4,
+      "dd": -4,
+      "floors": 3,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "sandstone",
+      "accent": "brown",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "quartz_pillar",
+       "wall2": "polished_diorite",
+       "trim": "cut_copper",
+       "accent": "yellow_concrete",
+       "glass": "glass",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 2,
+      "z": 191,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      33,
+      22,
+      25
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b05",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 3,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 3,
+     "variant": {
+      "base": "small_office",
+      "seed": 149464,
+      "scheme": "neutral",
+      "palette": "city:mauville",
+      "dw": 2,
+      "dd": -3,
+      "floors": 3,
+      "roof": "helipad",
+      "glass": "blue",
+      "cladding": "cream",
+      "accent": "teal",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "wall2": "polished_diorite",
+       "trim": "cut_copper",
+       "accent": "yellow_concrete",
+       "glass": "glass",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 38,
+      "z": 191,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      26,
+      17,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b06",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 235193,
+      "scheme": "neutral",
+      "palette": "city:mauville",
+      "dw": -1,
+      "dd": -2,
+      "floors": 5,
+      "roof": "water_tank",
+      "glass": "smoke",
+      "cladding": "quartz",
+      "accent": "red",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "quartz_pillar",
+       "wall2": "polished_diorite",
+       "trim": "cut_copper",
+       "accent": "yellow_concrete",
+       "glass": "glass",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 74,
+      "z": 191,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      30,
+      27
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b07",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 418413,
+      "scheme": "neutral",
+      "palette": "city:mauville",
+      "dw": 2,
+      "dd": -2,
+      "floors": 4,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "brick",
+      "accent": "green",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "wall2": "polished_diorite",
+       "trim": "cut_copper",
+       "accent": "yellow_concrete",
+       "glass": "glass",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 129,
+      "z": 191,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      26,
+      21,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b08",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 523263,
+      "scheme": "neutral",
+      "palette": "city:mauville",
+      "dw": 4,
+      "dd": 4,
+      "floors": 4,
+      "roof": "antenna_cluster",
+      "glass": "blue",
+      "cladding": "grey",
+      "accent": "red",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "wall2": "light_gray_concrete",
+       "trim": "cut_copper",
+       "accent": "yellow_concrete",
+       "glass": "glass",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 165,
+      "z": 191,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      24,
+      32
+     ],
+     "fits_lot": true
+    }
+   ]
+  },
+  "nimbasa": {
+   "scheme": "neutral",
+   "palette": "city:nimbasa",
+   "lots": [
+    {
+     "id": "b03",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 5,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 5,
+     "variant": {
+      "base": "office",
+      "seed": 505689,
+      "scheme": "neutral",
+      "palette": "city:nimbasa",
+      "dw": 4,
+      "dd": 1,
+      "floors": 5,
+      "roof": "mast",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "brown",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "birch_planks",
+       "paving": "cut_sandstone",
+       "wall2": "light_gray_concrete",
+       "trim": "birch_planks"
+      }
+     },
+     "lot": {
+      "x": 4,
+      "z": 181,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      33,
+      42,
+      32
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 680056,
+      "scheme": "neutral",
+      "palette": "city:nimbasa",
+      "dw": 4,
+      "dd": -2,
+      "floors": 5,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "sandstone",
+      "accent": "brown",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "birch_planks",
+       "paving": "smooth_sandstone",
+       "wall2": "light_gray_concrete",
+       "trim": "birch_planks"
+      }
+     },
+     "lot": {
+      "x": 4,
+      "z": 217,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      33,
+      26,
+      27
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b05",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 6,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 6,
+     "variant": {
+      "base": "office",
+      "seed": 351339,
+      "scheme": "neutral",
+      "palette": "city:nimbasa",
+      "dw": 0,
+      "dd": -3,
+      "floors": 6,
+      "roof": "antenna_cluster",
+      "glass": "clear",
+      "cladding": "white",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "birch_planks",
+       "paving": "smooth_sandstone",
+       "wall2": "light_gray_concrete",
+       "trim": "birch_planks"
+      }
+     },
+     "lot": {
+      "x": 4,
+      "z": 253,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 90,
+     "faces": "east",
+     "size": [
+      29,
+      41,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b07",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 6,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 6,
+     "variant": {
+      "base": "office",
+      "seed": 966629,
+      "scheme": "neutral",
+      "palette": "city:nimbasa",
+      "dw": 0,
+      "dd": 4,
+      "floors": 6,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "sandstone",
+      "accent": "terracotta",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_sandstone",
+       "paving": "smooth_sandstone",
+       "wall2": "light_gray_concrete",
+       "trim": "cut_sandstone"
+      }
+     },
+     "lot": {
+      "x": 99,
+      "z": 251,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      29,
+      36,
+      35
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b08",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 432676,
+      "scheme": "neutral",
+      "palette": "city:nimbasa",
+      "dw": -2,
+      "dd": -4,
+      "floors": 5,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "red",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "birch_planks",
+       "paving": "birch_planks",
+       "wall2": "polished_andesite",
+       "trim": "cut_sandstone"
+      }
+     },
+     "lot": {
+      "x": 135,
+      "z": 251,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      27,
+      30,
+      25
+     ],
+     "fits_lot": true
+    }
+   ],
+   "waterfront_filler": "promenade_lot (kit_promenade_lot) for wharf / quay lots"
+  },
+  "opelucid": {
+   "scheme": "cool",
+   "palette": "city:opelucid",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 3,
+     "variant": {
+      "base": "shopflat",
+      "seed": 479506,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 2,
+      "dd": 4,
+      "floors": 3,
+      "roof": "water_tank",
+      "glass": "clear",
+      "cladding": "cream",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "light_blue_stained_glass",
+       "paving": "light_gray_concrete",
+       "accent": "prismarine_bricks",
+       "wall2": "smooth_quartz",
+       "trim": "calcite"
+      }
+     },
+     "lot": {
+      "x": 12,
+      "z": 8,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      32,
+      22,
+      33
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b02",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 344321,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -4,
+      "dd": 2,
+      "floors": 5,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "white",
+      "accent": "terracotta",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "glass",
+       "paving": "polished_andesite",
+       "accent": "prismarine_bricks",
+       "wall2": "calcite",
+       "trim": "smooth_quartz"
+      }
+     },
+     "lot": {
+      "x": 120,
+      "z": 8,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      25,
+      30,
+      31
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b03",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 5,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 5,
+     "variant": {
+      "base": "small_office",
+      "seed": 345207,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 2,
+      "dd": 1,
+      "floors": 5,
+      "roof": "antenna_cluster",
+      "glass": "blue",
+      "cladding": "grey",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "light_blue_stained_glass",
+       "paving": "polished_andesite",
+       "accent": "orange_terracotta",
+       "wall2": "calcite",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 156,
+      "z": 8,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      26,
+      31,
+      30
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 576796,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -1,
+      "dd": 1,
+      "floors": 4,
+      "roof": "helipad",
+      "glass": "clear",
+      "cladding": "cream",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "white_concrete",
+       "glass": "light_blue_stained_glass",
+       "paving": "light_gray_concrete",
+       "accent": "cyan_concrete",
+       "wall2": "calcite",
+       "trim": "calcite",
+       "awning": "cyan_wool"
+      }
+     },
+     "lot": {
+      "x": 245,
+      "z": 16,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      23,
+      21,
+      30
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b05",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 5,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 5,
+     "variant": {
+      "base": "office",
+      "seed": 198245,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 2,
+      "dd": 0,
+      "floors": 5,
+      "roof": "antenna_cluster",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "glass",
+       "paving": "smooth_stone",
+       "accent": "prismarine_bricks",
+       "wall2": "calcite",
+       "trim": "smooth_quartz"
+      }
+     },
+     "lot": {
+      "x": 245,
+      "z": 52,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      31,
+      34,
+      31
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b06",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 295127,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -1,
+      "dd": 4,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "grey",
+      "accent": "stone",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "glass",
+       "paving": "light_gray_concrete",
+       "accent": "prismarine_bricks",
+       "wall2": "smooth_quartz",
+       "trim": "calcite"
+      }
+     },
+     "lot": {
+      "x": 245,
+      "z": 88,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 270,
+     "faces": "west",
+     "size": [
+      28,
+      22,
+      33
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b07",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 607375,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -1,
+      "dd": 2,
+      "floors": 8,
+      "roof": "helipad",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "light_blue_stained_glass",
+       "paving": "polished_andesite",
+       "accent": "prismarine_bricks",
+       "wall2": "smooth_quartz",
+       "trim": "smooth_quartz"
+      }
+     },
+     "lot": {
+      "x": 11,
+      "z": 55,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      45,
+      33
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b09",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 5,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 5,
+     "variant": {
+      "base": "small_office",
+      "seed": 115599,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 0,
+      "dd": 0,
+      "floors": 5,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "grey",
+      "accent": "red",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "white_concrete",
+       "glass": "light_blue_stained_glass",
+       "paving": "light_gray_concrete",
+       "accent": "cyan_concrete",
+       "wall2": "smooth_quartz",
+       "trim": "smooth_quartz",
+       "awning": "cyan_wool"
+      }
+     },
+     "lot": {
+      "x": 83,
+      "z": 55,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      24,
+      26,
+      30
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b10",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 6,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 6,
+     "variant": {
+      "base": "office",
+      "seed": 433798,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -1,
+      "dd": 3,
+      "floors": 6,
+      "roof": "mast",
+      "glass": "smoke",
+      "cladding": "white",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "white_concrete",
+       "glass": "glass",
+       "paving": "light_gray_concrete",
+       "wall2": "calcite",
+       "trim": "smooth_quartz",
+       "awning": "cyan_wool"
+      }
+     },
+     "lot": {
+      "x": 10,
+      "z": 155,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      47,
+      34
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b11",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 870914,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -2,
+      "dd": 0,
+      "floors": 2,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "glass",
+       "paving": "smooth_stone",
+       "accent": "orange_terracotta",
+       "wall2": "smooth_quartz",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 46,
+      "z": 155,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      17,
+      23
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b12",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 597177,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 4,
+      "dd": -1,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "stone",
+      "accent": "teal",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "white_concrete",
+       "glass": "glass",
+       "paving": "light_gray_concrete",
+       "accent": "cyan_concrete",
+       "wall2": "smooth_quartz",
+       "trim": "calcite",
+       "awning": "cyan_wool"
+      }
+     },
+     "lot": {
+      "x": 82,
+      "z": 155,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      22,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b13",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 3,
+     "variant": {
+      "base": "shopflat",
+      "seed": 966306,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 1,
+      "dd": 0,
+      "floors": 3,
+      "roof": "antenna_cluster",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "teal",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "glass",
+       "paving": "smooth_stone",
+       "accent": "cyan_concrete",
+       "wall2": "smooth_quartz",
+       "trim": "calcite",
+       "awning": "cyan_wool"
+      }
+     },
+     "lot": {
+      "x": 118,
+      "z": 155,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      31,
+      19,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b15",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 481283,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -1,
+      "dd": -4,
+      "floors": 4,
+      "roof": "helipad",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "light_blue_stained_glass",
+       "paving": "smooth_stone",
+       "accent": "orange_terracotta",
+       "wall2": "calcite",
+       "trim": "calcite",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 46,
+      "z": 204,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      23,
+      21,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b17",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 153617,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -1,
+      "dd": -1,
+      "floors": 2,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "cream",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "light_blue_stained_glass",
+       "paving": "light_gray_concrete",
+       "accent": "orange_terracotta",
+       "wall2": "calcite",
+       "trim": "calcite",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 118,
+      "z": 204,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      33,
+      16,
+      22
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b18",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 81875,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 2,
+      "dd": -4,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "cream",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "glass",
+       "paving": "light_gray_concrete",
+       "accent": "orange_terracotta",
+       "wall2": "calcite",
+       "trim": "calcite",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 166,
+      "z": 155,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      26,
+      22,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b19",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 486649,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -2,
+      "dd": -2,
+      "floors": 5,
+      "roof": "antenna_cluster",
+      "glass": "smoke",
+      "cladding": "grey",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "light_blue_stained_glass",
+       "paving": "polished_andesite",
+       "accent": "orange_terracotta",
+       "wall2": "smooth_quartz",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 202,
+      "z": 155,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      27,
+      30,
+      27
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b20",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 7,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 7,
+     "variant": {
+      "base": "office",
+      "seed": 78019,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 0,
+      "dd": -1,
+      "floors": 7,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "white",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "white_concrete",
+       "glass": "light_blue_stained_glass",
+       "paving": "smooth_stone",
+       "accent": "orange_terracotta",
+       "wall2": "smooth_quartz",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 238,
+      "z": 155,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      29,
+      45,
+      30
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b22",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 6,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 6,
+     "variant": {
+      "base": "office",
+      "seed": 727367,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 3,
+      "dd": -4,
+      "floors": 6,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "white",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "glass",
+       "paving": "polished_andesite",
+       "accent": "orange_terracotta",
+       "wall2": "calcite",
+       "trim": "calcite",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 166,
+      "z": 204,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      32,
+      36,
+      27
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b23",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 411638,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -3,
+      "dd": -1,
+      "floors": 8,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "white_concrete",
+       "glass": "light_blue_stained_glass",
+       "paving": "light_gray_concrete",
+       "accent": "orange_terracotta",
+       "wall2": "smooth_quartz",
+       "trim": "calcite",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 202,
+      "z": 204,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      26,
+      46,
+      30
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b24",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 83872,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 3,
+      "dd": -3,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "terracotta",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "glass",
+       "paving": "smooth_stone",
+       "accent": "cyan_concrete",
+       "wall2": "smooth_quartz",
+       "trim": "smooth_quartz",
+       "awning": "cyan_wool"
+      }
+     },
+     "lot": {
+      "x": 238,
+      "z": 204,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      32,
+      22,
+      26
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b25",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 605744,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -4,
+      "dd": -2,
+      "floors": 4,
+      "roof": "antenna_cluster",
+      "glass": "smoke",
+      "cladding": "stone",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "glass",
+       "paving": "polished_andesite",
+       "accent": "orange_terracotta",
+       "wall2": "calcite",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 274,
+      "z": 204,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      20,
+      25,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b26",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 308609,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -2,
+      "dd": 2,
+      "floors": 4,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "stone",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "glass",
+       "paving": "smooth_stone",
+       "accent": "cyan_concrete",
+       "wall2": "calcite",
+       "trim": "calcite",
+       "awning": "cyan_wool"
+      }
+     },
+     "lot": {
+      "x": 16,
+      "z": 251,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      22,
+      21,
+      31
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b28",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 584797,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 0,
+      "dd": -4,
+      "floors": 2,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "stone",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "light_blue_stained_glass",
+       "paving": "smooth_stone",
+       "accent": "orange_terracotta",
+       "wall2": "calcite",
+       "trim": "calcite",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 88,
+      "z": 251,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      34,
+      16,
+      22
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b30",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 6,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 6,
+     "variant": {
+      "base": "office",
+      "seed": 440077,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 4,
+      "dd": -2,
+      "floors": 6,
+      "roof": "antenna_cluster",
+      "glass": "blue",
+      "cladding": "quartz",
+      "accent": "cyan",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "glass",
+       "paving": "smooth_stone",
+       "accent": "prismarine_bricks",
+       "wall2": "calcite",
+       "trim": "calcite"
+      }
+     },
+     "lot": {
+      "x": 160,
+      "z": 251,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      33,
+      37,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b32",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 7,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 7,
+     "variant": {
+      "base": "office",
+      "seed": 910640,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": 3,
+      "dd": 3,
+      "floors": 7,
+      "roof": "mast",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_quartz",
+       "glass": "glass",
+       "paving": "light_gray_concrete",
+       "accent": "orange_terracotta",
+       "wall2": "smooth_quartz",
+       "trim": "smooth_quartz",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 232,
+      "z": 251,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      32,
+      52,
+      34
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b33",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 489509,
+      "scheme": "cool",
+      "palette": "city:opelucid",
+      "dw": -2,
+      "dd": -4,
+      "floors": 4,
+      "roof": "helipad",
+      "glass": "blue",
+      "cladding": "grey",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "calcite",
+       "glass": "glass",
+       "paving": "polished_andesite",
+       "accent": "orange_terracotta",
+       "wall2": "calcite",
+       "trim": "calcite",
+       "awning": "orange_wool"
+      }
+     },
+     "lot": {
+      "x": 268,
+      "z": 251,
+      "w": 36,
+      "d": 36,
+      "block": 6
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      22,
+      21,
+      28
+     ],
+     "fits_lot": true
+    }
+   ]
+  },
+  "rustboro": {
+   "scheme": "warm",
+   "palette": "city:rustboro",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 3,
+     "variant": {
+      "base": "townhouses",
+      "seed": 644829,
+      "scheme": "warm",
+      "palette": "city:rustboro",
+      "dw": -3,
+      "dd": 3,
+      "floors": 3,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "brick",
+      "accent": "gold",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "stone_bricks",
+       "wall2": "light_gray_concrete",
+       "roof": "gray_terracotta",
+       "paving": "smooth_stone",
+       "accent": "yellow_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "cut_sandstone",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 129,
+      "z": 95,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      21,
+      24
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b02",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 225840,
+      "scheme": "warm",
+      "palette": "city:rustboro",
+      "dw": 0,
+      "dd": 4,
+      "floors": 2,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "cream",
+      "accent": "gold",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "stone_bricks",
+       "wall2": "polished_andesite",
+       "roof": "polished_deepslate",
+       "paving": "smooth_stone",
+       "accent": "yellow_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "stone_bricks",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 35,
+      "z": 176,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      33,
+      18,
+      25
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b03",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 6,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 6,
+     "variant": {
+      "base": "office",
+      "seed": 450084,
+      "scheme": "warm",
+      "palette": "city:rustboro",
+      "dw": -2,
+      "dd": -4,
+      "floors": 6,
+      "roof": "roof_garden",
+      "glass": "smoke",
+      "cladding": "brick",
+      "accent": "brown",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "cut_sandstone",
+       "wall2": "polished_andesite",
+       "roof": "gray_terracotta",
+       "paving": "cobblestone",
+       "accent": "yellow_terracotta",
+       "glass": "light_blue_stained_glass",
+       "trim": "stone_bricks",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 71,
+      "z": 176,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      27,
+      36,
+      27
+     ],
+     "fits_lot": true
+    }
+   ],
+   "waterfront_filler": "promenade_lot (kit_promenade_lot) for wharf / quay lots"
+  },
+  "saffron": {
+   "scheme": "warm",
+   "palette": "city:saffron",
+   "lots": [
+    {
+     "id": "b07",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 687424,
+      "scheme": "warm",
+      "palette": "city:saffron",
+      "dw": 1,
+      "dd": 4,
+      "floors": 8,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "quartz",
+      "accent": "brown",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "smooth_sandstone",
+       "trim": "brown_terracotta",
+       "roof": "green_terracotta",
+       "wall2": "smooth_stone",
+       "glass": "light_blue_stained_glass",
+       "awning": "purple_wool"
+      }
+     },
+     "lot": {
+      "x": 25,
+      "z": 176,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      30,
+      50,
+      35
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b14",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 9,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 9,
+     "variant": {
+      "base": "office",
+      "seed": 843753,
+      "scheme": "warm",
+      "palette": "city:saffron",
+      "dw": 2,
+      "dd": 2,
+      "floors": 9,
+      "roof": "helipad",
+      "glass": "clear",
+      "cladding": "sandstone",
+      "accent": "brown",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_sandstone",
+       "trim": "brown_terracotta",
+       "roof": "green_terracotta",
+       "wall2": "stone_bricks",
+       "glass": "light_blue_stained_glass",
+       "awning": "purple_wool"
+      }
+     },
+     "lot": {
+      "x": 124,
+      "z": 223,
+      "w": 36,
+      "d": 36,
+      "block": 7
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      31,
+      50,
+      33
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b16",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 828522,
+      "scheme": "warm",
+      "palette": "city:saffron",
+      "dw": -2,
+      "dd": 4,
+      "floors": 8,
+      "roof": "antenna_cluster",
+      "glass": "smoke",
+      "cladding": "sandstone",
+      "accent": "grey",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "cut_sandstone",
+       "trim": "brown_terracotta",
+       "roof": "green_terracotta",
+       "wall2": "polished_andesite",
+       "glass": "light_blue_stained_glass",
+       "awning": "purple_wool"
+      }
+     },
+     "lot": {
+      "x": 124,
+      "z": 259,
+      "w": 36,
+      "d": 36,
+      "block": 7
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      27,
+      49,
+      35
+     ],
+     "fits_lot": true
+    }
+   ]
+  },
+  "slateport": {
+   "scheme": "cool",
+   "palette": "city:slateport",
+   "lots": [
+    {
+     "id": "b02",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 4,
+     "design": "small_office",
+     "template": "kit_small_office",
+     "floors": 4,
+     "variant": {
+      "base": "small_office",
+      "seed": 621811,
+      "scheme": "cool",
+      "palette": "city:slateport",
+      "dw": -1,
+      "dd": -1,
+      "floors": 4,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "cream",
+      "accent": "blue",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "white_terracotta",
+       "roof": "deepslate_tiles",
+       "trim": "spruce_planks",
+       "paving": "stone_bricks",
+       "accent": "red_terracotta",
+       "awning": "light_blue_wool",
+       "wall2": "smooth_sandstone"
+      }
+     },
+     "lot": {
+      "x": 164,
+      "z": 6,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      23,
+      21,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b03",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 619902,
+      "scheme": "cool",
+      "palette": "city:slateport",
+      "dw": 3,
+      "dd": 3,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "clear",
+      "cladding": "white",
+      "accent": "stone",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_sandstone",
+       "roof": "cobbled_deepslate",
+       "trim": "spruce_planks",
+       "paving": "smooth_stone",
+       "accent": "red_concrete",
+       "awning": "orange_wool",
+       "wall2": "smooth_sandstone"
+      }
+     },
+     "lot": {
+      "x": 200,
+      "z": 6,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      32,
+      22,
+      32
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 510840,
+      "scheme": "cool",
+      "palette": "city:slateport",
+      "dw": -1,
+      "dd": -1,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "stone",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "white_terracotta",
+       "roof": "blue_terracotta",
+       "trim": "spruce_planks",
+       "paving": "smooth_stone",
+       "accent": "red_concrete",
+       "awning": "light_blue_wool",
+       "wall2": "birch_planks"
+      }
+     },
+     "lot": {
+      "x": 128,
+      "z": 121,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      28,
+      22,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b05",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 572019,
+      "scheme": "cool",
+      "palette": "city:slateport",
+      "dw": -2,
+      "dd": -2,
+      "floors": 4,
+      "roof": "roof_garden",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "stone",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "white_terracotta",
+       "roof": "blue_terracotta",
+       "trim": "spruce_planks",
+       "paving": "andesite",
+       "accent": "red_terracotta",
+       "awning": "orange_wool",
+       "wall2": "smooth_sandstone"
+      }
+     },
+     "lot": {
+      "x": 164,
+      "z": 121,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      27,
+      22,
+      27
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b06",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 2,
+     "variant": {
+      "base": "townhouses",
+      "seed": 184535,
+      "scheme": "cool",
+      "palette": "city:slateport",
+      "dw": 0,
+      "dd": 0,
+      "floors": 2,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "white",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "smooth_sandstone",
+       "roof": "deepslate_tiles",
+       "trim": "spruce_planks",
+       "paving": "stone_bricks",
+       "accent": "red_terracotta",
+       "awning": "light_blue_wool",
+       "wall2": "birch_planks"
+      }
+     },
+     "lot": {
+      "x": 200,
+      "z": 121,
+      "w": 36,
+      "d": 36,
+      "block": 5
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      34,
+      17,
+      23
+     ],
+     "fits_lot": true
+    }
+   ],
+   "waterfront_filler": "promenade_lot (kit_promenade_lot) for wharf / quay lots"
+  },
+  "veilstone": {
+   "scheme": "neutral",
+   "palette": "city:veilstone",
+   "lots": [
+    {
+     "id": "b01",
+     "layout_base": "office",
+     "needs": "short variant (kit minimum is 10)",
+     "wanted_floors": 8,
+     "design": "office",
+     "template": "castelia_glass_office",
+     "floors": 8,
+     "variant": {
+      "base": "office",
+      "seed": 739526,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": -2,
+      "dd": -3,
+      "floors": 8,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "blue",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "cobblestone",
+       "wall2": "gray_concrete",
+       "roof": "polished_deepslate",
+       "paving": "stone_bricks",
+       "accent": "red_nether_bricks",
+       "trim": "tuff"
+      }
+     },
+     "lot": {
+      "x": 128,
+      "z": 56,
+      "w": 36,
+      "d": 36,
+      "block": 0
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      27,
+      46,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b03",
+     "layout_base": "galactic",
+     "needs": "short variant (kit minimum is 7)",
+     "wanted_floors": 3,
+     "design": "galactic",
+     "template": "galactic_stepped_hq",
+     "floors": 3,
+     "variant": {
+      "base": "galactic",
+      "seed": 49595,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": -2,
+      "dd": -3,
+      "floors": 3,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "white",
+      "accent": "yellow",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "stone",
+       "wall2": "polished_tuff",
+       "roof": "deepslate_tiles",
+       "paving": "stone_bricks",
+       "trim": "andesite",
+       "awning": "red_wool"
+      }
+     },
+     "lot": {
+      "x": 61,
+      "z": 103,
+      "w": 36,
+      "d": 36,
+      "block": 1
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      33,
+      41,
+      34
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b04",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 4,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 4,
+     "variant": {
+      "base": "apartments",
+      "seed": 97103,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": -3,
+      "dd": 0,
+      "floors": 4,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "quartz",
+      "accent": "red",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "tuff",
+       "wall2": "gray_concrete",
+       "roof": "polished_deepslate",
+       "paving": "stone_bricks",
+       "accent": "red_terracotta",
+       "trim": "tuff",
+       "awning": "red_wool"
+      }
+     },
+     "lot": {
+      "x": 270,
+      "z": 103,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      26,
+      26,
+      29
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b05",
+     "layout_base": "galactic",
+     "needs": "short variant (kit minimum is 7)",
+     "wanted_floors": 5,
+     "design": "galactic",
+     "template": "galactic_stepped_hq",
+     "floors": 5,
+     "variant": {
+      "base": "galactic",
+      "seed": 49211,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": -3,
+      "dd": -2,
+      "floors": 5,
+      "roof": "default",
+      "glass": "clear",
+      "cladding": "grey",
+      "accent": "yellow",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "tuff",
+       "wall2": "light_gray_concrete",
+       "roof": "deepslate_tiles",
+       "paving": "smooth_stone",
+       "trim": "cobblestone",
+       "awning": "blue_wool"
+      }
+     },
+     "lot": {
+      "x": 198,
+      "z": 144,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      32,
+      53,
+      35
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b06",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 5,
+     "design": "apartments",
+     "template": "saffron_apartments",
+     "floors": 5,
+     "variant": {
+      "base": "apartments",
+      "seed": 8086,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": -3,
+      "dd": 3,
+      "floors": 5,
+      "roof": "antenna_cluster",
+      "glass": "blue",
+      "cladding": "quartz",
+      "accent": "stone",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "tuff",
+       "wall2": "light_gray_concrete",
+       "roof": "deepslate_tiles",
+       "paving": "stone_bricks",
+       "accent": "red_terracotta",
+       "trim": "andesite",
+       "awning": "red_wool"
+      }
+     },
+     "lot": {
+      "x": 234,
+      "z": 144,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      26,
+      28,
+      32
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b07",
+     "layout_base": "galactic",
+     "needs": "short variant (kit minimum is 7)",
+     "wanted_floors": 6,
+     "design": "galactic",
+     "template": "galactic_stepped_hq",
+     "floors": 6,
+     "variant": {
+      "base": "galactic",
+      "seed": 287523,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": 1,
+      "dd": -1,
+      "floors": 6,
+      "roof": "default",
+      "glass": "smoke",
+      "cladding": "navy",
+      "accent": "yellow",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "stone",
+       "wall2": "gray_concrete",
+       "roof": "deepslate_tiles",
+       "paving": "stone_bricks",
+       "trim": "tuff",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 270,
+      "z": 144,
+      "w": 36,
+      "d": 36,
+      "block": 2
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      36,
+      59,
+      36
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b08",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 2,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 2,
+     "variant": {
+      "base": "shopflat",
+      "seed": 481343,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": 3,
+      "dd": 4,
+      "floors": 2,
+      "roof": "antenna_cluster",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "cobblestone",
+       "wall2": "light_gray_concrete",
+       "roof": "deepslate_tiles",
+       "paving": "smooth_stone",
+       "accent": "red_nether_bricks",
+       "trim": "cobblestone"
+      }
+     },
+     "lot": {
+      "x": 25,
+      "z": 191,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 0,
+     "faces": "north",
+     "size": [
+      33,
+      18,
+      33
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b09",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 3,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 3,
+     "variant": {
+      "base": "shopflat",
+      "seed": 789444,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": 3,
+      "dd": -4,
+      "floors": 3,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "cream",
+      "accent": "red",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "tuff",
+       "wall2": "gray_concrete",
+       "roof": "polished_deepslate",
+       "paving": "stone_bricks",
+       "accent": "blue_concrete",
+       "trim": "andesite",
+       "awning": "blue_wool"
+      }
+     },
+     "lot": {
+      "x": 25,
+      "z": 244,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      33,
+      18,
+      25
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b10",
+     "layout_base": "apartments",
+     "needs": "short variant (kit minimum is 6)",
+     "wanted_floors": 3,
+     "design": "shopflat",
+     "template": "kit_shopflat",
+     "floors": 3,
+     "variant": {
+      "base": "shopflat",
+      "seed": 108172,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": 1,
+      "dd": 2,
+      "floors": 3,
+      "roof": "antenna_cluster",
+      "glass": "clear",
+      "cladding": "brick",
+      "accent": "gold",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "tuff",
+       "wall2": "gray_concrete",
+       "roof": "deepslate_tiles",
+       "paving": "stone_bricks",
+       "accent": "yellow_concrete",
+       "trim": "tuff",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 61,
+      "z": 244,
+      "w": 36,
+      "d": 36,
+      "block": 3
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      31,
+      22,
+      31
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b11",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "civic",
+     "template": "kit_civic",
+     "floors": 3,
+     "variant": {
+      "base": "civic",
+      "seed": 53687,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": 3,
+      "dd": 2,
+      "floors": 3,
+      "roof": "roof_garden",
+      "glass": "blue",
+      "cladding": "cream",
+      "accent": "grey",
+      "mirror": true,
+      "palette_blocks": {
+       "wall": "stone",
+       "wall2": "gray_concrete",
+       "roof": "polished_deepslate",
+       "paving": "stone_bricks",
+       "accent": "yellow_concrete",
+       "trim": "tuff",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 126,
+      "z": 244,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      33,
+      21,
+      28
+     ],
+     "fits_lot": true
+    },
+    {
+     "id": "b12",
+     "layout_base": "lowrise",
+     "needs": "village house from the town pool",
+     "wanted_floors": 3,
+     "design": "townhouses",
+     "template": "kit_townhouses",
+     "floors": 3,
+     "variant": {
+      "base": "townhouses",
+      "seed": 302564,
+      "scheme": "neutral",
+      "palette": "city:veilstone",
+      "dw": -1,
+      "dd": 0,
+      "floors": 3,
+      "roof": "default",
+      "glass": "blue",
+      "cladding": "white",
+      "accent": "green",
+      "mirror": false,
+      "palette_blocks": {
+       "wall": "cobblestone",
+       "wall2": "light_gray_concrete",
+       "roof": "deepslate_tiles",
+       "paving": "stone_bricks",
+       "accent": "yellow_concrete",
+       "trim": "andesite",
+       "awning": "yellow_wool"
+      }
+     },
+     "lot": {
+      "x": 162,
+      "z": 244,
+      "w": 36,
+      "d": 36,
+      "block": 4
+     },
+     "rotation": 180,
+     "faces": "south",
+     "size": [
+      34,
+      21,
+      23
+     ],
+     "fits_lot": true
+    }
+   ]
+  }
+ },
+ "summary": {
+  "needs_lots": 96,
+  "covered": 96,
+  "by_design": {
+   "office": 27,
+   "cafe": 5,
+   "apartments": 21,
+   "townhouses": 13,
+   "shopflat": 10,
+   "small_office": 14,
+   "civic": 2,
+   "hotel": 1,
+   "galactic": 3
+  }
+ }
+}

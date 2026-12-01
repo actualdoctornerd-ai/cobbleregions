@@ -1,0 +1,148 @@
+// Cobble Regions config. Comments (// and #) are allowed.
+// This folder (config/cobbleregions) is the TEMPLATE for new worlds. The first time a world starts,
+// it is copied to <world>/cobbleregions/ and that copy is what the world uses from then on.
+{
+  "enabled": true,
+
+  // Terralith generates the terrain. New worlds won't start without it; Cobble Regions switches it on
+  // (mod or datapack) and loads it after other datapacks so its terrain wins.
+  "requireTerralith": true,
+
+  "structures": {
+    "randomVillages": false,   // the only villages are the ones the maps place
+    // A LEGENDARY structure a map places doesn't also spawn at random. Only placed ids matching these
+    // patterns count; everything else (gyms, ruins, legendaries not on a map...) spawns normally.
+    "legendaryPatterns": ["*:legendary/*", "*:mythical/*", "legendarymonuments:*"]
+  },
+
+  "ocean": {
+    // Shallow water on a shelf around every landmass, deepening to open ocean farther out.
+    // Values are continentalness; the natural noise is squeezed into each band, so depth still varies.
+    // Vanilla: "ocean" (shallow) is -0.455..-0.19, "deep ocean" is -1.05..-0.455. Every temperature
+    // appears in both, so monuments (deep), ruins, shipwrecks and modded ocean structures all spawn.
+    "shallowMin": -0.42, "shallowMax": -0.20,  // near land. Keep max under -0.19 (above that is coast).
+    "min": -0.85, "max": -0.50,                // open ocean. Below about -0.91 (Terralith) or -1.05 (vanilla)
+                                               // you also get mushroom islands and Terralith's odd islands.
+    "shelfWidth": 256,   // blocks of shallow water out from the coast
+    "slopeWidth": 768,   // blocks over which it deepens to open ocean
+    // "continentalness": -0.6  would instead give one flat depth everywhere.
+
+    // Areas where Cobble Regions does nothing and the world generates as normal (blend = soft edge in blocks).
+    "exclusions": [
+      // { "shape": "rect", "minX": 4000, "minZ": -500, "maxX": 6000, "maxZ": 500, "blend": 128 },
+      // { "shape": "circle", "x": -5000, "z": 5000, "radius": 1500, "blend": 128 }
+    ]
+  },
+
+  "coast": {
+    "width": 128,                   // blocks over which land fades into ocean (wider = more beach)
+    "inlandDistance": 320,          // blocks from the coast to reach full inland height
+    "coastContinentalness": -0.12,  // land target right at the coast (low, beachy)
+    "inlandContinentalness": 0.45,  // land target deep inland (hills and mountains appear)
+    "variation": 0.2,               // how much of the natural continent noise stays on top (0 = flat targets)
+    "noiseScale": 160,              // coastline wobble: feature size in blocks
+    "noiseAmount": 48               // coastline wobble: how far (blocks) the coast is pushed around; 0 = straight cell edges
+  },
+
+  // Cobble Regions' own floating islands over the open ocean (works without Terralith).
+  "skyIslands": {
+    "enabled": true,
+
+  // Terralith generates the terrain. New worlds won't start without it; Cobble Regions switches it on
+  // (mod or datapack) and loads it after other datapacks so its terrain wins.
+  "requireTerralith": true,
+
+  "structures": {
+    "randomVillages": false,   // the only villages are the ones the maps place
+    // A LEGENDARY structure a map places doesn't also spawn at random. Only placed ids matching these
+    // patterns count; everything else (gyms, ruins, legendaries not on a map...) spawns normally.
+    "legendaryPatterns": ["*:legendary/*", "*:mythical/*", "legendarymonuments:*"]
+  },
+    "overLand": false,     // true: islands may also float over landmasses
+    "spacing": 448,        // one possible island per 448x448 blocks
+    "chance": 0.35,        // ...that actually spawns with this chance
+    "minRadius": 28, "maxRadius": 80,   // maxRadius at most 0.3 x spacing
+    "minY": 150, "maxY": 210,           // height of the island's base
+    "biomes": ["minecraft:meadow", "minecraft:cherry_grove", "minecraft:flower_forest", "minecraft:birch_forest"]
+  },
+
+  // Small natural islands scattered over the open ocean (terrain and biomes are natural).
+  "islets": {
+    "enabled": true,
+    "spacing": 1024,              // one possible islet per 1024x1024 blocks
+    "chance": 0.3,                // ...that actually appears with this chance
+    "minRadius": 20, "maxRadius": 140,   // mostly small; keep maxRadius under about spacing / 3.5
+    "minDistanceFromLand": 600,   // blocks from any region island's matrix edge
+    "minPeak": 0.0, "maxPeak": 0.35      // how tall (continentalness at the centre); bigger islets are taller
+  },
+
+  // Blending between tiles, so the map never shows as squares. Borders get a large and a fine octave of
+  // wobble (blocks), and neighbouring biomes interleave in a narrow dithered fringe. Heights interpolate
+  // on smooth curves between tiles.
+  "blend": {
+    "scale": 300, "amount": 70,          // large organic bends in biome borders
+    "detailScale": 36, "detailAmount": 12,  // ragged small-scale edges
+    "dither": 5,                         // fringe where neighbouring biomes interleave
+    "smoothHeights": true
+  },
+
+  // Natural biomes Cobble Regions never replaces, so the generator still makes beaches, rivers, caves.
+  "keepNaturalBiomes": ["#minecraft:is_ocean", "#minecraft:is_beach", "#minecraft:is_river", "#c:is_cave"],
+
+  "landmasses": [
+    {
+      "name": "main",
+      "matrix": "example_island.txt",
+      "originX": -960,   // block X of the matrix's west edge
+      "originZ": -720,   // block Z of the matrix's north edge
+      "cellSize": 80,    // blocks per matrix cell (80 = 5x5 chunks)
+      "features": "example_island.features.txt",  // towns / roads / caves / landmarks overlay (optional)
+      "places": "example_island.places.json",     // what each town, road, cave and landmark is (optional)
+      "spawn": true      // put the world spawn on this landmass
+    }
+  ],
+
+  // Matrix codes. Built in: "." ocean, "~" land with natural biomes, "_" leave to vanilla.
+  // A value is a biome id, or { "biome": id, "height": continentalness } to also set how high the land sits
+  // (about -0.1 low coast, 0.1 lowland, 0.4 hills, 0.8+ mountains).
+  "legend": {
+    "P": "minecraft:plains",
+    "F": "minecraft:forest",
+    "B": "minecraft:birch_forest",
+    "D": "minecraft:desert",
+    "S": "minecraft:savanna",
+    "J": "minecraft:jungle",
+    "T": "minecraft:taiga",
+    "N": "minecraft:snowy_plains",
+    "W": "minecraft:swamp",
+    "C": { "biome": "minecraft:cherry_grove", "height": 0.5 },
+    "M": { "biome": "minecraft:jagged_peaks", "height": 0.9 },
+    "H": { "biome": "minecraft:windswept_hills", "height": 0.6 },
+    // Flat town ground: low, fixed height in a biome a village can stand in.
+    "tt": { "biome": "minecraft:taiga", "height": 0.1 },
+    "pt": { "biome": "minecraft:plains", "height": 0.1 },
+    "dt": { "biome": "minecraft:desert", "height": 0.1 }
+  },
+
+  // Codes used after "&" in matrix cells. CODE&V places V at that cell's centre; CODE&!V forbids it there.
+  // A placed code is a fallback list: the first option that exists is used. "set:minecraft:villages"
+  // lets the pack pick a village for the biome (COBBLEVERSE villages in COBBLEVERSE, vanilla in vanilla).
+  // Forbidding also accepts #tags and namespace:*.
+  "structureCodes": {
+    "V": ["set:minecraft:villages"],
+    "VD": ["bca:village/default_large", "set:minecraft:villages"],
+    "VT": ["set:minecraft:villages"],
+    "PO": "minecraft:pillager_outpost",
+    "ANY_VILLAGE": "#minecraft:village"
+  },
+
+  // Checked top to bottom; the last matching rule decides. In one rule, "allow" beats "deny".
+  // area: "ocean", "land", "vanilla", "everywhere", "landmass:NAME", or a region object like in exclusions.
+  "structureRules": [
+    { "area": "landmass:main", "deny": ["minecraft:pillager_outpost", "minecraft:woodland_mansion"] }
+    // { "area": "ocean", "deny": ["minecraft:shipwreck", "minecraft:shipwreck_beached"] },
+    // { "area": { "shape": "circle", "x": 0, "z": 0, "radius": 300 }, "deny": ["*"], "allow": ["cobbleverse:*"] }
+  ]
+
+  // Optional exact spawn instead of the "spawn" landmass:  "spawn": { "x": 0, "z": 0 }
+}

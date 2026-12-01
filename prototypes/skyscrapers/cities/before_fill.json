@@ -1,0 +1,158 @@
+{
+ "castelia": {
+  "buildings": 13,
+  "built_specials": 3,
+  "placeholders": 14,
+  "land": 73790,
+  "covered": 13589,
+  "pct": 18.4,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "celadon": {
+  "buildings": 6,
+  "built_specials": 4,
+  "placeholders": 4,
+  "land": 89805,
+  "covered": 46892,
+  "pct": 52.2,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "goldenrod": {
+  "buildings": 11,
+  "built_specials": 3,
+  "placeholders": 11,
+  "land": 64854,
+  "covered": 20839,
+  "pct": 32.1,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "hearthome": {
+  "buildings": 10,
+  "built_specials": 5,
+  "placeholders": 5,
+  "land": 92328,
+  "covered": 21907,
+  "pct": 23.7,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "jubilife": {
+  "buildings": 17,
+  "built_specials": 4,
+  "placeholders": 3,
+  "land": 85574,
+  "covered": 25248,
+  "pct": 29.5,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "lilycove": {
+  "buildings": 14,
+  "built_specials": 4,
+  "placeholders": 5,
+  "land": 79299,
+  "covered": 21135,
+  "pct": 26.7,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "mauville": {
+  "buildings": 9,
+  "built_specials": 2,
+  "placeholders": 2,
+  "land": 50741,
+  "covered": 15445,
+  "pct": 30.4,
+  "size": [
+   240,
+   240
+  ]
+ },
+ "nimbasa": {
+  "buildings": 8,
+  "built_specials": 2,
+  "placeholders": 8,
+  "land": 88414,
+  "covered": 27140,
+  "pct": 30.7,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "opelucid": {
+  "buildings": 33,
+  "built_specials": 2,
+  "placeholders": 3,
+  "land": 88240,
+  "covered": 28049,
+  "pct": 31.8,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "rustboro": {
+  "buildings": 3,
+  "built_specials": 3,
+  "placeholders": 3,
+  "land": 46710,
+  "covered": 8618,
+  "pct": 18.5,
+  "size": [
+   240,
+   240
+  ]
+ },
+ "saffron": {
+  "buildings": 20,
+  "built_specials": 2,
+  "placeholders": 6,
+  "land": 73464,
+  "covered": 30099,
+  "pct": 41.0,
+  "size": [
+   320,
+   320
+  ]
+ },
+ "slateport": {
+  "buildings": 6,
+  "built_specials": 3,
+  "placeholders": 8,
+  "land": 54050,
+  "covered": 10236,
+  "pct": 18.9,
+  "size": [
+   320,
+   240
+  ]
+ },
+ "veilstone": {
+  "buildings": 13,
+  "built_specials": 2,
+  "placeholders": 7,
+  "land": 90795,
+  "covered": 14030,
+  "pct": 15.5,
+  "size": [
+   320,
+   320
+  ]
+ }
+}

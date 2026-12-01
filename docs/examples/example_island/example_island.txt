@@ -1,0 +1,22 @@
+# Example landmass. Row 1 is north. One cell = cellSize blocks (80 = 5x5 chunks).
+# Cells are separated by spaces. "." ocean, "~" natural land, "_" leave to vanilla.
+# tt / pt / dt are flat town ground (see the legend). Towns, roads and caves are in
+# example_island.features.txt and example_island.places.json.
+.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  N  N  N  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  N  N  tt tt T  .  .  .  .  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  N  N  T  tt tt T  T  .  .  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  T  T  M  M  T  T  F  F  .  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  H  M  M  M  H  F  F  F  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  H  H  M  H  F  F  F  B  B  .  .  .  .  .  .  .
+.  .  .  .  .  .  P  P  H  H  F  F  F  B  B  B  B  .  .  .  .  .  .  .
+.  .  .  .  .  P  P  P  pt pt P  F  B  B  C  C  .  .  .  .  .  .  .
+.  .  .  .  P  P  P  P  pt pt P  P  P  P  C  C  C  .  .  .  .  .  .  .
+.  .  .  .  .  P  W  W  P  P  P  ~  ~  P  P  C  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  W  W  W  P  P  ~  ~  ~  P  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  W  .  .  P  P  S  S  S  S  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  .  .  .  .  S  S  S  dt dt D  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  .  .  .  .  S  S  D  dt dt D  .  .  .  .  .  .
+.  .  .  .  .  .  .  .  .  .  .  .  J  J  D  D  D  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  .  .  .  .  .  J  J  J  .  .  .  .  .  .  .  .  .
+.  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .

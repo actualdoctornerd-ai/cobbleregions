@@ -1,0 +1,1329 @@
+{
+ "city": "Opelucid",
+ "region": "Unova",
+ "game_version": "Black (futuristic glass city); White is a traditional old town with the same street plan",
+ "character": "Low and orderly: a grid of glass cubes and capsule halls with cyan trim (Black), or tiled-roof houses (White). 4-8 storeys, nothing tall. Dragon-headed Gym in the north-west.",
+ "city_seed": 112,
+ "footprint": {
+  "atlas_region": "unova",
+  "tile_rows": [
+   40,
+   43
+  ],
+  "tile_cols": [
+   78,
+   81
+  ],
+  "tiles": [
+   [
+    40,
+    78
+   ],
+   [
+    40,
+    79
+   ],
+   [
+    40,
+    80
+   ],
+   [
+    40,
+    81
+   ],
+   [
+    41,
+    78
+   ],
+   [
+    41,
+    79
+   ],
+   [
+    41,
+    80
+   ],
+   [
+    41,
+    81
+   ],
+   [
+    42,
+    78
+   ],
+   [
+    42,
+    79
+   ],
+   [
+    42,
+    80
+   ],
+   [
+    42,
+    81
+   ],
+   [
+    43,
+    78
+   ],
+   [
+    43,
+    79
+   ],
+   [
+    43,
+    80
+   ],
+   [
+    43,
+    81
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 40, col 78)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Main Road",
+   "kind": "avenue",
+   "x": 0,
+   "z": 140,
+   "w": 320,
+   "d": 15
+  },
+  {
+   "name": "North Gate Street",
+   "kind": "avenue",
+   "x": 230,
+   "z": 0,
+   "w": 15,
+   "d": 140
+  },
+  {
+   "name": "Inner Street",
+   "kind": "street",
+   "x": 40,
+   "z": 44,
+   "w": 190,
+   "d": 11
+  },
+  {
+   "name": "Centre Street",
+   "kind": "street",
+   "x": 120,
+   "z": 55,
+   "w": 11,
+   "d": 85
+  },
+  {
+   "name": "South Street",
+   "kind": "street",
+   "x": 10,
+   "z": 240,
+   "w": 300,
+   "d": 11
+  },
+  {
+   "name": "South Cross",
+   "kind": "street",
+   "x": 155,
+   "z": 155,
+   "w": 11,
+   "d": 85
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 9",
+   "side": "W",
+   "from": 140,
+   "to": 155,
+   "atlas_tile": [
+    41,
+    77
+   ]
+  },
+  {
+   "route": "Route 11",
+   "side": "E",
+   "from": 140,
+   "to": 155,
+   "atlas_tile": [
+    41,
+    82
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "x": 10,
+   "z": 0,
+   "w": 220,
+   "d": 44,
+   "front": "south",
+   "fill": "auto",
+   "name": "Gym row"
+  },
+  {
+   "x": 245,
+   "z": 0,
+   "w": 75,
+   "d": 140,
+   "front": "west",
+   "fill": "auto",
+   "name": "North-east"
+  },
+  {
+   "x": 10,
+   "z": 55,
+   "w": 110,
+   "d": 85,
+   "front": "north",
+   "fill": "auto",
+   "name": "West-centre"
+  },
+  {
+   "x": 131,
+   "z": 55,
+   "w": 99,
+   "d": 85,
+   "front": "south",
+   "fill": "auto",
+   "name": "Centre"
+  },
+  {
+   "x": 10,
+   "z": 155,
+   "w": 145,
+   "d": 85,
+   "front": "NS",
+   "fill": "auto",
+   "name": "South-west"
+  },
+  {
+   "x": 166,
+   "z": 155,
+   "w": 144,
+   "d": 85,
+   "front": "NS",
+   "fill": "auto",
+   "name": "South-east"
+  },
+  {
+   "x": 10,
+   "z": 251,
+   "w": 300,
+   "d": 59,
+   "front": "north",
+   "fill": "auto",
+   "name": "South row"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Opelucid Gym",
+   "game_building": "Drayden's / Iris's Gym",
+   "structure": "custom",
+   "kind": "building",
+   "x": 64,
+   "z": 4,
+   "w": 48,
+   "d": 38,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 30,
+   "notes": "Dragon heads on the facade; no Unova gyms in the pack."
+  },
+  {
+   "id": "S2",
+   "name": "Drayden's house",
+   "game_building": "Drayden's house (city centre)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 140,
+   "z": 100,
+   "w": 30,
+   "d": 36,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S3",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 200,
+   "z": 112,
+   "w": 22,
+   "d": 23,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S4",
+   "name": "Battle House",
+   "game_building": "Battle House",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 196,
+   "z": 6,
+   "w": 30,
+   "d": 30,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S5",
+   "name": "North gate",
+   "game_building": "Opelucid Gate (Route 10 / sealed in B2W2)",
+   "structure": "custom",
+   "kind": "gate",
+   "x": 230,
+   "z": 0,
+   "w": 15,
+   "d": 8,
+   "rotation": 0,
+   "faces": "north",
+   "notes": "No atlas road to the north; build the gate shut."
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 479506,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 12,
+    "z": 8,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b02",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 344321,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 120,
+    "z": 8,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b03",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 345207,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "sky",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 156,
+    "z": 8,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b04",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 576796,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 245,
+    "z": 16,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b05",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 198245,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 245,
+    "z": 52,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b06",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 295127,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 245,
+    "z": 88,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 4,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b07",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 607375,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 11,
+    "z": 55,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b08",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 803769,
+   "floors": 8,
+   "variant": {
+    "base": "apartments",
+    "glass": "cyan",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 8
+   },
+   "lot": {
+    "x": 47,
+    "z": 55,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b09",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 115599,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 83,
+    "z": 55,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b10",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 433798,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 10,
+    "z": 155,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 6,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b11",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 870914,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 46,
+    "z": 155,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b12",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 597177,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 82,
+    "z": 155,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b13",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 966306,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 118,
+    "z": 155,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b14",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 737129,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 7
+   },
+   "lot": {
+    "x": 10,
+    "z": 204,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b15",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 481283,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "quartz",
+    "accent": "sky",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 46,
+    "z": 204,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b16",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 361014,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 82,
+    "z": 204,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b17",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 153617,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 118,
+    "z": 204,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b18",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 81875,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "sky",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 166,
+    "z": 155,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b19",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 486649,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 202,
+    "z": 155,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b20",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 78019,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 238,
+    "z": 155,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 7,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b21",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 702056,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "cyan",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 274,
+    "z": 155,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b22",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 727367,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 166,
+    "z": 204,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 6,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b23",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 411638,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 202,
+    "z": 204,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b24",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 83872,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "cyan",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 238,
+    "z": 204,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 4,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b25",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 605744,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 274,
+    "z": 204,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b26",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 308609,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "sky",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 16,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b27",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 161028,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 7
+   },
+   "lot": {
+    "x": 52,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b28",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 584797,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 88,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b29",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 897801,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 7
+   },
+   "lot": {
+    "x": 124,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b30",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 440077,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "cyan",
+    "cladding": "white",
+    "accent": "sky",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 160,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 6,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b31",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 136019,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "default",
+    "floors": 7
+   },
+   "lot": {
+    "x": 196,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b32",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 910640,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 232,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 7,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b33",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 489509,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 268,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 10)"
+  }
+ ],
+ "parks": [],
+ "plazas": [],
+ "water": [],
+ "counts": {
+  "lowrise": 7,
+  "apartments": 9,
+  "office": 17
+ },
+ "style": {
+  "mood": "Black: a sleek future city of glass and light; White: a quiet old town of tradition. Either way calm, dignified, the dragon city at the end of the journey.",
+  "architecture": "Black: futuristic low-rise glass cubes and capsule halls with cyan edge lighting, flat roofs, rounded ends. White: traditional timber houses with tiled roofs. Same street plan. 4-8 storeys max.",
+  "heights": "Gym 30; everything else 12-35.",
+  "palette": {
+   "main": [
+    {
+     "role": "walls (Black)",
+     "colour": "white and pale grey",
+     "blocks": [
+      "white_concrete",
+      "calcite",
+      "smooth_quartz"
+     ]
+    },
+    {
+     "role": "glass (Black)",
+     "colour": "pale cyan",
+     "blocks": [
+      "light_blue_stained_glass",
+      "glass"
+     ]
+    },
+    {
+     "role": "paving",
+     "colour": "grey with cyan grid lines",
+     "blocks": [
+      "smooth_stone",
+      "polished_andesite",
+      "light_gray_concrete"
+     ]
+    },
+    {
+     "role": "White version alternative",
+     "colour": "timber and slate",
+     "blocks": [
+      "spruce_planks",
+      "deepslate_tile_stairs",
+      "white_terracotta"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "edge lights",
+     "colour": "cyan",
+     "blocks": [
+      "cyan_concrete",
+      "sea_lantern",
+      "prismarine_bricks"
+     ]
+    },
+    {
+     "role": "autumn trees",
+     "colour": "orange (as the game shows)",
+     "blocks": [
+      "orange_terracotta",
+      "acacia_leaves"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "smooth light stone with a cyan grid inlay (prismarine or cyan concrete lines)",
+   "greenery": "orange-leaved street trees (autumn look) and small hedged squares",
+   "edges": "forest; Victory Road side to the north",
+   "lighting": "light strips in the paving (sea lanterns), slim lamp posts",
+   "furniture": "minimal benches, a central square near Drayden's house",
+   "signage": "minimal"
+  },
+  "signature": [
+   "dragon-head Gym",
+   "cyan-lit glass cubes",
+   "Drayden's house at the centre",
+   "autumn trees"
+  ],
+  "kit": {
+   "scheme": "cool",
+   "office": {
+    "glass": [
+     "clear",
+     "cyan"
+    ],
+    "cladding": [
+     "white",
+     "quartz"
+    ],
+    "accent": [
+     "cyan",
+     "sky"
+    ],
+    "roofs": [
+     "default",
+     "roof_garden"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "clear",
+     "cyan"
+    ],
+    "cladding": [
+     "white",
+     "quartz"
+    ],
+    "accent": [
+     "cyan",
+     "grey"
+    ],
+    "roofs": [
+     "default"
+    ]
+   }
+  },
+  "missing": [
+   "low glass cube (kit A starts at 10 floors)",
+   "capsule hall",
+   "Opelucid Gym",
+   "a White-version traditional house set"
+  ]
+ },
+ "recommended_footprint": "current footprint fits"
+}

@@ -1,0 +1,1840 @@
+{
+ "city": "Goldenrod",
+ "size": [
+  306,
+  70,
+  300
+ ],
+ "original_size": [
+  320,
+  320
+ ],
+ "guide_regular_max": 65,
+ "landmarks": {
+  "Radio Tower 60": 60,
+  "Department Store 56": 56
+ },
+ "buildings": [
+  {
+   "id": "b001",
+   "design": "office",
+   "template": "castelia_glass_office",
+   "floors": 12,
+   "roof_y": 60,
+   "height": 69,
+   "x": 138,
+   "z": 33,
+   "w": 28,
+   "d": 30,
+   "faces": "east",
+   "variant": {
+    "base": "office",
+    "seed": 880564,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 1,
+    "dd": -3,
+    "floors": 12,
+    "roof": "antenna_cluster",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "grey",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "light_gray_concrete",
+     "wall2": "cut_sandstone",
+     "roof": "polished_deepslate",
+     "paving": "mud_bricks",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 6537,
+    "violations": {
+     "minecraft:smooth_stone": 171,
+     "minecraft:quartz_pillar": 82,
+     "minecraft:cyan_terracotta": 128,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 6537,
+    "violations": {},
+    "bright_pct": 2.0
+   }
+  },
+  {
+   "id": "b002",
+   "design": "office",
+   "template": "castelia_glass_office",
+   "floors": 10,
+   "roof_y": 50,
+   "height": 67,
+   "x": 133,
+   "z": 62,
+   "w": 33,
+   "d": 27,
+   "faces": "east",
+   "variant": {
+    "base": "office",
+    "seed": 855205,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -2,
+    "dd": 2,
+    "floors": 10,
+    "roof": "mast",
+    "glass": "blue",
+    "cladding": "sandstone",
+    "accent": "grey",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "smooth_sandstone",
+     "roof": "gray_terracotta",
+     "paving": "packed_mud",
+     "trim": "polished_andesite",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 5663,
+    "violations": {
+     "minecraft:smooth_stone": 248,
+     "minecraft:quartz_pillar": 80,
+     "minecraft:cyan_terracotta": 120,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 5663,
+    "violations": {},
+    "bright_pct": 2.1
+   }
+  },
+  {
+   "id": "b003",
+   "design": "small_office",
+   "template": "kit_small_office",
+   "floors": 5,
+   "roof_y": 20,
+   "height": 25,
+   "x": 99,
+   "z": 10,
+   "w": 29,
+   "d": 26,
+   "faces": "west",
+   "variant": {
+    "base": "small_office",
+    "seed": 588368,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 2,
+    "dd": -2,
+    "floors": 5,
+    "roof": "helipad",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "green",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "smooth_sandstone",
+     "roof": "polished_deepslate",
+     "paving": "packed_mud",
+     "accent": "yellow_concrete",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2389,
+    "violations": {
+     "minecraft:smooth_stone": 238,
+     "minecraft:white_concrete": 52,
+     "minecraft:gray_concrete": 196,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.7
+   },
+   "check_after": {
+    "exterior": 2389,
+    "violations": {},
+    "bright_pct": 0.7
+   }
+  },
+  {
+   "id": "b004",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 6,
+   "roof_y": 24,
+   "height": 30,
+   "x": 99,
+   "z": 35,
+   "w": 31,
+   "d": 25,
+   "faces": "west",
+   "variant": {
+    "base": "apartments",
+    "seed": 428252,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -4,
+    "dd": 2,
+    "floors": 6,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "terracotta",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "yellow_terracotta",
+     "roof": "gray_terracotta",
+     "paving": "mud_bricks",
+     "accent": "yellow_concrete",
+     "trim": "stone_bricks",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 3003,
+    "violations": {
+     "minecraft:smooth_stone": 348,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 67,
+     "minecraft:smooth_stone_slab": 44,
+     "minecraft:white_wool": 5,
+     "minecraft:green_wool": 3
+    },
+    "bright_pct": 0.4
+   },
+   "check_after": {
+    "exterior": 3003,
+    "violations": {},
+    "bright_pct": 0.2
+   }
+  },
+  {
+   "id": "b005",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 11,
+   "roof_y": 44,
+   "height": 54,
+   "x": 99,
+   "z": 68,
+   "w": 30,
+   "d": 29,
+   "faces": "west",
+   "variant": {
+    "base": "apartments",
+    "seed": 87422,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 0,
+    "dd": 1,
+    "floors": 11,
+    "roof": "water_tank",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "red",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "light_gray_concrete",
+     "wall2": "smooth_sandstone",
+     "roof": "gray_terracotta",
+     "paving": "bricks",
+     "accent": "red_concrete",
+     "trim": "stone_bricks",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 5121,
+    "violations": {
+     "minecraft:smooth_stone": 493,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 166,
+     "minecraft:smooth_stone_slab": 90,
+     "minecraft:white_wool": 7,
+     "minecraft:blue_wool": 4,
+     "minecraft:spruce_planks": 49,
+     "minecraft:stripped_spruce_wood": 24,
+     "minecraft:spruce_slab": 9
+    },
+    "bright_pct": 0.3
+   },
+   "check_after": {
+    "exterior": 5121,
+    "violations": {},
+    "bright_pct": 0.2
+   }
+  },
+  {
+   "id": "b006",
+   "design": "small_office",
+   "template": "kit_small_office",
+   "floors": 5,
+   "roof_y": 20,
+   "height": 26,
+   "x": 257,
+   "z": 13,
+   "w": 28,
+   "d": 28,
+   "faces": "north",
+   "variant": {
+    "base": "small_office",
+    "seed": 190836,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 4,
+    "dd": -3,
+    "floors": 5,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "cream",
+    "accent": "green",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "yellow_terracotta",
+     "roof": "gray_terracotta",
+     "paving": "mud_bricks",
+     "accent": "yellow_concrete",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2605,
+    "violations": {
+     "minecraft:smooth_stone": 266,
+     "minecraft:gray_concrete": 157,
+     "minecraft:white_concrete": 35,
+     "minecraft:black_concrete": 8,
+     "minecraft:smooth_stone_slab": 24
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 2605,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b007",
+   "design": "galactic",
+   "template": "galactic_stepped_hq",
+   "floors": 8,
+   "roof_y": 48,
+   "height": 59,
+   "x": 177,
+   "z": 57,
+   "w": 31,
+   "d": 35,
+   "faces": "south",
+   "variant": {
+    "base": "galactic",
+    "seed": 373236,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -4,
+    "dd": -2,
+    "floors": 8,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "sand",
+    "accent": "yellow",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "yellow_terracotta",
+     "roof": "polished_deepslate",
+     "paving": "packed_mud",
+     "trim": "stone_bricks",
+     "awning": "orange_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 5591,
+    "violations": {
+     "minecraft:smooth_stone": 70,
+     "minecraft:cyan_terracotta": 91,
+     "minecraft:quartz_pillar": 59,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 6.5
+   },
+   "check_after": {
+    "exterior": 5591,
+    "violations": {},
+    "bright_pct": 8.1
+   }
+  },
+  {
+   "id": "b008",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 11,
+   "roof_y": 44,
+   "height": 55,
+   "x": 207,
+   "z": 67,
+   "w": 31,
+   "d": 25,
+   "faces": "south",
+   "variant": {
+    "base": "apartments",
+    "seed": 913125,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 2,
+    "dd": -4,
+    "floors": 11,
+    "roof": "antenna_cluster",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "brown",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "yellow_terracotta",
+     "roof": "polished_deepslate",
+     "paving": "packed_mud",
+     "accent": "yellow_concrete",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 4707,
+    "violations": {
+     "minecraft:smooth_stone": 415,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 170,
+     "minecraft:smooth_stone_slab": 90,
+     "minecraft:brown_wool": 5,
+     "minecraft:white_wool": 8,
+     "minecraft:green_wool": 4
+    },
+    "bright_pct": 0.4
+   },
+   "check_after": {
+    "exterior": 4707,
+    "violations": {},
+    "bright_pct": 0.2
+   }
+  },
+  {
+   "id": "b009",
+   "design": "civic",
+   "template": "kit_civic",
+   "floors": 3,
+   "roof_y": 15,
+   "height": 21,
+   "x": 237,
+   "z": 66,
+   "w": 28,
+   "d": 26,
+   "faces": "south",
+   "variant": {
+    "base": "civic",
+    "seed": 568354,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -2,
+    "dd": -1,
+    "floors": 3,
+    "roof": "roof_garden",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "gold",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "yellow_terracotta",
+     "roof": "polished_deepslate",
+     "paving": "packed_mud",
+     "accent": "orange_terracotta",
+     "trim": "polished_andesite",
+     "awning": "orange_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2188,
+    "violations": {
+     "minecraft:smooth_stone": 325,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 2188,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b010",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 6,
+   "roof_y": 24,
+   "height": 34,
+   "x": 264,
+   "z": 61,
+   "w": 31,
+   "d": 31,
+   "faces": "south",
+   "variant": {
+    "base": "apartments",
+    "seed": 719372,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 2,
+    "dd": 2,
+    "floors": 6,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "red",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "smooth_sandstone",
+     "roof": "gray_terracotta",
+     "paving": "bricks",
+     "accent": "yellow_concrete",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 3455,
+    "violations": {
+     "minecraft:smooth_stone": 564,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 91,
+     "minecraft:smooth_stone_slab": 50,
+     "minecraft:green_wool": 5,
+     "minecraft:white_wool": 8,
+     "minecraft:blue_wool": 4,
+     "minecraft:spruce_planks": 49,
+     "minecraft:stripped_spruce_wood": 24,
+     "minecraft:spruce_slab": 9
+    },
+    "bright_pct": 0.5
+   },
+   "check_after": {
+    "exterior": 3455,
+    "violations": {},
+    "bright_pct": 0.3
+   }
+  },
+  {
+   "id": "b011",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 177,
+   "z": 110,
+   "w": 33,
+   "d": 24,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 409294,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -1,
+    "dd": 3,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "timber",
+    "accent": "red",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "light_gray_concrete",
+     "wall2": "yellow_terracotta",
+     "roof": "gray_terracotta",
+     "paving": "packed_mud",
+     "accent": "red_concrete",
+     "trim": "stone_bricks",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1880,
+    "violations": {
+     "minecraft:smooth_stone": 32,
+     "minecraft:deepslate_tile_slab": 31
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1880,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b012",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 208,
+   "z": 112,
+   "w": 26,
+   "d": 22,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 704062,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -3,
+    "dd": -1,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "gold",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "yellow_terracotta",
+     "roof": "polished_deepslate",
+     "paving": "packed_mud",
+     "accent": "red_concrete",
+     "trim": "stone_bricks",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1414,
+    "violations": {
+     "minecraft:smooth_stone": 25
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1414,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b013",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 232,
+   "z": 111,
+   "w": 35,
+   "d": 23,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 922107,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 0,
+    "dd": 1,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "cream",
+    "accent": "gold",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "smooth_sandstone",
+     "roof": "polished_deepslate",
+     "paving": "mud_bricks",
+     "accent": "orange_terracotta",
+     "trim": "stone_bricks",
+     "awning": "orange_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1909,
+    "violations": {
+     "minecraft:smooth_stone": 34
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1909,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b014",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 14,
+   "roof_y": 56,
+   "height": 66,
+   "x": 140,
+   "z": 216,
+   "w": 26,
+   "d": 26,
+   "faces": "east",
+   "variant": {
+    "base": "apartments",
+    "seed": 673293,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -3,
+    "dd": -3,
+    "floors": 14,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "sandstone",
+    "accent": "terracotta",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "yellow_terracotta",
+     "roof": "gray_terracotta",
+     "paving": "bricks",
+     "accent": "yellow_concrete",
+     "trim": "stone_bricks",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 5303,
+    "violations": {
+     "minecraft:smooth_stone": 345,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 186,
+     "minecraft:smooth_stone_slab": 103,
+     "minecraft:white_wool": 5,
+     "minecraft:green_wool": 3,
+     "minecraft:spruce_planks": 49,
+     "minecraft:stripped_spruce_wood": 24,
+     "minecraft:spruce_slab": 9
+    },
+    "bright_pct": 0.2
+   },
+   "check_after": {
+    "exterior": 5303,
+    "violations": {},
+    "bright_pct": 0.1
+   }
+  },
+  {
+   "id": "b015",
+   "design": "office",
+   "template": "castelia_glass_office",
+   "floors": 8,
+   "roof_y": 40,
+   "height": 46,
+   "x": 131,
+   "z": 241,
+   "w": 35,
+   "d": 26,
+   "faces": "east",
+   "variant": {
+    "base": "office",
+    "seed": 563066,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -3,
+    "dd": 4,
+    "floors": 8,
+    "roof": "roof_garden",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "grey",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "light_gray_concrete",
+     "wall2": "yellow_terracotta",
+     "roof": "polished_deepslate",
+     "paving": "packed_mud",
+     "trim": "stone_bricks",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 5180,
+    "violations": {
+     "minecraft:smooth_stone": 177,
+     "minecraft:quartz_pillar": 80,
+     "minecraft:cyan_terracotta": 70,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 5180,
+    "violations": {},
+    "bright_pct": 1.4
+   }
+  },
+  {
+   "id": "b016",
+   "design": "small_office",
+   "template": "kit_small_office",
+   "floors": 5,
+   "roof_y": 20,
+   "height": 27,
+   "x": 99,
+   "z": 145,
+   "w": 30,
+   "d": 20,
+   "faces": "west",
+   "variant": {
+    "base": "small_office",
+    "seed": 366322,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -4,
+    "dd": 0,
+    "floors": 5,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "sandstone",
+    "accent": "brown",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "cut_sandstone",
+     "roof": "gray_terracotta",
+     "paving": "packed_mud",
+     "accent": "orange_terracotta",
+     "trim": "stone_bricks",
+     "awning": "orange_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2073,
+    "violations": {
+     "minecraft:smooth_stone": 237,
+     "minecraft:gray_concrete": 115,
+     "minecraft:white_concrete": 21,
+     "minecraft:smooth_stone_slab": 20
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 2073,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b017",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 10,
+   "roof_y": 40,
+   "height": 50,
+   "x": 99,
+   "z": 164,
+   "w": 30,
+   "d": 32,
+   "faces": "west",
+   "variant": {
+    "base": "apartments",
+    "seed": 536274,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 3,
+    "dd": 1,
+    "floors": 10,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "terracotta",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "yellow_terracotta",
+     "roof": "gray_terracotta",
+     "paving": "packed_mud",
+     "accent": "yellow_concrete",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 5062,
+    "violations": {
+     "minecraft:smooth_stone": 562,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 168,
+     "minecraft:smooth_stone_slab": 92,
+     "minecraft:brown_wool": 5,
+     "minecraft:white_wool": 9,
+     "minecraft:spruce_planks": 49,
+     "minecraft:stripped_spruce_wood": 24,
+     "minecraft:spruce_slab": 9
+    },
+    "bright_pct": 0.4
+   },
+   "check_after": {
+    "exterior": 5062,
+    "violations": {},
+    "bright_pct": 0.2
+   }
+  },
+  {
+   "id": "b018",
+   "design": "office",
+   "template": "castelia_glass_office",
+   "floors": 12,
+   "roof_y": 60,
+   "height": 68,
+   "x": 99,
+   "z": 195,
+   "w": 28,
+   "d": 28,
+   "faces": "west",
+   "variant": {
+    "base": "office",
+    "seed": 158681,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -1,
+    "dd": -3,
+    "floors": 12,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "grey",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "smooth_sandstone",
+     "roof": "polished_deepslate",
+     "paving": "mud_bricks",
+     "accent": "orange_terracotta",
+     "trim": "polished_andesite",
+     "awning": "orange_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 6234,
+    "violations": {
+     "minecraft:smooth_stone": 161,
+     "minecraft:quartz_pillar": 74,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 6234,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b019",
+   "design": "office",
+   "template": "castelia_glass_office",
+   "floors": 9,
+   "roof_y": 45,
+   "height": 56,
+   "x": 177,
+   "z": 191,
+   "w": 27,
+   "d": 28,
+   "faces": "west",
+   "variant": {
+    "base": "office",
+    "seed": 773891,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -1,
+    "dd": -4,
+    "floors": 9,
+    "roof": "antenna_cluster",
+    "glass": "blue",
+    "cladding": "quartz",
+    "accent": "grey",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "light_gray_concrete",
+     "wall2": "yellow_terracotta",
+     "roof": "gray_terracotta",
+     "paving": "bricks",
+     "trim": "polished_andesite",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 4962,
+    "violations": {
+     "minecraft:smooth_stone": 159,
+     "minecraft:quartz_pillar": 66,
+     "minecraft:cyan_terracotta": 58,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 4962,
+    "violations": {},
+    "bright_pct": 1.2
+   }
+  },
+  {
+   "id": "b020",
+   "design": "office",
+   "template": "castelia_glass_office",
+   "floors": 12,
+   "roof_y": 60,
+   "height": 66,
+   "x": 177,
+   "z": 218,
+   "w": 34,
+   "d": 28,
+   "faces": "west",
+   "variant": {
+    "base": "office",
+    "seed": 321952,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -1,
+    "dd": 3,
+    "floors": 12,
+    "roof": "roof_garden",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "terracotta",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "smooth_sandstone",
+     "roof": "polished_deepslate",
+     "paving": "mud_bricks",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 7119,
+    "violations": {
+     "minecraft:smooth_stone": 259,
+     "minecraft:quartz_pillar": 82,
+     "minecraft:cyan_terracotta": 128,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 7119,
+    "violations": {},
+    "bright_pct": 1.8
+   }
+  },
+  {
+   "id": "b021",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 16,
+   "roof_y": 64,
+   "height": 70,
+   "x": 177,
+   "z": 245,
+   "w": 26,
+   "d": 29,
+   "faces": "west",
+   "variant": {
+    "base": "apartments",
+    "seed": 684903,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 0,
+    "dd": -3,
+    "floors": 16,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "brown",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "light_gray_concrete",
+     "wall2": "yellow_terracotta",
+     "roof": "polished_deepslate",
+     "paving": "packed_mud",
+     "accent": "yellow_concrete",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 6445,
+    "violations": {
+     "minecraft:smooth_stone": 342,
+     "minecraft:white_concrete": 10,
+     "minecraft:smooth_quartz_slab": 246,
+     "minecraft:smooth_stone_slab": 130,
+     "minecraft:brown_wool": 4,
+     "minecraft:white_wool": 7,
+     "minecraft:blue_wool": 4
+    },
+    "bright_pct": 0.2
+   },
+   "check_after": {
+    "exterior": 6445,
+    "violations": {},
+    "bright_pct": 0.1
+   }
+  },
+  {
+   "id": "b022",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 220,
+   "z": 145,
+   "w": 22,
+   "d": 28,
+   "faces": "east",
+   "variant": {
+    "base": "townhouses",
+    "seed": 834165,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -4,
+    "dd": -3,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "timber",
+    "accent": "green",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "yellow_terracotta",
+     "roof": "gray_terracotta",
+     "paving": "packed_mud",
+     "accent": "orange_terracotta",
+     "trim": "polished_andesite",
+     "awning": "orange_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1508,
+    "violations": {
+     "minecraft:smooth_stone": 27,
+     "minecraft:deepslate_tile_slab": 26
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1508,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b023",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 220,
+   "z": 173,
+   "w": 22,
+   "d": 35,
+   "faces": "east",
+   "variant": {
+    "base": "townhouses",
+    "seed": 855022,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 1,
+    "dd": -4,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "brick",
+    "accent": "red",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "yellow_terracotta",
+     "roof": "polished_deepslate",
+     "paving": "mud_bricks",
+     "accent": "yellow_concrete",
+     "trim": "stone_bricks",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1838,
+    "violations": {
+     "minecraft:smooth_stone": 34
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1838,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b024",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 23,
+   "x": 215,
+   "z": 206,
+   "w": 27,
+   "d": 26,
+   "faces": "east",
+   "variant": {
+    "base": "shopflat",
+    "seed": 596978,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -4,
+    "dd": -2,
+    "floors": 3,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "gold",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "light_gray_concrete",
+     "wall2": "cut_sandstone",
+     "roof": "polished_deepslate",
+     "paving": "mud_bricks",
+     "accent": "yellow_concrete",
+     "trim": "stone_bricks",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1638,
+    "violations": {
+     "minecraft:smooth_stone": 212,
+     "minecraft:yellow_wool": 10,
+     "minecraft:white_wool": 8,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 1.1
+   },
+   "check_after": {
+    "exterior": 1638,
+    "violations": {},
+    "bright_pct": 0.6
+   }
+  },
+  {
+   "id": "b025",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 11,
+   "roof_y": 44,
+   "height": 54,
+   "x": 216,
+   "z": 231,
+   "w": 26,
+   "d": 25,
+   "faces": "east",
+   "variant": {
+    "base": "apartments",
+    "seed": 940283,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -4,
+    "dd": -3,
+    "floors": 11,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "red",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "cut_sandstone",
+     "roof": "gray_terracotta",
+     "paving": "packed_mud",
+     "accent": "red_concrete",
+     "trim": "stone_bricks",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 4223,
+    "violations": {
+     "minecraft:smooth_stone": 341,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 135,
+     "minecraft:smooth_stone_slab": 71,
+     "minecraft:blue_wool": 3,
+     "minecraft:white_wool": 5,
+     "minecraft:green_wool": 3,
+     "minecraft:spruce_planks": 49,
+     "minecraft:stripped_spruce_wood": 24,
+     "minecraft:spruce_slab": 9
+    },
+    "bright_pct": 0.3
+   },
+   "check_after": {
+    "exterior": 4223,
+    "violations": {},
+    "bright_pct": 0.1
+   }
+  },
+  {
+   "id": "b026",
+   "design": "office",
+   "template": "castelia_glass_office",
+   "floors": 12,
+   "roof_y": 60,
+   "height": 66,
+   "x": 247,
+   "z": 145,
+   "w": 35,
+   "d": 28,
+   "faces": "west",
+   "variant": {
+    "base": "office",
+    "seed": 138119,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -1,
+    "dd": 4,
+    "floors": 12,
+    "roof": "roof_garden",
+    "glass": "blue",
+    "cladding": "brick",
+    "accent": "grey",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "yellow_terracotta",
+     "roof": "gray_terracotta",
+     "paving": "mud_bricks",
+     "trim": "polished_andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 7285,
+    "violations": {
+     "minecraft:smooth_stone": 265,
+     "minecraft:quartz_pillar": 82,
+     "minecraft:cyan_terracotta": 132,
+     "minecraft:smooth_stone_slab": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 7285,
+    "violations": {},
+    "bright_pct": 1.8
+   }
+  },
+  {
+   "id": "b027",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 7,
+   "roof_y": 28,
+   "height": 34,
+   "x": 247,
+   "z": 172,
+   "w": 30,
+   "d": 25,
+   "faces": "west",
+   "variant": {
+    "base": "apartments",
+    "seed": 344830,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": -4,
+    "dd": 1,
+    "floors": 7,
+    "roof": "roof_garden",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "brown",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone_bricks",
+     "wall2": "cut_sandstone",
+     "roof": "gray_terracotta",
+     "paving": "packed_mud",
+     "accent": "yellow_concrete",
+     "trim": "stone_bricks",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 3288,
+    "violations": {
+     "minecraft:smooth_stone": 334,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 75,
+     "minecraft:smooth_stone_slab": 48,
+     "minecraft:brown_wool": 3,
+     "minecraft:white_wool": 5,
+     "minecraft:green_wool": 3
+    },
+    "bright_pct": 0.3
+   },
+   "check_after": {
+    "exterior": 3288,
+    "violations": {},
+    "bright_pct": 0.2
+   }
+  },
+  {
+   "id": "b028",
+   "design": "apartments",
+   "template": "saffron_apartments",
+   "floors": 6,
+   "roof_y": 24,
+   "height": 34,
+   "x": 247,
+   "z": 196,
+   "w": 33,
+   "d": 33,
+   "faces": "west",
+   "variant": {
+    "base": "apartments",
+    "seed": 864423,
+    "scheme": "warm",
+    "palette": "city:goldenrod",
+    "dw": 4,
+    "dd": 4,
+    "floors": 6,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "sandstone",
+    "accent": "terracotta",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "polished_andesite",
+     "wall2": "cut_sandstone",
+     "roof": "gray_terracotta",
+     "paving": "mud_bricks",
+     "accent": "yellow_concrete",
+     "trim": "stone_bricks",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 3755,
+    "violations": {
+     "minecraft:smooth_stone": 666,
+     "minecraft:white_concrete": 12,
+     "minecraft:smooth_quartz_slab": 92,
+     "minecraft:smooth_stone_slab": 62,
+     "minecraft:blue_wool": 5,
+     "minecraft:white_wool": 9,
+     "minecraft:brown_wool": 5,
+     "minecraft:spruce_planks": 49,
+     "minecraft:stripped_spruce_wood": 24,
+     "minecraft:spruce_slab": 9
+    },
+    "bright_pct": 0.5
+   },
+   "check_after": {
+    "exterior": 3755,
+    "violations": {},
+    "bright_pct": 0.3
+   }
+  }
+ ],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Radio Tower",
+   "structure": "cobbleverse:rocket_radio_tower",
+   "as": "placeholder: playground",
+   "x": 40,
+   "z": 94,
+   "w": 41,
+   "d": 38,
+   "plot": [
+    40,
+    94,
+    41,
+    38
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "Global Terminal",
+   "structure": "custom",
+   "as": "placeholder: court",
+   "x": 101,
+   "z": 97,
+   "w": 26,
+   "d": 35,
+   "plot": [
+    98,
+    94,
+    32,
+    38
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "Magnet Train Station",
+   "structure": "custom",
+   "as": "placeholder: fountain",
+   "x": 135,
+   "z": 97,
+   "w": 26,
+   "d": 35,
+   "plot": [
+    132,
+    94,
+    32,
+    38
+   ]
+  },
+  {
+   "id": "S4",
+   "name": "Magnet Train viaduct",
+   "structure": "custom",
+   "as": "placeholder: boardwalk",
+   "x": 164,
+   "z": 104,
+   "w": 142,
+   "d": 6,
+   "plot": [
+    164,
+    104,
+    142,
+    6
+   ]
+  },
+  {
+   "id": "S5",
+   "name": "Goldenrod Gym",
+   "structure": "cobbleverse:chiara",
+   "as": "placeholder: lawn (gym base)",
+   "x": 188,
+   "z": 20,
+   "w": 41,
+   "d": 32,
+   "plot": [
+    188,
+    20,
+    41,
+    32
+   ]
+  },
+  {
+   "id": "S6",
+   "name": "Flower Shop",
+   "structure": "lowrise",
+   "as": "placeholder: fountain",
+   "x": 242,
+   "z": 28,
+   "w": 16,
+   "d": 18,
+   "plot": [
+    242,
+    24,
+    16,
+    22
+   ]
+  },
+  {
+   "id": "S7",
+   "name": "Name Rater",
+   "structure": "lowrise",
+   "as": "placeholder: pond",
+   "x": 140,
+   "z": 16,
+   "w": 18,
+   "d": 18,
+   "plot": [
+    136,
+    14,
+    22,
+    22
+   ]
+  },
+  {
+   "id": "S8",
+   "name": "Game Corner",
+   "structure": "custom",
+   "as": "placeholder: pond",
+   "x": 132,
+   "z": 155,
+   "w": 32,
+   "d": 28,
+   "plot": [
+    124,
+    152,
+    40,
+    34
+   ]
+  },
+  {
+   "id": "S9",
+   "name": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "x": 142,
+   "z": 195,
+   "w": 20,
+   "d": 21,
+   "plot": [
+    140,
+    194,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "S10",
+   "name": "Department Store",
+   "structure": "custom",
+   "as": "dept_mart (7 floors, 10 merchants)",
+   "x": 182,
+   "z": 156,
+   "w": 37,
+   "d": 35,
+   "plot": [
+    182,
+    152,
+    40,
+    44
+   ]
+  },
+  {
+   "id": "S11",
+   "name": "Bike Shop",
+   "structure": "lowrise",
+   "as": "kit:cafe (3 floors)",
+   "x": 256,
+   "z": 236,
+   "w": 23,
+   "d": 24,
+   "plot": [
+    256,
+    236,
+    24,
+    24
+   ]
+  },
+  {
+   "id": "S12",
+   "name": "Bill's family house",
+   "structure": "lowrise",
+   "as": "placeholder: fountain",
+   "x": 104,
+   "z": 250,
+   "w": 18,
+   "d": 18,
+   "plot": [
+    100,
+    248,
+    22,
+    22
+   ]
+  },
+  {
+   "id": "S13",
+   "name": "Underground entrance (north)",
+   "structure": "custom",
+   "as": "placeholder: meadow",
+   "x": 100,
+   "z": 60,
+   "w": 9,
+   "d": 9,
+   "plot": [
+    100,
+    60,
+    9,
+    9
+   ]
+  },
+  {
+   "id": "S14",
+   "name": "Underground entrance (south)",
+   "structure": "custom",
+   "as": "placeholder: meadow",
+   "x": 100,
+   "z": 226,
+   "w": 9,
+   "d": 9,
+   "plot": [
+    100,
+    226,
+    9,
+    9
+   ]
+  }
+ ],
+ "fixes": [
+  "b001 office: palette conformance cyan_terracotta->yellow_concrete, quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b002 office: palette conformance cyan_terracotta->yellow_concrete, quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b003 small_office: palette conformance gray_concrete->light_gray_concrete, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete",
+  "b004 apartments: palette conformance green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b005 apartments: palette conformance blue_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b006 small_office: palette conformance black_concrete->light_gray_concrete, gray_concrete->light_gray_concrete, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete",
+  "b007 galactic: palette conformance cyan_terracotta->yellow_concrete, quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b008 apartments: palette conformance brown_wool->yellow_concrete, green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b009 civic: palette conformance smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b010 apartments: palette conformance blue_wool->yellow_concrete, green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b011 townhouses: palette conformance deepslate_tile_slab->polished_deepslate_slab, smooth_stone->polished_andesite",
+  "b012 townhouses: palette conformance smooth_stone->polished_andesite",
+  "b013 townhouses: palette conformance smooth_stone->polished_andesite",
+  "b014 apartments: palette conformance green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b015 office: palette conformance cyan_terracotta->yellow_concrete, quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b016 small_office: palette conformance gray_concrete->light_gray_concrete, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete",
+  "b017 apartments: palette conformance brown_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b018 office: palette conformance quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b019 office: palette conformance cyan_terracotta->yellow_concrete, quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b020 office: palette conformance cyan_terracotta->yellow_concrete, quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b021 apartments: palette conformance blue_wool->yellow_concrete, brown_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b022 townhouses: palette conformance deepslate_tile_slab->polished_deepslate_slab, smooth_stone->polished_andesite",
+  "b023 townhouses: palette conformance smooth_stone->polished_andesite",
+  "b024 shopflat: palette conformance smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_wool->polished_andesite, yellow_wool->yellow_concrete",
+  "b025 apartments: palette conformance blue_wool->yellow_concrete, green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b026 office: palette conformance cyan_terracotta->yellow_concrete, quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
+  "b027 apartments: palette conformance brown_wool->yellow_concrete, green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b028 apartments: palette conformance blue_wool->yellow_concrete, brown_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite"
+ ],
+ "pockets": 7,
+ "parks": [
+  {
+   "kind": "layout plaza",
+   "x": 30,
+   "z": 132,
+   "w": 66,
+   "d": 66,
+   "features": [
+    "fountain_statue",
+    "fountain_wall"
+   ]
+  },
+  {
+   "kind": "layout plaza",
+   "x": 30,
+   "z": 92,
+   "w": 66,
+   "d": 40,
+   "features": [
+    "fountain_jets"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 96,
+   "z": 0,
+   "w": 70,
+   "d": 134,
+   "cells": 2717,
+   "features": [
+    "community"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 96,
+   "z": 281,
+   "w": 70,
+   "d": 19,
+   "cells": 1330,
+   "features": [
+    "playground"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 99,
+   "z": 145,
+   "w": 67,
+   "d": 131,
+   "cells": 3146,
+   "features": [
+    "court",
+    "community"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 177,
+   "z": 0,
+   "w": 129,
+   "d": 104,
+   "cells": 6620,
+   "features": [
+    "playground",
+    "fountain_tiered"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 177,
+   "z": 145,
+   "w": 43,
+   "d": 46,
+   "cells": 574,
+   "features": [
+    "pond"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 177,
+   "z": 192,
+   "w": 65,
+   "d": 84,
+   "cells": 1444,
+   "features": [
+    "playground"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 177,
+   "z": 110,
+   "w": 129,
+   "d": 190,
+   "cells": 7946,
+   "features": [
+    "dogrun",
+    "court"
+   ]
+  }
+ ],
+ "waterlogged_cleared": 0,
+ "water_sealed": 2,
+ "fill": {
+  "land": 62488,
+  "built_or_designed_parks": 37581,
+  "pockets": 23785,
+  "pct_buildings_parks": 60.1,
+  "pct_designed_total": 100.0
+ },
+ "blocks": 714538,
+ "entities": 10
+}

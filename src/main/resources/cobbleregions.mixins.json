@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.cobbleregions.mixin",
+  "plugin": "dev.cobbleregions.mixin.CobbleRegionsMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HolderReferenceAccessor",
+    "StructurePlacementAccessor",
+    "JigsawStructureAccessor",
+    "MultiNoiseBiomeSourceMixin",
+    "StructureMixin",
+    "ChunkGeneratorMixin",
+    "StructureTemplateMixin",
+    "MinecraftServerMixin",
+    "RandomStateMixin",
+    "PackOrderMixin",
+    "SurfacePaintMixin",
+    "RoadCarverMixin",
+    "RoadAquiferMixin",
+    "RoadClearanceMixin",
+    "WildWaystoneMixin",
+    "LakeCleanupMixin",
+    "StrongholdRingMixin",
+    "BiomeSourceCityMixin",
+    "StructureTemplateManagerMixin",
+    "StructureTemplateAccessor",
+    "SinglePoolElementAccessor"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,696 @@
+{
+ "city": "Celadon",
+ "region": "Kanto",
+ "game_version": "HeartGold/SoulSilver, checked against FireRed/LeafGreen (same placement of every landmark)",
+ "character": "A wide, green city: one long avenue, a north row of big buildings (Department Store the tallest), a fountain park, a pond and flower beds. Mid-rise, never a skyline. The game map is about 3:2 wide.",
+ "city_seed": 102,
+ "footprint": {
+  "atlas_region": "kanto_johto",
+  "tile_rows": [
+   43,
+   46
+  ],
+  "tile_cols": [
+   151,
+   154
+  ],
+  "tiles": [
+   [
+    43,
+    151
+   ],
+   [
+    43,
+    152
+   ],
+   [
+    43,
+    153
+   ],
+   [
+    43,
+    154
+   ],
+   [
+    44,
+    151
+   ],
+   [
+    44,
+    152
+   ],
+   [
+    44,
+    153
+   ],
+   [
+    44,
+    154
+   ],
+   [
+    45,
+    151
+   ],
+   [
+    45,
+    152
+   ],
+   [
+    45,
+    153
+   ],
+   [
+    45,
+    154
+   ],
+   [
+    46,
+    151
+   ],
+   [
+    46,
+    152
+   ],
+   [
+    46,
+    153
+   ],
+   [
+    46,
+    154
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 43, col 151)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Celadon Avenue",
+   "kind": "avenue",
+   "x": 10,
+   "z": 92,
+   "w": 310,
+   "d": 15
+  },
+  {
+   "name": "Route 16 Road",
+   "kind": "street",
+   "x": 0,
+   "z": 148,
+   "w": 140,
+   "d": 11
+  },
+  {
+   "name": "Game Corner Street",
+   "kind": "street",
+   "x": 232,
+   "z": 107,
+   "w": 11,
+   "d": 93
+  },
+  {
+   "name": "Hotel Road",
+   "kind": "street",
+   "x": 140,
+   "z": 200,
+   "w": 170,
+   "d": 11
+  },
+  {
+   "name": "North Row Lane",
+   "kind": "lane",
+   "x": 10,
+   "z": 14,
+   "w": 4,
+   "d": 78
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 7",
+   "side": "E",
+   "from": 92,
+   "to": 107,
+   "atlas_tile": [
+    44,
+    155
+   ]
+  },
+  {
+   "route": "Route 16",
+   "side": "W",
+   "from": 148,
+   "to": 159,
+   "atlas_tile": [
+    44,
+    150
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "x": 14,
+   "z": 14,
+   "w": 296,
+   "d": 78,
+   "front": "south",
+   "fill": "auto",
+   "name": "North row"
+  },
+  {
+   "x": 14,
+   "z": 107,
+   "w": 126,
+   "d": 41,
+   "front": "NS",
+   "fill": "park",
+   "name": "Fountain park"
+  },
+  {
+   "x": 140,
+   "z": 107,
+   "w": 92,
+   "d": 93,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Game Corner block"
+  },
+  {
+   "x": 243,
+   "z": 107,
+   "w": 67,
+   "d": 93,
+   "front": "west",
+   "fill": "auto",
+   "name": "East houses"
+  },
+  {
+   "x": 14,
+   "z": 159,
+   "w": 86,
+   "d": 91,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Gym block"
+  },
+  {
+   "x": 140,
+   "z": 211,
+   "w": 170,
+   "d": 39,
+   "front": "north",
+   "fill": "auto",
+   "name": "Hotel row"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Celadon Department Store",
+   "game_building": "Celadon Department Store",
+   "structure": "custom",
+   "kind": "building",
+   "x": 20,
+   "z": 20,
+   "w": 48,
+   "d": 66,
+   "rotation": 180,
+   "faces": "south",
+   "template": "ccs:houses/celadon/3x2/department_store (33x22x33); kit E (department_store) is the nearest kit piece",
+   "height_hint": 56,
+   "notes": "Largest shop in Kanto, 6 floors + rooftop garden. Two entrances on the south face."
+  },
+  {
+   "id": "S2",
+   "name": "Celadon Condominiums",
+   "game_building": "Celadon Mansion / Condominiums",
+   "structure": "custom",
+   "kind": "building",
+   "x": 104,
+   "z": 26,
+   "w": 48,
+   "d": 60,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 40,
+   "notes": "Kit D (apartments) at 8-9 floors with a roof garden works; back entrance on the north side in the games."
+  },
+  {
+   "id": "S3",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 278,
+   "z": 62,
+   "w": 22,
+   "d": 23,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S4",
+   "name": "Game Corner",
+   "game_building": "Rocket Game Corner (Team Rocket Hideout below)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 150,
+   "z": 110,
+   "w": 52,
+   "d": 40,
+   "rotation": 180,
+   "faces": "south",
+   "template": "ccs:houses/celadon/2x2/game_center (22x22x25)",
+   "notes": "Hideout: 4 basement floors under it."
+  },
+  {
+   "id": "S5",
+   "name": "Prize Exchange",
+   "game_building": "Game Corner prize exchange",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 206,
+   "z": 116,
+   "w": 22,
+   "d": 22,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S6",
+   "name": "Celadon Gym",
+   "game_building": "Erika's Gym",
+   "structure": "cobbleverse:erika",
+   "kind": "building",
+   "x": 36,
+   "z": 170,
+   "w": 27,
+   "d": 23,
+   "rotation": 0,
+   "faces": "north",
+   "notes": "In the games the door is on the south side, into a flower garden; here it faces the Route 16 road."
+  },
+  {
+   "id": "S7",
+   "name": "Celadon Hotel",
+   "game_building": "Celadon Hotel",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 250,
+   "z": 214,
+   "w": 40,
+   "d": 30,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S8",
+   "name": "Restaurant",
+   "game_building": "Celadon restaurant",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 200,
+   "z": 214,
+   "w": 26,
+   "d": 24,
+   "rotation": 0,
+   "faces": "north"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 886017,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "green",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 162,
+    "z": 56,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b02",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 71318,
+   "floors": 10,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "green",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 198,
+    "z": 56,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b03",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 212466,
+   "floors": 10,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "green",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 234,
+    "z": 56,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "b04",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 556995,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 243,
+    "z": 117,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b05",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 527895,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 243,
+    "z": 153,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b06",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 305863,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "grey",
+    "accent": "cyan",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 153,
+    "z": 211,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  }
+ ],
+ "parks": [
+  {
+   "name": "Fountain park",
+   "kind": "park",
+   "x": 14,
+   "z": 107,
+   "w": 126,
+   "d": 41
+  },
+  {
+   "name": "Gym flower garden",
+   "kind": "park",
+   "x": 14,
+   "z": 196,
+   "w": 86,
+   "d": 54
+  },
+  {
+   "name": "Celadon gardens (south forest edge)",
+   "kind": "park",
+   "x": 0,
+   "z": 250,
+   "w": 320,
+   "d": 70
+  }
+ ],
+ "plazas": [
+  {
+   "name": "Game Corner forecourt",
+   "kind": "plaza",
+   "x": 140,
+   "z": 154,
+   "w": 92,
+   "d": 46
+  }
+ ],
+ "water": [
+  {
+   "name": "Celadon pond (bridge on the Route 16 road)",
+   "x": 100,
+   "z": 159,
+   "w": 40,
+   "d": 80
+  }
+ ],
+ "counts": {
+  "office": 1,
+  "apartments": 3,
+  "lowrise": 2
+ },
+ "style": {
+  "mood": "Kanto's rich, green, slightly showy city: shopping (the Department Store), perfume and flowers (Erika), the Game Corner with a secret underneath. Calm, leafy, prosperous.",
+  "architecture": "Modern mid-rise with gardens. Teal-roofed 4-6 storey condominiums, a tall Department Store with a rooftop garden, a low glamorous Game Corner with lit signs, a Japanese-style hotel. Medium density, wide spacing.",
+  "heights": "Department Store 56; condominiums 30-40; others 12-25.",
+  "palette": {
+   "main": [
+    {
+     "role": "walls",
+     "colour": "pale sage / grey-green",
+     "blocks": [
+      "light_gray_concrete",
+      "smooth_stone",
+      "calcite"
+     ]
+    },
+    {
+     "role": "roofs",
+     "colour": "teal-green",
+     "blocks": [
+      "cyan_terracotta",
+      "oxidized_cut_copper",
+      "warped_planks"
+     ]
+    },
+    {
+     "role": "trim",
+     "colour": "soft white",
+     "blocks": [
+      "smooth_quartz",
+      "white_terracotta",
+      "birch_planks"
+     ]
+    },
+    {
+     "role": "ground",
+     "colour": "light grey paving",
+     "blocks": [
+      "polished_diorite",
+      "smooth_stone_slab"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "flowers",
+     "colour": "pink and red beds",
+     "blocks": [
+      "pink_tulip",
+      "red_tulip",
+      "peony",
+      "flowering_azalea"
+     ]
+    },
+    {
+     "role": "Game Corner and Dept Store signs",
+     "colour": "magenta / gold",
+     "blocks": [
+      "magenta_concrete",
+      "gold_block",
+      "redstone_lamp"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "pale grey diorite and smooth stone, wide sidewalks",
+   "greenery": "everywhere: hedged lawns, flower beds along every frontage, a fountain park, a pond with a bridge, tree-lined edges",
+   "edges": "pond with stone edging and a white bridge",
+   "lighting": "white lamp posts (end_rod tops on quartz posts) along the avenue",
+   "furniture": "benches around the fountain, planters, flower stalls",
+   "signage": "big Department Store sign band, lit Game Corner marquee"
+  },
+  "signature": [
+   "Department Store with the rooftop garden and vending machines",
+   "Game Corner and its prize exchange",
+   "the fountain park and the pond bridge",
+   "Erika's Gym behind flower beds"
+  ],
+  "kit": {
+   "scheme": "cool",
+   "apartments": {
+    "glass": [
+     "clear",
+     "blue"
+    ],
+    "cladding": [
+     "white",
+     "grey"
+    ],
+    "accent": [
+     "green",
+     "cyan"
+    ],
+    "roofs": [
+     "roof_garden",
+     "default"
+    ]
+   },
+   "office": {
+    "glass": [
+     "blue",
+     "clear"
+    ],
+    "cladding": [
+     "white",
+     "quartz"
+    ],
+    "accent": [
+     "green",
+     "cyan"
+    ],
+    "roofs": [
+     "roof_garden"
+    ]
+   },
+   "dept": {
+    "glass": [
+     "clear"
+    ],
+    "cladding": [
+     "green",
+     "quartz"
+    ],
+    "accent": [
+     "red"
+    ],
+    "roofs": [
+     "roof_garden"
+    ]
+   }
+  },
+  "missing": [
+   "Game Corner (low, lit marquee)",
+   "teal pitched-roof condominium (kit D has flat roofs)",
+   "Celadon Hotel",
+   "garden/flower-bed street piece"
+  ]
+ },
+ "recommended_footprint": "4 x 3 tiles (320 x 240) plus forest, or keep 4 x 4 and let the south quarter be the gardens (as here)."
+}

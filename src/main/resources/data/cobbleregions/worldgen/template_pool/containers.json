@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "cobblemon_cities_structures"
+      ]
+    }
+  ],
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "ccs:houses/vermilion/2x2/containers",
+        "processors": "ccs:vermilion/general",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

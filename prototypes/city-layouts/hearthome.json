@@ -1,0 +1,783 @@
+{
+ "city": "Hearthome",
+ "region": "Sinnoh",
+ "game_version": "Platinum (Diamond/Pearl the same plan; the Gym interior differs)",
+ "character": "Warm brick and timber town of 2-5 storeys: the domed Super Contest Hall on the north side, Amity Square park behind it, a church (Foreign Building), and a big fountain plaza at the south gate. Friendly, low, lots of planters.",
+ "city_seed": 108,
+ "footprint": {
+  "atlas_region": "sinnoh",
+  "tile_rows": [
+   92,
+   95
+  ],
+  "tile_cols": [
+   68,
+   71
+  ],
+  "tiles": [
+   [
+    92,
+    68
+   ],
+   [
+    92,
+    69
+   ],
+   [
+    92,
+    70
+   ],
+   [
+    92,
+    71
+   ],
+   [
+    93,
+    68
+   ],
+   [
+    93,
+    69
+   ],
+   [
+    93,
+    70
+   ],
+   [
+    93,
+    71
+   ],
+   [
+    94,
+    68
+   ],
+   [
+    94,
+    69
+   ],
+   [
+    94,
+    70
+   ],
+   [
+    94,
+    71
+   ],
+   [
+    95,
+    68
+   ],
+   [
+    95,
+    69
+   ],
+   [
+    95,
+    70
+   ],
+   [
+    95,
+    71
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 92, col 68)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Contest Road",
+   "kind": "avenue",
+   "x": 0,
+   "z": 124,
+   "w": 320,
+   "d": 15
+  },
+  {
+   "name": "Market Street",
+   "kind": "street",
+   "x": 10,
+   "z": 215,
+   "w": 300,
+   "d": 11
+  },
+  {
+   "name": "West Street",
+   "kind": "street",
+   "x": 105,
+   "z": 139,
+   "w": 11,
+   "d": 76
+  },
+  {
+   "name": "East Street",
+   "kind": "street",
+   "x": 205,
+   "z": 139,
+   "w": 11,
+   "d": 76
+  },
+  {
+   "name": "Plaza Avenue",
+   "kind": "avenue",
+   "x": 160,
+   "z": 300,
+   "w": 15,
+   "d": 20
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 208",
+   "side": "W",
+   "from": 124,
+   "to": 139,
+   "atlas_tile": [
+    93,
+    67
+   ]
+  },
+  {
+   "route": "Route 209",
+   "side": "E",
+   "from": 124,
+   "to": 139,
+   "atlas_tile": [
+    93,
+    72
+   ]
+  },
+  {
+   "route": "Route 212",
+   "side": "S",
+   "from": 160,
+   "to": 175,
+   "atlas_tile": [
+    96,
+    70
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "x": 10,
+   "z": 64,
+   "w": 116,
+   "d": 60,
+   "front": "south",
+   "fill": "auto",
+   "name": "North-west"
+  },
+  {
+   "x": 194,
+   "z": 64,
+   "w": 116,
+   "d": 60,
+   "front": "south",
+   "fill": "auto",
+   "name": "North-east"
+  },
+  {
+   "x": 10,
+   "z": 139,
+   "w": 95,
+   "d": 76,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Church block"
+  },
+  {
+   "x": 116,
+   "z": 139,
+   "w": 89,
+   "d": 76,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Mart block"
+  },
+  {
+   "x": 216,
+   "z": 139,
+   "w": 94,
+   "d": 76,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Hotel block"
+  },
+  {
+   "x": 10,
+   "z": 226,
+   "w": 80,
+   "d": 84,
+   "front": "north",
+   "fill": "auto",
+   "name": "South-west"
+  },
+  {
+   "x": 230,
+   "z": 226,
+   "w": 80,
+   "d": 84,
+   "front": "north",
+   "fill": "auto",
+   "name": "South-east"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Amity Square",
+   "game_building": "Amity Square",
+   "structure": "custom",
+   "kind": "park",
+   "x": 40,
+   "z": 0,
+   "w": 240,
+   "d": 64,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "Walled park with gatehouses at its west and east ends, as in the game (NW and NE corner gates)."
+  },
+  {
+   "id": "S2",
+   "name": "Super Contest Hall",
+   "game_building": "Pokemon Super Contest Hall",
+   "structure": "custom",
+   "kind": "building",
+   "x": 126,
+   "z": 68,
+   "w": 68,
+   "d": 56,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 30,
+   "notes": "Grey dome on a round base."
+  },
+  {
+   "id": "S3",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 24,
+   "z": 92,
+   "w": 22,
+   "d": 23,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S4",
+   "name": "Bebe's house",
+   "game_building": "Bebe's house",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 54,
+   "z": 92,
+   "w": 22,
+   "d": 22,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S5",
+   "name": "Hearthome Gym",
+   "game_building": "Fantina's Gym",
+   "structure": "cobbleverse:fannie",
+   "kind": "building",
+   "x": 250,
+   "z": 82,
+   "w": 41,
+   "d": 33,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S6",
+   "name": "Foreign Building",
+   "game_building": "Foreign Building (church)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 14,
+   "z": 160,
+   "w": 34,
+   "d": 50,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 28
+  },
+  {
+   "id": "S7",
+   "name": "Poke Mart",
+   "game_building": "Poke Mart",
+   "structure": "cobbleregions:pokemart",
+   "kind": "building",
+   "x": 122,
+   "z": 146,
+   "w": 23,
+   "d": 22,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S8",
+   "name": "Poffin House",
+   "game_building": "Poffin House",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 150,
+   "z": 146,
+   "w": 24,
+   "d": 24,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S9",
+   "name": "Pokemon Fan Club",
+   "game_building": "Pokemon Fan Club",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 222,
+   "z": 146,
+   "w": 26,
+   "d": 24,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S10",
+   "name": "Pokemon Hotel",
+   "game_building": "Pokemon Hotel",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 254,
+   "z": 146,
+   "w": 40,
+   "d": 40,
+   "rotation": 0,
+   "faces": "north",
+   "notes": "Kit D (apartments) at 5-6 floors."
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 959975,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "red",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 86,
+    "z": 88,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b02",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 158690,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "cream",
+    "accent": "red",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 198,
+    "z": 88,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 4,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b03",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 277306,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "brown",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 57,
+    "z": 139,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b04",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 177350,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "brick",
+    "accent": "brown",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 57,
+    "z": 179,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b05",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 373533,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "terracotta",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 124,
+    "z": 179,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b06",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 966280,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "cream",
+    "accent": "red",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 160,
+    "z": 179,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 3,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b07",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 57953,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "red",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 14,
+    "z": 226,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b08",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 447087,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "brick",
+    "accent": "brown",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 50,
+    "z": 226,
+    "w": 36,
+    "d": 36,
+    "block": 5
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b09",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 281879,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "brick",
+    "accent": "terracotta",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 234,
+    "z": 226,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b10",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 462398,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "brick",
+    "accent": "red",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 270,
+    "z": 226,
+    "w": 36,
+    "d": 36,
+    "block": 6
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  }
+ ],
+ "parks": [],
+ "plazas": [
+  {
+   "name": "Fountain plaza",
+   "kind": "plaza",
+   "x": 90,
+   "z": 226,
+   "w": 140,
+   "d": 74
+  }
+ ],
+ "water": [],
+ "counts": {
+  "lowrise": 6,
+  "apartments": 4
+ },
+ "style": {
+  "mood": "\"The city of warm hearts\": friendly, romantic, a little old-European; contests, Amity Square, a church, a ghost-type Gym.",
+  "architecture": "Traditional European town: red-brick and timber 2-5 storey buildings with steep pitched roofs and dormers, a domed Contest Hall, a Gothic-ish church in grey stone. Medium density.",
+  "heights": "Contest Hall 30; church 28; houses 10-20; hotel 25.",
+  "palette": {
+   "main": [
+    {
+     "role": "walls",
+     "colour": "red-brown brick",
+     "blocks": [
+      "bricks",
+      "mud_bricks",
+      "terracotta"
+     ]
+    },
+    {
+     "role": "timber",
+     "colour": "warm wood",
+     "blocks": [
+      "spruce_planks",
+      "stripped_spruce_log"
+     ]
+    },
+    {
+     "role": "roofs",
+     "colour": "dark slate / plum",
+     "blocks": [
+      "deepslate_tile_stairs",
+      "brown_terracotta",
+      "dark_oak_stairs"
+     ]
+    },
+    {
+     "role": "paving",
+     "colour": "beige-brown setts",
+     "blocks": [
+      "packed_mud",
+      "smooth_sandstone",
+      "brown_concrete_powder"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "planters and flowers",
+     "colour": "green and pink",
+     "blocks": [
+      "azalea_leaves",
+      "pink_petals",
+      "allium"
+     ]
+    },
+    {
+     "role": "Contest Hall dome",
+     "colour": "pale grey with gold",
+     "blocks": [
+      "light_gray_concrete",
+      "gold_block"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "warm beige setts with brick edging",
+   "greenery": "hedged planters at every door, Amity Square park, flowers at the fountains",
+   "edges": "forest all round; the Mt. Coronet side to the west",
+   "lighting": "black iron lamp posts with blue lights (game) - use soul_lantern on dark posts",
+   "furniture": "benches, three fountains in the south plaza",
+   "signage": "hanging wooden signs"
+  },
+  "signature": [
+   "Super Contest Hall dome",
+   "Amity Square with its two gatehouses",
+   "the Foreign Building church",
+   "fountain plaza at the south gate"
+  ],
+  "kit": {
+   "scheme": "warm",
+   "apartments": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream"
+    ],
+    "accent": [
+     "brown",
+     "red",
+     "terracotta"
+    ],
+    "roofs": [
+     "default",
+     "roof_garden"
+    ]
+   }
+  },
+  "missing": [
+   "steep pitched-roof brick townhouse (kit has only flat roofs)",
+   "Contest Hall dome",
+   "church",
+   "Amity Square"
+  ]
+ },
+ "recommended_footprint": "current footprint fits"
+}

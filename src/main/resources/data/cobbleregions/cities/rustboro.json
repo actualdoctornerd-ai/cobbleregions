@@ -1,0 +1,174 @@
+{
+ "city": "rustboro",
+ "name": "Rustboro",
+ "template": "cobbleregions:cities/rustboro",
+ "size": [
+  230,
+  67,
+  228
+ ],
+ "band": 62,
+ "entries": [
+  {
+   "route": "Route 115",
+   "side": "N",
+   "from": 146,
+   "to": 151,
+   "depth": 0,
+   "gate": false
+  },
+  {
+   "route": "Route 104",
+   "side": "S",
+   "from": 114,
+   "to": 125,
+   "depth": 3,
+   "gate": false
+  },
+  {
+   "route": "Route 116 / Rusturf Tunnel",
+   "side": "E",
+   "from": 84,
+   "to": 89,
+   "depth": 0,
+   "gate": false
+  }
+ ],
+ "gym": {
+  "plot": [
+   166,
+   44,
+   39,
+   35
+  ],
+  "structure": "cobbleverse:petra",
+  "rotation": 180
+ },
+ "center": {
+  "plot": [
+   84,
+   94,
+   22,
+   23
+  ],
+  "door": {
+   "x": 100,
+   "y": 1,
+   "z": 105,
+   "side": "E"
+  },
+  "nurse": {
+   "x": 89,
+   "y": 1,
+   "z": 106
+  }
+ },
+ "marts": [
+  {
+   "kind": "pokemart",
+   "name": "Poke Mart",
+   "plot": [
+    126,
+    168,
+    22,
+    22
+   ],
+   "merchants": [
+    {
+     "x": 137,
+     "y": 1,
+     "z": 181
+    }
+   ]
+  }
+ ],
+ "reserved": [
+  [
+   166,
+   44,
+   39,
+   35
+  ]
+ ],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Devon Corporation",
+   "structure": "custom",
+   "as": "placeholder: community",
+   "plot": [
+    92,
+    6,
+    52,
+    48
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S2",
+   "name": "Rustboro Gym",
+   "structure": "cobbleverse:petra",
+   "as": "placeholder: lawn (gym base)",
+   "plot": [
+    166,
+    44,
+    39,
+    35
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S3",
+   "name": "Trainers' School",
+   "structure": "lowrise",
+   "as": "kit:civic (2 floors)",
+   "plot": [
+    170,
+    94,
+    40,
+    30
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "S4",
+   "name": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "plot": [
+    84,
+    94,
+    22,
+    23
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S5",
+   "name": "Cutter's house",
+   "structure": "lowrise",
+   "as": "placeholder: fountain",
+   "plot": [
+    40,
+    94,
+    22,
+    22
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "S6",
+   "name": "Poke Mart",
+   "structure": "cobbleregions:pokemart",
+   "as": "ccs:pokemart",
+   "plot": [
+    126,
+    168,
+    22,
+    22
+   ],
+   "rotation": 270
+  }
+ ],
+ "entities": 0
+}

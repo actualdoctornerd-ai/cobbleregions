@@ -1,0 +1,16 @@
+name: Idea or improvement
+description: Make something closer to the games, or add something new
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should change, and where (region, town, route).
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: How the games do it
+      description: A link (Bulbapedia, Serebii) or screenshot of the game's version, if it's about matching the games.

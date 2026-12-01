@@ -1,0 +1,837 @@
+{
+ "city": "Veilstone",
+ "region": "Sinnoh",
+ "game_version": "Platinum (Diamond/Pearl the same; BDSP swaps the Game Corner for a clothes shop)",
+ "character": "A city cut into a rocky basin, on stepped terraces with stairs. Team Galactic HQ on a raised plateau to the north, grey warehouses beside it, the Department Store as the tallest civic building, meteorites in a rock garden on the east side.",
+ "city_seed": 109,
+ "footprint": {
+  "atlas_region": "sinnoh",
+  "tile_rows": [
+   77,
+   80
+  ],
+  "tile_cols": [
+   97,
+   100
+  ],
+  "tiles": [
+   [
+    77,
+    97
+   ],
+   [
+    77,
+    98
+   ],
+   [
+    77,
+    99
+   ],
+   [
+    77,
+    100
+   ],
+   [
+    78,
+    97
+   ],
+   [
+    78,
+    98
+   ],
+   [
+    78,
+    99
+   ],
+   [
+    78,
+    100
+   ],
+   [
+    79,
+    97
+   ],
+   [
+    79,
+    98
+   ],
+   [
+    79,
+    99
+   ],
+   [
+    79,
+    100
+   ],
+   [
+    80,
+    97
+   ],
+   [
+    80,
+    98
+   ],
+   [
+    80,
+    99
+   ],
+   [
+    80,
+    100
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 77, col 97)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Veilstone Avenue",
+   "kind": "street",
+   "x": 0,
+   "z": 92,
+   "w": 320,
+   "d": 11
+  },
+  {
+   "name": "Centre Street",
+   "kind": "street",
+   "x": 112,
+   "z": 103,
+   "w": 11,
+   "d": 207
+  },
+  {
+   "name": "Game Corner Road",
+   "kind": "street",
+   "x": 10,
+   "z": 180,
+   "w": 300,
+   "d": 11
+  },
+  {
+   "name": "South Road",
+   "kind": "street",
+   "x": 10,
+   "z": 280,
+   "w": 250,
+   "d": 11
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 215",
+   "side": "W",
+   "from": 92,
+   "to": 103,
+   "atlas_tile": [
+    78,
+    96
+   ]
+  },
+  {
+   "route": "Route 214",
+   "side": "E",
+   "from": 92,
+   "to": 103,
+   "atlas_tile": [
+    78,
+    101
+   ],
+   "notes": "The game exit is at the south-east; the atlas road leaves east and then turns south."
+  }
+ ],
+ "blocks": [
+  {
+   "x": 10,
+   "z": 0,
+   "w": 165,
+   "d": 92,
+   "front": "south",
+   "fill": "auto",
+   "name": "Warehouse yard"
+  },
+  {
+   "x": 10,
+   "z": 103,
+   "w": 102,
+   "d": 77,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Gym block"
+  },
+  {
+   "x": 123,
+   "z": 103,
+   "w": 187,
+   "d": 77,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Department Store block"
+  },
+  {
+   "x": 10,
+   "z": 191,
+   "w": 102,
+   "d": 89,
+   "front": "NS",
+   "fill": "auto",
+   "name": "South-west"
+  },
+  {
+   "x": 123,
+   "z": 191,
+   "w": 187,
+   "d": 89,
+   "front": "NS",
+   "fill": "auto",
+   "name": "Game Corner block"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Team Galactic HQ",
+   "game_building": "Galactic Veilstone Building",
+   "structure": "cobbleverse:team_galactic_hq",
+   "kind": "building",
+   "x": 192,
+   "z": 6,
+   "w": 112,
+   "d": 80,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 53,
+   "notes": "On a raised plateau (+6..8) with a stair to Veilstone Avenue; kit B (galactic) towers can flank it as annexes."
+  },
+  {
+   "id": "S2",
+   "name": "Galactic Warehouse",
+   "game_building": "Galactic Warehouse",
+   "structure": "custom",
+   "kind": "building",
+   "x": 16,
+   "z": 10,
+   "w": 80,
+   "d": 48,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S3",
+   "name": "Veilstone Gym",
+   "game_building": "Maylene's Gym",
+   "structure": "cobbleverse:marzia",
+   "kind": "building",
+   "x": 30,
+   "z": 144,
+   "w": 41,
+   "d": 33,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S4",
+   "name": "Veilstone Department Store",
+   "game_building": "Veilstone Department Store",
+   "structure": "custom",
+   "kind": "building",
+   "x": 130,
+   "z": 110,
+   "w": 37,
+   "d": 40,
+   "rotation": 0,
+   "faces": "north",
+   "height_hint": 48,
+   "notes": "Kit E (department_store) at 6-8 floors with the two balloons on the roof."
+  },
+  {
+   "id": "S5",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 230,
+   "z": 110,
+   "w": 22,
+   "d": 23,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S6",
+   "name": "Game Corner",
+   "game_building": "Veilstone Game Corner",
+   "structure": "custom",
+   "kind": "building",
+   "x": 140,
+   "z": 196,
+   "w": 48,
+   "d": 32,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S7",
+   "name": "Prize Exchange",
+   "game_building": "Prize Exchange",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 196,
+   "z": 196,
+   "w": 22,
+   "d": 22,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S8",
+   "name": "Massage Girl's house",
+   "game_building": "Massage Girl's house",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 76,
+   "z": 196,
+   "w": 22,
+   "d": 22,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S9",
+   "name": "Meteorite garden",
+   "game_building": "Veilstone meteorites",
+   "structure": "custom",
+   "kind": "park",
+   "x": 250,
+   "z": 196,
+   "w": 60,
+   "d": 80,
+   "rotation": 0,
+   "faces": "north",
+   "notes": "Four boulders in rough ground."
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "seed": 739526,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "smoke",
+    "cladding": "deepslate",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 128,
+    "z": 56,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 8,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b02",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 730347,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 25,
+    "z": 103,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b03",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "edge",
+   "seed": 49595,
+   "floors": 7,
+   "variant": {
+    "base": "galactic",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "yellow",
+    "roof": "mast",
+    "floors": 7
+   },
+   "lot": {
+    "x": 61,
+    "z": 103,
+    "w": 36,
+    "d": 36,
+    "block": 1
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "short variant (kit minimum is 7)"
+  },
+  {
+   "id": "b04",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 97103,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "stone",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 270,
+    "z": 103,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b05",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "edge",
+   "seed": 49211,
+   "floors": 7,
+   "variant": {
+    "base": "galactic",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "yellow",
+    "roof": "mast",
+    "floors": 7
+   },
+   "lot": {
+    "x": 198,
+    "z": 144,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 7)"
+  },
+  {
+   "id": "b06",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 8086,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "stone",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 234,
+    "z": 144,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b07",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "edge",
+   "seed": 287523,
+   "floors": 7,
+   "variant": {
+    "base": "galactic",
+    "glass": "blue",
+    "cladding": "blue",
+    "accent": "yellow",
+    "roof": "default",
+    "floors": 7
+   },
+   "lot": {
+    "x": 270,
+    "z": 144,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 6,
+   "needs": "short variant (kit minimum is 7)"
+  },
+  {
+   "id": "b08",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 481343,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "stone",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 25,
+    "z": 191,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b09",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 789444,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "stone",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 25,
+    "z": 244,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 3,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b10",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 108172,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 61,
+    "z": 244,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 3,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b11",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 53687,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "stone",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 126,
+    "z": 244,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b12",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 302564,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "stone",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 162,
+    "z": 244,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b13",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 864238,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "stone",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 198,
+    "z": 244,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 180,
+   "faces": "south"
+  }
+ ],
+ "parks": [],
+ "plazas": [],
+ "water": [],
+ "counts": {
+  "office": 1,
+  "apartments": 6,
+  "galactic": 3,
+  "lowrise": 3
+ },
+ "style": {
+  "mood": "A city carved out of rock in a mountain basin: hard, grey, industrial, with Team Galactic watching from the HQ and the meteorites as a local legend.",
+  "architecture": "Modern-industrial on stepped stone terraces: concrete blocks with flat roofs, warehouses, the brick-red Department Store with balloons, the Galactic building on a plateau with dishes.",
+  "heights": "Galactic HQ 53; Department Store 48; houses 12-20; warehouses 15.",
+  "palette": {
+   "main": [
+    {
+     "role": "rock and terraces",
+     "colour": "grey stone",
+     "blocks": [
+      "stone",
+      "cobblestone",
+      "andesite",
+      "tuff"
+     ]
+    },
+    {
+     "role": "walls",
+     "colour": "concrete grey",
+     "blocks": [
+      "gray_concrete",
+      "light_gray_concrete",
+      "polished_tuff"
+     ]
+    },
+    {
+     "role": "roofs",
+     "colour": "dark slate",
+     "blocks": [
+      "polished_deepslate",
+      "deepslate_tile_slab"
+     ]
+    },
+    {
+     "role": "paving",
+     "colour": "grey slab with green inlays",
+     "blocks": [
+      "smooth_stone",
+      "stone_bricks",
+      "moss_carpet"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "Galactic",
+     "colour": "Galactic blue and yellow (HQ only)",
+     "blocks": [
+      "blue_concrete",
+      "yellow_concrete"
+     ]
+    },
+    {
+     "role": "Department Store",
+     "colour": "brick red",
+     "blocks": [
+      "red_nether_bricks",
+      "red_terracotta"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "grey stone slabs; stairs between terrace levels",
+   "greenery": "sparse: trees on terrace edges, grass in the meteorite field, forest around",
+   "edges": "rock walls of the basin; cliff to the north",
+   "lighting": "utilitarian lamp posts",
+   "furniture": "stairs, retaining walls, crates by the warehouse",
+   "signage": "Game Corner marquee, Galactic \"G\" logo"
+  },
+  "signature": [
+   "Team Galactic HQ on the plateau with dishes",
+   "warehouses",
+   "stepped terraces and stairs",
+   "meteorite rock garden",
+   "Department Store balloons"
+  ],
+  "kit": {
+   "scheme": "neutral",
+   "galactic": {
+    "glass": [
+     "blue",
+     "smoke"
+    ],
+    "cladding": [
+     "blue",
+     "grey",
+     "navy"
+    ],
+    "accent": [
+     "yellow"
+    ],
+    "roofs": [
+     "default",
+     "mast"
+    ]
+   },
+   "office": {
+    "glass": [
+     "smoke"
+    ],
+    "cladding": [
+     "grey",
+     "deepslate"
+    ],
+    "accent": [
+     "grey",
+     "blue"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white"
+    ],
+    "accent": [
+     "grey",
+     "stone"
+    ],
+    "roofs": [
+     "default"
+    ]
+   }
+  },
+  "missing": [
+   "terrace/retaining-wall pieces with stairs",
+   "warehouse",
+   "Game Corner"
+  ]
+ },
+ "recommended_footprint": "current footprint fits"
+}

@@ -1,0 +1,645 @@
+{
+ "city": "Mauville",
+ "region": "Hoenn",
+ "game_version": "Omega Ruby/Alpha Sapphire (the redeveloped covered city); Ruby/Sapphire/Emerald is a small open grid",
+ "character": "ORAS Mauville is one big three-floor complex around an open atrium with a Poke Ball floor and a statue: Pokemon Center and Mart on the atrium, shops, TV Mauville, Food Court, Rydel's Cycles, Mauville Hills flats on 3F. Routes 111 and 110 run straight through it.",
+ "city_seed": 106,
+ "footprint": {
+  "atlas_region": "hoenn",
+  "tile_rows": [
+   50,
+   52
+  ],
+  "tile_cols": [
+   53,
+   55
+  ],
+  "tiles": [
+   [
+    50,
+    53
+   ],
+   [
+    50,
+    54
+   ],
+   [
+    50,
+    55
+   ],
+   [
+    51,
+    53
+   ],
+   [
+    51,
+    54
+   ],
+   [
+    51,
+    55
+   ],
+   [
+    52,
+    53
+   ],
+   [
+    52,
+    54
+   ],
+   [
+    52,
+    55
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 50, col 53)",
+  "size": [
+   240,
+   80,
+   240
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Route 111-110 Avenue",
+   "kind": "avenue",
+   "x": 112,
+   "z": 0,
+   "w": 15,
+   "d": 240
+  },
+  {
+   "name": "Gym Lane",
+   "kind": "lane",
+   "x": 0,
+   "z": 37,
+   "w": 112,
+   "d": 7
+  },
+  {
+   "name": "Cross Street",
+   "kind": "street",
+   "x": 0,
+   "z": 180,
+   "w": 240,
+   "d": 11
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 111",
+   "side": "N",
+   "from": 112,
+   "to": 127,
+   "atlas_tile": [
+    49,
+    54
+   ]
+  },
+  {
+   "route": "Route 110",
+   "side": "S",
+   "from": 112,
+   "to": 127,
+   "atlas_tile": [
+    53,
+    54
+   ]
+  },
+  {
+   "route": "Route 117",
+   "side": "W",
+   "from": 180,
+   "to": 191,
+   "atlas_tile": [
+    52,
+    52
+   ]
+  },
+  {
+   "route": "Route 118",
+   "side": "E",
+   "from": 180,
+   "to": 191,
+   "atlas_tile": [
+    52,
+    56
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "x": 0,
+   "z": 0,
+   "w": 112,
+   "d": 37,
+   "front": "NS",
+   "fill": "none",
+   "name": "Gym corner"
+  },
+  {
+   "x": 127,
+   "z": 0,
+   "w": 113,
+   "d": 44,
+   "front": "NS",
+   "fill": "park",
+   "name": "North green"
+  },
+  {
+   "x": 192,
+   "z": 44,
+   "w": 48,
+   "d": 136,
+   "front": "west",
+   "fill": "auto",
+   "name": "East strip"
+  },
+  {
+   "x": 0,
+   "z": 191,
+   "w": 112,
+   "d": 49,
+   "front": "north",
+   "fill": "auto",
+   "name": "South-west"
+  },
+  {
+   "x": 127,
+   "z": 191,
+   "w": 113,
+   "d": 49,
+   "front": "north",
+   "fill": "auto",
+   "name": "South-east"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Mauville City complex",
+   "game_building": "Mauville (ORAS covered city)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 48,
+   "z": 44,
+   "w": 144,
+   "d": 128,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 30,
+   "notes": "3 floors. Open atrium (92..148, 76..132) with the Poke Ball floor and Wattson statue; the avenue passes through gates on its N and S faces. Inside: PC and Mart (atrium north side), Rydel's Cycles (east), closed Game Corner (SW), TV Mauville, Food Court, Mauville Hills apartments (3F)."
+  },
+  {
+   "id": "S2",
+   "name": "Mauville Gym",
+   "game_building": "Wattson's Gym",
+   "structure": "cobbleverse:walter",
+   "kind": "building",
+   "x": 4,
+   "z": 0,
+   "w": 39,
+   "d": 35,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S3",
+   "name": "Pokemon Center (in complex)",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 96,
+   "z": 52,
+   "w": 22,
+   "d": 23,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "Inside the complex, on the atrium."
+  },
+  {
+   "id": "S4",
+   "name": "Poke Mart (in complex)",
+   "game_building": "Poke Mart",
+   "structure": "cobbleregions:pokemart",
+   "kind": "building",
+   "x": 122,
+   "z": 52,
+   "w": 23,
+   "d": 22,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "Inside the complex, on the atrium."
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "edge",
+   "seed": 288354,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 192,
+    "z": 58,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 7,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b02",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 20577,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 7
+   },
+   "lot": {
+    "x": 192,
+    "z": 94,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 270,
+   "faces": "west"
+  },
+  {
+   "id": "b03",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 41577,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 192,
+    "z": 130,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 270,
+   "faces": "west",
+   "wanted_floors": 4,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b04",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 474775,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "grey",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 2,
+    "z": 191,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b05",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "edge",
+   "seed": 149464,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 38,
+    "z": 191,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b06",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 235193,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 74,
+    "z": 191,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b07",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 418413,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "orange",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 129,
+    "z": 191,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b08",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "edge",
+   "seed": 523263,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 165,
+    "z": 191,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 4,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b09",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "seed": 548279,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "orange",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 201,
+    "z": 191,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north"
+  }
+ ],
+ "parks": [
+  {
+   "name": "North green",
+   "kind": "park",
+   "x": 127,
+   "z": 0,
+   "w": 113,
+   "d": 44
+  }
+ ],
+ "plazas": [
+  {
+   "name": "Mauville atrium (inside the complex)",
+   "kind": "plaza",
+   "x": 92,
+   "z": 76,
+   "w": 56,
+   "d": 56
+  }
+ ],
+ "water": [],
+ "counts": {
+  "office": 3,
+  "apartments": 4,
+  "lowrise": 2
+ },
+ "style": {
+  "mood": "ORAS: a gleaming, all-in-one indoor city built by Wattson; bright, electric, a shopping mall with flats on top. (RSE: a modest crossroads town with a cycling road.)",
+  "architecture": "Futuristic-commercial megastructure: three floors of arcades around an open atrium, glass roofs, shopfronts inside, a residential top floor. Outside, low buildings and the Gym.",
+  "heights": "Complex 30; Gym 20; outside blocks 12-30.",
+  "palette": {
+   "main": [
+    {
+     "role": "structure",
+     "colour": "warm white",
+     "blocks": [
+      "smooth_quartz",
+      "quartz_pillar",
+      "calcite"
+     ]
+    },
+    {
+     "role": "cladding",
+     "colour": "light grey",
+     "blocks": [
+      "light_gray_concrete",
+      "polished_diorite"
+     ]
+    },
+    {
+     "role": "frames and floor",
+     "colour": "brown-copper",
+     "blocks": [
+      "cut_copper",
+      "stripped_mangrove_log",
+      "brown_terracotta"
+     ]
+    },
+    {
+     "role": "atrium floor",
+     "colour": "green and brick (Poke Ball pattern)",
+     "blocks": [
+      "moss_block",
+      "bricks",
+      "smooth_stone"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "electric",
+     "colour": "yellow",
+     "blocks": [
+      "yellow_concrete",
+      "lightning_rod",
+      "redstone_lamp"
+     ]
+    },
+    {
+     "role": "glass",
+     "colour": "clear skylights",
+     "blocks": [
+      "glass",
+      "glass_pane"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "polished stone floors inside; cycle-road asphalt outside",
+   "greenery": "atrium lawn with the Poke Ball pattern, potted trees in the arcades",
+   "edges": "none (inland)",
+   "lighting": "many: sea lanterns and redstone lamps on the arcade ceilings, lit shop signs",
+   "furniture": "food-court tables, vending machines, benches around the statue",
+   "signage": "shop signs on every arcade bay"
+  },
+  "signature": [
+   "the covered complex with the atrium statue",
+   "routes running straight through it",
+   "Rydel's Cycles",
+   "TV Mauville",
+   "Wattson's Gym"
+  ],
+  "kit": {
+   "scheme": "neutral",
+   "office": {
+    "glass": [
+     "clear",
+     "blue"
+    ],
+    "cladding": [
+     "white",
+     "quartz"
+    ],
+    "accent": [
+     "grey",
+     "orange"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "clear"
+    ],
+    "cladding": [
+     "white",
+     "quartz"
+    ],
+    "accent": [
+     "grey",
+     "orange"
+    ],
+    "roofs": [
+     "default",
+     "roof_garden"
+    ]
+   }
+  },
+  "missing": [
+   "the whole complex (custom, the biggest single build in this set)",
+   "arcade/shopfront interior pieces"
+  ]
+ },
+ "recommended_footprint": "Keep 3 x 3 but add Mauville to BIG_CITIES (largest city in Hoenn in ORAS); the complex is one custom structure."
+}

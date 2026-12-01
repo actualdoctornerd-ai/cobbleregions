@@ -1,0 +1,33 @@
+# Build output and IDE files
+.gradle/
+build/
+out/
+bin/
+*.iml
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+
+# Dev runs (./gradlew runPreviewServer) and their logs
+run/
+run-preview/
+logs/
+
+# Third-party jars kept locally for testing or research. Never commit them: most aren't ours to share.
+libs-test/
+libs-pack/
+
+# Release staging: the built jar and copied credits. INSTALL.txt is the source of the install note.
+share/*.jar
+share/CREDITS.md
+
+# Generated PDFs. cobbleverse-site-maps.pdf shows COBBLEVERSE builds, which are all rights reserved.
+docs/*.pdf
+
+# Renders of COBBLEVERSE builds (all rights reserved), used only as local references
+prototypes/skyscrapers/ref_*.png
+prototypes/skyscrapers/lineup_with_cobbleverse.png
+
+# Working notes with local paths (task K-07); not published
+docs/agent-notes/

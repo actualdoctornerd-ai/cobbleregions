@@ -1,0 +1,186 @@
+{
+ "city": "celadon",
+ "name": "Celadon",
+ "template": "cobbleregions:cities/celadon",
+ "size": [
+  314,
+  51,
+  304
+ ],
+ "band": 80,
+ "entries": [
+  {
+   "route": "Route 7",
+   "side": "E",
+   "from": 94,
+   "to": 105,
+   "depth": 1,
+   "gate": false
+  },
+  {
+   "route": "Route 16",
+   "side": "W",
+   "from": 144,
+   "to": 149,
+   "depth": 0,
+   "gate": false
+  }
+ ],
+ "gym": {
+  "plot": [
+   36,
+   160,
+   27,
+   23
+  ],
+  "structure": "cobbleverse:erika",
+  "rotation": 0
+ },
+ "center": {
+  "plot": [
+   272,
+   62,
+   22,
+   23
+  ],
+  "door": {
+   "x": 282,
+   "y": 1,
+   "z": 79,
+   "side": "S"
+  },
+  "nurse": {
+   "x": 283,
+   "y": 1,
+   "z": 68
+  }
+ },
+ "marts": [
+  {
+   "kind": "dept_mart",
+   "name": "Celadon Department Store",
+   "plot": [
+    20,
+    20,
+    48,
+    66
+   ],
+   "merchants": []
+  }
+ ],
+ "reserved": [
+  [
+   36,
+   160,
+   27,
+   23
+  ]
+ ],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Celadon Department Store",
+   "structure": "custom",
+   "as": "dept_mart (7 floors, 10 merchants)",
+   "plot": [
+    20,
+    20,
+    48,
+    66
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S2",
+   "name": "Celadon Condominiums",
+   "structure": "custom",
+   "as": "placeholder: park: fountain_tiered",
+   "plot": [
+    104,
+    26,
+    48,
+    60
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S3",
+   "name": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "plot": [
+    272,
+    62,
+    22,
+    23
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S4",
+   "name": "Game Corner",
+   "structure": "cobbleregions:game_corner",
+   "as": "placeholder: meadow",
+   "plot": [
+    150,
+    106,
+    52,
+    40
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S5",
+   "name": "Prize Exchange",
+   "structure": "lowrise",
+   "as": "placeholder: fountain",
+   "plot": [
+    206,
+    112,
+    22,
+    22
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S6",
+   "name": "Celadon Gym",
+   "structure": "cobbleverse:erika",
+   "as": "placeholder: lawn (gym base)",
+   "plot": [
+    36,
+    160,
+    27,
+    23
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "S7",
+   "name": "Celadon Hotel",
+   "structure": "lowrise",
+   "as": "kit:hotel (6 floors)",
+   "plot": [
+    244,
+    198,
+    40,
+    30
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "S8",
+   "name": "Restaurant",
+   "structure": "lowrise",
+   "as": "kit:cafe (2 floors)",
+   "plot": [
+    200,
+    198,
+    26,
+    24
+   ],
+   "rotation": 0
+  }
+ ],
+ "entities": 10
+}

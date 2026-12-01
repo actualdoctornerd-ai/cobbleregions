@@ -1,0 +1,3273 @@
+{
+ "max_y": 79,
+ "base_plot": {
+  "office": [
+   29,
+   31
+  ],
+  "galactic": [
+   35,
+   37
+  ],
+  "broadcast": [
+   29,
+   31
+  ],
+  "apartments": [
+   29,
+   29
+  ],
+  "dept": [
+   35,
+   37
+  ],
+  "shopflat": [
+   30,
+   29
+  ],
+  "cafe": [
+   30,
+   27
+  ],
+  "small_office": [
+   24,
+   29
+  ],
+  "townhouses": [
+   34,
+   24
+  ],
+  "hotel": [
+   26,
+   26
+  ],
+  "warehouse": [
+   34,
+   27
+  ],
+  "civic": [
+   30,
+   30
+  ],
+  "plaza_lot": [
+   36,
+   36
+  ],
+  "park_lot": [
+   36,
+   36
+  ],
+  "promenade_lot": [
+   36,
+   36
+  ],
+  "dept_mart": [
+   35,
+   37
+  ],
+  "gatehouse": [
+   15,
+   13
+  ],
+  "house": [
+   15,
+   20
+  ],
+  "barn": [
+   15,
+   20
+  ],
+  "shed": [
+   7,
+   8
+  ]
+ },
+ "floors": {
+  "office": {
+   "default": 14,
+   "min": 5,
+   "max": 14
+  },
+  "galactic": {
+   "default": 9,
+   "min": 3,
+   "max": 9
+  },
+  "broadcast": {
+   "default": 11,
+   "min": 9,
+   "max": 11
+  },
+  "apartments": {
+   "default": 12,
+   "min": 3,
+   "max": 16
+  },
+  "dept": {
+   "default": 8,
+   "min": 3,
+   "max": 10
+  },
+  "shopflat": {
+   "default": 2,
+   "min": 2,
+   "max": 3
+  },
+  "cafe": {
+   "default": 2,
+   "min": 1,
+   "max": 3
+  },
+  "small_office": {
+   "default": 4,
+   "min": 3,
+   "max": 5
+  },
+  "townhouses": {
+   "default": 2,
+   "min": 2,
+   "max": 3
+  },
+  "hotel": {
+   "default": 6,
+   "min": 4,
+   "max": 9
+  },
+  "warehouse": {
+   "default": 1,
+   "min": 1,
+   "max": 1
+  },
+  "civic": {
+   "default": 2,
+   "min": 2,
+   "max": 3
+  },
+  "plaza_lot": {
+   "default": 1,
+   "min": 1,
+   "max": 1
+  },
+  "park_lot": {
+   "default": 1,
+   "min": 1,
+   "max": 1
+  },
+  "promenade_lot": {
+   "default": 1,
+   "min": 1,
+   "max": 1
+  },
+  "dept_mart": {
+   "default": 7,
+   "min": 6,
+   "max": 10
+  },
+  "gatehouse": {
+   "default": 1,
+   "min": 1,
+   "max": 2
+  },
+  "house": {
+   "default": 2,
+   "min": 1,
+   "max": 2
+  },
+  "barn": {
+   "default": 1,
+   "min": 1,
+   "max": 1
+  },
+  "shed": {
+   "default": 1,
+   "min": 1,
+   "max": 1
+  }
+ },
+ "footprint_delta": [
+  -4,
+  4
+ ],
+ "roofs": {
+  "office": [
+   "default",
+   "helipad",
+   "mast",
+   "antenna_cluster",
+   "roof_garden"
+  ],
+  "galactic": [
+   "default",
+   "default",
+   "default",
+   "mast",
+   "antenna_cluster"
+  ],
+  "broadcast": [
+   "default"
+  ],
+  "apartments": [
+   "default",
+   "roof_garden",
+   "antenna_cluster",
+   "water_tank"
+  ],
+  "dept": [
+   "default",
+   "default",
+   "helipad",
+   "roof_garden",
+   "antenna_cluster"
+  ],
+  "shopflat": [
+   "default",
+   "roof_garden",
+   "water_tank",
+   "antenna_cluster"
+  ],
+  "cafe": [
+   "default",
+   "roof_garden"
+  ],
+  "small_office": [
+   "default",
+   "roof_garden",
+   "antenna_cluster",
+   "helipad"
+  ],
+  "townhouses": [
+   "default"
+  ],
+  "hotel": [
+   "default",
+   "default",
+   "roof_garden",
+   "helipad"
+  ],
+  "warehouse": [
+   "default"
+  ],
+  "civic": [
+   "default",
+   "roof_garden"
+  ],
+  "plaza_lot": [
+   "default"
+  ],
+  "park_lot": [
+   "default"
+  ],
+  "promenade_lot": [
+   "default"
+  ],
+  "dept_mart": [
+   "default",
+   "default",
+   "helipad",
+   "roof_garden",
+   "antenna_cluster"
+  ],
+  "gatehouse": [
+   "default"
+  ],
+  "house": [
+   "default"
+  ],
+  "barn": [
+   "default"
+  ],
+  "shed": [
+   "default"
+  ]
+ },
+ "palettes": {
+  "office": {
+   "glass": {
+    "blue": {},
+    "cyan": {
+     "light_blue_stained_glass": "cyan_stained_glass"
+    },
+    "smoke": {
+     "light_blue_stained_glass": "light_gray_stained_glass"
+    },
+    "navy": {
+     "light_blue_stained_glass": "blue_stained_glass"
+    },
+    "clear": {
+     "light_blue_stained_glass": "glass"
+    }
+   },
+   "cladding": {
+    "grey": {},
+    "white": {
+     "light_gray_concrete": "white_concrete"
+    },
+    "sandstone": {
+     "light_gray_concrete": "smooth_sandstone",
+     "smooth_quartz": "cut_sandstone",
+     "quartz_pillar": "chiseled_sandstone",
+     "smooth_quartz_slab": "smooth_sandstone_slab",
+     "smooth_quartz_stairs": "smooth_sandstone_stairs"
+    },
+    "deepslate": {
+     "light_gray_concrete": "polished_deepslate",
+     "smooth_quartz": "deepslate_tiles",
+     "smooth_quartz_slab": "deepslate_tile_slab",
+     "smooth_quartz_stairs": "deepslate_tile_stairs"
+    },
+    "quartz": {
+     "light_gray_concrete": "quartz_block"
+    },
+    "brick": {
+     "light_gray_concrete": "bricks",
+     "smooth_quartz": "smooth_stone",
+     "smooth_quartz_slab": "smooth_stone_slab",
+     "smooth_quartz_stairs": "stone_brick_stairs"
+    }
+   },
+   "accent": {
+    "cyan": {},
+    "blue": {
+     "cyan_terracotta": "blue_terracotta"
+    },
+    "sky": {
+     "cyan_terracotta": "light_blue_concrete"
+    },
+    "orange": {
+     "cyan_terracotta": "orange_terracotta"
+    },
+    "green": {
+     "cyan_terracotta": "lime_terracotta"
+    },
+    "red": {
+     "cyan_terracotta": "red_terracotta"
+    },
+    "grey": {
+     "cyan_terracotta": "light_gray_terracotta"
+    },
+    "brown": {
+     "cyan_terracotta": "brown_terracotta"
+    },
+    "terracotta": {
+     "cyan_terracotta": "terracotta"
+    }
+   }
+  },
+  "galactic": {
+   "glass": {
+    "blue": {},
+    "cyan": {
+     "light_blue_stained_glass": "cyan_stained_glass"
+    },
+    "smoke": {
+     "light_blue_stained_glass": "light_gray_stained_glass",
+     "blue_stained_glass": "gray_stained_glass"
+    },
+    "clear": {
+     "light_blue_stained_glass": "glass",
+     "blue_stained_glass": "light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "blue": {},
+    "cyan": {
+     "blue_concrete": "cyan_concrete"
+    },
+    "grey": {
+     "blue_concrete": "gray_concrete"
+    },
+    "black": {
+     "blue_concrete": "black_concrete"
+    },
+    "purple": {
+     "blue_concrete": "purple_concrete"
+    },
+    "white": {
+     "blue_concrete": "light_gray_concrete"
+    },
+    "navy": {
+     "blue_concrete": "blue_terracotta"
+    },
+    "sand": {
+     "blue_concrete": "smooth_sandstone"
+    }
+   },
+   "accent": {
+    "yellow": {},
+    "orange": {
+     "yellow_concrete": "orange_concrete"
+    },
+    "lime": {
+     "yellow_concrete": "lime_concrete"
+    },
+    "sky": {
+     "yellow_concrete": "light_blue_concrete"
+    },
+    "red": {
+     "yellow_concrete": "red_concrete"
+    }
+   }
+  },
+  "broadcast": {
+   "glass": {
+    "blue": {},
+    "cyan": {
+     "light_blue_stained_glass": "cyan_stained_glass"
+    },
+    "smoke": {
+     "light_blue_stained_glass": "light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "grey": {},
+    "light": {
+     "gray_concrete": "light_gray_concrete"
+    },
+    "deepslate": {
+     "gray_concrete": "polished_deepslate"
+    },
+    "white": {
+     "gray_concrete": "white_concrete",
+     "cyan_terracotta": "light_blue_terracotta"
+    }
+   },
+   "accent": {
+    "orange": {},
+    "red": {
+     "orange_terracotta": "red_terracotta"
+    },
+    "redwhite": {
+     "orange_terracotta": "white_terracotta",
+     "yellow_concrete": "red_concrete"
+    },
+    "cyan": {
+     "orange_terracotta": "cyan_terracotta"
+    },
+    "white": {
+     "orange_terracotta": "white_terracotta"
+    },
+    "grey": {
+     "orange_terracotta": "light_gray_terracotta"
+    }
+   }
+  },
+  "apartments": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "glass": "light_blue_stained_glass"
+    },
+    "smoke": {
+     "glass": "light_gray_stained_glass"
+    },
+    "cyan": {
+     "glass": "cyan_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "white_terracotta": "smooth_sandstone"
+    },
+    "brick": {
+     "white_terracotta": "bricks",
+     "bricks": "stone_bricks"
+    },
+    "grey": {
+     "white_terracotta": "light_gray_concrete"
+    },
+    "white": {
+     "white_terracotta": "white_concrete"
+    },
+    "quartz": {
+     "white_terracotta": "smooth_quartz"
+    }
+   },
+   "accent": {
+    "orange": {},
+    "red": {
+     "orange_terracotta": "red_terracotta"
+    },
+    "brown": {
+     "orange_terracotta": "brown_terracotta"
+    },
+    "cyan": {
+     "orange_terracotta": "cyan_terracotta"
+    },
+    "green": {
+     "orange_terracotta": "green_terracotta"
+    },
+    "blue": {
+     "orange_terracotta": "blue_terracotta"
+    },
+    "terracotta": {
+     "orange_terracotta": "terracotta"
+    },
+    "grey": {
+     "orange_terracotta": "gray_terracotta"
+    },
+    "stone": {
+     "orange_terracotta": "polished_andesite"
+    }
+   }
+  },
+  "dept": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "glass": "light_blue_stained_glass"
+    },
+    "smoke": {
+     "glass": "light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "prismarine": {},
+    "deepslate": {
+     "dark_prismarine": "polished_deepslate",
+     "dark_prismarine_stairs": "polished_deepslate_stairs"
+    },
+    "green": {
+     "dark_prismarine": "green_terracotta"
+    },
+    "navy": {
+     "dark_prismarine": "blue_terracotta"
+    },
+    "quartz": {
+     "dark_prismarine": "quartz_block",
+     "black_concrete": "gray_concrete",
+     "dark_prismarine_stairs": "quartz_stairs"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "red_concrete": "blue_concrete",
+     "red_nether_bricks": "deepslate_tiles",
+     "red_nether_brick_stairs": "deepslate_tile_stairs",
+     "red_nether_brick_slab": "deepslate_tile_slab",
+     "red_wall_banner": "blue_wall_banner"
+    },
+    "orange": {
+     "red_concrete": "orange_concrete",
+     "red_nether_bricks": "bricks",
+     "red_nether_brick_stairs": "brick_stairs",
+     "red_nether_brick_slab": "brick_slab",
+     "red_wall_banner": "orange_wall_banner"
+    },
+    "teal": {
+     "red_concrete": "cyan_concrete",
+     "red_nether_bricks": "prismarine_bricks",
+     "red_nether_brick_stairs": "prismarine_brick_stairs",
+     "red_nether_brick_slab": "prismarine_brick_slab",
+     "red_wall_banner": "cyan_wall_banner"
+    }
+   }
+  },
+  "shopflat": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "cafe": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "small_office": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "townhouses": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "hotel": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "warehouse": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "civic": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "plaza_lot": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "park_lot": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "promenade_lot": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "dept_mart": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "glass": "light_blue_stained_glass"
+    },
+    "smoke": {
+     "glass": "light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "prismarine": {},
+    "deepslate": {
+     "dark_prismarine": "polished_deepslate",
+     "dark_prismarine_stairs": "polished_deepslate_stairs"
+    },
+    "green": {
+     "dark_prismarine": "green_terracotta"
+    },
+    "navy": {
+     "dark_prismarine": "blue_terracotta"
+    },
+    "quartz": {
+     "dark_prismarine": "quartz_block",
+     "black_concrete": "gray_concrete",
+     "dark_prismarine_stairs": "quartz_stairs"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "red_concrete": "blue_concrete",
+     "red_nether_bricks": "deepslate_tiles",
+     "red_nether_brick_stairs": "deepslate_tile_stairs",
+     "red_nether_brick_slab": "deepslate_tile_slab",
+     "red_wall_banner": "blue_wall_banner"
+    },
+    "orange": {
+     "red_concrete": "orange_concrete",
+     "red_nether_bricks": "bricks",
+     "red_nether_brick_stairs": "brick_stairs",
+     "red_nether_brick_slab": "brick_slab",
+     "red_wall_banner": "orange_wall_banner"
+    },
+    "teal": {
+     "red_concrete": "cyan_concrete",
+     "red_nether_bricks": "prismarine_bricks",
+     "red_nether_brick_stairs": "prismarine_brick_stairs",
+     "red_nether_brick_slab": "prismarine_brick_slab",
+     "red_wall_banner": "cyan_wall_banner"
+    }
+   }
+  },
+  "gatehouse": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "house": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "barn": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  },
+  "shed": {
+   "glass": {
+    "clear": {},
+    "blue": {
+     "minecraft:glass": "minecraft:light_blue_stained_glass"
+    },
+    "smoke": {
+     "minecraft:glass": "minecraft:light_gray_stained_glass"
+    }
+   },
+   "cladding": {
+    "cream": {},
+    "sandstone": {
+     "minecraft:white_terracotta": "minecraft:smooth_sandstone",
+     "minecraft:smooth_sandstone": "minecraft:cut_sandstone",
+     "minecraft:smooth_sandstone_slab": "minecraft:cut_sandstone_slab",
+     "minecraft:smooth_quartz": "minecraft:quartz_block",
+     "minecraft:smooth_quartz_stairs": "minecraft:quartz_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:quartz_slab",
+     "minecraft:deepslate_tiles": "minecraft:spruce_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:spruce_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:spruce_slab"
+    },
+    "brick": {
+     "minecraft:white_terracotta": "minecraft:bricks",
+     "minecraft:smooth_sandstone": "minecraft:mud_bricks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:mud_brick_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:mud_brick_slab",
+     "minecraft:smooth_quartz": "minecraft:stone_bricks",
+     "minecraft:smooth_quartz_stairs": "minecraft:stone_brick_stairs",
+     "minecraft:smooth_quartz_slab": "minecraft:stone_brick_slab"
+    },
+    "grey": {
+     "minecraft:white_terracotta": "minecraft:light_gray_concrete",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:deepslate_tiles": "minecraft:polished_deepslate",
+     "minecraft:deepslate_tile_stairs": "minecraft:polished_deepslate_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:polished_deepslate_slab"
+    },
+    "white": {
+     "minecraft:white_terracotta": "minecraft:white_concrete",
+     "minecraft:smooth_sandstone": "minecraft:calcite"
+    },
+    "stone": {
+     "minecraft:white_terracotta": "minecraft:stone_bricks",
+     "minecraft:smooth_sandstone": "minecraft:polished_andesite",
+     "minecraft:smooth_sandstone_stairs": "minecraft:polished_andesite_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:polished_andesite_slab",
+     "minecraft:smooth_quartz": "minecraft:smooth_stone",
+     "minecraft:smooth_quartz_slab": "minecraft:smooth_stone_slab"
+    },
+    "timber": {
+     "minecraft:smooth_sandstone": "minecraft:spruce_planks",
+     "minecraft:smooth_sandstone_stairs": "minecraft:spruce_stairs",
+     "minecraft:smooth_sandstone_slab": "minecraft:spruce_slab",
+     "minecraft:smooth_quartz": "minecraft:stripped_spruce_log",
+     "minecraft:deepslate_tiles": "minecraft:dark_oak_planks",
+     "minecraft:deepslate_tile_stairs": "minecraft:dark_oak_stairs",
+     "minecraft:deepslate_tile_slab": "minecraft:dark_oak_slab"
+    }
+   },
+   "accent": {
+    "red": {},
+    "blue": {
+     "minecraft:red_terracotta": "minecraft:blue_terracotta",
+     "minecraft:red_wool": "minecraft:blue_wool"
+    },
+    "green": {
+     "minecraft:red_terracotta": "minecraft:green_terracotta",
+     "minecraft:red_wool": "minecraft:green_wool"
+    },
+    "brown": {
+     "minecraft:red_terracotta": "minecraft:brown_terracotta",
+     "minecraft:red_wool": "minecraft:brown_wool"
+    },
+    "teal": {
+     "minecraft:red_terracotta": "minecraft:cyan_terracotta",
+     "minecraft:red_wool": "minecraft:cyan_wool"
+    },
+    "grey": {
+     "minecraft:red_terracotta": "minecraft:gray_terracotta",
+     "minecraft:red_wool": "minecraft:light_gray_wool"
+    },
+    "gold": {
+     "minecraft:red_terracotta": "minecraft:yellow_terracotta",
+     "minecraft:red_wool": "minecraft:yellow_wool"
+    }
+   }
+  }
+ },
+ "schemes": {
+  "cool": {
+   "office": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "quartz"
+    ],
+    "accent": [
+     "cyan",
+     "grey",
+     "blue"
+    ]
+   },
+   "galactic": {
+    "glass": [
+     "blue",
+     "smoke"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "navy"
+    ],
+    "accent": [
+     "yellow"
+    ]
+   },
+   "broadcast": {
+    "glass": [
+     "blue",
+     "smoke"
+    ],
+    "cladding": [
+     "grey",
+     "light",
+     "white"
+    ],
+    "accent": [
+     "red",
+     "white",
+     "grey"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "clear",
+     "blue",
+     "smoke"
+    ],
+    "cladding": [
+     "white",
+     "grey",
+     "quartz"
+    ],
+    "accent": [
+     "grey",
+     "stone",
+     "terracotta"
+    ]
+   },
+   "dept": {
+    "glass": [
+     "clear",
+     "blue",
+     "smoke"
+    ],
+    "cladding": [
+     "prismarine",
+     "deepslate",
+     "quartz"
+    ],
+    "accent": [
+     "red",
+     "blue"
+    ]
+   },
+   "shopflat": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "cafe": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "small_office": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "townhouses": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "hotel": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "warehouse": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "civic": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "plaza_lot": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "park_lot": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "promenade_lot": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "dept_mart": {
+    "glass": [
+     "clear",
+     "blue",
+     "smoke"
+    ],
+    "cladding": [
+     "prismarine",
+     "deepslate",
+     "quartz"
+    ],
+    "accent": [
+     "red",
+     "blue"
+    ]
+   },
+   "gatehouse": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "house": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "barn": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   },
+   "shed": {
+    "glass": [
+     "blue",
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "grey",
+     "white",
+     "stone",
+     "cream"
+    ],
+    "accent": [
+     "blue",
+     "teal",
+     "grey",
+     "red"
+    ]
+   }
+  },
+  "warm": {
+   "office": {
+    "glass": [
+     "smoke",
+     "clear",
+     "blue"
+    ],
+    "cladding": [
+     "sandstone",
+     "brick",
+     "quartz"
+    ],
+    "accent": [
+     "brown",
+     "terracotta",
+     "grey"
+    ]
+   },
+   "galactic": {
+    "glass": [
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "white",
+     "sand",
+     "grey"
+    ],
+    "accent": [
+     "yellow"
+    ]
+   },
+   "broadcast": {
+    "glass": [
+     "smoke"
+    ],
+    "cladding": [
+     "light",
+     "white"
+    ],
+    "accent": [
+     "red",
+     "white"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick"
+    ],
+    "accent": [
+     "brown",
+     "terracotta",
+     "red"
+    ]
+   },
+   "dept": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "prismarine",
+     "green",
+     "navy"
+    ],
+    "accent": [
+     "red",
+     "orange"
+    ]
+   },
+   "shopflat": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "cafe": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "small_office": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "townhouses": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "hotel": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "warehouse": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "civic": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "plaza_lot": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "park_lot": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "promenade_lot": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "dept_mart": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "prismarine",
+     "green",
+     "navy"
+    ],
+    "accent": [
+     "red",
+     "orange"
+    ]
+   },
+   "gatehouse": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "house": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "barn": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   },
+   "shed": {
+    "glass": [
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone",
+     "brick",
+     "timber"
+    ],
+    "accent": [
+     "red",
+     "brown",
+     "green",
+     "gold"
+    ]
+   }
+  },
+  "neutral": {
+   "office": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "grey",
+     "quartz",
+     "sandstone",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "cyan",
+     "grey",
+     "terracotta"
+    ]
+   },
+   "galactic": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "grey",
+     "navy",
+     "sand",
+     "white"
+    ],
+    "accent": [
+     "yellow"
+    ]
+   },
+   "broadcast": {
+    "glass": [
+     "blue",
+     "smoke"
+    ],
+    "cladding": [
+     "grey",
+     "light",
+     "white"
+    ],
+    "accent": [
+     "grey",
+     "red",
+     "white"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "quartz",
+     "sandstone",
+     "white"
+    ],
+    "accent": [
+     "brown",
+     "grey",
+     "red",
+     "stone",
+     "terracotta"
+    ]
+   },
+   "dept": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "deepslate",
+     "green",
+     "navy",
+     "prismarine",
+     "quartz"
+    ],
+    "accent": [
+     "blue",
+     "orange",
+     "red"
+    ]
+   },
+   "shopflat": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "cafe": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "small_office": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "townhouses": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "hotel": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "warehouse": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "civic": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "plaza_lot": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "park_lot": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "promenade_lot": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "dept_mart": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "deepslate",
+     "green",
+     "navy",
+     "prismarine",
+     "quartz"
+    ],
+    "accent": [
+     "blue",
+     "orange",
+     "red"
+    ]
+   },
+   "gatehouse": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "house": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "barn": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   },
+   "shed": {
+    "glass": [
+     "blue",
+     "clear",
+     "smoke"
+    ],
+    "cladding": [
+     "brick",
+     "cream",
+     "grey",
+     "sandstone",
+     "stone",
+     "timber",
+     "white"
+    ],
+    "accent": [
+     "blue",
+     "brown",
+     "gold",
+     "green",
+     "grey",
+     "red",
+     "teal"
+    ]
+   }
+  }
+ },
+ "mirror": [
+  false,
+  true
+ ],
+ "role_defaults": {
+  "office": {
+   "wall": "light_gray_concrete",
+   "trim": "smooth_quartz",
+   "glass": "light_blue_stained_glass",
+   "accent": "cyan_terracotta"
+  },
+  "galactic": {
+   "wall": "blue_concrete",
+   "trim": "smooth_quartz",
+   "glass": "light_blue_stained_glass"
+  },
+  "broadcast": {
+   "wall": "gray_concrete",
+   "wall2": "orange_terracotta",
+   "trim": "polished_tuff",
+   "glass": "light_blue_stained_glass",
+   "accent": "cyan_terracotta"
+  },
+  "apartments": {
+   "wall": "white_terracotta",
+   "trim": "orange_terracotta",
+   "glass": "glass"
+  },
+  "dept": {
+   "trim": "dark_prismarine",
+   "glass": "glass",
+   "accent": "red_concrete"
+  },
+  "shopflat": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "cafe": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "small_office": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "townhouses": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "hotel": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "warehouse": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "civic": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "plaza_lot": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "park_lot": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "promenade_lot": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "dept_mart": {
+   "trim": "dark_prismarine",
+   "glass": "glass",
+   "accent": "red_concrete"
+  },
+  "gatehouse": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "house": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "barn": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  },
+  "shed": {
+   "wall": "white_terracotta",
+   "wall2": "smooth_sandstone",
+   "trim": "smooth_quartz",
+   "roof": "deepslate_tiles",
+   "glass": "glass",
+   "accent": "red_terracotta",
+   "awning": "red_wool",
+   "paving": "polished_andesite"
+  }
+ },
+ "city_palettes": "Variant(palette=\"city:<name>\") reads prototypes/city-layouts/<name>.json style.palette and maps its roles (wall, wall2, trim, roof, glass, accent, awning, paving) onto role_defaults; bright blocks are refused for structural roles",
+ "templates": {
+  "office": "castelia_glass_office",
+  "galactic": "galactic_stepped_hq",
+  "broadcast": "goldenrod_broadcast_tower",
+  "apartments": "saffron_apartments",
+  "dept": "celadon_department_store",
+  "shopflat": "kit_shopflat",
+  "cafe": "kit_cafe",
+  "small_office": "kit_small_office",
+  "townhouses": "kit_townhouses",
+  "hotel": "kit_hotel",
+  "warehouse": "kit_warehouse",
+  "civic": "kit_civic",
+  "plaza_lot": "kit_plaza_lot",
+  "park_lot": "kit_park_lot",
+  "promenade_lot": "kit_promenade_lot",
+  "dept_mart": "celadon_department_mart",
+  "gatehouse": "kit_gatehouse",
+  "house": "kit_house",
+  "barn": "kit_barn",
+  "shed": "kit_shed"
+ },
+ "seeding": "random.Random('<base>/<seed>') draws dw, dd, floors, roof, glass, cladding, accent, mirror in that order; palette choices come only from the given scheme"
+}

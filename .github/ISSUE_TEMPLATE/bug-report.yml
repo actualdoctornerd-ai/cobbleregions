@@ -1,0 +1,52 @@
+name: Worldgen problem
+description: Something generated wrong (floating building, road gap, wrong biome, crash...)
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: What you saw, and what you expected instead (the games are the reference for layout and geography).
+    validations:
+      required: true
+  - type: input
+    id: coords
+    attributes:
+      label: Coordinates
+      description: From the F3 screen (x, y, z). Several spots with the same problem can go in one issue.
+      placeholder: "-945, 70, 580"
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: World seed
+      description: "/seed in game. With the seed and coordinates anyone can regenerate the same spot."
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshots
+      description: Drag images here. Keep the F3 overlay visible if you can.
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Setup
+      options:
+        - COBBLEVERSE modpack
+        - COBBLEVERSE + other mods (list them below)
+        - Cobblemon without COBBLEVERSE
+        - Fabric API only (with or without Terralith)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Cobble Regions version
+      placeholder: "0.1.0"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Other mods, log excerpt, anything else
+      render: text

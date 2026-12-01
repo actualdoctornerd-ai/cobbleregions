@@ -1,0 +1,536 @@
+{
+ "city": "Rustboro",
+ "region": "Hoenn",
+ "game_version": "Omega Ruby/Alpha Sapphire (labelled guide map); RSE the same",
+ "character": "Stone-paved city of business: Devon Corporation's tall HQ at the head of the main street, a sea inlet to the north-west, the Gym and Trainers' School on the east side, a fountain square. Mid-rise, 4-9 storeys.",
+ "city_seed": 113,
+ "footprint": {
+  "atlas_region": "hoenn",
+  "tile_rows": [
+   47,
+   49
+  ],
+  "tile_cols": [
+   17,
+   19
+  ],
+  "tiles": [
+   [
+    47,
+    17
+   ],
+   [
+    47,
+    18
+   ],
+   [
+    47,
+    19
+   ],
+   [
+    48,
+    17
+   ],
+   [
+    48,
+    18
+   ],
+   [
+    48,
+    19
+   ],
+   [
+    49,
+    17
+   ],
+   [
+    49,
+    18
+   ],
+   [
+    49,
+    19
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 47, col 17)",
+  "size": [
+   240,
+   80,
+   240
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Rustboro Main Street",
+   "kind": "avenue",
+   "x": 112,
+   "z": 84,
+   "w": 15,
+   "d": 156
+  },
+  {
+   "name": "North Lane",
+   "kind": "street",
+   "x": 150,
+   "z": 0,
+   "w": 11,
+   "d": 84
+  },
+  {
+   "name": "Devon Avenue",
+   "kind": "street",
+   "x": 24,
+   "z": 84,
+   "w": 216,
+   "d": 11
+  },
+  {
+   "name": "South Street",
+   "kind": "street",
+   "x": 30,
+   "z": 165,
+   "w": 180,
+   "d": 11
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 115",
+   "side": "N",
+   "from": 150,
+   "to": 161,
+   "atlas_tile": [
+    46,
+    18
+   ],
+   "notes": "Passes east of Devon; the game exit is beside the HQ."
+  },
+  {
+   "route": "Route 104",
+   "side": "S",
+   "from": 112,
+   "to": 127,
+   "atlas_tile": [
+    50,
+    18
+   ]
+  },
+  {
+   "route": "Route 116 / Rusturf Tunnel",
+   "side": "E",
+   "from": 84,
+   "to": 95,
+   "atlas_tile": [
+    48,
+    20
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "x": 24,
+   "z": 0,
+   "w": 88,
+   "d": 84,
+   "front": "east",
+   "fill": "auto",
+   "name": "North-west"
+  },
+  {
+   "x": 161,
+   "z": 0,
+   "w": 79,
+   "d": 84,
+   "front": "south",
+   "fill": "auto",
+   "name": "Gym block"
+  },
+  {
+   "x": 24,
+   "z": 95,
+   "w": 88,
+   "d": 70,
+   "front": "north",
+   "fill": "auto",
+   "name": "PC block"
+  },
+  {
+   "x": 127,
+   "z": 95,
+   "w": 113,
+   "d": 70,
+   "front": "north",
+   "fill": "auto",
+   "name": "School block"
+  },
+  {
+   "x": 30,
+   "z": 176,
+   "w": 82,
+   "d": 64,
+   "front": "north",
+   "fill": "auto",
+   "name": "South-west"
+  },
+  {
+   "x": 127,
+   "z": 176,
+   "w": 113,
+   "d": 64,
+   "front": "north",
+   "fill": "auto",
+   "name": "South-east"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Devon Corporation",
+   "game_building": "Devon Corporation HQ",
+   "structure": "custom",
+   "kind": "building",
+   "x": 92,
+   "z": 6,
+   "w": 56,
+   "d": 48,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 70,
+   "notes": "Kit B (galactic stepped HQ) in stone/tan is the proposal's stand-in."
+  },
+  {
+   "id": "S2",
+   "name": "Rustboro Gym",
+   "game_building": "Roxanne's Gym",
+   "structure": "cobbleverse:petra",
+   "kind": "building",
+   "x": 176,
+   "z": 44,
+   "w": 39,
+   "d": 35,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S3",
+   "name": "Trainers' School",
+   "game_building": "Pokemon Trainers' School",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 180,
+   "z": 100,
+   "w": 40,
+   "d": 30,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S4",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 84,
+   "z": 100,
+   "w": 22,
+   "d": 23,
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "S5",
+   "name": "Cutter's house",
+   "game_building": "Cutter's house",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 40,
+   "z": 100,
+   "w": 22,
+   "d": 22,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S6",
+   "name": "Poke Mart",
+   "game_building": "Poke Mart",
+   "structure": "cobbleregions:pokemart",
+   "kind": "building",
+   "x": 130,
+   "z": 180,
+   "w": 23,
+   "d": 22,
+   "rotation": 270,
+   "faces": "west"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 644829,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 129,
+    "z": 95,
+    "w": 36,
+    "d": 36,
+    "block": 3
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 3,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b02",
+   "base": "lowrise",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 225840,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "stone",
+    "roof": "default",
+    "floors": 6
+   },
+   "lot": {
+    "x": 35,
+    "z": 176,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 2,
+   "needs": "village house from the town pool"
+  },
+  {
+   "id": "b03",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 450084,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "grey",
+    "accent": "grey",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 71,
+    "z": 176,
+    "w": 36,
+    "d": 36,
+    "block": 4
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 6,
+   "needs": "short variant (kit minimum is 10)"
+  }
+ ],
+ "parks": [
+  {
+   "name": "Fountain square",
+   "kind": "park",
+   "x": 176,
+   "z": 182,
+   "w": 50,
+   "d": 50
+  }
+ ],
+ "plazas": [
+  {
+   "name": "Devon forecourt",
+   "kind": "plaza",
+   "x": 92,
+   "z": 54,
+   "w": 56,
+   "d": 30
+  }
+ ],
+ "water": [
+  {
+   "name": "Sea inlet (north-west)",
+   "x": 0,
+   "z": 0,
+   "w": 24,
+   "d": 150
+  }
+ ],
+ "counts": {
+  "lowrise": 2,
+  "office": 1
+ },
+ "style": {
+  "mood": "Hoenn's city of business and learning: Devon Corporation, the Trainers' School, stone everywhere (\"rust\" and \"rock\"). Solid, respectable.",
+  "architecture": "Modern-traditional: stone-faced 3-6 storey buildings with flat roofs and chimneys, Devon a tall stone and glass HQ with a central tower.",
+  "heights": "Devon 70; offices 35-55; houses 10-20.",
+  "palette": {
+   "main": [
+    {
+     "role": "walls",
+     "colour": "beige stone",
+     "blocks": [
+      "smooth_sandstone",
+      "cut_sandstone",
+      "stone_bricks"
+     ]
+    },
+    {
+     "role": "second tone",
+     "colour": "warm grey",
+     "blocks": [
+      "polished_andesite",
+      "light_gray_concrete"
+     ]
+    },
+    {
+     "role": "roofs",
+     "colour": "dark grey",
+     "blocks": [
+      "polished_deepslate_slab",
+      "gray_terracotta"
+     ]
+    },
+    {
+     "role": "paving",
+     "colour": "stone setts",
+     "blocks": [
+      "stone_bricks",
+      "cobblestone",
+      "smooth_stone"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "Devon and Gym",
+     "colour": "yellow-gold",
+     "blocks": [
+      "yellow_terracotta",
+      "gold_block"
+     ]
+    },
+    {
+     "role": "windows",
+     "colour": "pale blue",
+     "blocks": [
+      "light_blue_stained_glass_pane"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "stone setts and slabs",
+   "greenery": "trees in planters, a fountain square, forest edges",
+   "edges": "sea inlet NW with stone embankment",
+   "lighting": "iron lamp posts",
+   "furniture": "benches around the fountain",
+   "signage": "Devon logo on the HQ"
+  },
+  "signature": [
+   "Devon Corporation HQ at the head of the main street",
+   "Trainers' School",
+   "fountain square",
+   "Rustboro Gym"
+  ],
+  "kit": {
+   "scheme": "warm",
+   "office": {
+    "glass": [
+     "smoke",
+     "clear"
+    ],
+    "cladding": [
+     "sandstone",
+     "grey"
+    ],
+    "accent": [
+     "grey",
+     "brown"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "galactic": {
+    "glass": [
+     "smoke"
+    ],
+    "cladding": [
+     "sand",
+     "grey"
+    ],
+    "accent": [
+     "yellow"
+    ],
+    "roofs": [
+     "default"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "clear"
+    ],
+    "cladding": [
+     "sandstone",
+     "cream"
+    ],
+    "accent": [
+     "stone",
+     "grey"
+    ],
+    "roofs": [
+     "default"
+    ]
+   }
+  },
+  "missing": [
+   "Devon HQ (custom)",
+   "chimneyed stone townhouse"
+  ]
+ },
+ "recommended_footprint": "Keep 3 x 3; consider adding Rustboro to BIG_CITIES (Devon tower + offices)."
+}

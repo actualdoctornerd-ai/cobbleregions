@@ -1,0 +1,175 @@
+package dev.cobbleregions.world;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.JigsawBlock;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * The level a surface building meets the ground. A structure's bounding-box bottom is not necessarily its floor:
+ * Pokemon Centers, Game Corners and other pack buildings can have basements. The entrance is found from the installed
+ * template itself, preferring an exterior lower door associated with its street-facing jigsaw connector. Results are
+ * deterministic and cached per template id.
+ */
+public final class StructureReference {
+    private StructureReference() {}
+
+    public record Floor(int y, String source) {}
+    private record Signal(int offset, String source, int rank) {}
+    private record SurfaceSignal(int offset, int blocks, String source) {}
+    private static final Signal NONE = new Signal(Integer.MIN_VALUE, "box bottom", 0);
+    private static final SurfaceSignal NO_SURFACE = new SurfaceSignal(Integer.MIN_VALUE, 0, "box bottom");
+    private static final Map<ResourceLocation, Signal> CACHE = new ConcurrentHashMap<>();
+    private static final Map<ResourceLocation, SurfaceSignal> WATER_CACHE = new ConcurrentHashMap<>();
+    private static volatile List<Block> doors;
+
+    /** The solid entrance-floor block in world coordinates; falls back to the structure box's bottom. */
+    public static Floor floor(List<? extends StructurePiece> pieces, StructureTemplateManager templates) {
+        BoundingBox all = BoundingBox.encapsulatingBoxes(pieces.stream().map(StructurePiece::getBoundingBox).toList()).orElse(null);
+        Floor best = null;
+        long bestScore = Long.MIN_VALUE;
+        if (templates != null) for (StructurePiece piece : pieces) {
+            if (!(piece instanceof PoolElementStructurePiece pe)) continue;
+            ResourceLocation id = templateId(pe);
+            if (id == null) continue;
+            Signal signal = CACHE.computeIfAbsent(id, key -> signal(key, templates));
+            if (signal == NONE) continue;
+            BoundingBox box = piece.getBoundingBox();
+            long area = (long) box.getXSpan() * box.getZSpan();
+            long score = (long) signal.rank() * 1_000_000_000L + area;
+            if (score > bestScore) {
+                bestScore = score;
+                best = new Floor(pe.getPosition().getY() + signal.offset(), signal.source() + " in " + id);
+            }
+        }
+        return best != null ? best : new Floor(all == null ? 0 : all.minY(), "box bottom");
+    }
+
+    public static Floor floor(StructurePiece piece, StructureTemplateManager templates) {
+        return floor(List.of(piece), templates);
+    }
+
+    /**
+     * The broad water/ice surface built into a structure, in world coordinates. Legendary Monuments' Sinnoh lakes
+     * start at an absolute Y and carry their own lake surface several blocks above the template bottom; aligning the
+     * bounding-box bottom therefore leaves the inner and outer lakes at different levels.
+     */
+    public static Floor waterSurface(List<? extends StructurePiece> pieces, StructureTemplateManager templates) {
+        BoundingBox all = BoundingBox.encapsulatingBoxes(pieces.stream().map(StructurePiece::getBoundingBox).toList()).orElse(null);
+        Floor best = null;
+        long bestScore = Long.MIN_VALUE;
+        if (templates != null) for (StructurePiece piece : pieces) {
+            if (!(piece instanceof PoolElementStructurePiece pe)) continue;
+            ResourceLocation id = templateId(pe);
+            if (id == null) continue;
+            SurfaceSignal signal = WATER_CACHE.computeIfAbsent(id, key -> waterSignal(key, templates));
+            if (signal == NO_SURFACE) continue;
+            long area = (long) piece.getBoundingBox().getXSpan() * piece.getBoundingBox().getZSpan();
+            long score = (long) signal.blocks() * 1_000_000L + area;
+            if (score > bestScore) {
+                bestScore = score;
+                best = new Floor(pe.getPosition().getY() + signal.offset(), signal.source() + " in " + id);
+            }
+        }
+        return best != null ? best : new Floor(all == null ? 0 : all.minY(), "box bottom (no water surface found)");
+    }
+
+    /** Extracts the installed template id from a single pool element's stable readable form. */
+    public static ResourceLocation templateId(PoolElementStructurePiece pe) {
+        String n = PieceNames.of(pe.getElement());
+        int a = n.lastIndexOf('['), b = n.indexOf(']', a);
+        return a >= 0 && b > a ? ResourceLocation.tryParse(n.substring(a + 1, b)) : null;
+    }
+
+    private static Signal signal(ResourceLocation id, StructureTemplateManager templates) {
+        StructureTemplate template = templates.get(id).orElse(null);
+        if (template == null || template.getSize().getX() == 0) return NONE;
+        StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(Rotation.NONE);
+        BoundingBox box = template.getBoundingBox(settings, BlockPos.ZERO);
+
+        List<int[]> jigsaws = new ArrayList<>(); // {y, edge distance, outward 0/1}
+        for (var info : template.filterBlocks(BlockPos.ZERO, settings, Blocks.JIGSAW)) {
+            if (!info.state().hasProperty(JigsawBlock.ORIENTATION)) continue;
+            Direction front = info.state().getValue(JigsawBlock.ORIENTATION).front();
+            if (front.getAxis().isVertical()) continue;
+            BlockPos p = info.pos();
+            int edge = edgeDistance(box, p);
+            boolean outward = switch (front) {
+                case NORTH -> p.getZ() <= box.minZ() + 1;
+                case SOUTH -> p.getZ() >= box.maxZ() - 1;
+                case WEST -> p.getX() <= box.minX() + 1;
+                case EAST -> p.getX() >= box.maxX() - 1;
+                default -> false;
+            };
+            jigsaws.add(new int[]{p.getY(), edge, outward ? 1 : 0});
+        }
+        jigsaws.sort(Comparator.<int[]>comparingInt(a -> -a[2]).thenComparingInt(a -> a[1]).thenComparingInt(a -> a[0]));
+        Integer connectorY = jigsaws.isEmpty() ? null : jigsaws.get(0)[0];
+
+        List<int[]> doorFloors = new ArrayList<>(); // {floor y, edge distance, gap from connector}
+        for (Block door : doorBlocks()) for (var info : template.filterBlocks(BlockPos.ZERO, settings, door)) {
+            if (!info.state().hasProperty(DoorBlock.HALF) || info.state().getValue(DoorBlock.HALF) != DoubleBlockHalf.LOWER) continue;
+            int edge = edgeDistance(box, info.pos());
+            if (edge > 4) continue; // an interior door cannot define the terrain reference
+            int floor = info.pos().getY() - 1;
+            doorFloors.add(new int[]{floor, edge, connectorY == null ? 0 : Math.abs(floor - connectorY)});
+        }
+        doorFloors.sort(Comparator.<int[]>comparingInt(a -> a[2]).thenComparingInt(a -> a[1]).thenComparingInt(a -> a[0]));
+        if (!doorFloors.isEmpty()) return new Signal(doorFloors.get(0)[0], "exterior entrance door", 2);
+        // Doors and horizontal jigsaws occupy the first free block where a player's feet stand; the floor is below them.
+        if (connectorY != null) return new Signal(connectorY - 1, "street-facing jigsaw", 1);
+        return NONE;
+    }
+
+    private static SurfaceSignal waterSignal(ResourceLocation id, StructureTemplateManager templates) {
+        StructureTemplate template = templates.get(id).orElse(null);
+        if (template == null || template.getSize().getX() == 0) return NO_SURFACE;
+        StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(Rotation.NONE);
+        Map<Integer, Integer> layers = new java.util.HashMap<>();
+        for (Block block : List.of(Blocks.WATER, Blocks.ICE, Blocks.FROSTED_ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE))
+            for (var info : template.filterBlocks(BlockPos.ZERO, settings, block)) layers.merge(info.pos().getY(), 1, Integer::sum);
+        if (layers.isEmpty()) return NO_SURFACE;
+        var best = layers.entrySet().stream().max(Comparator.<Map.Entry<Integer, Integer>>comparingInt(Map.Entry::getValue)
+                .thenComparingInt(Map.Entry::getKey)).orElseThrow();
+        int footprint = template.getSize().getX() * template.getSize().getZ();
+        // A decorative pond is not a structure's reference waterline. The lake pieces cover most of a template layer.
+        if (best.getValue() < Math.max(16, footprint / 8)) return NO_SURFACE;
+        return new SurfaceSignal(best.getKey(), best.getValue(), "broad water/ice surface");
+    }
+
+    private static int edgeDistance(BoundingBox box, BlockPos p) {
+        return Math.min(Math.min(p.getX() - box.minX(), box.maxX() - p.getX()),
+                Math.min(p.getZ() - box.minZ(), box.maxZ() - p.getZ()));
+    }
+
+    private static List<Block> doorBlocks() {
+        List<Block> out = doors;
+        if (out != null) return out;
+        synchronized (StructureReference.class) {
+            if (doors != null) return doors;
+            out = BuiltInRegistries.BLOCK.entrySet().stream()
+                    .sorted(Comparator.comparing(e -> e.getKey().location().toString()))
+                    .map(Map.Entry::getValue).filter(b -> b instanceof DoorBlock).toList();
+            doors = out;
+            return out;
+        }
+    }
+}

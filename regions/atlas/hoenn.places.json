@@ -1,0 +1,4251 @@
+{
+ "towns": [
+  {
+   "name": "Littleroot",
+   "kind": "town",
+   "maxBuildings": 10,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     37,
+     19
+    ],
+    [
+     37,
+     20
+    ],
+    [
+     37,
+     21
+    ],
+    [
+     38,
+     19
+    ],
+    [
+     38,
+     20
+    ],
+    [
+     38,
+     21
+    ],
+    [
+     39,
+     19
+    ],
+    [
+     39,
+     20
+    ],
+    [
+     39,
+     21
+    ]
+   ],
+   "village": [
+    "bca:village/default_mid",
+    "bca:village/default_small",
+    "set:minecraft:villages"
+   ],
+   "gym": null,
+   "buildings": [
+    [
+     "cobbleregions:lab"
+    ]
+   ],
+   "allow": []
+  },
+  {
+   "name": "Oldale",
+   "kind": "town",
+   "maxBuildings": 12,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     32,
+     19
+    ],
+    [
+     32,
+     20
+    ],
+    [
+     32,
+     21
+    ],
+    [
+     33,
+     19
+    ],
+    [
+     33,
+     20
+    ],
+    [
+     33,
+     21
+    ],
+    [
+     34,
+     19
+    ],
+    [
+     34,
+     20
+    ],
+    [
+     34,
+     21
+    ]
+   ],
+   "village": [
+    "bca:village/default_mid",
+    "bca:village/default_small",
+    "set:minecraft:villages"
+   ],
+   "gym": null,
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Petalburg",
+   "kind": "city",
+   "maxBuildings": 14,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     32,
+     14
+    ],
+    [
+     32,
+     15
+    ],
+    [
+     32,
+     16
+    ],
+    [
+     32,
+     17
+    ],
+    [
+     33,
+     14
+    ],
+    [
+     33,
+     15
+    ],
+    [
+     33,
+     16
+    ],
+    [
+     33,
+     17
+    ],
+    [
+     34,
+     14
+    ],
+    [
+     34,
+     15
+    ],
+    [
+     34,
+     16
+    ],
+    [
+     34,
+     17
+    ],
+    [
+     35,
+     14
+    ],
+    [
+     35,
+     15
+    ],
+    [
+     35,
+     16
+    ],
+    [
+     35,
+     17
+    ]
+   ],
+   "village": [
+    "bca:village/default_mid",
+    "set:minecraft:villages"
+   ],
+   "gym": [
+    "cobbleverse:norman"
+   ],
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Rustboro",
+   "kind": "city",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     23,
+     8
+    ],
+    [
+     23,
+     9
+    ],
+    [
+     23,
+     10
+    ],
+    [
+     23,
+     11
+    ],
+    [
+     24,
+     8
+    ],
+    [
+     24,
+     9
+    ],
+    [
+     24,
+     10
+    ],
+    [
+     24,
+     11
+    ],
+    [
+     25,
+     8
+    ],
+    [
+     25,
+     9
+    ],
+    [
+     25,
+     10
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     26,
+     8
+    ],
+    [
+     26,
+     9
+    ],
+    [
+     26,
+     10
+    ],
+    [
+     26,
+     11
+    ]
+   ],
+   "village": [
+    "repurposed_structures:village_mountains",
+    "bca:village/default_mid",
+    "set:minecraft:villages"
+   ],
+   "gym": [
+    "cobbleverse:petra"
+   ],
+   "buildings": [],
+   "allow": [],
+   "city": "rustboro"
+  },
+  {
+   "name": "Dewford",
+   "kind": "town",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     46,
+     14
+    ],
+    [
+     46,
+     15
+    ],
+    [
+     46,
+     16
+    ],
+    [
+     47,
+     14
+    ],
+    [
+     47,
+     15
+    ],
+    [
+     47,
+     16
+    ],
+    [
+     48,
+     14
+    ],
+    [
+     48,
+     15
+    ],
+    [
+     48,
+     16
+    ]
+   ],
+   "village": [
+    "ctov:large/village_beach",
+    "bca:village/fighting_small",
+    "set:minecraft:villages"
+   ],
+   "gym": [
+    "cobbleverse:rudi"
+   ],
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Slateport",
+   "kind": "big city",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store",
+    "department_store"
+   ],
+   "cells": [
+    [
+     37,
+     26
+    ],
+    [
+     37,
+     27
+    ],
+    [
+     37,
+     28
+    ],
+    [
+     37,
+     29
+    ],
+    [
+     38,
+     26
+    ],
+    [
+     38,
+     27
+    ],
+    [
+     38,
+     28
+    ],
+    [
+     38,
+     29
+    ],
+    [
+     39,
+     27
+    ],
+    [
+     39,
+     28
+    ]
+   ],
+   "village": [
+    "bca:village/default_large",
+    "set:minecraft:villages"
+   ],
+   "gym": null,
+   "buildings": [
+    [
+     "cobbleregions:museum"
+    ],
+    [
+     "cobbleregions:containers"
+    ]
+   ],
+   "allow": [],
+   "city": "slateport"
+  },
+  {
+   "name": "Mauville",
+   "kind": "city",
+   "maxBuildings": 15,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     25,
+     26
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     25,
+     28
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     26,
+     26
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     26,
+     29
+    ],
+    [
+     27,
+     26
+    ],
+    [
+     27,
+     27
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     27,
+     29
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     28,
+     28
+    ],
+    [
+     28,
+     29
+    ]
+   ],
+   "village": [
+    "bca:village/default_mid",
+    "set:minecraft:villages"
+   ],
+   "gym": [
+    "cobbleverse:walter"
+   ],
+   "buildings": [
+    [
+     "cobbleregions:game_corner"
+    ]
+   ],
+   "allow": [],
+   "city": "mauville"
+  },
+  {
+   "name": "Verdanturf",
+   "kind": "town",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     26,
+     19
+    ],
+    [
+     26,
+     20
+    ],
+    [
+     26,
+     21
+    ],
+    [
+     27,
+     19
+    ],
+    [
+     27,
+     20
+    ],
+    [
+     27,
+     21
+    ]
+   ],
+   "village": [
+    "repurposed_structures:village_cherry",
+    "bca:village/default_mid",
+    "bca:village/default_small",
+    "set:minecraft:villages"
+   ],
+   "gym": null,
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Lavaridge",
+   "kind": "town",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     19,
+     20
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     21,
+     22
+    ]
+   ],
+   "village": [
+    "ctov:large/village_mesa",
+    "bca:village/default_mid",
+    "bca:village/default_small",
+    "set:minecraft:villages"
+   ],
+   "gym": [
+    "cobbleverse:fiammetta"
+   ],
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Fallarbor",
+   "kind": "town",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     15,
+     17
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     17,
+     19
+    ]
+   ],
+   "village": [
+    "ctov:small/village_desert",
+    "bca:village/default_mid",
+    "bca:village/default_small",
+    "set:minecraft:villages"
+   ],
+   "gym": null,
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Fortree",
+   "kind": "city",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     15,
+     31
+    ],
+    [
+     15,
+     32
+    ],
+    [
+     15,
+     33
+    ],
+    [
+     15,
+     34
+    ],
+    [
+     16,
+     31
+    ],
+    [
+     16,
+     32
+    ],
+    [
+     16,
+     33
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     17,
+     31
+    ],
+    [
+     17,
+     32
+    ],
+    [
+     17,
+     33
+    ],
+    [
+     17,
+     34
+    ],
+    [
+     18,
+     31
+    ],
+    [
+     18,
+     32
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     18,
+     34
+    ]
+   ],
+   "village": [
+    "ctov:large/village_jungle_tree",
+    "bca:village/default_mid",
+    "set:minecraft:villages"
+   ],
+   "gym": [
+    "cobbleverse:alice"
+   ],
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Lilycove",
+   "kind": "big city",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store",
+    "department_store"
+   ],
+   "cells": [
+    [
+     19,
+     43
+    ],
+    [
+     19,
+     44
+    ],
+    [
+     19,
+     45
+    ],
+    [
+     20,
+     43
+    ],
+    [
+     20,
+     44
+    ],
+    [
+     20,
+     45
+    ],
+    [
+     21,
+     43
+    ],
+    [
+     21,
+     44
+    ],
+    [
+     21,
+     45
+    ],
+    [
+     21,
+     46
+    ],
+    [
+     22,
+     43
+    ],
+    [
+     22,
+     44
+    ],
+    [
+     22,
+     45
+    ],
+    [
+     22,
+     46
+    ]
+   ],
+   "village": [
+    "bca:village/default_large",
+    "set:minecraft:villages"
+   ],
+   "gym": null,
+   "buildings": [
+    [
+     "cobbleregions:museum"
+    ]
+   ],
+   "allow": [],
+   "city": "lilycove"
+  },
+  {
+   "name": "Mossdeep",
+   "kind": "city",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     23,
+     60
+    ],
+    [
+     23,
+     61
+    ],
+    [
+     23,
+     62
+    ],
+    [
+     23,
+     63
+    ],
+    [
+     24,
+     60
+    ],
+    [
+     24,
+     61
+    ],
+    [
+     24,
+     62
+    ],
+    [
+     24,
+     63
+    ],
+    [
+     25,
+     60
+    ],
+    [
+     25,
+     61
+    ],
+    [
+     25,
+     62
+    ],
+    [
+     25,
+     63
+    ],
+    [
+     26,
+     60
+    ],
+    [
+     26,
+     61
+    ],
+    [
+     26,
+     62
+    ],
+    [
+     26,
+     63
+    ]
+   ],
+   "village": [
+    "ctov:large/village_beach",
+    "bca:village/default_mid",
+    "set:minecraft:villages"
+   ],
+   "gym": [
+    "cobbleverse:tell_pat"
+   ],
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Sootopolis",
+   "kind": "city",
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     29,
+     52
+    ],
+    [
+     29,
+     53
+    ],
+    [
+     29,
+     54
+    ],
+    [
+     29,
+     55
+    ],
+    [
+     30,
+     52
+    ],
+    [
+     30,
+     53
+    ],
+    [
+     30,
+     54
+    ],
+    [
+     30,
+     55
+    ],
+    [
+     31,
+     52
+    ],
+    [
+     31,
+     53
+    ],
+    [
+     31,
+     54
+    ],
+    [
+     31,
+     55
+    ],
+    [
+     32,
+     52
+    ],
+    [
+     32,
+     53
+    ],
+    [
+     32,
+     54
+    ],
+    [
+     32,
+     55
+    ]
+   ],
+   "village": [
+    "terralith:fortified_village",
+    "bca:village/default_mid",
+    "set:minecraft:villages"
+   ],
+   "gym": [
+    "cobbleverse:adriano"
+   ],
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Pacifidlog",
+   "kind": "water town",
+   "onWater": true,
+   "maxBuildings": 0,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     38,
+     47
+    ],
+    [
+     38,
+     48
+    ],
+    [
+     39,
+     47
+    ],
+    [
+     39,
+     48
+    ]
+   ],
+   "village": [
+    "joshie:village_ocean"
+   ],
+   "gym": null,
+   "buildings": [],
+   "allow": []
+  },
+  {
+   "name": "Ever Grande",
+   "kind": "city",
+   "maxBuildings": 15,
+   "require": [
+    "pokecenter|nurse_joy",
+    "pokemart|department_store"
+   ],
+   "cells": [
+    [
+     34,
+     69
+    ],
+    [
+     34,
+     70
+    ],
+    [
+     34,
+     71
+    ],
+    [
+     35,
+     69
+    ],
+    [
+     35,
+     70
+    ],
+    [
+     35,
+     71
+    ],
+    [
+     36,
+     69
+    ],
+    [
+     36,
+     70
+    ],
+    [
+     36,
+     71
+    ]
+   ],
+   "village": [
+    "bca:village/default_mid",
+    "set:minecraft:villages"
+   ],
+   "gym": null,
+   "buildings": [],
+   "allow": []
+  }
+ ],
+ "routes": [
+  {
+   "name": "Route 101",
+   "kind": "road",
+   "path": [
+    [
+     36,
+     20
+    ],
+    [
+     35,
+     20
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 102",
+   "kind": "road",
+   "path": [
+    [
+     33,
+     18
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 103 west",
+   "kind": "road",
+   "path": [
+    [
+     31,
+     20
+    ],
+    [
+     30,
+     20
+    ],
+    [
+     30,
+     21
+    ],
+    [
+     30,
+     22
+    ],
+    [
+     30,
+     23
+    ],
+    [
+     30,
+     24
+    ],
+    [
+     30,
+     25
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 104",
+   "kind": "road",
+   "path": [
+    [
+     33,
+     13
+    ],
+    [
+     33,
+     12
+    ],
+    [
+     32,
+     12
+    ],
+    [
+     32,
+     11
+    ],
+    [
+     31,
+     11
+    ],
+    [
+     30,
+     11
+    ],
+    [
+     29,
+     11
+    ],
+    [
+     29,
+     10
+    ],
+    [
+     28,
+     10
+    ],
+    [
+     27,
+     10
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 110",
+   "kind": "road",
+   "path": [
+    [
+     36,
+     27
+    ],
+    [
+     35,
+     27
+    ],
+    [
+     34,
+     27
+    ],
+    [
+     33,
+     27
+    ],
+    [
+     32,
+     27
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     30,
+     27
+    ],
+    [
+     29,
+     27
+    ],
+    [
+     29,
+     28
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 111",
+   "kind": "road",
+   "path": [
+    [
+     24,
+     27
+    ],
+    [
+     23,
+     27
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     21,
+     28
+    ],
+    [
+     20,
+     28
+    ],
+    [
+     19,
+     28
+    ],
+    [
+     19,
+     29
+    ],
+    [
+     18,
+     29
+    ],
+    [
+     17,
+     29
+    ],
+    [
+     17,
+     28
+    ],
+    [
+     16,
+     28
+    ],
+    [
+     16,
+     27
+    ]
+   ],
+   "width": 12,
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": 11,
+     "rise": 24
+    }
+   ]
+  },
+  {
+   "name": "Route 112",
+   "kind": "road",
+   "path": [
+    [
+     20,
+     27
+    ],
+    [
+     21,
+     27
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     22,
+     26
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     22,
+     22
+    ]
+   ],
+   "width": 12,
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": 5,
+     "rise": 24
+    },
+    {
+     "at": 6,
+     "rise": 28
+    }
+   ]
+  },
+  {
+   "name": "Route 113",
+   "kind": "road",
+   "path": [
+    [
+     16,
+     27
+    ],
+    [
+     15,
+     27
+    ],
+    [
+     15,
+     26
+    ],
+    [
+     14,
+     26
+    ],
+    [
+     14,
+     25
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     14,
+     19
+    ],
+    [
+     14,
+     18
+    ]
+   ],
+   "width": 12,
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": 0,
+     "rise": 24
+    },
+    {
+     "at": 1,
+     "rise": 24
+    },
+    {
+     "at": 2,
+     "rise": 24
+    },
+    {
+     "at": 3,
+     "rise": 24
+    },
+    {
+     "at": 8,
+     "rise": 24
+    }
+   ]
+  },
+  {
+   "name": "Route 114–115",
+   "kind": "road",
+   "path": [
+    [
+     15,
+     16
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     16,
+     15
+    ],
+    [
+     16,
+     14
+    ],
+    [
+     17,
+     14
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     19,
+     13
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     20,
+     11
+    ],
+    [
+     21,
+     11
+    ],
+    [
+     21,
+     10
+    ],
+    [
+     22,
+     10
+    ],
+    [
+     22,
+     9
+    ]
+   ],
+   "width": 12,
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": 3,
+     "rise": 28
+    },
+    {
+     "at": 5,
+     "rise": 28
+    },
+    {
+     "at": 6,
+     "rise": 24
+    }
+   ]
+  },
+  {
+   "name": "Route 117",
+   "kind": "road",
+   "path": [
+    [
+     26,
+     22
+    ],
+    [
+     26,
+     23
+    ],
+    [
+     26,
+     24
+    ],
+    [
+     26,
+     25
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 118",
+   "kind": "road",
+   "path": [
+    [
+     26,
+     34
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     26,
+     35
+    ],
+    [
+     26,
+     36
+    ],
+    [
+     26,
+     37
+    ],
+    [
+     26,
+     38
+    ],
+    [
+     26,
+     39
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 119",
+   "kind": "road",
+   "path": [
+    [
+     26,
+     39
+    ],
+    [
+     25,
+     39
+    ],
+    [
+     24,
+     39
+    ],
+    [
+     23,
+     38
+    ],
+    [
+     23,
+     39
+    ],
+    [
+     22,
+     39
+    ],
+    [
+     21,
+     39
+    ],
+    [
+     21,
+     38
+    ],
+    [
+     20,
+     38
+    ],
+    [
+     20,
+     37
+    ],
+    [
+     20,
+     36
+    ],
+    [
+     20,
+     35
+    ],
+    [
+     20,
+     34
+    ],
+    [
+     20,
+     33
+    ],
+    [
+     19,
+     33
+    ],
+    [
+     19,
+     32
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 120–121",
+   "kind": "road",
+   "path": [
+    [
+     19,
+     33
+    ],
+    [
+     20,
+     33
+    ],
+    [
+     20,
+     34
+    ],
+    [
+     21,
+     34
+    ],
+    [
+     21,
+     35
+    ],
+    [
+     21,
+     36
+    ],
+    [
+     21,
+     37
+    ],
+    [
+     20,
+     37
+    ],
+    [
+     20,
+     38
+    ],
+    [
+     20,
+     39
+    ],
+    [
+     20,
+     40
+    ],
+    [
+     20,
+     41
+    ],
+    [
+     20,
+     42
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 123",
+   "kind": "road",
+   "path": [
+    [
+     26,
+     39
+    ],
+    [
+     27,
+     39
+    ],
+    [
+     27,
+     40
+    ],
+    [
+     27,
+     41
+    ],
+    [
+     27,
+     42
+    ],
+    [
+     27,
+     43
+    ],
+    [
+     27,
+     44
+    ],
+    [
+     28,
+     44
+    ],
+    [
+     29,
+     44
+    ],
+    [
+     29,
+     43
+    ],
+    [
+     29,
+     42
+    ],
+    [
+     29,
+     41
+    ],
+    [
+     29,
+     40
+    ],
+    [
+     29,
+     39
+    ],
+    [
+     29,
+     38
+    ],
+    [
+     29,
+     37
+    ],
+    [
+     29,
+     36
+    ],
+    [
+     29,
+     35
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 103 crossing",
+   "kind": "sea",
+   "pts": [
+    [
+     29.598,
+     24.296
+    ],
+    [
+     29.598,
+     26.744
+    ]
+   ]
+  },
+  {
+   "name": "Route 105–106",
+   "kind": "sea",
+   "pts": [
+    [
+     32.324,
+     8.744
+    ],
+    [
+     44.557,
+     8.744
+    ],
+    [
+     44.557,
+     14.936
+    ],
+    [
+     46.019,
+     14.936
+    ]
+   ]
+  },
+  {
+   "name": "Route 107–109",
+   "kind": "sea",
+   "pts": [
+    [
+     46.019,
+     14.936
+    ],
+    [
+     46.019,
+     26.744
+    ],
+    [
+     37.576,
+     26.744
+    ]
+   ]
+  },
+  {
+   "name": "Route 118 (Surf)",
+   "kind": "sea",
+   "pts": [
+    [
+     25.5,
+     29.5
+    ],
+    [
+     25.5,
+     30.5
+    ],
+    [
+     25.5,
+     31.5
+    ],
+    [
+     25.5,
+     32.5
+    ],
+    [
+     25.5,
+     33.5
+    ]
+   ]
+  },
+  {
+   "name": "Route 122",
+   "kind": "sea",
+   "pts": [
+    [
+     19.892,
+     43.736
+    ],
+    [
+     30.928,
+     43.736
+    ],
+    [
+     30.928,
+     34.88
+    ],
+    [
+     34.717,
+     34.88
+    ]
+   ]
+  },
+  {
+   "name": "Route 124",
+   "kind": "sea",
+   "pts": [
+    [
+     19.892,
+     43.736
+    ],
+    [
+     19.892,
+     51.8
+    ],
+    [
+     23.216,
+     51.8
+    ],
+    [
+     23.216,
+     60.368
+    ]
+   ]
+  },
+  {
+   "name": "Route 125",
+   "kind": "sea",
+   "pts": [
+    [
+     23.216,
+     60.368
+    ],
+    [
+     19.958,
+     60.8
+    ]
+   ]
+  },
+  {
+   "name": "Route 126",
+   "kind": "sea",
+   "pts": [
+    [
+     23.216,
+     60.368
+    ],
+    [
+     29.665,
+     60.368
+    ],
+    [
+     29.665,
+     52.88
+    ]
+   ]
+  },
+  {
+   "name": "Route 127–128",
+   "kind": "sea",
+   "pts": [
+    [
+     23.216,
+     60.368
+    ],
+    [
+     23.216,
+     61.808
+    ],
+    [
+     35.249,
+     61.808
+    ],
+    [
+     35.249,
+     69.152
+    ],
+    [
+     34.252,
+     69.152
+    ]
+   ]
+  },
+  {
+   "name": "Route 129–131",
+   "kind": "sea",
+   "pts": [
+    [
+     35.249,
+     61.808
+    ],
+    [
+     37.576,
+     61.808
+    ],
+    [
+     37.576,
+     46.4
+    ]
+   ]
+  },
+  {
+   "name": "Route Sky Pillar approach",
+   "kind": "sea",
+   "pts": [
+    [
+     37.576,
+     52.304
+    ],
+    [
+     35.648,
+     52.304
+    ]
+   ]
+  },
+  {
+   "name": "Route 132–134",
+   "kind": "sea",
+   "pts": [
+    [
+     37.576,
+     46.4
+    ],
+    [
+     37.576,
+     26.744
+    ]
+   ]
+  }
+ ],
+ "caves": [
+  {
+   "name": "116 / Rusturf",
+   "entrances": [
+    [
+     24,
+     9
+    ],
+    [
+     26,
+     20
+    ]
+   ],
+   "path": [
+    [
+     24,
+     9
+    ],
+    [
+     24,
+     10
+    ],
+    [
+     24,
+     11
+    ],
+    [
+     24,
+     12
+    ],
+    [
+     24,
+     13
+    ],
+    [
+     24,
+     14
+    ],
+    [
+     24,
+     15
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     24,
+     17
+    ],
+    [
+     24,
+     18
+    ],
+    [
+     24,
+     19
+    ],
+    [
+     24,
+     20
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     26,
+     20
+    ]
+   ],
+   "width": 9,
+   "style": "stone"
+  },
+  {
+   "name": "Victory Road",
+   "entrances": [
+    [
+     35,
+     70
+    ],
+    [
+     32,
+     69
+    ]
+   ],
+   "path": [
+    [
+     35,
+     70
+    ],
+    [
+     34,
+     70
+    ],
+    [
+     33,
+     69
+    ],
+    [
+     32,
+     69
+    ]
+   ],
+   "width": 9,
+   "style": "stone"
+  }
+ ],
+ "caverns": [
+  {
+   "name": "Granite Cave",
+   "cells": [
+    [
+     44,
+     11
+    ],
+    [
+     44,
+     12
+    ],
+    [
+     44,
+     13
+    ],
+    [
+     44,
+     14
+    ],
+    [
+     44,
+     15
+    ],
+    [
+     44,
+     16
+    ],
+    [
+     45,
+     8
+    ],
+    [
+     45,
+     9
+    ],
+    [
+     45,
+     10
+    ],
+    [
+     45,
+     11
+    ],
+    [
+     45,
+     12
+    ],
+    [
+     45,
+     13
+    ],
+    [
+     45,
+     14
+    ],
+    [
+     45,
+     15
+    ],
+    [
+     45,
+     16
+    ],
+    [
+     46,
+     8
+    ],
+    [
+     46,
+     9
+    ],
+    [
+     46,
+     10
+    ],
+    [
+     46,
+     11
+    ],
+    [
+     46,
+     12
+    ],
+    [
+     46,
+     13
+    ],
+    [
+     46,
+     14
+    ],
+    [
+     46,
+     15
+    ],
+    [
+     46,
+     16
+    ],
+    [
+     47,
+     8
+    ],
+    [
+     47,
+     9
+    ],
+    [
+     47,
+     10
+    ],
+    [
+     47,
+     11
+    ],
+    [
+     47,
+     12
+    ],
+    [
+     47,
+     13
+    ],
+    [
+     47,
+     14
+    ],
+    [
+     47,
+     15
+    ],
+    [
+     47,
+     16
+    ],
+    [
+     48,
+     10
+    ],
+    [
+     49,
+     10
+    ]
+   ],
+   "depth": 52,
+   "height": 18,
+   "style": "stone",
+   "structure": [
+    "mega_showdown:mega_site"
+   ],
+   "kind": "named-cave"
+  },
+  {
+   "name": "Meteor Falls",
+   "cells": [
+    [
+     12,
+     15
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     15,
+     11
+    ],
+    [
+     15,
+     12
+    ],
+    [
+     15,
+     13
+    ],
+    [
+     15,
+     14
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     16,
+     11
+    ],
+    [
+     16,
+     12
+    ],
+    [
+     16,
+     13
+    ],
+    [
+     16,
+     14
+    ],
+    [
+     16,
+     15
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     17,
+     11
+    ],
+    [
+     17,
+     12
+    ],
+    [
+     17,
+     13
+    ],
+    [
+     17,
+     14
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     17,
+     16
+    ],
+    [
+     18,
+     11
+    ],
+    [
+     18,
+     12
+    ],
+    [
+     18,
+     13
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     19,
+     9
+    ],
+    [
+     19,
+     10
+    ],
+    [
+     19,
+     11
+    ],
+    [
+     19,
+     12
+    ],
+    [
+     19,
+     13
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     20,
+     9
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     20,
+     11
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     21,
+     11
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     21,
+     13
+    ]
+   ],
+   "depth": 169,
+   "height": 18,
+   "style": "stone",
+   "structure": [
+    "mega_showdown:megaroid"
+   ],
+   "kind": "named-cave"
+  },
+  {
+   "name": "Fiery Path / Mt. Chimney depths",
+   "cells": [
+    [
+     15,
+     20
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     15,
+     22
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     17,
+     21
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     18,
+     21
+    ],
+    [
+     18,
+     22
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     18,
+     25
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     19,
+     24
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     19,
+     26
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     20,
+     26
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     21,
+     27
+    ],
+    [
+     21,
+     28
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     22,
+     26
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     23,
+     26
+    ],
+    [
+     23,
+     27
+    ],
+    [
+     23,
+     28
+    ]
+   ],
+   "depth": 120,
+   "height": 12,
+   "style": "volcanic",
+   "structure": null,
+   "kind": "named-cave"
+  },
+  {
+   "name": "Shoal Cave",
+   "cells": [
+    [
+     16,
+     59
+    ],
+    [
+     16,
+     60
+    ],
+    [
+     16,
+     61
+    ],
+    [
+     17,
+     59
+    ],
+    [
+     17,
+     60
+    ],
+    [
+     17,
+     61
+    ],
+    [
+     18,
+     57
+    ],
+    [
+     18,
+     58
+    ],
+    [
+     18,
+     59
+    ],
+    [
+     18,
+     60
+    ],
+    [
+     18,
+     61
+    ],
+    [
+     18,
+     62
+    ],
+    [
+     19,
+     59
+    ],
+    [
+     19,
+     60
+    ],
+    [
+     19,
+     61
+    ],
+    [
+     19,
+     62
+    ],
+    [
+     19,
+     63
+    ],
+    [
+     19,
+     64
+    ],
+    [
+     20,
+     59
+    ],
+    [
+     20,
+     60
+    ],
+    [
+     20,
+     61
+    ],
+    [
+     20,
+     62
+    ],
+    [
+     20,
+     63
+    ],
+    [
+     20,
+     64
+    ],
+    [
+     21,
+     60
+    ],
+    [
+     21,
+     61
+    ],
+    [
+     21,
+     62
+    ],
+    [
+     21,
+     63
+    ],
+    [
+     21,
+     64
+    ],
+    [
+     22,
+     60
+    ],
+    [
+     22,
+     61
+    ],
+    [
+     22,
+     62
+    ],
+    [
+     22,
+     63
+    ],
+    [
+     22,
+     64
+    ],
+    [
+     23,
+     60
+    ],
+    [
+     23,
+     61
+    ],
+    [
+     23,
+     62
+    ],
+    [
+     23,
+     63
+    ],
+    [
+     23,
+     64
+    ],
+    [
+     24,
+     62
+    ]
+   ],
+   "depth": 62,
+   "height": 20,
+   "style": "ice",
+   "structure": [
+    "cobblemon:habitats/snowy_grotto"
+   ],
+   "kind": "named-cave"
+  },
+  {
+   "name": "Seafloor Cavern",
+   "cells": [
+    [
+     31,
+     58
+    ],
+    [
+     31,
+     59
+    ],
+    [
+     31,
+     60
+    ],
+    [
+     31,
+     61
+    ],
+    [
+     31,
+     62
+    ],
+    [
+     32,
+     57
+    ],
+    [
+     32,
+     58
+    ],
+    [
+     32,
+     59
+    ],
+    [
+     32,
+     60
+    ],
+    [
+     32,
+     61
+    ],
+    [
+     32,
+     62
+    ],
+    [
+     32,
+     63
+    ],
+    [
+     33,
+     57
+    ],
+    [
+     33,
+     58
+    ],
+    [
+     33,
+     59
+    ],
+    [
+     33,
+     60
+    ],
+    [
+     33,
+     61
+    ],
+    [
+     33,
+     62
+    ],
+    [
+     33,
+     63
+    ],
+    [
+     34,
+     58
+    ],
+    [
+     34,
+     59
+    ],
+    [
+     34,
+     60
+    ],
+    [
+     34,
+     61
+    ],
+    [
+     34,
+     62
+    ],
+    [
+     34,
+     63
+    ],
+    [
+     35,
+     60
+    ],
+    [
+     35,
+     61
+    ],
+    [
+     35,
+     62
+    ],
+    [
+     35,
+     63
+    ],
+    [
+     35,
+     64
+    ],
+    [
+     35,
+     65
+    ],
+    [
+     36,
+     60
+    ],
+    [
+     36,
+     61
+    ],
+    [
+     36,
+     62
+    ],
+    [
+     36,
+     63
+    ],
+    [
+     36,
+     64
+    ],
+    [
+     36,
+     65
+    ],
+    [
+     37,
+     61
+    ],
+    [
+     37,
+     62
+    ],
+    [
+     37,
+     63
+    ],
+    [
+     37,
+     64
+    ],
+    [
+     37,
+     65
+    ]
+   ],
+   "depth": 73,
+   "height": 44,
+   "style": "stone",
+   "structure": [
+    "cobblemon:shipwreck_coves/submerged_shipwreck_cove"
+   ],
+   "kind": "named-cave"
+  },
+  {
+   "name": "Cave of Origin",
+   "cells": [
+    [
+     27,
+     51
+    ],
+    [
+     27,
+     52
+    ],
+    [
+     27,
+     53
+    ],
+    [
+     27,
+     54
+    ],
+    [
+     28,
+     51
+    ],
+    [
+     28,
+     52
+    ],
+    [
+     28,
+     53
+    ],
+    [
+     28,
+     54
+    ],
+    [
+     29,
+     51
+    ],
+    [
+     29,
+     52
+    ],
+    [
+     29,
+     53
+    ],
+    [
+     29,
+     54
+    ],
+    [
+     30,
+     51
+    ],
+    [
+     30,
+     52
+    ],
+    [
+     30,
+     53
+    ],
+    [
+     30,
+     54
+    ],
+    [
+     31,
+     51
+    ],
+    [
+     31,
+     52
+    ],
+    [
+     31,
+     53
+    ],
+    [
+     31,
+     54
+    ],
+    [
+     32,
+     52
+    ],
+    [
+     32,
+     53
+    ],
+    [
+     32,
+     54
+    ]
+   ],
+   "depth": 102,
+   "height": 12,
+   "style": "stone",
+   "structure": null,
+   "kind": "named-cave"
+  },
+  {
+   "name": "New Mauville",
+   "cells": [
+    [
+     26,
+     26
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     27,
+     26
+    ],
+    [
+     27,
+     27
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     28,
+     27
+    ],
+    [
+     28,
+     28
+    ],
+    [
+     28,
+     29
+    ],
+    [
+     28,
+     30
+    ],
+    [
+     28,
+     31
+    ],
+    [
+     29,
+     25
+    ],
+    [
+     29,
+     26
+    ],
+    [
+     29,
+     27
+    ],
+    [
+     29,
+     28
+    ],
+    [
+     29,
+     29
+    ],
+    [
+     29,
+     30
+    ],
+    [
+     29,
+     31
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     30,
+     26
+    ],
+    [
+     30,
+     27
+    ],
+    [
+     30,
+     28
+    ],
+    [
+     30,
+     29
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     31,
+     28
+    ],
+    [
+     31,
+     29
+    ],
+    [
+     31,
+     30
+    ]
+   ],
+   "depth": 53,
+   "height": 20,
+   "style": "stone",
+   "structure": [
+    "terralith:underground/old_refinery"
+   ],
+   "kind": "constructed"
+  },
+  {
+   "name": "Scorched Slab",
+   "cells": [
+    [
+     16,
+     33
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     16,
+     35
+    ],
+    [
+     16,
+     36
+    ],
+    [
+     16,
+     37
+    ],
+    [
+     16,
+     38
+    ],
+    [
+     17,
+     33
+    ],
+    [
+     17,
+     34
+    ],
+    [
+     17,
+     35
+    ],
+    [
+     17,
+     36
+    ],
+    [
+     17,
+     37
+    ],
+    [
+     17,
+     38
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     18,
+     34
+    ],
+    [
+     18,
+     35
+    ],
+    [
+     18,
+     36
+    ],
+    [
+     18,
+     37
+    ],
+    [
+     18,
+     38
+    ],
+    [
+     19,
+     33
+    ],
+    [
+     19,
+     34
+    ],
+    [
+     19,
+     35
+    ],
+    [
+     19,
+     36
+    ],
+    [
+     19,
+     37
+    ],
+    [
+     19,
+     38
+    ]
+   ],
+   "depth": 82,
+   "height": 12,
+   "style": "stone",
+   "structure": null,
+   "kind": "named-cave"
+  }
+ ],
+ "rivers": [
+  {
+   "name": "Route 118–119 river",
+   "points": [
+    [
+     18,
+     33,
+     73
+    ],
+    [
+     18,
+     35,
+     73
+    ],
+    [
+     19,
+     36,
+     73
+    ],
+    [
+     20,
+     37,
+     73
+    ],
+    [
+     20,
+     39,
+     73
+    ],
+    [
+     21,
+     39,
+     73
+    ],
+    [
+     22,
+     38,
+     73
+    ],
+    [
+     23,
+     37,
+     65
+    ],
+    [
+     24,
+     36,
+     65
+    ],
+    [
+     25,
+     35,
+     61
+    ],
+    [
+     26,
+     34,
+     61
+    ],
+    [
+     26,
+     32,
+     61
+    ]
+   ],
+   "width": 10
+  },
+  {
+   "name": "Proposed forest tributary",
+   "points": [
+    [
+     18,
+     33,
+     73
+    ],
+    [
+     16,
+     33,
+     73
+    ],
+    [
+     15,
+     32,
+     73
+    ],
+    [
+     13,
+     32,
+     61
+    ]
+   ],
+   "width": 8
+  },
+  {
+   "name": "Hoenn river 1",
+   "points": [
+    [
+     18.0,
+     33,
+     73
+    ],
+    [
+     18.0,
+     34,
+     73
+    ]
+   ],
+   "width": 16
+  },
+  {
+   "name": "Hoenn river 2",
+   "points": [
+    [
+     31.0,
+     53,
+     65
+    ],
+    [
+     31.0,
+     54,
+     65
+    ]
+   ],
+   "width": 16
+  },
+  {
+   "name": "Hoenn river 3",
+   "points": [
+    [
+     20.0,
+     39,
+     83
+    ],
+    [
+     19.0,
+     37,
+     73
+    ]
+   ],
+   "width": 16
+  },
+  {
+   "name": "Hoenn river 4",
+   "points": [
+    [
+     22,
+     38.0,
+     73
+    ],
+    [
+     23,
+     37.0,
+     65
+    ]
+   ],
+   "width": 16
+  },
+  {
+   "name": "Hoenn river 5",
+   "points": [
+    [
+     25,
+     34.5,
+     61
+    ],
+    [
+     26,
+     34.0,
+     61
+    ]
+   ],
+   "width": 19
+  }
+ ],
+ "lakes": [
+  {
+   "name": "Mt. Chimney (Groudon) crater lake",
+   "circle": [
+    18,
+    23,
+    78
+   ],
+   "below": 34,
+   "bank": 64,
+   "depth": 24
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "Sky Pillar",
+   "cells": [
+    [
+     41,
+     52
+    ]
+   ],
+   "structure": [
+    "cobbleverse:sky_pillar"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Desert Ruins Route 111",
+   "cells": [
+    [
+     21,
+     29
+    ]
+   ],
+   "structure": [
+    "cobbleverse:legendary/regirock"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 27,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 2,
+   "centre": true
+  },
+  {
+   "name": "Island Cave",
+   "cells": [
+    [
+     40,
+     11
+    ]
+   ],
+   "structure": [
+    "cobbleverse:legendary/regice"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 27,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 2,
+   "centre": true
+  },
+  {
+   "name": "Ancient Tomb Route 120",
+   "cells": [
+    [
+     18,
+     35
+    ]
+   ],
+   "structure": [
+    "cobbleverse:legendary/registeel"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 27,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 2,
+   "centre": true
+  },
+  {
+   "name": "Seafloor Cavern awakening chamber",
+   "cells": [
+    [
+     35,
+     62
+    ]
+   ],
+   "structure": [
+    "cobbleverse:legendary/kyogre"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Crescent Isle",
+   "cells": [
+    [
+     45,
+     69
+    ]
+   ],
+   "structure": [
+    "cobbleverse:crescent_isle"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "League / Victory Road",
+   "cells": [
+    [
+     33,
+     68
+    ]
+   ],
+   "structure": [
+    "cobbleverse:hoenn_league"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 82,
+    "blend": 32
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Desert Ruins surroundings (1)",
+   "cells": [
+    [
+     20,
+     30
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/deserted_monument_ruins"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Desert Ruins surroundings (2)",
+   "cells": [
+    [
+     22,
+     30
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/deserted_gimmi_tower"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Mt. Chimney (Groudon)",
+   "cells": [
+    [
+     18,
+     23
+    ]
+   ],
+   "structure": [
+    "cobbleverse:legendary/groudon"
+   ],
+   "placement": "map",
+   "allow": [],
+   "anchor": "seabed",
+   "depth": 2,
+   "centre": true
+  },
+  {
+   "name": "Sealed Chamber",
+   "cells": [
+    [
+     39,
+     35
+    ]
+   ],
+   "structure": [
+    "repurposed_structures:temple_ocean"
+   ],
+   "placement": "map",
+   "allow": [],
+   "anchor": "seabed",
+   "depth": 1
+  },
+  {
+   "name": "Mt. Pyre",
+   "cells": [
+    [
+     35,
+     35
+    ]
+   ],
+   "structure": [
+    "cobbleverse:crown_cemetery"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 35,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Weather Institute",
+   "cells": [
+    [
+     19,
+     39
+    ]
+   ],
+   "structure": [
+    "mega_showdown:observatory"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 13,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Faraway Island (Mew)",
+   "cells": [
+    [
+     52,
+     33
+    ]
+   ],
+   "structure": [
+    "cobbleverse:mythical/mew"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 29,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 2,
+   "centre": true
+  },
+  {
+   "name": "Meteor Falls (Jirachi)",
+   "cells": [
+    [
+     16,
+     13
+    ]
+   ],
+   "structure": [
+    "cobbleverse:mythical/jirachi"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 27,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 2,
+   "centre": true
+  },
+  {
+   "name": "Southern Island",
+   "cells": [
+    [
+     50,
+     50
+    ]
+   ],
+   "structure": [
+    "cobbleverse:secret_garden"
+   ],
+   "placement": "map",
+   "allow": [],
+   "anchor": "sea",
+   "depth": 35
+  },
+  {
+   "name": "Abandoned Ship",
+   "cells": [
+    [
+     44,
+     23
+    ]
+   ],
+   "structure": [
+    "minecraft:shipwreck"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Route 103 lookout",
+   "cells": [
+    [
+     29,
+     24
+    ]
+   ],
+   "structure": [
+    "mega_showdown:observatory"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 13,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Route 113 ash ruins",
+   "cells": [
+    [
+     16,
+     26
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/toppled_pillars_ruins"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 19,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Route 118 garden",
+   "cells": [
+    [
+     27,
+     34
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/old_garden_ruins"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 17,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Route 119 lookout",
+   "cells": [
+    [
+     25,
+     38
+    ]
+   ],
+   "structure": [
+    "mega_showdown:observatory"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 13,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Berry Master's garden",
+   "cells": [
+    [
+     28,
+     35
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/old_garden_ruins"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 17,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Lavaridge hot springs",
+   "cells": [
+    [
+     23,
+     18
+    ]
+   ],
+   "structure": [
+    "cobbleregions:hot_spring"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 22,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 3,
+   "centre": true
+  },
+  {
+   "name": "Lavaridge hot springs (2)",
+   "cells": [
+    [
+     22,
+     17
+    ]
+   ],
+   "structure": [
+    "cobblemon:habitats/thermal_crevices"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Mossdeep Space Center",
+   "cells": [
+    [
+     21,
+     62
+    ]
+   ],
+   "structure": [
+    "cobbleregions:rocket_gantry"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 27,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 2,
+   "centre": true
+  },
+  {
+   "name": "Mossdeep Space Center (2)",
+   "cells": [
+    [
+     20,
+     61
+    ]
+   ],
+   "structure": [
+    "mega_showdown:observatory"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 13,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Battle Frontier",
+   "cells": [
+    [
+     43,
+     58
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/meteor_battleground_ruins"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 26,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Day Care (Route 117)",
+   "cells": [
+    [
+     23,
+     17
+    ]
+   ],
+   "structure": [
+    "cobbleregions:day_care"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 18,
+    "blend": 24
+   },
+   "anchor": "entrance",
+   "depth": 0,
+   "centre": true
+  },
+  {
+   "name": "Magma Hideout (1)",
+   "cells": [
+    [
+     15,
+     23
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/hidden_bunker_ruins"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Team Aqua Hideout",
+   "cells": [
+    [
+     19,
+     41
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/hidden_bunker_ruins"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Safari Zone",
+   "cells": [
+    [
+     21,
+     41
+    ]
+   ],
+   "structure": [
+    "cobblemon:habitats/freshwater_pond"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Safari Zone (2)",
+   "cells": [
+    [
+     19,
+     40
+    ]
+   ],
+   "structure": [
+    "cobblemon:habitats/berry_patch"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Safari Zone (3)",
+   "cells": [
+    [
+     23,
+     40
+    ]
+   ],
+   "structure": [
+    "cobblemon:habitats/lush_peat_bog"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Safari Zone (4)",
+   "cells": [
+    [
+     18,
+     40
+    ]
+   ],
+   "structure": [
+    "minecraft:abandoned_camp_swamp"
+   ],
+   "placement": "map",
+   "allow": []
+  },
+  {
+   "name": "Mirage Tower (1)",
+   "cells": [
+    [
+     19,
+     30
+    ]
+   ],
+   "structure": [
+    "cobblemon:ruins/sunscorched_gimmi_tower"
+   ],
+   "placement": "map",
+   "allow": []
+  }
+ ],
+ "ports": [
+  {
+   "name": "Dewford harbour",
+   "town": "Dewford",
+   "cell": [
+    48,
+    15
+   ],
+   "side": "S",
+   "pier": true,
+   "lighthouse": false,
+   "boat": true
+  },
+  {
+   "name": "Slateport harbour",
+   "town": "Slateport",
+   "cell": [
+    38,
+    29
+   ],
+   "side": "E",
+   "pier": true,
+   "lighthouse": false,
+   "boat": true
+  },
+  {
+   "name": "Lilycove harbour",
+   "town": "Lilycove",
+   "cell": [
+    21,
+    46
+   ],
+   "side": "E",
+   "pier": true,
+   "lighthouse": false,
+   "boat": true
+  },
+  {
+   "name": "Mossdeep harbour",
+   "town": "Mossdeep",
+   "cell": [
+    26,
+    62
+   ],
+   "side": "S",
+   "pier": true,
+   "lighthouse": false,
+   "boat": false
+  }
+ ],
+ "forks": []
+}

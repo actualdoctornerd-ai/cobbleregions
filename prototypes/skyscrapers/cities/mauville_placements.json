@@ -1,0 +1,788 @@
+{
+ "city": "Mauville",
+ "size": [
+  236,
+  30,
+  232
+ ],
+ "original_size": [
+  240,
+  240
+ ],
+ "guide_regular_max": 30,
+ "landmarks": {
+  "Complex 30": 30,
+  "Gym 20": 20
+ },
+ "buildings": [
+  {
+   "id": "b001",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 22,
+   "x": 191,
+   "z": 42,
+   "w": 27,
+   "d": 32,
+   "faces": "west",
+   "variant": {
+    "base": "shopflat",
+    "seed": 386062,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 2,
+    "dd": -2,
+    "floors": 3,
+    "roof": "antenna_cluster",
+    "glass": "blue",
+    "cladding": "timber",
+    "accent": "brown",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "quartz_pillar",
+     "wall2": "polished_diorite",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1952,
+    "violations": {
+     "minecraft:polished_andesite": 50,
+     "minecraft:yellow_wool": 12,
+     "minecraft:white_wool": 11
+    },
+    "bright_pct": 1.2
+   },
+   "check_after": {
+    "exterior": 1952,
+    "violations": {},
+    "bright_pct": 0.6
+   }
+  },
+  {
+   "id": "b002",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 19,
+   "x": 191,
+   "z": 72,
+   "w": 25,
+   "d": 34,
+   "faces": "west",
+   "variant": {
+    "base": "shopflat",
+    "seed": 200177,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 4,
+    "dd": -4,
+    "floors": 2,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "stone",
+    "accent": "green",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "smooth_quartz",
+     "wall2": "polished_diorite",
+     "trim": "cut_copper",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1611,
+    "violations": {
+     "minecraft:polished_andesite": 60,
+     "minecraft:yellow_wool": 13,
+     "minecraft:white_wool": 12
+    },
+    "bright_pct": 1.6
+   },
+   "check_after": {
+    "exterior": 1611,
+    "violations": {},
+    "bright_pct": 0.8
+   }
+  },
+  {
+   "id": "b003",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 22,
+   "x": 191,
+   "z": 104,
+   "w": 30,
+   "d": 32,
+   "faces": "west",
+   "variant": {
+    "base": "shopflat",
+    "seed": 868259,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 2,
+    "dd": 1,
+    "floors": 3,
+    "roof": "water_tank",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "gold",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "quartz_pillar",
+     "wall2": "light_gray_concrete",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2190,
+    "violations": {
+     "minecraft:polished_andesite": 52,
+     "minecraft:yellow_wool": 12,
+     "minecraft:white_wool": 11,
+     "minecraft:spruce_planks": 49,
+     "minecraft:stripped_spruce_wood": 24,
+     "minecraft:spruce_slab": 9
+    },
+    "bright_pct": 1.1
+   },
+   "check_after": {
+    "exterior": 2190,
+    "violations": {},
+    "bright_pct": 0.5
+   }
+  },
+  {
+   "id": "b004",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 18,
+   "x": 191,
+   "z": 134,
+   "w": 33,
+   "d": 34,
+   "faces": "west",
+   "variant": {
+    "base": "shopflat",
+    "seed": 727258,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 4,
+    "dd": 4,
+    "floors": 3,
+    "roof": "roof_garden",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "teal",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "calcite",
+     "wall2": "light_gray_concrete",
+     "trim": "cut_copper",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2498,
+    "violations": {
+     "minecraft:polished_andesite": 52,
+     "minecraft:yellow_wool": 13,
+     "minecraft:white_wool": 12
+    },
+    "bright_pct": 1.0
+   },
+   "check_after": {
+    "exterior": 2498,
+    "violations": {},
+    "bright_pct": 0.5
+   }
+  },
+  {
+   "id": "b005",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 0,
+   "z": 183,
+   "w": 25,
+   "d": 22,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 35974,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": -4,
+    "dd": -2,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "timber",
+    "accent": "green",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "calcite",
+     "wall2": "light_gray_concrete",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1367,
+    "violations": {
+     "minecraft:polished_andesite": 50,
+     "minecraft:deepslate_tile_slab": 23
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1367,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b006",
+   "design": "hotel",
+   "template": "kit_hotel",
+   "floors": 6,
+   "roof_y": 24,
+   "height": 29,
+   "x": 24,
+   "z": 183,
+   "w": 26,
+   "d": 24,
+   "faces": "north",
+   "variant": {
+    "base": "hotel",
+    "seed": 548791,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 0,
+    "dd": -3,
+    "floors": 6,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "green",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "quartz_pillar",
+     "wall2": "polished_diorite",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2709,
+    "violations": {
+     "minecraft:polished_andesite": 75,
+     "minecraft:white_concrete": 12,
+     "minecraft:white_wool": 49,
+     "minecraft:yellow_wool": 3
+    },
+    "bright_pct": 2.4
+   },
+   "check_after": {
+    "exterior": 2709,
+    "violations": {},
+    "bright_pct": 0.6
+   }
+  },
+  {
+   "id": "b007",
+   "design": "hotel",
+   "template": "kit_hotel",
+   "floors": 6,
+   "roof_y": 24,
+   "height": 29,
+   "x": 49,
+   "z": 183,
+   "w": 28,
+   "d": 24,
+   "faces": "north",
+   "variant": {
+    "base": "hotel",
+    "seed": 139676,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 2,
+    "dd": -4,
+    "floors": 6,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "teal",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "calcite",
+     "wall2": "polished_diorite",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2869,
+    "violations": {
+     "minecraft:polished_andesite": 81,
+     "minecraft:white_concrete": 12,
+     "minecraft:white_wool": 60,
+     "minecraft:yellow_wool": 6
+    },
+    "bright_pct": 2.8
+   },
+   "check_after": {
+    "exterior": 2869,
+    "violations": {},
+    "bright_pct": 0.7
+   }
+  },
+  {
+   "id": "b008",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 16,
+   "x": 76,
+   "z": 183,
+   "w": 34,
+   "d": 22,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 653477,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 1,
+    "dd": -4,
+    "floors": 2,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "blue",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "smooth_quartz",
+     "wall2": "polished_diorite",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1479,
+    "violations": {
+     "minecraft:polished_andesite": 68,
+     "minecraft:deepslate_tile_slab": 32
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1479,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b009",
+   "design": "cafe",
+   "template": "kit_cafe",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 17,
+   "x": 123,
+   "z": 183,
+   "w": 31,
+   "d": 23,
+   "faces": "north",
+   "variant": {
+    "base": "cafe",
+    "seed": 359345,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 2,
+    "dd": -4,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "cream",
+    "accent": "blue",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "calcite",
+     "wall2": "polished_diorite",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1415,
+    "violations": {
+     "minecraft:polished_andesite": 33,
+     "minecraft:yellow_wool": 13,
+     "minecraft:white_wool": 54
+    },
+    "bright_pct": 4.9
+   },
+   "check_after": {
+    "exterior": 1415,
+    "violations": {},
+    "bright_pct": 1.1
+   }
+  },
+  {
+   "id": "b010",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 16,
+   "x": 153,
+   "z": 183,
+   "w": 26,
+   "d": 22,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 203044,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": -4,
+    "dd": -2,
+    "floors": 2,
+    "roof": "default",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "teal",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "smooth_quartz",
+     "wall2": "polished_diorite",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1166,
+    "violations": {
+     "minecraft:polished_andesite": 52,
+     "minecraft:deepslate_tile_slab": 24
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1166,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b011",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 177,
+   "z": 183,
+   "w": 33,
+   "d": 23,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 916013,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": 0,
+    "dd": 0,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "sandstone",
+    "accent": "gold",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "calcite",
+     "wall2": "polished_diorite",
+     "trim": "cut_copper",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1813,
+    "violations": {
+     "minecraft:polished_andesite": 66
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1813,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b012",
+   "design": "hotel",
+   "template": "kit_hotel",
+   "floors": 6,
+   "roof_y": 24,
+   "height": 30,
+   "x": 209,
+   "z": 183,
+   "w": 25,
+   "d": 24,
+   "faces": "north",
+   "variant": {
+    "base": "hotel",
+    "seed": 18913,
+    "scheme": "neutral",
+    "palette": "city:mauville",
+    "dw": -1,
+    "dd": -4,
+    "floors": 6,
+    "roof": "roof_garden",
+    "glass": "clear",
+    "cladding": "grey",
+    "accent": "green",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "smooth_quartz",
+     "wall2": "polished_diorite",
+     "trim": "brown_terracotta",
+     "accent": "yellow_concrete",
+     "glass": "glass",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2683,
+    "violations": {
+     "minecraft:polished_andesite": 72,
+     "minecraft:white_concrete": 12
+    },
+    "bright_pct": 0.3
+   },
+   "check_after": {
+    "exterior": 2683,
+    "violations": {},
+    "bright_pct": 0.3
+   }
+  }
+ ],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Mauville City complex",
+   "structure": "custom",
+   "as": "placeholder: park: maze_small+dogrun",
+   "x": 63,
+   "z": 72,
+   "w": 110,
+   "d": 98,
+   "plot": [
+    48,
+    42,
+    140,
+    128
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "Mauville Gym",
+   "structure": "cobbleverse:walter",
+   "as": "placeholder: lawn (gym base)",
+   "x": 4,
+   "z": 0,
+   "w": 39,
+   "d": 35,
+   "plot": [
+    4,
+    0,
+    39,
+    35
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "Pokemon Center (in complex)",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "x": 96,
+   "z": 53,
+   "w": 21,
+   "d": 20,
+   "plot": [
+    96,
+    50,
+    21,
+    23
+   ]
+  },
+  {
+   "id": "S4",
+   "name": "Poke Mart (in complex)",
+   "structure": "cobbleregions:pokemart",
+   "as": "ccs:pokemart",
+   "x": 118,
+   "z": 50,
+   "w": 22,
+   "d": 22,
+   "plot": [
+    118,
+    50,
+    23,
+    22
+   ]
+  }
+ ],
+ "fixes": [
+  "b001 shopflat: palette conformance polished_andesite->smooth_quartz, white_wool->cut_copper, yellow_wool->yellow_concrete",
+  "b002 shopflat: palette conformance polished_andesite->smooth_quartz, white_wool->cut_copper, yellow_wool->yellow_concrete",
+  "b003 shopflat: palette conformance polished_andesite->smooth_quartz, spruce_planks->smooth_quartz, spruce_slab->smooth_quartz_slab, stripped_spruce_wood->smooth_quartz, white_wool->cut_copper, yellow_wool->yellow_concrete",
+  "b004 shopflat: palette conformance polished_andesite->smooth_quartz, white_wool->cut_copper, yellow_wool->yellow_concrete",
+  "b005 townhouses: palette conformance deepslate_tile_slab->smooth_quartz_slab, polished_andesite->smooth_quartz",
+  "b006 hotel: palette conformance polished_andesite->smooth_quartz, white_concrete->smooth_quartz, white_wool->cut_copper, yellow_wool->yellow_concrete",
+  "b007 hotel: palette conformance polished_andesite->smooth_quartz, white_concrete->smooth_quartz, white_wool->cut_copper, yellow_wool->yellow_concrete",
+  "b008 townhouses: palette conformance deepslate_tile_slab->smooth_quartz_slab, polished_andesite->smooth_quartz",
+  "b009 cafe: palette conformance polished_andesite->smooth_quartz, white_wool->cut_copper, yellow_wool->yellow_concrete",
+  "b010 townhouses: palette conformance deepslate_tile_slab->smooth_quartz_slab, polished_andesite->smooth_quartz",
+  "b011 townhouses: palette conformance polished_andesite->smooth_quartz",
+  "b012 hotel: palette conformance polished_andesite->smooth_quartz, white_concrete->smooth_quartz"
+ ],
+ "pockets": 6,
+ "parks": [
+  {
+   "kind": "layout park",
+   "x": 123,
+   "z": 0,
+   "w": 113,
+   "d": 42,
+   "features": [
+    "amphitheatre",
+    "court"
+   ]
+  },
+  {
+   "kind": "layout plaza",
+   "x": 92,
+   "z": 74,
+   "w": 52,
+   "d": 56,
+   "features": [
+    "fountain_tiered"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 0,
+   "z": 0,
+   "w": 112,
+   "d": 37,
+   "cells": 2779,
+   "features": [
+    "maze_small"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 0,
+   "z": 42,
+   "w": 112,
+   "d": 136,
+   "cells": 10090,
+   "features": [
+    "pond",
+    "amphitheatre"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 0,
+   "z": 183,
+   "w": 112,
+   "d": 46,
+   "cells": 2626,
+   "features": [
+    "fountain_tiered"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 123,
+   "z": 42,
+   "w": 65,
+   "d": 136,
+   "cells": 3526,
+   "features": [
+    "zen",
+    "pond"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 123,
+   "z": 183,
+   "w": 113,
+   "d": 46,
+   "cells": 2643,
+   "features": [
+    "playground"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 191,
+   "z": 42,
+   "w": 45,
+   "d": 136,
+   "cells": 2484,
+   "features": [
+    "court"
+   ]
+  }
+ ],
+ "waterlogged_cleared": 0,
+ "fill": {
+  "land": 51831,
+  "built_or_designed_parks": 26600,
+  "pockets": 24148,
+  "pct_buildings_parks": 51.3,
+  "pct_designed_total": 100.0
+ },
+ "blocks": 162955,
+ "entities": 0
+}

@@ -1,0 +1,236 @@
+{
+  "towns": [
+    {
+      "name": "Northwatch",
+      "kind": "town",
+      "cells": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "village": [
+        "set:minecraft:villages"
+      ],
+      "gym": null,
+      "allow": []
+    },
+    {
+      "name": "Meadowfield",
+      "kind": "city",
+      "cells": [
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "village": [
+        "bca:village/default_mid",
+        "set:minecraft:villages"
+      ],
+      "gym": [
+        "cobbleverse:brock"
+      ],
+      "buildings": [],
+      "allow": []
+    },
+    {
+      "name": "Sandport",
+      "kind": "town",
+      "cells": [
+        [
+          14,
+          15
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "village": [
+        "set:minecraft:villages"
+      ],
+      "gym": null,
+      "allow": []
+    }
+  ],
+  "routes": [
+    {
+      "name": "Route 1",
+      "kind": "road",
+      "path": [
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "from": "Meadowfield",
+      "to": "Sandport",
+      "width": 12
+    },
+    {
+      "name": "Route 2",
+      "kind": "road",
+      "path": [
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          15
+        ]
+      ],
+      "from": "Meadowfield",
+      "to": "Blossom Shrine",
+      "width": 10
+    },
+    {
+      "name": "Route 3",
+      "kind": "road",
+      "path": [
+        [
+          8,
+          10
+        ]
+      ],
+      "from": "Meadowfield",
+      "to": "Mt. Pine (south entrance)",
+      "width": 12
+    },
+    {
+      "name": "Route 4",
+      "kind": "road",
+      "path": [
+        [
+          4,
+          11
+        ]
+      ],
+      "from": "Mt. Pine (north entrance)",
+      "to": "Northwatch",
+      "width": 12
+    }
+  ],
+  "caves": [
+    {
+      "name": "Mt. Pine",
+      "entrances": [
+        [
+          8,
+          10
+        ],
+        [
+          4,
+          11
+        ]
+      ],
+      "path": [
+        [
+          8,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          4,
+          11
+        ]
+      ],
+      "width": 9,
+      "style": "stone"
+    }
+  ],
+  "landmarks": [
+    {
+      "name": "Blossom Shrine",
+      "cells": [
+        [
+          10,
+          16
+        ]
+      ],
+      "structure": [
+        "cobbleverse:mythical/mew",
+        "minecraft:trail_ruins"
+      ],
+      "placement": "near",
+      "nearTown": "Meadowfield",
+      "allow": []
+    }
+  ]
+}

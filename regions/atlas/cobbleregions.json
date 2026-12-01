@@ -1,0 +1,644 @@
+{
+ "enabled": true,
+ "requireTerralith": true,
+ "enableDatapacks": [
+  "COBBLEVERSE-Johto-DP",
+  "COBBLEVERSE-Hoenn-DP",
+  "COBBLEVERSE-Sinnoh-DP"
+ ],
+ "structures": {
+  "randomVillages": false,
+  "legendaryPatterns": [
+   "*:legendary/*",
+   "*:mythical/*",
+   "legendarymonuments:*",
+   "cobbleverse:whirl_island",
+   "cobbleverse:celebi_shrine",
+   "cobbleverse:sky_pillar",
+   "cobbleverse:spear_pillar",
+   "cobbleverse:crescent_isle",
+   "cobbleverse:fullmoon_island",
+   "cobbleverse:flower_paradise",
+   "cobbleverse:snowpoint_temple",
+   "cobbleverse:bell_tower",
+   "cobbleverse:burned_tower",
+   "cobbleverse:eterna_building",
+   "cobbleverse:rocket_radio_tower",
+   "cobbleverse:team_galactic_hq",
+   "cobbleverse:team_rocket_tower",
+   "cobbleverse:wind_plant",
+   "cobbleverse:adriano",
+   "cobbleverse:alfredo",
+   "cobbleverse:alice",
+   "cobbleverse:angelo",
+   "cobbleverse:bianca",
+   "cobbleverse:blaine",
+   "cobbleverse:brock",
+   "cobbleverse:chiara",
+   "cobbleverse:corrado",
+   "cobbleverse:erika",
+   "cobbleverse:fannie",
+   "cobbleverse:ferruccio",
+   "cobbleverse:fiammetta",
+   "cobbleverse:furio",
+   "cobbleverse:gardenia",
+   "cobbleverse:giovanni",
+   "cobbleverse:jasmine",
+   "cobbleverse:koga",
+   "cobbleverse:ltsurge",
+   "cobbleverse:marzia",
+   "cobbleverse:misty",
+   "cobbleverse:norman",
+   "cobbleverse:omar",
+   "cobbleverse:pedro",
+   "cobbleverse:petra",
+   "cobbleverse:raffaello",
+   "cobbleverse:rudi",
+   "cobbleverse:sabrina",
+   "cobbleverse:sandra",
+   "cobbleverse:tell_pat",
+   "cobbleverse:valerio",
+   "cobbleverse:walter",
+   "cobbleverse:kanto_league",
+   "cobbleverse:johto_league",
+   "cobbleverse:hoenn_league",
+   "cobbleverse:sinnoh_league"
+  ]
+ },
+ "ocean": {
+  "shallowMin": -0.42,
+  "shallowMax": -0.2,
+  "min": -0.85,
+  "max": -0.5,
+  "shelfWidth": 256,
+  "slopeWidth": 768,
+  "exclusions": []
+ },
+ "coast": {
+  "width": 128,
+  "inlandDistance": 320,
+  "coastContinentalness": -0.12,
+  "inlandContinentalness": 0.45,
+  "variation": 0.1,
+  "noiseScale": 160,
+  "noiseAmount": 48
+ },
+ "blend": {
+  "scale": 300,
+  "amount": 70,
+  "detailScale": 36,
+  "detailAmount": 12,
+  "dither": 2,
+  "smoothing": 1.0,
+  "smoothHeights": true
+ },
+ "islets": {
+  "enabled": true,
+  "spacing": 1024,
+  "chance": 0.15,
+  "minRadius": 35,
+  "maxRadius": 190,
+  "minDistanceFromLand": 600,
+  "minPeak": 0.0,
+  "maxPeak": 0.35
+ },
+ "skyIslands": {
+  "enabled": true,
+  "overLand": false,
+  "spacing": 448,
+  "chance": 0.35,
+  "minRadius": 28,
+  "maxRadius": 80,
+  "minY": 150,
+  "maxY": 210,
+  "biomes": [
+   "minecraft:meadow",
+   "minecraft:cherry_grove",
+   "minecraft:flower_forest",
+   "minecraft:birch_forest"
+  ]
+ },
+ "keepNaturalBiomes": [
+  "#minecraft:is_ocean",
+  "#minecraft:is_beach",
+  "#minecraft:is_river",
+  "#c:is_cave"
+ ],
+ "elevationLevels": [
+  [
+   0.02,
+   0.62
+  ],
+  [
+   0.1,
+   0.6
+  ],
+  [
+   0.17,
+   0.56
+  ],
+  [
+   0.28,
+   0.3
+  ],
+  [
+   0.4,
+   0.05
+  ],
+  [
+   0.55,
+   -0.4
+  ],
+  [
+   0.7,
+   -0.55
+  ],
+  [
+   0.82,
+   -0.7
+  ],
+  [
+   0.92,
+   -0.82
+  ],
+  [
+   1.0,
+   -0.92
+  ]
+ ],
+ "landmasses": [
+  {
+   "name": "kanto_johto",
+   "matrix": "kanto_johto.txt",
+   "elevation": "kanto_johto.elevation.txt",
+   "features": "kanto_johto.features.txt",
+   "places": "kanto_johto.places.json",
+   "originX": -6400,
+   "originZ": -2320,
+   "cellSize": 80,
+   "spawn": true
+  },
+  {
+   "name": "hoenn",
+   "matrix": "hoenn.txt",
+   "elevation": "hoenn.elevation.txt",
+   "features": "hoenn.features.txt",
+   "places": "hoenn.places.json",
+   "originX": -6080,
+   "originZ": 2640,
+   "cellSize": 80,
+   "spawn": false
+  },
+  {
+   "name": "sinnoh",
+   "matrix": "sinnoh.txt",
+   "elevation": "sinnoh.elevation.txt",
+   "features": "sinnoh.features.txt",
+   "places": "sinnoh.places.json",
+   "originX": -9760,
+   "originZ": 8160,
+   "cellSize": 80,
+   "spawn": false
+  },
+  {
+   "name": "unova",
+   "matrix": "unova.txt",
+   "elevation": "unova.elevation.txt",
+   "features": "unova.features.txt",
+   "places": "unova.places.json",
+   "originX": 5120,
+   "originZ": 0,
+   "cellSize": 80,
+   "spawn": false
+  }
+ ],
+ "legend": {
+  "t:plains": {
+   "biome": "minecraft:plains"
+  },
+  "t:sunflower_plains": {
+   "biome": "minecraft:sunflower_plains"
+  },
+  "t:meadow": {
+   "biome": "minecraft:meadow"
+  },
+  "t:steppe": {
+   "biome": "terralith:steppe"
+  },
+  "t:yosemite_lowlands": {
+   "biome": "terralith:yosemite_lowlands"
+  },
+  "F": "minecraft:forest",
+  "H": "terralith:forested_highlands",
+  "ĕ": "minecraft:old_growth_birch_forest",
+  "ĭ": "terralith:cold_shrubland",
+  "Ī": "terralith:sakura_valley",
+  "ğ": "minecraft:stony_peaks",
+  "Ř": "terralith:bryce_canyon",
+  "Ŧ": "terralith:white_cliffs",
+  "Ŵ": "terralith:yosemite_cliffs",
+  "M": "terralith:rocky_mountains",
+  "ē": "minecraft:meadow",
+  "T": "minecraft:taiga",
+  "A": "terralith:alpine_highlands",
+  "Ŕ": "terralith:steppe",
+  "I": "minecraft:birch_forest",
+  "Ő": "terralith:alpine_grove",
+  "ģ": "minecraft:windswept_forest",
+  "L": "terralith:lavender_forest",
+  "ġ": "minecraft:sunflower_plains",
+  "ĩ": "terralith:valley_clearing",
+  "Ą": "minecraft:dappled_forest",
+  "ĝ": "minecraft:snowy_taiga",
+  "Ĝ": "minecraft:snowy_slopes",
+  "ė": "minecraft:old_growth_spruce_taiga",
+  "Ŏ": "terralith:blooming_valley",
+  "K": "terralith:sakura_grove",
+  "ź": "terralith:shrubland",
+  "Ę": "minecraft:pale_garden",
+  "č": "minecraft:grove",
+  "Ţ": "terralith:blooming_plateau",
+  "ď": "minecraft:jagged_peaks",
+  "ņ": "terralith:brushland",
+  "ŵ": "terralith:yosemite_lowlands",
+  "U": "minecraft:flower_forest",
+  "ů": "terralith:lavender_valley",
+  "ī": "terralith:lush_valley",
+  "ę": "minecraft:savanna",
+  "P": "minecraft:plains",
+  "X": "minecraft:desert",
+  "Q": "terralith:orchid_swamp",
+  "Ă": "minecraft:cherry_grove",
+  "ĥ": "minecraft:windswept_hills",
+  "S": "minecraft:swamp",
+  "D": "minecraft:dark_forest",
+  "V": "terralith:volcanic_peaks",
+  "Ď": "minecraft:ice_spikes",
+  "Ĕ": "minecraft:mushroom_fields",
+  "t:blooming_valley": {
+   "biome": "terralith:blooming_valley"
+  },
+  "Ħ": "minecraft:windswept_savanna",
+  "š": "terralith:desert_canyon",
+  "Ū": "terralith:ashen_savanna",
+  "Ś": "terralith:volcanic_crater",
+  "ũ": "terralith:rocky_jungle",
+  "ā": "minecraft:bamboo_jungle",
+  "ň": "terralith:hot_shrubland",
+  "œ": "terralith:rocky_jungle",
+  "Ŷ": "terralith:volcanic_peaks",
+  "Ĵ": "terralith:amethyst_rainforest",
+  "Đ": "minecraft:jungle",
+  "ű": "terralith:lush_desert",
+  "Ğ": "minecraft:sparse_jungle",
+  "į": "terralith:savanna_slopes",
+  "Ē": "minecraft:mangrove_swamp",
+  "C": "terralith:caldera",
+  "Ě": "minecraft:savanna_plateau",
+  "ŧ": "terralith:cloud_forest",
+  "ń": "terralith:mirage_isles",
+  "t:snowy_plains": {
+   "biome": "minecraft:snowy_plains"
+  },
+  "Ń": "terralith:wintry_lowlands",
+  "N": "minecraft:snowy_plains",
+  "ŝ": "terralith:moonlight_grove",
+  "Ż": "terralith:snowy_shield",
+  "ŗ": "terralith:moonlight_valley",
+  "Ĭ": "terralith:wintry_forest",
+  "İ": "terralith:ice_marsh",
+  "ų": "terralith:glacial_chasm",
+  "ĵ": "terralith:siberian_grove",
+  "ş": "terralith:red_oasis",
+  "ŉ": "terralith:snowy_cherry_grove",
+  "E": "minecraft:frozen_peaks",
+  "ū": "terralith:siberian_taiga",
+  "Ŗ": "terralith:birch_taiga",
+  "ŋ": "terralith:snowy_badlands",
+  "Ĥ": "minecraft:windswept_gravelly_hills",
+  "Ŋ": "terralith:temperate_highlands",
+  "Ł": "terralith:shield",
+  "Ė": "minecraft:old_growth_pine_taiga",
+  "B": "minecraft:beach",
+  "Ÿ": "terralith:ancient_sands",
+  "ħ": "minecraft:wooded_badlands",
+  "Ť": "terralith:amethyst_canyon",
+  "Ā": "minecraft:badlands",
+  "ċ": "minecraft:eroded_badlands",
+  "ś": "terralith:desert_oasis",
+  "Z": "terralith:arid_highlands",
+  "Ņ": "terralith:sandstone_valley"
+ },
+ "structureCodes": {},
+ "structureRules": [
+  {
+   "area": "everywhere",
+   "deny": [
+    "ccs:*",
+    "joshie:*",
+    "#ctov:village",
+    "#ccs:cities",
+    "repurposed_structures:village_*",
+    "bca:village/*"
+   ]
+  },
+  {
+   "area": "land",
+   "deny": [
+    "minecraft:pillager_outpost",
+    "#ctov:pillager_outpost",
+    "ctov:pillager_outpost_*",
+    "repurposed_structures:outpost_*",
+    "terralith:desert_outpost"
+   ]
+  },
+  {
+   "area": "ocean",
+   "deny": [
+    "minecraft:pillager_outpost",
+    "#ctov:pillager_outpost",
+    "ctov:pillager_outpost_*",
+    "repurposed_structures:outpost_*",
+    "terralith:desert_outpost"
+   ]
+  }
+ ],
+ "spawn": {
+  "x": -960,
+  "z": 560
+ },
+ "vanillaBeyond": {
+  "radius": 15000,
+  "blend": 1500,
+  "keepAway": 2000
+ },
+ "caveBiomes": [
+  {
+   "label": "Mt. Mortar dripstone",
+   "biome": "minecraft:dripstone_caves",
+   "x": -3835,
+   "z": -912,
+   "radius": 638,
+   "minY": -64,
+   "maxY": 30
+  },
+  {
+   "label": "Mt. Moon dripstone",
+   "biome": "minecraft:dripstone_caves",
+   "x": -360,
+   "z": -1224,
+   "radius": 192,
+   "minY": -64,
+   "maxY": 30
+  },
+  {
+   "label": "Fiery Path",
+   "biome": "minecraft:sulfur_caves",
+   "x": -4235,
+   "z": 4145,
+   "radius": 598,
+   "minY": -64,
+   "maxY": 30
+  },
+  {
+   "label": "Route 119 lush caves",
+   "biome": "minecraft:lush_caves",
+   "x": -2968,
+   "z": 4408,
+   "radius": 216,
+   "minY": -64,
+   "maxY": 30
+  },
+  {
+   "label": "Turnback Cave",
+   "biome": "minecraft:deep_dark",
+   "x": -5680,
+   "z": 11760,
+   "radius": 521,
+   "minY": -64,
+   "maxY": 0
+  },
+  {
+   "label": "Chargestone dripstone",
+   "biome": "minecraft:dripstone_caves",
+   "x": 7728,
+   "z": 1456,
+   "radius": 168,
+   "minY": -64,
+   "maxY": 30
+  }
+ ],
+ "leagueLink": {
+  "local": {
+   "structure": "cobbleverse:kanto_league",
+   "button": [
+    90,
+    2,
+    55
+   ],
+   "arrive": [
+    88,
+    2,
+    59
+   ],
+   "label": "Johto League",
+   "at": [
+    -1720,
+    -1480
+   ]
+  },
+  "remote": {
+   "template": "cobbleverse:johto_league",
+   "x": 1000000,
+   "y": 150,
+   "z": 0,
+   "button": [
+    91,
+    2,
+    56
+   ],
+   "arrive": [
+    89,
+    2,
+    60
+   ],
+   "label": "Kanto League"
+  }
+ },
+ "strongholds": [
+  {
+   "x": -1400,
+   "z": -520
+  }
+ ],
+ "biomeFallbacks": {
+  "minecraft:dappled_forest": [
+   "minecraft:forest"
+  ],
+  "minecraft:pale_garden": [
+   "minecraft:dark_forest"
+  ],
+  "minecraft:sulfur_caves": [
+   "minecraft:dripstone_caves"
+  ],
+  "terralith:alpine_grove": [
+   "minecraft:grove"
+  ],
+  "terralith:alpine_highlands": [
+   "minecraft:meadow"
+  ],
+  "terralith:amethyst_canyon": [
+   "minecraft:stony_peaks"
+  ],
+  "terralith:amethyst_rainforest": [
+   "minecraft:jungle"
+  ],
+  "terralith:ancient_sands": [
+   "minecraft:desert"
+  ],
+  "terralith:arid_highlands": [
+   "minecraft:savanna_plateau"
+  ],
+  "terralith:ashen_savanna": [
+   "minecraft:savanna"
+  ],
+  "terralith:birch_taiga": [
+   "minecraft:taiga"
+  ],
+  "terralith:blooming_plateau": [
+   "minecraft:meadow"
+  ],
+  "terralith:blooming_valley": [
+   "minecraft:flower_forest"
+  ],
+  "terralith:brushland": [
+   "minecraft:savanna"
+  ],
+  "terralith:bryce_canyon": [
+   "minecraft:eroded_badlands"
+  ],
+  "terralith:caldera": [
+   "minecraft:stony_peaks"
+  ],
+  "terralith:cloud_forest": [
+   "minecraft:windswept_forest"
+  ],
+  "terralith:cold_shrubland": [
+   "minecraft:snowy_plains"
+  ],
+  "terralith:desert_canyon": [
+   "minecraft:badlands"
+  ],
+  "terralith:desert_oasis": [
+   "minecraft:desert"
+  ],
+  "terralith:forested_highlands": [
+   "minecraft:windswept_forest"
+  ],
+  "terralith:glacial_chasm": [
+   "minecraft:frozen_peaks"
+  ],
+  "terralith:hot_shrubland": [
+   "minecraft:savanna"
+  ],
+  "terralith:ice_marsh": [
+   "minecraft:snowy_plains"
+  ],
+  "terralith:lavender_forest": [
+   "minecraft:flower_forest"
+  ],
+  "terralith:lavender_valley": [
+   "minecraft:meadow"
+  ],
+  "terralith:lush_desert": [
+   "minecraft:desert"
+  ],
+  "terralith:lush_valley": [
+   "minecraft:meadow"
+  ],
+  "terralith:mirage_isles": [
+   "minecraft:plains"
+  ],
+  "terralith:moonlight_grove": [
+   "minecraft:forest"
+  ],
+  "terralith:moonlight_valley": [
+   "minecraft:meadow"
+  ],
+  "terralith:orchid_swamp": [
+   "minecraft:swamp"
+  ],
+  "terralith:red_oasis": [
+   "minecraft:badlands"
+  ],
+  "terralith:rocky_jungle": [
+   "minecraft:jungle"
+  ],
+  "terralith:rocky_mountains": [
+   "minecraft:stony_peaks"
+  ],
+  "terralith:sakura_grove": [
+   "minecraft:cherry_grove"
+  ],
+  "terralith:sakura_valley": [
+   "minecraft:cherry_grove"
+  ],
+  "terralith:sandstone_valley": [
+   "minecraft:desert"
+  ],
+  "terralith:savanna_slopes": [
+   "minecraft:savanna_plateau"
+  ],
+  "terralith:shield": [
+   "minecraft:taiga"
+  ],
+  "terralith:shrubland": [
+   "minecraft:plains"
+  ],
+  "terralith:siberian_grove": [
+   "minecraft:taiga"
+  ],
+  "terralith:siberian_taiga": [
+   "minecraft:taiga"
+  ],
+  "terralith:snowy_badlands": [
+   "minecraft:badlands"
+  ],
+  "terralith:snowy_cherry_grove": [
+   "minecraft:cherry_grove"
+  ],
+  "terralith:snowy_shield": [
+   "minecraft:snowy_taiga"
+  ],
+  "terralith:steppe": [
+   "minecraft:plains"
+  ],
+  "terralith:temperate_highlands": [
+   "minecraft:windswept_hills"
+  ],
+  "terralith:valley_clearing": [
+   "minecraft:meadow"
+  ],
+  "terralith:volcanic_crater": [
+   "minecraft:stony_peaks"
+  ],
+  "terralith:volcanic_peaks": [
+   "minecraft:stony_peaks"
+  ],
+  "terralith:white_cliffs": [
+   "minecraft:windswept_hills"
+  ],
+  "terralith:wintry_forest": [
+   "minecraft:snowy_taiga"
+  ],
+  "terralith:wintry_lowlands": [
+   "minecraft:snowy_plains"
+  ],
+  "terralith:yosemite_cliffs": [
+   "minecraft:windswept_hills"
+  ],
+  "terralith:yosemite_lowlands": [
+   "minecraft:forest"
+  ]
+ }
+}

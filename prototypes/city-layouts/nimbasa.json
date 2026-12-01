@@ -1,0 +1,736 @@
+{
+ "city": "Nimbasa",
+ "region": "Unova",
+ "game_version": "Black/White (gym in the amusement park); Black 2/White 2 moves the Gym and adds the Pokestar-side changes",
+ "character": "Entertainment city in two halves joined by a bridge: the west core with the Big Stadium, Small Court and the Musical Theater along the top, Gear Station (Battle Subway) in the middle and canals with fountains; the east amusement park with the Gym, the Ferris wheel and coasters.",
+ "city_seed": 111,
+ "footprint": {
+  "atlas_region": "unova",
+  "tile_rows": [
+   75,
+   78
+  ],
+  "tile_cols": [
+   78,
+   81
+  ],
+  "tiles": [
+   [
+    75,
+    78
+   ],
+   [
+    75,
+    79
+   ],
+   [
+    75,
+    80
+   ],
+   [
+    75,
+    81
+   ],
+   [
+    76,
+    78
+   ],
+   [
+    76,
+    79
+   ],
+   [
+    76,
+    80
+   ],
+   [
+    76,
+    81
+   ],
+   [
+    77,
+    78
+   ],
+   [
+    77,
+    79
+   ],
+   [
+    77,
+    80
+   ],
+   [
+    77,
+    81
+   ],
+   [
+    78,
+    78
+   ],
+   [
+    78,
+    79
+   ],
+   [
+    78,
+    80
+   ],
+   [
+    78,
+    81
+   ]
+  ],
+  "tile_blocks": 80,
+  "origin": "north-west corner of tile (row 75, col 78)",
+  "size": [
+   320,
+   80,
+   320
+  ]
+ },
+ "street_level_y": 1,
+ "conventions": {
+  "axes": "x east, z south, from the footprint origin",
+  "rotation": "clockwise degrees; template front is north at 0 (faces north 0, east 90, south 180, west 270)",
+  "lot": "36 x 36; centre the variant in the lot with its front flush to the street side",
+  "street_widths": {
+   "boulevard": 19,
+   "avenue": 15,
+   "street": 11,
+   "lane": 7
+  }
+ },
+ "grid": {
+  "lot": 36,
+  "sidewalk": 2,
+  "road": {
+   "boulevard": 15,
+   "avenue": 11,
+   "street": 7,
+   "lane": 3
+  }
+ },
+ "streets": [
+  {
+   "name": "Nimbasa Promenade",
+   "kind": "avenue",
+   "x": 0,
+   "z": 84,
+   "w": 320,
+   "d": 15
+  },
+  {
+   "name": "Route 4 Avenue",
+   "kind": "avenue",
+   "x": 40,
+   "z": 99,
+   "w": 15,
+   "d": 221
+  },
+  {
+   "name": "Core South Street",
+   "kind": "street",
+   "x": 55,
+   "z": 240,
+   "w": 125,
+   "d": 11
+  },
+  {
+   "name": "Route 15 path",
+   "kind": "lane",
+   "x": 196,
+   "z": 30,
+   "w": 124,
+   "d": 9
+  },
+  {
+   "name": "Park Path",
+   "kind": "lane",
+   "x": 190,
+   "z": 150,
+   "w": 130,
+   "d": 9
+  }
+ ],
+ "entries": [
+  {
+   "route": "Route 5",
+   "side": "W",
+   "from": 84,
+   "to": 99,
+   "atlas_tile": [
+    76,
+    77
+   ]
+  },
+  {
+   "route": "Route 4",
+   "side": "S",
+   "from": 40,
+   "to": 55,
+   "atlas_tile": [
+    79,
+    78
+   ]
+  },
+  {
+   "route": "Route 16",
+   "side": "E",
+   "from": 150,
+   "to": 159,
+   "atlas_tile": [
+    76,
+    82
+   ]
+  },
+  {
+   "route": "Route 15 / Marvelous Bridge",
+   "side": "E",
+   "from": 30,
+   "to": 39,
+   "atlas_tile": [
+    75,
+    82
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "x": 0,
+   "z": 99,
+   "w": 40,
+   "d": 201,
+   "front": "east",
+   "fill": "auto",
+   "name": "West strip"
+  },
+  {
+   "x": 55,
+   "z": 99,
+   "w": 125,
+   "d": 141,
+   "front": "west",
+   "fill": "auto",
+   "name": "Core"
+  },
+  {
+   "x": 55,
+   "z": 251,
+   "w": 125,
+   "d": 69,
+   "front": "north",
+   "fill": "auto",
+   "name": "South core"
+  }
+ ],
+ "special": [
+  {
+   "id": "S1",
+   "name": "Big Stadium",
+   "game_building": "Big Stadium",
+   "structure": "custom",
+   "kind": "building",
+   "x": 8,
+   "z": 6,
+   "w": 64,
+   "d": 74,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 30
+  },
+  {
+   "id": "S2",
+   "name": "Small Court",
+   "game_building": "Small Court",
+   "structure": "custom",
+   "kind": "building",
+   "x": 76,
+   "z": 14,
+   "w": 52,
+   "d": 62,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 24
+  },
+  {
+   "id": "S3",
+   "name": "Musical Theater",
+   "game_building": "Pokemon Musical Theater",
+   "structure": "custom",
+   "kind": "building",
+   "x": 134,
+   "z": 8,
+   "w": 60,
+   "d": 72,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 36
+  },
+  {
+   "id": "S4",
+   "name": "Gear Station",
+   "game_building": "Gear Station (Battle Subway hub)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 70,
+   "z": 110,
+   "w": 64,
+   "d": 56,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 24,
+   "notes": "Platforms below ground; the subway line can stand in for the Anville Town link."
+  },
+  {
+   "id": "S5",
+   "name": "Pokemon Center",
+   "game_building": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "kind": "building",
+   "x": 60,
+   "z": 200,
+   "w": 22,
+   "d": 23,
+   "rotation": 270,
+   "faces": "west"
+  },
+  {
+   "id": "S6",
+   "name": "Battle Institute",
+   "game_building": "Battle Institute (B2W2)",
+   "structure": "lowrise",
+   "kind": "building",
+   "x": 90,
+   "z": 200,
+   "w": 30,
+   "d": 30,
+   "rotation": 180,
+   "faces": "south"
+  },
+  {
+   "id": "S7",
+   "name": "Nimbasa Gym",
+   "game_building": "Elesa's Gym (roller coasters)",
+   "structure": "custom",
+   "kind": "building",
+   "x": 200,
+   "z": 104,
+   "w": 44,
+   "d": 44,
+   "rotation": 180,
+   "faces": "south",
+   "notes": "No Unova gyms in the pack."
+  },
+  {
+   "id": "S8",
+   "name": "Ferris Wheel",
+   "game_building": "Rondez-View Ferris Wheel",
+   "structure": "custom",
+   "kind": "building",
+   "x": 262,
+   "z": 104,
+   "w": 44,
+   "d": 44,
+   "rotation": 180,
+   "faces": "south",
+   "height_hint": 48
+  },
+  {
+   "id": "S9",
+   "name": "Coaster loop",
+   "game_building": "Amusement park coasters",
+   "structure": "custom",
+   "kind": "park",
+   "x": 200,
+   "z": 170,
+   "w": 110,
+   "d": 60,
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "S10",
+   "name": "Amusement park",
+   "game_building": "Nimbasa amusement park",
+   "structure": "custom",
+   "kind": "park",
+   "x": 190,
+   "z": 99,
+   "w": 130,
+   "d": 221,
+   "rotation": 270,
+   "faces": "west",
+   "notes": "Lawns, tree rows, food stands; the Gym, wheel and coasters stand inside it."
+  }
+ ],
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 305182,
+   "floors": 10,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "red",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 4,
+    "z": 109,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "b02",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 696377,
+   "floors": 8,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "blue",
+    "roof": "default",
+    "floors": 8
+   },
+   "lot": {
+    "x": 4,
+    "z": 145,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 90,
+   "faces": "east"
+  },
+  {
+   "id": "b03",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 505689,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "sandstone",
+    "accent": "red",
+    "roof": "roof_garden",
+    "floors": 10
+   },
+   "lot": {
+    "x": 4,
+    "z": 181,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b04",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 680056,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "blue",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 4,
+    "z": 217,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  },
+  {
+   "id": "b05",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 351339,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "blue",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 4,
+    "z": 253,
+    "w": 36,
+    "d": 36,
+    "block": 0
+   },
+   "rotation": 90,
+   "faces": "east",
+   "wanted_floors": 6,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b06",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 269208,
+   "floors": 7,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "blue",
+    "roof": "default",
+    "floors": 7
+   },
+   "lot": {
+    "x": 63,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north"
+  },
+  {
+   "id": "b07",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "seed": 966629,
+   "floors": 10,
+   "variant": {
+    "base": "office",
+    "glass": "blue",
+    "cladding": "sandstone",
+    "accent": "blue",
+    "roof": "default",
+    "floors": 10
+   },
+   "lot": {
+    "x": 99,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 6,
+   "needs": "short variant (kit minimum is 10)"
+  },
+  {
+   "id": "b08",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "seed": 432676,
+   "floors": 6,
+   "variant": {
+    "base": "apartments",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "red",
+    "roof": "roof_garden",
+    "floors": 6
+   },
+   "lot": {
+    "x": 135,
+    "z": 251,
+    "w": 36,
+    "d": 36,
+    "block": 2
+   },
+   "rotation": 0,
+   "faces": "north",
+   "wanted_floors": 5,
+   "needs": "short variant (kit minimum is 6)"
+  }
+ ],
+ "parks": [],
+ "plazas": [
+  {
+   "name": "Gear Station plaza",
+   "kind": "plaza",
+   "x": 70,
+   "z": 166,
+   "w": 64,
+   "d": 40
+  },
+  {
+   "name": "Stadium forecourt",
+   "kind": "plaza",
+   "x": 0,
+   "z": 0,
+   "w": 196,
+   "d": 84
+  }
+ ],
+ "water": [
+  {
+   "name": "Canal between core and park (bridged by the promenade)",
+   "x": 180,
+   "z": 99,
+   "w": 10,
+   "d": 221
+  }
+ ],
+ "counts": {
+  "apartments": 5,
+  "office": 3
+ },
+ "style": {
+  "mood": "The entertainment city: stadiums, the Musical, the Battle Subway, an amusement park with a Ferris wheel and coasters; lights at night.",
+  "architecture": "Modern-showy. Big sports domes and a colourful theatre, a monumental Gear Station, low glass pavilions, canals; the park side has fairground rides. Low-to-mid rise, wide open spaces.",
+  "heights": "Ferris wheel 48; Musical Theater 36; stadiums 24-30; others 12-40.",
+  "palette": {
+   "main": [
+    {
+     "role": "paving and walls",
+     "colour": "warm cream stone",
+     "blocks": [
+      "smooth_sandstone",
+      "cut_sandstone",
+      "birch_planks"
+     ]
+    },
+    {
+     "role": "second tone",
+     "colour": "warm grey",
+     "blocks": [
+      "light_gray_concrete",
+      "polished_andesite"
+     ]
+    },
+    {
+     "role": "Gear Station",
+     "colour": "deep green and brick",
+     "blocks": [
+      "green_terracotta",
+      "bricks",
+      "dark_oak_planks"
+     ]
+    },
+    {
+     "role": "canals",
+     "colour": "water with stone edging",
+     "blocks": [
+      "water",
+      "stone_brick_wall"
+     ]
+    }
+   ],
+   "accent": [
+    {
+     "role": "lights",
+     "colour": "multicolour lamps (theatre, wheel, park)",
+     "blocks": [
+      "ochre_froglight",
+      "pearlescent_froglight",
+      "verdant_froglight",
+      "redstone_lamp"
+     ]
+    },
+    {
+     "role": "flags and banners",
+     "colour": "red / blue",
+     "blocks": [
+      "red_banner",
+      "blue_banner"
+     ]
+    }
+   ]
+  },
+  "street": {
+   "paving": "cream setts with brown borders, grand promenade",
+   "greenery": "tree rows and lawns in the park, hedges in the core",
+   "edges": "canals with fountains around the core; bridge to the park",
+   "lighting": "the most lighting of any city: lamp posts with flags, lit rides and theatre front",
+   "furniture": "benches, flag poles, ticket booths, food stands",
+   "signage": "theatre marquee, stadium names"
+  },
+  "signature": [
+   "Ferris wheel",
+   "Musical Theater",
+   "Big Stadium and Small Court",
+   "Gear Station",
+   "Elesa's coaster Gym",
+   "canal fountains"
+  ],
+  "kit": {
+   "scheme": "neutral",
+   "office": {
+    "glass": [
+     "clear",
+     "blue"
+    ],
+    "cladding": [
+     "sandstone",
+     "white"
+    ],
+    "accent": [
+     "red",
+     "blue"
+    ],
+    "roofs": [
+     "default",
+     "roof_garden"
+    ]
+   },
+   "apartments": {
+    "glass": [
+     "clear"
+    ],
+    "cladding": [
+     "cream",
+     "sandstone"
+    ],
+    "accent": [
+     "red",
+     "blue"
+    ],
+    "roofs": [
+     "default",
+     "roof_garden"
+    ]
+   }
+  },
+  "missing": [
+   "Ferris wheel",
+   "stadium domes",
+   "Musical Theater",
+   "Gear Station",
+   "coaster track",
+   "canal street piece"
+  ]
+ },
+ "recommended_footprint": "5 x 3 tiles (400 x 240): the game city is twice as wide as it is tall. 4 x 4 works with the park taking the east 40%."
+}

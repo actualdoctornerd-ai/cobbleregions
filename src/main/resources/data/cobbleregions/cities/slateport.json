@@ -1,0 +1,223 @@
+{
+ "city": "slateport",
+ "name": "Slateport",
+ "template": "cobbleregions:cities/slateport",
+ "size": [
+  316,
+  22,
+  220
+ ],
+ "band": 59,
+ "entries": [
+  {
+   "route": "Route 110",
+   "side": "N",
+   "from": 112,
+   "to": 123,
+   "depth": 0,
+   "gate": false
+  },
+  {
+   "route": "Route 109 (sea)",
+   "side": "S",
+   "from": 80,
+   "to": 156,
+   "depth": 12,
+   "gate": false
+  },
+  {
+   "route": "Route 134 (sea)",
+   "side": "E",
+   "from": 118,
+   "to": 128,
+   "depth": 0,
+   "gate": false
+  }
+ ],
+ "gym": null,
+ "center": {
+  "plot": [
+   126,
+   54,
+   22,
+   23
+  ],
+  "door": {
+   "x": 131,
+   "y": 1,
+   "z": 65,
+   "side": "W"
+  },
+  "nurse": {
+   "x": 142,
+   "y": 1,
+   "z": 66
+  }
+ },
+ "marts": [
+  {
+   "kind": "pokemart",
+   "name": "Poke Mart",
+   "plot": [
+    126,
+    80,
+    23,
+    22
+   ],
+   "merchants": [
+    {
+     "x": 137,
+     "y": 1,
+     "z": 93
+    }
+   ]
+  }
+ ],
+ "reserved": [],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Contest Hall",
+   "structure": "custom",
+   "as": "placeholder: community",
+   "plot": [
+    30,
+    4,
+    56,
+    36
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S2",
+   "name": "Name Rater",
+   "structure": "lowrise",
+   "as": "placeholder: pond",
+   "plot": [
+    14,
+    52,
+    22,
+    22
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "S3",
+   "name": "Pokemon Fan Club",
+   "structure": "lowrise",
+   "as": "kit:cafe (1 floors)",
+   "plot": [
+    42,
+    52,
+    30,
+    24
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "S4",
+   "name": "Slateport Market",
+   "structure": "custom",
+   "as": "placeholder: park: dogrun+pond",
+   "plot": [
+    10,
+    80,
+    100,
+    56
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S5",
+   "name": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "plot": [
+    126,
+    54,
+    22,
+    23
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "S6",
+   "name": "Poke Mart",
+   "structure": "cobbleregions:pokemart",
+   "as": "ccs:pokemart",
+   "plot": [
+    126,
+    80,
+    23,
+    22
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "S7",
+   "name": "Oceanic Museum",
+   "structure": "cobbleregions:museum",
+   "as": "placeholder: meadow",
+   "plot": [
+    248,
+    40,
+    50,
+    42
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S8",
+   "name": "Stern's Shipyard",
+   "structure": "cobbleregions:containers",
+   "as": "placeholder: lawn",
+   "plot": [
+    176,
+    142,
+    56,
+    44
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "S9",
+   "name": "Harbour terminal",
+   "structure": "custom",
+   "as": "placeholder: community",
+   "plot": [
+    244,
+    112,
+    52,
+    26
+   ],
+   "rotation": 0
+  },
+  {
+   "id": "S10",
+   "name": "Ferry pier",
+   "structure": "custom",
+   "as": "placeholder: boardwalk",
+   "plot": [
+    296,
+    118,
+    50,
+    10
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S11",
+   "name": "Statue pier",
+   "structure": "custom",
+   "as": "placeholder: boardwalk",
+   "plot": [
+    210,
+    188,
+    20,
+    16
+   ],
+   "rotation": 180
+  }
+ ],
+ "entities": 0
+}

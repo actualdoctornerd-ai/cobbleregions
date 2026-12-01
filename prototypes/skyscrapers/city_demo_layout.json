@@ -1,0 +1,1288 @@
+{
+ "city_seed": 2026,
+ "size": [
+  260,
+  80,
+  260
+ ],
+ "street_level_y": 1,
+ "grid": {
+  "blocks": 3,
+  "block": 72,
+  "lot": 36,
+  "street_corridor": 11,
+  "sidewalk": 2,
+  "road": 7
+ },
+ "districts": {
+  "cool": "blocks next to the square",
+  "warm": "corner quarters"
+ },
+ "buildings": [
+  {
+   "id": "b01",
+   "base": "broadcast",
+   "template": "goldenrod_broadcast_tower",
+   "tier": "core",
+   "scheme": "cool",
+   "variant": {
+    "base": "broadcast",
+    "seed": 124907,
+    "scheme": "cool",
+    "palette": null,
+    "dw": 4,
+    "dd": -3,
+    "floors": 11,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "white",
+    "mirror": true
+   },
+   "seed": 124907,
+   "x": 95,
+   "y": 0,
+   "z": 55,
+   "rotation": 180,
+   "mirror": true,
+   "size": [
+    33,
+    80,
+    28
+   ],
+   "lot": {
+    "x": 94,
+    "z": 47,
+    "block": [
+     1,
+     0
+    ],
+    "row": 1,
+    "col": 0
+   },
+   "faces": "south",
+   "roof_y": 55
+  },
+  {
+   "id": "b02",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "scheme": "cool",
+   "variant": {
+    "base": "office",
+    "seed": 997555,
+    "scheme": "cool",
+    "palette": null,
+    "dw": 2,
+    "dd": 2,
+    "floors": 14,
+    "roof": "default",
+    "glass": "blue",
+    "cladding": "quartz",
+    "accent": "blue",
+    "mirror": false
+   },
+   "seed": 997555,
+   "x": 132,
+   "y": 0,
+   "z": 50,
+   "rotation": 180,
+   "mirror": false,
+   "size": [
+    31,
+    80,
+    33
+   ],
+   "lot": {
+    "x": 130,
+    "z": 47,
+    "block": [
+     1,
+     0
+    ],
+    "row": 1,
+    "col": 1
+   },
+   "faces": "south",
+   "roof_y": 70
+  },
+  {
+   "id": "b03",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "scheme": "cool",
+   "variant": {
+    "base": "office",
+    "seed": 901776,
+    "scheme": "cool",
+    "palette": null,
+    "dw": 1,
+    "dd": 2,
+    "floors": 13,
+    "roof": "mast",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "cyan",
+    "mirror": false
+   },
+   "seed": 901776,
+   "x": 50,
+   "y": 0,
+   "z": 94,
+   "rotation": 0,
+   "mirror": false,
+   "size": [
+    30,
+    80,
+    33
+   ],
+   "lot": {
+    "x": 47,
+    "z": 94,
+    "block": [
+     0,
+     1
+    ],
+    "row": 0,
+    "col": 1
+   },
+   "faces": "north",
+   "roof_y": 65
+  },
+  {
+   "id": "b04",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "scheme": "cool",
+   "variant": {
+    "base": "galactic",
+    "seed": 927067,
+    "scheme": "cool",
+    "palette": null,
+    "dw": -1,
+    "dd": -1,
+    "floors": 8,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "yellow",
+    "mirror": true
+   },
+   "seed": 927067,
+   "x": 48,
+   "y": 0,
+   "z": 130,
+   "rotation": 180,
+   "mirror": true,
+   "size": [
+    34,
+    57,
+    36
+   ],
+   "lot": {
+    "x": 47,
+    "z": 130,
+    "block": [
+     0,
+     1
+    ],
+    "row": 1,
+    "col": 1
+   },
+   "faces": "south",
+   "roof_y": 48
+  },
+  {
+   "id": "b05",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "scheme": "cool",
+   "variant": {
+    "base": "office",
+    "seed": 630227,
+    "scheme": "cool",
+    "palette": null,
+    "dw": -3,
+    "dd": 4,
+    "floors": 14,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "cyan",
+    "mirror": true
+   },
+   "seed": 630227,
+   "x": 182,
+   "y": 0,
+   "z": 94,
+   "rotation": 0,
+   "mirror": true,
+   "size": [
+    26,
+    80,
+    35
+   ],
+   "lot": {
+    "x": 177,
+    "z": 94,
+    "block": [
+     2,
+     1
+    ],
+    "row": 0,
+    "col": 0
+   },
+   "faces": "north",
+   "roof_y": 70
+  },
+  {
+   "id": "b06",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "scheme": "cool",
+   "variant": {
+    "base": "galactic",
+    "seed": 441047,
+    "scheme": "cool",
+    "palette": null,
+    "dw": 1,
+    "dd": -4,
+    "floors": 8,
+    "roof": "antenna_cluster",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "yellow",
+    "mirror": true
+   },
+   "seed": 441047,
+   "x": 177,
+   "y": 0,
+   "z": 133,
+   "rotation": 180,
+   "mirror": true,
+   "size": [
+    36,
+    59,
+    33
+   ],
+   "lot": {
+    "x": 177,
+    "z": 130,
+    "block": [
+     2,
+     1
+    ],
+    "row": 1,
+    "col": 0
+   },
+   "faces": "south",
+   "roof_y": 48
+  },
+  {
+   "id": "b07",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "core",
+   "scheme": "cool",
+   "variant": {
+    "base": "galactic",
+    "seed": 574422,
+    "scheme": "cool",
+    "palette": null,
+    "dw": -4,
+    "dd": -2,
+    "floors": 8,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "yellow",
+    "mirror": true
+   },
+   "seed": 574422,
+   "x": 96,
+   "y": 0,
+   "z": 177,
+   "rotation": 0,
+   "mirror": true,
+   "size": [
+    31,
+    71,
+    35
+   ],
+   "lot": {
+    "x": 94,
+    "z": 177,
+    "block": [
+     1,
+     2
+    ],
+    "row": 0,
+    "col": 0
+   },
+   "faces": "north",
+   "roof_y": 48
+  },
+  {
+   "id": "b08",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "core",
+   "scheme": "cool",
+   "variant": {
+    "base": "office",
+    "seed": 814296,
+    "scheme": "cool",
+    "palette": null,
+    "dw": -4,
+    "dd": 1,
+    "floors": 13,
+    "roof": "helipad",
+    "glass": "clear",
+    "cladding": "quartz",
+    "accent": "blue",
+    "mirror": true
+   },
+   "seed": 814296,
+   "x": 135,
+   "y": 0,
+   "z": 177,
+   "rotation": 0,
+   "mirror": true,
+   "size": [
+    25,
+    70,
+    32
+   ],
+   "lot": {
+    "x": 130,
+    "z": 177,
+    "block": [
+     1,
+     2
+    ],
+    "row": 0,
+    "col": 1
+   },
+   "faces": "north",
+   "roof_y": 65
+  },
+  {
+   "id": "b09",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "scheme": "warm",
+   "variant": {
+    "base": "apartments",
+    "seed": 787508,
+    "scheme": "warm",
+    "palette": null,
+    "dw": 1,
+    "dd": 3,
+    "floors": 12,
+    "roof": "water_tank",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "terracotta",
+    "mirror": true
+   },
+   "seed": 787508,
+   "x": 50,
+   "y": 0,
+   "z": 51,
+   "rotation": 180,
+   "mirror": true,
+   "size": [
+    30,
+    58,
+    32
+   ],
+   "lot": {
+    "x": 47,
+    "z": 47,
+    "block": [
+     0,
+     0
+    ],
+    "row": 1,
+    "col": 1
+   },
+   "faces": "south",
+   "roof_y": 48
+  },
+  {
+   "id": "b10",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "scheme": "warm",
+   "variant": {
+    "base": "apartments",
+    "seed": 462522,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -3,
+    "dd": -2,
+    "floors": 12,
+    "roof": "water_tank",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "brown",
+    "mirror": false
+   },
+   "seed": 462522,
+   "x": 182,
+   "y": 0,
+   "z": 56,
+   "rotation": 180,
+   "mirror": false,
+   "size": [
+    26,
+    58,
+    27
+   ],
+   "lot": {
+    "x": 177,
+    "z": 47,
+    "block": [
+     2,
+     0
+    ],
+    "row": 1,
+    "col": 0
+   },
+   "faces": "south",
+   "roof_y": 48
+  },
+  {
+   "id": "b11",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "scheme": "warm",
+   "variant": {
+    "base": "office",
+    "seed": 644040,
+    "scheme": "warm",
+    "palette": null,
+    "dw": 4,
+    "dd": 4,
+    "floors": 12,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "sandstone",
+    "accent": "terracotta",
+    "mirror": true
+   },
+   "seed": 644040,
+   "x": 48,
+   "y": 0,
+   "z": 177,
+   "rotation": 0,
+   "mirror": true,
+   "size": [
+    33,
+    66,
+    35
+   ],
+   "lot": {
+    "x": 47,
+    "z": 177,
+    "block": [
+     0,
+     2
+    ],
+    "row": 0,
+    "col": 1
+   },
+   "faces": "north",
+   "roof_y": 60
+  },
+  {
+   "id": "b12",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "scheme": "warm",
+   "variant": {
+    "base": "office",
+    "seed": 301194,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -1,
+    "dd": -3,
+    "floors": 11,
+    "roof": "antenna_cluster",
+    "glass": "blue",
+    "cladding": "brick",
+    "accent": "terracotta",
+    "mirror": true
+   },
+   "seed": 301194,
+   "x": 181,
+   "y": 0,
+   "z": 177,
+   "rotation": 0,
+   "mirror": true,
+   "size": [
+    28,
+    65,
+    28
+   ],
+   "lot": {
+    "x": 177,
+    "z": 177,
+    "block": [
+     2,
+     2
+    ],
+    "row": 0,
+    "col": 0
+   },
+   "faces": "north",
+   "roof_y": 55
+  },
+  {
+   "id": "b13",
+   "base": "dept",
+   "template": "celadon_department_store",
+   "tier": "mid",
+   "scheme": "cool",
+   "variant": {
+    "base": "dept",
+    "seed": 471498,
+    "scheme": "cool",
+    "palette": null,
+    "dw": -3,
+    "dd": -1,
+    "floors": 9,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "prismarine",
+    "accent": "blue",
+    "mirror": false
+   },
+   "seed": 471498,
+   "x": 132,
+   "y": 0,
+   "z": 11,
+   "rotation": 0,
+   "mirror": false,
+   "size": [
+    32,
+    63,
+    36
+   ],
+   "lot": {
+    "x": 130,
+    "z": 11,
+    "block": [
+     1,
+     0
+    ],
+    "row": 0,
+    "col": 1
+   },
+   "faces": "north",
+   "roof_y": 54
+  },
+  {
+   "id": "b14",
+   "base": "galactic",
+   "template": "galactic_stepped_hq",
+   "tier": "mid",
+   "scheme": "cool",
+   "variant": {
+    "base": "galactic",
+    "seed": 934244,
+    "scheme": "cool",
+    "palette": null,
+    "dw": 1,
+    "dd": -4,
+    "floors": 7,
+    "roof": "mast",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "yellow",
+    "mirror": true
+   },
+   "seed": 934244,
+   "x": 11,
+   "y": 0,
+   "z": 94,
+   "rotation": 0,
+   "mirror": true,
+   "size": [
+    36,
+    59,
+    33
+   ],
+   "lot": {
+    "x": 11,
+    "z": 94,
+    "block": [
+     0,
+     1
+    ],
+    "row": 0,
+    "col": 0
+   },
+   "faces": "north",
+   "roof_y": 42
+  },
+  {
+   "id": "b15",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "scheme": "cool",
+   "variant": {
+    "base": "apartments",
+    "seed": 712391,
+    "scheme": "cool",
+    "palette": null,
+    "dw": -1,
+    "dd": -1,
+    "floors": 11,
+    "roof": "water_tank",
+    "glass": "smoke",
+    "cladding": "quartz",
+    "accent": "terracotta",
+    "mirror": false
+   },
+   "seed": 712391,
+   "x": 15,
+   "y": 0,
+   "z": 138,
+   "rotation": 180,
+   "mirror": false,
+   "size": [
+    28,
+    54,
+    28
+   ],
+   "lot": {
+    "x": 11,
+    "z": 130,
+    "block": [
+     0,
+     1
+    ],
+    "row": 1,
+    "col": 0
+   },
+   "faces": "south",
+   "roof_y": 44
+  },
+  {
+   "id": "b16",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "mid",
+   "scheme": "cool",
+   "variant": {
+    "base": "apartments",
+    "seed": 416513,
+    "scheme": "cool",
+    "palette": null,
+    "dw": 4,
+    "dd": 1,
+    "floors": 12,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "quartz",
+    "accent": "terracotta",
+    "mirror": true
+   },
+   "seed": 416513,
+   "x": 214,
+   "y": 0,
+   "z": 94,
+   "rotation": 0,
+   "mirror": true,
+   "size": [
+    33,
+    54,
+    30
+   ],
+   "lot": {
+    "x": 213,
+    "z": 94,
+    "block": [
+     2,
+     1
+    ],
+    "row": 0,
+    "col": 1
+   },
+   "faces": "north",
+   "roof_y": 48
+  },
+  {
+   "id": "b17",
+   "base": "office",
+   "template": "castelia_glass_office",
+   "tier": "mid",
+   "scheme": "cool",
+   "variant": {
+    "base": "office",
+    "seed": 974460,
+    "scheme": "cool",
+    "palette": null,
+    "dw": 0,
+    "dd": -1,
+    "floors": 12,
+    "roof": "antenna_cluster",
+    "glass": "blue",
+    "cladding": "quartz",
+    "accent": "cyan",
+    "mirror": false
+   },
+   "seed": 974460,
+   "x": 216,
+   "y": 0,
+   "z": 136,
+   "rotation": 180,
+   "mirror": false,
+   "size": [
+    29,
+    70,
+    30
+   ],
+   "lot": {
+    "x": 213,
+    "z": 130,
+    "block": [
+     2,
+     1
+    ],
+    "row": 1,
+    "col": 1
+   },
+   "faces": "south",
+   "roof_y": 60
+  },
+  {
+   "id": "b18",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "scheme": "cool",
+   "variant": {
+    "base": "apartments",
+    "seed": 394626,
+    "scheme": "cool",
+    "palette": null,
+    "dw": 3,
+    "dd": -1,
+    "floors": 10,
+    "roof": "water_tank",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "grey",
+    "mirror": true
+   },
+   "seed": 394626,
+   "x": 132,
+   "y": 0,
+   "z": 221,
+   "rotation": 180,
+   "mirror": true,
+   "size": [
+    32,
+    50,
+    28
+   ],
+   "lot": {
+    "x": 130,
+    "z": 213,
+    "block": [
+     1,
+     2
+    ],
+    "row": 1,
+    "col": 1
+   },
+   "faces": "south",
+   "roof_y": 40
+  },
+  {
+   "id": "b19",
+   "base": "dept",
+   "template": "celadon_department_store",
+   "tier": "edge",
+   "scheme": "warm",
+   "variant": {
+    "base": "dept",
+    "seed": 538536,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -2,
+    "dd": -1,
+    "floors": 5,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "prismarine",
+    "accent": "orange",
+    "mirror": false
+   },
+   "seed": 538536,
+   "x": 48,
+   "y": 0,
+   "z": 11,
+   "rotation": 0,
+   "mirror": false,
+   "size": [
+    33,
+    36,
+    36
+   ],
+   "lot": {
+    "x": 47,
+    "z": 11,
+    "block": [
+     0,
+     0
+    ],
+    "row": 0,
+    "col": 1
+   },
+   "faces": "north",
+   "roof_y": 30
+  },
+  {
+   "id": "b20",
+   "base": "dept",
+   "template": "celadon_department_store",
+   "tier": "edge",
+   "scheme": "warm",
+   "variant": {
+    "base": "dept",
+    "seed": 758238,
+    "scheme": "warm",
+    "palette": null,
+    "dw": 0,
+    "dd": -3,
+    "floors": 5,
+    "roof": "helipad",
+    "glass": "smoke",
+    "cladding": "prismarine",
+    "accent": "orange",
+    "mirror": true
+   },
+   "seed": 758238,
+   "x": 11,
+   "y": 0,
+   "z": 49,
+   "rotation": 180,
+   "mirror": true,
+   "size": [
+    35,
+    35,
+    34
+   ],
+   "lot": {
+    "x": 11,
+    "z": 47,
+    "block": [
+     0,
+     0
+    ],
+    "row": 1,
+    "col": 0
+   },
+   "faces": "south",
+   "roof_y": 30
+  },
+  {
+   "id": "b21",
+   "base": "dept",
+   "template": "celadon_department_store",
+   "tier": "edge",
+   "scheme": "warm",
+   "variant": {
+    "base": "dept",
+    "seed": 584530,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -2,
+    "dd": -3,
+    "floors": 6,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "navy",
+    "accent": "red",
+    "mirror": false
+   },
+   "seed": 584530,
+   "x": 178,
+   "y": 0,
+   "z": 11,
+   "rotation": 0,
+   "mirror": false,
+   "size": [
+    33,
+    42,
+    34
+   ],
+   "lot": {
+    "x": 177,
+    "z": 11,
+    "block": [
+     2,
+     0
+    ],
+    "row": 0,
+    "col": 0
+   },
+   "faces": "north",
+   "roof_y": 36
+  },
+  {
+   "id": "b22",
+   "base": "dept",
+   "template": "celadon_department_store",
+   "tier": "edge",
+   "scheme": "warm",
+   "variant": {
+    "base": "dept",
+    "seed": 301573,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -4,
+    "dd": -4,
+    "floors": 7,
+    "roof": "helipad",
+    "glass": "clear",
+    "cladding": "green",
+    "accent": "red",
+    "mirror": false
+   },
+   "seed": 301573,
+   "x": 215,
+   "y": 0,
+   "z": 50,
+   "rotation": 180,
+   "mirror": false,
+   "size": [
+    31,
+    47,
+    33
+   ],
+   "lot": {
+    "x": 213,
+    "z": 47,
+    "block": [
+     2,
+     0
+    ],
+    "row": 1,
+    "col": 1
+   },
+   "faces": "south",
+   "roof_y": 42
+  },
+  {
+   "id": "b23",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "scheme": "warm",
+   "variant": {
+    "base": "apartments",
+    "seed": 919051,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -2,
+    "dd": 2,
+    "floors": 9,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "sandstone",
+    "accent": "terracotta",
+    "mirror": false
+   },
+   "seed": 919051,
+   "x": 15,
+   "y": 0,
+   "z": 177,
+   "rotation": 0,
+   "mirror": false,
+   "size": [
+    27,
+    46,
+    31
+   ],
+   "lot": {
+    "x": 11,
+    "z": 177,
+    "block": [
+     0,
+     2
+    ],
+    "row": 0,
+    "col": 0
+   },
+   "faces": "north",
+   "roof_y": 36
+  },
+  {
+   "id": "b24",
+   "base": "dept",
+   "template": "celadon_department_store",
+   "tier": "edge",
+   "scheme": "warm",
+   "variant": {
+    "base": "dept",
+    "seed": 751216,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -1,
+    "dd": -1,
+    "floors": 6,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "green",
+    "accent": "orange",
+    "mirror": true
+   },
+   "seed": 751216,
+   "x": 48,
+   "y": 0,
+   "z": 213,
+   "rotation": 180,
+   "mirror": true,
+   "size": [
+    34,
+    46,
+    36
+   ],
+   "lot": {
+    "x": 47,
+    "z": 213,
+    "block": [
+     0,
+     2
+    ],
+    "row": 1,
+    "col": 1
+   },
+   "faces": "south",
+   "roof_y": 36
+  },
+  {
+   "id": "b25",
+   "base": "apartments",
+   "template": "saffron_apartments",
+   "tier": "edge",
+   "scheme": "warm",
+   "variant": {
+    "base": "apartments",
+    "seed": 25942,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -3,
+    "dd": 0,
+    "floors": 8,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "brown",
+    "mirror": true
+   },
+   "seed": 25942,
+   "x": 218,
+   "y": 0,
+   "z": 177,
+   "rotation": 0,
+   "mirror": true,
+   "size": [
+    26,
+    43,
+    29
+   ],
+   "lot": {
+    "x": 213,
+    "z": 177,
+    "block": [
+     2,
+     2
+    ],
+    "row": 0,
+    "col": 1
+   },
+   "faces": "north",
+   "roof_y": 32
+  },
+  {
+   "id": "b26",
+   "base": "dept",
+   "template": "celadon_department_store",
+   "tier": "edge",
+   "scheme": "warm",
+   "variant": {
+    "base": "dept",
+    "seed": 386762,
+    "scheme": "warm",
+    "palette": null,
+    "dw": -2,
+    "dd": -2,
+    "floors": 6,
+    "roof": "antenna_cluster",
+    "glass": "clear",
+    "cladding": "navy",
+    "accent": "red",
+    "mirror": true
+   },
+   "seed": 386762,
+   "x": 178,
+   "y": 0,
+   "z": 214,
+   "rotation": 180,
+   "mirror": true,
+   "size": [
+    33,
+    43,
+    35
+   ],
+   "lot": {
+    "x": 177,
+    "z": 213,
+    "block": [
+     2,
+     2
+    ],
+    "row": 1,
+    "col": 0
+   },
+   "faces": "south",
+   "roof_y": 36
+  }
+ ],
+ "parks": [
+  {
+   "x": 11,
+   "z": 11,
+   "w": 36,
+   "d": 36,
+   "block": [
+    0,
+    0
+   ]
+  },
+  {
+   "x": 94,
+   "z": 11,
+   "w": 36,
+   "d": 36,
+   "block": [
+    1,
+    0
+   ]
+  },
+  {
+   "x": 213,
+   "z": 11,
+   "w": 36,
+   "d": 36,
+   "block": [
+    2,
+    0
+   ]
+  },
+  {
+   "x": 11,
+   "z": 213,
+   "w": 36,
+   "d": 36,
+   "block": [
+    0,
+    2
+   ]
+  },
+  {
+   "x": 94,
+   "z": 213,
+   "w": 36,
+   "d": 36,
+   "block": [
+    1,
+    2
+   ]
+  },
+  {
+   "x": 213,
+   "z": 213,
+   "w": 36,
+   "d": 36,
+   "block": [
+    2,
+    2
+   ]
+  }
+ ],
+ "plaza": {
+  "id": "plaza",
+  "kind": "square",
+  "x": 94,
+  "z": 94,
+  "w": 72,
+  "d": 72,
+  "pokemon_center": {
+   "source": "ccs:pokecenter (MIT)",
+   "x": 99,
+   "z": 98,
+   "w": 21,
+   "d": 20,
+   "rotation": 180
+  },
+  "poke_mart": {
+   "source": "ccs:houses/2x2/pokemart (MIT)",
+   "x": 139,
+   "z": 96,
+   "w": 22,
+   "d": 22,
+   "rotation": 180
+  },
+  "platform": {
+   "x0": 112,
+   "z0": 125,
+   "x1": 147,
+   "z1": 157,
+   "top_y": 1
+  },
+  "terrace": {
+   "x0": 121,
+   "z0": 131,
+   "x1": 139,
+   "z1": 149,
+   "top_y": 2
+  },
+  "fountain": {
+   "x": 130,
+   "z": 140,
+   "r": 6
+  }
+ },
+ "streets": {
+  "ns": [
+   "Sprout Ave",
+   "Prism Ave",
+   "Radio Ave",
+   "Liberty Ave"
+  ],
+  "ew": [
+   "Cherry St",
+   "Center St",
+   "Magnet St",
+   "Harbor St"
+  ],
+  "bus_stops": 6,
+  "parked_cars": 101
+ }
+}

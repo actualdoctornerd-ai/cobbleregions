@@ -1,0 +1,179 @@
+{
+ "city": "jubilife",
+ "name": "Jubilife",
+ "template": "cobbleregions:cities/jubilife",
+ "size": [
+  306,
+  80,
+  308
+ ],
+ "band": 80,
+ "entries": [
+  {
+   "route": "Route 204",
+   "side": "N",
+   "from": 52,
+   "to": 63,
+   "depth": 0,
+   "gate": false
+  },
+  {
+   "route": "Route 202",
+   "side": "S",
+   "from": 52,
+   "to": 63,
+   "depth": 0,
+   "gate": false
+  },
+  {
+   "route": "Route 218",
+   "side": "W",
+   "from": 102,
+   "to": 113,
+   "depth": 0,
+   "gate": false
+  },
+  {
+   "route": "Route 203",
+   "side": "E",
+   "from": 102,
+   "to": 113,
+   "depth": 3,
+   "gate": false
+  }
+ ],
+ "gym": null,
+ "center": {
+  "plot": [
+   14,
+   156,
+   22,
+   23
+  ],
+  "door": {
+   "x": 30,
+   "y": 1,
+   "z": 167,
+   "side": "E"
+  },
+  "nurse": {
+   "x": 19,
+   "y": 1,
+   "z": 168
+  }
+ },
+ "marts": [
+  {
+   "kind": "pokemart",
+   "name": "Poke Mart",
+   "plot": [
+    14,
+    116,
+    23,
+    22
+   ],
+   "merchants": [
+    {
+     "x": 25,
+     "y": 1,
+     "z": 124
+    }
+   ]
+  }
+ ],
+ "reserved": [],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Jubilife TV",
+   "structure": "custom",
+   "as": "placeholder: park: playground",
+   "plot": [
+    142,
+    22,
+    56,
+    64
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S2",
+   "name": "Poketch Company",
+   "structure": "custom",
+   "as": "placeholder: playground",
+   "plot": [
+    242,
+    30,
+    44,
+    40
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S3",
+   "name": "Jubilife Condominiums",
+   "structure": "lowrise",
+   "as": "kit:apartments (14 floors)",
+   "plot": [
+    6,
+    20,
+    40,
+    60
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S4",
+   "name": "Poke Mart",
+   "structure": "cobbleregions:pokemart",
+   "as": "ccs:pokemart",
+   "plot": [
+    14,
+    116,
+    23,
+    22
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S5",
+   "name": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "plot": [
+    14,
+    156,
+    22,
+    23
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S6",
+   "name": "Trainers' School",
+   "structure": "lowrise",
+   "as": "kit:civic (3 floors)",
+   "plot": [
+    132,
+    162,
+    44,
+    30
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S7",
+   "name": "Global Trade Station",
+   "structure": "custom",
+   "as": "placeholder: playground",
+   "plot": [
+    216,
+    114,
+    50,
+    52
+   ],
+   "rotation": 180
+  }
+ ],
+ "entities": 0
+}

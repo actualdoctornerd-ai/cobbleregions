@@ -1,0 +1,264 @@
+{
+ "city": "goldenrod",
+ "name": "Goldenrod",
+ "template": "cobbleregions:cities/goldenrod",
+ "size": [
+  306,
+  70,
+  300
+ ],
+ "band": 80,
+ "entries": [
+  {
+   "route": "Route 35",
+   "side": "N",
+   "from": 168,
+   "to": 179,
+   "depth": 0,
+   "gate": false
+  },
+  {
+   "route": "Route 34",
+   "side": "S",
+   "from": 168,
+   "to": 179,
+   "depth": 3,
+   "gate": false
+  }
+ ],
+ "gym": {
+  "plot": [
+   188,
+   20,
+   41,
+   32
+  ],
+  "structure": "cobbleverse:chiara",
+  "rotation": 180
+ },
+ "center": {
+  "plot": [
+   140,
+   194,
+   22,
+   23
+  ],
+  "door": {
+   "x": 156,
+   "y": 1,
+   "z": 205,
+   "side": "E"
+  },
+  "nurse": {
+   "x": 145,
+   "y": 1,
+   "z": 206
+  }
+ },
+ "marts": [
+  {
+   "kind": "dept_mart",
+   "name": "Department Store",
+   "plot": [
+    182,
+    152,
+    40,
+    44
+   ],
+   "merchants": []
+  }
+ ],
+ "reserved": [
+  [
+   188,
+   20,
+   41,
+   32
+  ]
+ ],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Radio Tower",
+   "structure": "cobbleverse:rocket_radio_tower",
+   "as": "placeholder: playground",
+   "plot": [
+    40,
+    94,
+    41,
+    38
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S2",
+   "name": "Global Terminal",
+   "structure": "custom",
+   "as": "placeholder: court",
+   "plot": [
+    98,
+    94,
+    32,
+    38
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S3",
+   "name": "Magnet Train Station",
+   "structure": "custom",
+   "as": "placeholder: fountain",
+   "plot": [
+    132,
+    94,
+    32,
+    38
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S4",
+   "name": "Magnet Train viaduct",
+   "structure": "custom",
+   "as": "placeholder: boardwalk",
+   "plot": [
+    164,
+    104,
+    142,
+    6
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S5",
+   "name": "Goldenrod Gym",
+   "structure": "cobbleverse:chiara",
+   "as": "placeholder: lawn (gym base)",
+   "plot": [
+    188,
+    20,
+    41,
+    32
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S6",
+   "name": "Flower Shop",
+   "structure": "lowrise",
+   "as": "placeholder: fountain",
+   "plot": [
+    242,
+    24,
+    16,
+    22
+   ],
+   "rotation": 180
+  },
+  {
+   "id": "S7",
+   "name": "Name Rater",
+   "structure": "lowrise",
+   "as": "placeholder: pond",
+   "plot": [
+    136,
+    14,
+    22,
+    22
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S8",
+   "name": "Game Corner",
+   "structure": "cobbleregions:game_corner",
+   "as": "placeholder: pond",
+   "plot": [
+    124,
+    152,
+    40,
+    34
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S9",
+   "name": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "plot": [
+    140,
+    194,
+    22,
+    23
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S10",
+   "name": "Department Store",
+   "structure": "custom",
+   "as": "dept_mart (7 floors, 10 merchants)",
+   "plot": [
+    182,
+    152,
+    40,
+    44
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "S11",
+   "name": "Bike Shop",
+   "structure": "lowrise",
+   "as": "kit:cafe (3 floors)",
+   "plot": [
+    256,
+    236,
+    24,
+    24
+   ],
+   "rotation": 270
+  },
+  {
+   "id": "S12",
+   "name": "Bill's family house",
+   "structure": "lowrise",
+   "as": "placeholder: fountain",
+   "plot": [
+    100,
+    248,
+    22,
+    22
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S13",
+   "name": "Underground entrance (north)",
+   "structure": "custom",
+   "as": "placeholder: meadow",
+   "plot": [
+    100,
+    60,
+    9,
+    9
+   ],
+   "rotation": 90
+  },
+  {
+   "id": "S14",
+   "name": "Underground entrance (south)",
+   "structure": "custom",
+   "as": "placeholder: meadow",
+   "plot": [
+    100,
+    226,
+    9,
+    9
+   ],
+   "rotation": 90
+  }
+ ],
+ "entities": 10
+}

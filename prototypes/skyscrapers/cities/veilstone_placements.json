@@ -1,0 +1,1842 @@
+{
+ "city": "Veilstone",
+ "size": [
+  314,
+  45,
+  302
+ ],
+ "original_size": [
+  320,
+  320
+ ],
+ "guide_regular_max": 20,
+ "landmarks": {
+  "Galactic HQ 53": 53,
+  "Department Store 48": 48
+ },
+ "buildings": [
+  {
+   "id": "b001",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 18,
+   "x": 86,
+   "z": 3,
+   "w": 35,
+   "d": 25,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 33256,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 1,
+    "dd": 4,
+    "floors": 2,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "timber",
+    "accent": "gold",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone",
+     "wall2": "gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "cobblestone",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1707,
+    "violations": {
+     "minecraft:bricks": 20
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1707,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b002",
+   "design": "cafe",
+   "template": "kit_cafe",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 14,
+   "x": 120,
+   "z": 3,
+   "w": 24,
+   "d": 27,
+   "faces": "north",
+   "variant": {
+    "base": "cafe",
+    "seed": 657614,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -4,
+    "dd": 4,
+    "floors": 2,
+    "roof": "roof_garden",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "red",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "polished_tuff",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "yellow_concrete",
+     "trim": "tuff",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1212,
+    "violations": {
+     "minecraft:polished_diorite": 72,
+     "minecraft:yellow_wool": 18,
+     "minecraft:white_wool": 48
+    },
+    "bright_pct": 5.4
+   },
+   "check_after": {
+    "exterior": 1212,
+    "violations": {},
+    "bright_pct": 1.5
+   }
+  },
+  {
+   "id": "b003",
+   "design": "small_office",
+   "template": "kit_small_office",
+   "floors": 4,
+   "roof_y": 16,
+   "height": 25,
+   "x": 143,
+   "z": 3,
+   "w": 22,
+   "d": 31,
+   "faces": "north",
+   "variant": {
+    "base": "small_office",
+    "seed": 666483,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -2,
+    "dd": 2,
+    "floors": 4,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "timber",
+    "accent": "blue",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "red_terracotta",
+     "trim": "andesite",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1974,
+    "violations": {
+     "minecraft:white_concrete": 44
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1974,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b004",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 17,
+   "x": 10,
+   "z": 68,
+   "w": 34,
+   "d": 24,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 955710,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -1,
+    "dd": 3,
+    "floors": 2,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "timber",
+    "accent": "green",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "tuff",
+     "wall2": "gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "red_nether_bricks",
+     "trim": "tuff"
+    }
+   },
+   "check_before": {
+    "exterior": 1601,
+    "violations": {
+     "minecraft:bricks": 16
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1601,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b005",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 22,
+   "x": 42,
+   "z": 66,
+   "w": 29,
+   "d": 26,
+   "faces": "south",
+   "variant": {
+    "base": "shopflat",
+    "seed": 769499,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -1,
+    "dd": -3,
+    "floors": 3,
+    "roof": "antenna_cluster",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "gold",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone",
+     "wall2": "light_gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "yellow_concrete",
+     "trim": "tuff",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1758,
+    "violations": {
+     "minecraft:yellow_wool": 11,
+     "minecraft:white_wool": 10
+    },
+    "bright_pct": 1.2
+   },
+   "check_after": {
+    "exterior": 1758,
+    "violations": {},
+    "bright_pct": 0.6
+   }
+  },
+  {
+   "id": "b006",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 69,
+   "z": 70,
+   "w": 34,
+   "d": 22,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 381529,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 0,
+    "dd": -4,
+    "floors": 3,
+    "roof": "default",
+    "glass": "blue",
+    "cladding": "stone",
+    "accent": "brown",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "andesite",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1791,
+    "violations": {
+     "minecraft:bricks": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1791,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b007",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 101,
+   "z": 70,
+   "w": 26,
+   "d": 22,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 855336,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -4,
+    "dd": -1,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "stone",
+    "accent": "teal",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "andesite",
+     "wall2": "polished_tuff",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "yellow_concrete",
+     "trim": "andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1414,
+    "violations": {
+     "minecraft:bricks": 9
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1414,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b008",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 18,
+   "x": 125,
+   "z": 66,
+   "w": 31,
+   "d": 26,
+   "faces": "south",
+   "variant": {
+    "base": "shopflat",
+    "seed": 669535,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 1,
+    "dd": -3,
+    "floors": 3,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "stone",
+    "accent": "blue",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "stone",
+     "wall2": "light_gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "tuff",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1934,
+    "violations": {
+     "minecraft:blue_wool": 12,
+     "minecraft:white_wool": 10
+    },
+    "bright_pct": 1.1
+   },
+   "check_after": {
+    "exterior": 1934,
+    "violations": {},
+    "bright_pct": 0.6
+   }
+  },
+  {
+   "id": "b009",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 10,
+   "z": 97,
+   "w": 26,
+   "d": 22,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 14649,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -3,
+    "dd": -2,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "brick",
+    "accent": "grey",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "light_gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "stone_bricks",
+     "accent": "blue_concrete",
+     "trim": "cobblestone",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1414,
+    "violations": {
+     "minecraft:bricks": 9
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1414,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b010",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 34,
+   "z": 97,
+   "w": 33,
+   "d": 23,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 387996,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 2,
+    "dd": 0,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "sandstone",
+    "accent": "brown",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "light_gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "andesite",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1813,
+    "violations": {
+     "minecraft:bricks": 16
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1813,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b011",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 65,
+   "z": 97,
+   "w": 34,
+   "d": 22,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 668384,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 2,
+    "dd": -3,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "blue",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "stone",
+     "wall2": "gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "stone_bricks",
+     "accent": "red_terracotta",
+     "trim": "tuff",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1791,
+    "violations": {
+     "minecraft:bricks": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1791,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b012",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 70,
+   "z": 152,
+   "w": 35,
+   "d": 22,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 342592,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 1,
+    "dd": -3,
+    "floors": 3,
+    "roof": "default",
+    "glass": "blue",
+    "cladding": "white",
+    "accent": "blue",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "tuff",
+     "wall2": "light_gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "yellow_concrete",
+     "trim": "tuff",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1838,
+    "violations": {
+     "minecraft:bricks": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1838,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b013",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 160,
+   "z": 97,
+   "w": 29,
+   "d": 24,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 996980,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -1,
+    "dd": 2,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "sandstone",
+    "accent": "gold",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone",
+     "wall2": "polished_tuff",
+     "roof": "polished_deepslate",
+     "paving": "stone_bricks",
+     "accent": "red_nether_bricks",
+     "trim": "cobblestone"
+    }
+   },
+   "check_before": {
+    "exterior": 1682,
+    "violations": {
+     "minecraft:bricks": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1682,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b014",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 187,
+   "z": 97,
+   "w": 33,
+   "d": 23,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 418389,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 1,
+    "dd": 1,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "cream",
+    "accent": "teal",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "light_gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "stone_bricks",
+     "accent": "red_terracotta",
+     "trim": "tuff",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1813,
+    "violations": {
+     "minecraft:bricks": 16
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1813,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b015",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 19,
+   "x": 245,
+   "z": 97,
+   "w": 34,
+   "d": 31,
+   "faces": "north",
+   "variant": {
+    "base": "shopflat",
+    "seed": 550457,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 4,
+    "dd": 2,
+    "floors": 2,
+    "roof": "antenna_cluster",
+    "glass": "blue",
+    "cladding": "cream",
+    "accent": "red",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "red_nether_bricks",
+     "trim": "tuff"
+    }
+   },
+   "check_before": {
+    "exterior": 1927,
+    "violations": {
+     "minecraft:red_wool": 13,
+     "minecraft:white_wool": 12
+    },
+    "bright_pct": 1.3
+   },
+   "check_after": {
+    "exterior": 1927,
+    "violations": {},
+    "bright_pct": 0.7
+   }
+  },
+  {
+   "id": "b016",
+   "design": "small_office",
+   "template": "kit_small_office",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 18,
+   "x": 278,
+   "z": 97,
+   "w": 21,
+   "d": 31,
+   "faces": "north",
+   "variant": {
+    "base": "small_office",
+    "seed": 988027,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -3,
+    "dd": 3,
+    "floors": 3,
+    "roof": "roof_garden",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "red",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "andesite",
+     "wall2": "polished_tuff",
+     "roof": "deepslate_tiles",
+     "paving": "stone_bricks",
+     "accent": "red_nether_bricks",
+     "trim": "tuff"
+    }
+   },
+   "check_before": {
+    "exterior": 1681,
+    "violations": {
+     "minecraft:white_concrete": 29
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1681,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b017",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 117,
+   "z": 151,
+   "w": 35,
+   "d": 23,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 60619,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 1,
+    "dd": 0,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "cream",
+    "accent": "green",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "yellow_concrete",
+     "trim": "tuff",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1909,
+    "violations": {
+     "minecraft:bricks": 16
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1909,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b018",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 17,
+   "x": 150,
+   "z": 151,
+   "w": 28,
+   "d": 23,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 86606,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -2,
+    "dd": 0,
+    "floors": 2,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "brown",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone",
+     "wall2": "polished_tuff",
+     "roof": "deepslate_tiles",
+     "paving": "stone_bricks",
+     "accent": "red_terracotta",
+     "trim": "cobblestone",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1299,
+    "violations": {
+     "minecraft:bricks": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1299,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b019",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 17,
+   "x": 176,
+   "z": 151,
+   "w": 34,
+   "d": 23,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 446566,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 0,
+    "dd": 1,
+    "floors": 2,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "red",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "polished_tuff",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "cobblestone",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1541,
+    "violations": {
+     "minecraft:bricks": 16
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1541,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b020",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 208,
+   "z": 150,
+   "w": 26,
+   "d": 24,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 337044,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -4,
+    "dd": 3,
+    "floors": 3,
+    "roof": "default",
+    "glass": "blue",
+    "cladding": "cream",
+    "accent": "blue",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "andesite",
+     "wall2": "polished_tuff",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "andesite",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1535,
+    "violations": {
+     "minecraft:bricks": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1535,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b021",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 232,
+   "z": 151,
+   "w": 28,
+   "d": 23,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 644764,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -3,
+    "dd": 1,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "white",
+    "accent": "red",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "andesite",
+     "wall2": "light_gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "red_nether_bricks",
+     "trim": "andesite"
+    }
+   },
+   "check_before": {
+    "exterior": 1571,
+    "violations": {
+     "minecraft:bricks": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1571,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b022",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 258,
+   "z": 143,
+   "w": 28,
+   "d": 31,
+   "faces": "south",
+   "variant": {
+    "base": "shopflat",
+    "seed": 390203,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -2,
+    "dd": 2,
+    "floors": 3,
+    "roof": "antenna_cluster",
+    "glass": "blue",
+    "cladding": "timber",
+    "accent": "grey",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "tuff",
+     "wall2": "polished_tuff",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "andesite",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1953,
+    "violations": {
+     "minecraft:blue_wool": 10,
+     "minecraft:white_wool": 10
+    },
+    "bright_pct": 1.0
+   },
+   "check_after": {
+    "exterior": 1953,
+    "violations": {},
+    "bright_pct": 0.5
+   }
+  },
+  {
+   "id": "b023",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 20,
+   "x": 10,
+   "z": 179,
+   "w": 28,
+   "d": 22,
+   "faces": "north",
+   "variant": {
+    "base": "townhouses",
+    "seed": 936369,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -4,
+    "dd": -2,
+    "floors": 3,
+    "roof": "default",
+    "glass": "blue",
+    "cladding": "grey",
+    "accent": "green",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "tuff",
+     "wall2": "polished_tuff",
+     "roof": "deepslate_tiles",
+     "paving": "stone_bricks",
+     "accent": "yellow_concrete",
+     "trim": "tuff",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1508,
+    "violations": {
+     "minecraft:bricks": 9
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1508,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b024",
+   "design": "cafe",
+   "template": "kit_cafe",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 13,
+   "x": 37,
+   "z": 179,
+   "w": 25,
+   "d": 26,
+   "faces": "north",
+   "variant": {
+    "base": "cafe",
+    "seed": 833045,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -3,
+    "dd": 2,
+    "floors": 2,
+    "roof": "default",
+    "glass": "blue",
+    "cladding": "brick",
+    "accent": "grey",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "tuff",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1153,
+    "violations": {
+     "minecraft:polished_diorite": 76,
+     "minecraft:blue_wool": 15,
+     "minecraft:white_wool": 37
+    },
+    "bright_pct": 4.8
+   },
+   "check_after": {
+    "exterior": 1153,
+    "violations": {},
+    "bright_pct": 1.6
+   }
+  },
+  {
+   "id": "b025",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 21,
+   "x": 10,
+   "z": 244,
+   "w": 34,
+   "d": 24,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 824390,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 2,
+    "dd": 2,
+    "floors": 3,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "teal",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone",
+     "wall2": "light_gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "stone_bricks",
+     "accent": "red_terracotta",
+     "trim": "andesite",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1929,
+    "violations": {
+     "minecraft:bricks": 16
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1929,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b026",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 17,
+   "x": 42,
+   "z": 243,
+   "w": 27,
+   "d": 25,
+   "faces": "south",
+   "variant": {
+    "base": "shopflat",
+    "seed": 840432,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -3,
+    "dd": -4,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "timber",
+    "accent": "teal",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "andesite",
+     "wall2": "light_gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "yellow_concrete",
+     "trim": "cobblestone",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1578,
+    "violations": {
+     "minecraft:yellow_wool": 10,
+     "minecraft:white_wool": 9
+    },
+    "bright_pct": 1.2
+   },
+   "check_after": {
+    "exterior": 1578,
+    "violations": {},
+    "bright_pct": 0.6
+   }
+  },
+  {
+   "id": "b027",
+   "design": "townhouses",
+   "template": "kit_townhouses",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 16,
+   "x": 67,
+   "z": 246,
+   "w": 33,
+   "d": 22,
+   "faces": "south",
+   "variant": {
+    "base": "townhouses",
+    "seed": 955078,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -1,
+    "dd": -1,
+    "floors": 2,
+    "roof": "default",
+    "glass": "blue",
+    "cladding": "sandstone",
+    "accent": "red",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "polished_tuff",
+     "roof": "polished_deepslate",
+     "paving": "stone_bricks",
+     "accent": "yellow_concrete",
+     "trim": "andesite",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1440,
+    "violations": {
+     "minecraft:bricks": 12
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1440,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b028",
+   "design": "small_office",
+   "template": "kit_small_office",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 22,
+   "x": 117,
+   "z": 179,
+   "w": 22,
+   "d": 30,
+   "faces": "north",
+   "variant": {
+    "base": "small_office",
+    "seed": 627287,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -2,
+    "dd": 0,
+    "floors": 3,
+    "roof": "antenna_cluster",
+    "glass": "smoke",
+    "cladding": "brick",
+    "accent": "blue",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "tuff",
+     "wall2": "polished_tuff",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "blue_concrete",
+     "trim": "cobblestone",
+     "awning": "blue_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1647,
+    "violations": {
+     "minecraft:white_concrete": 36
+    },
+    "bright_pct": 0.0
+   },
+   "check_after": {
+    "exterior": 1647,
+    "violations": {},
+    "bright_pct": 0.0
+   }
+  },
+  {
+   "id": "b029",
+   "design": "cafe",
+   "template": "kit_cafe",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 17,
+   "x": 209,
+   "z": 179,
+   "w": 31,
+   "d": 23,
+   "faces": "north",
+   "variant": {
+    "base": "cafe",
+    "seed": 453217,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 2,
+    "dd": -4,
+    "floors": 3,
+    "roof": "default",
+    "glass": "clear",
+    "cladding": "sandstone",
+    "accent": "gold",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "cobblestone",
+     "wall2": "gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "stone_bricks",
+     "accent": "red_nether_bricks",
+     "trim": "tuff"
+    }
+   },
+   "check_before": {
+    "exterior": 1415,
+    "violations": {
+     "minecraft:polished_diorite": 84,
+     "minecraft:red_wool": 16,
+     "minecraft:white_wool": 51
+    },
+    "bright_pct": 4.9
+   },
+   "check_after": {
+    "exterior": 1415,
+    "violations": {},
+    "bright_pct": 1.3
+   }
+  },
+  {
+   "id": "b030",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 18,
+   "x": 117,
+   "z": 240,
+   "w": 32,
+   "d": 28,
+   "faces": "south",
+   "variant": {
+    "base": "shopflat",
+    "seed": 674435,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 2,
+    "dd": -1,
+    "floors": 3,
+    "roof": "roof_garden",
+    "glass": "smoke",
+    "cladding": "white",
+    "accent": "brown",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "tuff",
+     "wall2": "light_gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "smooth_stone",
+     "accent": "red_terracotta",
+     "trim": "cobblestone",
+     "awning": "red_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 2094,
+    "violations": {
+     "minecraft:red_wool": 12,
+     "minecraft:white_wool": 11
+    },
+    "bright_pct": 1.1
+   },
+   "check_after": {
+    "exterior": 2094,
+    "violations": {},
+    "bright_pct": 0.6
+   }
+  },
+  {
+   "id": "b031",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 18,
+   "x": 147,
+   "z": 237,
+   "w": 32,
+   "d": 31,
+   "faces": "south",
+   "variant": {
+    "base": "shopflat",
+    "seed": 354185,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 2,
+    "dd": 2,
+    "floors": 2,
+    "roof": "water_tank",
+    "glass": "blue",
+    "cladding": "timber",
+    "accent": "red",
+    "mirror": false,
+    "palette_blocks": {
+     "wall": "stone",
+     "wall2": "gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "stone_bricks",
+     "accent": "red_nether_bricks",
+     "trim": "cobblestone"
+    }
+   },
+   "check_before": {
+    "exterior": 1895,
+    "violations": {
+     "minecraft:red_wool": 12,
+     "minecraft:white_wool": 11,
+     "minecraft:spruce_planks": 49,
+     "minecraft:stripped_spruce_wood": 24,
+     "minecraft:spruce_slab": 9
+    },
+    "bright_pct": 1.2
+   },
+   "check_after": {
+    "exterior": 1895,
+    "violations": {},
+    "bright_pct": 0.6
+   }
+  },
+  {
+   "id": "b032",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 2,
+   "roof_y": 8,
+   "height": 13,
+   "x": 177,
+   "z": 237,
+   "w": 34,
+   "d": 31,
+   "faces": "south",
+   "variant": {
+    "base": "shopflat",
+    "seed": 222057,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": 4,
+    "dd": 2,
+    "floors": 2,
+    "roof": "default",
+    "glass": "smoke",
+    "cladding": "grey",
+    "accent": "grey",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "tuff",
+     "wall2": "light_gray_concrete",
+     "roof": "polished_deepslate",
+     "paving": "stone_bricks",
+     "accent": "red_nether_bricks",
+     "trim": "cobblestone"
+    }
+   },
+   "check_before": {
+    "exterior": 1903,
+    "violations": {
+     "minecraft:red_wool": 13,
+     "minecraft:white_wool": 12
+    },
+    "bright_pct": 1.3
+   },
+   "check_after": {
+    "exterior": 1903,
+    "violations": {},
+    "bright_pct": 0.7
+   }
+  },
+  {
+   "id": "b033",
+   "design": "shopflat",
+   "template": "kit_shopflat",
+   "floors": 3,
+   "roof_y": 12,
+   "height": 18,
+   "x": 209,
+   "z": 239,
+   "w": 28,
+   "d": 29,
+   "faces": "south",
+   "variant": {
+    "base": "shopflat",
+    "seed": 474945,
+    "scheme": "neutral",
+    "palette": "city:veilstone",
+    "dw": -2,
+    "dd": 0,
+    "floors": 3,
+    "roof": "roof_garden",
+    "glass": "blue",
+    "cladding": "stone",
+    "accent": "grey",
+    "mirror": true,
+    "palette_blocks": {
+     "wall": "andesite",
+     "wall2": "gray_concrete",
+     "roof": "deepslate_tiles",
+     "paving": "smooth_stone",
+     "accent": "yellow_concrete",
+     "trim": "cobblestone",
+     "awning": "yellow_wool"
+    }
+   },
+   "check_before": {
+    "exterior": 1936,
+    "violations": {
+     "minecraft:yellow_wool": 10,
+     "minecraft:white_wool": 10
+    },
+    "bright_pct": 1.0
+   },
+   "check_after": {
+    "exterior": 1936,
+    "violations": {},
+    "bright_pct": 0.5
+   }
+  }
+ ],
+ "specials": [
+  {
+   "id": "S1",
+   "name": "Team Galactic HQ",
+   "structure": "cobbleverse:team_galactic_hq",
+   "as": "placeholder: park: fountain_wall+zen",
+   "x": 186,
+   "z": 6,
+   "w": 112,
+   "d": 80,
+   "plot": [
+    186,
+    6,
+    112,
+    80
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "Galactic Warehouse",
+   "structure": "custom",
+   "as": "placeholder: park: zen",
+   "x": 25,
+   "z": 20,
+   "w": 62,
+   "d": 38,
+   "plot": [
+    16,
+    10,
+    80,
+    48
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "Veilstone Gym",
+   "structure": "cobbleverse:marzia",
+   "as": "placeholder: lawn (gym base)",
+   "x": 30,
+   "z": 138,
+   "w": 41,
+   "d": 33,
+   "plot": [
+    30,
+    138,
+    41,
+    33
+   ]
+  },
+  {
+   "id": "S4",
+   "name": "Veilstone Department Store",
+   "structure": "custom",
+   "as": "dept_mart (6 floors, 10 merchants)",
+   "x": 125,
+   "z": 104,
+   "w": 35,
+   "d": 37,
+   "plot": [
+    124,
+    104,
+    37,
+    40
+   ]
+  },
+  {
+   "id": "S5",
+   "name": "Pokemon Center",
+   "structure": "cobbleregions:pokecenter",
+   "as": "ccs:pokecenter",
+   "x": 224,
+   "z": 104,
+   "w": 21,
+   "d": 20,
+   "plot": [
+    224,
+    104,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "S6",
+   "name": "Game Corner",
+   "structure": "custom",
+   "as": "placeholder: lawn",
+   "x": 139,
+   "z": 184,
+   "w": 38,
+   "d": 26,
+   "plot": [
+    134,
+    184,
+    48,
+    32
+   ]
+  },
+  {
+   "id": "S7",
+   "name": "Prize Exchange",
+   "structure": "lowrise",
+   "as": "placeholder: fountain",
+   "x": 192,
+   "z": 184,
+   "w": 18,
+   "d": 18,
+   "plot": [
+    190,
+    184,
+    22,
+    22
+   ]
+  },
+  {
+   "id": "S8",
+   "name": "Massage Girl's house",
+   "structure": "lowrise",
+   "as": "placeholder: fountain",
+   "x": 78,
+   "z": 184,
+   "w": 18,
+   "d": 18,
+   "plot": [
+    76,
+    184,
+    22,
+    22
+   ]
+  },
+  {
+   "id": "S9",
+   "name": "Meteorite garden",
+   "structure": "custom",
+   "as": "designed park",
+   "x": 244,
+   "z": 184,
+   "w": 60,
+   "d": 80,
+   "plot": [
+    244,
+    184,
+    60,
+    80
+   ]
+  }
+ ],
+ "fixes": [
+  "b001 townhouses: palette conformance bricks->stone",
+  "b002 cafe: palette conformance polished_diorite->cobblestone, white_wool->cobblestone, yellow_wool->blue_concrete",
+  "b003 small_office: palette conformance white_concrete->stone",
+  "b004 townhouses: palette conformance bricks->stone",
+  "b005 shopflat: palette conformance white_wool->cobblestone, yellow_wool->blue_concrete",
+  "b006 townhouses: palette conformance bricks->stone",
+  "b007 townhouses: palette conformance bricks->stone",
+  "b008 shopflat: palette conformance blue_wool->blue_concrete, white_wool->cobblestone",
+  "b009 townhouses: palette conformance bricks->stone",
+  "b010 townhouses: palette conformance bricks->stone",
+  "b011 townhouses: palette conformance bricks->stone",
+  "b012 townhouses: palette conformance bricks->stone",
+  "b013 townhouses: palette conformance bricks->stone",
+  "b014 townhouses: palette conformance bricks->stone",
+  "b015 shopflat: palette conformance red_wool->blue_concrete, white_wool->cobblestone",
+  "b016 small_office: palette conformance white_concrete->stone",
+  "b017 townhouses: palette conformance bricks->stone",
+  "b018 townhouses: palette conformance bricks->stone",
+  "b019 townhouses: palette conformance bricks->stone",
+  "b020 townhouses: palette conformance bricks->stone",
+  "b021 townhouses: palette conformance bricks->stone",
+  "b022 shopflat: palette conformance blue_wool->blue_concrete, white_wool->cobblestone",
+  "b023 townhouses: palette conformance bricks->stone",
+  "b024 cafe: palette conformance blue_wool->blue_concrete, polished_diorite->cobblestone, white_wool->cobblestone",
+  "b025 townhouses: palette conformance bricks->stone",
+  "b026 shopflat: palette conformance white_wool->cobblestone, yellow_wool->blue_concrete",
+  "b027 townhouses: palette conformance bricks->stone",
+  "b028 small_office: palette conformance white_concrete->stone",
+  "b029 cafe: palette conformance polished_diorite->cobblestone, red_wool->blue_concrete, white_wool->cobblestone",
+  "b030 shopflat: palette conformance red_wool->blue_concrete, white_wool->cobblestone",
+  "b031 shopflat: palette conformance red_wool->blue_concrete, spruce_planks->stone, spruce_slab->stone_slab, stripped_spruce_wood->stone, white_wool->cobblestone",
+  "b032 shopflat: palette conformance red_wool->blue_concrete, white_wool->cobblestone",
+  "b033 shopflat: palette conformance white_wool->cobblestone, yellow_wool->blue_concrete"
+ ],
+ "pockets": 2,
+ "parks": [
+  {
+   "kind": "special park: Meteorite garden",
+   "x": 244,
+   "z": 184,
+   "w": 60,
+   "d": 80,
+   "features": [
+    "zen",
+    "dogrun"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 0,
+   "z": 0,
+   "w": 314,
+   "d": 92,
+   "cells": 11434,
+   "features": [
+    "gazebo",
+    "fountain_tiered"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 0,
+   "z": 97,
+   "w": 314,
+   "d": 205,
+   "cells": 32793,
+   "features": [
+    "dogrun",
+    "playground"
+   ]
+  }
+ ],
+ "waterlogged_cleared": 0,
+ "fill": {
+  "land": 89643,
+  "built_or_designed_parks": 44939,
+  "pockets": 44227,
+  "pct_buildings_parks": 50.1,
+  "pct_designed_total": 100.0
+ },
+ "blocks": 308286,
+ "entities": 10
+}

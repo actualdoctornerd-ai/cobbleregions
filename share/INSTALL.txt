@@ -1,0 +1,24 @@
+Cobble Regions (by Doctor Nerd): Pokémon regions world generator, COBBLEVERSE Compatible
+========================================================================================
+
+What it does
+  Generates an ocean world with Kanto + Johto, Hoenn and Sinnoh as islands: routes, towns, cities, caves and
+  landmarks where they are in the games. You spawn in Pallet Town.
+
+How to install (COBBLEVERSE, Minecraft 1.21.1 / Fabric)
+  1. Put cobbleregions-0.1.0.jar into your COBBLEVERSE instance's "mods" folder.
+     (Multiplayer: put it in the server's mods folder; players can add it to their own too.)
+  2. Create a NEW world. Any seed works. Cobble Regions does not change worlds that already exist.
+  3. That's it. Cobble Regions switches on COBBLEVERSE's Johto, Hoenn and Sinnoh datapacks and Terralith by itself
+     for the new world.
+
+Good to know
+  - The world builds itself as you explore. New areas load a little slower than in a plain world because towns
+    and cities are big. Pre-generating with a chunk pre-generator mod is optional.
+  - It also works outside COBBLEVERSE (only Fabric API is required). You get the regions, routes and towns;
+    the gyms, leagues and story buildings come from COBBLEVERSE.
+  - Unova generates as land only for now (no gyms or points of interest yet).
+
+Credits and licence: see CREDITS.md. Cobble Regions is MIT-licensed.
+Cobble Regions is an unofficial fan project, not affiliated with or endorsed by Nintendo, Creatures Inc.,
+GAME FREAK inc., The Pokémon Company, Mojang, Cobbled Studios, or LUMYVERSE / COBBLEVERSE.

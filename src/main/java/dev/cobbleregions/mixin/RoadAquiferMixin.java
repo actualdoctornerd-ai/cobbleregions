@@ -1,0 +1,38 @@
+package dev.cobbleregions.mixin;
+
+import dev.cobbleregions.world.Places;
+import dev.cobbleregions.world.CobbleRegionsState;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Aquifer;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * Where a route, town, city or landmark pad is cut into a hillside, the open air of the cut can lie below the local
+ * aquifer's water table, and the aquifer would flood it. Keep the air over shaped ground dry. CobbleRegions's own rivers and
+ * lakes, the sea and cave routes are left alone. Priority above C2ME, which rewrites the aquifer.
+ */
+@Mixin(value = Aquifer.NoiseBasedAquifer.class, priority = 1500)
+public abstract class RoadAquiferMixin {
+
+    @Inject(method = "computeSubstance", at = @At("HEAD"), cancellable = true)
+    private void cobbleregions$dryRoads(DensityFunction.FunctionContext ctx, double substance, CallbackInfoReturnable<BlockState> cir) {
+        if (substance > 0) return;
+        CobbleRegionsState s = CobbleRegionsState.get();
+        if (s == null || s.places.isEmpty()) return;
+        Places.Column c = s.column(ctx.blockX(), ctx.blockZ());
+        // Any ground CobbleRegions shapes: a route's cut, and a town's, city's or landmark pad's levelled ground and blend ring
+        // (a city ring cut into a hill south of Saffron opened the hill's aquifer at y 95, which poured down a tower).
+        boolean shaped = c.road() != null && c.roadEdge() <= Places.MAX_MARGIN + 1 || c.town() != null || c.flatW() >= 0.3;
+        if (!shaped || c.flatW() <= 0 || c.hasWater()) return;
+        if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 4) return;
+        int top = c.onBridge() ? (int) c.deck() : Places.surfaceY(c.flatH());
+        if (!c.onBridge() && top < 62) return; // ground below sea level (a coastal corridor's outer edge): the sea stays
+        int y = ctx.blockY();
+        if (y > top && y <= top + 48) cir.setReturnValue(Blocks.AIR.defaultBlockState());
+    }
+}
