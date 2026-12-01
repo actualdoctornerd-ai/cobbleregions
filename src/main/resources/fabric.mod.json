@@ -6,9 +6,9 @@
   "description": "Play in the Pokémon regions: an ocean world with Kanto + Johto, Hoenn and Sinnoh, their routes, towns and cities, generated from a region map. Works on plain Fabric; Terralith improves the terrain, Cobblemon adds Pokémon, and COBBLEVERSE adds gyms, leagues and story buildings (COBBLEVERSE Compatible). Unofficial fan project, not affiliated with Nintendo, Creatures Inc., GAME FREAK inc. or The Pokémon Company.",
   "authors": ["Doctor Nerd"],
   "contact": {
-    "homepage": "",
-    "sources": "",
-    "issues": ""
+    "homepage": "https://github.com/actualdoctornerd-ai/cobbleregions",
+    "sources": "https://github.com/actualdoctornerd-ai/cobbleregions",
+    "issues": "https://github.com/actualdoctornerd-ai/cobbleregions/issues"
   },
   "license": "MIT",
   "environment": "*",

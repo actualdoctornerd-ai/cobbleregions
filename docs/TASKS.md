@@ -681,15 +681,14 @@ Repeat 1.x until a playtest finds only small things.
 - **Done when:** the folder is gone from the published repo.
 
 ### K-08 Git, GitHub repo and CI
-- **Status:** todo
+- **Status:** in progress (repo created at github.com/actualdoctornerd-ai/cobbleregions; CI not yet confirmed green)
 - **Size:** S
 - **Problem:** set up the repository. The CI workflow is written (`.github/workflows/build.yml`: build plus
-  `validateRegions` on both atlases) but has never run. Replace `OWNER/REPO` in
-  `.github/ISSUE_TEMPLATE/config.yml` with the real repository.
+  `validateRegions` on both atlases) but has never run.
 - **Done when:** CI is green on the default branch.
 
 ### K-09 Contact links in fabric.mod.json
-- **Status:** todo
+- **Status:** done
 - **Size:** S
 - **Where:** `src/main/resources/fabric.mod.json`
 - **Done when:** homepage, sources and issues links point at the public repo.
