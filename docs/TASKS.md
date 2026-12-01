@@ -13,6 +13,7 @@ sign-off gates) is in [ROADMAP.md](ROADMAP.md); this file is the work list under
   fresh test world on at least two random seeds (see [guides/testing.md](guides/testing.md)).
 - **Sizes:** `S` is about one sitting. `M` is a few sittings. `L` is too big to start as is: split it into S/M
   tasks here first.
+- **GitHub issues** mirror the tasks that have playtest sightings; each task links its issue. Keep the status here and on the issue in step.
 - **New problems** are reported with the GitHub bug-report template (coordinates, seed, screenshot). Once triaged,
   they get an ID and a place in this file. Group them by cause: one task per cause, not per sighting.
 - **IDs** never change or get reused. Prefixes: W water, H heights, R land routes, C caves, S sea routes,
@@ -31,6 +32,7 @@ Sinnoh -9760,8160 (cell [row, col] is at x = originX + col*80, z = originZ + row
 These two causes are behind many sightings in later steps. Finish them first.
 
 ### W-01 Find how water breaks roads and buildings
+- **Issue:** [#1](https://github.com/actualdoctornerd-ai/cobbleregions/issues/1)
 - **Status:** in progress (codex). Lakes and surface springs no longer start on routes, towns or levelled ground
   (`RoadClearanceMixin`); a planned building pad now wins over a river or lake crossing it (`Places.column`).
 - **Size:** M
@@ -42,6 +44,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   passes for every route and city approach on two seeds.
 
 ### W-02 Saffron's edge road and gatehouse
+- **Issue:** [#2](https://github.com/actualdoctornerd-ai/cobbleregions/issues/2)
 - **Status:** in progress (codex). Pad-over-water fix is in `Places`; not yet verified in a world.
 - **Size:** S
 - **Where:** `world/Places`, `gen/SuburbBand` (gatehouses)
@@ -51,6 +54,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   continuous, on two seeds.
 
 ### H-01 Place buildings by their entrance floor, not their lowest block
+- **Issue:** [#3](https://github.com/actualdoctornerd-ai/cobbleregions/issues/3)
 - **Status:** in progress (codex). New `world/StructureReference` finds a template's entrance floor; city plots
   and the Day Cares use the new `"entrance"` anchor; `Grounding` and `StructureCheck` measure against it.
   **Open:** the three Day Care anchors were edited by hand in `regions/atlas*/kanto_johto.places.json` and
@@ -66,6 +70,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   story building in all three regions on two seeds.
 
 ### H-02 Gyms stand on their town's ground
+- **Issue:** [#4](https://github.com/actualdoctornerd-ai/cobbleregions/issues/4)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/ChunkGeneratorMixin` (gym swap), `world/CobbleRegionsState`
@@ -73,6 +78,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Done when:** every gym in all regions is inside its town's levelled ground and passes the grounding audit.
 
 ### H-03 Pacifidlog's wooden Pokémon Center
+- **Issue:** [#5](https://github.com/actualdoctornerd-ai/cobbleregions/issues/5)
 - **Status:** todo
 - **Size:** S
 - **Where:** `tools/convert_atlas.py` (Pacifidlog's buildings), `gen/WaterDecks`
@@ -88,6 +94,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 ### Land routes
 
 ### R-01 Route continuity: no gaps, jumps or shattered stretches
+- **Issue:** [#6](https://github.com/actualdoctornerd-ai/cobbleregions/issues/6)
 - **Status:** todo
 - **Size:** M
 - **Where:** `world/Places` (road geometry and grade), `mixin/SurfacePaintMixin`, `mixin/RoadCarverMixin`
@@ -97,6 +104,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   passes on two seeds.
 
 ### R-02 No abrupt short surface swaps
+- **Issue:** [#7](https://github.com/actualdoctornerd-ai/cobbleregions/issues/7)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/Palettes`, `mixin/SurfacePaintMixin`
@@ -106,6 +114,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   length), checked by the continuity audit.
 
 ### R-03 Routes join town and city streets
+- **Issue:** [#8](https://github.com/actualdoctornerd-ai/cobbleregions/issues/8)
 - **Status:** todo
 - **Size:** M
 - **Where:** `world/Places` (route ends), `gen/Cities` (exits), `gen/SuburbBand`
@@ -114,6 +123,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Done when:** an audit confirms each route end inside a town meets a street or city exit, for every town.
 
 ### R-04 Smooth ground in village towns
+- **Issue:** [#9](https://github.com/actualdoctornerd-ai/cobbleregions/issues/9)
 - **Status:** todo
 - **Size:** M
 - **Where:** town levelling in `world/Places` and `gen/ShapeFunctions`; village street pieces
@@ -124,6 +134,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   pits or spikes) passes for every village town on two seeds.
 
 ### R-05 Roadside Pokémon Centers on flat ground
+- **Issue:** [#10](https://github.com/actualdoctornerd-ai/cobbleregions/issues/10)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/RouteCenters`
@@ -133,6 +144,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   threshold in the audit).
 
 ### R-06 Short tunnels instead of steep climbs
+- **Issue:** [#11](https://github.com/actualdoctornerd-ai/cobbleregions/issues/11)
 - **Status:** todo
 - **Size:** M
 - **Where:** route planning in `world/Places`; cave route code
@@ -145,6 +157,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 ### Bridges
 
 ### B-01 Bridges join the road at both ends
+- **Issue:** [#12](https://github.com/actualdoctornerd-ai/cobbleregions/issues/12)
 - **Status:** todo
 - **Size:** M
 - **Where:** `gen/Bridges`, bridge spans in `world/Places`, `gen/RoadDecorator`
@@ -154,6 +167,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   bridge on two seeds.
 
 ### B-02 Bridges only over real gaps; smooth road cuts
+- **Issue:** [#13](https://github.com/actualdoctornerd-ai/cobbleregions/issues/13)
 - **Status:** todo
 - **Size:** M
 - **Where:** `world/Places` (cut and fill, bridge detection)
@@ -163,6 +177,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   bridge audit.
 
 ### B-03 Simple park bridges
+- **Issue:** [#14](https://github.com/actualdoctornerd-ai/cobbleregions/issues/14)
 - **Status:** todo
 - **Size:** S
 - **Where:** city park pieces (`prototypes/skyscrapers/parks.py`, packaged by `tools/package_cities.py`)
@@ -170,6 +185,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Done when:** park bridges have no gates (or only where they meet a fence) and join the paths at both ends.
 
 ### B-04 Keep random structures off roads and bridges
+- **Issue:** [#15](https://github.com/actualdoctornerd-ai/cobbleregions/issues/15)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/StructureMixin`, `world/StructureRules`
@@ -177,6 +193,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Done when:** random structure starts are refused on road and bridge footprints; StructureCheck finds none.
 
 ### R-07 Artificial mounds blend into the terrain
+- **Issue:** [#16](https://github.com/actualdoctornerd-ai/cobbleregions/issues/16)
 - **Status:** todo
 - **Size:** M
 - **Where:** pads in `world/Places` (`landPadHeight`, pad blending), `gen/ShapeFunctions`
@@ -188,6 +205,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 ### Cave routes
 
 ### C-01 Cave mouths open at gentle ground
+- **Issue:** [#17](https://github.com/actualdoctornerd-ai/cobbleregions/issues/17)
 - **Status:** todo
 - **Size:** M
 - **Where:** cave routes in `world/Places`, `mixin/SurfacePaintMixin`
@@ -198,6 +216,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   passes for every cave mouth on two seeds.
 
 ### C-02 Continuous tunnel floors
+- **Issue:** [#18](https://github.com/actualdoctornerd-ai/cobbleregions/issues/18)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/SurfacePaintMixin` (tunnel finishing), `mixin/RoadCarverMixin`
@@ -214,6 +233,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Done when:** no lantern lies off the route corridor and no dripstone sits in the corridor or its headroom.
 
 ### C-04 Caverns as several natural chambers
+- **Issue:** [#19](https://github.com/actualdoctornerd-ai/cobbleregions/issues/19)
 - **Status:** todo
 - **Size:** L (split before starting: chamber layout, passages, surface entrances)
 - **Where:** caverns in `world/Places`, `gen/ShapeFunctions`
@@ -223,6 +243,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Done when:** the user approves renders of two rebuilt caves, and every cavern is reachable from the surface.
 
 ### C-05 No lakes or water at cave mouths
+- **Issue:** [#20](https://github.com/actualdoctornerd-ai/cobbleregions/issues/20)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/RoadClearanceMixin`, `mixin/RoadAquiferMixin`
@@ -249,6 +270,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Done when:** every sea route end is within a few blocks of a pier, shore road or street, in all regions.
 
 ### S-02 No orphan sea-route segments
+- **Issue:** [#21](https://github.com/actualdoctornerd-ai/cobbleregions/issues/21)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/SeaRoutes` (chain building from `W` tiles), `tools/convert_atlas.py`
@@ -256,6 +278,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Done when:** an orphan-segment check (every chain connects places at both ends) passes in `validateRegions`.
 
 ### S-03 Sea structures keep clear of routes
+- **Issue:** [#22](https://github.com/actualdoctornerd-ai/cobbleregions/issues/22)
 - **Status:** todo
 - **Size:** S
 - **Where:** `SEA_STRUCTURES` in `tools/convert_atlas.py`
@@ -265,6 +288,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   minimum.
 
 ### S-04 Identify the water column near Kyogre
+- **Issue:** [#23](https://github.com/actualdoctornerd-ai/cobbleregions/issues/23)
 - **Status:** todo
 - **Size:** S
 - **Where:** use `/cobbleregions here` and the chunk's structure starts
@@ -288,6 +312,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** the user approves an oblique render of Coronet.
 
 ### M-02 Mt. Chimney as a huge volcano with a lava crater
+- **Issue:** [#24](https://github.com/actualdoctornerd-ai/cobbleregions/issues/24)
 - **Status:** todo
 - **Size:** L (split: elevation, lava crater lake, Groudon anchoring, rim path)
 - **Where:** `tools/convert_atlas.py` (elevation, lake definition), lakes in `world/Places`, `world/Anchoring`
@@ -304,6 +329,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** the decision is recorded here.
 
 ### L-01 One water level for map lakes and lake structures
+- **Issue:** [#25](https://github.com/actualdoctornerd-ai/cobbleregions/issues/25)
 - **Status:** in progress (codex). Lake-guardian structures (Verity, Valor, Acuity) get a new `"lake"` anchor that
   sets their own water surface to the planned lake's surface (`CobbleRegionsState`, `Anchoring`,
   `Places.lakeSurfaceAt`).
@@ -316,6 +342,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
   its island is reachable; no floating stone.
 
 ### L-02 No inner rings in lakes
+- **Issue:** [#26](https://github.com/actualdoctornerd-ai/cobbleregions/issues/26)
 - **Status:** todo (may be fixed by L-01; check first)
 - **Size:** S
 - **Where:** lakes in `world/Places`, `mixin/LakeCleanupMixin`
@@ -352,6 +379,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** a facing audit confirms every Center, Mart and gym door faces the town centre or its street.
 
 ### T-02 Story-building yards count as footprint
+- **Issue:** [#27](https://github.com/actualdoctornerd-ai/cobbleregions/issues/27)
 - **Status:** todo
 - **Size:** S
 - **Where:** `mixin/ChunkGeneratorMixin` (overlap removal)
@@ -359,6 +387,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** an overlap audit (boxes including fences and yards) passes for every story building.
 
 ### T-03 City gyms take a whole plot
+- **Issue:** [#28](https://github.com/actualdoctornerd-ai/cobbleregions/issues/28)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/Cities` (gym plot), city metadata from `tools/package_cities.py`
@@ -374,6 +403,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** a town-completeness audit (from generated structures, not the plan) passes for every town.
 
 ### T-05 Town sizes follow the games' order
+- **Issue:** [#29](https://github.com/actualdoctornerd-ai/cobbleregions/issues/29)
 - **Status:** todo (Cherrygrove done)
 - **Size:** M
 - **Where:** `VILLAGE_STYLE` and building caps in `tools/convert_atlas.py`
@@ -399,6 +429,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** Eterna generates with kit buildings and passes the completeness audit.
 
 ### T-08 Sunyshore built from matching city pieces
+- **Issue:** [#30](https://github.com/actualdoctornerd-ai/cobbleregions/issues/30)
 - **Status:** todo (partly done: 4 kit buildings added, beach style dropped)
 - **Size:** M
 - **Where:** `TOWN_BUILDINGS`, `TOWN_MAX_BUILDINGS` in `tools/convert_atlas.py`
@@ -415,6 +446,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** a flood-fill check from the main roads reaches every street and car park, for every city.
 
 ### T-10 Harbours open to the sea
+- **Issue:** [#31](https://github.com/actualdoctornerd-ai/cobbleregions/issues/31)
 - **Status:** todo
 - **Size:** S
 - **Where:** `gen/SuburbBand`, `gen/CityHarbour`
@@ -434,6 +466,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 ## 1.4 Points of interest
 
 ### P-01 Spear Pillar on Coronet's summit
+- **Issue:** [#32](https://github.com/actualdoctornerd-ai/cobbleregions/issues/32)
 - **Status:** todo
 - **Size:** M (after M-01)
 - **Where:** Spear Pillar entry in `tools/convert_atlas.py`, `world/Anchoring`
@@ -473,6 +506,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** it stands due east of Floaroma on Route 205, inside Floaroma's flower biome.
 
 ### P-06 Dynamax tree grounded without snow
+- **Issue:** [#33](https://github.com/actualdoctornerd-ai/cobbleregions/issues/33)
 - **Status:** todo
 - **Size:** S
 - **Where:** "Ramanas Park (2)" in `tools/convert_atlas.py` (pad, depth 15), surface painting
@@ -481,6 +515,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** it stands on blended ground with no pit and no snow.
 
 ### P-07 Mt. Chimney cable car that helps
+- **Issue:** [#34](https://github.com/actualdoctornerd-ai/cobbleregions/issues/34)
 - **Status:** todo
 - **Size:** M (with M-02)
 - **Where:** `gen/SetPieces`, `gen/LeagueLink` (teleport pattern)
@@ -498,6 +533,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Done when:** the biome map shows dense forest round the route and open plains north of it.
 
 ### P-09 No tiny out-of-climate biomes
+- **Issue:** [#35](https://github.com/actualdoctornerd-ai/cobbleregions/issues/35)
 - **Status:** todo
 - **Size:** S
 - **Where:** biome placement and `SMOOTHING` in `tools/convert_atlas.py`
