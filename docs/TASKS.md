@@ -681,7 +681,7 @@ Repeat 1.x until a playtest finds only small things.
 - **Done when:** the folder is gone from the published repo.
 
 ### K-08 Git, GitHub repo and CI
-- **Status:** in progress (repo created at github.com/actualdoctornerd-ai/cobbleregions; CI not yet confirmed green)
+- **Status:** done (github.com/actualdoctornerd-ai/cobbleregions; CI green on the first push)
 - **Size:** S
 - **Problem:** set up the repository. The CI workflow is written (`.github/workflows/build.yml`: build plus
   `validateRegions` on both atlases) but has never run.

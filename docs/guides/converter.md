@@ -1,6 +1,6 @@
 # Converting the Pokémon region atlas
 
-`tools/convert_atlas.py` turns the region atlas (`regions/source/region-plans.json`, researched from the games' maps) into a complete Cobble Regions config folder:
+`tools/convert_atlas.py` turns the region atlas (`regions/source/region-plans.json`, researched from the games' maps; its structure is in [region-plans.md](region-plans.md)) into a complete Cobble Regions config folder:
 
 ```powershell
 python tools/convert_atlas.py regions/source/region-plans.json regions/atlas

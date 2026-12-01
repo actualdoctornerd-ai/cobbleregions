@@ -4,6 +4,7 @@
 
 - [../README.md](../README.md): what Cobble Regions is and how to install it.
 - [../CONTRIBUTING.md](../CONTRIBUTING.md): setup, how work is organised, and the rules every change follows.
+- [../AGENTS.md](../AGENTS.md): the short version for AI coding agents.
 - [ARCHITECTURE.md](ARCHITECTURE.md): how a world gets generated, a map of every class, and "where do I look for…".
 
 ## Plans and problems
@@ -18,6 +19,7 @@
 - [guides/map-format.md](guides/map-format.md): the matrix, features and places files; how the map shapes terrain.
 - [guides/config-reference.md](guides/config-reference.md): every key of `cobbleregions.json`.
 - [guides/converter.md](guides/converter.md): turning the researched region atlas into `regions/atlas`.
+- [guides/region-plans.md](guides/region-plans.md): the structure of the atlas source, `regions/source/region-plans.json`.
 - [guides/structures.md](guides/structures.md): designing, checking and packaging our own city, kit and set-piece builds.
 - [guides/compatibility.md](guides/compatibility.md): Terralith, COBBLEVERSE and performance mods.
 
