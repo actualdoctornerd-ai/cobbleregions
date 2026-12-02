@@ -28,10 +28,10 @@
 . . . . . ĭ t:plains t:plains t:plains t:plains F F F Ŏ ğ ğ Ł H F t:plains t:plains t:plains t:plains F ē ē ē ź ź . . . . . . . . .
 . . . . . ĭ t:plains t:plains t:plains t:plains F F t:plains t:plains t:plains t:plains M M F t:plains t:plains t:plains t:plains Q ē ē ē ź ź ź t:plains t:plains t:plains t:plains . . . .
 . . . . . ĭ t:plains t:plains t:plains t:plains F F t:plains t:plains t:plains t:plains M M S t:plains t:plains t:plains t:plains Q S ē ē ē ź ź t:plains t:plains t:plains t:plains . . . .
-. . . . . . t:plains t:plains t:plains t:plains F F t:plains t:plains t:plains t:plains M M S t:plains t:plains t:plains t:plains Q S t:plains t:plains t:plains t:plains ź t:plains t:plains t:plains t:plains . . . .
-. . . . . . ĭ Ŕ Ŕ Ŕ Ŕ Ŕ t:plains t:plains t:plains t:plains M S S S S S S Q S t:plains t:plains t:plains t:plains ~ t:plains t:plains t:plains t:plains . . . .
-. . . . t:plains t:plains t:plains Ŕ Ŕ Ŕ Ŕ Ŕ Ŕ Ŕ Ė Ė Ė S S S S S S S S t:plains t:plains t:plains t:plains . . . . . . . . .
-. . . . t:plains t:plains t:plains Ŕ Ŕ t:plains t:plains t:plains Ŕ S Ė Ė Ė P P P S S S S S t:plains t:plains t:plains t:plains . . . . . . . . .
+. . . . . . t:plains t:plains t:plains t:plains F F t:plains t:plains t:plains t:plains M M S t:plains t:plains t:plains t:plains Q S t:swamp t:swamp t:swamp t:swamp ź t:plains t:plains t:plains t:plains . . . .
+. . . . . . ĭ Ŕ Ŕ Ŕ Ŕ Ŕ t:plains t:plains t:plains t:plains M S S S S S S Q S t:swamp t:swamp t:swamp t:swamp ~ t:plains t:plains t:plains t:plains . . . .
+. . . . t:plains t:plains t:plains Ŕ Ŕ Ŕ Ŕ Ŕ Ŕ Ŕ Ė Ė Ė S S S S S S S S t:swamp t:swamp t:swamp t:swamp . . . . . . . . .
+. . . . t:plains t:plains t:plains Ŕ Ŕ t:plains t:plains t:plains Ŕ S Ė Ė Ė P P P S S S S S t:swamp t:swamp t:swamp t:swamp . . . . . . . . .
 . . . . t:plains t:plains t:plains ~ . t:plains t:plains t:plains Ė Ė Ė Ė Ė P P P S S S S Ŗ Ŗ . . . . . . . . . . . .
 . . . . . . . . . t:plains t:plains t:plains Ė Ė Ė Ė Ė P P P S . . Ŗ Ŗ . . . . . . . . . . . . .
 . . . . . . . . . . . . Ė Ė Ė . . P P P . . . . Ŗ . . . . . . . . . . . . .

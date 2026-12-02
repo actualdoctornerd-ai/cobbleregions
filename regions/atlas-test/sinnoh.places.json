@@ -842,7 +842,7 @@
   {
    "name": "Sunyshore",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 10,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -914,14 +914,26 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
    "gym": [
     "cobbleverse:corrado"
    ],
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:kit_shopflat"
+    ],
+    [
+     "cobbleregions:kit_cafe"
+    ],
+    [
+     "cobbleregions:kit_shopflat_b"
+    ],
+    [
+     "cobbleregions:kit_cafe_b"
+    ]
+   ],
    "allow": []
   },
   {
@@ -6607,8 +6619,8 @@
    "name": "Valley Windworks",
    "cells": [
     [
-     23,
-     12
+     19,
+     11
     ]
    ],
    "structure": [
@@ -6758,7 +6770,7 @@
     ]
    ],
    "structure": [
-    "cobbleverse:dyna_tree"
+    "cobbleregions:dyna_tree"
    ],
    "placement": "map",
    "allow": [],
@@ -6767,7 +6779,7 @@
     "blend": 24
    },
    "anchor": "pad",
-   "depth": 15,
+   "depth": 1,
    "centre": true
   },
   {

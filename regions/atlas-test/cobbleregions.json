@@ -290,6 +290,9 @@
   "ŧ": "terralith:cloud_forest",
   "Ě": "minecraft:savanna_plateau",
   "ń": "terralith:mirage_isles",
+  "t:swamp": {
+   "biome": "minecraft:swamp"
+  },
   "t:snowy_plains": {
    "biome": "minecraft:snowy_plains"
   },
@@ -329,6 +332,26 @@
     "#ccs:cities",
     "repurposed_structures:village_*",
     "bca:village/*"
+   ]
+  },
+  {
+   "area": "land",
+   "deny": [
+    "minecraft:pillager_outpost",
+    "#ctov:pillager_outpost",
+    "ctov:pillager_outpost_*",
+    "repurposed_structures:outpost_*",
+    "terralith:desert_outpost"
+   ]
+  },
+  {
+   "area": "ocean",
+   "deny": [
+    "minecraft:pillager_outpost",
+    "#ctov:pillager_outpost",
+    "ctov:pillager_outpost_*",
+    "repurposed_structures:outpost_*",
+    "terralith:desert_outpost"
    ]
   }
  ],

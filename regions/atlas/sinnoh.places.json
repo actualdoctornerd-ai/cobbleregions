@@ -7629,7 +7629,7 @@
    "name": "Valley Windworks",
    "cells": [
     [
-     39,
+     42,
      20
     ]
    ],
@@ -7780,7 +7780,7 @@
     ]
    ],
    "structure": [
-    "cobbleverse:dyna_tree"
+    "cobbleregions:dyna_tree"
    ],
    "placement": "map",
    "allow": [],
@@ -7789,7 +7789,7 @@
     "blend": 24
    },
    "anchor": "pad",
-   "depth": 15,
+   "depth": 1,
    "centre": true
   },
   {

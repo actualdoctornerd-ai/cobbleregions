@@ -47,7 +47,6 @@
     ]
    ],
    "village": [
-    "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
    ],

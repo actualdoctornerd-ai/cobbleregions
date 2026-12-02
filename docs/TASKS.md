@@ -58,9 +58,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Issue:** [#38](https://github.com/actualdoctornerd-ai/cobbleregions/issues/38)
 - **Status:** in progress (codex). New `world/StructureReference` finds a template's entrance floor; city plots
   and the Day Cares use the new `"entrance"` anchor; `Grounding` and `StructureCheck` measure against it.
-  **Open:** the three Day Care anchors were edited by hand in `regions/atlas*/kanto_johto.places.json` and
-  `hoenn.places.json`; `tools/convert_atlas.py` still writes `"anchor": "pad", "depth": 1`, so the next
-  conversion would undo them. Move the change into the converter.
+  The Day Care `entrance` anchor is now written by the converter (`ENTRANCE_ANCHORED`), so regenerating keeps it.
 - **Size:** M
 - **Where:** `world/StructureReference`, `world/Anchoring`, `world/CobbleRegionsState`, `mixin/ChunkGeneratorMixin`
   (village swaps), `command/Grounding`, `command/StructureCheck`
@@ -80,7 +78,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### H-03 Pacifidlog's wooden Pokémon Center
 - **Issue:** [#38](https://github.com/actualdoctornerd-ai/cobbleregions/issues/38)
-- **Status:** todo
+- **Status:** done (`FLOATING_TOWN_CENTER`: Cobblemon's jungle-village Center via `cobbleregions:pokecenter_wooden`, on the raft deck; verified 2026-12-02 on the fixed seed and a random seed)
 - **Size:** S
 - **Where:** `tools/convert_atlas.py` (Pacifidlog's buildings), `gen/WaterDecks`
 - **Problem:** 10.24.07: Pacifidlog's Center is raised, with a stub foundation hanging above the raft. Use the
@@ -283,7 +281,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### S-03 Sea structures keep clear of routes
 - **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
-- **Status:** todo
+- **Status:** done (`SEA_ROUTE_CLEAR`: every sea structure keeps 2+ tiles from any Surf route; Kyogre now 7 tiles; verified 2026-12-02 on the fixed seed and a random seed)
 - **Size:** S
 - **Where:** `SEA_STRUCTURES` in `tools/convert_atlas.py`
 - **Problem:** 10.27.02: Kyogre's site sits directly on Route 128. Keep a minimum distance from route
@@ -413,7 +411,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### T-05 New Bark smallest in Johto, Cherrygrove just above it
 - **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
-- **Status:** todo (Cherrygrove done)
+- **Status:** done for New Bark (`SMALL_VILLAGE`: BCA's small village, no big centre piece; verified 2026-12-02 on the fixed seed and a random seed). Cherrygrove was done earlier
 - **Size:** S
 - **Where:** `VILLAGE_STYLE` and building caps in `tools/convert_atlas.py`
 - **Problem:** New Bark (09.42.40) "should not have the huge structure in the middle. It should be the smallest
@@ -423,7 +421,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### T-06 Grow Ecruteak
 - **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
-- **Status:** todo
+- **Status:** todo. A higher minimum building count and a deeper copy of the same cherry village were tried and dropped (the village already counts 24 buildings; the copy came out smaller). Growing it needs a different village style: the maintainer's call
 - **Size:** S
 - **Where:** `tools/convert_atlas.py`
 - **Problem:** Ecruteak is "Still too small though. None of the towns should be that small." (Both towers are correct.)
@@ -467,7 +465,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### T-11 Pastoria in the marsh biome
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** todo
+- **Status:** done (`TOWN_BIOME`: Pastoria keeps the swamp biome; verified 2026-12-02 on the fixed seed and a random seed)
 - **Size:** S
 - **Where:** `BIOME_FIXES` in `tools/convert_atlas.py`
 - **Problem:** Pastoria sits in a different biome from the Great Marsh around it.
@@ -515,7 +513,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-05 Valley Windworks due east of Floaroma
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** todo
+- **Status:** done (near-town landmarks keep to the hinted direction and prefer the town's surrounding biome; Windworks due east of Floaroma; verified 2026-12-02 on the fixed seed and a random seed)
 - **Size:** S
 - **Where:** `tools/convert_atlas.py` (`cobbleverse:wind_plant`), `BIOME_FIXES`
 - **Problem:** it generated off the line east of Floaroma and in a different biome.
@@ -523,7 +521,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-06 Dynamax tree grounded without snow
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** todo
+- **Status:** done (pad sink 1 instead of 15; `cobbleregions:dyna_tree` swaps the template's built-in snow for cherry leaves at placement; verified 2026-12-02 on the fixed seed and a random seed)
 - **Size:** S
 - **Where:** "Ramanas Park (2)" in `tools/convert_atlas.py` (pad, depth 15), surface painting
 - **Problem:** 10.09.34, about -7868,12877: `cobbleverse:dyna_tree` stands in a square sunken pit with snow on

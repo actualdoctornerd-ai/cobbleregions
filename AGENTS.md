@@ -20,6 +20,10 @@ version; [CONTRIBUTING.md](CONTRIBUTING.md) has the full rules.
 - **Use a branch per task** (`task/R-03-short-name`) and open a pull request. Don't commit to `main` directly.
 - **Never revert changes you didn't make.** Others work in the same checkout. If a file changed under you, work
   with the new content.
+- **Fix the algorithm, not one world.** A fix has to hold for every seed, not just the seed or spot where the
+  problem was seen. Don't hand-edit generated files (`regions/atlas*`, packaged templates), hard-code a coordinate,
+  height or Y level that only suits one seed, or tune a value until one test world looks right. If a value depends
+  on the terrain, compute it from the terrain. Hand edits to generated files also vanish on the next conversion.
 - **Fix the cause, for every region**, not just the reported spot. Add or extend an audit (`command/Grounding`,
   `command/StructureCheck`, `validateRegions`) so the problem can't silently return.
 - **Verify before saying it's done:** `./gradlew build`, `./gradlew validateRegions` on both `regions/atlas` and

@@ -297,6 +297,9 @@
   "Ě": "minecraft:savanna_plateau",
   "ŧ": "terralith:cloud_forest",
   "ń": "terralith:mirage_isles",
+  "t:swamp": {
+   "biome": "minecraft:swamp"
+  },
   "t:snowy_plains": {
    "biome": "minecraft:snowy_plains"
   },

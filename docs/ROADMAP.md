@@ -10,6 +10,8 @@ groups A-J from 2026-12-01 are mapped to those tasks.
 
 ## Working rules (all phases)
 
+- **Fix the algorithm, not one world.** A fix must hold on any seed: no hand edits to generated files, no values
+  tuned to one test world.
 - **Fix causes, not sightings.** Every fix applies to all regions and gets an audit check (command/Grounding.java,
   StructureCheck, validateRegions) so it can't silently come back.
 - **Verify in fresh test worlds** on at least two random seeds before calling anything done. The maintainer dislikes

@@ -1008,7 +1008,6 @@
    "onWater": true,
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1033,7 +1032,11 @@
     "joshie:village_ocean"
    ],
    "gym": null,
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:pokecenter_wooden"
+    ]
+   ],
    "allow": []
   },
   {

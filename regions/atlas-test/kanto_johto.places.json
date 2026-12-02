@@ -47,7 +47,6 @@
     ]
    ],
    "village": [
-    "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
    ],
@@ -62,7 +61,7 @@
   {
    "name": "Cherrygrove",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 12,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -106,7 +105,6 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -202,7 +200,7 @@
   {
    "name": "Azalea",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 12,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -246,7 +244,6 @@
     ]
    ],
    "village": [
-    "repurposed_structures:village_bamboo",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"

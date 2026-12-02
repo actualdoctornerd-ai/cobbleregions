@@ -27,7 +27,7 @@ World spawn: Pallet Town, x=-960, z=560.
 
 | Town | Size | Max buildings | Village (first that exists) | Gym | Buildings swapped in |
 |---|---|---|---|---|---|
-| New Bark (Johto) | town, 9 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | cobbleregions:lab |
+| New Bark (Johto) | town, 9 tiles | 10 | bca:village/default_small, set:minecraft:villages | — | cobbleregions:lab |
 | Cherrygrove (Johto) | city, 9 tiles | 12 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Violet (Johto) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, set:minecraft:villages | cobbleverse:valerio | — |
 | Azalea (Johto) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:raffaello | — |
@@ -61,7 +61,7 @@ World spawn: Pallet Town, x=-960, z=560.
 | Lilycove (Hoenn) | big city, 14 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | cobbleregions:museum |
 | Mossdeep (Hoenn) | city, 16 tiles | no cap | ctov:large/village_beach, bca:village/default_mid, set:minecraft:villages | cobbleverse:tell_pat | — |
 | Sootopolis (Hoenn) | city, 16 tiles | no cap | terralith:fortified_village, bca:village/default_mid, set:minecraft:villages | cobbleverse:adriano | — |
-| Pacifidlog (Hoenn) | water town, 4 tiles | no cap | joshie:village_ocean | — | — |
+| Pacifidlog (Hoenn) | water town, 4 tiles | no cap | joshie:village_ocean | — | cobbleregions:pokecenter_wooden |
 | Ever Grande (Hoenn) | city, 9 tiles | 15 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Twinleaf (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Sandgem (Sinnoh) | town, 9 tiles | no cap | ctov:small/village_beach, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | cobbleregions:lab |
@@ -106,7 +106,7 @@ World spawn: Pallet Town, x=-960, z=560.
 - Kanto: `cobbleverse:team_rocket_tower` → Saffron, on its city plot (or beside the city if too big)
 - Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
 - Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
-- Sinnoh: `cobbleverse:wind_plant` → Floaroma, landmark at tile [39, 20], 2 tile(s) from the town edge
+- Sinnoh: `cobbleverse:wind_plant` → Floaroma, landmark at tile [42, 20], 2 tile(s) from the town edge, outside the town surroundings (floral)
 
 Random copies of these are banned (structures.legendaryPatterns). The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.
 
@@ -181,7 +181,7 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Hoenn: Desert Ruins Route 111 → `cobbleverse:legendary/regirock` at tile [21, 29]
 - Hoenn: Island Cave → `cobbleverse:legendary/regice` at tile [40, 11]
 - Hoenn: Ancient Tomb Route 120 → `cobbleverse:legendary/registeel` at tile [18, 35]
-- Hoenn: Seafloor Cavern awakening chamber → `cobbleverse:legendary/kyogre` at tile [35, 62]
+- Hoenn: Seafloor Cavern awakening chamber → `cobbleverse:legendary/kyogre` at tile [27, 69]
 - Hoenn: Crescent Isle → `cobbleverse:crescent_isle` at tile [45, 69]
 - Hoenn: League / Victory Road → `cobbleverse:hoenn_league` at tile [33, 68]
 - Hoenn: Desert Ruins surroundings (1) → `cobblemon:ruins/deserted_monument_ruins` at tile [20, 30]
@@ -221,14 +221,14 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Sinnoh: Route 224 white rock and Seabreak Path access → `cobbleverse:flower_paradise` at tile [24, 67]
 - Sinnoh: Snowpoint Temple → `cobbleverse:snowpoint_temple` at tile [7, 28]
 - Sinnoh: Pokémon League → `cobbleverse:sinnoh_league` at tile [36, 58]
-- Sinnoh: Valley Windworks → `cobbleverse:wind_plant` at tile [39, 20]
+- Sinnoh: Valley Windworks → `cobbleverse:wind_plant` at tile [42, 20]
 - Sinnoh: Solaceon Ruins → `minecraft:stronghold` at tile [44, 43]
 - Sinnoh: Sea Temple (Manaphy) → `cobbleverse:mythical/manaphy` at tile [64, 60]
 - Sinnoh: Old Chateau → `minecraft:mansion` at tile [37, 19]
 - Sinnoh: Rock Peak Ruins → `cobbleverse:split_decision_temple` at tile [20, 53]
 - Sinnoh: Iceberg Ruins → `cobblemon:ruins/frozen_altar_ruins` at tile [25, 30]
 - Sinnoh: Ramanas Park → `cobblemon:ruins/old_garden_ruins` at tile [62, 24]
-- Sinnoh: Ramanas Park (2) → `cobbleverse:dyna_tree` at tile [60, 24]
+- Sinnoh: Ramanas Park (2) → `cobbleregions:dyna_tree` at tile [60, 24]
 - Sinnoh: Newmoon Island → `cobblemon:ruins/old_garden_ruins` at tile [6, 7]
 - Sinnoh: Eterna dragon statue → `cobblemon:ruins/fallen_statue_ruins` at tile [30, 29]
 - Sinnoh: Celestic shrine → `cobblemon:ruins/ancient_dais_ruins` at tile [30, 31]
@@ -399,7 +399,7 @@ Stand-ins from the pack (docs/ruins-and-landmarks-proposal.md). Not banned unles
 | Sinnoh | Rock Peak Ruins | `cobbleverse:split_decision_temple` | [20, 53] | at its atlas spot |
 | Sinnoh | Iceberg Ruins | `cobblemon:ruins/frozen_altar_ruins` | [25, 30] | at its atlas spot |
 | Sinnoh | Ramanas Park | `cobblemon:ruins/old_garden_ruins` | [62, 24] | at its atlas spot, 1 tile(s) from the atlas spot |
-| Sinnoh | Ramanas Park (2) | `cobbleverse:dyna_tree` | [60, 24] | cluster within 120 blocks of Ramanas Park |
+| Sinnoh | Ramanas Park (2) | `cobbleregions:dyna_tree` | [60, 24] | cluster within 120 blocks of Ramanas Park |
 | Sinnoh | Newmoon Island | `cobblemon:ruins/old_garden_ruins` | [6, 7] | on an island, 8 tile(s) from the atlas spot |
 | Sinnoh | Eterna dragon statue | `cobblemon:ruins/fallen_statue_ruins` | [30, 29] | beside Eterna |
 | Sinnoh | Celestic shrine | `cobblemon:ruins/ancient_dais_ruins` | [30, 31] | beside Celestic |
@@ -426,13 +426,13 @@ Stand-ins from the pack (docs/ruins-and-landmarks-proposal.md). Not banned unles
 | Sinnoh | Spear Pillar | `cobbleverse:spear_pillar` | [35, 33] | levelled pad r=48, blend 32, sunk 1 |
 | Sinnoh | Snowpoint Temple | `cobbleverse:snowpoint_temple` | [7, 28] | levelled pad r=29, blend 24, sunk 2 |
 | Sinnoh | Pokémon League | `cobbleverse:sinnoh_league` | [36, 58] | levelled pad r=52, blend 32, sunk 1 |
-| Sinnoh | Valley Windworks | `cobbleverse:wind_plant` | [39, 20] | levelled pad r=40, blend 24, sunk 2 |
+| Sinnoh | Valley Windworks | `cobbleverse:wind_plant` | [42, 20] | levelled pad r=40, blend 24, sunk 2 |
 | Sinnoh | Sea Temple (Manaphy) | `cobbleverse:mythical/manaphy` | [64, 60] | levelled pad r=16, blend 24, sunk 2 |
 | Sinnoh | Old Chateau | `minecraft:mansion` | [37, 19] | levelled pad r=53, blend 32, sunk 1 |
 | Sinnoh | Rock Peak Ruins | `cobbleverse:split_decision_temple` | [20, 53] | levelled pad r=32, blend 24, sunk 2 |
 | Sinnoh | Iceberg Ruins | `cobblemon:ruins/frozen_altar_ruins` | [25, 30] | levelled pad r=20, blend 24, sunk 1 |
 | Sinnoh | Ramanas Park | `cobblemon:ruins/old_garden_ruins` | [62, 24] | levelled pad r=17, blend 24, sunk 1 |
-| Sinnoh | Ramanas Park (2) | `cobbleverse:dyna_tree` | [60, 24] | levelled pad r=37, blend 24, sunk 15 |
+| Sinnoh | Ramanas Park (2) | `cobbleregions:dyna_tree` | [60, 24] | levelled pad r=37, blend 24, sunk 1 |
 | Sinnoh | Newmoon Island | `cobblemon:ruins/old_garden_ruins` | [6, 7] | levelled pad r=17, blend 24, sunk 1 |
 | Sinnoh | Eterna dragon statue | `cobblemon:ruins/fallen_statue_ruins` | [30, 29] | levelled pad r=14, blend 24, sunk 11 |
 | Sinnoh | Celestic shrine | `cobblemon:ruins/ancient_dais_ruins` | [30, 31] | levelled pad r=17, blend 24, sunk 1 |
@@ -517,16 +517,16 @@ Patches 224 → 90, median 5.0 → 16.0 tiles, largest 304 → 217, under the mi
 | `minecraft:snowy_slopes` | 40 | 5 | 43 | 5 |  |
 | `minecraft:cherry_grove` | 36 | 3 | 43 | 2 |  |
 | `minecraft:windswept_hills` | 31 | 2 | 25 | 1 |  |
-| `minecraft:jagged_peaks` | 29 | 1 | 29 | 1 |  |
 | `minecraft:grove` | 29 | 5 | 37 | 4 |  |
+| `minecraft:jagged_peaks` | 29 | 1 | 29 | 1 |  |
 | `terralith:alpine_grove` | 27 | 2 | 20 | 2 |  |
 | `terralith:lush_valley` | 25 | 4 | 16 | 1 |  |
 | `terralith:cold_shrubland` | 22 | 2 | 31 | 3 |  |
+| `minecraft:pale_garden` | 21 | 1 | 23 | 1 |  |
 | `terralith:lavender_forest` | 21 | 6 | 16 | 4 |  |
 | `minecraft:ice_spikes` | 21 | 1 | 21 | 1 |  |
-| `minecraft:pale_garden` | 21 | 1 | 23 | 1 |  |
-| `minecraft:dark_forest` | 20 | 5 | 26 | 1 |  |
 | `minecraft:mushroom_fields` | 20 | 1 | 20 | 1 |  |
+| `minecraft:dark_forest` | 20 | 5 | 26 | 1 |  |
 | `minecraft:savanna` | 19 | 3 | 16 | 2 |  |
 | `terralith:volcanic_peaks` | 19 | 2 | 19 | 2 |  |
 | `minecraft:stony_peaks` | 18 | 3 | 19 | 1 |  |
@@ -534,13 +534,13 @@ Patches 224 → 90, median 5.0 → 16.0 tiles, largest 304 → 217, under the mi
 | `terralith:alpine_highlands` | 12 | 2 | 16 | 1 |  |
 | `terralith:bryce_canyon` | 11 | 1 | 16 | 1 |  |
 | `minecraft:swamp` | 11 | 5 | 16 | 1 |  |
+| `minecraft:old_growth_spruce_taiga` | 10 | 2 | 16 | 1 |  |
 | `minecraft:windswept_forest` | 10 | 5 | 16 | 4 |  |
 | `terralith:blooming_plateau` | 10 | 1 | 16 | 1 |  |
-| `minecraft:old_growth_spruce_taiga` | 10 | 2 | 16 | 1 |  |
 | `terralith:white_cliffs` | 9 | 1 | 16 | 1 |  |
 | `terralith:yosemite_cliffs` | 8 | 1 | 16 | 1 |  |
-| `terralith:sakura_valley` | 8 | 1 | 24 | 1 |  |
 | `terralith:brushland` | 8 | 1 | 31 | 1 |  |
+| `terralith:sakura_valley` | 8 | 1 | 24 | 1 |  |
 | `minecraft:taiga` | 7 | 2 | 7 | 1 |  |
 | `terralith:lavender_valley` | 6 | 1 | 6 | 1 |  |
 | `terralith:orchid_swamp` | 5 | 2 | 5 | 2 |  |
@@ -566,28 +566,28 @@ Patches 108 → 70, median 3.0 → 5.0 tiles, largest 31 → 31, under the minim
 | `terralith:rocky_jungle` | 19 | 4 | 17 | 3 |  |
 | `terralith:amethyst_rainforest` | 18 | 2 | 17 | 1 |  |
 | `minecraft:desert` | 17 | 1 | 17 | 1 |  |
-| `terralith:lush_valley` | 16 | 2 | 17 | 2 |  |
 | `terralith:volcanic_crater` | 16 | 1 | 16 | 1 |  |
+| `terralith:lush_valley` | 16 | 2 | 17 | 2 |  |
 | `terralith:volcanic_peaks` | 14 | 3 | 14 | 3 |  |
 | `terralith:hot_shrubland` | 13 | 2 | 16 | 3 |  |
-| `minecraft:flower_forest` | 12 | 4 | 8 | 1 |  |
 | `terralith:lush_desert` | 12 | 2 | 16 | 1 |  |
-| `minecraft:savanna_plateau` | 11 | 2 | 17 | 1 |  |
+| `minecraft:flower_forest` | 12 | 4 | 8 | 1 |  |
 | `minecraft:birch_forest` | 11 | 3 | 17 | 2 |  |
-| `minecraft:savanna` | 10 | 2 | 27 | 3 |  |
-| `minecraft:meadow` | 10 | 1 | 16 | 3 |  |
-| `minecraft:bamboo_jungle` | 10 | 4 | 17 | 3 |  |
+| `minecraft:savanna_plateau` | 11 | 2 | 17 | 1 |  |
 | `terralith:savanna_slopes` | 10 | 5 | 16 | 2 |  |
-| `minecraft:sparse_jungle` | 9 | 5 | 16 | 1 |  |
+| `minecraft:meadow` | 10 | 1 | 16 | 3 |  |
+| `minecraft:savanna` | 10 | 2 | 27 | 3 |  |
+| `minecraft:bamboo_jungle` | 10 | 4 | 17 | 3 |  |
 | `minecraft:windswept_savanna` | 9 | 3 | 18 | 4 |  |
+| `minecraft:sparse_jungle` | 9 | 5 | 16 | 1 |  |
 | `minecraft:stony_peaks` | 9 | 1 | 13 | 2 |  |
 | `minecraft:mangrove_swamp` | 9 | 1 | 16 | 1 |  |
-| `terralith:caldera` | 8 | 3 | 8 | 3 |  |
 | `terralith:desert_canyon` | 8 | 3 | 16 | 1 |  |
+| `terralith:caldera` | 8 | 3 | 8 | 3 |  |
 | `terralith:shrubland` | 6 | 3 | 6 | 3 |  |
 | `minecraft:windswept_hills` | 5 | 1 | 5 | 1 |  |
-| `terralith:blooming_valley` | 4 | 2 | 4 | 1 |  |
 | `terralith:rocky_mountains` | 4 | 2 | 4 | 2 |  |
+| `terralith:blooming_valley` | 4 | 2 | 4 | 1 |  |
 | `minecraft:sunflower_plains` | 3 | 2 | 3 | 1 |  |
 | `terralith:orchid_swamp` | 1 | 1 | 1 | 1 |  |
 
@@ -614,22 +614,22 @@ Patches 213 → 87, median 4 → 17 tiles, largest 139 → 172, under the minimu
 | `minecraft:snowy_plains` | 51 | 9 | 26 | 2 |  |
 | `terralith:shrubland` | 36 | 1 | 48 | 1 |  |
 | `minecraft:plains` | 29 | 1 | 37 | 1 |  |
+| `minecraft:snowy_slopes` | 28 | 6 | 17 | 1 |  |
 | `terralith:cold_shrubland` | 28 | 3 | 26 | 2 |  |
 | `minecraft:stony_peaks` | 28 | 3 | 16 | 2 |  |
-| `minecraft:snowy_slopes` | 28 | 6 | 17 | 1 |  |
 | `minecraft:frozen_peaks` | 25 | 6 | 27 | 1 |  |
-| `terralith:glacial_chasm` | 22 | 1 | 36 | 1 |  |
 | `terralith:shield` | 22 | 3 | 16 | 2 |  |
 | `minecraft:windswept_gravelly_hills` | 22 | 2 | 16 | 2 |  |
-| `terralith:snowy_badlands` | 19 | 1 | 29 | 1 |  |
+| `terralith:glacial_chasm` | 22 | 1 | 36 | 1 |  |
 | `terralith:snowy_cherry_grove` | 19 | 1 | 17 | 1 |  |
+| `terralith:snowy_badlands` | 19 | 1 | 29 | 1 |  |
 | `terralith:wintry_lowlands` | 19 | 2 | 41 | 1 |  |
 | `minecraft:dark_forest` | 18 | 1 | 31 | 2 |  |
 | `terralith:orchid_swamp` | 17 | 3 | 16 | 1 |  |
 | `minecraft:flower_forest` | 17 | 4 | 17 | 1 |  |
+| `minecraft:pale_garden` | 16 | 1 | 21 | 1 |  |
 | `terralith:snowy_shield` | 16 | 1 | 16 | 2 |  |
 | `terralith:wintry_forest` | 16 | 7 | 18 | 1 |  |
-| `minecraft:pale_garden` | 16 | 1 | 21 | 1 |  |
 | `minecraft:jagged_peaks` | 15 | 2 | 16 | 1 |  |
 | `minecraft:sparse_jungle` | 14 | 5 | 16 | 2 |  |
 | `terralith:moonlight_valley` | 14 | 1 | 17 | 2 |  |
@@ -637,12 +637,12 @@ Patches 213 → 87, median 4 → 17 tiles, largest 139 → 172, under the minimu
 | `terralith:siberian_taiga` | 13 | 1 | 17 | 1 |  |
 | `terralith:red_oasis` | 12 | 1 | 23 | 1 |  |
 | `terralith:moonlight_grove` | 11 | 1 | 17 | 2 |  |
-| `terralith:temperate_highlands` | 11 | 2 | 16 | 1 |  |
 | `terralith:lush_valley` | 11 | 5 | 17 | 2 |  |
+| `terralith:temperate_highlands` | 11 | 2 | 16 | 1 |  |
 | `terralith:siberian_grove` | 11 | 3 | 16 | 1 |  |
 | `terralith:ice_marsh` | 9 | 1 | 16 | 1 |  |
-| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
 | `minecraft:beach` | 7 | 3 | 16 | 2 |  |
+| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
 | `minecraft:jungle` | 3 | 2 | 3 | 1 |  |
 | `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
 | `terralith:alpine_highlands` | 2 | 1 | 2 | 1 |  |
@@ -671,16 +671,16 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 | `terralith:lush_valley` | 47 | 5 | 24 | 1 |  |
 | `terralith:rocky_mountains` | 46 | 3 | 37 | 5 |  |
 | `terralith:cold_shrubland` | 42 | 3 | 39 | 1 |  |
-| `minecraft:swamp` | 25 | 3 | 24 | 1 |  |
 | `minecraft:dark_forest` | 25 | 2 | 41 | 2 |  |
+| `minecraft:swamp` | 25 | 3 | 24 | 1 |  |
 | `minecraft:badlands` | 24 | 1 | 46 | 2 |  |
 | `minecraft:desert` | 24 | 2 | 23 | 1 |  |
 | `terralith:lavender_forest` | 23 | 3 | 18 | 1 |  |
 | `minecraft:windswept_hills` | 18 | 4 | 38 | 4 |  |
-| `terralith:volcanic_peaks` | 18 | 1 | 18 | 1 |  |
 | `terralith:ancient_sands` | 18 | 2 | 17 | 2 |  |
-| `terralith:amethyst_canyon` | 17 | 1 | 19 | 1 |  |
+| `terralith:volcanic_peaks` | 18 | 1 | 18 | 1 |  |
 | `terralith:brushland` | 17 | 4 | 16 | 1 |  |
+| `terralith:amethyst_canyon` | 17 | 1 | 19 | 1 |  |
 | `terralith:ice_marsh` | 15 | 1 | 17 | 1 |  |
 | `terralith:arid_highlands` | 12 | 3 | 25 | 1 |  |
 | `minecraft:dappled_forest` | 11 | 1 | 17 | 1 |  |
@@ -688,8 +688,8 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 | `minecraft:wooded_badlands` | 10 | 1 | 19 | 1 |  |
 | `minecraft:eroded_badlands` | 10 | 1 | 16 | 1 |  |
 | `terralith:sandstone_valley` | 9 | 1 | 23 | 1 |  |
-| `minecraft:snowy_plains` | 4 | 2 | 4 | 2 |  |
 | `minecraft:sunflower_plains` | 4 | 3 | 4 | 1 |  |
+| `minecraft:snowy_plains` | 4 | 2 | 4 | 2 |  |
 | `minecraft:beach` | 2 | 2 | 2 | 2 |  |
 
 ## Biome substitutions (COBBLEVERSE replaces these Terralith biomes)
@@ -761,7 +761,7 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 - Johto: Route 27 / Kanto bent through lower ground (up to 76 blocks, VALLEY_SEEK).
 - Johto: Route 27 / Kanto crosses 4 tiles of open sea; no road there.
 - Johto: Route 28 / Mt. Silver bent through lower ground (up to 126 blocks, VALLEY_SEEK).
-- Johto: Whirl Islands inner chamber (cobbleverse:whirl_island) placed on open water (a sea structure), 6 tile(s) from its atlas spot.
+- Johto: Whirl Islands inner chamber (cobbleverse:whirl_island) placed on open water (a sea structure, 2 tiles from the nearest sea route), 6 tile(s) from its atlas spot.
 - Johto: Mt. Silver cavern deepened from 120 to 151 blocks for its 12-block roof.
 - Kanto: Pallet grows by 3 tiles for its story building (TOWN_GROWTH).
 - Kanto: Celadon uses the city build celadon instead of its village.
@@ -844,19 +844,19 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 - Hoenn: Route 118 crosses 3 tiles of open sea; no road there.
 - Hoenn: Route 119 bent through lower ground (up to 53 blocks, VALLEY_SEEK).
 - Hoenn: Route 120–121 bent through lower ground (up to 81 blocks, VALLEY_SEEK).
-- Hoenn: Sky Pillar (cobbleverse:sky_pillar) placed on open water (a sea structure), 5 tile(s) from its atlas spot.
+- Hoenn: Sky Pillar (cobbleverse:sky_pillar) placed on open water (a sea structure, 3 tiles from the nearest sea route), 5 tile(s) from its atlas spot.
 - Hoenn: Desert Ruins Route 111 moved 1 tile(s) off a town/road/water tile.
 - Hoenn: raised a small island for Island Cave.
 - Hoenn: Island Cave Route 105 (cobbleverse:legendary/regice) moved to Island Cave (LEGENDARY_MOVES).
-- Hoenn: Seafloor Cavern awakening chamber (cobbleverse:legendary/kyogre) placed on open water (a sea structure), 1 tile(s) from its atlas spot.
-- Hoenn: Crescent Isle (cobbleverse:crescent_isle) placed on open water (a sea structure), 1 tile(s) from its atlas spot.
+- Hoenn: Seafloor Cavern awakening chamber (cobbleverse:legendary/kyogre) placed on open water (a sea structure, 7 tiles from the nearest sea route), 8 tile(s) from its atlas spot.
+- Hoenn: Crescent Isle (cobbleverse:crescent_isle) placed on open water (a sea structure, 7 tiles from the nearest sea route), 1 tile(s) from its atlas spot.
 - Hoenn: League / Victory Road moved 1 tile(s) off a town/road/water tile.
 - Hoenn: Granite Cave cavern deepened from 45 to 52 blocks for its 18-block roof.
 - Hoenn: Meteor Falls cavern deepened from 120 to 169 blocks for its 18-block roof.
 - Hoenn: New Mauville cavern deepened from 46 to 53 blocks for its 20-block roof.
 - Hoenn: raised a small island for Faraway Island (Mew).
 - Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 111 8, Route 112 10, Route 113 9, Route 114–115 7, Route 117 1
-- Hoenn: Surf routes kept open: 19 tiles turned to water beside 113 W tiles, 23 shore tiles lowered (ensure_surf_water).
+- Hoenn: Surf routes kept open: 19 tiles turned to water beside 114 W tiles, 23 shore tiles lowered (ensure_surf_water).
 - Switchbacks (SWITCHBACK_GRADE): Route 111 (1), Route 112 (2), Route 113 (5), Route 114–115 (3)
 - Hoenn: biome fix 'Route 111 desert': 21 tiles changed of 31 in its area (BIOME_FIXES): bamboo_jungle → desert 6, wooded_badlands → desert 5, red_oasis → desert 4, brushland → desert 2, white_cliffs → desert 2, rocky_jungle → desert 1, bryce_canyon → desert 1.
 - Hoenn: biome fix 'Route 111 rock edges': 12 tiles changed of 58 in its area (BIOME_FIXES): badlands → desert_canyon 5, white_cliffs → desert_canyon 4, bryce_canyon → desert_canyon 3.
@@ -914,8 +914,8 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 - Sinnoh: Turnback Cave moved 1 tile(s) off a town/road/water tile.
 - Sinnoh: Valor Cavern moved 1 tile(s) off a town/road/water tile.
 - Sinnoh: Acuity Cavern moved 1 tile(s) off a town/road/water tile.
-- Sinnoh: Fullmoon Island (cobbleverse:fullmoon_island) placed on open water (a sea structure), 5 tile(s) from its atlas spot.
-- Sinnoh: Route 224 white rock and Seabreak Path access (cobbleverse:flower_paradise) placed on open water (a sea structure), 8 tile(s) from its atlas spot.
+- Sinnoh: Fullmoon Island (cobbleverse:fullmoon_island) placed on open water (a sea structure, 39 tiles from the nearest sea route), 5 tile(s) from its atlas spot.
+- Sinnoh: Route 224 white rock and Seabreak Path access (cobbleverse:flower_paradise) placed on open water (a sea structure, 13 tiles from the nearest sea route), 8 tile(s) from its atlas spot.
 - Sinnoh: Stark Mountain cavern deepened from 120 to 243 blocks for its 14-block roof.
 - Sinnoh: Iron Island cavern deepened from 42 to 98 blocks for its 23-block roof.
 - Sinnoh: raised a small island for Newmoon Island.

@@ -64,7 +64,7 @@ Each landmass can have two more files next to its matrix, named in its config en
 - `.` nothing
 
 **`<region>.places.json`:**
-- `towns`: `name`, `cells`, `village` (fallback list, default `set:minecraft:villages`), `gym`, `buildings`, `allow`, and optionally `centre` (`[row, column]`, fractional: where the village goes when the town's cells reach further to one side), `onWater` (a floating town).
+- `towns`: `name`, `cells`, `village` (fallback list, default `set:minecraft:villages`), `gym`, `buildings`, `allow`, and optionally `centre` (`[row, column]`, fractional: where the village goes when the town's cells reach further to one side), `onWater` (a floating town), `maxBuildings` (cap on the village's buildings).
 - `routes`: `name`, ordered `path` of cells, `width` (blocks), `surface`.
 - `caves`: `name`, ordered `path`, `width`, `style`.
 - `landmarks`: `name`, `cells`, `structure`, `allow`, and optionally `anchor`, `depth`, `without`, `centre`, `pad`, `offset`, `rotation` (see Landmarks below).

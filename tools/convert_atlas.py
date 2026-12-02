@@ -62,6 +62,9 @@ REPLACED = {
 # Ground Y -> Cobble Regions elevation level 0-9 (upper bounds). Approximate: Terralith adds its own relief.
 LEVEL_Y = [66, 74, 84, 98, 116, 138, 165, 195, 235]
 
+# Towns whose own biome the games make part of the town's character, used instead of the flat stand-in.
+# Pastoria sits in the Great Marsh (playtest 2026-12-01: "should be in the same biome as the surrounding marsh").
+TOWN_BIOME = {'Pastoria': 'minecraft:swamp'}
 FLAT_TOWN_BIOMES = {'minecraft:plains', 'minecraft:meadow', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna',
                     'minecraft:snowy_plains', 'minecraft:taiga', 'terralith:valley_clearing', 'terralith:lush_valley',
                     'terralith:blooming_valley', 'terralith:shrubland', 'terralith:steppe', 'terralith:sakura_valley',
@@ -181,6 +184,14 @@ OUTPOST_BANS = ['minecraft:pillager_outpost', '#ctov:pillager_outpost', 'ctov:pi
 # Building caps set by hand (counting Center, Mart, gym and buildings swapped in), over the default by town kind.
 # Sunyshore: low, so its kit buildings take the place of most of the village's cottages (10 is the floor anyway).
 TOWN_MAX_BUILDINGS = {'Sunyshore': 10}
+# Towns that use BCA's small village (a small battle-pad centre, never the mid village's big manor or academy).
+# New Bark (playtest 2026-12-01): "should not have the huge structure in the middle. It should be the smallest one
+# in that region."
+SMALL_VILLAGE = {'New Bark'}
+# Floating towns' own Pokemon Center instead of the default one (playtest 2026-12-01, Pacifidlog: "use one of the
+# other village centers, a very wooden one"). cobbleregions:pokecenter_wooden places Cobblemon's jungle-village
+# Center by id; nothing is copied.
+FLOATING_TOWN_CENTER = {'Pacifidlog': 'cobbleregions:pokecenter_wooden'}
 
 # Legendary sites moved away from their atlas spot: (region, code) -> (x, y in the region's atlas units, new name). The
 # structure stands on a small island raised there. (Articuno is no longer here: it stands at the end of the Mt. Silver
@@ -221,6 +232,9 @@ LEAGUES = {  # (region, atlas landmark name) -> league structure
 SEA_STRUCTURES = {'cobbleverse:legendary/kyogre': 5, 'cobbleverse:sky_pillar': 4,
                   'cobbleverse:whirl_island': 3, 'cobbleverse:crescent_isle': 3, 'cobbleverse:fullmoon_island': 3,
                   'cobbleverse:flower_paradise': 3, 'cobbleverse:mythical/manaphy': 5}
+# ...and how far (in tiles, centre to centre) they keep from any Surf route tile, so a site never sits on a sea route
+# (playtest 2026-12-01: Kyogre's site was right on Route 128). Applies to every sea structure on every seed.
+SEA_ROUTE_CLEAR = 2
 
 # ------------------------------------------------------------------------------------------------ ruins and landmarks
 # Non-legendary stand-ins from the pack for ruins, caves and other sites (docs/ruins-and-landmarks-proposal.md).
@@ -285,13 +299,20 @@ HABITATS = ['cobblemon:habitats/freshwater_pond', 'cobblemon:habitats/berry_patc
 # flat disc covering the template's whole box (half-diagonal + 2), blending into the ground over 24-32 blocks, and the
 # structure is set on it (`anchor: pad`): its bottom `sink` blocks below the pad's first air block, so its floor layer
 # replaces the pad's top. Without it a structure takes the height at its corner and overhangs or cuts into slopes.
+# The sink is a property of the template, not of a world: the Dynamax tree's template (placed through
+# cobbleregions:dyna_tree, which also turns its built-in snow into cherry leaves) clears its whole 48x50 box with
+# explicit air from its trunk base up, so any sink beyond 1 digs a square pit around it (playtest 2026-12-01).
+# Padded landmarks whose template has a basement or a raised floor: set by the floor at their front door
+# (`anchor: entrance`, found from the installed template by world/StructureReference), not by the template bottom.
+ENTRANCE_ANCHORED = {'cobbleregions:day_care'}
+
 LANDMARK_PADS = {
     'cobbleverse:kanto_league': (111, 120, 1), 'cobbleverse:johto_league': (113, 121, 1), 'cobbleverse:hoenn_league': (115, 111, 1),
     'cobbleverse:sinnoh_league': (71, 71, 1), 'cobbleverse:wind_plant': (67, 35, 2), 'cobbleverse:legendary/zapdos': (31, 29, 1),
     'cobbleverse:legendary/regirock': (35, 37, 2), 'cobbleverse:legendary/regice': (35, 37, 2), 'cobbleverse:legendary/registeel': (35, 37, 2),
     'cobbleverse:legendary/articuno': (20, 22, 2), 'cobbleverse:celebi_shrine': (27, 25, 1), 'cobbleverse:spear_pillar': (35, 86, 1),
     'cobbleverse:snowpoint_temple': (39, 36, 2), 'cobbleverse:split_decision_temple': (48, 35, 2), 'cobbleverse:crown_cemetery': (45, 47, 1),
-    'cobbleverse:dyna_tree': (48, 50, 15), 'cobblemon:ruins/frozen_altar_ruins': (30, 19, 1), 'cobblemon:ruins/old_garden_ruins': (21, 21, 1),
+    'cobbleregions:dyna_tree': (48, 50, 1), 'cobblemon:ruins/frozen_altar_ruins': (30, 19, 1), 'cobblemon:ruins/old_garden_ruins': (21, 21, 1),
     'cobblemon:ruins/toppled_pillars_ruins': (21, 27, 1), 'cobblemon:ruins/deserted_town_center_ruins': (27, 27, 1),
     'cobblemon:ruins/sunscorched_shaded_ruins': (22, 22, 1), 'cobblemon:ruins/ancient_dais_ruins': (21, 21, 1),
     'cobblemon:ruins/fallen_statue_ruins': (19, 13, 11), 'mega_showdown:observatory': (16, 16, 1), 'mega_showdown:wishing_weald': (28, 28, 1),
@@ -371,7 +392,7 @@ RUINS = [
     {'region': 'Sinnoh', 'name': 'Rock Peak Ruins', 'at': ('legendary', 'S13'), 'structure': 'cobbleverse:split_decision_temple'},
     {'region': 'Sinnoh', 'name': 'Iceberg Ruins', 'at': ('legendary', 'S14'), 'structure': 'cobblemon:ruins/frozen_altar_ruins'},
     {'region': 'Sinnoh', 'name': 'Ramanas Park', 'at': ('landmark', 'I'), 'structure': 'cobblemon:ruins/old_garden_ruins',
-     'cluster': (120, ['cobbleverse:dyna_tree'])},
+     'cluster': (120, ['cobbleregions:dyna_tree'])},   # COBBLEVERSE's Dynamax tree without its snow (processor at placement)
     {'region': 'Sinnoh', 'name': 'Newmoon Island', 'at': ('point', 1.6, 0.55), 'mode': ('island',), 'structure': 'cobblemon:ruins/old_garden_ruins'},
     {'region': 'Sinnoh', 'name': 'Eterna dragon statue', 'at': ('town', 'Eterna', (1, 0)), 'structure': 'cobblemon:ruins/fallen_statue_ruins'},
     {'region': 'Sinnoh', 'name': 'Celestic shrine', 'at': ('town', 'Celestic', (0, -1)), 'structure': 'cobblemon:ruins/ancient_dais_ruins'},
@@ -2649,10 +2670,12 @@ class Landmass:
                     village = [v.replace('{S}', 'small') for v in VILLAGE_STYLE.get(t['name'], ['joshie:village_ocean'])]
                     self.town_cells[t['name']] = cells
                     # No gym (Pacifidlog has none in the games); Cobble Regions adds a Pokemon Center and mart if the village has none.
+                    own_center = FLOATING_TOWN_CENTER.get(t['name'])
                     self.towns.append({'name': t['name'], 'kind': t['kind'], 'onWater': True, 'maxBuildings': 0,
-                                       'require': ['pokecenter|nurse_joy', 'pokemart|department_store'],
+                                       'require': (['pokemart|department_store'] if own_center else ['pokecenter|nurse_joy', 'pokemart|department_store']),
                                        'cells': [[r + 1, c + 1] for r, c in cells], 'village': village,
-                                       'gym': [GYMS[t['name']]] if t['name'] in GYMS else None, 'buildings': [], 'allow': [], 'region': region})
+                                       'gym': [GYMS[t['name']]] if t['name'] in GYMS else None,
+                                       'buildings': [[own_center]] if own_center else [], 'allow': [], 'region': region})
                     self.report['notes'].append(f"{region}: {t['name']} is a floating town on {len(cells)} sea tiles ({', '.join(village)}); no land raised.")
                     continue
                 ground_key = t.get('biome') or self.codes[cr][cc]
@@ -2660,6 +2683,7 @@ class Landmass:
                 if gid not in FLAT_TOWN_BIOMES:
                     fam = self.family(ground_key) if ground_key in self.B else 'grass'
                     gid = 'minecraft:snowy_plains' if fam == 'cold' else 'minecraft:desert' if fam == 'dry' else 'minecraft:meadow' if fam == 'floral' else 'minecraft:plains'
+                gid = TOWN_BIOME.get(t['name'], gid)
                 tcode = 't:' + gid.split(':')[1]
                 legend[tcode] = {'biome': gid}
                 lv = min(int(self.elev[r][c]) if self.elev[r][c] != '.' else 1 for r, c in cells)
@@ -2680,6 +2704,8 @@ class Landmass:
                     village.append(THEMED_VILLAGE[t['name']])
                 elif t['kind'] == 'city':
                     village.append('bca:village/default_mid')
+                elif t['name'] in SMALL_VILLAGE:   # short of 10 houses, Cobble Regions adds copies of its own houses
+                    village.append('bca:village/default_small')
                 else:   # BCA's mid village first: its small one rarely has 10 houses
                     village += ['bca:village/default_mid', 'bca:village/default_small']
                 village.append('set:minecraft:villages')
@@ -3041,6 +3067,8 @@ class Landmass:
             w, d, sink = LANDMARK_PADS[sid]
             r = round(math.hypot(w, d) / 2 + 2)
             l.update({'pad': {'radius': r, 'blend': 32 if r > 40 else 24}, 'anchor': 'pad', 'depth': sink, 'centre': True})
+            if sid in ENTRANCE_ANCHORED:
+                l.update({'anchor': 'entrance', 'depth': 0})
             if sid in PAD_Y:
                 l['pad']['y'] = PAD_Y[sid]
             self.ruins.append((l['region'], l['name'], sid, l['cells'][0], f'levelled pad r={r}, blend {l["pad"]["blend"]}, sunk {sink}'))
@@ -3444,30 +3472,42 @@ class Landmass:
         return None
 
     def place_near_town(self, name, tname, hint, sid, region, town_tiles):
-        """Free land tile 2 tiles (else 1, 3, 4) from the town's edge, as far as possible toward hint (dx, dy)."""
+        """Free land tile 2 tiles (else 1, 3, 4) from the town's edge in the hinted direction (dx, dy): in the biome
+        family of the land around the town where possible, then as straight along the hint as possible (playtest
+        2026-12-01: Valley Windworks drifted north-east into another biome instead of standing due east of Floaroma)."""
         cells = self.town_cells[tname]
         cr = sum(r for r, _ in cells) / len(cells)
         cc = sum(c for _, c in cells) / len(cells)
         dist = lambda rr, cc_: min(max(abs(rr - r), abs(cc_ - c)) for r, c in cells)
+        fam_at = lambda rr, cc_: self.family(self.codes[rr][cc_]) if self.codes[rr][cc_] in self.B else None
+        ring = [fam_at(rr, c2) for rr in range(int(cr) - 8, int(cr) + 9) for c2 in range(int(cc) - 8, int(cc) + 9)
+                if 0 <= rr < self.rows and 0 <= c2 < self.cols and dist(rr, c2) == 1 and fam_at(rr, c2) not in (None, 'ocean')]
+        home = Counter(ring).most_common(1)[0][0] if ring else None
+        norm = math.hypot(*hint) or 1
+        along = lambda t: ((t[1] - cc) * hint[0] + (t[0] - cr) * hint[1]) / norm
+        off = lambda t: abs((t[1] - cc) * hint[1] - (t[0] - cr) * hint[0]) / norm
         for want in (2, 1, 3, 4):
             cands = [(rr, c2) for rr in range(int(cr) - 8, int(cr) + 9) for c2 in range(int(cc) - 8, int(cc) + 9)
                      if 0 <= rr < self.rows and 0 <= c2 < self.cols and self.is_land(rr, c2)
                      and (rr, c2) not in town_tiles and self.features[rr][c2] == '.' and dist(rr, c2) == want
                      and (rr, c2) not in getattr(self, 'ext_tiles', set())]
             if cands:
-                best = max(cands, key=lambda t: (t[1] - cc) * hint[0] + (t[0] - cr) * hint[1])
+                ahead = [t for t in cands if along(t) > 0] or cands
+                best = max(ahead, key=lambda t: (fam_at(*t) == home, along(t) - 1.5 * off(t)))
                 self.features[best[0]][best[1]] = 'L'
                 self.landmarks.append({'name': name, 'cells': [[best[0] + 1, best[1] + 1]], 'structure': [sid], 'placement': 'map', 'allow': [], 'region': region})
-                self.story.append((region, sid, tname, f'landmark at tile [{best[0] + 1}, {best[1] + 1}], {want} tile(s) from the town edge'))
+                self.story.append((region, sid, tname, f'landmark at tile [{best[0] + 1}, {best[1] + 1}], {want} tile(s) from the town edge'
+                                   + ('' if fam_at(*best) == home else f', outside the town surroundings ({home})')))
                 return
         self.report['skipped'].append(f"{region}: no free land near {tname} for {name} ({sid}).")
 
     def place_landmark(self, name, x, y, sid, region, town_tiles):
         r, c = self.tile_of(x, y)
         if sid in SEA_STRUCTURES:
-            best = self.open_water(r, c, SEA_STRUCTURES[sid])
+            best = self.open_water(r, c, SEA_STRUCTURES[sid], route_clear=SEA_ROUTE_CLEAR)
             if best:
-                return self.put_landmark(name, best, (r, c), sid, region, 'on open water (a sea structure)')
+                return self.put_landmark(name, best, (r, c), sid, region,
+                                         f'on open water (a sea structure, {self.route_gap(*best)} tiles from the nearest sea route)')
         elif re.search(r'\bisl(and|e)', name.lower()):
             best = self.small_island(r, c, town_tiles) or self.make_islet(r, c, name, region)
             if best:
@@ -3480,11 +3520,20 @@ class Landmass:
         self.features[best[0]][best[1]] = 'L'
         self.landmarks.append({'name': name, 'cells': [[best[0] + 1, best[1] + 1]], 'structure': [sid], 'placement': 'map', 'allow': [], 'region': region})
 
-    def open_water(self, r, c, k):
-        """Nearest ocean tile with k tiles of ocean all around it."""
+    def route_gap(self, r, c, cap=40):
+        """Tiles (Chebyshev) from (r, c) to the nearest Surf route tile ('W'), up to cap."""
+        for d in range(cap + 1):
+            for a in range(r - d, r + d + 1):
+                for b in range(c - d, c + d + 1):
+                    if max(abs(a - r), abs(b - c)) == d and 0 <= a < self.rows and 0 <= b < self.cols and self.features[a][b] == 'W':
+                        return d
+        return cap
+
+    def open_water(self, r, c, k, route_clear=0):
+        """Nearest ocean tile with k tiles of ocean all around it (and at least route_clear tiles from any sea route)."""
         def clear(rr, cc):
             return all(0 <= a < self.rows and 0 <= b < self.cols and self.codes[a][b] == '.'
-                       for a in range(rr - k, rr + k + 1) for b in range(cc - k, cc + k + 1))
+                       for a in range(rr - k, rr + k + 1) for b in range(cc - k, cc + k + 1))                 and (not route_clear or self.route_gap(rr, cc, route_clear) >= route_clear)
         for rad in range(0, 40):
             ring = [(rr, cc) for rr in range(r - rad, r + rad + 1) for cc in range(c - rad, c + rad + 1) if max(abs(rr - r), abs(cc - c)) == rad]
             ring.sort(key=lambda t: math.hypot(t[0] - r, t[1] - c))

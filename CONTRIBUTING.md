@@ -27,7 +27,7 @@ The full index is [docs/README.md](docs/README.md).
 1. **Problems** are reported as GitHub issues with the bug-report template: what's wrong, the coordinates (F3), the seed, and a screenshot.
 2. Once triaged, each problem becomes a **task** in [docs/TASKS.md](docs/TASKS.md), grouped by cause (one task per cause, not per sighting), under a step of the [roadmap](docs/ROADMAP.md).
 3. **Pick a task** marked `todo`, preferring the earliest roadmap step. Mark it `in progress (<your name>)` and say which files you'll touch, so two people never edit the same files at once. A task sized `L` gets split into smaller ones first.
-4. **Fix the cause, for all regions,** not just the spot in the screenshot. Where the task names an audit, add or extend it so the problem can't silently come back (see the testing guide).
+4. **Fix the algorithm, for every seed and every region,** not just the spot in the screenshot or the seed it was seen on. Never hand-edit generated files (`regions/atlas*`, packaged templates) or hard-code values that only suit one world; change the converter or the generator so the fix holds everywhere. Where the task names an audit, add or extend it so the problem can't silently come back (see the testing guide).
 5. **Verify in a fresh test world on at least two random seeds** before calling it done. Never reuse a world whose map has changed.
 6. Open a pull request that says what the cause was, what changed, and what the test world showed. Mark the task `done` in the same PR.
 

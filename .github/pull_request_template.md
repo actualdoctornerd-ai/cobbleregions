@@ -6,6 +6,7 @@
 
 **Checked:**
 - [ ] `./gradlew build` and `validateRegions` (both `regions/atlas` and `regions/atlas-test`) pass
+- [ ] The fix is in the generator or converter (no hand edits to `regions/atlas*` or packaged templates, nothing tuned to one seed)
 - [ ] The task's problem is fixed in fresh worlds on two random seeds (seeds: )
 - [ ] Structure check shows no new grounding flags in the areas touched
 - [ ] No COBBLEVERSE files, data or renders added (see CONTRIBUTING.md, Licensing)
