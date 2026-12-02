@@ -302,6 +302,13 @@ HABITATS = ['cobblemon:habitats/freshwater_pond', 'cobblemon:habitats/berry_patc
 # The sink is a property of the template, not of a world: the Dynamax tree's template (placed through
 # cobbleregions:dyna_tree, which also turns its built-in snow into cherry leaves) clears its whole 48x50 box with
 # explicit air from its trunk base up, so any sink beyond 1 digs a square pit around it (playtest 2026-12-01).
+# Summit sites: landmarks that must crown a big mountain, whatever the seed (playtest 2026-12-01, Spear Pillar: "right
+# next to a town. It should be at one of the highest parts of the mountain"). Each moves (within `search` tiles of
+# its atlas spot) to the tile whose surrounding (2*radius+1)^2 block is highest on average, at least `town_clear`
+# tiles from any town and off route, cave and landmark tiles; that block is then raised to at least elevation `level`
+# so there is always a broad summit, and the site gets a levelled pad of `pad` blocks radius for a large flat top.
+SUMMIT_SITES = {'cobbleverse:spear_pillar': {'search': 10, 'radius': 2, 'level': 9, 'town_clear': 4, 'pad': 64}}
+
 # Padded landmarks whose template has a basement or a raised floor: set by the floor at their front door
 # (`anchor: entrance`, found from the installed template by world/StructureReference), not by the template bottom.
 ENTRANCE_ANCHORED = {'cobbleregions:day_care'}
@@ -3060,6 +3067,7 @@ class Landmass:
         if not hasattr(self, 'ruins'):
             self.ruins = []
         self.indigo_plateau()
+        self.summit_sites()
         for l in self.landmarks:
             sid = l['structure'][0]
             if sid not in LANDMARK_PADS or 'pad' in l or l.get('anchor') in ('buried', 'seabed'):
@@ -3069,9 +3077,56 @@ class Landmass:
             l.update({'pad': {'radius': r, 'blend': 32 if r > 40 else 24}, 'anchor': 'pad', 'depth': sink, 'centre': True})
             if sid in ENTRANCE_ANCHORED:
                 l.update({'anchor': 'entrance', 'depth': 0})
+            if sid in SUMMIT_SITES:
+                r = max(r, SUMMIT_SITES[sid]['pad'])
+                l['pad'] = {'radius': r, 'blend': 32}
             if sid in PAD_Y:
                 l['pad']['y'] = PAD_Y[sid]
             self.ruins.append((l['region'], l['name'], sid, l['cells'][0], f'levelled pad r={r}, blend {l["pad"]["blend"]}, sunk {sink}'))
+
+    def summit_sites(self):
+        """SUMMIT_SITES: move each summit landmark onto the broadest high ground near its atlas spot, clear of towns, and
+        raise that block of tiles so the mountain always has a big top."""
+        towns = [(r, c) for cells in self.town_cells.values() for r, c in cells]
+        for l in self.landmarks:
+            spec = SUMMIT_SITES.get(l['structure'][0])
+            if not spec:
+                continue
+            r0, c0 = l['cells'][0][0] - 1, l['cells'][0][1] - 1
+            k, n = spec['radius'], spec['search']
+            lvl = lambda r, c: int(self.elev[r][c]) if 0 <= r < self.rows and 0 <= c < self.cols and self.elev[r][c] not in ('.', None) and self.is_land(r, c) else 0
+            def free(r, c):
+                if not (0 <= r < self.rows and 0 <= c < self.cols) or not self.is_land(r, c):
+                    return False
+                if (r, c) != (r0, c0) and self.features[r][c] != '.':
+                    return False
+                return all(max(abs(r - tr), abs(c - tc)) >= spec['town_clear'] for tr, tc in towns)
+            cands = []
+            for r in range(r0 - n, r0 + n + 1):
+                for c in range(c0 - n, c0 + n + 1):
+                    if not free(r, c):
+                        continue
+                    block = [lvl(a, b) for a in range(r - k, r + k + 1) for b in range(c - k, c + k + 1)]
+                    cands.append((sum(block) / len(block), -math.hypot(r - r0, c - c0), r, c))
+            if not cands:
+                self.report['warnings'].append(f"{l['region']}: no summit tile for {l['name']} within {n} tiles; left at its atlas spot.")
+                continue
+            mean, _, r, c = max(cands)
+            if (r, c) != (r0, c0):
+                self.features[r0][c0] = '.'
+                self.features[r][c] = 'L'
+                l['cells'] = [[r + 1, c + 1]]
+            raised = 0
+            for a in range(r - k, r + k + 1):
+                for b in range(c - k, c + k + 1):
+                    if 0 <= a < self.rows and 0 <= b < self.cols and self.is_land(a, b) and self.features[a][b] in ('.', 'L', 'R', 'C', 'E') and lvl(a, b) < spec['level']:
+                        self.elev[a][b] = str(spec['level'])
+                        self.elevY[a][b] = max(self.elevY[a][b] or 0, level_mid_y(spec['level']))
+                        raised += 1
+            d = min(max(abs(r - tr), abs(c - tc)) for tr, tc in towns) if towns else 99
+            self.report['notes'].append(f"{l['region']}: {l['name']} on a summit at tile [{r + 1}, {c + 1}] "
+                                        f"(moved {max(abs(r - r0), abs(c - c0))} tiles; mean level {mean:.1f} around it; "
+                                        f"{raised} tiles raised to level {spec['level']}; {d} tiles from the nearest town).")
 
     def indigo_plateau(self):
         """Both leagues at Indigo Plateau as one complex: side by side on one plateau, facing a shared plaza at the end of

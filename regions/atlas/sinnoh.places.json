@@ -7482,8 +7482,8 @@
    "name": "Spear Pillar",
    "cells": [
     [
-     35,
-     33
+     38,
+     32
     ]
    ],
    "structure": [
@@ -7492,7 +7492,7 @@
    "placement": "map",
    "allow": [],
    "pad": {
-    "radius": 48,
+    "radius": 64,
     "blend": 32
    },
    "anchor": "pad",

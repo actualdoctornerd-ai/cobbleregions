@@ -1662,22 +1662,14 @@
    "switchbacks": [
     {
      "at": 7,
-     "rise": 35
-    },
-    {
-     "at": 8,
-     "rise": 28
-    },
-    {
-     "at": 9,
-     "rise": 28
+     "rise": 40
     },
     {
      "at": 10,
-     "rise": 28
+     "rise": 104
     },
     {
-     "at": 11,
+     "at": 13,
      "rise": 24
     },
     {
@@ -6472,8 +6464,8 @@
    "name": "Spear Pillar",
    "cells": [
     [
-     19,
-     19
+     12,
+     16
     ]
    ],
    "structure": [
@@ -6482,7 +6474,7 @@
    "placement": "map",
    "allow": [],
    "pad": {
-    "radius": 48,
+    "radius": 64,
     "blend": 32
    },
    "anchor": "pad",

@@ -477,7 +477,11 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-01 Spear Pillar on Coronet's summit
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** todo
+- **Status:** in progress. `SUMMIT_SITES` in the converter puts Spear Pillar on the highest broad ground near
+  its atlas spot, 4+ tiles from any town, raises the 5x5 tiles around it to the top elevation level, and gives it a
+  64-block levelled top (verified 2026-12-02 on the fixed seed and a random seed: grounded, away from Celestic).
+  Open: on the random seed the flat top sits in a saddle below taller crags, because the top elevation level makes
+  the most jagged terrain. A real summit plateau needs a per-tile erosion override (Java: `WorldMask`/`Landmass`).
 - **Size:** M (after M-01)
 - **Where:** Spear Pillar entry in `tools/convert_atlas.py`, `world/Anchoring`
 - **Problem:** 10.07.14: Spear Pillar generated right next to a town. It must stand on one of Coronet's highest
