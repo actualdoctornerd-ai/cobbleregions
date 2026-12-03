@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.gen.HeightEstimator;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -291,6 +292,8 @@ public final class Places {
         volatile Double rampA, rampB, apronA, apronB;
         /** A cave route's grade-limited floor every ~FLOOR_STEP blocks (lazy, see floorProfile). */
         volatile double[] profile;
+        /** Prototype (C-04): natural chambers open round this cave route's middle stretch (see hall). */
+        boolean natural;
         Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {
             this.name = name; this.style = style; this.halfWidth = halfWidth;
             this.px = poly[0]; this.pz = poly[1]; this.ps = poly[2];
@@ -395,6 +398,8 @@ public final class Places {
         /** An underground lake: the floor drops `pool` blocks and fills with water, except a dry island of radius `island`
          *  round the centre (the structure stands on it) and a ledge along the walls (where the cave routes come in). */
         public double pool, island = 18;
+        /** Prototype (C-04): carved as natural chambers (see cavernHall) instead of one flat room. */
+        boolean natural;
         /** The dry floor's level (cavernFloor), once worked out; NaN before. */
         public double baseFloor() { Double f = floor; return f == null ? Double.NaN : f; }
         volatile Double floor;
@@ -919,8 +924,10 @@ public final class Places {
     public record Column(double flatW, double flatH, double roadEdge, Road road, Town town,
                          double tunnelD, double tunnelFloor, double tunnelS, Tunnel tunnel,
                          Cavern cavern, double cavernFloor, double cavernTop, River river, double waterLevel,
-                         double roadS, double deck, int bridge, double deckEdge) {
-        public static final Column NONE = new Column(0, 0, Double.MAX_VALUE, null, null, Double.MAX_VALUE, 0, 0, null, null, 0, 0, null, Double.NaN, 0, Double.NaN, 0, Double.MAX_VALUE);
+                         double roadS, double deck, int bridge, double deckEdge,
+                         String hallStyle, double hallFloor, double hallTop, double hallOpen) {
+        public static final Column NONE = new Column(0, 0, Double.MAX_VALUE, null, null, Double.MAX_VALUE, 0, 0, null, null, 0, 0, null, Double.NaN, 0, Double.NaN, 0, Double.MAX_VALUE,
+                null, 0, 0, 0);
         /** A bridge deck block at Y {@link #deck()} here (style {@link #bridge()}: 1 wood, 2 stone). */
         public boolean onBridge() { return !Double.isNaN(deck); }
         /** Top water block Y of a river or lake here, or NaN. */
@@ -1008,6 +1015,7 @@ public final class Places {
                     Math.max(6, num(o, "depth", 30)), Math.max(5, num(o, "height", 12)));
             cav.sink = (int) num(o, "sink", 0);
             cav.pool = Math.max(0, num(o, "pool", 0)); cav.island = Math.max(6, num(o, "island", 18));
+            cav.natural = cav.pool <= 0 && naturalCave(name);   // never a lake cavern (Dragon's Den)
             caverns.add(cav);
         }
 
@@ -1070,6 +1078,7 @@ public final class Places {
             t.cave = true;
             t.endA = cavernAt(path.get(0));
             t.endB = cavernAt(path.get(path.size() - 1));
+            t.natural = naturalCave(name) && t.endA == null && t.endB == null;
             tunnels.add(t);
             for (int[] rc : path) owner[rc[0] * lm.cols + rc[1]] = owner[rc[0] * lm.cols + rc[1]] == null ? t : owner[rc[0] * lm.cols + rc[1]];
         }
@@ -1492,6 +1501,8 @@ public final class Places {
                 boolean nearA = t.endA == null && t.ps[s] < reach, nearB = t.endB == null && t.length() - t.ps[s + 1] < reach;
                 if (nearA || nearB) addSegment(new int[]{8, ti, s}, t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], t.halfWidth + MOUND_SIDE);
             }
+            if (t.natural) for (int s = 0; s < t.px.length - 1; s++)   // the natural chambers round its middle stretch
+                addSegment(new int[]{10, ti, s}, t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], t.halfWidth + HALL_REACH);
             if (t.cave) for (int end = 0; end < 2; end++) {   // the level approach in front of each surface mouth
                 if ((end == 0 ? t.endA : t.endB) != null) continue;
                 double[] m = mouthDir(t, end == 0);
@@ -1740,6 +1751,8 @@ public final class Places {
         double boreD = Double.MAX_VALUE, otherD = Double.MAX_VALUE; // distance to a ridge tunnel's line / to the open road
         int bridge = 0;
         Road road = null; Town town = null; Tunnel tunnel = null; Cavern cavern = null; River river = null;
+        Tunnel hall = null; double hallD = Double.MAX_VALUE, hallS = 0;
+        Cavern natCavern = null; double natE = 0;
         for (int[] ref : refs) {
             switch (ref[0]) {
                 case 0 -> {
@@ -1825,6 +1838,12 @@ public final class Places {
                         tunnelFloor = tunnelFloor(t, tunnelS);
                     }
                 }
+                case 10 -> {
+                    Tunnel t = tunnels.get(ref[1]);
+                    int s = ref[2];
+                    double[] p = project(t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], x, z);
+                    if (p[0] < hallD) { hallD = p[0]; hall = t; hallS = t.ps[s] + (t.ps[s + 1] - t.ps[s]) * p[1]; }
+                }
                 case 8 -> {
                     Tunnel t = tunnels.get(ref[1]);
                     int s = ref[2];
@@ -1841,6 +1860,7 @@ public final class Places {
                 case 3 -> {
                     Cavern cv = caverns.get(ref[1]);
                     double e = insideCavern(cv, x, z);
+                    if (e > 0 && cv.natural) { if (e > natE) { natE = e; natCavern = cv; } break; }
                     if (e > 0) {
                         double cf = cavernFloor(cv);
                         // Rock cover: the cavern's one floor level comes from the ground at its centre, so cells reaching under
@@ -2025,9 +2045,20 @@ public final class Places {
             double base = flatW > 0 ? flatH * flatW + naturalNear(x, z) * (1 - flatW) : naturalNear(x, z);
             flatH = base + (apronH - base) * apronW; flatW = Math.max(flatW, apronW);
         }
-        if (flatW <= 0 && tunnel == null && road == null && cavern == null) return Column.NONE;
+        double hallFloor = 0, hallTop = 0, hallOpen = 0;
+        String hallStyle = null;
+        if (hall != null) {
+            double[] hv = hall(hall, hallS, hallD, x, z, flatW > 0.3 ? flatH : Double.NaN);
+            if (hv != null) { hallFloor = hv[0]; hallTop = hv[1]; hallOpen = hv[2]; hallStyle = hall.style; }
+        }
+        if (natCavern != null) {
+            double[] hv = cavernHall(natCavern, natE, x, z, flatW > 0.3 ? flatH : Double.NaN);
+            if (hv != null && (hallStyle == null || hv[2] > hallOpen)) { hallFloor = hv[0]; hallTop = hv[1]; hallOpen = hv[2]; hallStyle = natCavern.style; }
+        }
+        if (flatW <= 0 && tunnel == null && road == null && cavern == null && hallStyle == null) return Column.NONE;
         return new Column(flatW, flatH, roadEdge, road, townW > 0 ? town : null, tunnelD, tunnelFloor, tunnelS, tunnel,
-                cavern, cavernFloor, cavernTop, river, water, roadS, deck, bridge, Double.isNaN(deck) ? Double.MAX_VALUE : Math.min(deckEdge, roadEdge));
+                cavern, cavernFloor, cavernTop, river, water, roadS, deck, bridge, Double.isNaN(deck) ? Double.MAX_VALUE : Math.min(deckEdge, roadEdge),
+                hallStyle, hallFloor, hallTop, hallOpen);
     }
 
     /**
@@ -2932,6 +2963,103 @@ public final class Places {
      * floor has far to fall (a mouth on a summit pad above lower ground), so the grade stays near RAMP_GRADE; at most
      * MAX_RAMP and MAX_RAMP_SHARE of the route. Under the stretched ramp the mouth mound keeps the passage covered.
      */
+    // ------------------------------------------------------------------------- natural chambers (prototype, C-04)
+
+    /** Vanilla's cheese-cave noise for this world (set with the world's RandomState), or null before it exists. */
+    public static volatile NormalNoise cheese;
+    /** How far chambers may open beside a natural cave route's centre line, beyond its half width. */
+    static final double HALL_REACH = 64;
+
+    /** Cave routes that get natural chambers: names containing one of -Dcobbleregions.naturalCaves (comma-separated). */
+    static boolean naturalCave(String name) {
+        String v = System.getProperty("cobbleregions.naturalCaves", "");
+        for (String n : v.split(",")) if (!n.isBlank() && name.contains(n.strip())) return true;
+        return false;
+    }
+
+    static double cheese(double x, double y, double z) {
+        NormalNoise n = cheese;
+        return n == null ? 0 : n.getValue(x, y, z);
+    }
+
+    /** The cheese noise on a layer, sampled every `grid` blocks and blended between: a floor made from it rolls without
+     *  the block-to-block steps the noise's fine octaves give (2-block steps cut most of a cavern off from its passage). */
+    static double smoothCheese(double x, double z, double scale, double layer, double grid) {
+        double gx = Math.floor(x / grid) * grid, gz = Math.floor(z / grid) * grid, fx = (x - gx) / grid, fz = (z - gz) / grid;
+        double a = cheese(gx * scale, layer, gz * scale), b = cheese((gx + grid) * scale, layer, gz * scale);
+        double c = cheese(gx * scale, layer, (gz + grid) * scale), d = cheese((gx + grid) * scale, layer, (gz + grid) * scale);
+        return (a * (1 - fx) + b * fx) * (1 - fz) + (c * (1 - fx) + d * fx) * fz;
+    }
+
+    /**
+     * A natural cave route's chambers at a column `d` blocks from its centre line at arc length s: {floor, roof, open}
+     * or null where none opens. Along the middle stretch (clear of each surface mouth's ramp) the cave swells into
+     * chambers and narrows between them (noise along s), with ragged walls; the floor beside the route rises and falls
+     * a few blocks (the route's own floor is kept), and the roof domes over the middle, always CAVERN_COVER under the
+     * ground. `open` (1 on the centre line, 0 at the wall) lets the carve leave more rock towards the walls and roof.
+     */
+    double[] hall(Tunnel t, double s, double d, double x, double z, double shapedTop) {
+        if (estimator == null || cheese == null) return null;
+        double L = t.length();
+        double s0 = t.endA == null ? rampLength(t, true) + 24 : 0, s1 = t.endB == null ? L - rampLength(t, false) - 24 : L;
+        if (s1 - s0 < 60) return null;
+        double fade = smoothstep(s0, s0 + 40, s) * (1 - smoothstep(s1 - 40, s1, s));
+        if (fade <= 0) return null;
+        double seed = t.name.hashCode() % 1000;
+        double swell = Math.max(0, Math.min(1, 0.5 + 0.9 * cheese(s * 2, 9000, seed * 7)));
+        double reach = t.halfWidth + fade * (8 + 40 * swell + 10 * cheese(x * 2, 11000, z * 2));
+        if (d >= reach) return null;
+        double tf = Math.floor(tunnelFloor(t, s));
+        double side = smoothstep(t.halfWidth, t.halfWidth + 12, d);
+        double floor = Math.round(tf + fade * side * 6 * smoothCheese(x, z, 0.5, 7000, 8));
+        double r = d / reach;
+        double roof = tf + 12 + fade * (reach - t.halfWidth) * 0.7 * Math.sqrt(Math.max(0, 1 - r * r)) + 5 * cheese(x, 13000, z);
+        roof = Math.min(roof, naturalNear(x, z) - CAVERN_COVER);
+        if (!Double.isNaN(shapedTop)) roof = Math.min(roof, shapedTop - CAVERN_COVER);
+        if (roof < floor + 5) return null;
+        return new double[]{floor, roof, 1 - r};
+    }
+
+    /**
+     * A natural cavern's chambers at a column `e` blocks inside its tiles: {floor, roof, open} or null. The walls wander
+     * inward from the tile edges (so no square outline shows) and rock masses split it into chambers, the floor rolls
+     * ~10 blocks either way round the cavern's level (level where a passage comes in and under its structure), and
+     * the roof rises from ~16 at the walls to ~35-80 over the middle, always CAVERN_COVER under the ground.
+     */
+    double[] cavernHall(Cavern cv, double e, double x, double z, double shapedTop) {
+        if (estimator == null || cheese == null) return null;
+        double cf = Math.floor(cavernFloor(cv));
+        double keep = 1;   // distance-based: level ground where a passage ends and under the structure
+        for (Tunnel t : tunnels) {
+            if (t.endA == cv) keep = Math.min(keep, smoothstep(16, 48, Math.hypot(x - t.px[0], z - t.pz[0])));
+            if (t.endB == cv) { int n = t.px.length - 1; keep = Math.min(keep, smoothstep(16, 48, Math.hypot(x - t.px[n], z - t.pz[n]))); }
+        }
+        if (!cv.structure.isEmpty()) keep = Math.min(keep, smoothstep(24, 56, Math.hypot(x - cv.cx, z - cv.cz)));
+        // walls wander far in from the tile edges, and big rock masses stand inside, splitting it into chambers (none
+        // where a passage comes in or round the structure)
+        double ew = e - 18 + 34 * cheese(x * 0.9, 21000, z * 0.9);
+        ew = Math.min(ew, (0.42 - cheese(x * 0.6, 27000, z * 0.6)) * 120 + (1 - keep) * 200);
+        if (ew <= 0) return null;
+        double floor = Math.round(cf + keep * 30 * smoothCheese(x, z, 0.6, 23000, 16));
+        double open = smoothstep(0, 32, ew);
+        double head = Math.max(16, cv.height) + open * (20 + 45 * Math.max(0, Math.min(1, 0.5 + cheese(x * 0.6, 25000, z * 0.6))));
+        double roof = Math.min(floor + head, naturalNear(x, z) - CAVERN_COVER);
+        if (!Double.isNaN(shapedTop)) roof = Math.min(roof, shapedTop - CAVERN_COVER);
+        if (roof < floor + 5) return null;
+        return new double[]{floor, roof, open};
+    }
+
+    /** Whether the block at height y of a chamber column is open: vanilla's cheese noise against a threshold that opens
+     *  the floor's walking band (save the odd pillar) and closes towards the walls and the roof. */
+    public static boolean hallOpen(Column c, int x, int y, int z) {
+        double f = c.hallFloor(), top = c.hallTop();
+        if (y < f || y >= top) return false;
+        double n = cheese(x, y * 0.6667, z);
+        double t = (y - f) / (top - f);
+        if (y < f + 4 && c.hallOpen() > 0.1) return n < 0.9;
+        return n < 0.2 + 0.8 * c.hallOpen() - 1.1 * t * t;
+    }
+
     double rampLength(Tunnel t, boolean atA) {
         Double v = atA ? t.rampA : t.rampB;
         if (v != null) return v;

@@ -263,6 +263,19 @@ These two causes are behind many sightings in later steps. Finish them first.
   bridges/cave floor", with "some forks in the route going through the cave"; special ones get block replacement; not
   lake caverns like Dragon's Den. Proposal (not yet approved): carve them with vanilla's cave noise (the cheese caves)
   from `RandomStateMixin`, prototyped on Mt. Moon with renders first.
+  Prototype (2026-12-03, dev switch `-Dcobbleregions.naturalCaves=<names>`, off by default): Mt. Moon is a cave route
+  with no cavern, so chambers open round the route's middle stretch (`Places.hall`, carved in `ShapeFunctions.Carve`
+  with vanilla's `cave_cheese` noise, kept dry in `RoadAquiferMixin`, floors and lanterns in `SurfacePaintMixin`). On
+  the fixed seed: one chamber about 250 by 100 blocks, 15-24 high (the roof keeps CAVERN_COVER under shallow ground);
+  the route's floor is unchanged and about 76% of the chamber floor is walkable from it. Not yet: forks, bridges,
+  structures, block replacement. Seen in passing: the route already opens to the sky at x -388, where a narrow valley
+  crosses it (also without the prototype).
+  Tile caverns (2026-12-03, same switch, e.g. `Mt. Silver`; never a lake cavern): `Places.cavernHall` replaces the flat
+  room. On the fixed seed Mt. Silver becomes chambers up to ~270 blocks across and 60-80 high, split by rock masses,
+  walls wandering in from the tile edges, floor rolling about Y -25..0 (smoothed on a 16-block grid: the raw noise
+  left 2-block steps that cut most of it off), level where the passage comes in and under its structure; nearly all of
+  its floor is walkable from the entrance passage. A vanilla ancient city overlaps the cavern where the passage
+  enters (also without the prototype); the way in stays open.
 - **Size:** L (split before starting: natural shape, the route through it, lanterns and structures, block replacement)
 - **Where:** caverns in `world/Places`, `gen/ShapeFunctions`
 - **Problem:** caverns are one huge, flat, regular room: 09.12.42 (east of Pewter), 09.29.20 (Seafoam Islands).

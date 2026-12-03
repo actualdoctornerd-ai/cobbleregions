@@ -49,6 +49,21 @@ public abstract class SurfacePaintMixin {
             else if (c.road() != null && c.roadEdge() <= 2.5) paintRoad(chunk, m, c, x, z, lx, lz, h, sea);
             if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel())) finishTunnel(chunk, m, c, x, z, h);
             if (c.cavern() != null) finishCavern(chunk, m, c, x, z, h);
+            if (c.hallStyle() != null && (c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel()))) finishHall(chunk, m, c, x, z, h);
+        }
+    }
+
+    /** A natural chamber's floor (prototype, C-04): the cave's own stone on the first floor block, and the odd lantern. */
+    private static void finishHall(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, long h) {
+        int f = (int) Math.floor(c.hallFloor());
+        for (int y = f; y < f + 4; y++) {
+            m.set(x, y, z);
+            if (!chunk.getBlockState(m).isAir()) continue;
+            m.set(x, y - 1, z);
+            if (!chunk.getBlockState(m).isSolid()) return;   // over a natural cave below: leave it
+            chunk.setBlockState(m, Palettes.tunnel(c.hallStyle()).core(h), false);
+            if (Long.remainderUnsigned(h >>> 40, 110) == 0) { m.set(x, y, z); chunk.setBlockState(m, Blocks.LANTERN.defaultBlockState(), false); }
+            return;
         }
     }
 

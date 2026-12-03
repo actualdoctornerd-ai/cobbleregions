@@ -25,6 +25,8 @@ public abstract class RoadAquiferMixin {
         CobbleRegionsState s = CobbleRegionsState.get();
         if (s == null || s.places.isEmpty()) return;
         Places.Column c = s.column(ctx.blockX(), ctx.blockZ());
+        // a natural chamber round a cave route stays dry (no aquifer water or lava pooled in it)
+        if (c.hallStyle() != null && ctx.blockY() >= c.hallFloor() && ctx.blockY() < c.hallTop()) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
         // Any ground CobbleRegions shapes: a route's cut, and a town's, city's or landmark pad's levelled ground and blend ring
         // (a city ring cut into a hill south of Saffron opened the hill's aquifer at y 95, which poured down a tower).
         boolean shaped = c.road() != null && c.roadEdge() <= Places.MAX_MARGIN + 1 || c.town() != null || c.flatW() >= 0.3;

@@ -63,6 +63,8 @@ public final class ShapeFunctions {
             int yy = ctx.blockY();
             if (c.cavern() != null && yy >= Math.floor(c.cavernFloor()) && yy < c.cavernTop()
                     && !(c.road() != null && c.roadEdge() <= 4 && yy >= c.flatH() - 8)) return -1; // a cavern never opens under a road
+            if (c.hallStyle() != null && !(c.road() != null && c.roadEdge() <= 4 && yy >= c.flatH() - 8)
+                    && Places.hallOpen(c, ctx.blockX(), yy, ctx.blockZ())) return -1;   // a natural chamber round a cave route
             if (c.tunnel() == null) return OUTSIDE;
             double hw = CobbleRegionsState.tunnelHalfWidth(c.tunnel());
             if (c.tunnelD() >= hw) return OUTSIDE;

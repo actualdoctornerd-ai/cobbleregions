@@ -36,6 +36,8 @@ public abstract class RandomStateMixin {
         // Only the world's real RandomState decides town levels and road grades; other mods sometimes build
         // throwaway RandomStates with other seeds, which would describe different terrain.
         if (seed == s.mask.seed) {
+            // vanilla's cheese-cave noise, for the natural chambers round cave routes (prototype)
+            dev.cobbleregions.world.Places.cheese = ((RandomState) (Object) this).getOrCreateNoise(net.minecraft.world.level.levelgen.Noises.CAVE_CHEESE);
             var estimator = new HeightEstimator(r.finalDensity(), settings.seaLevel(), minY, minY + settings.noiseSettings().height());
             for (var p : s.places) p.setEstimator(estimator);
             s.applyPendingMasks();
