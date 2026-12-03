@@ -307,7 +307,13 @@ HABITATS = ['cobblemon:habitats/freshwater_pond', 'cobblemon:habitats/berry_patc
 # its atlas spot) to the tile whose surrounding (2*radius+1)^2 block is highest on average, at least `town_clear`
 # tiles from any town and off route, cave and landmark tiles; that block is then raised to at least elevation `level`
 # so there is always a broad summit, and the site gets a levelled pad of `pad` blocks radius for a large flat top.
-SUMMIT_SITES = {'cobbleverse:spear_pillar': {'search': 10, 'radius': 2, 'level': 9, 'town_clear': 4, 'pad': 64}}
+# `cave` adds a cave route from the summit down through the mountain: it leaves from a free tile beside the site on
+# the given side (N/S/E/W), keeps heading that way (stepping aside onto the lowest free tile), and comes out at the
+# first tile that is next to a town or route, or at or below elevation `exit_level`, at most `max_len` tiles long (playtest 2026-12-01: "There should be a cave
+# route that leads to this specific legendary location"; the maintainer: "coming in from the south").
+SUMMIT_SITES = {'cobbleverse:spear_pillar': {'search': 10, 'radius': 2, 'level': 9, 'town_clear': 4, 'pad': 64,
+                                             'cave': {'name': 'Mt. Coronet / Spear Pillar path', 'side': 'S',
+                                                      'exit_level': 6, 'max_len': 16}}}
 
 # Padded landmarks whose template has a basement or a raised floor: set by the floor at their front door
 # (`anchor: entrance`, found from the installed template by world/StructureReference), not by the template bottom.
@@ -3079,6 +3085,10 @@ class Landmass:
                 l.update({'anchor': 'entrance', 'depth': 0})
             if sid in SUMMIT_SITES:
                 r = max(r, SUMMIT_SITES[sid]['pad'])
+                # its summit cave route's top entrance (a tile centre) lies on the flat top, so the route opens onto it
+                top = l.pop('summit_cave_top', None)
+                if top:
+                    r = max(r, round(math.hypot(top[0], top[1]) * TILE + 12))
                 l['pad'] = {'radius': r, 'blend': 32}
             if sid in PAD_Y:
                 l['pad']['y'] = PAD_Y[sid]
@@ -3123,10 +3133,53 @@ class Landmass:
                         self.elev[a][b] = str(spec['level'])
                         self.elevY[a][b] = max(self.elevY[a][b] or 0, level_mid_y(spec['level']))
                         raised += 1
+            if spec.get('cave'):
+                self.summit_cave(l, r, c, spec['cave'], towns)
             d = min(max(abs(r - tr), abs(c - tc)) for tr, tc in towns) if towns else 99
             self.report['notes'].append(f"{l['region']}: {l['name']} on a summit at tile [{r + 1}, {c + 1}] "
                                         f"(moved {max(abs(r - r0), abs(c - c0))} tiles; mean level {mean:.1f} around it; "
                                         f"{raised} tiles raised to level {spec['level']}; {d} tiles from the nearest town).")
+
+    def summit_cave(self, l, r, c, cv, towns):
+        """A cave route from beside a summit site down through its mountain (SUMMIT_SITES 'cave')."""
+        dr, dc = {'N': (-1, 0), 'S': (1, 0), 'E': (0, 1), 'W': (0, -1)}[cv['side']]
+        lvl = lambda a, b: int(self.elev[a][b]) if self.elev[a][b] not in ('.', None) else 0
+        ok = lambda a, b: (0 <= a < self.rows and 0 <= b < self.cols and self.is_land(a, b) and self.features[a][b] == '.'
+                           and (a, b) not in towns)
+        starts = [(r + dr + (dc and o), c + dc + (dr and o)) for o in (0, -1, 1)]   # right beside the site, so its pad can reach the mouth
+        starts = [t for t in starts if ok(*t)]
+        if not starts:
+            self.report['warnings'].append(f"{l['region']}: no room for {cv['name']} beside {l['name']}.")
+            return
+        path = [starts[0]]
+        tset = set(towns)
+        def at_exit(a, b):   # next to a town or a route (people arrive there), or down on low ground
+            near = [(a + i, b + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if (i or j) and 0 <= a + i < self.rows and 0 <= b + j < self.cols]
+            return lvl(a, b) <= cv['exit_level'] or any(t in tset or self.features[t[0]][t[1]] == 'R' for t in near)
+        while len(path) < cv['max_len'] and not (len(path) > 1 and at_exit(*path[-1])):
+            a, b = path[-1]
+            steps = [(a + dr + (dc and o), b + dc + (dr and o)) for o in (0, -1, 1)]   # ahead, then ahead-left/right
+            steps = [t for t in steps if ok(*t) and t not in path]
+            if not steps:
+                break
+            path.append(min(steps, key=lambda t: (lvl(*t), steps.index(t))))
+        if len(path) < 2 or not at_exit(*path[-1]):
+            self.report['warnings'].append(f"{l['region']}: {cv['name']} found no low exit within {cv['max_len']} tiles "
+                                           f"(stopped at level {lvl(*path[-1])}); not added.")
+            return
+        for i, (a, b) in enumerate(path):
+            self.features[a][b] = 'E' if i in (0, len(path) - 1) else 'C'
+        # Both ends are surface mouths: a cave route ending on a cavern tile would lead down into that cavern instead
+        # (Mt. Coronet's cavern and the Grand Underground cover most of the range), so its end tiles leave any cavern.
+        ends = {(path[0][0] + 1, path[0][1] + 1), (path[-1][0] + 1, path[-1][1] + 1)}
+        l['summit_cave_top'] = (path[0][0] - r, path[0][1] - c)   # tiles from the site (read by level_landmarks)
+        for cvn in getattr(self, 'caverns', []):
+            if cvn.get('region', l['region']) == l['region']:
+                cvn['cells'] = [x for x in cvn['cells'] if tuple(x) not in ends]
+        self.caves.append({'name': cv['name'], 'entrances': [[path[0][0] + 1, path[0][1] + 1], [path[-1][0] + 1, path[-1][1] + 1]],
+                           'path': [[a + 1, b + 1] for a, b in path], 'width': 9, 'style': 'stone', 'region': l['region']})
+        self.report['notes'].append(f"{l['region']}: {cv['name']}: a {len(path)}-tile cave route from beside {l['name']} "
+                                    f"to tile [{path[-1][0] + 1}, {path[-1][1] + 1}] (level {lvl(*path[-1])}).")
 
     def indigo_plateau(self):
         """Both leagues at Indigo Plateau as one complex: side by side on one plateau, facing a shared plaza at the end of

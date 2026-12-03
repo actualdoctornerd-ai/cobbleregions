@@ -2739,11 +2739,14 @@ public final class Places {
         return out;
     }
 
-    /** Tunnel floor: the natural ground at each entrance, sloping evenly between them. */
+    /**
+     * Tunnel floor: at each entrance the ground there (a landmark's levelled pad if the entrance is on one, so a cave route
+     * up a mountain opens onto the site on its summit; otherwise the natural ground), sloping evenly between them.
+     */
     double tunnelFloor(Tunnel t, double s) {
         Double a = t.floorA, b = t.floorB;
-        if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : (double) Math.max(seaLevel() + 1, estimate(t.ax, t.az)); t.floorA = a; }
-        if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : (double) Math.max(seaLevel() + 1, estimate(t.bx, t.bz)); t.floorB = b; }
+        if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : mouthFloor(t.ax, t.az); t.floorA = a; }
+        if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : mouthFloor(t.bx, t.bz); t.floorB = b; }
         double f = t.length() <= 0 ? 0 : Math.max(0, Math.min(1, s / t.length()));
         double base = a + (b - a) * f;
         // A cave route doesn't run dead level: gentle rises and dips (about +-7 blocks over a few hundred
@@ -2757,6 +2760,13 @@ public final class Places {
         double ground = tunnelGround(t, s);
         double ramp = smoothstep(0, t.cave ? TUNNEL_RAMP : 40, Math.min(t.endA != null ? 1e9 : s, t.endB != null ? 1e9 : t.length() - s));
         return base * (1 - ramp) + Math.min(base, ground - TUNNEL_COVER) * ramp;
+    }
+
+    /** Floor height of a cave route's surface mouth at (x, z): a landmark pad's height there, else the natural ground. */
+    private double mouthFloor(double x, double z) {
+        for (LandPad lp : landPads) for (double[] c : lp.circles)
+            if (Math.hypot(x - c[0], z - c[1]) <= c[2]) return landPadHeight(lp);
+        return Math.max(seaLevel() + 1, estimate(x, z));
     }
 
     /** Rock over a cave route's floor under open land: the arch (TUNNEL_ARCH) plus 7. */

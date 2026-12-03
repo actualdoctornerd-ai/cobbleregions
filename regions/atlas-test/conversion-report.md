@@ -104,8 +104,8 @@ World spawn: Pallet Town, x=-400, z=400.
 
 - Johto: `cobbleverse:rocket_radio_tower` → Goldenrod, on its city plot (or beside the city if too big)
 - Kanto: `cobbleverse:team_rocket_tower` → Saffron, on its city plot (or beside the city if too big)
-- Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
 - Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
+- Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
 - Sinnoh: `cobbleverse:wind_plant` → Floaroma, landmark at tile [19, 11], 2 tile(s) from the town edge
 
 Random copies of these are banned (structures.legendaryPatterns). The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.
@@ -502,37 +502,37 @@ Patches 138 → 77, median 2.0 → 4 tiles, largest 29 → 27, under the minimum
 | `minecraft:grove` | 8 | 4 | 9 | 4 |  |
 | `minecraft:old_growth_birch_forest` | 8 | 2 | 13 | 1 |  |
 | `minecraft:cherry_grove` | 8 | 3 | 12 | 1 |  |
+| `terralith:lavender_forest` | 7 | 3 | 9 | 2 |  |
 | `minecraft:windswept_hills` | 7 | 2 | 7 | 2 |  |
 | `terralith:blooming_valley` | 7 | 2 | 9 | 1 |  |
-| `terralith:lavender_forest` | 7 | 3 | 9 | 2 |  |
 | `terralith:alpine_grove` | 6 | 1 | 12 | 1 |  |
 | `minecraft:pale_garden` | 5 | 1 | 10 | 2 |  |
-| `minecraft:ice_spikes` | 4 | 1 | 4 | 1 |  |
-| `terralith:cold_shrubland` | 4 | 2 | 9 | 1 |  |
+| `minecraft:mushroom_fields` | 4 | 1 | 9 | 2 |  |
 | `minecraft:stony_peaks` | 4 | 4 | 9 | 2 |  |
+| `terralith:cold_shrubland` | 4 | 2 | 9 | 1 |  |
 | `terralith:yosemite_cliffs` | 4 | 1 | 11 | 1 |  |
 | `minecraft:dark_forest` | 4 | 4 | 16 | 2 |  |
-| `minecraft:mushroom_fields` | 4 | 1 | 9 | 2 |  |
+| `minecraft:ice_spikes` | 4 | 1 | 4 | 1 |  |
 | `minecraft:snowy_slopes` | 3 | 2 | 4 | 2 |  |
-| `minecraft:old_growth_spruce_taiga` | 3 | 2 | 3 | 1 |  |
 | `terralith:volcanic_peaks` | 3 | 3 | 3 | 3 |  |
-| `terralith:lush_valley` | 3 | 3 | 6 | 1 |  |
 | `minecraft:windswept_forest` | 3 | 1 | 3 | 1 |  |
-| `minecraft:taiga` | 2 | 1 | 2 | 1 |  |
-| `minecraft:snowy_taiga` | 2 | 2 | 2 | 1 |  |
+| `terralith:lush_valley` | 3 | 3 | 6 | 1 |  |
+| `minecraft:old_growth_spruce_taiga` | 3 | 2 | 3 | 1 |  |
+| `terralith:brushland` | 2 | 1 | 2 | 1 |  |
+| `terralith:bryce_canyon` | 2 | 1 | 2 | 1 |  |
+| `minecraft:swamp` | 2 | 2 | 2 | 1 |  |
+| `terralith:sakura_valley` | 2 | 1 | 2 | 1 |  |
 | `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
 | `terralith:blooming_plateau` | 2 | 1 | 2 | 1 |  |
 | `terralith:orchid_swamp` | 2 | 1 | 2 | 1 |  |
+| `minecraft:savanna` | 2 | 1 | 2 | 1 |  |
+| `minecraft:taiga` | 2 | 1 | 2 | 1 |  |
+| `minecraft:snowy_taiga` | 2 | 2 | 2 | 1 |  |
 | `terralith:lavender_valley` | 2 | 1 | 2 | 1 |  |
 | `terralith:white_cliffs` | 2 | 1 | 2 | 1 |  |
-| `terralith:sakura_valley` | 2 | 1 | 2 | 1 |  |
-| `minecraft:savanna` | 2 | 1 | 2 | 1 |  |
-| `terralith:brushland` | 2 | 1 | 2 | 1 |  |
-| `minecraft:swamp` | 2 | 2 | 2 | 1 |  |
-| `terralith:bryce_canyon` | 2 | 1 | 2 | 1 |  |
-| `terralith:alpine_highlands` | 1 | 1 | 1 | 1 |  |
 | `minecraft:desert` | 1 | 1 | 3 | 1 |  |
 | `terralith:birch_taiga` | 1 | 1 | 1 | 1 |  |
+| `terralith:alpine_highlands` | 1 | 1 | 1 | 1 |  |
 
 ### Hoenn
 
@@ -543,30 +543,30 @@ Patches 47 → 40, median 2 → 1.0 tiles, largest 6 → 9, under the minimum pa
 | `minecraft:forest` | 18 | 8 | 10 | 5 |  |
 | `minecraft:jungle` | 10 | 5 | 4 | 1 | shrank by more than half |
 | `terralith:forested_highlands` | 8 | 4 | 8 | 5 |  |
-| `terralith:ashen_savanna` | 6 | 2 | 6 | 2 |  |
-| `minecraft:dark_forest` | 6 | 1 | 9 | 1 |  |
 | `terralith:cloud_forest` | 6 | 2 | 9 | 2 |  |
-| `minecraft:savanna_plateau` | 5 | 1 | 7 | 1 |  |
+| `minecraft:dark_forest` | 6 | 1 | 9 | 1 |  |
+| `terralith:ashen_savanna` | 6 | 2 | 6 | 2 |  |
 | `terralith:volcanic_peaks` | 5 | 2 | 5 | 2 |  |
+| `minecraft:savanna_plateau` | 5 | 1 | 7 | 1 |  |
 | `minecraft:savanna` | 4 | 1 | 8 | 2 |  |
 | `terralith:hot_shrubland` | 3 | 1 | 3 | 1 |  |
-| `minecraft:birch_forest` | 3 | 2 | 2 | 1 |  |
 | `terralith:amethyst_rainforest` | 3 | 2 | 6 | 1 |  |
-| `minecraft:desert` | 2 | 1 | 2 | 1 |  |
+| `minecraft:birch_forest` | 3 | 2 | 2 | 1 |  |
 | `terralith:lush_desert` | 2 | 1 | 2 | 1 |  |
 | `terralith:shrubland` | 2 | 2 | 2 | 2 |  |
+| `minecraft:desert` | 2 | 1 | 2 | 1 |  |
+| `minecraft:sparse_jungle` | 1 | 1 | 1 | 1 |  |
+| `minecraft:flower_forest` | 1 | 1 | 1 | 1 |  |
 | `terralith:desert_canyon` | 1 | 1 | 1 | 1 |  |
-| `terralith:orchid_swamp` | 1 | 1 | 1 | 1 |  |
+| `terralith:mirage_isles` | 1 | 1 | 1 | 1 |  |
 | `terralith:volcanic_crater` | 1 | 1 | 1 | 1 |  |
 | `minecraft:windswept_hills` | 1 | 1 | 1 | 1 |  |
-| `terralith:rocky_mountains` | 1 | 1 | 1 | 1 |  |
-| `terralith:savanna_slopes` | 1 | 1 | 1 | 1 |  |
-| `minecraft:sparse_jungle` | 1 | 1 | 1 | 1 |  |
-| `minecraft:plains` | 1 | 1 | 1 | 1 |  |
-| `terralith:mirage_isles` | 1 | 1 | 1 | 1 |  |
 | `terralith:blooming_valley` | 1 | 1 | 1 | 1 |  |
-| `minecraft:flower_forest` | 1 | 1 | 1 | 1 |  |
+| `terralith:savanna_slopes` | 1 | 1 | 1 | 1 |  |
 | `minecraft:windswept_savanna` | 1 | 1 | 1 | 1 |  |
+| `minecraft:plains` | 1 | 1 | 1 | 1 |  |
+| `terralith:orchid_swamp` | 1 | 1 | 1 | 1 |  |
+| `terralith:rocky_mountains` | 1 | 1 | 1 | 1 |  |
 
 ### Sinnoh
 
@@ -575,14 +575,14 @@ Patches 121 → 63, median 2 → 5 tiles, largest 19 → 31, under the minimum p
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
 | `minecraft:forest` | 42 | 9 | 29 | 4 |  |
-| `minecraft:taiga` | 25 | 7 | 19 | 2 |  |
 | `minecraft:swamp` | 25 | 3 | 32 | 2 |  |
+| `minecraft:taiga` | 25 | 7 | 19 | 2 |  |
 | `terralith:valley_clearing` | 22 | 5 | 12 | 1 |  |
 | `minecraft:birch_forest` | 22 | 6 | 15 | 1 |  |
 | `minecraft:old_growth_birch_forest` | 19 | 5 | 10 | 2 |  |
 | `terralith:rocky_mountains` | 16 | 6 | 9 | 2 |  |
-| `terralith:steppe` | 15 | 4 | 15 | 1 |  |
 | `minecraft:old_growth_pine_taiga` | 15 | 5 | 19 | 2 |  |
+| `terralith:steppe` | 15 | 4 | 15 | 1 |  |
 | `terralith:forested_highlands` | 14 | 7 | 9 | 1 |  |
 | `terralith:birch_taiga` | 12 | 5 | 9 | 3 |  |
 | `minecraft:plains` | 11 | 3 | 10 | 1 |  |
@@ -590,38 +590,38 @@ Patches 121 → 63, median 2 → 5 tiles, largest 19 → 31, under the minimum p
 | `minecraft:meadow` | 9 | 1 | 11 | 1 |  |
 | `minecraft:snowy_plains` | 9 | 3 | 9 | 1 |  |
 | `minecraft:snowy_slopes` | 8 | 5 | 0 | 0 | GONE |
-| `terralith:cold_shrubland` | 7 | 3 | 9 | 3 |  |
 | `terralith:shrubland` | 7 | 1 | 12 | 1 |  |
+| `terralith:cold_shrubland` | 7 | 3 | 9 | 3 |  |
 | `minecraft:snowy_taiga` | 6 | 3 | 2 | 1 | shrank by more than half |
 | `terralith:wintry_lowlands` | 5 | 1 | 6 | 1 |  |
 | `minecraft:windswept_gravelly_hills` | 5 | 2 | 9 | 2 |  |
 | `terralith:snowy_badlands` | 5 | 1 | 9 | 2 |  |
-| `terralith:glacial_chasm` | 4 | 1 | 9 | 1 |  |
-| `terralith:siberian_taiga` | 4 | 1 | 9 | 2 |  |
-| `minecraft:dark_forest` | 4 | 1 | 9 | 1 |  |
-| `minecraft:jagged_peaks` | 4 | 2 | 9 | 1 |  |
 | `minecraft:frozen_peaks` | 4 | 1 | 8 | 2 |  |
+| `terralith:glacial_chasm` | 4 | 1 | 9 | 1 |  |
 | `terralith:snowy_cherry_grove` | 4 | 1 | 9 | 1 |  |
+| `minecraft:jagged_peaks` | 4 | 2 | 9 | 1 |  |
+| `minecraft:dark_forest` | 4 | 1 | 9 | 1 |  |
+| `terralith:siberian_taiga` | 4 | 1 | 9 | 2 |  |
 | `minecraft:sparse_jungle` | 3 | 2 | 3 | 1 |  |
-| `minecraft:pale_garden` | 3 | 1 | 3 | 1 |  |
-| `terralith:red_oasis` | 3 | 1 | 5 | 1 |  |
 | `terralith:moonlight_valley` | 3 | 1 | 3 | 1 |  |
 | `minecraft:stony_peaks` | 3 | 2 | 3 | 1 |  |
-| `terralith:temperate_highlands` | 3 | 2 | 3 | 1 |  |
 | `terralith:wintry_forest` | 3 | 2 | 4 | 1 |  |
 | `terralith:orchid_swamp` | 3 | 1 | 5 | 1 |  |
 | `terralith:shield` | 3 | 2 | 3 | 1 |  |
-| `terralith:ashen_savanna` | 2 | 1 | 2 | 1 |  |
-| `terralith:volcanic_peaks` | 2 | 1 | 2 | 1 |  |
+| `terralith:temperate_highlands` | 3 | 2 | 3 | 1 |  |
+| `terralith:red_oasis` | 3 | 1 | 5 | 1 |  |
+| `minecraft:pale_garden` | 3 | 1 | 3 | 1 |  |
+| `terralith:ice_marsh` | 2 | 1 | 2 | 1 |  |
 | `terralith:siberian_grove` | 2 | 1 | 2 | 1 |  |
 | `terralith:snowy_shield` | 2 | 1 | 2 | 1 |  |
-| `terralith:ice_marsh` | 2 | 1 | 2 | 1 |  |
-| `minecraft:ice_spikes` | 1 | 1 | 1 | 1 |  |
+| `terralith:volcanic_peaks` | 2 | 1 | 2 | 1 |  |
+| `terralith:ashen_savanna` | 2 | 1 | 2 | 1 |  |
+| `minecraft:jungle` | 1 | 1 | 1 | 1 |  |
+| `minecraft:flower_forest` | 1 | 1 | 1 | 1 |  |
 | `terralith:blooming_valley` | 1 | 1 | 7 | 1 |  |
 | `terralith:lush_valley` | 1 | 1 | 6 | 1 |  |
-| `minecraft:flower_forest` | 1 | 1 | 1 | 1 |  |
+| `minecraft:ice_spikes` | 1 | 1 | 1 | 1 |  |
 | `minecraft:sunflower_plains` | 1 | 1 | 1 | 1 |  |
-| `minecraft:jungle` | 1 | 1 | 1 | 1 |  |
 
 ### Unova
 
@@ -640,26 +640,26 @@ Patches 108 → 55, median 3.5 → 9 tiles, largest 42 → 57, under the minimum
 | `minecraft:plains` | 29 | 4 | 15 | 2 |  |
 | `terralith:forested_highlands` | 27 | 3 | 32 | 2 |  |
 | `terralith:shrubland` | 14 | 3 | 16 | 1 |  |
-| `terralith:rocky_mountains` | 11 | 2 | 16 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 11 | 3 | 10 | 1 |  |
+| `terralith:rocky_mountains` | 11 | 2 | 16 | 1 |  |
 | `terralith:birch_taiga` | 9 | 3 | 11 | 1 |  |
-| `minecraft:windswept_hills` | 8 | 2 | 13 | 2 |  |
 | `terralith:cold_shrubland` | 8 | 1 | 9 | 1 |  |
+| `minecraft:windswept_hills` | 8 | 2 | 13 | 2 |  |
 | `minecraft:old_growth_pine_taiga` | 7 | 1 | 11 | 1 |  |
 | `terralith:lush_valley` | 7 | 4 | 9 | 1 |  |
 | `minecraft:desert` | 6 | 2 | 9 | 1 |  |
 | `minecraft:badlands` | 6 | 1 | 9 | 3 |  |
-| `terralith:ancient_sands` | 5 | 2 | 9 | 2 |  |
 | `terralith:volcanic_peaks` | 5 | 1 | 5 | 1 |  |
+| `terralith:ancient_sands` | 5 | 2 | 9 | 2 |  |
 | `terralith:amethyst_canyon` | 5 | 1 | 9 | 1 |  |
 | `minecraft:swamp` | 4 | 1 | 9 | 1 |  |
 | `minecraft:dark_forest` | 4 | 1 | 11 | 1 |  |
-| `terralith:lavender_forest` | 3 | 1 | 3 | 1 |  |
 | `terralith:brushland` | 3 | 2 | 3 | 1 |  |
 | `terralith:arid_highlands` | 3 | 2 | 3 | 1 |  |
+| `terralith:lavender_forest` | 3 | 1 | 3 | 1 |  |
 | `minecraft:wooded_badlands` | 2 | 1 | 2 | 1 |  |
-| `terralith:sandstone_valley` | 2 | 1 | 4 | 1 |  |
 | `terralith:desert_oasis` | 2 | 1 | 2 | 1 |  |
+| `terralith:sandstone_valley` | 2 | 1 | 4 | 1 |  |
 | `minecraft:sunflower_plains` | 2 | 2 | 3 | 2 |  |
 | `terralith:ice_marsh` | 1 | 1 | 1 | 1 |  |
 
@@ -689,6 +689,7 @@ Patches 108 → 55, median 3.5 → 9 tiles, largest 42 → 57, under the minimum
 - Kanto: biome fix 'Kanto Safari Zone' covers only 0 land tiles (under 4, a speck at this scale): enlarge its shape or mark it 'small' (G1).
 - Hoenn: biome fix 'Mt. Chimney crater' covers only 0 land tiles (under 4, a speck at this scale): enlarge its shape or mark it 'small' (G1).
 - Hoenn: biome fix 'Route 114 rocky hills' covers only 3 land tiles (under 4, a speck at this scale): enlarge its shape or mark it 'small' (G1).
+- Sinnoh: no room for Mt. Coronet / Spear Pillar path beside Spear Pillar.
 - Sinnoh: biome fix 'Route 229 forest' covers only 3 land tiles (under 4, a speck at this scale): enlarge its shape or mark it 'small' (G1).
 - Sinnoh: biome fix 'Old Chateau grounds' covers only 3 land tiles (under 4, a speck at this scale): enlarge its shape or mark it 'small' (G1).
 - Sinnoh: biome fix 'Oreburgh rim rock' covers only 2 land tiles (under 4, a speck at this scale): enlarge its shape or mark it 'small' (G1).

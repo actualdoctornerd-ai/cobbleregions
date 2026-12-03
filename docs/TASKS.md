@@ -490,7 +490,12 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-02 Cave route to Spear Pillar
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** todo
+- **Status:** in progress. `SUMMIT_SITES` adds 'Mt. Coronet / Spear Pillar path': a 7-tile cave route from beside
+  the pillar south down the range to beside Hearthome (its ends are kept out of the Coronet caverns, and a route end on
+  a landmark pad now opens onto the pad: `Places.mouthFloor`). Verified on seed 20261127: the tunnel runs from the
+  flat top (Y 198) to Y 103 under rock all the way. Open: (1) the first ~60 blocks drop ~50 blocks, too steep to walk,
+  because the floor keeps 21 blocks under the summit's falling ground; (2) the south mouth ends ~15 blocks short of the
+  hillside (estimated ground Y 103, real ~120): the general mouth problem, C-01. Not yet checked on a random seed.
 - **Size:** M (after P-01 and C-01)
 - **Where:** `tools/convert_atlas.py` (caves), cave routes in `world/Places`
 - **Problem:** a cave route through Coronet should rise to an exit at the summit beside the pillar.
