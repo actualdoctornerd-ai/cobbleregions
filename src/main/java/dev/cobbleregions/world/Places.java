@@ -286,6 +286,8 @@ public final class Places {
         /** Per surface end (lazy): how far the floor ramps from the mouth down to its covered depth, and how far the level
          *  approach in front of the mouth reaches (see rampLength, apronLength). */
         volatile Double rampA, rampB, apronA, apronB;
+        /** A cave route's grade-limited floor every ~FLOOR_STEP blocks (lazy, see floorProfile). */
+        volatile double[] profile;
         Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {
             this.name = name; this.style = style; this.halfWidth = halfWidth;
             this.px = poly[0]; this.pz = poly[1]; this.ps = poly[2];
@@ -2763,9 +2765,46 @@ public final class Places {
 
     /**
      * Tunnel floor: at each entrance the ground there (a landmark's levelled pad if the entrance is on one, so a cave route
-     * up a mountain opens onto the site on its summit; otherwise the natural ground), sloping evenly between them.
+     * up a mountain opens onto the site on its summit; otherwise the natural ground), sloping evenly between them. A cave
+     * route's floor is read off its grade-limited profile (floorProfile) once the terrain is known.
      */
     double tunnelFloor(Tunnel t, double s) {
+        if (!t.cave || estimator == null) return rawTunnelFloor(t, s);
+        double[] p = t.profile;
+        if (p == null) { p = floorProfile(t); t.profile = p; }
+        int n = p.length - 1;
+        double u = Math.max(0, Math.min(n, s / t.length() * n));
+        int i = Math.min((int) u, n - 1);
+        return p[i] + (p[i + 1] - p[i]) * (u - i);
+    }
+
+    /**
+     * A cave route's floor every ~FLOOR_STEP blocks, walkable end to end: the raw floor (rawTunnelFloor) with every
+     * stretch steeper than RAMP_GRADE shaved down (only ever lowered, so the cover over the passage stays), then held
+     * within RAMP_GRADE of each end's floor, so it climbs out of a mouth and into a cavern at that grade too.
+     */
+    private double[] floorProfile(Tunnel t) {
+        double L = t.length();
+        int n = Math.max(1, (int) Math.ceil(L / FLOOR_STEP));
+        double h = L / n, g = RAMP_GRADE * h;
+        double[] f = new double[n + 1];
+        for (int i = 0; i <= n; i++) f[i] = rawTunnelFloor(t, i * h);
+        for (int i = 1; i <= n; i++) f[i] = Math.min(f[i], f[i - 1] + g);       // lower envelope: no stretch climbs faster than
+        for (int i = n - 1; i >= 0; i--) f[i] = Math.min(f[i], f[i + 1] + g);   // RAMP_GRADE either way
+        double a = t.floorA, b = t.floorB;
+        for (int i = 0; i <= n; i++) {
+            double s = i * h;
+            f[i] = Math.max(f[i], Math.max(a - RAMP_GRADE * s, b - RAMP_GRADE * (L - s)));
+            f[i] = Math.min(f[i], Math.min(a + RAMP_GRADE * s, b + RAMP_GRADE * (L - s)));
+        }
+        return f;
+    }
+
+    /** Floor sample spacing along a cave route (blocks). */
+    static final double FLOOR_STEP = 4;
+
+    /** The floor before the grade limit: the line between the ends, waved, kept TUNNEL_COVER under the ground. */
+    private double rawTunnelFloor(Tunnel t, double s) {
         Double a = t.floorA, b = t.floorB;
         if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : mouthFloor(t.ax, t.az); t.floorA = a; }
         if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : mouthFloor(t.bx, t.bz); t.floorB = b; }
@@ -2783,14 +2822,7 @@ public final class Places {
         double ramp = t.cave
                 ? Math.min(t.endA != null ? 1 : rampShape(s, rampLength(t, true)), t.endB != null ? 1 : rampShape(t.length() - s, rampLength(t, false)))
                 : smoothstep(0, 40, Math.min(t.endA != null ? 1e9 : s, t.endB != null ? 1e9 : t.length() - s));
-        double floor = base * (1 - ramp) + Math.min(base, ground - TUNNEL_COVER) * ramp;
-        if (t.cave) {   // walkable from each surface mouth: going in, the floor never falls or rises faster than RAMP_GRADE
-            if (t.endA == null) floor = Math.max(floor, a - RAMP_GRADE * s);
-            if (t.endB == null) floor = Math.max(floor, b - RAMP_GRADE * (t.length() - s));
-            if (t.endA == null) floor = Math.min(floor, a + RAMP_GRADE * s);
-            if (t.endB == null) floor = Math.min(floor, b + RAMP_GRADE * (t.length() - s));
-        }
-        return floor;
+        return base * (1 - ramp) + Math.min(base, ground - TUNNEL_COVER) * ramp;
     }
 
     /** Floor height of a cave route's surface mouth at (x, z): a landmark pad's height there, else the natural ground. */

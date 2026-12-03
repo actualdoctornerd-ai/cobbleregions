@@ -209,7 +209,11 @@ These two causes are behind many sightings in later steps. Finish them first.
   natural ground stays at or below it, up to 96 blocks), and its floor never rises or falls faster than 0.3 going in
   (longer, straighter ramps under the mouth mound). 2026-12-02: Mt. Moon west, Diglett west and both Spear Pillar path
   mouths open on the fixed and a random seed. Open: on one random seed Diglett's west mouth faced a stone hill 9 blocks
-  out that the height estimate didn't see; not reproduced on a second random seed.
+  out that the height estimate didn't see; not reproduced on a second random seed. 2026-12-03: the whole floor of
+  every cave route is now held to that grade (`Places.floorProfile`: shaved, never raised, so the cover stays), which
+  removed Diglett's 50-block drops and Mt. Moon's steep end; steepest stretch 0.37 on two seeds (was 1.45). Open: on
+  a third random seed both Diglett mouths were blocked again, 9 blocks out: Route 2 and Route 11 arrive 16-20 blocks
+  above the mouth floor (the mouth sits in a dip that the road's grade passes over), and the road wins over the apron.
 - **Size:** M
 - **Where:** cave routes in `world/Places`, `mixin/SurfacePaintMixin`
 - **Problem:** mouths on steep ground don't reach the surface: the approach climbs to a crater above the tunnel
