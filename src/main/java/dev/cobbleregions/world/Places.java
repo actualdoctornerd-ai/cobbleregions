@@ -128,6 +128,9 @@ public final class Places {
         double[] depth; // |grade - natural ground| per profile sample
         /** A bridge route by design (atlas "bridge": Route 12's boardwalk, Cycling Road, Nugget Bridge): crosses the sea on a deck. */
         public boolean bridgeRoute;
+        /** A short road to a cave mouth (atlas "connector", tools/convert_atlas.py cave_connectors): it cuts through the
+         *  hillside to the mouth instead of being lifted over the top (MAX_CUT) or bored through. */
+        public boolean connector;
         /** Stretches over open sea on an ordinary route {start s, end s}: a Surf gap, no road is built there. */
         volatile double[][] seaGaps = new double[0][];
         public boolean seaGapAt(double s) {
@@ -663,7 +666,7 @@ public final class Places {
             // goes through the hill in a lit passage; a longer one lifts the grade over the top.
             List<double[]> bores = new ArrayList<>();
             for (int k = 0; k < n; k++) {
-                if (pin[k] != null || a[k] >= ridge[k] - MAX_CUT) continue;
+                if (r.connector || pin[k] != null || a[k] >= ridge[k] - MAX_CUT) continue;
                 int k1 = k;
                 while (k1 + 1 < n && pin[k1 + 1] == null && a[k1 + 1] < ridge[k1 + 1] - MAX_CUT) k1++;
                 boolean bore = (k1 - k + 1) * ds >= MIN_ROAD_TUNNEL && (k1 - k + 1) * ds <= MAX_ROAD_TUNNEL && !r.bridgeRoute && k > 1 && k1 < n - 2 && townAt(r, k * ds) == null && townAt(r, k1 * ds) == null;
@@ -1091,6 +1094,7 @@ public final class Places {
             avoidLakes(name, nodes, anchors, width / 2);
             RouteSpec spec = new RouteSpec(name, width / 2, str(o, "surface", null), nodes, anchors);
             spec.bridge = o.has("bridge") && o.get("bridge").isJsonPrimitive() && o.get("bridge").getAsBoolean();
+            spec.connector = o.has("connector") && o.get("connector").isJsonPrimitive() && o.get("connector").getAsBoolean();
             Road road = spec.build();
             roads.add(road);
             specs.add(spec);
@@ -2371,7 +2375,7 @@ public final class Places {
         RouteSpec(String name, double halfWidth, String surface, List<double[]> nodes, List<Object> anchors) {
             this.name = name; this.halfWidth = halfWidth; this.surface = surface; this.nodes = nodes; this.anchors = anchors;
         }
-        boolean bridge;
+        boolean bridge, connector;
         Road build() {
             double[] nx = new double[nodes.size()], nz = new double[nodes.size()];
             for (int i = 0; i < nodes.size(); i++) { nx[i] = nodes.get(i)[0]; nz[i] = nodes.get(i)[1]; }
@@ -2379,6 +2383,7 @@ public final class Places {
             double[][] curved = wobble(nx, nz, anc, name.hashCode());
             Road r = new Road(name, halfWidth, surface, curved[0], curved[1], anc.toArray(), polyline(curved[0], curved[1], 6, true));
             r.bridgeRoute = bridge;
+            r.connector = connector;
             return r;
         }
     }
@@ -2849,8 +2854,8 @@ public final class Places {
         // Kept only once the terrain is known: an earlier call (a road's node height while the map loads) got the
         // placeholder estimate, 64, and every mouth asked that early stayed at Y 64 whatever the ground (Diglett's west
         // mouth on a hillside at 97 was buried under it).
-        if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : mouthFloor(t.ax, t.az); if (estimator != null) t.floorA = a; }
-        if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : mouthFloor(t.bx, t.bz); if (estimator != null) t.floorB = b; }
+        if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : mouthFloor(t, true); if (estimator != null) t.floorA = a; }
+        if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : mouthFloor(t, false); if (estimator != null) t.floorB = b; }
         double f = t.length() <= 0 ? 0 : Math.max(0, Math.min(1, s / t.length()));
         double base = a + (b - a) * f;
         // A cave route doesn't run dead level: gentle rises and dips (about +-7 blocks over a few hundred
@@ -2869,6 +2874,29 @@ public final class Places {
     }
 
     /** Floor height of a cave route's surface mouth at (x, z): a landmark pad's height there, else the natural ground. */
+    /**
+     * A surface mouth's floor: mouthFloor(x, z), but never further above or below a town its road runs straight into than
+     * that road can climb (TOWN_GRADE near the town, MAX_GRADE beyond). A mouth on the hillside right beside a town
+     * (Ice Path's east mouth, 40 blocks from Blackthorn and 22 above it) is cut into the slope instead, so the road
+     * meets it at a walkable grade rather than climbing what it can and then stepping up to it.
+     */
+    private double mouthFloor(Tunnel t, boolean atA) {
+        double x = atA ? t.ax : t.bx, z = atA ? t.az : t.bz;
+        double f = mouthFloor(x, z);
+        for (Road r : roads) for (int i = 0; i < r.nx.length; i++) {
+            if (r.nodeAnchor[i] != t || Math.hypot(r.nx[i] - x, r.nz[i] - z) >= 1) continue;
+            double si = i == 0 ? 0 : i == r.nx.length - 1 ? r.length() : nodeArc(r, i);
+            for (int e : new int[]{0, r.nx.length - 1}) {
+                if (e == i || !(r.nodeAnchor[e] instanceof Town tn)) continue;
+                double L = Math.abs(si - (e == 0 ? 0 : r.length()));
+                double reach = 0.9 * (TOWN_GRADE * Math.min(L, TOWN_EASE) + MAX_GRADE * Math.max(0, L - TOWN_EASE));
+                double th = townHeight(tn);
+                f = Math.max(th - reach, Math.min(th + reach, f));
+            }
+        }
+        return f;
+    }
+
     private double mouthFloor(double x, double z) {
         for (LandPad lp : landPads) for (double[] c : lp.circles)
             if (Math.hypot(x - c[0], z - c[1]) <= c[2]) return landPadHeight(lp);
@@ -2883,7 +2911,7 @@ public final class Places {
     double rampLength(Tunnel t, boolean atA) {
         Double v = atA ? t.rampA : t.rampB;
         if (v != null) return v;
-        double floor = atA ? (t.floorA != null ? t.floorA : mouthFloor(t.ax, t.az)) : (t.floorB != null ? t.floorB : mouthFloor(t.bx, t.bz));
+        double floor = atA ? (t.floorA != null ? t.floorA : mouthFloor(t, true)) : (t.floorB != null ? t.floorB : mouthFloor(t, false));
         double low = Double.MAX_VALUE, L = t.length();
         for (double d = 0; d <= Math.min(L, MAX_RAMP); d += 16) low = Math.min(low, tunnelGround(t, atA ? d : L - d) - TUNNEL_COVER);
         double drop = Math.max(0, floor - low);

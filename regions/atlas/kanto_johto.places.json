@@ -2934,6 +2934,108 @@
    ]
   },
   {
+   "name": "44 / Ice Path entrance road",
+   "kind": "road",
+   "path": [
+    [
+     18,
+     39
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "44 / Ice Path entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     18,
+     45
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "10 / Rock Tunnel entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     21,
+     93
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "22–23 / Victory Road entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     12,
+     60
+    ],
+    [
+     13,
+     60
+    ],
+    [
+     14,
+     60
+    ],
+    [
+     15,
+     60
+    ],
+    [
+     16,
+     60
+    ],
+    [
+     17,
+     60
+    ],
+    [
+     18,
+     60
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Dragon’s Den entrance road",
+   "kind": "road",
+   "path": [
+    [
+     17,
+     39
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Whirl Islands entrance road",
+   "kind": "road",
+   "path": [
+    [
+     37,
+     13
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
    "name": "Route 40–41",
    "kind": "sea",
    "pts": [
@@ -3133,22 +3235,14 @@
    "entrances": [
     [
      18,
-     37
+     39
     ],
     [
      18,
-     47
+     45
     ]
    ],
    "path": [
-    [
-     18,
-     37
-    ],
-    [
-     18,
-     38
-    ],
     [
      18,
      39
@@ -3176,14 +3270,6 @@
     [
      18,
      45
-    ],
-    [
-     18,
-     46
-    ],
-    [
-     18,
-     47
     ]
    ],
    "width": 9,
@@ -3242,7 +3328,7 @@
      93
     ],
     [
-     22,
+     21,
      93
     ]
    ],
@@ -3277,10 +3363,6 @@
     ],
     [
      21,
-     93
-    ],
-    [
-     22,
      93
     ]
    ],
@@ -3456,6 +3538,330 @@
    ],
    "width": 9,
    "style": "stone"
+  },
+  {
+   "name": "Dark Cave entrance",
+   "entrances": [
+    [
+     30,
+     48
+    ],
+    [
+     34,
+     44
+    ]
+   ],
+   "path": [
+    [
+     30,
+     48
+    ],
+    [
+     31,
+     47
+    ],
+    [
+     32,
+     46
+    ],
+    [
+     33,
+     45
+    ],
+    [
+     34,
+     44
+    ]
+   ],
+   "width": 9,
+   "style": "dark",
+   "access": "Dark Cave"
+  },
+  {
+   "name": "Mt. Mortar entrance",
+   "entrances": [
+    [
+     19,
+     27
+    ],
+    [
+     19,
+     22
+    ]
+   ],
+   "path": [
+    [
+     19,
+     27
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     19,
+     22
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Mt. Mortar"
+  },
+  {
+   "name": "Dragon’s Den entrance",
+   "entrances": [
+    [
+     17,
+     45
+    ],
+    [
+     17,
+     39
+    ]
+   ],
+   "path": [
+    [
+     17,
+     45
+    ],
+    [
+     16,
+     44
+    ],
+    [
+     15,
+     43
+    ],
+    [
+     14,
+     42
+    ],
+    [
+     15,
+     41
+    ],
+    [
+     16,
+     40
+    ],
+    [
+     17,
+     39
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Dragon’s Den"
+  },
+  {
+   "name": "Mt. Silver entrance",
+   "entrances": [
+    [
+     31,
+     50
+    ],
+    [
+     36,
+     43
+    ]
+   ],
+   "path": [
+    [
+     31,
+     50
+    ],
+    [
+     30,
+     49
+    ],
+    [
+     31,
+     48
+    ],
+    [
+     32,
+     47
+    ],
+    [
+     33,
+     46
+    ],
+    [
+     34,
+     45
+    ],
+    [
+     35,
+     44
+    ],
+    [
+     36,
+     43
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Mt. Silver"
+  },
+  {
+   "name": "Whirl Islands entrance",
+   "entrances": [
+    [
+     35,
+     17
+    ],
+    [
+     37,
+     13
+    ]
+   ],
+   "path": [
+    [
+     35,
+     17
+    ],
+    [
+     35,
+     16
+    ],
+    [
+     36,
+     15
+    ],
+    [
+     37,
+     14
+    ],
+    [
+     37,
+     13
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Whirl Islands"
+  },
+  {
+   "name": "Ruins of Alph · chambers entrance",
+   "entrances": [
+    [
+     27,
+     28
+    ],
+    [
+     29,
+     25
+    ]
+   ],
+   "path": [
+    [
+     27,
+     28
+    ],
+    [
+     27,
+     27
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     29,
+     25
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Ruins of Alph · chambers"
+  },
+  {
+   "name": "Seafoam Islands entrance",
+   "entrances": [
+    [
+     43,
+     76
+    ],
+    [
+     38,
+     74
+    ]
+   ],
+   "path": [
+    [
+     43,
+     76
+    ],
+    [
+     42,
+     75
+    ],
+    [
+     41,
+     74
+    ],
+    [
+     40,
+     73
+    ],
+    [
+     39,
+     73
+    ],
+    [
+     38,
+     74
+    ]
+   ],
+   "width": 9,
+   "style": "ice",
+   "access": "Seafoam Islands"
+  },
+  {
+   "name": "Tohjo Falls entrance",
+   "entrances": [
+    [
+     35,
+     59
+    ],
+    [
+     32,
+     59
+    ]
+   ],
+   "path": [
+    [
+     35,
+     59
+    ],
+    [
+     34,
+     58
+    ],
+    [
+     33,
+     59
+    ],
+    [
+     32,
+     59
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Tohjo Falls"
   }
  ],
  "caverns": [

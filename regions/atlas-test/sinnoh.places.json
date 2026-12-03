@@ -1815,6 +1815,156 @@
    "bridge": false
   },
   {
+   "name": "203 / Oreburgh Gate entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     28,
+     12
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "204–205 / Ravaged Path entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     24,
+     10
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "207–208 entrance road",
+   "kind": "road",
+   "path": [
+    [
+     28,
+     17
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "207–208 entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     26,
+     19
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "211 entrance road",
+   "kind": "road",
+   "path": [
+    [
+     18,
+     17
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Stark Mountain entrance road",
+   "kind": "road",
+   "path": [
+    [
+     16,
+     32
+    ],
+    [
+     17,
+     32
+    ],
+    [
+     18,
+     31
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Iron Island entrance road",
+   "kind": "road",
+   "path": [
+    [
+     24,
+     9
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Lake Verity · cavern entrance road",
+   "kind": "road",
+   "path": [
+    [
+     35,
+     13
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Grand Underground · southeast sector entrance road",
+   "kind": "road",
+   "path": [
+    [
+     20,
+     33
+    ],
+    [
+     19,
+     32
+    ],
+    [
+     18,
+     31
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Grand Underground · northeast sector entrance road",
+   "kind": "road",
+   "path": [
+    [
+     19,
+     33
+    ],
+    [
+     20,
+     33
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
    "name": "Route 218 (Surf)",
    "kind": "sea",
    "pts": [
@@ -1897,7 +2047,7 @@
     ],
     [
      28,
-     14
+     12
     ]
    ],
    "path": [
@@ -1908,14 +2058,6 @@
     [
      28,
      12
-    ],
-    [
-     28,
-     13
-    ],
-    [
-     28,
-     14
     ]
    ],
    "width": 9,
@@ -1929,7 +2071,7 @@
      10
     ],
     [
-     23,
+     24,
      10
     ]
    ],
@@ -1941,10 +2083,6 @@
     [
      24,
      10
-    ],
-    [
-     23,
-     10
     ]
    ],
    "width": 9,
@@ -1955,26 +2093,14 @@
    "entrances": [
     [
      28,
-     14
+     17
     ],
     [
-     27,
-     21
+     26,
+     19
     ]
    ],
    "path": [
-    [
-     28,
-     14
-    ],
-    [
-     28,
-     15
-    ],
-    [
-     28,
-     16
-    ],
     [
      28,
      17
@@ -2002,18 +2128,6 @@
     [
      26,
      19
-    ],
-    [
-     26,
-     20
-    ],
-    [
-     27,
-     20
-    ],
-    [
-     27,
-     21
     ]
    ],
    "width": 9,
@@ -2024,26 +2138,14 @@
    "entrances": [
     [
      18,
-     14
+     17
     ],
     [
-     17,
-     20
+     18,
+     18
     ]
    ],
    "path": [
-    [
-     18,
-     14
-    ],
-    [
-     18,
-     15
-    ],
-    [
-     18,
-     16
-    ],
     [
      18,
      17
@@ -2051,22 +2153,252 @@
     [
      18,
      18
-    ],
-    [
-     18,
-     19
-    ],
-    [
-     17,
-     19
-    ],
-    [
-     17,
-     20
     ]
    ],
    "width": 9,
    "style": "stone"
+  },
+  {
+   "name": "Stark Mountain entrance",
+   "entrances": [
+    [
+     10,
+     30
+    ],
+    [
+     16,
+     32
+    ]
+   ],
+   "path": [
+    [
+     10,
+     30
+    ],
+    [
+     9,
+     31
+    ],
+    [
+     8,
+     32
+    ],
+    [
+     8,
+     33
+    ],
+    [
+     9,
+     34
+    ],
+    [
+     10,
+     35
+    ],
+    [
+     11,
+     36
+    ],
+    [
+     12,
+     36
+    ],
+    [
+     13,
+     36
+    ],
+    [
+     14,
+     35
+    ],
+    [
+     15,
+     34
+    ],
+    [
+     15,
+     33
+    ],
+    [
+     16,
+     32
+    ]
+   ],
+   "width": 9,
+   "style": "volcanic",
+   "access": "Stark Mountain"
+  },
+  {
+   "name": "Iron Island entrance",
+   "entrances": [
+    [
+     20,
+     7
+    ],
+    [
+     24,
+     9
+    ]
+   ],
+   "path": [
+    [
+     20,
+     7
+    ],
+    [
+     21,
+     7
+    ],
+    [
+     22,
+     7
+    ],
+    [
+     23,
+     7
+    ],
+    [
+     24,
+     8
+    ],
+    [
+     24,
+     9
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Iron Island"
+  },
+  {
+   "name": "Lake Verity · cavern entrance",
+   "entrances": [
+    [
+     32,
+     8
+    ],
+    [
+     35,
+     13
+    ]
+   ],
+   "path": [
+    [
+     32,
+     8
+    ],
+    [
+     33,
+     8
+    ],
+    [
+     34,
+     9
+    ],
+    [
+     35,
+     10
+    ],
+    [
+     35,
+     11
+    ],
+    [
+     35,
+     12
+    ],
+    [
+     35,
+     13
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Lake Verity · cavern"
+  },
+  {
+   "name": "Grand Underground · southeast sector entrance",
+   "entrances": [
+    [
+     25,
+     34
+    ],
+    [
+     20,
+     33
+    ]
+   ],
+   "path": [
+    [
+     25,
+     34
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     23,
+     33
+    ],
+    [
+     22,
+     33
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     20,
+     33
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Grand Underground · southeast sector"
+  },
+  {
+   "name": "Grand Underground · northeast sector entrance",
+   "entrances": [
+    [
+     14,
+     34
+    ],
+    [
+     19,
+     33
+    ]
+   ],
+   "path": [
+    [
+     14,
+     34
+    ],
+    [
+     15,
+     35
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     17,
+     33
+    ],
+    [
+     18,
+     33
+    ],
+    [
+     19,
+     33
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Grand Underground · northeast sector"
   }
  ],
  "caverns": [
@@ -6841,8 +7173,8 @@
    "name": "Route 218 lookout",
    "cells": [
     [
-     24,
-     9
+     31,
+     11
     ]
    ],
    "structure": [

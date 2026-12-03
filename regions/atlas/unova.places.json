@@ -1956,6 +1956,148 @@
    ]
   },
   {
+   "name": "6 / Chargestone Cave entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     31,
+     17
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "7 / Twist Mountain entrance road",
+   "kind": "road",
+   "path": [
+    [
+     28,
+     18
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "7 / Twist Mountain entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     25,
+     24
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     23,
+     23
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "22–23 / Victory Road / Victory Road entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     11,
+     49
+    ],
+    [
+     10,
+     50
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Reversal passage entrance road",
+   "kind": "road",
+   "path": [
+    [
+     29,
+     56
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Reversal passage entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     29,
+     61
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Wellspring Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     46,
+     66
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Mistralton Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     30,
+     18
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Giant Chasm entrance road",
+   "kind": "road",
+   "path": [
+    [
+     19,
+     54
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Seaside Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     16,
+     66
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
    "name": "Route 17–18",
    "kind": "sea",
    "pts": [
@@ -2027,8 +2169,8 @@
      21
     ],
     [
-     29,
-     16
+     31,
+     17
     ]
    ],
    "path": [
@@ -2063,18 +2205,6 @@
     [
      31,
      17
-    ],
-    [
-     30,
-     17
-    ],
-    [
-     30,
-     16
-    ],
-    [
-     29,
-     16
     ]
    ],
    "width": 9,
@@ -2084,8 +2214,8 @@
    "name": "7 / Twist Mountain",
    "entrances": [
     [
-     29,
-     16
+     28,
+     18
     ],
     [
      25,
@@ -2093,18 +2223,6 @@
     ]
    ],
    "path": [
-    [
-     29,
-     16
-    ],
-    [
-     29,
-     17
-    ],
-    [
-     28,
-     17
-    ],
     [
      28,
      18
@@ -2215,22 +2333,14 @@
    "entrances": [
     [
      29,
-     54
+     56
     ],
     [
      29,
-     63
+     61
     ]
    ],
    "path": [
-    [
-     29,
-     54
-    ],
-    [
-     29,
-     55
-    ],
     [
      29,
      56
@@ -2254,18 +2364,222 @@
     [
      29,
      61
-    ],
-    [
-     29,
-     62
-    ],
-    [
-     29,
-     63
     ]
    ],
    "width": 9,
    "style": "volcanic"
+  },
+  {
+   "name": "Wellspring Cave entrance",
+   "entrances": [
+    [
+     46,
+     63
+    ],
+    [
+     46,
+     66
+    ]
+   ],
+   "path": [
+    [
+     46,
+     63
+    ],
+    [
+     45,
+     64
+    ],
+    [
+     45,
+     65
+    ],
+    [
+     46,
+     66
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Wellspring Cave"
+  },
+  {
+   "name": "Mistralton Cave entrance",
+   "entrances": [
+    [
+     32,
+     21
+    ],
+    [
+     30,
+     18
+    ]
+   ],
+   "path": [
+    [
+     32,
+     21
+    ],
+    [
+     31,
+     20
+    ],
+    [
+     30,
+     19
+    ],
+    [
+     30,
+     18
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Mistralton Cave"
+  },
+  {
+   "name": "Giant Chasm entrance",
+   "entrances": [
+    [
+     18,
+     58
+    ],
+    [
+     19,
+     54
+    ]
+   ],
+   "path": [
+    [
+     18,
+     58
+    ],
+    [
+     17,
+     57
+    ],
+    [
+     17,
+     56
+    ],
+    [
+     18,
+     55
+    ],
+    [
+     19,
+     54
+    ]
+   ],
+   "width": 9,
+   "style": "ice",
+   "access": "Giant Chasm"
+  },
+  {
+   "name": "Seaside Cave entrance",
+   "entrances": [
+    [
+     18,
+     65
+    ],
+    [
+     16,
+     66
+    ]
+   ],
+   "path": [
+    [
+     18,
+     65
+    ],
+    [
+     17,
+     64
+    ],
+    [
+     16,
+     65
+    ],
+    [
+     16,
+     66
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Seaside Cave"
+  },
+  {
+   "name": "Relic Castle entrance",
+   "entrances": [
+    [
+     42,
+     34
+    ],
+    [
+     38,
+     31
+    ]
+   ],
+   "path": [
+    [
+     42,
+     34
+    ],
+    [
+     41,
+     33
+    ],
+    [
+     40,
+     32
+    ],
+    [
+     39,
+     31
+    ],
+    [
+     38,
+     31
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Relic Castle"
+  },
+  {
+   "name": "Challenger’s Cave entrance",
+   "entrances": [
+    [
+     23,
+     33
+    ],
+    [
+     21,
+     30
+    ]
+   ],
+   "path": [
+    [
+     23,
+     33
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     21,
+     30
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Challenger’s Cave"
   }
  ],
  "caverns": [
@@ -4467,9 +4781,9 @@
   {
    "name": "Icirrus wetland pool 5",
    "circle": [
-    21.88,
-    32.1,
-    31
+    21.76,
+    30.92,
+    24
    ],
    "below": 2,
    "bank": 10,

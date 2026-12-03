@@ -15,11 +15,11 @@
 . . . t:plains t:plains t:plains t:plains ĥ ň Ŷ t:blooming_valley t:blooming_valley t:blooming_valley ź ű ű Ğ Ĵ Ĵ Ĵ Ĵ Ĵ t:plains t:plains t:plains t:plains . . . . . t:plains t:plains t:plains t:plains . . . . . . . . .
 . . . t:plains t:plains t:plains t:plains D H F t:blooming_valley t:blooming_valley t:blooming_valley U F t:blooming_valley t:blooming_valley t:blooming_valley t:blooming_valley Ĵ Q . t:plains t:plains t:plains t:plains . . . . ~ t:plains t:plains t:plains t:plains . . . . . . . . .
 . . . t:plains t:plains t:plains t:plains D D F t:blooming_valley t:blooming_valley t:blooming_valley Ŏ F t:blooming_valley t:blooming_valley t:blooming_valley t:blooming_valley ę ę ~ ~ . . . . . . . . t:plains t:plains t:plains t:plains . . . . . . . . .
-. . . . . . D D D F Đ Đ Đ F F t:blooming_valley t:blooming_valley t:blooming_valley t:blooming_valley į ę ę ŧ ~ . t:plains t:plains t:plains t:plains . . . . . . . . . . . . . . .
-. . . . . . . D D D Đ t:plains t:plains t:plains Ě t:blooming_valley t:blooming_valley t:blooming_valley t:blooming_valley ŧ ŧ ŧ . . . t:plains t:plains t:plains t:plains . . . . . . . . . . . . . . .
+. . . . . . D D D F Đ Đ Đ Đ F t:blooming_valley t:blooming_valley t:blooming_valley t:blooming_valley į ę ę ę ~ . t:plains t:plains t:plains t:plains . . . . . . . . . . . . . . .
+. . . . . . . D D D Đ t:plains t:plains t:plains Ě t:blooming_valley t:blooming_valley t:blooming_valley t:blooming_valley ŧ ŧ F Đ . . t:plains t:plains t:plains t:plains . . . . . . . . . . . . . . .
 . . . . . t:plains t:plains t:plains t:plains ~ F t:plains t:plains t:plains Ě Ě . . ŧ ŧ . ~ . . . t:plains t:plains t:plains t:plains . . . . . . ~ . . . . . . . .
 . . . . . t:plains t:plains t:plains t:plains . ~ t:plains t:plains t:plains Ě Ě . ŧ ŧ ŧ . . . . . t:plains t:plains t:plains t:plains . . . . . . t:plains t:plains t:plains . . . . . .
-. . . . . t:plains t:plains t:plains t:plains . ~ P F . Ě Ě . . . . . . . . . . . . . . . . . . . t:plains t:plains t:plains . . . . . .
+. . . . . t:plains t:plains t:plains t:plains . ~ P F . Ě Ě . . . . . . . . . . . ~ . . . . . . . t:plains t:plains t:plains . . . . . .
 . . . . . t:plains t:plains t:plains t:plains . . F ~ . t:plains t:plains t:plains t:plains . . . . . . . . . . . . . . . . . t:plains t:plains t:plains . . . . . .
 . . . . . . . . . . t:plains t:plains t:plains . t:plains t:plains t:plains t:plains . . . . . . . . . . . . . . . . . . . ~ . . . . . .
 . . . . . . . . . . t:plains t:plains t:plains . . t:plains t:plains . . . . . . . . . . . . . . . . . . . . . . . . . . .

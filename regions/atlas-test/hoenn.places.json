@@ -1464,6 +1464,118 @@
    "bridge": false
   },
   {
+   "name": "116 / Rusturf entrance road",
+   "kind": "road",
+   "path": [
+    [
+     13,
+     8
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "116 / Rusturf entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     14,
+     10
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Victory Road entrance road",
+   "kind": "road",
+   "path": [
+    [
+     20,
+     37
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Victory Road entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     18,
+     36
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Granite Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     20,
+     11
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Seafloor Cavern entrance road",
+   "kind": "road",
+   "path": [
+    [
+     17,
+     23
+    ],
+    [
+     16,
+     22
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "New Mauville entrance road",
+   "kind": "road",
+   "path": [
+    [
+     20,
+     13
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Scorched Slab entrance road",
+   "kind": "road",
+   "path": [
+    [
+     17,
+     22
+    ],
+    [
+     16,
+     21
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
    "name": "Route 103 crossing",
    "kind": "sea",
    "pts": [
@@ -1672,26 +1784,14 @@
    "entrances": [
     [
      13,
-     5
+     8
     ],
     [
      14,
-     12
+     10
     ]
    ],
    "path": [
-    [
-     13,
-     5
-    ],
-    [
-     13,
-     6
-    ],
-    [
-     13,
-     7
-    ],
     [
      13,
      8
@@ -1707,14 +1807,6 @@
     [
      14,
      10
-    ],
-    [
-     14,
-     11
-    ],
-    [
-     14,
-     12
     ]
    ],
    "width": 9,
@@ -1752,6 +1844,236 @@
    ],
    "width": 9,
    "style": "stone"
+  },
+  {
+   "name": "Granite Cave entrance",
+   "entrances": [
+    [
+     23,
+     9
+    ],
+    [
+     20,
+     11
+    ]
+   ],
+   "path": [
+    [
+     23,
+     9
+    ],
+    [
+     22,
+     9
+    ],
+    [
+     21,
+     10
+    ],
+    [
+     20,
+     11
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Granite Cave"
+  },
+  {
+   "name": "Fiery Path / Mt. Chimney depths entrance",
+   "entrances": [
+    [
+     9,
+     10
+    ],
+    [
+     16,
+     7
+    ]
+   ],
+   "path": [
+    [
+     9,
+     10
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     13,
+     2
+    ],
+    [
+     14,
+     2
+    ],
+    [
+     15,
+     3
+    ],
+    [
+     16,
+     4
+    ],
+    [
+     16,
+     5
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     16,
+     7
+    ]
+   ],
+   "width": 9,
+   "style": "volcanic",
+   "access": "Fiery Path / Mt. Chimney depths"
+  },
+  {
+   "name": "Seafloor Cavern entrance",
+   "entrances": [
+    [
+     19,
+     29
+    ],
+    [
+     17,
+     23
+    ]
+   ],
+   "path": [
+    [
+     19,
+     29
+    ],
+    [
+     20,
+     28
+    ],
+    [
+     20,
+     27
+    ],
+    [
+     20,
+     26
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     17,
+     23
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Seafloor Cavern"
+  },
+  {
+   "name": "New Mauville entrance",
+   "entrances": [
+    [
+     18,
+     16
+    ],
+    [
+     20,
+     13
+    ]
+   ],
+   "path": [
+    [
+     18,
+     16
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     20,
+     13
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "New Mauville"
+  },
+  {
+   "name": "Scorched Slab entrance",
+   "entrances": [
+    [
+     13,
+     20
+    ],
+    [
+     17,
+     22
+    ]
+   ],
+   "path": [
+    [
+     13,
+     20
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     15,
+     20
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     17,
+     22
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Scorched Slab"
   }
  ],
  "caverns": [
@@ -3276,8 +3598,8 @@
    "name": "Weather Institute",
    "cells": [
     [
-     17,
-     22
+     9,
+     16
     ]
    ],
    "structure": [
@@ -3565,8 +3887,8 @@
    "name": "Team Aqua Hideout",
    "cells": [
     [
-     9,
-     16
+     19,
+     18
     ]
    ],
    "structure": [

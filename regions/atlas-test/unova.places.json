@@ -1538,6 +1538,144 @@
    "bridge": false
   },
   {
+   "name": "6 / Chargestone Cave entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     18,
+     11
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "7 / Twist Mountain entrance road",
+   "kind": "road",
+   "path": [
+    [
+     14,
+     11
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "7 / Twist Mountain entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     14,
+     14
+    ],
+    [
+     13,
+     13
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "22–23 / Victory Road / Victory Road entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     7,
+     26
+    ],
+    [
+     7,
+     27
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Reversal passage entrance road",
+   "kind": "road",
+   "path": [
+    [
+     16,
+     30
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Reversal passage entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     16,
+     32
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Seaside Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     23,
+     33
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Clay Tunnel entrance road",
+   "kind": "road",
+   "path": [
+    [
+     10,
+     22
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Relic Castle entrance road",
+   "kind": "road",
+   "path": [
+    [
+     19,
+     24
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Challenger’s Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     10,
+     23
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
    "name": "Route 17–18",
    "kind": "sea",
    "pts": [
@@ -1609,8 +1747,8 @@
      12
     ],
     [
-     16,
-     10
+     18,
+     11
     ]
    ],
    "path": [
@@ -1625,18 +1763,6 @@
     [
      18,
      11
-    ],
-    [
-     17,
-     11
-    ],
-    [
-     17,
-     10
-    ],
-    [
-     16,
-     10
     ]
    ],
    "width": 9,
@@ -1646,8 +1772,8 @@
    "name": "7 / Twist Mountain",
    "entrances": [
     [
-     16,
-     10
+     14,
+     11
     ],
     [
      14,
@@ -1655,18 +1781,6 @@
     ]
    ],
    "path": [
-    [
-     16,
-     10
-    ],
-    [
-     15,
-     10
-    ],
-    [
-     15,
-     11
-    ],
     [
      14,
      11
@@ -1741,22 +1855,14 @@
    "entrances": [
     [
      16,
-     28
+     30
     ],
     [
      16,
-     34
+     32
     ]
    ],
    "path": [
-    [
-     16,
-     28
-    ],
-    [
-     16,
-     29
-    ],
     [
      16,
      30
@@ -1768,18 +1874,204 @@
     [
      16,
      32
-    ],
-    [
-     16,
-     33
-    ],
-    [
-     16,
-     34
     ]
    ],
    "width": 9,
    "style": "volcanic"
+  },
+  {
+   "name": "Wellspring Cave entrance",
+   "entrances": [
+    [
+     24,
+     29
+    ],
+    [
+     21,
+     27
+    ]
+   ],
+   "path": [
+    [
+     24,
+     29
+    ],
+    [
+     23,
+     28
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     21,
+     27
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Wellspring Cave"
+  },
+  {
+   "name": "Seaside Cave entrance",
+   "entrances": [
+    [
+     19,
+     36
+    ],
+    [
+     23,
+     33
+    ]
+   ],
+   "path": [
+    [
+     19,
+     36
+    ],
+    [
+     20,
+     35
+    ],
+    [
+     21,
+     34
+    ],
+    [
+     22,
+     33
+    ],
+    [
+     23,
+     33
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Seaside Cave"
+  },
+  {
+   "name": "Clay Tunnel entrance",
+   "entrances": [
+    [
+     12,
+     17
+    ],
+    [
+     10,
+     22
+    ]
+   ],
+   "path": [
+    [
+     12,
+     17
+    ],
+    [
+     11,
+     18
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     10,
+     22
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Clay Tunnel"
+  },
+  {
+   "name": "Relic Castle entrance",
+   "entrances": [
+    [
+     21,
+     21
+    ],
+    [
+     19,
+     24
+    ]
+   ],
+   "path": [
+    [
+     21,
+     21
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     19,
+     21
+    ],
+    [
+     18,
+     22
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     19,
+     24
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Relic Castle"
+  },
+  {
+   "name": "Challenger’s Cave entrance",
+   "entrances": [
+    [
+     12,
+     21
+    ],
+    [
+     10,
+     23
+    ]
+   ],
+   "path": [
+    [
+     12,
+     21
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     10,
+     21
+    ],
+    [
+     9,
+     22
+    ],
+    [
+     10,
+     23
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Challenger’s Cave"
   }
  ],
  "caverns": [

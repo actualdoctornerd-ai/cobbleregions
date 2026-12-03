@@ -2251,6 +2251,293 @@
    "bridge": false
   },
   {
+   "name": "203 / Oreburgh Gate entrance road",
+   "kind": "road",
+   "path": [
+    [
+     52,
+     20
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "203 / Oreburgh Gate entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     52,
+     22
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "204–205 / Ravaged Path entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     44,
+     17
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "207–208 entrance road",
+   "kind": "road",
+   "path": [
+    [
+     52,
+     27
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "207–208 entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     47,
+     33
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "211 entrance road",
+   "kind": "road",
+   "path": [
+    [
+     33,
+     28
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "211 entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     33,
+     32
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Mt. Coronet / Spear Pillar path entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     45,
+     33
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Wayward Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     40,
+     17
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Turnback Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     39,
+     52
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Pokémon League · Victory Road entrance road",
+   "kind": "road",
+   "path": [
+    [
+     27,
+     53
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Stark Mountain entrance road",
+   "kind": "road",
+   "path": [
+    [
+     26,
+     53
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Lake Verity · cavern entrance road",
+   "kind": "road",
+   "path": [
+    [
+     62,
+     11
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Lake Valor · cavern entrance road",
+   "kind": "road",
+   "path": [
+    [
+     55,
+     44
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Lake Acuity · cavern entrance road",
+   "kind": "road",
+   "path": [
+    [
+     16,
+     33
+    ],
+    [
+     15,
+     32
+    ],
+    [
+     14,
+     31
+    ],
+    [
+     13,
+     30
+    ],
+    [
+     12,
+     29
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Grand Underground · southeast sector entrance road",
+   "kind": "road",
+   "path": [
+    [
+     55,
+     60
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Grand Underground · central sector entrance road",
+   "kind": "road",
+   "path": [
+    [
+     36,
+     49
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Grand Underground · northeast sector entrance road",
+   "kind": "road",
+   "path": [
+    [
+     31,
+     52
+    ],
+    [
+     30,
+     53
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Grand Underground · northern sector entrance road",
+   "kind": "road",
+   "path": [
+    [
+     14,
+     18
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     15,
+     20
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     17,
+     23
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
    "name": "Route 218 (Surf)",
    "kind": "sea",
    "pts": [
@@ -2359,18 +2646,14 @@
    "entrances": [
     [
      52,
-     19
+     20
     ],
     [
      52,
-     24
+     22
     ]
    ],
    "path": [
-    [
-     52,
-     19
-    ],
     [
      52,
      20
@@ -2382,14 +2665,6 @@
     [
      52,
      22
-    ],
-    [
-     52,
-     23
-    ],
-    [
-     52,
-     24
     ]
    ],
    "width": 9,
@@ -2403,7 +2678,7 @@
      17
     ],
     [
-     43,
+     44,
      17
     ]
    ],
@@ -2423,10 +2698,6 @@
     [
      44,
      17
-    ],
-    [
-     43,
-     17
     ]
    ],
    "width": 9,
@@ -2437,26 +2708,14 @@
    "entrances": [
     [
      52,
-     24
+     27
     ],
     [
      47,
-     35
+     33
     ]
    ],
    "path": [
-    [
-     52,
-     24
-    ],
-    [
-     52,
-     25
-    ],
-    [
-     52,
-     26
-    ],
     [
      52,
      27
@@ -2504,14 +2763,6 @@
     [
      47,
      33
-    ],
-    [
-     47,
-     34
-    ],
-    [
-     47,
-     35
     ]
    ],
    "width": 9,
@@ -2522,26 +2773,14 @@
    "entrances": [
     [
      33,
-     25
+     28
     ],
     [
      33,
-     34
+     32
     ]
    ],
    "path": [
-    [
-     33,
-     25
-    ],
-    [
-     33,
-     26
-    ],
-    [
-     33,
-     27
-    ],
     [
      33,
      28
@@ -2561,14 +2800,6 @@
     [
      33,
      32
-    ],
-    [
-     33,
-     33
-    ],
-    [
-     33,
-     34
     ]
    ],
    "width": 9,
@@ -2617,7 +2848,564 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "noRoad": [
+    0
+   ]
+  },
+  {
+   "name": "Wayward Cave entrance",
+   "entrances": [
+    [
+     39,
+     20
+    ],
+    [
+     40,
+     17
+    ]
+   ],
+   "path": [
+    [
+     39,
+     20
+    ],
+    [
+     38,
+     19
+    ],
+    [
+     39,
+     18
+    ],
+    [
+     40,
+     17
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Wayward Cave"
+  },
+  {
+   "name": "Ruin Maniac Cave / Maniac Tunnel entrance",
+   "entrances": [
+    [
+     44,
+     44
+    ],
+    [
+     45,
+     41
+    ]
+   ],
+   "path": [
+    [
+     44,
+     44
+    ],
+    [
+     45,
+     43
+    ],
+    [
+     45,
+     42
+    ],
+    [
+     45,
+     41
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Ruin Maniac Cave / Maniac Tunnel"
+  },
+  {
+   "name": "Turnback Cave entrance",
+   "entrances": [
+    [
+     42,
+     52
+    ],
+    [
+     39,
+     52
+    ]
+   ],
+   "path": [
+    [
+     42,
+     52
+    ],
+    [
+     41,
+     52
+    ],
+    [
+     40,
+     52
+    ],
+    [
+     39,
+     52
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Turnback Cave"
+  },
+  {
+   "name": "Pokémon League · Victory Road entrance",
+   "entrances": [
+    [
+     33,
+     56
+    ],
+    [
+     27,
+     53
+    ]
+   ],
+   "path": [
+    [
+     33,
+     56
+    ],
+    [
+     32,
+     55
+    ],
+    [
+     31,
+     54
+    ],
+    [
+     30,
+     53
+    ],
+    [
+     29,
+     52
+    ],
+    [
+     28,
+     52
+    ],
+    [
+     27,
+     53
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Pokémon League · Victory Road"
+  },
+  {
+   "name": "Stark Mountain entrance",
+   "entrances": [
+    [
+     17,
+     54
+    ],
+    [
+     26,
+     53
+    ]
+   ],
+   "path": [
+    [
+     17,
+     54
+    ],
+    [
+     17,
+     55
+    ],
+    [
+     18,
+     56
+    ],
+    [
+     19,
+     57
+    ],
+    [
+     20,
+     58
+    ],
+    [
+     21,
+     58
+    ],
+    [
+     22,
+     58
+    ],
+    [
+     23,
+     57
+    ],
+    [
+     24,
+     56
+    ],
+    [
+     24,
+     55
+    ],
+    [
+     25,
+     54
+    ],
+    [
+     26,
+     53
+    ]
+   ],
+   "width": 9,
+   "style": "volcanic",
+   "access": "Stark Mountain"
+  },
+  {
+   "name": "Iron Island entrance",
+   "entrances": [
+    [
+     30,
+     15
+    ],
+    [
+     34,
+     21
+    ]
+   ],
+   "path": [
+    [
+     30,
+     15
+    ],
+    [
+     29,
+     16
+    ],
+    [
+     30,
+     17
+    ],
+    [
+     31,
+     18
+    ],
+    [
+     32,
+     19
+    ],
+    [
+     33,
+     20
+    ],
+    [
+     34,
+     21
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Iron Island"
+  },
+  {
+   "name": "Lake Verity · cavern entrance",
+   "entrances": [
+    [
+     59,
+     12
+    ],
+    [
+     62,
+     11
+    ]
+   ],
+   "path": [
+    [
+     59,
+     12
+    ],
+    [
+     60,
+     11
+    ],
+    [
+     61,
+     10
+    ],
+    [
+     62,
+     11
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Lake Verity · cavern"
+  },
+  {
+   "name": "Lake Valor · cavern entrance",
+   "entrances": [
+    [
+     53,
+     47
+    ],
+    [
+     55,
+     44
+    ]
+   ],
+   "path": [
+    [
+     53,
+     47
+    ],
+    [
+     53,
+     46
+    ],
+    [
+     54,
+     45
+    ],
+    [
+     55,
+     44
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Lake Valor · cavern"
+  },
+  {
+   "name": "Lake Acuity · cavern entrance",
+   "entrances": [
+    [
+     11,
+     28
+    ],
+    [
+     16,
+     33
+    ]
+   ],
+   "path": [
+    [
+     11,
+     28
+    ],
+    [
+     12,
+     29
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     13,
+     31
+    ],
+    [
+     14,
+     32
+    ],
+    [
+     15,
+     32
+    ],
+    [
+     16,
+     33
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Lake Acuity · cavern"
+  },
+  {
+   "name": "Grand Underground · southeast sector entrance",
+   "entrances": [
+    [
+     56,
+     55
+    ],
+    [
+     55,
+     60
+    ]
+   ],
+   "path": [
+    [
+     56,
+     55
+    ],
+    [
+     55,
+     56
+    ],
+    [
+     55,
+     57
+    ],
+    [
+     55,
+     58
+    ],
+    [
+     55,
+     59
+    ],
+    [
+     55,
+     60
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Grand Underground · southeast sector"
+  },
+  {
+   "name": "Grand Underground · central sector entrance",
+   "entrances": [
+    [
+     36,
+     43
+    ],
+    [
+     36,
+     49
+    ]
+   ],
+   "path": [
+    [
+     36,
+     43
+    ],
+    [
+     35,
+     44
+    ],
+    [
+     34,
+     45
+    ],
+    [
+     33,
+     46
+    ],
+    [
+     34,
+     47
+    ],
+    [
+     35,
+     48
+    ],
+    [
+     36,
+     49
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Grand Underground · central sector"
+  },
+  {
+   "name": "Grand Underground · northeast sector entrance",
+   "entrances": [
+    [
+     26,
+     48
+    ],
+    [
+     31,
+     52
+    ]
+   ],
+   "path": [
+    [
+     26,
+     48
+    ],
+    [
+     27,
+     48
+    ],
+    [
+     28,
+     49
+    ],
+    [
+     29,
+     50
+    ],
+    [
+     30,
+     51
+    ],
+    [
+     31,
+     52
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Grand Underground · northeast sector"
+  },
+  {
+   "name": "Grand Underground · northern sector entrance",
+   "entrances": [
+    [
+     8,
+     23
+    ],
+    [
+     14,
+     18
+    ]
+   ],
+   "path": [
+    [
+     8,
+     23
+    ],
+    [
+     8,
+     22
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     11,
+     19
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     14,
+     18
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Grand Underground · northern sector"
   }
  ],
  "caverns": [

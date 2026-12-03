@@ -65,8 +65,8 @@ Each landmass can have two more files next to its matrix, named in its config en
 
 **`<region>.places.json`:**
 - `towns`: `name`, `cells`, `village` (fallback list, default `set:minecraft:villages`), `gym`, `buildings`, `allow`, and optionally `centre` (`[row, column]`, fractional: where the village goes when the town's cells reach further to one side), `onWater` (a floating town), `maxBuildings` (cap on the village's buildings).
-- `routes`: `name`, ordered `path` of cells, `width` (blocks), `surface`.
-- `caves`: `name`, ordered `path`, `width`, `style`.
+- `routes`: `name`, ordered `path` of cells, `width` (blocks), `surface`, and optionally `bridge` (a bridge route over the sea) and `connector` (a short road to a cave mouth: it cuts through the hillside to the mouth instead of climbing over it).
+- `caves`: `name`, ordered `path`, `width`, `style`, and optionally `access` (the cavern this passage leads into) and `noRoad` (path ends, `0` or `-1`, that no road should reach, e.g. a mouth on a summit pad).
 - `landmarks`: `name`, `cells`, `structure`, `allow`, and optionally `anchor`, `depth`, `without`, `centre`, `pad`, `offset`, `rotation` (see Landmarks below).
 - `ports`: `name`, `town`, `cell` (the town cell the pier leaves from), `side` (`N`/`S`/`E`/`W`, toward the sea), `pier` (default true), `lighthouse` (default false; `true` = at the pier head, `N`/`S`/`E`/`W` = on the shore at that end of the town's sea edge), `boat` (default false). Cobble Regions builds a plank pier from the shore in front of that cell out to water at least 5 deep (posts, rails, lanterns, a wider head, a ladder at the end), a lighthouse where asked, and with `boat` a small ferry boat (14-18 blocks, colours varying per town) moored on the other side of the head.
 - `lakes`: `name`, `cells`, `level`, `depth`; or a round lake: `circle` `[row, column, radius]` (centre fractional, radius in blocks), `level` or `below`, `bank`, `depth` (see Lakes below).
@@ -85,6 +85,9 @@ What Cobble Regions does with them:
   - The surface comes from the route's `surface` words (dirt path, gravel, sand/sandstone, red sand, snow, mud, boardwalk/planks, cobble/stone, brick, moss) or, without one, from the biome.
   - Water crossings get plank bridges at the waterline.
 - **Cave routes:** a tunnel (default 9 wide, about 7 high, arched) runs between the two entrances, its floor sloping from one entrance's ground level to the other's. Inside, water is drained, the floor gets the `style`'s blocks (stone, ice, crystal, dark, sand, volcanic), and there's a lantern about every 20 blocks.
+  - The floor never climbs or falls faster than 0.3 anywhere along the route, and stays under at least 21 blocks of rock under open land.
+  - A surface mouth opens at the natural ground there (a landmark pad's height on a pad; no further from a town its road runs straight into than that road can climb), with a mound over the passage and level ground in front. A road crossing or ending at the mouth (`E` cell) comes down to its floor.
+  - A mouth inside a town is moved to the first cell past it.
 - **Landmarks:** placed at their cell's centre from the fallback list. Legendary ones lose their random copies.
   - `anchor` moves the structure up or down after it's generated: `"ground"` (or `"seabed"`) puts its bottom `depth` blocks below the solid ground or seabed at its centre; `"buried"` puts its top `depth` blocks below the ground. Without it the structure keeps its own height (some, like Terralith's mage towers, have a fixed Y and need `"ground"`).
   - `without` drops pieces by piece type id or template name, e.g. `["minecraft:shpr"]` leaves a stronghold's portal room out.
@@ -100,7 +103,8 @@ What Cobble Regions does with them:
 **Caverns** (`caverns` in the places file: `name`, `cells`, `depth`, `height`, `style`, `structure`):
 - A big underground room under those cells, with a flat floor `depth` blocks below the natural ground at its centre and a domed roof `height` blocks high.
 - It's drained, gets a styled floor and a few lanterns.
-- A cave route whose path ends on a cavern cell runs down to the cavern floor.
+- A cave route whose path ends on a cavern cell runs down to the cavern floor. The converter only does this for entrance passages: every game cave route opens on the surface at both ends, and its end cells leave any cavern.
+- Every cavern can be reached: one a cave route passes through is reached that way; any other gets an entrance passage from its edge to a surface mouth (`access`), long enough to climb out at about 0.3, and every surface mouth no road reaches gets a short `connector` road to the nearest route or town (`cave_connectors` in the converter).
 - An optional `structure` is placed on the cavern floor; `sink` sets its bottom that many blocks below the floor (a structure taller than the room then rises into the rock above).
 
 **Lakes** (`lakes`): a basin filled with water to `level` (top water block Y), `depth` deep in the middle, under its `cells`. A round lake (`circle`) has a shore that wobbles smoothly around the circle instead of following the cells; `below` sets its level that many blocks under the median natural ground around its rim (instead of `level`), and `bank` (default 14) is how far the slope from the water up to the natural ground reaches, so a wide bank on a summit makes a crater.

@@ -195,8 +195,8 @@
    "elevation": "sinnoh.elevation.txt",
    "features": "sinnoh.features.txt",
    "places": "sinnoh.places.json",
-   "originX": -6000,
-   "originZ": 6320,
+   "originX": -5920,
+   "originZ": 6160,
    "cellSize": 80,
    "spawn": false
   },
@@ -287,8 +287,8 @@
   "Ĵ": "terralith:amethyst_rainforest",
   "Đ": "minecraft:jungle",
   "į": "terralith:savanna_slopes",
-  "ŧ": "terralith:cloud_forest",
   "Ě": "minecraft:savanna_plateau",
+  "ŧ": "terralith:cloud_forest",
   "ń": "terralith:mirage_isles",
   "t:swamp": {
    "biome": "minecraft:swamp"
@@ -404,8 +404,8 @@
   {
    "label": "Turnback Cave",
    "biome": "minecraft:deep_dark",
-   "x": -3840,
-   "z": 8240,
+   "x": -3760,
+   "z": 8080,
    "radius": 521,
    "minY": -64,
    "maxY": 0
@@ -459,8 +459,8 @@
  },
  "strongholds": [
   {
-   "x": -920,
-   "z": -600
+   "x": -760,
+   "z": -280
   }
  ],
  "biomeFallbacks": {

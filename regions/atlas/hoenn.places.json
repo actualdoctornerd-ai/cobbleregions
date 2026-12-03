@@ -1800,6 +1800,140 @@
    "bridge": false
   },
   {
+   "name": "116 / Rusturf entrance road",
+   "kind": "road",
+   "path": [
+    [
+     24,
+     12
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "116 / Rusturf entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     24,
+     20
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Victory Road entrance road",
+   "kind": "road",
+   "path": [
+    [
+     33,
+     69
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Victory Road entrance road (2)",
+   "kind": "road",
+   "path": [
+    [
+     32,
+     69
+    ],
+    [
+     33,
+     69
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Granite Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     40,
+     19
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Meteor Falls entrance road",
+   "kind": "road",
+   "path": [
+    [
+     27,
+     9
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Shoal Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     28,
+     55
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Seafloor Cavern entrance road",
+   "kind": "road",
+   "path": [
+    [
+     37,
+     70
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Cave of Origin entrance road",
+   "kind": "road",
+   "path": [
+    [
+     23,
+     59
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Scorched Slab entrance road",
+   "kind": "road",
+   "path": [
+    [
+     24,
+     30
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
    "name": "Route 103 crossing",
    "kind": "sea",
    "pts": [
@@ -2034,26 +2168,14 @@
    "entrances": [
     [
      24,
-     9
+     12
     ],
     [
-     26,
+     24,
      20
     ]
    ],
    "path": [
-    [
-     24,
-     9
-    ],
-    [
-     24,
-     10
-    ],
-    [
-     24,
-     11
-    ],
     [
      24,
      12
@@ -2089,14 +2211,6 @@
     [
      24,
      20
-    ],
-    [
-     25,
-     20
-    ],
-    [
-     26,
-     20
     ]
    ],
    "width": 9,
@@ -2106,8 +2220,8 @@
    "name": "Victory Road",
    "entrances": [
     [
-     35,
-     70
+     33,
+     69
     ],
     [
      32,
@@ -2115,14 +2229,6 @@
     ]
    ],
    "path": [
-    [
-     35,
-     70
-    ],
-    [
-     34,
-     70
-    ],
     [
      33,
      69
@@ -2134,6 +2240,346 @@
    ],
    "width": 9,
    "style": "stone"
+  },
+  {
+   "name": "Granite Cave entrance",
+   "entrances": [
+    [
+     44,
+     16
+    ],
+    [
+     40,
+     19
+    ]
+   ],
+   "path": [
+    [
+     44,
+     16
+    ],
+    [
+     43,
+     16
+    ],
+    [
+     42,
+     17
+    ],
+    [
+     41,
+     18
+    ],
+    [
+     40,
+     19
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Granite Cave"
+  },
+  {
+   "name": "Meteor Falls entrance",
+   "entrances": [
+    [
+     20,
+     10
+    ],
+    [
+     27,
+     9
+    ]
+   ],
+   "path": [
+    [
+     20,
+     10
+    ],
+    [
+     21,
+     9
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     23,
+     7
+    ],
+    [
+     24,
+     6
+    ],
+    [
+     25,
+     6
+    ],
+    [
+     26,
+     7
+    ],
+    [
+     27,
+     8
+    ],
+    [
+     27,
+     9
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Meteor Falls"
+  },
+  {
+   "name": "Fiery Path / Mt. Chimney depths entrance",
+   "entrances": [
+    [
+     22,
+     28
+    ],
+    [
+     25,
+     34
+    ]
+   ],
+   "path": [
+    [
+     22,
+     28
+    ],
+    [
+     22,
+     29
+    ],
+    [
+     21,
+     30
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     25,
+     34
+    ]
+   ],
+   "width": 9,
+   "style": "volcanic",
+   "access": "Fiery Path / Mt. Chimney depths"
+  },
+  {
+   "name": "Shoal Cave entrance",
+   "entrances": [
+    [
+     23,
+     60
+    ],
+    [
+     28,
+     55
+    ]
+   ],
+   "path": [
+    [
+     23,
+     60
+    ],
+    [
+     24,
+     59
+    ],
+    [
+     25,
+     58
+    ],
+    [
+     26,
+     57
+    ],
+    [
+     27,
+     56
+    ],
+    [
+     28,
+     55
+    ]
+   ],
+   "width": 9,
+   "style": "ice",
+   "access": "Shoal Cave"
+  },
+  {
+   "name": "Seafloor Cavern entrance",
+   "entrances": [
+    [
+     35,
+     65
+    ],
+    [
+     37,
+     70
+    ]
+   ],
+   "path": [
+    [
+     35,
+     65
+    ],
+    [
+     34,
+     66
+    ],
+    [
+     35,
+     67
+    ],
+    [
+     36,
+     68
+    ],
+    [
+     37,
+     69
+    ],
+    [
+     37,
+     70
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Seafloor Cavern"
+  },
+  {
+   "name": "Cave of Origin entrance",
+   "entrances": [
+    [
+     28,
+     54
+    ],
+    [
+     23,
+     59
+    ]
+   ],
+   "path": [
+    [
+     28,
+     54
+    ],
+    [
+     27,
+     55
+    ],
+    [
+     26,
+     56
+    ],
+    [
+     25,
+     57
+    ],
+    [
+     24,
+     58
+    ],
+    [
+     23,
+     59
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Cave of Origin"
+  },
+  {
+   "name": "New Mauville entrance",
+   "entrances": [
+    [
+     29,
+     31
+    ],
+    [
+     26,
+     34
+    ]
+   ],
+   "path": [
+    [
+     29,
+     31
+    ],
+    [
+     28,
+     32
+    ],
+    [
+     27,
+     33
+    ],
+    [
+     26,
+     34
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "New Mauville"
+  },
+  {
+   "name": "Scorched Slab entrance",
+   "entrances": [
+    [
+     19,
+     33
+    ],
+    [
+     24,
+     30
+    ]
+   ],
+   "path": [
+    [
+     19,
+     33
+    ],
+    [
+     20,
+     32
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     24,
+     30
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Scorched Slab"
   }
  ],
  "caverns": [

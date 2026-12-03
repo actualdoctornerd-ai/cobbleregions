@@ -222,6 +222,10 @@ These two causes are behind many sightings in later steps. Finish them first.
   All 12 Kanto/Johto mouths open on two seeds. Open: 18 surface mouths have no road leading to them (Ice Path,
   Rusturf, Hoenn Victory Road, Oreburgh Gate, 207-208, 211, Twist Mountain, the Reversal passage, both ends each; the
   Spear Pillar path by design); Ice Path's east mouth on one seed has a 2-block lip and powder snow outside.
+  Connectors (2026-12-03): every surface mouth no road reached gets a short road (converter `cave_connectors`,
+  `connector` routes cut through the hillside instead of climbing over it), and a mouth beside a town opens at a height
+  its road can reach from the town. On two seeds every checked mouth has a road and opens; open: trees (a mangrove root
+  at the Whirl Islands entrance) can grow on the level ground in front of a mouth.
 - **Size:** M
 - **Where:** cave routes in `world/Places`, `mixin/SurfacePaintMixin`
 - **Problem:** mouths on steep ground don't reach the surface: the approach climbs to a crater above the tunnel
@@ -250,8 +254,13 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-04 Caverns as several natural chambers
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** todo
-- **Size:** L (split before starting: chamber layout, passages, surface entrances)
+- **Status:** todo. Surface entrances done (2026-12-03): every cavern is reached by a cave route or an entrance
+  passage (converter `cave_connectors`). The maintainer's ask for the rest: "really large natural caves, with
+  lanterns in them and more structures", like the huge caves found in the wild; the cave route goes through, "with
+  bridges/cave floor", with "some forks in the route going through the cave"; special ones get block replacement; not
+  lake caverns like Dragon's Den. Proposal (not yet approved): carve them with vanilla's cave noise (the cheese caves)
+  from `RandomStateMixin`, prototyped on Mt. Moon with renders first.
+- **Size:** L (split before starting: natural shape, the route through it, lanterns and structures, block replacement)
 - **Where:** caverns in `world/Places`, `gen/ShapeFunctions`
 - **Problem:** caverns are one huge, flat, regular room: 09.12.42 (east of Pewter), 09.29.20 (Seafoam Islands).
   Build them as several chambers of varied size with uneven floors and ceilings, joined by short route-like
