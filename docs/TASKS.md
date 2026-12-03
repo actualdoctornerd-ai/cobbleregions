@@ -205,7 +205,11 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-01 Cave mouths open at gentle ground
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** todo
+- **Status:** in progress. `Places`: every cave mouth gets a level approach in front (cut and filled to the mouth floor until the
+  natural ground stays at or below it, up to 96 blocks), and its floor never rises or falls faster than 0.3 going in
+  (longer, straighter ramps under the mouth mound). 2026-12-02: Mt. Moon west, Diglett west and both Spear Pillar path
+  mouths open on the fixed and a random seed. Open: on one random seed Diglett's west mouth faced a stone hill 9 blocks
+  out that the height estimate didn't see; not reproduced on a second random seed.
 - **Size:** M
 - **Where:** cave routes in `world/Places`, `mixin/SurfacePaintMixin`
 - **Problem:** mouths on steep ground don't reach the surface: the approach climbs to a crater above the tunnel
@@ -490,12 +494,10 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-02 Cave route to Spear Pillar
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** in progress. `SUMMIT_SITES` adds 'Mt. Coronet / Spear Pillar path': a 7-tile cave route from beside
-  the pillar south down the range to beside Hearthome (its ends are kept out of the Coronet caverns, and a route end on
-  a landmark pad now opens onto the pad: `Places.mouthFloor`). Verified on seed 20261127: the tunnel runs from the
-  flat top (Y 198) to Y 103 under rock all the way. Open: (1) the first ~60 blocks drop ~50 blocks, too steep to walk,
-  because the floor keeps 21 blocks under the summit's falling ground; (2) the south mouth ends ~15 blocks short of the
-  hillside (estimated ground Y 103, real ~120): the general mouth problem, C-01. Not yet checked on a random seed.
+- **Status:** in progress. 'Mt. Coronet / Spear Pillar path' (SUMMIT_SITES) runs from Spear Pillar's flat top south to
+  beside Hearthome. 2026-12-02, fixed and random seed: both mouths open, no stretch steeper than 0.3 near either mouth,
+  the steepest 20-block stretch 0.52 / 0.42 (mid-route, where it follows dips in the ground above). Open: on the random
+  seed the flat top sits at the foot of a much higher peak (see P-01), so the route runs under that peak.
 - **Size:** M (after P-01 and C-01)
 - **Where:** `tools/convert_atlas.py` (caves), cave routes in `world/Places`
 - **Problem:** a cave route through Coronet should rise to an exit at the summit beside the pillar.

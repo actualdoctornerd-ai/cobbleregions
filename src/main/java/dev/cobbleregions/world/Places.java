@@ -283,6 +283,9 @@ public final class Places {
         Double[] ground;   // natural ground at each polyline point (lazy), to keep the tunnel underground
         /** A cave route (not a ridge bore under a road): its surface ends get a mound with an arched mouth (see column). */
         boolean cave;
+        /** Per surface end (lazy): how far the floor ramps from the mouth down to its covered depth, and how far the level
+         *  approach in front of the mouth reaches (see rampLength, apronLength). */
+        volatile Double rampA, rampB, apronA, apronB;
         Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {
             this.name = name; this.style = style; this.halfWidth = halfWidth;
             this.px = poly[0]; this.pz = poly[1]; this.ps = poly[2];
@@ -1436,8 +1439,15 @@ public final class Places {
             Tunnel t = tunnels.get(ti);
             for (int s = 0; s < t.px.length - 1; s++) addSegment(new int[]{2, ti, s}, t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], t.halfWidth + 2);
             if (t.cave) for (int s = 0; s < t.px.length - 1; s++) { // the mouth mound over each surface end's ramp
-                boolean nearA = t.endA == null && t.ps[s] < MOUTH_REACH, nearB = t.endB == null && t.length() - t.ps[s + 1] < MOUTH_REACH;
+                double reach = Math.max(MOUTH_REACH, Math.min(MAX_RAMP, t.length() * MAX_RAMP_SHARE) + 10);
+                boolean nearA = t.endA == null && t.ps[s] < reach, nearB = t.endB == null && t.length() - t.ps[s + 1] < reach;
                 if (nearA || nearB) addSegment(new int[]{8, ti, s}, t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], t.halfWidth + MOUND_SIDE);
+            }
+            if (t.cave) for (int end = 0; end < 2; end++) {   // the level approach in front of each surface mouth
+                if ((end == 0 ? t.endA : t.endB) != null) continue;
+                double[] m = mouthDir(t, end == 0);
+                addSegment(new int[]{9, ti, end}, m[0], m[1], m[0] + m[2] * (MAX_APRON + APRON_FADE), m[1] + m[3] * (MAX_APRON + APRON_FADE),
+                        t.halfWidth + APRON_SIDE);
             }
         }
         for (int ci = 0; ci < caverns.size(); ci++) {
@@ -1675,6 +1685,7 @@ public final class Places {
         double roadW = 0, townW = 0, townH = 0, riverW = 0, riverH = 0, water = Double.NaN;
         double roadEdge = Double.MAX_VALUE, riverEdge = Double.MAX_VALUE, tunnelD = Double.MAX_VALUE, tunnelFloor = 0, tunnelS = 0;
         double moundH = Double.NEGATIVE_INFINITY; // a cave mouth's mound (raises the ground only)
+        double apronW = 0, apronH = 0;             // the level approach in front of a cave mouth (cuts and fills)
         double cavernFloor = 0, cavernTop = 0, roadS = 0, deck = Double.NaN, deckEdge = Double.MAX_VALUE, edgeH = Double.NaN, padW = 0, padH = 0, padCore = 0, landW = 0, landH = 0, landRaw = 0;
         double roadCore = 0, roadAccW = 0, roadAccH = 0, roadGradeH = 0; // road corridors: strongest core weight, height blended over nearby roads; grade (same weights)
         double boreD = Double.MAX_VALUE, otherD = Double.MAX_VALUE; // distance to a ridge tunnel's line / to the open road
@@ -1772,6 +1783,11 @@ public final class Places {
                     double sArc = t.ps[s] + (t.ps[s + 1] - t.ps[s]) * p[1];
                     double h = mouthMound(t, s, p, sArc, x, z);
                     if (h > moundH) moundH = h;
+                }
+                case 9 -> {
+                    Tunnel t = tunnels.get(ref[1]);
+                    double[] a = mouthApron(t, ref[2] == 0, x, z);
+                    if (a != null && a[0] > apronW) { apronW = a[0]; apronH = a[1]; }
                 }
                 case 3 -> {
                     Cavern cv = caverns.get(ref[1]);
@@ -1953,6 +1969,12 @@ public final class Places {
             // a town's levelled ground (its core) is never raised by a mound
             if (town != null && townRaw >= 0.999) keep = 0;
             if (moundH > base && keep > 0) { flatH = base + (moundH - base) * keep; flatW = 1; }
+        }
+        if (apronW > 0 && Double.isNaN(water) && !(town != null && townRaw >= 0.999) && roadCore < 0.999) {
+            // In front of a cave mouth the ground is levelled to the mouth's floor (cut through a bump, filled over a dip),
+            // so the mouth always opens onto walkable ground (playtest 2026-12-01: mouths blocked by the slope in front).
+            double base = flatW > 0 ? flatH * flatW + naturalNear(x, z) * (1 - flatW) : naturalNear(x, z);
+            flatH = base + (apronH - base) * apronW; flatW = Math.max(flatW, apronW);
         }
         if (flatW <= 0 && tunnel == null && road == null && cavern == null) return Column.NONE;
         return new Column(flatW, flatH, roadEdge, road, townW > 0 ? town : null, tunnelD, tunnelFloor, tunnelS, tunnel,
@@ -2758,8 +2780,17 @@ public final class Places {
         // Under flat land the straight line between entrances would be an open trench: keep at least
         // TUNNEL_COVER blocks of ground over the arch, ramping down from each surface entrance.
         double ground = tunnelGround(t, s);
-        double ramp = smoothstep(0, t.cave ? TUNNEL_RAMP : 40, Math.min(t.endA != null ? 1e9 : s, t.endB != null ? 1e9 : t.length() - s));
-        return base * (1 - ramp) + Math.min(base, ground - TUNNEL_COVER) * ramp;
+        double ramp = t.cave
+                ? Math.min(t.endA != null ? 1 : rampShape(s, rampLength(t, true)), t.endB != null ? 1 : rampShape(t.length() - s, rampLength(t, false)))
+                : smoothstep(0, 40, Math.min(t.endA != null ? 1e9 : s, t.endB != null ? 1e9 : t.length() - s));
+        double floor = base * (1 - ramp) + Math.min(base, ground - TUNNEL_COVER) * ramp;
+        if (t.cave) {   // walkable from each surface mouth: going in, the floor never falls or rises faster than RAMP_GRADE
+            if (t.endA == null) floor = Math.max(floor, a - RAMP_GRADE * s);
+            if (t.endB == null) floor = Math.max(floor, b - RAMP_GRADE * (t.length() - s));
+            if (t.endA == null) floor = Math.min(floor, a + RAMP_GRADE * s);
+            if (t.endB == null) floor = Math.min(floor, b + RAMP_GRADE * (t.length() - s));
+        }
+        return floor;
     }
 
     /** Floor height of a cave route's surface mouth at (x, z): a landmark pad's height there, else the natural ground. */
@@ -2768,6 +2799,79 @@ public final class Places {
             if (Math.hypot(x - c[0], z - c[1]) <= c[2]) return landPadHeight(lp);
         return Math.max(seaLevel() + 1, estimate(x, z));
     }
+
+    /**
+     * How far a cave route's floor ramps from a surface mouth down to its covered depth: TUNNEL_RAMP, or longer where the
+     * floor has far to fall (a mouth on a summit pad above lower ground), so the grade stays near RAMP_GRADE; at most
+     * MAX_RAMP and MAX_RAMP_SHARE of the route. Under the stretched ramp the mouth mound keeps the passage covered.
+     */
+    double rampLength(Tunnel t, boolean atA) {
+        Double v = atA ? t.rampA : t.rampB;
+        if (v != null) return v;
+        double floor = atA ? (t.floorA != null ? t.floorA : mouthFloor(t.ax, t.az)) : (t.floorB != null ? t.floorB : mouthFloor(t.bx, t.bz));
+        double low = Double.MAX_VALUE, L = t.length();
+        for (double d = 0; d <= Math.min(L, MAX_RAMP); d += 16) low = Math.min(low, tunnelGround(t, atA ? d : L - d) - TUNNEL_COVER);
+        double drop = Math.max(0, floor - low);
+        v = Math.max(TUNNEL_RAMP, Math.min(Math.min(MAX_RAMP, L * MAX_RAMP_SHARE), drop * 1.2 / RAMP_GRADE));
+        if (estimator != null) { if (atA) t.rampA = v; else t.rampB = v; }
+        return v;
+    }
+
+    /** A mouth ramp's progress at distance d from the mouth: an S-curve for the usual ramp; for a stretched one, mostly
+     *  straight (its steepest part only ~1.2x its average grade instead of 1.5x). */
+    static double rampShape(double d, double len) {
+        double u = Math.max(0, Math.min(1, d / len));
+        return len <= TUNNEL_RAMP ? smoothstep(0, len, d) : (smoothstep(0, 1, u) + 2 * u) / 3;
+    }
+
+    /** A surface mouth's position and outward direction {x, z, dx, dz} (unit), from its end of the polyline. */
+    static double[] mouthDir(Tunnel t, boolean atA) {
+        int n = t.px.length - 1;
+        double mx = atA ? t.px[0] : t.px[n], mz = atA ? t.pz[0] : t.pz[n];
+        double ox = atA ? t.px[0] - t.px[1] : t.px[n] - t.px[n - 1], oz = atA ? t.pz[0] - t.pz[1] : t.pz[n] - t.pz[n - 1];
+        double ol = Math.hypot(ox, oz);
+        return ol > 0 ? new double[]{mx, mz, ox / ol, oz / ol} : new double[]{mx, mz, 0, 0};
+    }
+
+    /**
+     * The level approach in front of a surface mouth: {weight, height} at (x, z), or null. Out along the mouth's outward
+     * direction the ground is held at the mouth's floor until the natural ground has come down to it (at most MAX_APRON
+     * blocks), then blends back over APRON_FADE; across, full width over the passage, blending out over APRON_SIDE.
+     */
+    private double[] mouthApron(Tunnel t, boolean atA, double x, double z) {
+        double[] m = mouthDir(t, atA);
+        double ahead = (x - m[0]) * m[2] + (z - m[1]) * m[3];
+        if (ahead < -4) return null;
+        double lat = Math.abs((x - m[0]) * m[3] - (z - m[1]) * m[2]);
+        double len = apronLength(t, atA);
+        double wAhead = 1 - smoothstep(len, len + APRON_FADE, ahead);
+        double wSide = 1 - smoothstep(t.halfWidth + 1, t.halfWidth + APRON_SIDE, lat);
+        double w = wAhead * wSide;
+        if (w <= 0) return null;
+        return new double[]{w, tunnelFloor(t, atA ? 0 : t.length())};
+    }
+
+    /** How far the level approach in front of a surface mouth reaches: until the natural ground stays at or below the floor (lazy). */
+    double apronLength(Tunnel t, boolean atA) {
+        Double v = atA ? t.apronA : t.apronB;
+        if (v != null) return v;
+        double[] m = mouthDir(t, atA);
+        double floor = tunnelFloor(t, atA ? 0 : t.length());
+        double len = MAX_APRON;
+        search:
+        for (double d = 8; d <= MAX_APRON; d += 4) {   // the first spot from which the ground stays at or below the floor
+            for (double e = d; e <= d + 24; e += 4)
+                if (estimate(m[0] + m[2] * e, m[1] + m[3] * e) > floor + 1) continue search;
+            len = d; break;
+        }
+        if (estimator != null) { if (atA) t.apronA = len; else t.apronB = len; }
+        return len;
+    }
+
+    /** Longest ramp from a surface mouth, as a share of the route and in blocks, and its target grade. */
+    static final double MAX_RAMP = 400, MAX_RAMP_SHARE = 0.6, RAMP_GRADE = 0.3;
+    /** The level approach in front of a cave mouth: longest reach, fade-out beyond it, and side blend (blocks). */
+    static final double MAX_APRON = 96, APRON_FADE = 16, APRON_SIDE = 14;
 
     /** Rock over a cave route's floor under open land: the arch (TUNNEL_ARCH) plus 7. */
     static final double TUNNEL_COVER = 7 + 14;
@@ -2789,7 +2893,8 @@ public final class Places {
     private double mouthMound(Tunnel t, int seg, double[] p, double sArc, double x, double z) {
         double fromA = t.endA == null ? sArc : Double.MAX_VALUE, fromB = t.endB == null ? t.length() - sArc : Double.MAX_VALUE;
         double e = Math.min(fromA, fromB);
-        if (e > MOUTH_REACH) return Double.NEGATIVE_INFINITY;
+        double reach = rampLength(t, fromA <= fromB) + 10;
+        if (e > reach) return Double.NEGATIVE_INFINITY;
         double top = tunnelFloor(t, sArc) + TUNNEL_ARCH + MOUND_COVER;
         double lat = p[0], ahead = 0;
         boolean atA = fromA <= fromB;
@@ -2804,7 +2909,7 @@ public final class Places {
         if (ahead > 0) lat = Math.sqrt(Math.max(0, lat * lat - ahead * ahead));
         double h = top - Math.max(0, lat - t.halfWidth - 1) * MOUND_SLOPE - Math.max(0, ahead) * 1.2;
         // Past the ramp the passage is deep enough on its own: the mound sinks back into the land.
-        double fade = 1 - smoothstep(MOUTH_REACH - 30, MOUTH_REACH, e);
+        double fade = 1 - smoothstep(reach - 30, reach, e);
         return h - (1 - fade) * 40;
     }
 
