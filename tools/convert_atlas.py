@@ -3073,6 +3073,7 @@ class Landmass:
         if not hasattr(self, 'ruins'):
             self.ruins = []
         self.indigo_plateau()
+        self.mouths_out_of_caverns()
         self.summit_sites()
         for l in self.landmarks:
             sid = l['structure'][0]
@@ -3180,6 +3181,28 @@ class Landmass:
                            'path': [[a + 1, b + 1] for a, b in path], 'width': 9, 'style': 'stone', 'region': l['region']})
         self.report['notes'].append(f"{l['region']}: {cv['name']}: a {len(path)}-tile cave route from beside {l['name']} "
                                     f"to tile [{path[-1][0] + 1}, {path[-1][1] + 1}] (level {lvl(*path[-1])}).")
+
+    def mouths_out_of_caverns(self):
+        """Every cave route opens on the surface at both ends, as in the games: a route whose end tile lay on a cavern tile
+        led down into that cavern and stopped (Mt. Moon ended in Cerulean Cave, Ice Path in Dragon's Den), and the road on
+        that side was pinned to the cavern floor. Those end tiles leave the cavern; a route still crossing a cavern on its
+        way passes through it."""
+        town_tiles = {tuple(x) for t in self.towns for x in t['cells']}
+        for cv in self.caves:
+            # Cobble Regions moves a mouth that lies in a town to the first tile past it (Places.mouthsOutOfTowns), so
+            # that tile leaves the cavern too.
+            p = [tuple(x) for x in cv['path']]
+            i, j = 0, len(p) - 1
+            while i < j and p[i] in town_tiles: i += 1
+            while j > i and p[j] in town_tiles: j -= 1
+            ends = set(p[:i + 1]) | set(p[j:])   # town tiles at each end, and the tile each mouth ends up on
+            for cvn in self.caverns:
+                if cvn.get('region', cv['region']) != cv['region']:
+                    continue
+                kept = [x for x in cvn['cells'] if tuple(x) not in ends]
+                if len(kept) < len(cvn['cells']):
+                    self.report['notes'].append(f"{cv['region']}: {cv['name']}: end tile left the {cvn['name']} cavern, so the route opens on the surface.")
+                    cvn['cells'] = kept
 
     def indigo_plateau(self):
         """Both leagues at Indigo Plateau as one complex: side by side on one plateau, facing a shared plaza at the end of

@@ -214,6 +214,14 @@ These two causes are behind many sightings in later steps. Finish them first.
   removed Diglett's 50-block drops and Mt. Moon's steep end; steepest stretch 0.37 on two seeds (was 1.45). Open: on
   a third random seed both Diglett mouths were blocked again, 9 blocks out: Route 2 and Route 11 arrive 16-20 blocks
   above the mouth floor (the mouth sits in a dip that the road's grade passes over), and the road wins over the apron.
+  Cause found and fixed the same day: mouth floors (and tunnel ground, cavern floors, town heights) were cached the
+  first time they were asked for, which could be before the terrain was known, so they kept the placeholder Y 64
+  (Diglett's west mouth on a hillside at 97). They are now kept only once the terrain is known. Roads also come back
+  down to a mouth's floor at their usual grade after being lifted over water or out of deep cuts, and every cave
+  route's ends (and the town tiles at its ends) leave any cavern, so both ends are surface mouths as in the games.
+  All 12 Kanto/Johto mouths open on two seeds. Open: 18 surface mouths have no road leading to them (Ice Path,
+  Rusturf, Hoenn Victory Road, Oreburgh Gate, 207-208, 211, Twist Mountain, the Reversal passage, both ends each; the
+  Spear Pillar path by design); Ice Path's east mouth on one seed has a 2-block lip and powder snow outside.
 - **Size:** M
 - **Where:** cave routes in `world/Places`, `mixin/SurfacePaintMixin`
 - **Problem:** mouths on steep ground don't reach the surface: the approach climbs to a crater above the tunnel

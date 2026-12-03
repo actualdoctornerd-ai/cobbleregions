@@ -588,10 +588,14 @@ public final class Places {
                 seaK[k] = h < sea - 2 && lm.sdfBlocks(lm.gu(q[0]), lm.gv(q[1])) < 8; // open sea (natural ground under the water)
             }
             Double[] pin = new Double[n];
+            boolean[] pinMouth = new boolean[n];   // pinned to a cave route's surface mouth
             for (int i = 0; i < r.nx.length; i++) {
                 if (r.nodeAnchor[i] == null || r.nodeAnchor[i] instanceof String) continue; // switchback turns: shape only, no height
                 double si = i == 0 ? 0 : i == r.nx.length - 1 ? L : nodeArc(r, i);
-                pin[(int) Math.round(si / ds)] = rawNode(r, i);
+                int k = (int) Math.round(si / ds);
+                pin[k] = rawNode(r, i);
+                if (r.nodeAnchor[i] instanceof Tunnel tu)
+                    pinMouth[k] = (Math.hypot(r.nx[i] - tu.ax, r.nz[i] - tu.az) < 1 ? tu.endA : tu.endB) == null;
             }
             // Across a landmark's levelled pad (e.g. Indigo Plateau's plaza) the road runs at the pad's height.
             if (!landPads.isEmpty()) for (int k = 0; k < n; k++) {
@@ -671,6 +675,21 @@ public final class Places {
             if (lifted) {
                 for (int k = 1; k < n; k++) if (pin[k] == null) a[k] = Math.max(a[k], a[k - 1] - step);
                 for (int k = n - 2; k >= 0; k--) if (pin[k] == null) a[k] = Math.max(a[k], a[k + 1] - step);
+            }
+            // Down to each cave mouth: the lifts above (over water, out of deep cuts) can raise the grade right beside a
+            // mouth's pin, so the road ran on past the mouth 15-100 blocks above its floor and buried it. The grade comes
+            // back down to the mouth at MAX_GRADE, cutting into the hillside (the mouth's level approach meets it there),
+            // but never under a lake or river's water.
+            for (int k = 0; k < n; k++) {
+                if (!pinMouth[k]) continue;
+                for (int j = 0; j < n; j++) {
+                    if (pin[j] != null) continue;
+                    double cone = pin[k] + step * Math.abs(j - k);
+                    if (cone >= a[j]) continue;
+                    double[] q = r.at(j * ds);
+                    double lb = waterTop(q[0], q[1]);
+                    a[j] = Double.isNaN(lb) ? cone : Math.max(cone, lb);
+                }
             }
             // Bridge spans: where the interpolated drop below the grade exceeds BRIDGE_DROP.
             List<double[]> spans = new ArrayList<>();
@@ -2164,7 +2183,7 @@ public final class Places {
             HeightEstimator e = estimator;
             int bottom = e == null ? -54 : e.minY() + 10;
             f = Math.max(bottom, estimate(cv.cx, cv.cz) - cv.depth);
-            cv.floor = f;
+            if (e != null) cv.floor = f;   // before the terrain is known the estimate is a placeholder: don't keep it
         }
         return f;
     }
@@ -2336,7 +2355,7 @@ public final class Places {
         for (int[] c : t.cells) hs.add(estimate(cx(c[1]), cz(c[0])));
         hs.sort(Integer::compare);
         int v = Math.max(seaLevel() + 2, hs.get(hs.size() / 2));
-        t.height = v;
+        if (estimator != null) t.height = v;   // before the terrain is known the estimate is a placeholder: don't keep it
         return v;
     }
 
@@ -2759,6 +2778,27 @@ public final class Places {
                 sb.append(String.format(" %d,%d,%d", (int) (t.px[i] + (t.px[i + 1] - t.px[i]) * f), (int) (t.pz[i] + (t.pz[i + 1] - t.pz[i]) * f), (int) Math.floor(tunnelFloor(t, s))));
             }
             out.add(sb.toString());
+            // Roads that meet this route: where each is pinned, and the height its grade actually has there.
+            for (Road r : roads) for (int i = 0; i < r.nx.length; i++) {
+                if (r.nodeAnchor[i] != t) continue;
+                double s = i == 0 ? 0 : i == r.nx.length - 1 ? r.length() : nodeArc(r, i);
+                out.add(String.format("%s mouth road %s node %d/%d at %d,%d: pinned %.1f, grade %.1f", t.name, r.name, i, r.nx.length - 1,
+                        (int) r.nx[i], (int) r.nz[i], rawNode(r, i), roadHeightAt(r, s)));
+                double[] q0 = r.at(s);
+                double bestS = 0, bestD = Double.MAX_VALUE;
+                for (double u = 0; u <= r.length(); u += 1) { double[] q = r.at(u); double dd = Math.hypot(q[0] - r.nx[i], q[1] - r.nz[i]); if (dd < bestD) { bestD = dd; bestS = u; } }
+                out.add(String.format("   s %.0f lands at %d,%d; nearest point to the node s %.0f (%.1f away), grade there %.1f, span %s",
+                        s, (int) q0[0], (int) q0[1], bestS, bestD, roadHeightAt(r, bestS), java.util.Arrays.toString(r.spanAt(bestS))));
+                StringBuilder g = new StringBuilder("   grade around it (s-48..s+48 step 8):");
+                for (double d = -48; d <= 48; d += 8) if (s + d >= 0 && s + d <= r.length()) g.append(String.format(" %.0f", roadHeightAt(r, s + d)));
+                out.add(g.toString());
+            }
+        }
+        for (Tunnel t : tunnels) if (t.cave) for (int end = 0; end < 2; end++) {
+            if ((end == 0 ? t.endA : t.endB) != null) continue;
+            boolean met = false;
+            for (Road r : roads) for (Object a : r.nodeAnchor) met |= a == t;
+            if (!met) out.add(String.format("%s mouth %s: no road anchored to this route", t.name, end == 0 ? "A" : "B"));
         }
         return out;
     }
@@ -2806,8 +2846,11 @@ public final class Places {
     /** The floor before the grade limit: the line between the ends, waved, kept TUNNEL_COVER under the ground. */
     private double rawTunnelFloor(Tunnel t, double s) {
         Double a = t.floorA, b = t.floorB;
-        if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : mouthFloor(t.ax, t.az); t.floorA = a; }
-        if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : mouthFloor(t.bx, t.bz); t.floorB = b; }
+        // Kept only once the terrain is known: an earlier call (a road's node height while the map loads) got the
+        // placeholder estimate, 64, and every mouth asked that early stayed at Y 64 whatever the ground (Diglett's west
+        // mouth on a hillside at 97 was buried under it).
+        if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : mouthFloor(t.ax, t.az); if (estimator != null) t.floorA = a; }
+        if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : mouthFloor(t.bx, t.bz); if (estimator != null) t.floorB = b; }
         double f = t.length() <= 0 ? 0 : Math.max(0, Math.min(1, s / t.length()));
         double base = a + (b - a) * f;
         // A cave route doesn't run dead level: gentle rises and dips (about +-7 blocks over a few hundred
@@ -2980,7 +3023,7 @@ public final class Places {
 
     private double groundAt(Tunnel t, int i) {
         Double g = t.ground[i];
-        if (g == null) { g = (double) estimate(t.px[i], t.pz[i]); t.ground[i] = g; }
+        if (g == null) { g = (double) estimate(t.px[i], t.pz[i]); if (estimator != null) t.ground[i] = g; }
         return g;
     }
 

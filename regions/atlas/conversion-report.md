@@ -104,8 +104,8 @@ World spawn: Pallet Town, x=-960, z=560.
 
 - Johto: `cobbleverse:rocket_radio_tower` → Goldenrod, on its city plot (or beside the city if too big)
 - Kanto: `cobbleverse:team_rocket_tower` → Saffron, on its city plot (or beside the city if too big)
-- Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
 - Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
+- Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
 - Sinnoh: `cobbleverse:wind_plant` → Floaroma, landmark at tile [42, 20], 2 tile(s) from the town edge, outside the town surroundings (floral)
 
 Random copies of these are banned (structures.legendaryPatterns). The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.
@@ -513,8 +513,8 @@ Patches 224 → 90, median 5.0 → 16.0 tiles, largest 304 → 217, under the mi
 | `terralith:blooming_valley` | 53 | 4 | 27 | 1 |  |
 | `minecraft:flower_forest` | 52 | 12 | 27 | 1 |  |
 | `minecraft:old_growth_birch_forest` | 44 | 5 | 50 | 1 |  |
-| `terralith:steppe` | 40 | 5 | 54 | 1 |  |
 | `minecraft:snowy_slopes` | 40 | 5 | 43 | 5 |  |
+| `terralith:steppe` | 40 | 5 | 54 | 1 |  |
 | `minecraft:cherry_grove` | 36 | 3 | 43 | 2 |  |
 | `minecraft:windswept_hills` | 31 | 2 | 25 | 1 |  |
 | `minecraft:jagged_peaks` | 29 | 1 | 29 | 1 |  |
@@ -527,20 +527,20 @@ Patches 224 → 90, median 5.0 → 16.0 tiles, largest 304 → 217, under the mi
 | `terralith:lavender_forest` | 21 | 6 | 16 | 4 |  |
 | `minecraft:mushroom_fields` | 20 | 1 | 20 | 1 |  |
 | `minecraft:dark_forest` | 20 | 5 | 26 | 1 |  |
-| `minecraft:savanna` | 19 | 3 | 16 | 2 |  |
 | `terralith:volcanic_peaks` | 19 | 2 | 19 | 2 |  |
+| `minecraft:savanna` | 19 | 3 | 16 | 2 |  |
 | `minecraft:stony_peaks` | 18 | 3 | 19 | 1 |  |
 | `terralith:sakura_grove` | 15 | 4 | 16 | 1 |  |
 | `terralith:alpine_highlands` | 12 | 2 | 16 | 1 |  |
-| `minecraft:swamp` | 11 | 5 | 16 | 1 |  |
 | `terralith:bryce_canyon` | 11 | 1 | 16 | 1 |  |
-| `terralith:blooming_plateau` | 10 | 1 | 16 | 1 |  |
+| `minecraft:swamp` | 11 | 5 | 16 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 10 | 2 | 16 | 1 |  |
 | `minecraft:windswept_forest` | 10 | 5 | 16 | 4 |  |
+| `terralith:blooming_plateau` | 10 | 1 | 16 | 1 |  |
 | `terralith:white_cliffs` | 9 | 1 | 16 | 1 |  |
 | `terralith:sakura_valley` | 8 | 1 | 24 | 1 |  |
-| `terralith:yosemite_cliffs` | 8 | 1 | 16 | 1 |  |
 | `terralith:brushland` | 8 | 1 | 31 | 1 |  |
+| `terralith:yosemite_cliffs` | 8 | 1 | 16 | 1 |  |
 | `minecraft:taiga` | 7 | 2 | 7 | 1 |  |
 | `terralith:lavender_valley` | 6 | 1 | 6 | 1 |  |
 | `minecraft:snowy_taiga` | 5 | 2 | 5 | 1 |  |
@@ -566,24 +566,24 @@ Patches 108 → 70, median 3.0 → 5.0 tiles, largest 31 → 31, under the minim
 | `terralith:rocky_jungle` | 19 | 4 | 17 | 3 |  |
 | `terralith:amethyst_rainforest` | 18 | 2 | 17 | 1 |  |
 | `minecraft:desert` | 17 | 1 | 17 | 1 |  |
-| `terralith:volcanic_crater` | 16 | 1 | 16 | 1 |  |
 | `terralith:lush_valley` | 16 | 2 | 17 | 2 |  |
+| `terralith:volcanic_crater` | 16 | 1 | 16 | 1 |  |
 | `terralith:volcanic_peaks` | 14 | 3 | 14 | 3 |  |
 | `terralith:hot_shrubland` | 13 | 2 | 16 | 3 |  |
-| `terralith:lush_desert` | 12 | 2 | 16 | 1 |  |
 | `minecraft:flower_forest` | 12 | 4 | 8 | 1 |  |
-| `minecraft:birch_forest` | 11 | 3 | 17 | 2 |  |
+| `terralith:lush_desert` | 12 | 2 | 16 | 1 |  |
 | `minecraft:savanna_plateau` | 11 | 2 | 17 | 1 |  |
+| `minecraft:birch_forest` | 11 | 3 | 17 | 2 |  |
+| `minecraft:meadow` | 10 | 1 | 16 | 3 |  |
 | `minecraft:savanna` | 10 | 2 | 27 | 3 |  |
 | `terralith:savanna_slopes` | 10 | 5 | 16 | 2 |  |
-| `minecraft:meadow` | 10 | 1 | 16 | 3 |  |
 | `minecraft:bamboo_jungle` | 10 | 4 | 17 | 3 |  |
-| `minecraft:sparse_jungle` | 9 | 5 | 16 | 1 |  |
-| `minecraft:mangrove_swamp` | 9 | 1 | 16 | 1 |  |
 | `minecraft:stony_peaks` | 9 | 1 | 13 | 2 |  |
 | `minecraft:windswept_savanna` | 9 | 3 | 18 | 4 |  |
-| `terralith:desert_canyon` | 8 | 3 | 16 | 1 |  |
+| `minecraft:mangrove_swamp` | 9 | 1 | 16 | 1 |  |
+| `minecraft:sparse_jungle` | 9 | 5 | 16 | 1 |  |
 | `terralith:caldera` | 8 | 3 | 8 | 3 |  |
+| `terralith:desert_canyon` | 8 | 3 | 16 | 1 |  |
 | `terralith:shrubland` | 6 | 3 | 6 | 3 |  |
 | `minecraft:windswept_hills` | 5 | 1 | 5 | 1 |  |
 | `terralith:blooming_valley` | 4 | 2 | 4 | 1 |  |
@@ -601,43 +601,43 @@ Patches 213 → 88, median 4 → 17.0 tiles, largest 139 → 172, under the mini
 | `minecraft:taiga` | 159 | 12 | 174 | 6 |  |
 | `minecraft:swamp` | 147 | 2 | 173 | 2 |  |
 | `terralith:valley_clearing` | 125 | 6 | 106 | 4 |  |
-| `terralith:steppe` | 91 | 8 | 100 | 3 |  |
 | `minecraft:birch_forest` | 91 | 8 | 63 | 2 |  |
+| `terralith:steppe` | 91 | 8 | 100 | 3 |  |
 | `minecraft:old_growth_birch_forest` | 77 | 9 | 40 | 2 |  |
 | `terralith:rocky_mountains` | 76 | 10 | 119 | 2 |  |
 | `minecraft:old_growth_pine_taiga` | 70 | 7 | 68 | 3 |  |
-| `minecraft:snowy_taiga` | 67 | 9 | 34 | 1 |  |
 | `terralith:birch_taiga` | 67 | 11 | 60 | 3 |  |
+| `minecraft:snowy_taiga` | 67 | 9 | 34 | 1 |  |
 | `terralith:forested_highlands` | 56 | 18 | 29 | 5 |  |
 | `minecraft:old_growth_spruce_taiga` | 54 | 3 | 43 | 1 |  |
 | `minecraft:meadow` | 52 | 5 | 44 | 1 |  |
 | `minecraft:snowy_plains` | 51 | 9 | 26 | 2 |  |
 | `terralith:shrubland` | 36 | 1 | 48 | 1 |  |
 | `minecraft:plains` | 29 | 1 | 37 | 1 |  |
-| `minecraft:stony_peaks` | 28 | 3 | 16 | 2 |  |
 | `minecraft:snowy_slopes` | 28 | 6 | 17 | 1 |  |
 | `terralith:cold_shrubland` | 28 | 3 | 26 | 2 |  |
+| `minecraft:stony_peaks` | 28 | 3 | 16 | 2 |  |
 | `minecraft:frozen_peaks` | 25 | 6 | 27 | 1 |  |
-| `terralith:shield` | 22 | 3 | 23 | 2 |  |
 | `minecraft:windswept_gravelly_hills` | 22 | 2 | 16 | 2 |  |
+| `terralith:shield` | 22 | 3 | 23 | 2 |  |
 | `terralith:glacial_chasm` | 22 | 1 | 36 | 1 |  |
-| `terralith:wintry_lowlands` | 19 | 2 | 41 | 1 |  |
-| `terralith:snowy_badlands` | 19 | 1 | 29 | 1 |  |
 | `terralith:snowy_cherry_grove` | 19 | 1 | 17 | 1 |  |
+| `terralith:snowy_badlands` | 19 | 1 | 29 | 1 |  |
+| `terralith:wintry_lowlands` | 19 | 2 | 41 | 1 |  |
 | `minecraft:dark_forest` | 18 | 1 | 31 | 2 |  |
-| `terralith:orchid_swamp` | 17 | 3 | 16 | 1 |  |
 | `minecraft:flower_forest` | 17 | 4 | 17 | 1 |  |
+| `terralith:orchid_swamp` | 17 | 3 | 16 | 1 |  |
 | `terralith:snowy_shield` | 16 | 1 | 16 | 2 |  |
-| `terralith:wintry_forest` | 16 | 7 | 18 | 1 |  |
 | `minecraft:pale_garden` | 16 | 1 | 21 | 1 |  |
+| `terralith:wintry_forest` | 16 | 7 | 18 | 1 |  |
 | `minecraft:jagged_peaks` | 15 | 2 | 16 | 1 |  |
-| `terralith:moonlight_valley` | 14 | 1 | 17 | 2 |  |
 | `terralith:volcanic_peaks` | 14 | 1 | 14 | 1 |  |
 | `minecraft:sparse_jungle` | 14 | 5 | 16 | 2 |  |
+| `terralith:moonlight_valley` | 14 | 1 | 17 | 2 |  |
 | `terralith:siberian_taiga` | 13 | 1 | 17 | 1 |  |
 | `terralith:red_oasis` | 12 | 1 | 23 | 1 |  |
-| `terralith:siberian_grove` | 11 | 3 | 16 | 1 |  |
 | `terralith:temperate_highlands` | 11 | 2 | 16 | 1 |  |
+| `terralith:siberian_grove` | 11 | 3 | 16 | 1 |  |
 | `terralith:lush_valley` | 11 | 5 | 17 | 2 |  |
 | `terralith:moonlight_grove` | 11 | 1 | 17 | 2 |  |
 | `terralith:ice_marsh` | 9 | 1 | 16 | 1 |  |
@@ -671,22 +671,22 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 | `terralith:lush_valley` | 47 | 5 | 24 | 1 |  |
 | `terralith:rocky_mountains` | 46 | 3 | 37 | 5 |  |
 | `terralith:cold_shrubland` | 42 | 3 | 39 | 1 |  |
-| `minecraft:dark_forest` | 25 | 2 | 41 | 2 |  |
 | `minecraft:swamp` | 25 | 3 | 24 | 1 |  |
-| `minecraft:badlands` | 24 | 1 | 46 | 2 |  |
+| `minecraft:dark_forest` | 25 | 2 | 41 | 2 |  |
 | `minecraft:desert` | 24 | 2 | 23 | 1 |  |
+| `minecraft:badlands` | 24 | 1 | 46 | 2 |  |
 | `terralith:lavender_forest` | 23 | 3 | 18 | 1 |  |
-| `terralith:ancient_sands` | 18 | 2 | 17 | 2 |  |
 | `minecraft:windswept_hills` | 18 | 4 | 38 | 4 |  |
+| `terralith:ancient_sands` | 18 | 2 | 17 | 2 |  |
 | `terralith:volcanic_peaks` | 18 | 1 | 18 | 1 |  |
-| `terralith:amethyst_canyon` | 17 | 1 | 19 | 1 |  |
 | `terralith:brushland` | 17 | 4 | 16 | 1 |  |
+| `terralith:amethyst_canyon` | 17 | 1 | 19 | 1 |  |
 | `terralith:ice_marsh` | 15 | 1 | 17 | 1 |  |
 | `terralith:arid_highlands` | 12 | 3 | 25 | 1 |  |
 | `minecraft:dappled_forest` | 11 | 1 | 17 | 1 |  |
 | `minecraft:eroded_badlands` | 10 | 1 | 16 | 1 |  |
-| `minecraft:wooded_badlands` | 10 | 1 | 19 | 1 |  |
 | `terralith:desert_oasis` | 10 | 1 | 16 | 1 |  |
+| `minecraft:wooded_badlands` | 10 | 1 | 19 | 1 |  |
 | `terralith:sandstone_valley` | 9 | 1 | 23 | 1 |  |
 | `minecraft:sunflower_plains` | 4 | 3 | 4 | 1 |  |
 | `minecraft:snowy_plains` | 4 | 2 | 4 | 2 |  |
@@ -785,6 +785,11 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 - Kanto: Seafoam Islands cavern deepened from 80 to 95 blocks for its 20-block roof.
 - Kanto: raised a small island for Birth Island (Deoxys).
 - Indigo Plateau: both leagues face S toward the end of 22–23 / Victory Road, on one levelled plateau with a shared plaza.
+- Johto: 32–33 / Union Cave: end tile left the Slowpoke Well cavern, so the route opens on the surface.
+- Johto: 44 / Ice Path: end tile left the Mt. Mortar cavern, so the route opens on the surface.
+- Johto: 44 / Ice Path: end tile left the Dragon’s Den cavern, so the route opens on the surface.
+- Kanto: 3–4 / Mt. Moon: end tile left the Cerulean Cave cavern, so the route opens on the surface.
+- Kanto: 10 / Rock Tunnel: end tile left the Underground Path · Routes 7–8 cavern, so the route opens on the surface.
 - Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 22–23 46, Route 27 / Kanto 17, Route 28 / Mt. Silver 3, Route 35–37 1, Route 3–4 (2) 2, Route 43 6, Route 45–46 11, Route 7–8 (2) 3, Route 9 18
 - Kanto + Johto: Surf routes kept open: 16 tiles turned to water beside 42 W tiles, 68 shore tiles lowered (ensure_surf_water).
 - Switchbacks (SWITCHBACK_GRADE): Route 42 (2), Route 45–46 (4), Route 28 / Mt. Silver (3), Route 3–4 (1), Route 9 (1), Route 22–23 (4), Route 26–27 / Johto (2) (2)
@@ -919,6 +924,10 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 - Sinnoh: Stark Mountain cavern deepened from 120 to 243 blocks for its 14-block roof.
 - Sinnoh: Iron Island cavern deepened from 42 to 98 blocks for its 23-block roof.
 - Sinnoh: raised a small island for Newmoon Island.
+- Sinnoh: 203 / Oreburgh Gate: end tile left the Grand Underground · southwest sector cavern, so the route opens on the surface.
+- Sinnoh: 207–208: end tile left the Mt. Coronet cavern, so the route opens on the surface.
+- Sinnoh: 211: end tile left the Mt. Coronet cavern, so the route opens on the surface.
+- Sinnoh: 211: end tile left the Grand Underground · northwest sector cavern, so the route opens on the surface.
 - Sinnoh: Mt. Coronet / Spear Pillar path: a 7-tile cave route from beside Spear Pillar to tile [45, 33] (level 7).
 - Sinnoh: Spear Pillar on a summit at tile [38, 32] (moved 3 tiles; mean level 8.7 around it; 7 tiles raised to level 9; 4 tiles from the nearest town).
 - Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 210 4, Route 212 1, Route 216–217 (2) 5, Route 226–229 29
@@ -981,6 +990,8 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 - Unova: Route 22–23 / Victory Road bent through lower ground (up to 139 blocks, VALLEY_SEEK).
 - Unova: Clay Tunnel cavern deepened from 68 to 87 blocks for its 12-block roof.
 - Unova: raised a small island for P2 Laboratory.
+- Unova: 6 / Chargestone Cave: end tile left the Mistralton Cave cavern, so the route opens on the surface.
+- Unova: 6 / Chargestone Cave: end tile left the Relic Passage cavern, so the route opens on the surface.
 - Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 12–13 16, Route 14 16, Route 22–23 / Victory Road 34
 - Unova: Surf routes kept open: 6 tiles turned to water beside 50 W tiles, 11 shore tiles lowered (ensure_surf_water).
 - Switchbacks (SWITCHBACK_GRADE): Route 12–13 (1), Route 14 (1), Route 22–23 / Victory Road (2)
@@ -1011,7 +1022,7 @@ Patches 180 → 89, median 8.0 → 24 tiles, largest 146 → 214, under the mini
 - Sinnoh: placed as on the world map, 1.22x the map's distance from Kanto + Johto (2,000+ blocks of ocean).
 - Hoenn: Safari Zone (4) moved out of a city's suburb band to tile [18, 40].
 - Sinnoh: Oreburgh Mine (2) moved out of a city's suburb band to tile [55, 21].
-- Johto: cave biome Mt. Mortar dripstone: minecraft:dripstone_caves under a 638-block circle (CAVE_BIOMES).
+- Johto: cave biome Mt. Mortar dripstone: minecraft:dripstone_caves under a 625-block circle (CAVE_BIOMES).
 - Kanto: cave biome Mt. Moon dripstone: minecraft:dripstone_caves under a 192-block circle (CAVE_BIOMES).
 - Hoenn: cave biome Fiery Path: minecraft:sulfur_caves under a 598-block circle (CAVE_BIOMES).
 - Hoenn: cave biome Route 119 lush caves: minecraft:lush_caves under a 216-block circle (CAVE_BIOMES).

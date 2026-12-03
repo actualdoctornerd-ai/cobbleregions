@@ -379,9 +379,9 @@
   {
    "label": "Mt. Mortar dripstone",
    "biome": "minecraft:dripstone_caves",
-   "x": -3835,
+   "x": -3849,
    "z": -912,
-   "radius": 638,
+   "radius": 625,
    "minY": -64,
    "maxY": 30
   },
