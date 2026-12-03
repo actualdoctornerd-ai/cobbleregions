@@ -226,6 +226,9 @@ These two causes are behind many sightings in later steps. Finish them first.
   `connector` routes cut through the hillside instead of climbing over it), and a mouth beside a town opens at a height
   its road can reach from the town. On two seeds every checked mouth has a road and opens; open: trees (a mangrove root
   at the Whirl Islands entrance) can grow on the level ground in front of a mouth.
+  Trees (2026-12-03): no tree grows on a cave mouth's level approach or in its open cut up to `MOUTH_CUT` (32) blocks
+  inside (`Places.nearCaveMouth`, checked in `RoadClearanceMixin`); an oak stood ten blocks into the cut at the Dark
+  Cave and Mt. Silver entrances.
 - **Size:** M
 - **Where:** cave routes in `world/Places`, `mixin/SurfacePaintMixin`
 - **Problem:** mouths on steep ground don't reach the surface: the approach climbs to a crater above the tunnel

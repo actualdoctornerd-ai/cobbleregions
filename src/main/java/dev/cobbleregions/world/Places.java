@@ -330,6 +330,30 @@ public final class Places {
         return false;
     }
 
+    /**
+     * Whether (x, z) is on a cave mouth's level approach or within `extra` blocks of it (or of the mouth itself), so no
+     * tree grows there: a mangrove rooted in the Whirl Islands entrance stood in the mouth like a step, and an oak grew
+     * ten blocks into the open cut of the Dark Cave entrance.
+     */
+    static final double MOUTH_CUT = 32; // how far into a mouth the cut may still be open to the sky
+
+    public boolean nearCaveMouth(double x, double z, double extra) {
+        if (estimator == null) return false;
+        for (Tunnel t : tunnels) {
+            if (!t.cave) continue;
+            for (int end = 0; end < 2; end++) {
+                if ((end == 0 ? t.endA : t.endB) != null) continue;
+                double[] m = mouthDir(t, end == 0);
+                if (Math.hypot(x - m[0], z - m[1]) > MAX_APRON + APRON_FADE + t.halfWidth + APRON_SIDE + extra) continue;
+                double ahead = (x - m[0]) * m[2] + (z - m[1]) * m[3];
+                double lat = Math.abs((x - m[0]) * m[3] - (z - m[1]) * m[2]);
+                if (ahead >= -MOUTH_CUT - extra && ahead <= apronLength(t, end == 0) + APRON_FADE + extra
+                        && lat <= t.halfWidth + APRON_SIDE + extra) return true;
+            }
+        }
+        return false;
+    }
+
     public int[] landPadArea(String landmarkName) {
         LandPad lp = null;
         for (Landmark l : landmarks) if (l.name().equals(landmarkName)) lp = l.pad();

@@ -19,9 +19,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Keeps trees, huge mushrooms, boulders and bamboo from starting on or right beside a road. (Plants, snow
- * and overhanging leaves are cleared afterwards by {@link dev.cobbleregions.gen.RoadDecorator}.) Mod trees,
- * e.g. Cobblemon's apricorn trees, are matched by class name.
+ * Keeps trees, huge mushrooms, boulders and bamboo from starting on or right beside a road, or in or before a cave
+ * mouth. (Plants, snow and overhanging leaves are cleared afterwards by {@link dev.cobbleregions.gen.RoadDecorator}.)
+ * Mod trees, e.g. Cobblemon's apricorn trees, are matched by class name.
  */
 @Mixin(ConfiguredFeature.class)
 public abstract class RoadClearanceMixin {
@@ -63,6 +63,8 @@ public abstract class RoadClearanceMixin {
         var pl = s.placesAt(origin.getX(), origin.getZ());
         // and the level pad of a landmark (the Mossdeep rocket's, the Lavaridge hot spring's) with its inner blend ring
         if (pl != null && pl.nearLandPad(origin.getX(), origin.getZ(), 12)) { cir.setReturnValue(false); return; }
+        // and every cave mouth's opening and the level approach in front of it (a tree's canopy reaches ~4 blocks)
+        if (pl != null && pl.nearCaveMouth(origin.getX(), origin.getZ(), 4)) { cir.setReturnValue(false); return; }
         if (pl != null) for (var pad : pl.pads)
             if (Math.hypot(origin.getX() - pad.x, origin.getZ() - pad.z) <= (pad.gate ? pad.radius : 13)) { cir.setReturnValue(false); return; }
     }
