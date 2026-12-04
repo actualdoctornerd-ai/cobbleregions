@@ -1,0 +1,307 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "chargestone_cave-joltik",
+   "type": "pokemon",
+   "pokemon": "joltik",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 38.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-klink",
+   "type": "pokemon",
+   "pokemon": "klink",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 22.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-ferroseed",
+   "type": "pokemon",
+   "pokemon": "ferroseed",
+   "bucket": "common",
+   "level": "20-31",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-nosepass",
+   "type": "pokemon",
+   "pokemon": "nosepass",
+   "bucket": "uncommon",
+   "level": "20-38",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-tynamo",
+   "type": "pokemon",
+   "pokemon": "tynamo",
+   "bucket": "uncommon",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "uncommon",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-galvantula",
+   "type": "pokemon",
+   "pokemon": "galvantula",
+   "bucket": "rare",
+   "level": "36-47",
+   "weight": 19.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-klang",
+   "type": "pokemon",
+   "pokemon": "klang",
+   "bucket": "rare",
+   "level": "38-44",
+   "weight": 11.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-ferrothorn",
+   "type": "pokemon",
+   "pokemon": "ferrothorn",
+   "bucket": "rare",
+   "level": "40-49",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-togedemaru",
+   "type": "pokemon",
+   "pokemon": "togedemaru",
+   "bucket": "rare",
+   "level": "20-44",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-tadbulb",
+   "type": "pokemon",
+   "pokemon": "tadbulb",
+   "bucket": "rare",
+   "level": "20-27",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-probopass",
+   "type": "pokemon",
+   "pokemon": "probopass",
+   "bucket": "rare",
+   "level": "33-53",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-dedenne",
+   "type": "pokemon",
+   "pokemon": "dedenne",
+   "bucket": "rare",
+   "level": "20-43",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-eelektrik",
+   "type": "pokemon",
+   "pokemon": "eelektrik",
+   "bucket": "rare",
+   "level": "39-44",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-klinklang",
+   "type": "pokemon",
+   "pokemon": "klinklang",
+   "bucket": "ultra-rare",
+   "level": "49-54",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-bellibolt",
+   "type": "pokemon",
+   "pokemon": "bellibolt",
+   "bucket": "ultra-rare",
+   "level": "22-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-eelektross",
+   "type": "pokemon",
+   "pokemon": "eelektross",
+   "bucket": "ultra-rare",
+   "level": "39-52",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "ultra-rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

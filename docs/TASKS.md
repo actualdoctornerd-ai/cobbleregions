@@ -272,7 +272,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   the arch: every cave route away from its mouths, and every natural chamber, now keeps a 4-block rock shell over its
   roof (`ShapeFunctions.roofShell`, also kept from carvers in `RoadCarverMixin`). That closed Ice Path's openings, but
   on the fixed seed Mt. Moon still opens at about x -432, z -1230: the real ground there is ~94 where the estimate
-  allowed a roof at 93, and the shell doesn't show there. Still open; next step is the column's values in game.
+  allowed a roof at 93, and the shell doesn't show there (see the hole cover below).
   Forks, structures, bridges and block replacement (2026-12-04, same switch): `Places.buildTrails` adds side trails
   (a winding 5-wide path at its own floor, cut through any rock mass) - two off each natural route's middle, and in
   each natural cavern one from every passage end to the middle and two out to its farthest tiles. A trail away from
@@ -290,6 +290,21 @@ These two causes are behind many sightings in later steps. Finish them first.
   left 2-block steps that cut most of it off), level where the passage comes in and under its structure; nearly all of
   its floor is walkable from the entrance passage. A vanilla ancient city overlaps the cavern where the passage
   enters (also without the prototype); the way in stays open.
+  Side caverns (2026-12-04, the maintainer's call: "turn off the natural chambers by default in long cave routes and
+  replace them with a path that branches off and then leads to a natural cavern ... with substantially increased
+  structure spawn rate"): natural caves are now on by default (`-Dcobbleregions.naturalCaves`, default `all`; `off`
+  or a name list limits it) for tile caverns (not pool caverns) and side caverns. The old chambers along a route are
+  off unless named in `-Dcobbleregions.routeChambers`. A cave route 400+ blocks long without a cavern gets a side
+  passage (`Places.addSideCavern`: from the route's middle, 3.5 half-width, 12-20 blocks down) to a natural cavern
+  ~64 blocks across (`Places.sideHall`, rock masses from cheese noise) holding 4 ruins of the cave's style, requested
+  in `CobbleRegionsState`. Fixed seed: Mt. Moon's side cavern at -263, -1098 with 4 luna henge ruins, sealed from the
+  sky. No room for one on 207-208, Mt. Coronet / Spear Pillar path, Chargestone and Twist Mountain.
+  Hole cover (maintainer: "something that covers up holes ... We just don't want them to be there if we can easily
+  prevent them"): roofs cap against the lowest ground within 8 blocks (`Places.coverGround`), the carver mask covers
+  the whole cave-route cross-section, and `gen/HoleCover` plugs shafts from the surface into a cave (narrow ones up to
+  the ground round them; wider ones with a 2-block lid level with the highest ground round them, where 4+ blocks of
+  head room stay). It runs after the surface is painted and again after the features: on the fixed seed Mt. Moon's
+  route had rock to Y 99 over x -432, z -1230 after the surface and the carvers, and a feature opened it afterwards.
 - **Size:** L (split before starting: natural shape, the route through it, lanterns and structures, block replacement)
 - **Where:** caverns in `world/Places`, `gen/ShapeFunctions`
 - **Problem:** caverns are one huge, flat, regular room: 09.12.42 (east of Pewter), 09.29.20 (Seafoam Islands).
@@ -317,6 +332,22 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Problem:** the user didn't meet Oreburgh Gate on Route 203. Find out whether it generated, is too short, is
   bypassed, or has unreachable mouths. It should be a short tunnel the route passes through.
 - **Suggested check:** walking Route 203 from Jubilife leads through the Gate into Oreburgh.
+
+### C-07 Cave biomes with the games' spawn tables
+- **Status:** in progress (2026-12-04). Maintainer: "make those locations custom biomes ... And then give them spawn
+  tables"; "nothing on the in-game spawn tables should be anything more than rare ... their evolutions are allowed to
+  be higher rarity"; "rarer categories are rarer"; "fill out caves a little bit more with newer generation Pokemon";
+  "Cobblemon's usual levels ... Garchomp ... 55 to 65 ... Gibles ... 20 to 30"; named route caves too; Gible
+  uncommon; Grand Underground "generally themed"; the Sinnoh lake caverns left out. Tables, rules and decisions in
+  `docs/proposals/cave-biomes.md` (research in `docs/proposals/cave-encounters/`). `tools/gen_cave_biomes.py` writes
+  one biome per cave (`cobbleregions:cave/<cave>`, a copy of a vanilla base biome), its Cobblemon spawn file and the
+  place-name mapping; `gen/CaveBiomes` and `CobbleRegionsState.ownCaveBiome` set the biome inside the cave's own
+  volume (cavern, cave route, chambers, side cavern, entrance passage), 6+ blocks under the ground.
+- **Size:** M
+- **Where:** `gen/CaveBiomes`, `world/CobbleRegionsState`, `tools/gen_cave_biomes.py`, `data/cobbleregions/worldgen/biome/cave`,
+  `data/cobbleregions/spawn_pool_world/caves`
+- **Suggested check:** in game, F3 shows the cave's biome inside each major cave and the surface biome above it; the
+  cave's species spawn there (e.g. Gible in Wayward Cave) and nothing from outside its table.
 
 ### Sea routes
 
@@ -547,6 +578,10 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
   at its crown. Needs a fresh world on two random seeds (Spear Pillar at -7240, 11160).
   Checked 2026-12-04: on the fixed seed the pad sits on a broad top at about Y 205 and the nearest taller crags are
   ~230 blocks away; on the random seed a ~235 hump stands inside the plateau ~120 blocks west of the pad (about 208).
+  Summit cap (2026-12-04, the maintainer chose "approach A"): `Places.summitCap` caps the ground over every plateau pad
+  at pad + 6, fading out as (1-w)^2 * 300 with the plateau weight w past the plateau's edge (`ShapeFunctions` Keep 0,
+  Target -1 above the cap). Fixed seed: plateau tops out at 212 with the pad at ~205; random seed: the 235 hump is now
+  ~215, level with the plateau. Awaiting an oblique render for approval.
 - **Size:** M (after M-01)
 - **Where:** Spear Pillar entry in `tools/convert_atlas.py`, `world/Anchoring`
 - **Problem:** 10.07.14: Spear Pillar generated right next to a town. It must stand on one of Coronet's highest

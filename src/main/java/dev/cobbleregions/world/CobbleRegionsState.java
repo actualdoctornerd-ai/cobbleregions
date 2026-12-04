@@ -202,6 +202,14 @@ public final class CobbleRegionsState {
                     Places p = lm.places;
                     addRequest(new Request(cv.name, cv.structure, List.of(), () -> (int) Math.floor(p.cavernFloor(cv)) - cv.sink), (long) cv.cx, (long) cv.cz, cfg, structReg, setReg);
                 }
+                for (Places.SideCavern sc : lm.places.sideCaverns) {   // the ruins on each side cavern's floor (C-04)
+                    Places p = lm.places;
+                    for (int i = 0; i < sc.ruins.size(); i++) {
+                        double[] r = sc.ruins.get(i);
+                        addRequest(new Request(sc.label + " ruin " + (i + 1), sc.ruinIds.get(i), List.of(), () -> (int) Math.floor(p.sideFloor(sc))),
+                                (long) r[0], (long) r[1], cfg, structReg, setReg);
+                    }
+                }
                 for (Places.Trail tr : lm.places.trails) {   // a ruin in each natural cave's grottos (prototype, C-04)
                     if (!tr.grotto || tr.ruin.isEmpty()) continue;
                     Places p = lm.places;
@@ -1016,6 +1024,30 @@ public final class CobbleRegionsState {
      * levels a town or cuts terrain down, the new surface can sit at a "cave" depth, so a cave biome would show on
      * the surface. They only count well below the actual (shaped) ground.
      */
+    /**
+     * The cave biome of the cave whose space this is (gen/CaveBiomes): in a chamber, side cavern, trail or grotto (by the
+     * cave it belongs to), a cavern, or a cave route (and its entrance passage), from just under its floor to just over
+     * its roof, and 6+ blocks under the ground so the surface keeps its own biome; else null.
+     */
+    private Holder<Biome> ownCaveBiome(int x, int y, int z) {
+        if (dev.cobbleregions.gen.CaveBiomes.all().isEmpty()) return null;
+        Places.Column c = column(x, z);
+        if (c == Places.Column.NONE) return null;
+        String name = null;
+        if (c.hallOwner() != null && y >= c.hallFloor() - 6 && y <= c.hallTop() + 4) name = c.hallOwner();
+        else if (c.cavern() != null && y >= c.cavernFloor() - 6 && y <= c.cavernTop() + 4) name = c.cavern().name;
+        else if (c.tunnel() != null && c.tunnel().isCave() && c.tunnelD() < tunnelHalfWidth(c.tunnel()) + 4
+                && y >= c.tunnelFloor() - 6 && y <= c.tunnelFloor() + 20) name = c.tunnel().name;
+        Holder<Biome> h = dev.cobbleregions.gen.CaveBiomes.forPlace(name);
+        return h != null && y < surfaceAt(x, z, c) - 6 ? h : null;
+    }
+
+    private double surfaceAt(int x, int z, Places.Column col) {
+        if (col.flatW() >= 0.3) return col.flatH();
+        Places p = placesAt(x, z);
+        return p == null ? 63 : p.surfaceEstimate(x, z);
+    }
+
     private boolean deepUnderground(int x, int y, int z) {
         Places.Column col = column(x, z);
         double surface;
@@ -1039,6 +1071,8 @@ public final class CobbleRegionsState {
             SkyIslands.Island is = sky.at(blockX, blockZ);
             if (is != null && blockY >= is.lowestY() - 4) return skyBiomes.get(is.biome() % skyBiomes.size());
         }
+        Holder<Biome> cave = ownCaveBiome(blockX, blockY, blockZ);   // a major cave's own biome (gen/CaveBiomes)
+        if (cave != null) return cave;
         WorldMask.Sample s = mask.sample(blockX, blockZ);
         if (s.vanilla() < 0.5 && s.land() < 0.5) {
             Holder<Biome> sea = climateOcean(s, blockX, blockZ, natural);

@@ -41,12 +41,16 @@ public abstract class RoadCarverMixin {
             int x = cp.getMinBlockX() + lx, z = cp.getMinBlockZ() + lz;
             Places.Column c = s.column(x, z);
             // the rock shell over a cave route's arch or a natural chamber's roof: no carver cuts a skylight through it
-            if (c.hallStyle() != null || c.tunnel() != null && c.tunnel().isCave()) {
-                int lo = c.hallStyle() != null ? (int) Math.floor(c.hallTop()) - 1 : (int) Math.floor(c.tunnelFloor()) + 5;
-                int hi = c.hallStyle() != null ? (int) Math.ceil(c.hallTop()) + dev.cobbleregions.gen.ShapeFunctions.ROOF_SHELL + 1
-                        : (int) Math.floor(c.tunnelFloor()) + 20;
+            // and a cave route's whole cross-section, floor to shell: a carver crossing Mt. Moon's route cut away the plug
+            // over a shallow stretch (HoleCover runs before the carvers)
+            boolean route = c.tunnel() != null && c.tunnel().isCave() && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 2;
+            if (c.hallStyle() != null || route) {
+                int lo = route ? (int) Math.floor(c.tunnelFloor()) - 2 : (int) Math.floor(c.hallTop()) - 1;
+                int hi = Math.max(route ? (int) Math.floor(c.tunnelFloor()) + 20 : Integer.MIN_VALUE,
+                        c.hallStyle() != null ? (int) Math.ceil(c.hallTop()) + dev.cobbleregions.gen.ShapeFunctions.ROOF_SHELL + 1 : Integer.MIN_VALUE);
+                if (c.hallStyle() != null && route) lo = Math.min(lo, (int) Math.floor(c.hallTop()) - 1);
                 for (int y = Math.max(minY, lo); y <= Math.min(maxY, hi); y++) {
-                    if (!dev.cobbleregions.gen.ShapeFunctions.roofShell(c, y)) continue;
+                    if (!route && !dev.cobbleregions.gen.ShapeFunctions.roofShell(c, y)) continue;
                     if (mask == null) mask = proto.getOrCreateCarvingMask(step);
                     mask.set(x, y, z);
                 }
@@ -59,4 +63,5 @@ public abstract class RoadCarverMixin {
             for (int y = y0; y <= y1; y++) mask.set(x, y, z);
         }
     }
+
 }

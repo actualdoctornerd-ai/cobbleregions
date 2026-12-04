@@ -1,0 +1,457 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "grand_underground_southwest-roselia",
+   "type": "pokemon",
+   "pokemon": "roselia",
+   "bucket": "common",
+   "level": "23-40",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-budew",
+   "type": "pokemon",
+   "pokemon": "budew",
+   "bucket": "common",
+   "level": "20-28",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-combee",
+   "type": "pokemon",
+   "pokemon": "combee",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-cherubi",
+   "type": "pokemon",
+   "pokemon": "cherubi",
+   "bucket": "common",
+   "level": "20-28",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-hoppip",
+   "type": "pokemon",
+   "pokemon": "hoppip",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-sunkern",
+   "type": "pokemon",
+   "pokemon": "sunkern",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-mareep",
+   "type": "pokemon",
+   "pokemon": "mareep",
+   "bucket": "uncommon",
+   "level": "20-28",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-tropius",
+   "type": "pokemon",
+   "pokemon": "tropius",
+   "bucket": "uncommon",
+   "level": "21-46",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-bulbasaur",
+   "type": "pokemon",
+   "pokemon": "bulbasaur",
+   "bucket": "uncommon",
+   "level": "20-32",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-chikorita",
+   "type": "pokemon",
+   "pokemon": "chikorita",
+   "bucket": "uncommon",
+   "level": "20-32",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-treecko",
+   "type": "pokemon",
+   "pokemon": "treecko",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-turtwig",
+   "type": "pokemon",
+   "pokemon": "turtwig",
+   "bucket": "uncommon",
+   "level": "20-32",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-scyther",
+   "type": "pokemon",
+   "pokemon": "scyther",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-pinsir",
+   "type": "pokemon",
+   "pokemon": "pinsir",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-absol",
+   "type": "pokemon",
+   "pokemon": "absol",
+   "bucket": "rare",
+   "level": "22-47",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-gligar",
+   "type": "pokemon",
+   "pokemon": "gligar",
+   "bucket": "rare",
+   "level": "20-43",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-teddiursa",
+   "type": "pokemon",
+   "pokemon": "teddiursa",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-skiploom",
+   "type": "pokemon",
+   "pokemon": "skiploom",
+   "bucket": "rare",
+   "level": "20-34",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-flaaffy",
+   "type": "pokemon",
+   "pokemon": "flaaffy",
+   "bucket": "rare",
+   "level": "20-37",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-cherrim",
+   "type": "pokemon",
+   "pokemon": "cherrim",
+   "bucket": "rare",
+   "level": "25-45",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-smoliv",
+   "type": "pokemon",
+   "pokemon": "smoliv",
+   "bucket": "rare",
+   "level": "20-26",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-petilil",
+   "type": "pokemon",
+   "pokemon": "petilil",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-roserade",
+   "type": "pokemon",
+   "pokemon": "roserade",
+   "bucket": "ultra-rare",
+   "level": "35-52",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-vespiquen",
+   "type": "pokemon",
+   "pokemon": "vespiquen",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-jumpluff",
+   "type": "pokemon",
+   "pokemon": "jumpluff",
+   "bucket": "ultra-rare",
+   "level": "27-46",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-ampharos",
+   "type": "pokemon",
+   "pokemon": "ampharos",
+   "bucket": "ultra-rare",
+   "level": "30-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-sunflora",
+   "type": "pokemon",
+   "pokemon": "sunflora",
+   "bucket": "ultra-rare",
+   "level": "20-43",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-scizor",
+   "type": "pokemon",
+   "pokemon": "scizor",
+   "bucket": "ultra-rare",
+   "level": "45-50",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-lilligant",
+   "type": "pokemon",
+   "pokemon": "lilligant",
+   "bucket": "ultra-rare",
+   "level": "23-48",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southwest-arboliva",
+   "type": "pokemon",
+   "pokemon": "arboliva",
+   "bucket": "ultra-rare",
+   "level": "35-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

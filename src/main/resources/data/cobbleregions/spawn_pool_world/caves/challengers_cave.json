@@ -1,0 +1,452 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "challengers_cave-woobat",
+   "type": "pokemon",
+   "pokemon": "woobat",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-lickitung",
+   "type": "pokemon",
+   "pokemon": "lickitung",
+   "bucket": "uncommon",
+   "level": "20-39",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-sableye",
+   "type": "pokemon",
+   "pokemon": "sableye",
+   "bucket": "uncommon",
+   "level": "20-38",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-mawile",
+   "type": "pokemon",
+   "pokemon": "mawile",
+   "bucket": "uncommon",
+   "level": "20-38",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-riolu",
+   "type": "pokemon",
+   "pokemon": "riolu",
+   "bucket": "uncommon",
+   "level": "20-29",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "rare",
+   "level": "34-50",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-lickilicky",
+   "type": "pokemon",
+   "pokemon": "lickilicky",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 9.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-tinkatink",
+   "type": "pokemon",
+   "pokemon": "tinkatink",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-hawlucha",
+   "type": "pokemon",
+   "pokemon": "hawlucha",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-glimmet",
+   "type": "pokemon",
+   "pokemon": "glimmet",
+   "bucket": "rare",
+   "level": "20-35",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-carbink",
+   "type": "pokemon",
+   "pokemon": "carbink",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-lucario",
+   "type": "pokemon",
+   "pokemon": "lucario",
+   "bucket": "rare",
+   "level": "24-53",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-tinkatuff",
+   "type": "pokemon",
+   "pokemon": "tinkatuff",
+   "bucket": "ultra-rare",
+   "level": "24-38",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-tinkaton",
+   "type": "pokemon",
+   "pokemon": "tinkaton",
+   "bucket": "ultra-rare",
+   "level": "38-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-glimmora",
+   "type": "pokemon",
+   "pokemon": "glimmora",
+   "bucket": "ultra-rare",
+   "level": "35-53",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "challengers_cave-basculin-water",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "challengers_cave-basculin-rod",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "challengers_cave-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 65.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "challengers_cave-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 65.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "challengers_cave-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "challengers_cave-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "challengers_cave-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "rare",
+   "level": "34-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "challengers_cave-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "rare",
+   "level": "34-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "challengers_cave-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "challengers_cave-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/challengers_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

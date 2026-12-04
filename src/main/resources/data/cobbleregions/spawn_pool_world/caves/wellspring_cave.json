@@ -1,0 +1,362 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "wellspring_cave-woobat",
+   "type": "pokemon",
+   "pokemon": "woobat",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-toedscool",
+   "type": "pokemon",
+   "pokemon": "toedscool",
+   "bucket": "rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-noibat",
+   "type": "pokemon",
+   "pokemon": "noibat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-nacli",
+   "type": "pokemon",
+   "pokemon": "nacli",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-chewtle",
+   "type": "pokemon",
+   "pokemon": "chewtle",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-toedscruel",
+   "type": "pokemon",
+   "pokemon": "toedscruel",
+   "bucket": "ultra-rare",
+   "level": "30-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-noivern",
+   "type": "pokemon",
+   "pokemon": "noivern",
+   "bucket": "ultra-rare",
+   "level": "48-54",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-naclstack",
+   "type": "pokemon",
+   "pokemon": "naclstack",
+   "bucket": "ultra-rare",
+   "level": "24-36",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-garganacl",
+   "type": "pokemon",
+   "pokemon": "garganacl",
+   "bucket": "ultra-rare",
+   "level": "38-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-drednaw",
+   "type": "pokemon",
+   "pokemon": "drednaw",
+   "bucket": "ultra-rare",
+   "level": "22-49",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-basculin-water",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "wellspring_cave-basculin-rod",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "wellspring_cave-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "wellspring_cave-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "wellspring_cave-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "wellspring_cave-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "wellspring_cave-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "wellspring_cave-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "wellspring_cave-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "wellspring_cave-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

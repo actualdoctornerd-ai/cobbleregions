@@ -1,0 +1,232 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "new_mauville-voltorb",
+   "type": "pokemon",
+   "pokemon": "voltorb",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-magnemite",
+   "type": "pokemon",
+   "pokemon": "magnemite",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-magneton",
+   "type": "pokemon",
+   "pokemon": "magneton",
+   "bucket": "rare",
+   "level": "30-47",
+   "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-electrode",
+   "type": "pokemon",
+   "pokemon": "electrode",
+   "bucket": "rare",
+   "level": "30-49",
+   "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-tynamo",
+   "type": "pokemon",
+   "pokemon": "tynamo",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-klink",
+   "type": "pokemon",
+   "pokemon": "klink",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-joltik",
+   "type": "pokemon",
+   "pokemon": "joltik",
+   "bucket": "rare",
+   "level": "20-32",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-charjabug",
+   "type": "pokemon",
+   "pokemon": "charjabug",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-magnezone",
+   "type": "pokemon",
+   "pokemon": "magnezone",
+   "bucket": "ultra-rare",
+   "level": "42-54",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-vikavolt",
+   "type": "pokemon",
+   "pokemon": "vikavolt",
+   "bucket": "ultra-rare",
+   "level": "35-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-klinklang",
+   "type": "pokemon",
+   "pokemon": "klinklang",
+   "bucket": "ultra-rare",
+   "level": "49-54",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-klang",
+   "type": "pokemon",
+   "pokemon": "klang",
+   "bucket": "ultra-rare",
+   "level": "38-44",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-galvantula",
+   "type": "pokemon",
+   "pokemon": "galvantula",
+   "bucket": "ultra-rare",
+   "level": "36-47",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-eelektross",
+   "type": "pokemon",
+   "pokemon": "eelektross",
+   "bucket": "ultra-rare",
+   "level": "39-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-eelektrik",
+   "type": "pokemon",
+   "pokemon": "eelektrik",
+   "bucket": "ultra-rare",
+   "level": "39-44",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

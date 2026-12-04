@@ -1,0 +1,217 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "relic_castle-baltoy",
+   "type": "pokemon",
+   "pokemon": "baltoy",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-yamask",
+   "type": "pokemon",
+   "pokemon": "yamask",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 40.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-sandile",
+   "type": "pokemon",
+   "pokemon": "sandile",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 35.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-sandslash",
+   "type": "pokemon",
+   "pokemon": "sandslash",
+   "bucket": "common",
+   "level": "22-45",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-sandshrew",
+   "type": "pokemon",
+   "pokemon": "sandshrew",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-krokorok",
+   "type": "pokemon",
+   "pokemon": "krokorok",
+   "bucket": "uncommon",
+   "level": "29-35",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-claydol",
+   "type": "pokemon",
+   "pokemon": "claydol",
+   "bucket": "rare",
+   "level": "36-50",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-cofagrigus",
+   "type": "pokemon",
+   "pokemon": "cofagrigus",
+   "bucket": "rare",
+   "level": "34-48",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-silicobra",
+   "type": "pokemon",
+   "pokemon": "silicobra",
+   "bucket": "rare",
+   "level": "20-32",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-sandygast",
+   "type": "pokemon",
+   "pokemon": "sandygast",
+   "bucket": "rare",
+   "level": "20-32",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-orthworm",
+   "type": "pokemon",
+   "pokemon": "orthworm",
+   "bucket": "rare",
+   "level": "23-48",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-krookodile",
+   "type": "pokemon",
+   "pokemon": "krookodile",
+   "bucket": "rare",
+   "level": "40-52",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-sandaconda",
+   "type": "pokemon",
+   "pokemon": "sandaconda",
+   "bucket": "ultra-rare",
+   "level": "36-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_castle-palossand",
+   "type": "pokemon",
+   "pokemon": "palossand",
+   "bucket": "ultra-rare",
+   "level": "42-48",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_castle"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

@@ -1,0 +1,412 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "grand_underground_northern-snover",
+   "type": "pokemon",
+   "pokemon": "snover",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-sneasel",
+   "type": "pokemon",
+   "pokemon": "sneasel",
+   "bucket": "common",
+   "level": "20-43",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-snorunt",
+   "type": "pokemon",
+   "pokemon": "snorunt",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-swinub",
+   "type": "pokemon",
+   "pokemon": "swinub",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-delibird",
+   "type": "pokemon",
+   "pokemon": "delibird",
+   "bucket": "uncommon",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-spheal",
+   "type": "pokemon",
+   "pokemon": "spheal",
+   "bucket": "uncommon",
+   "level": "20-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-seel",
+   "type": "pokemon",
+   "pokemon": "seel",
+   "bucket": "uncommon",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-beldum",
+   "type": "pokemon",
+   "pokemon": "beldum",
+   "bucket": "uncommon",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-smoochum",
+   "type": "pokemon",
+   "pokemon": "smoochum",
+   "bucket": "uncommon",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-magnemite",
+   "type": "pokemon",
+   "pokemon": "magnemite",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-swablu",
+   "type": "pokemon",
+   "pokemon": "swablu",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-glalie",
+   "type": "pokemon",
+   "pokemon": "glalie",
+   "bucket": "rare",
+   "level": "42-48",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-sealeo",
+   "type": "pokemon",
+   "pokemon": "sealeo",
+   "bucket": "rare",
+   "level": "32-41",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-piloswine",
+   "type": "pokemon",
+   "pokemon": "piloswine",
+   "bucket": "rare",
+   "level": "33-45",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-cryogonal",
+   "type": "pokemon",
+   "pokemon": "cryogonal",
+   "bucket": "rare",
+   "level": "27-52",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-frigibax",
+   "type": "pokemon",
+   "pokemon": "frigibax",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-cubchoo",
+   "type": "pokemon",
+   "pokemon": "cubchoo",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-abomasnow",
+   "type": "pokemon",
+   "pokemon": "abomasnow",
+   "bucket": "ultra-rare",
+   "level": "40-49",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-weavile",
+   "type": "pokemon",
+   "pokemon": "weavile",
+   "bucket": "ultra-rare",
+   "level": "38-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-froslass",
+   "type": "pokemon",
+   "pokemon": "froslass",
+   "bucket": "ultra-rare",
+   "level": "42-48",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-walrein",
+   "type": "pokemon",
+   "pokemon": "walrein",
+   "bucket": "ultra-rare",
+   "level": "44-53",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-mamoswine",
+   "type": "pokemon",
+   "pokemon": "mamoswine",
+   "bucket": "ultra-rare",
+   "level": "40-53",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-dewgong",
+   "type": "pokemon",
+   "pokemon": "dewgong",
+   "bucket": "ultra-rare",
+   "level": "34-48",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-metang",
+   "type": "pokemon",
+   "pokemon": "metang",
+   "bucket": "ultra-rare",
+   "level": "20-44",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-beartic",
+   "type": "pokemon",
+   "pokemon": "beartic",
+   "bucket": "ultra-rare",
+   "level": "37-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-arctibax",
+   "type": "pokemon",
+   "pokemon": "arctibax",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-baxcalibur",
+   "type": "pokemon",
+   "pokemon": "baxcalibur",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

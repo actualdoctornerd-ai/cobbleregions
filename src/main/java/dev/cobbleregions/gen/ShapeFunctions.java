@@ -47,6 +47,7 @@ public final class ShapeFunctions {
             Places.Column c = col(ctx);
             if (c.onBridge() && ctx.blockY() > c.deck()) return 0; // clear headroom over a bridge deck
             if (roofShell(c, ctx.blockY())) return 0;
+            if (ctx.blockY() > c.capY()) return 0;   // over a summit's plateau cap (P-01); false where capY is NaN
             if (c.flatW() <= 0 || ctx.blockY() < c.flatH() - FILL_DEPTH) return 1;
             return 1 - c.flatW();
         }
@@ -62,6 +63,7 @@ public final class ShapeFunctions {
             Places.Column c = col(ctx);
             if (c.onBridge() && ctx.blockY() > c.deck()) return -1;
             if (roofShell(c, ctx.blockY())) return 1;
+            if (ctx.blockY() > c.capY()) return -1;
             if (c.flatW() <= 0 || ctx.blockY() < c.flatH() - FILL_DEPTH) return 0;
             double d = (c.flatH() - ctx.blockY() - 0.5) / 3;
             return c.flatW() * Math.max(-1, Math.min(1, d));

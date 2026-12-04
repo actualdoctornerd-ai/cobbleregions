@@ -1,0 +1,172 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "digletts_cave-diglett",
+   "type": "pokemon",
+   "pokemon": "diglett",
+   "bucket": "common",
+   "level": "20-27",
+   "weight": 90.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-dugtrio",
+   "type": "pokemon",
+   "pokemon": "dugtrio",
+   "bucket": "uncommon",
+   "level": "26-43",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-wiglett",
+   "type": "pokemon",
+   "pokemon": "wiglett",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-sandile",
+   "type": "pokemon",
+   "pokemon": "sandile",
+   "bucket": "rare",
+   "level": "20-29",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-mudbray",
+   "type": "pokemon",
+   "pokemon": "mudbray",
+   "bucket": "rare",
+   "level": "20-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-wugtrio",
+   "type": "pokemon",
+   "pokemon": "wugtrio",
+   "bucket": "ultra-rare",
+   "level": "26-43",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-mudsdale",
+   "type": "pokemon",
+   "pokemon": "mudsdale",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-krookodile",
+   "type": "pokemon",
+   "pokemon": "krookodile",
+   "bucket": "ultra-rare",
+   "level": "40-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-krokorok",
+   "type": "pokemon",
+   "pokemon": "krokorok",
+   "bucket": "ultra-rare",
+   "level": "29-35",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "digletts_cave-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "ultra-rare",
+   "level": "31-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/digletts_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

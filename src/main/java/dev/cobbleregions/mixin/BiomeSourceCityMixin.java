@@ -16,7 +16,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
- * Adds cobbleregions:city to the overworld biome source's possible biomes while CobbleRegions is active (gen/CityBiome), so
+ * Adds cobbleregions:city and the cave biomes (gen/CaveBiomes) to the overworld biome source's possible biomes while CobbleRegions is active (gen/CityBiome), so
  * feature decoration, structure checks and /locate accept the columns CobbleRegions gives that biome.
  */
 @Mixin(BiomeSource.class)
@@ -27,13 +27,15 @@ public abstract class BiomeSourceCityMixin {
     @Inject(method = "possibleBiomes", at = @At("RETURN"), cancellable = true)
     private void cobbleregions$addCity(CallbackInfoReturnable<Set<Holder<Biome>>> cir) {
         Holder<Biome> city = CityBiome.holder();
-        if (city == null || !CobbleRegionsState.isOverworld(this)) return;
+        var caves = dev.cobbleregions.gen.CaveBiomes.all();
+        if (city == null && caves.isEmpty() || !CobbleRegionsState.isOverworld(this)) return;
         Set<Holder<Biome>> base = cir.getReturnValue();
-        if (base.contains(city)) return;
+        if ((city == null || base.contains(city)) && base.containsAll(caves)) return;
         Set<Holder<Biome>> out = cobbleregions$withCity;
-        if (base != cobbleregions$base || out == null) {
+        if (base != cobbleregions$base || out == null || out.size() < base.size() + caves.size()) {
             Set<Holder<Biome>> u = new LinkedHashSet<>(base);
-            u.add(city);
+            if (city != null) u.add(city);
+            u.addAll(caves);
             out = Collections.unmodifiableSet(u);
             cobbleregions$withCity = out;
             cobbleregions$base = base;

@@ -1,0 +1,352 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "turnback_cave-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "common",
+   "level": "22-46",
+   "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-haunter",
+   "type": "pokemon",
+   "pokemon": "haunter",
+   "bucket": "common",
+   "level": "25-41",
+   "weight": 24.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-bronzor",
+   "type": "pokemon",
+   "pokemon": "bronzor",
+   "bucket": "uncommon",
+   "level": "20-30",
+   "weight": 13.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-gastly",
+   "type": "pokemon",
+   "pokemon": "gastly",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-bronzong",
+   "type": "pokemon",
+   "pokemon": "bronzong",
+   "bucket": "uncommon",
+   "level": "33-50",
+   "weight": 7.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-chingling",
+   "type": "pokemon",
+   "pokemon": "chingling",
+   "bucket": "uncommon",
+   "level": "20-29",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-dusclops",
+   "type": "pokemon",
+   "pokemon": "dusclops",
+   "bucket": "uncommon",
+   "level": "37-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "rare",
+   "level": "41-54",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-gengar",
+   "type": "pokemon",
+   "pokemon": "gengar",
+   "bucket": "rare",
+   "level": "36-50",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-sinistea",
+   "type": "pokemon",
+   "pokemon": "sinistea",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-litwick",
+   "type": "pokemon",
+   "pokemon": "litwick",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-greavard",
+   "type": "pokemon",
+   "pokemon": "greavard",
+   "bucket": "rare",
+   "level": "20-29",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-golett",
+   "type": "pokemon",
+   "pokemon": "golett",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-chimecho",
+   "type": "pokemon",
+   "pokemon": "chimecho",
+   "bucket": "rare",
+   "level": "24-46",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-duskull",
+   "type": "pokemon",
+   "pokemon": "duskull",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-dusknoir",
+   "type": "pokemon",
+   "pokemon": "dusknoir",
+   "bucket": "rare",
+   "level": "41-53",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-solrock",
+   "type": "pokemon",
+   "pokemon": "solrock",
+   "bucket": "rare",
+   "level": "21-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-lunatone",
+   "type": "pokemon",
+   "pokemon": "lunatone",
+   "bucket": "rare",
+   "level": "21-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-polteageist",
+   "type": "pokemon",
+   "pokemon": "polteageist",
+   "bucket": "ultra-rare",
+   "level": "26-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-lampent",
+   "type": "pokemon",
+   "pokemon": "lampent",
+   "bucket": "ultra-rare",
+   "level": "41-46",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-houndstone",
+   "type": "pokemon",
+   "pokemon": "houndstone",
+   "bucket": "ultra-rare",
+   "level": "30-49",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-golurk",
+   "type": "pokemon",
+   "pokemon": "golurk",
+   "bucket": "ultra-rare",
+   "level": "43-48",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "turnback_cave-chandelure",
+   "type": "pokemon",
+   "pokemon": "chandelure",
+   "bucket": "ultra-rare",
+   "level": "41-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/turnback_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

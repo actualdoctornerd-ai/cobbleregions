@@ -1,0 +1,287 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "dragons_den-goomy",
+   "type": "pokemon",
+   "pokemon": "goomy",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-dreepy",
+   "type": "pokemon",
+   "pokemon": "dreepy",
+   "bucket": "rare",
+   "level": "20-27",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-axew",
+   "type": "pokemon",
+   "pokemon": "axew",
+   "bucket": "rare",
+   "level": "20-32",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-sliggoo",
+   "type": "pokemon",
+   "pokemon": "sliggoo",
+   "bucket": "ultra-rare",
+   "level": "40-45",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-haxorus",
+   "type": "pokemon",
+   "pokemon": "haxorus",
+   "bucket": "ultra-rare",
+   "level": "48-54",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-goodra",
+   "type": "pokemon",
+   "pokemon": "goodra",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-fraxure",
+   "type": "pokemon",
+   "pokemon": "fraxure",
+   "bucket": "ultra-rare",
+   "level": "38-43",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-drakloak",
+   "type": "pokemon",
+   "pokemon": "drakloak",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-dragapult",
+   "type": "pokemon",
+   "pokemon": "dragapult",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-magikarp-water",
+   "type": "pokemon",
+   "pokemon": "magikarp",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dragons_den-magikarp-rod",
+   "type": "pokemon",
+   "pokemon": "magikarp",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dragons_den-dratini-water",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 32.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dragons_den-dratini-rod",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 32.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dragons_den-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "rare",
+   "level": "20-54",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dragons_den-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "rare",
+   "level": "20-54",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dragons_den-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "rare",
+   "level": "30-42",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dragons_den-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "rare",
+   "level": "30-42",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dragons_den-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dragons_den-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

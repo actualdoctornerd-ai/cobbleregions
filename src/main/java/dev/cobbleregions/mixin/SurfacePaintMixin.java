@@ -50,6 +50,7 @@ public abstract class SurfacePaintMixin {
             if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel())) finishTunnel(chunk, m, c, x, z, h);
             if (c.cavern() != null) finishCavern(chunk, m, c, x, z, h);
             if (c.hallStyle() != null && (c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel()))) finishHall(chunk, m, c, x, z, h);
+            dev.cobbleregions.gen.HoleCover.cover(chunk, m, c, x, z);
         }
     }
 

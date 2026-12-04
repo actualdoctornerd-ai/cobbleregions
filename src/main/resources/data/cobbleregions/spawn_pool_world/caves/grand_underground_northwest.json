@@ -1,0 +1,729 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "grand_underground_northwest-psyduck",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-buizel",
+   "type": "pokemon",
+   "pokemon": "buizel",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-croagunk",
+   "type": "pokemon",
+   "pokemon": "croagunk",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-barboach",
+   "type": "pokemon",
+   "pokemon": "barboach",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-corphish",
+   "type": "pokemon",
+   "pokemon": "corphish",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-squirtle",
+   "type": "pokemon",
+   "pokemon": "squirtle",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-totodile",
+   "type": "pokemon",
+   "pokemon": "totodile",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-mudkip",
+   "type": "pokemon",
+   "pokemon": "mudkip",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-piplup",
+   "type": "pokemon",
+   "pokemon": "piplup",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-gible",
+   "type": "pokemon",
+   "pokemon": "gible",
+   "bucket": "uncommon",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-lickitung",
+   "type": "pokemon",
+   "pokemon": "lickitung",
+   "bucket": "rare",
+   "level": "20-39",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-scyther",
+   "type": "pokemon",
+   "pokemon": "scyther",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-pinsir",
+   "type": "pokemon",
+   "pokemon": "pinsir",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-gabite",
+   "type": "pokemon",
+   "pokemon": "gabite",
+   "bucket": "rare",
+   "level": "24-47",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-wiglett",
+   "type": "pokemon",
+   "pokemon": "wiglett",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-tympole",
+   "type": "pokemon",
+   "pokemon": "tympole",
+   "bucket": "rare",
+   "level": "20-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-golduck",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "rare",
+   "level": "33-50",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-floatzel",
+   "type": "pokemon",
+   "pokemon": "floatzel",
+   "bucket": "rare",
+   "level": "26-50",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-garchomp",
+   "type": "pokemon",
+   "pokemon": "garchomp",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-crawdaunt",
+   "type": "pokemon",
+   "pokemon": "crawdaunt",
+   "bucket": "ultra-rare",
+   "level": "30-47",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-whiscash",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "ultra-rare",
+   "level": "30-47",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-seismitoad",
+   "type": "pokemon",
+   "pokemon": "seismitoad",
+   "bucket": "ultra-rare",
+   "level": "36-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-wugtrio",
+   "type": "pokemon",
+   "pokemon": "wugtrio",
+   "bucket": "ultra-rare",
+   "level": "26-43",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-tentacool-water",
+   "type": "pokemon",
+   "pokemon": "tentacool",
+   "bucket": "common",
+   "level": "20-34",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-tentacool-rod",
+   "type": "pokemon",
+   "pokemon": "tentacool",
+   "bucket": "common",
+   "level": "20-34",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-shellder-water",
+   "type": "pokemon",
+   "pokemon": "shellder",
+   "bucket": "common",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-shellder-rod",
+   "type": "pokemon",
+   "pokemon": "shellder",
+   "bucket": "common",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-horsea-water",
+   "type": "pokemon",
+   "pokemon": "horsea",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-horsea-rod",
+   "type": "pokemon",
+   "pokemon": "horsea",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-barboach-water",
+   "type": "pokemon",
+   "pokemon": "barboach",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-barboach-rod",
+   "type": "pokemon",
+   "pokemon": "barboach",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-staryu-water",
+   "type": "pokemon",
+   "pokemon": "staryu",
+   "bucket": "uncommon",
+   "level": "20-34",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-staryu-rod",
+   "type": "pokemon",
+   "pokemon": "staryu",
+   "bucket": "uncommon",
+   "level": "20-34",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-corsola-water",
+   "type": "pokemon",
+   "pokemon": "corsola",
+   "bucket": "uncommon",
+   "level": "20-41",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-corsola-rod",
+   "type": "pokemon",
+   "pokemon": "corsola",
+   "bucket": "uncommon",
+   "level": "20-41",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-carvanha-water",
+   "type": "pokemon",
+   "pokemon": "carvanha",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-carvanha-rod",
+   "type": "pokemon",
+   "pokemon": "carvanha",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-tentacruel-water",
+   "type": "pokemon",
+   "pokemon": "tentacruel",
+   "bucket": "rare",
+   "level": "30-52",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-tentacruel-rod",
+   "type": "pokemon",
+   "pokemon": "tentacruel",
+   "bucket": "rare",
+   "level": "30-52",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-seadra-water",
+   "type": "pokemon",
+   "pokemon": "seadra",
+   "bucket": "rare",
+   "level": "32-44",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-seadra-rod",
+   "type": "pokemon",
+   "pokemon": "seadra",
+   "bucket": "rare",
+   "level": "32-44",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-sharpedo-water",
+   "type": "pokemon",
+   "pokemon": "sharpedo",
+   "bucket": "rare",
+   "level": "30-46",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-sharpedo-rod",
+   "type": "pokemon",
+   "pokemon": "sharpedo",
+   "bucket": "rare",
+   "level": "30-46",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-cloyster-water",
+   "type": "pokemon",
+   "pokemon": "cloyster",
+   "bucket": "ultra-rare",
+   "level": "26-53",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-cloyster-rod",
+   "type": "pokemon",
+   "pokemon": "cloyster",
+   "bucket": "ultra-rare",
+   "level": "26-53",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-starmie-water",
+   "type": "pokemon",
+   "pokemon": "starmie",
+   "bucket": "ultra-rare",
+   "level": "29-52",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-starmie-rod",
+   "type": "pokemon",
+   "pokemon": "starmie",
+   "bucket": "ultra-rare",
+   "level": "29-52",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-kingdra-water",
+   "type": "pokemon",
+   "pokemon": "kingdra",
+   "bucket": "ultra-rare",
+   "level": "39-54",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-kingdra-rod",
+   "type": "pokemon",
+   "pokemon": "kingdra",
+   "bucket": "ultra-rare",
+   "level": "39-54",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

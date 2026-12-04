@@ -1,0 +1,467 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "clay_tunnel-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 35.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-durant",
+   "type": "pokemon",
+   "pokemon": "durant",
+   "bucket": "common",
+   "level": "23-48",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-nosepass",
+   "type": "pokemon",
+   "pokemon": "nosepass",
+   "bucket": "uncommon",
+   "level": "20-38",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-lairon",
+   "type": "pokemon",
+   "pokemon": "lairon",
+   "bucket": "uncommon",
+   "level": "32-43",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-woobat",
+   "type": "pokemon",
+   "pokemon": "woobat",
+   "bucket": "uncommon",
+   "level": "20-32",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-onix",
+   "type": "pokemon",
+   "pokemon": "onix",
+   "bucket": "uncommon",
+   "level": "20-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-probopass",
+   "type": "pokemon",
+   "pokemon": "probopass",
+   "bucket": "rare",
+   "level": "33-53",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-aggron",
+   "type": "pokemon",
+   "pokemon": "aggron",
+   "bucket": "rare",
+   "level": "42-53",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-rolycoly",
+   "type": "pokemon",
+   "pokemon": "rolycoly",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-nacli",
+   "type": "pokemon",
+   "pokemon": "nacli",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-glimmet",
+   "type": "pokemon",
+   "pokemon": "glimmet",
+   "bucket": "rare",
+   "level": "20-35",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-carbink",
+   "type": "pokemon",
+   "pokemon": "carbink",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-naclstack",
+   "type": "pokemon",
+   "pokemon": "naclstack",
+   "bucket": "ultra-rare",
+   "level": "24-36",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-glimmora",
+   "type": "pokemon",
+   "pokemon": "glimmora",
+   "bucket": "ultra-rare",
+   "level": "35-53",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-garganacl",
+   "type": "pokemon",
+   "pokemon": "garganacl",
+   "bucket": "ultra-rare",
+   "level": "38-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-coalossal",
+   "type": "pokemon",
+   "pokemon": "coalossal",
+   "bucket": "ultra-rare",
+   "level": "34-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-carkol",
+   "type": "pokemon",
+   "pokemon": "carkol",
+   "bucket": "ultra-rare",
+   "level": "20-41",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "clay_tunnel-basculin-water",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "clay_tunnel-basculin-rod",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "clay_tunnel-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "clay_tunnel-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "clay_tunnel-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "clay_tunnel-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "clay_tunnel-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "clay_tunnel-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "clay_tunnel-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "clay_tunnel-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/clay_tunnel"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

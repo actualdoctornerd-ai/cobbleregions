@@ -1,0 +1,448 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "ravaged_path-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 65.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-psyduck",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 35.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-geodude",
+   "type": "pokemon",
+   "pokemon": "geodude",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-woobat",
+   "type": "pokemon",
+   "pokemon": "woobat",
+   "bucket": "rare",
+   "level": "20-32",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-tympole",
+   "type": "pokemon",
+   "pokemon": "tympole",
+   "bucket": "rare",
+   "level": "20-29",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "ultra-rare",
+   "level": "27-43",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-seismitoad",
+   "type": "pokemon",
+   "pokemon": "seismitoad",
+   "bucket": "ultra-rare",
+   "level": "36-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-palpitoad",
+   "type": "pokemon",
+   "pokemon": "palpitoad",
+   "bucket": "ultra-rare",
+   "level": "25-38",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "ultra-rare",
+   "level": "31-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-magikarp-water",
+   "type": "pokemon",
+   "pokemon": "magikarp",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-magikarp-rod",
+   "type": "pokemon",
+   "pokemon": "magikarp",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "ravaged_path-psyduck-water",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 60.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-psyduck-rod",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 60.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "ravaged_path-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "20-54",
+   "weight": 55.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "20-54",
+   "weight": 55.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "ravaged_path-whiscash-water",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "common",
+   "level": "30-47",
+   "weight": 45.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-whiscash-rod",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "common",
+   "level": "30-47",
+   "weight": 45.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "ravaged_path-barboach-water",
+   "type": "pokemon",
+   "pokemon": "barboach",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 45.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-barboach-rod",
+   "type": "pokemon",
+   "pokemon": "barboach",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 45.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "ravaged_path-zubat-water",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-zubat-rod",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "ravaged_path-golduck-water",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "33-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-golduck-rod",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "33-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "ravaged_path-golbat-water",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "uncommon",
+   "level": "22-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-golbat-rod",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "uncommon",
+   "level": "22-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "ravaged_path-crobat-water",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "rare",
+   "level": "41-54",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "ravaged_path-crobat-rod",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "rare",
+   "level": "41-54",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "iron_island-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 51.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "uncommon",
+   "level": "22-46",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-onix",
+   "type": "pokemon",
+   "pokemon": "onix",
+   "bucket": "uncommon",
+   "level": "20-39",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "uncommon",
+   "level": "34-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-geodude",
+   "type": "pokemon",
+   "pokemon": "geodude",
+   "bucket": "uncommon",
+   "level": "20-30",
+   "weight": 7.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "rare",
+   "level": "34-50",
+   "weight": 26.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "rare",
+   "level": "41-54",
+   "weight": 9.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-tinkatink",
+   "type": "pokemon",
+   "pokemon": "tinkatink",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-klink",
+   "type": "pokemon",
+   "pokemon": "klink",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-durant",
+   "type": "pokemon",
+   "pokemon": "durant",
+   "bucket": "rare",
+   "level": "23-48",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-sableye",
+   "type": "pokemon",
+   "pokemon": "sableye",
+   "bucket": "rare",
+   "level": "20-38",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-mawile",
+   "type": "pokemon",
+   "pokemon": "mawile",
+   "bucket": "rare",
+   "level": "20-38",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-tinkatuff",
+   "type": "pokemon",
+   "pokemon": "tinkatuff",
+   "bucket": "ultra-rare",
+   "level": "24-38",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-tinkaton",
+   "type": "pokemon",
+   "pokemon": "tinkaton",
+   "bucket": "ultra-rare",
+   "level": "38-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-klinklang",
+   "type": "pokemon",
+   "pokemon": "klinklang",
+   "bucket": "ultra-rare",
+   "level": "49-54",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-klang",
+   "type": "pokemon",
+   "pokemon": "klang",
+   "bucket": "ultra-rare",
+   "level": "38-44",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "ultra-rare",
+   "level": "34-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "iron_island-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "ultra-rare",
+   "level": "25-39",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/iron_island"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

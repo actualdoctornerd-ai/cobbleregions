@@ -1,0 +1,478 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "victory_road_unova-druddigon",
+   "type": "pokemon",
+   "pokemon": "druddigon",
+   "bucket": "common",
+   "level": "24-49",
+   "weight": 80.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 80.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-banette",
+   "type": "pokemon",
+   "pokemon": "banette",
+   "bucket": "common",
+   "level": "37-46",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-golurk",
+   "type": "pokemon",
+   "pokemon": "golurk",
+   "bucket": "common",
+   "level": "43-48",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-zweilous",
+   "type": "pokemon",
+   "pokemon": "zweilous",
+   "bucket": "common",
+   "level": "55-65",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-onix",
+   "type": "pokemon",
+   "pokemon": "onix",
+   "bucket": "common",
+   "level": "20-39",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 40.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-hydreigon",
+   "type": "pokemon",
+   "pokemon": "hydreigon",
+   "bucket": "rare",
+   "level": "55-65",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-noibat",
+   "type": "pokemon",
+   "pokemon": "noibat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-hawlucha",
+   "type": "pokemon",
+   "pokemon": "hawlucha",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-falinks",
+   "type": "pokemon",
+   "pokemon": "falinks",
+   "bucket": "rare",
+   "level": "22-47",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-noivern",
+   "type": "pokemon",
+   "pokemon": "noivern",
+   "bucket": "ultra-rare",
+   "level": "48-54",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-basculin-water",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-basculin-rod",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-marill-water",
+   "type": "pokemon",
+   "pokemon": "marill",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-marill-rod",
+   "type": "pokemon",
+   "pokemon": "marill",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-buizel-water",
+   "type": "pokemon",
+   "pokemon": "buizel",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-buizel-rod",
+   "type": "pokemon",
+   "pokemon": "buizel",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-floatzel-water",
+   "type": "pokemon",
+   "pokemon": "floatzel",
+   "bucket": "rare",
+   "level": "26-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-floatzel-rod",
+   "type": "pokemon",
+   "pokemon": "floatzel",
+   "bucket": "rare",
+   "level": "26-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-azumarill-water",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "rare",
+   "level": "20-42",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-azumarill-rod",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "rare",
+   "level": "20-42",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

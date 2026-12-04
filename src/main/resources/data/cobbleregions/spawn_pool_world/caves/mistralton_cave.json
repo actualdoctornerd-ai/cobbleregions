@@ -1,0 +1,277 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "mistralton_cave-woobat",
+   "type": "pokemon",
+   "pokemon": "woobat",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-axew",
+   "type": "pokemon",
+   "pokemon": "axew",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-aron",
+   "type": "pokemon",
+   "pokemon": "aron",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-lairon",
+   "type": "pokemon",
+   "pokemon": "lairon",
+   "bucket": "rare",
+   "level": "32-43",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-fraxure",
+   "type": "pokemon",
+   "pokemon": "fraxure",
+   "bucket": "rare",
+   "level": "38-43",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-varoom",
+   "type": "pokemon",
+   "pokemon": "varoom",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-tinkatink",
+   "type": "pokemon",
+   "pokemon": "tinkatink",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-carbink",
+   "type": "pokemon",
+   "pokemon": "carbink",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-haxorus",
+   "type": "pokemon",
+   "pokemon": "haxorus",
+   "bucket": "ultra-rare",
+   "level": "48-54",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-aggron",
+   "type": "pokemon",
+   "pokemon": "aggron",
+   "bucket": "ultra-rare",
+   "level": "42-53",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-tinkatuff",
+   "type": "pokemon",
+   "pokemon": "tinkatuff",
+   "bucket": "ultra-rare",
+   "level": "24-38",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-tinkaton",
+   "type": "pokemon",
+   "pokemon": "tinkaton",
+   "bucket": "ultra-rare",
+   "level": "38-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-revavroom",
+   "type": "pokemon",
+   "pokemon": "revavroom",
+   "bucket": "ultra-rare",
+   "level": "40-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "ultra-rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

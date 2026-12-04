@@ -1,0 +1,202 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "cave_of_origin-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "common",
+   "level": "22-46",
+   "weight": 69.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-sableye",
+   "type": "pokemon",
+   "pokemon": "sableye",
+   "bucket": "common",
+   "level": "20-38",
+   "weight": 31.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-mawile",
+   "type": "pokemon",
+   "pokemon": "mawile",
+   "bucket": "common",
+   "level": "20-38",
+   "weight": 31.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "rare",
+   "level": "41-54",
+   "weight": 34.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-sigilyph",
+   "type": "pokemon",
+   "pokemon": "sigilyph",
+   "bucket": "rare",
+   "level": "24-49",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-litwick",
+   "type": "pokemon",
+   "pokemon": "litwick",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-golett",
+   "type": "pokemon",
+   "pokemon": "golett",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-gimmighoul",
+   "type": "pokemon",
+   "pokemon": "gimmighoul",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-lampent",
+   "type": "pokemon",
+   "pokemon": "lampent",
+   "bucket": "ultra-rare",
+   "level": "41-46",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-golurk",
+   "type": "pokemon",
+   "pokemon": "golurk",
+   "bucket": "ultra-rare",
+   "level": "43-48",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-gholdengo",
+   "type": "pokemon",
+   "pokemon": "gholdengo",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-chandelure",
+   "type": "pokemon",
+   "pokemon": "chandelure",
+   "bucket": "ultra-rare",
+   "level": "41-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "giant_chasm-piloswine",
+   "type": "pokemon",
+   "pokemon": "piloswine",
+   "bucket": "common",
+   "level": "33-45",
+   "weight": 28.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-sneasel",
+   "type": "pokemon",
+   "pokemon": "sneasel",
+   "bucket": "common",
+   "level": "20-43",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-clefairy",
+   "type": "pokemon",
+   "pokemon": "clefairy",
+   "bucket": "uncommon",
+   "level": "20-32",
+   "weight": 17.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-ditto",
+   "type": "pokemon",
+   "pokemon": "ditto",
+   "bucket": "uncommon",
+   "level": "20-29",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-vanillish",
+   "type": "pokemon",
+   "pokemon": "vanillish",
+   "bucket": "uncommon",
+   "level": "35-40",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-solrock",
+   "type": "pokemon",
+   "pokemon": "solrock",
+   "bucket": "uncommon",
+   "level": "21-46",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-metang",
+   "type": "pokemon",
+   "pokemon": "metang",
+   "bucket": "uncommon",
+   "level": "20-44",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-lunatone",
+   "type": "pokemon",
+   "pokemon": "lunatone",
+   "bucket": "uncommon",
+   "level": "21-46",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-delibird",
+   "type": "pokemon",
+   "pokemon": "delibird",
+   "bucket": "uncommon",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-mamoswine",
+   "type": "pokemon",
+   "pokemon": "mamoswine",
+   "bucket": "rare",
+   "level": "40-53",
+   "weight": 14.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-weavile",
+   "type": "pokemon",
+   "pokemon": "weavile",
+   "bucket": "rare",
+   "level": "38-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-clefable",
+   "type": "pokemon",
+   "pokemon": "clefable",
+   "bucket": "rare",
+   "level": "27-48",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-vanilluxe",
+   "type": "pokemon",
+   "pokemon": "vanilluxe",
+   "bucket": "rare",
+   "level": "47-54",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-morelull",
+   "type": "pokemon",
+   "pokemon": "morelull",
+   "bucket": "rare",
+   "level": "20-29",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-minior",
+   "type": "pokemon",
+   "pokemon": "minior",
+   "bucket": "rare",
+   "level": "25-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-metagross",
+   "type": "pokemon",
+   "pokemon": "metagross",
+   "bucket": "rare",
+   "level": "55-65",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-frigibax",
+   "type": "pokemon",
+   "pokemon": "frigibax",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-cetoddle",
+   "type": "pokemon",
+   "pokemon": "cetoddle",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-shiinotic",
+   "type": "pokemon",
+   "pokemon": "shiinotic",
+   "bucket": "ultra-rare",
+   "level": "24-41",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-cetitan",
+   "type": "pokemon",
+   "pokemon": "cetitan",
+   "bucket": "ultra-rare",
+   "level": "28-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-baxcalibur",
+   "type": "pokemon",
+   "pokemon": "baxcalibur",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-arctibax",
+   "type": "pokemon",
+   "pokemon": "arctibax",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "giant_chasm-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "giant_chasm-basculin-water",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "giant_chasm-basculin-rod",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "giant_chasm-seel-water",
+   "type": "pokemon",
+   "pokemon": "seel",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "giant_chasm-seel-rod",
+   "type": "pokemon",
+   "pokemon": "seel",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "giant_chasm-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "giant_chasm-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "giant_chasm-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "giant_chasm-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "giant_chasm-dewgong-water",
+   "type": "pokemon",
+   "pokemon": "dewgong",
+   "bucket": "rare",
+   "level": "34-48",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "giant_chasm-dewgong-rod",
+   "type": "pokemon",
+   "pokemon": "dewgong",
+   "bucket": "rare",
+   "level": "34-48",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "giant_chasm-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "giant_chasm-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

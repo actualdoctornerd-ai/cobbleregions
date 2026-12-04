@@ -1,0 +1,510 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "relic_passage-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 36.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "common",
+   "level": "20-28",
+   "weight": 34.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-woobat",
+   "type": "pokemon",
+   "pokemon": "woobat",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 34.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-timburr",
+   "type": "pokemon",
+   "pokemon": "timburr",
+   "bucket": "common",
+   "level": "20-31",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-gurdurr",
+   "type": "pokemon",
+   "pokemon": "gurdurr",
+   "bucket": "common",
+   "level": "25-41",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-rattata",
+   "type": "pokemon",
+   "pokemon": "rattata",
+   "bucket": "uncommon",
+   "level": "20-25",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-raticate",
+   "type": "pokemon",
+   "pokemon": "raticate",
+   "bucket": "uncommon",
+   "level": "20-41",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-onix",
+   "type": "pokemon",
+   "pokemon": "onix",
+   "bucket": "uncommon",
+   "level": "20-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 17.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-conkeldurr",
+   "type": "pokemon",
+   "pokemon": "conkeldurr",
+   "bucket": "rare",
+   "level": "36-51",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-rolycoly",
+   "type": "pokemon",
+   "pokemon": "rolycoly",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-honedge",
+   "type": "pokemon",
+   "pokemon": "honedge",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-doublade",
+   "type": "pokemon",
+   "pokemon": "doublade",
+   "bucket": "ultra-rare",
+   "level": "35-45",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-coalossal",
+   "type": "pokemon",
+   "pokemon": "coalossal",
+   "bucket": "ultra-rare",
+   "level": "34-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-carkol",
+   "type": "pokemon",
+   "pokemon": "carkol",
+   "bucket": "ultra-rare",
+   "level": "20-41",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-aegislash",
+   "type": "pokemon",
+   "pokemon": "aegislash",
+   "bucket": "ultra-rare",
+   "level": "40-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "ultra-rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "relic_passage-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "relic_passage-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "relic_passage-basculin-water",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "relic_passage-basculin-rod",
+   "type": "pokemon",
+   "pokemon": "basculin",
+   "bucket": "common",
+   "level": "21-46",
+   "weight": 70.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "relic_passage-marill-water",
+   "type": "pokemon",
+   "pokemon": "marill",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "relic_passage-marill-rod",
+   "type": "pokemon",
+   "pokemon": "marill",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "relic_passage-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "relic_passage-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "relic_passage-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "relic_passage-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "relic_passage-azumarill-water",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "rare",
+   "level": "20-42",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "relic_passage-azumarill-rod",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "rare",
+   "level": "20-42",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "relic_passage-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "relic_passage-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "ultra-rare",
+   "level": "34-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  }
+ ]
+}

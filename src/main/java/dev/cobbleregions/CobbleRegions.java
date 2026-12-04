@@ -47,10 +47,12 @@ public final class CobbleRegions implements ModInitializer {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "masked_ridges"), dev.cobbleregions.gen.MaskedRidges.MAP_CODEC);
         dev.cobbleregions.gen.CityBiome.registerFeatureCleanup();
         ServerLifecycleEvents.SERVER_STARTING.register(dev.cobbleregions.gen.CityBiome::init);
+        ServerLifecycleEvents.SERVER_STARTING.register(dev.cobbleregions.gen.CaveBiomes::init);
         ServerLifecycleEvents.SERVER_STARTING.register(CobbleRegions::setup);
         ServerLifecycleEvents.SERVER_STARTED.register(CobbleRegionsCommand::onServerStarted);
         ServerLifecycleEvents.SERVER_STOPPED.register(s -> CobbleRegionsState.set(null));
         ServerLifecycleEvents.SERVER_STOPPED.register(s -> dev.cobbleregions.gen.CityBiome.clear());
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> dev.cobbleregions.gen.CaveBiomes.clear());
         ServerLifecycleEvents.SERVER_STARTING.register(s -> dev.cobbleregions.gen.Waystones.init(s)); // after Balm is up
         CommandRegistrationCallback.EVENT.register((d, ctx, env) -> CobbleRegionsCommand.register(d));
         dev.cobbleregions.gen.TownSpawns.init(); // fewer wild Pokémon in towns

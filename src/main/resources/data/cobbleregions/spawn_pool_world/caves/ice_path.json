@@ -1,0 +1,277 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "ice_path-swinub",
+   "type": "pokemon",
+   "pokemon": "swinub",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 40.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "common",
+   "level": "22-46",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-delibird",
+   "type": "pokemon",
+   "pokemon": "delibird",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "uncommon",
+   "level": "20-25",
+   "weight": 13.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-jynx",
+   "type": "pokemon",
+   "pokemon": "jynx",
+   "bucket": "uncommon",
+   "level": "30-46",
+   "weight": 7.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-piloswine",
+   "type": "pokemon",
+   "pokemon": "piloswine",
+   "bucket": "rare",
+   "level": "33-45",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "rare",
+   "level": "41-54",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-vanillite",
+   "type": "pokemon",
+   "pokemon": "vanillite",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-snom",
+   "type": "pokemon",
+   "pokemon": "snom",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-frigibax",
+   "type": "pokemon",
+   "pokemon": "frigibax",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-cubchoo",
+   "type": "pokemon",
+   "pokemon": "cubchoo",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-mamoswine",
+   "type": "pokemon",
+   "pokemon": "mamoswine",
+   "bucket": "ultra-rare",
+   "level": "40-53",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-vanilluxe",
+   "type": "pokemon",
+   "pokemon": "vanilluxe",
+   "bucket": "ultra-rare",
+   "level": "47-54",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-vanillish",
+   "type": "pokemon",
+   "pokemon": "vanillish",
+   "bucket": "ultra-rare",
+   "level": "35-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-frosmoth",
+   "type": "pokemon",
+   "pokemon": "frosmoth",
+   "bucket": "ultra-rare",
+   "level": "20-48",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-beartic",
+   "type": "pokemon",
+   "pokemon": "beartic",
+   "bucket": "ultra-rare",
+   "level": "37-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-baxcalibur",
+   "type": "pokemon",
+   "pokemon": "baxcalibur",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-arctibax",
+   "type": "pokemon",
+   "pokemon": "arctibax",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "twist_mountain-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 27.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-durant",
+   "type": "pokemon",
+   "pokemon": "durant",
+   "bucket": "uncommon",
+   "level": "23-48",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-gurdurr",
+   "type": "pokemon",
+   "pokemon": "gurdurr",
+   "bucket": "uncommon",
+   "level": "25-41",
+   "weight": 13.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-beartic",
+   "type": "pokemon",
+   "pokemon": "beartic",
+   "bucket": "uncommon",
+   "level": "37-51",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-woobat",
+   "type": "pokemon",
+   "pokemon": "woobat",
+   "bucket": "uncommon",
+   "level": "20-32",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-heatmor",
+   "type": "pokemon",
+   "pokemon": "heatmor",
+   "bucket": "uncommon",
+   "level": "23-48",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-cryogonal",
+   "type": "pokemon",
+   "pokemon": "cryogonal",
+   "bucket": "uncommon",
+   "level": "27-52",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-onix",
+   "type": "pokemon",
+   "pokemon": "onix",
+   "bucket": "uncommon",
+   "level": "20-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 13.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-conkeldurr",
+   "type": "pokemon",
+   "pokemon": "conkeldurr",
+   "bucket": "rare",
+   "level": "36-51",
+   "weight": 7.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-rolycoly",
+   "type": "pokemon",
+   "pokemon": "rolycoly",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-nacli",
+   "type": "pokemon",
+   "pokemon": "nacli",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-cetoddle",
+   "type": "pokemon",
+   "pokemon": "cetoddle",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-bergmite",
+   "type": "pokemon",
+   "pokemon": "bergmite",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-excadrill",
+   "type": "pokemon",
+   "pokemon": "excadrill",
+   "bucket": "rare",
+   "level": "31-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-naclstack",
+   "type": "pokemon",
+   "pokemon": "naclstack",
+   "bucket": "ultra-rare",
+   "level": "24-36",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-garganacl",
+   "type": "pokemon",
+   "pokemon": "garganacl",
+   "bucket": "ultra-rare",
+   "level": "38-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-coalossal",
+   "type": "pokemon",
+   "pokemon": "coalossal",
+   "bucket": "ultra-rare",
+   "level": "34-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-cetitan",
+   "type": "pokemon",
+   "pokemon": "cetitan",
+   "bucket": "ultra-rare",
+   "level": "28-52",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-carkol",
+   "type": "pokemon",
+   "pokemon": "carkol",
+   "bucket": "ultra-rare",
+   "level": "20-41",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "twist_mountain-avalugg",
+   "type": "pokemon",
+   "pokemon": "avalugg",
+   "bucket": "ultra-rare",
+   "level": "37-51",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/twist_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  }
+ ]
+}
