@@ -1,5 +1,5 @@
 # Unova: 41 x 38 tiles of 80 blocks (3280 x 3040 blocks). Row 1 is north.
-# Elevation levels 0 (shore) .. 9 (highest summits); . = water
+# Elevation levels 0 (shore) .. 9 (highest summits); . = water; a trailing p = plateau (broad smooth top)
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .

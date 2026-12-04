@@ -113,7 +113,8 @@ public final class CobbleRegions implements ModInitializer {
             Holder.Reference<DensityFunction> h = ref.get();
             ((HolderReferenceAccessor) (Object) h).cobbleregions$bindValue(DensityFunctions.flatCache(new dev.cobbleregions.gen.MaskedErosion(h.value(), mask)));
         }
-        boolean anyRivers = landmasses.stream().anyMatch(lm -> lm.places != null && !lm.places.rivers.isEmpty());
+        // Ridge noise is steered for atlas rivers (valleys) and plateau tiles (even high ground).
+        boolean anyRivers = landmasses.stream().anyMatch(lm -> (lm.places != null && !lm.places.rivers.isEmpty()) || lm.hasPlateau());
         for (String k : List.of("overworld/ridges", "overworld_large_biomes/ridges")) {
             if (!anyRivers) break;
             var ref = dfs.getHolder(ResourceKey.create(Registries.DENSITY_FUNCTION, ResourceLocation.withDefaultNamespace(k)));

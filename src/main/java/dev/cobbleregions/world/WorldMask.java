@@ -174,7 +174,10 @@ public final class WorldMask {
             double[] e = lm.erosion(lm.gu(wx), lm.gv(wz));
             if (e == null) continue;
             double w = Math.max(0, Math.min(1, e[1]));
-            return natural + (e[0] + 0.15 * natural - natural) * w;
+            // Plateau tiles keep almost none of the natural variation: dipping lower would wake vanilla's jaggedness.
+            double[] p = lm.plateau(lm.gu(wx), lm.gv(wz));
+            double vary = 0.15 * (p == null ? 1 : 1 - 0.8 * p[0]);
+            return natural + (e[0] + vary * natural - natural) * w;
         }
         return natural;
     }
@@ -189,7 +192,27 @@ public final class WorldMask {
             if (lm.places == null || !lm.places.covers(x, z)) continue;
             w = Math.max(w, lm.places.riverValleyWeight(x, z));
         }
-        return natural * (1 - w);
+        double r = natural * (1 - w);
+        return plateauRidges(x, z, r);
+    }
+
+    /**
+     * Plateau tiles: pin the ridge noise to the weirdness whose peaks-and-valleys value is the tile's target, so the
+     * ground there is uniformly high instead of alternating peaks and valleys. Keeps the natural sign (vanilla folds
+     * |weirdness|, so both signs give the same height; the sign only picks biome variants). Same warp as erosion.
+     */
+    private double plateauRidges(int x, int z, double r) {
+        double wx = x, wz = z;
+        if (cfg.coastNoiseAmount > 0) { wx = x + warpX(x, z); wz = z + warpZ(x, z); }
+        for (Landmass lm : landmasses) {
+            if (!lm.hasPlateau() || !lm.near(wx, wz)) continue;
+            double[] p = lm.plateau(lm.gu(wx), lm.gv(wz));
+            if (p == null) continue;
+            // vanilla: peaksAndValleys(w) = 1 - |3|w| - 2|; |w| = (1 + pv) / 3 gives pv on the valley side of the peak
+            double target = Math.copySign((1 + p[1]) / 3, r);
+            return r + (target - r) * p[0];
+        }
+        return r;
     }
 
     /** Natural continent noise (about -1..1) squeezed into the shallow band near land, the deep band far out. */

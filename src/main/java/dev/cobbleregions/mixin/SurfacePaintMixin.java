@@ -53,16 +53,37 @@ public abstract class SurfacePaintMixin {
         }
     }
 
-    /** A natural chamber's floor (prototype, C-04): the cave's own stone on the first floor block, and the odd lantern. */
+    /**
+     * A natural chamber (prototype, C-04): in a cave of its own rock (ice, volcanic, dark...) the bare stone round the
+     * open space turns into that rock; the floor gets the cave's own stone (a path on side trails and in grottos), and
+     * the odd lantern (more along trails and in grottos).
+     */
     private static void finishHall(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, long h) {
-        int f = (int) Math.floor(c.hallFloor());
+        int f = (int) Math.floor(c.hallFloor()), top = (int) Math.ceil(c.hallTop());
+        BlockState[] wall = Palettes.caveWall(c.hallStyle());
+        if (wall != null) {
+            int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
+            for (int y = f - 1; y <= top + 2; y++) {
+                m.set(x, y, z);
+                if (!chunk.getBlockState(m).is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)) continue;
+                boolean exposed = false;
+                for (int[] d : new int[][]{{0, 1, 0}, {0, -1, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}}) {
+                    int nx = x + d[0], nz = z + d[2];
+                    if (nx < x0 || nx >= x0 + 16 || nz < z0 || nz >= z0 + 16) continue;
+                    m.set(nx, y + d[1], nz);
+                    if (chunk.getBlockState(m).isAir()) { exposed = true; break; }
+                }
+                if (exposed) { m.set(x, y, z); chunk.setBlockState(m, wall[(int) Long.remainderUnsigned(hash(x, y * 31 + z), wall.length)], false); }
+            }
+        }
+        boolean path = c.hallClear() > 0;
         for (int y = f; y < f + 4; y++) {
             m.set(x, y, z);
             if (!chunk.getBlockState(m).isAir()) continue;
             m.set(x, y - 1, z);
             if (!chunk.getBlockState(m).isSolid()) return;   // over a natural cave below: leave it
-            chunk.setBlockState(m, Palettes.tunnel(c.hallStyle()).core(h), false);
-            if (Long.remainderUnsigned(h >>> 40, 110) == 0) { m.set(x, y, z); chunk.setBlockState(m, Blocks.LANTERN.defaultBlockState(), false); }
+            chunk.setBlockState(m, (path ? Palettes.trail(c.hallStyle()) : Palettes.tunnel(c.hallStyle())).core(h), false);
+            if (Long.remainderUnsigned(h >>> 40, path ? 45 : 110) == 0) { m.set(x, y, z); chunk.setBlockState(m, Blocks.LANTERN.defaultBlockState(), false); }
             return;
         }
     }
@@ -143,7 +164,7 @@ public abstract class SurfacePaintMixin {
         // Only where the tunnel really is underground (rock within a few blocks above the arch).
         boolean roofed = false;
         for (int y = top; y < top + 4 && !roofed; y++) { m.set(x, y, z); roofed = chunk.getBlockState(m).isSolid(); }
-        if (!roofed) return;
+        if (!roofed && c.hallStyle() == null) return;   // (in a natural chamber the roof is far above)
         for (int y = floor; y < top; y++) {
             m.set(x, y, z);
             if (!chunk.getBlockState(m).getFluidState().isEmpty()) chunk.setBlockState(m, Blocks.CAVE_AIR.defaultBlockState(), false);
@@ -152,6 +173,17 @@ public abstract class SurfacePaintMixin {
         BlockState below = chunk.getBlockState(m);
         if (below.isSolid()) chunk.setBlockState(m, Palettes.tunnel(c.tunnel().style).core(h), false);
         else chunk.setBlockState(m, Palettes.tunnel(c.tunnel().style).edge(h), false); // bridge over a natural cave
+        if (c.hallStyle() != null && c.tunnelD() >= hw - 1) {   // a railing along the deck where it crosses a chasm (C-04)
+            m.set(x, floor - 3, z);
+            if (chunk.getBlockState(m).isAir()) {
+                String st = c.tunnel().style == null ? "" : c.tunnel().style.toLowerCase(java.util.Locale.ROOT);
+                BlockState rail = st.contains("dark") ? Blocks.COBBLED_DEEPSLATE_WALL.defaultBlockState()
+                        : st.contains("volcan") || st.contains("lava") ? Blocks.BLACKSTONE_WALL.defaultBlockState() : Blocks.COBBLESTONE_WALL.defaultBlockState();
+                m.set(x, floor, z);
+                chunk.setBlockState(m, rail, false);
+                return;
+            }
+        }
         // A lantern every ~20 blocks, on alternating walls.
         int seg = (int) Math.floor(c.tunnelS() / 20);
         double along = c.tunnelS() - seg * 20;

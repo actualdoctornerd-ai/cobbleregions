@@ -37,10 +37,13 @@ public final class Landmass {
     /** Towns, routes, caves, landmarks (null if the landmass has no features/places files). */
     public Places places;
     private final double[] sdf, target, vanilla, erosion, erosionWeight;
+    /** Plateau tiles (elevation token {@code 9p}): weight 1 on the tile, and peaks target x weight (see {@link #plateau}). */
+    private final double[] plateau, plateauPeaks;
+    private final boolean hasPlateau;
     private final Cell[] cells; // rows * cols, unpadded
     private final double minX, minZ, maxX, maxZ;
 
-    private Landmass(String name, int originX, int originZ, int cell, boolean spawn, Cell[][] grid, CobbleRegionsConfig cfg, int[][] elevationLevel) {
+    private Landmass(String name, int originX, int originZ, int cell, boolean spawn, Cell[][] grid, CobbleRegionsConfig cfg, int[][] elevationLevel, boolean[][] plateauTiles) {
         this.name = name;
         this.originX = originX;
         this.originZ = originZ;
@@ -74,6 +77,19 @@ public final class Landmass {
         target = new double[w * h];
         erosion = new double[w * h];
         erosionWeight = new double[w * h];
+        plateau = new double[w * h];
+        plateauPeaks = new double[w * h];
+        boolean[] flat = new boolean[w * h];
+        boolean anyPlateau = false;
+        if (plateauTiles != null) {
+            for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) {
+                int i = (r + pad) * w + (c + pad);
+                if (plateauTiles[r][c] && land[i]) { flat[i] = true; anyPlateau = true; }
+            }
+        }
+        hasPlateau = anyPlateau;
+        // Tiles from the plateau's edge (1 on its edge tiles), so its middle can rise a little above its rim.
+        double[] inPlateau = anyPlateau ? chamfer(flat, true) : null;
         for (int i = 0; i < w * h; i++) {
             sdf[i] = land[i] ? toSea[i] - 0.5 : -(Math.min(toLand[i], 1e6) - 0.5);
             target[i] = cfg.coastContinentalness;
@@ -88,6 +104,12 @@ public final class Landmass {
                 if (lvl >= 0) { // the elevation map wins over the legend
                     hgt = cfg.elevationLevels[lvl][0];
                     ero = cfg.elevationLevels[lvl][1];
+                }
+                if (flat[i]) {
+                    ero = cfg.plateauErosion;
+                    double rise = clamp01((inPlateau[i] - 1) / cfg.plateauRiseTiles);
+                    plateau[i] = 1;
+                    plateauPeaks[i] = cfg.plateauPeaksRim + (cfg.plateauPeaksCrown - cfg.plateauPeaksRim) * rise;
                 }
                 if (!Double.isNaN(ero)) { erosion[i] = ero; erosionWeight[i] = 1; }
                 if (!Double.isNaN(hgt)) {
@@ -157,6 +179,19 @@ public final class Landmass {
         // Weighted average of targets over the cells that set one.
         double sum = smooth ? bicubic(erosion, gu, gv, 0) : bilinear(erosion, gu, gv, 0);
         return new double[]{sum / wgt, wgt};
+    }
+
+    public boolean hasPlateau() { return hasPlateau; }
+
+    /**
+     * {plateau weight, peaks-and-valleys target} at a padded-grid point, or null away from plateau tiles. Bilinear (no
+     * bicubic overshoot): full strength between the centres of the plateau's edge tiles, fading out over one tile.
+     */
+    public double[] plateau(double gu, double gv) {
+        if (!hasPlateau) return null;
+        double wgt = bilinear(plateau, gu, gv, 0);
+        if (wgt <= 0.001) return null;
+        return new double[]{Math.min(1, wgt), bilinear(plateauPeaks, gu, gv, 0) / wgt};
     }
 
     /** Catmull-Rom bicubic: smooth slopes with no creases along tile lines, still passing through each tile's value. */
@@ -283,7 +318,8 @@ public final class Landmass {
     /**
      * elevationLines: optional elevation map, same size as the matrix, one token per cell: a digit 0-9
      * (see CobbleRegionsConfig.elevationLevels) or "." (no override). Whitespace-separated, or one char per
-     * cell if a line has no spaces.
+     * cell if a line has no spaces. A digit followed by {@code p} (e.g. {@code 9p}, whitespace form only) also marks a
+     * plateau tile: broad smooth high ground instead of crags (CobbleRegionsConfig.plateauErosion).
      */
     public static Landmass parse(CobbleRegionsConfig.LandmassDef def, List<String> lines, CobbleRegionsConfig cfg, List<String> elevationLines) {
         List<List<String>> tokens = new ArrayList<>();
@@ -316,8 +352,10 @@ public final class Landmass {
             }
         }
         int[][] elev = null;
+        boolean[][] plateau = null;
         if (elevationLines != null) {
             elev = new int[grid.length][cols];
+            plateau = new boolean[grid.length][cols];
             for (int[] row : elev) java.util.Arrays.fill(row, -1);
             int r = 0;
             for (String raw : elevationLines) {
@@ -328,14 +366,15 @@ public final class Landmass {
                 for (int c = 0; c < Math.min(cols, t.length); c++) {
                     String tok = t[c];
                     if (tok.equals(".")) continue;
-                    if (!tok.matches("[0-9]")) throw new IllegalArgumentException(def.elevation() + " row " + (r + 1) + " col " + (c + 1) + ": '" + tok + "' is not 0-9 or '.'");
+                    if (!tok.matches("[0-9]p?")) throw new IllegalArgumentException(def.elevation() + " row " + (r + 1) + " col " + (c + 1) + ": '" + tok + "' is not 0-9, 0p-9p or '.'");
                     elev[r][c] = tok.charAt(0) - '0';
+                    plateau[r][c] = tok.length() == 2;
                 }
                 r++;
             }
             if (r != grid.length) dev.cobbleregions.CobbleRegions.LOG.warn("[Cobble Regions] {} has {} rows, the matrix has {}", def.elevation(), r, grid.length);
         }
-        return new Landmass(def.name(), def.originX(), def.originZ(), def.cellSize(), def.spawn(), grid, cfg, elev);
+        return new Landmass(def.name(), def.originX(), def.originZ(), def.cellSize(), def.spawn(), grid, cfg, elev, plateau);
     }
 
     private static Cell parseCell(String tok, CobbleRegionsConfig cfg, CobbleRegionsConfig.LandmassDef def, int r, int c) {

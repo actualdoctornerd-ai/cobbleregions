@@ -96,6 +96,34 @@ public final class Palettes {
         });
     }
 
+    /** A side trail's path through a natural cave (C-04), by the cave's style. */
+    public static Palette trail(String style) {
+        String k = style == null ? "stone" : style.toLowerCase(Locale.ROOT);
+        return CACHE.computeIfAbsent("trail:" + k, key -> {
+            if (has(k, "ice", "frozen", "snow")) return new Palette(mix(Blocks.SNOW_BLOCK, Blocks.SNOW_BLOCK, Blocks.PACKED_ICE), mix(Blocks.SNOW_BLOCK));
+            if (has(k, "dark", "deep")) return new Palette(mix(Blocks.TUFF, Blocks.COBBLED_DEEPSLATE, Blocks.TUFF), mix(Blocks.TUFF));
+            if (has(k, "sand", "desert")) return new Palette(mix(Blocks.SAND, Blocks.SANDSTONE), mix(Blocks.SAND));
+            if (has(k, "lava", "volcan", "magma", "fire")) return new Palette(mix(Blocks.BLACKSTONE, Blocks.BASALT, Blocks.BLACKSTONE), mix(Blocks.BLACKSTONE));
+            return new Palette(mix(Blocks.COARSE_DIRT, Blocks.GRAVEL, Blocks.COARSE_DIRT, Blocks.PACKED_MUD), mix(Blocks.COARSE_DIRT));
+        });
+    }
+
+    /** The rock a natural cave's exposed walls are turned into (C-04), or null for a plain stone cave (left as it is). */
+    public static BlockState[] caveWall(String style) {
+        String k = style == null ? "stone" : style.toLowerCase(Locale.ROOT);
+        if (has(k, "ice", "frozen", "snow")) return WALL_ICE;
+        if (has(k, "dark", "deep")) return WALL_DARK;
+        if (has(k, "lava", "volcan", "magma", "fire")) return WALL_VOLCANIC;
+        if (has(k, "crystal", "amethyst", "moon")) return WALL_CRYSTAL;
+        if (has(k, "sand", "desert")) return WALL_SAND;
+        return null;
+    }
+    private static final BlockState[] WALL_ICE = mix(Blocks.PACKED_ICE, Blocks.PACKED_ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.SNOW_BLOCK);
+    private static final BlockState[] WALL_DARK = mix(Blocks.DEEPSLATE, Blocks.DEEPSLATE, Blocks.TUFF, Blocks.COBBLED_DEEPSLATE);
+    private static final BlockState[] WALL_VOLCANIC = mix(Blocks.BASALT, Blocks.BLACKSTONE, Blocks.SMOOTH_BASALT, Blocks.BASALT, Blocks.BLACKSTONE, Blocks.MAGMA_BLOCK);
+    private static final BlockState[] WALL_CRYSTAL = mix(Blocks.CALCITE, Blocks.CALCITE, Blocks.SMOOTH_BASALT, Blocks.AMETHYST_BLOCK);
+    private static final BlockState[] WALL_SAND = mix(Blocks.SANDSTONE, Blocks.SANDSTONE, Blocks.SMOOTH_SANDSTONE);
+
     /** Route surface from the biome name, so it works for vanilla and Terralith biomes alike. */
     static String fromBiome(Holder<Biome> biome, boolean cold) {
         String id = biome.unwrapKey().map(k -> k.location().getPath()).orElse("");

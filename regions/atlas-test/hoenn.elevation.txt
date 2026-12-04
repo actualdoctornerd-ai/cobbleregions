@@ -1,5 +1,5 @@
 # Hoenn: 44 x 32 tiles of 80 blocks (3520 x 2560 blocks). Row 1 is north.
-# Elevation levels 0 (shore) .. 9 (highest summits); . = water
+# Elevation levels 0 (shore) .. 9 (highest summits); . = water; a trailing p = plateau (broad smooth top)
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .

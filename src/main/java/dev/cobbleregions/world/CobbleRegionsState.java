@@ -202,6 +202,11 @@ public final class CobbleRegionsState {
                     Places p = lm.places;
                     addRequest(new Request(cv.name, cv.structure, List.of(), () -> (int) Math.floor(p.cavernFloor(cv)) - cv.sink), (long) cv.cx, (long) cv.cz, cfg, structReg, setReg);
                 }
+                for (Places.Trail tr : lm.places.trails) {   // a ruin in each natural cave's grottos (prototype, C-04)
+                    if (!tr.grotto || tr.ruin.isEmpty()) continue;
+                    Places p = lm.places;
+                    addRequest(new Request(tr.label, tr.ruin, List.of(), () -> (int) Math.floor(p.grottoFloor(tr))), (long) tr.gx, (long) tr.gz, cfg, structReg, setReg);
+                }
             }
         }
         setReg.entrySet().forEach(en -> {

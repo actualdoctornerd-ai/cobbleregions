@@ -267,9 +267,23 @@ These two causes are behind many sightings in later steps. Finish them first.
   with no cavern, so chambers open round the route's middle stretch (`Places.hall`, carved in `ShapeFunctions.Carve`
   with vanilla's `cave_cheese` noise, kept dry in `RoadAquiferMixin`, floors and lanterns in `SurfacePaintMixin`). On
   the fixed seed: one chamber about 250 by 100 blocks, 15-24 high (the roof keeps CAVERN_COVER under shallow ground);
-  the route's floor is unchanged and about 76% of the chamber floor is walkable from it. Not yet: forks, bridges,
-  structures, block replacement. Seen in passing: the route already opens to the sky at x -388, where a narrow valley
-  crosses it (also without the prototype).
+  the route's floor is unchanged and about 76% of the chamber floor is walkable from it. The route's skylight near
+  x -430 (also without the prototype) was a vanilla noise-cave shaft coming down through the 2-7 blocks of rock over
+  the arch: every cave route away from its mouths, and every natural chamber, now keeps a 4-block rock shell over its
+  roof (`ShapeFunctions.roofShell`, also kept from carvers in `RoadCarverMixin`). That closed Ice Path's openings, but
+  on the fixed seed Mt. Moon still opens at about x -432, z -1230: the real ground there is ~94 where the estimate
+  allowed a roof at 93, and the shell doesn't show there. Still open; next step is the column's values in game.
+  Forks, structures, bridges and block replacement (2026-12-04, same switch): `Places.buildTrails` adds side trails
+  (a winding 5-wide path at its own floor, cut through any rock mass) - two off each natural route's middle, and in
+  each natural cavern one from every passage end to the middle and two out to its farthest tiles. A trail away from
+  the middle ends in a grotto (a domed room) holding a Cobblemon ruin chosen by style: frozen altar (ice), decaying
+  crypt (dark), sunscorched ruins (volcanic), luna henge (Mt. Moon), else toppled pillars, fallen statue or unstable
+  cave; the ruin's own air never cuts the rock (`StructureTemplateMixin`), which had opened a shaft to the sky in Ice
+  Path. A route's chamber gets chasms across it (noise along the route, 22 blocks deep); the route crosses on a
+  2-block deck with a wall railing. Exposed rock in ice, dark, volcanic, crystal and sand caves turns into that
+  cave's rock (`Palettes.caveWall`); trails get a path palette and more lanterns. Tested on the fixed and a random
+  seed: Mt. Moon, Ice Path, Dark Cave, Mt. Mortar, Cerulean Cave, Seafoam Islands; all four caverns open into large
+  chambers (Dark Cave: 61-76% of its enclosed floor walkable from the passage).
   Tile caverns (2026-12-03, same switch, e.g. `Mt. Silver`; never a lake cavern): `Places.cavernHall` replaces the flat
   room. On the fixed seed Mt. Silver becomes chambers up to ~270 blocks across and 60-80 high, split by rock masses,
   walls wandering in from the tile edges, floor rolling about Y -25..0 (smoothed on a 16-block grid: the raw noise
@@ -285,7 +299,10 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-05 No lakes or water at cave mouths
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** todo
+- **Status:** done (2026-12-04). Lake and spring features don't start within 16 blocks of a cave mouth's cut and
+  approach (`RoadClearanceMixin`), and a cave route plus 8 blocks either side stays dry from its floor to 16 above
+  (`RoadAquiferMixin`): the aquifer had filled vanilla caves beside Mt. Moon's east ramp at sea level. Mouth audit:
+  no water within 24 blocks of any generated mouth on the fixed seed (8 mouths)
 - **Size:** S
 - **Where:** `mixin/RoadClearanceMixin`, `mixin/RoadAquiferMixin`
 - **Problem:** 09.14.41: a floating lake where a cave route should come out (east end of the cave east of
@@ -523,6 +540,13 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
   64-block levelled top (verified 2026-12-02 on the fixed seed and a random seed: grounded, away from Celestic).
   Open: on the random seed the flat top sits in a saddle below taller crags, because the top elevation level makes
   the most jagged terrain. A real summit plateau needs a per-tile erosion override (Java: `WorldMask`/`Landmass`).
+  2026-12-04: plateau tiles added. The converter writes the summit's 5x5 block as `9p` in the elevation map; `Landmass`
+  gives `p` tiles `plateauErosion` (-0.82) and `WorldMask.ridges` pins their ridge noise to a peaks value of 0.30 on the
+  rim rising to 0.50 two tiles in (below vanilla's jaggedness band), so the top is one broad smooth plateau climbing
+  toward the pillar (about y 198 -> 212 in vanilla splines). `validateRegions` checks Spear Pillar sits on full plateau
+  at its crown. Needs a fresh world on two random seeds (Spear Pillar at -7240, 11160).
+  Checked 2026-12-04: on the fixed seed the pad sits on a broad top at about Y 205 and the nearest taller crags are
+  ~230 blocks away; on the random seed a ~235 hump stands inside the plateau ~120 blocks west of the pad (about 208).
 - **Size:** M (after M-01)
 - **Where:** Spear Pillar entry in `tools/convert_atlas.py`, `world/Anchoring`
 - **Problem:** 10.07.14: Spear Pillar generated right next to a town. It must stand on one of Coronet's highest

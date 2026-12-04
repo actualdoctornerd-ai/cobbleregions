@@ -310,6 +310,9 @@ HABITATS = ['cobblemon:habitats/freshwater_pond', 'cobblemon:habitats/berry_patc
 # its atlas spot) to the tile whose surrounding (2*radius+1)^2 block is highest on average, at least `town_clear`
 # tiles from any town and off route, cave and landmark tiles; that block is then raised to at least elevation `level`
 # so there is always a broad summit, and the site gets a levelled pad of `pad` blocks radius for a large flat top.
+# The block's tiles are also written as plateau tiles (`9p` in the elevation map): the mod gives them low erosion and
+# a pinned, middling ridge value, so they form one broad smooth top that climbs a little toward the site instead of
+# the top level's crags (P-01: the flat top sat in a saddle below taller crags on a random seed).
 # `cave` adds a cave route from the summit down through the mountain: it leaves from a free tile beside the site on
 # the given side (N/S/E/W), keeps heading that way (stepping aside onto the lowest free tile), and comes out at the
 # first tile that is next to a town or route, or at or below elevation `exit_level`, at most `max_len` tiles long (playtest 2026-12-01: "There should be a cave
@@ -3103,6 +3106,7 @@ class Landmass:
         """SUMMIT_SITES: move each summit landmark onto the broadest high ground near its atlas spot, clear of towns, and
         raise that block of tiles so the mountain always has a big top."""
         towns = [(r, c) for cells in self.town_cells.values() for r, c in cells]
+        self.plateau = set()   # tiles written as plateau ('9p') in the elevation map
         for l in self.landmarks:
             spec = SUMMIT_SITES.get(l['structure'][0])
             if not spec:
@@ -3138,12 +3142,15 @@ class Landmass:
                         self.elev[a][b] = str(spec['level'])
                         self.elevY[a][b] = max(self.elevY[a][b] or 0, level_mid_y(spec['level']))
                         raised += 1
+                    if 0 <= a < self.rows and 0 <= b < self.cols and self.is_land(a, b) and self.features[a][b] in ('.', 'L', 'R', 'C', 'E'):
+                        self.plateau.add((a, b))
             if spec.get('cave'):
                 self.summit_cave(l, r, c, spec['cave'], towns)
             d = min(max(abs(r - tr), abs(c - tc)) for tr, tc in towns) if towns else 99
             self.report['notes'].append(f"{l['region']}: {l['name']} on a summit at tile [{r + 1}, {c + 1}] "
                                         f"(moved {max(abs(r - r0), abs(c - c0))} tiles; mean level {mean:.1f} around it; "
-                                        f"{raised} tiles raised to level {spec['level']}; {d} tiles from the nearest town).")
+                                        f"{raised} tiles raised to level {spec['level']}; {d} tiles from the nearest town; "
+                                        f"{sum(1 for t in self.plateau if max(abs(t[0] - r), abs(t[1] - c)) <= k)} plateau tiles).")
 
     def summit_cave(self, l, r, c, cv, towns):
         """A cave route from beside a summit site down through its mountain (SUMMIT_SITES 'cave')."""
@@ -3928,7 +3935,10 @@ class Landmass:
         with open(os.path.join(out, slug + '.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(head + grid_lines(self.codes)) + '\n')
         with open(os.path.join(out, slug + '.elevation.txt'), 'w', encoding='utf-8') as f:
-            f.write('\n'.join(head[:1] + ['# Elevation levels 0 (shore) .. 9 (highest summits); . = water'] + grid_lines(self.elev)) + '\n')
+            plateau = getattr(self, 'plateau', set())
+            elev = [[v + 'p' if (r, c) in plateau and v != '.' else v for c, v in enumerate(row)] for r, row in enumerate(self.elev)]
+            f.write('\n'.join(head[:1] + ['# Elevation levels 0 (shore) .. 9 (highest summits); . = water; a trailing p = plateau (broad smooth top)']
+                               + grid_lines(elev)) + '\n')
         with open(os.path.join(out, slug + '.features.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(head[:1] + ['# . nothing  T town  R road  C cave route  E cave entrance  W water route  L landmark'] + grid_lines(self.features)) + '\n')
         strip = lambda d: {k: v for k, v in d.items() if k not in ('region',)}

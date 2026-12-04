@@ -20,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Keeps ravines and caves (carvers run after the terrain is shaped and painted) from cutting through a route:
  * before the carvers run, the blocks of the road corridor near its surface are marked as already carved in the
- * chunk's carving mask, and carvers skip marked blocks. Cave routes (tunnels) are left alone.
+ * chunk's carving mask, and carvers skip marked blocks. Cave routes (tunnels) are left alone, but the rock shell over a
+ * cave route's arch or a natural chamber's roof is marked too (a carver opened a skylight into Mt. Moon).
  */
 @Mixin(NoiseBasedChunkGenerator.class)
 public abstract class RoadCarverMixin {
@@ -39,6 +40,17 @@ public abstract class RoadCarverMixin {
         for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
             int x = cp.getMinBlockX() + lx, z = cp.getMinBlockZ() + lz;
             Places.Column c = s.column(x, z);
+            // the rock shell over a cave route's arch or a natural chamber's roof: no carver cuts a skylight through it
+            if (c.hallStyle() != null || c.tunnel() != null && c.tunnel().isCave()) {
+                int lo = c.hallStyle() != null ? (int) Math.floor(c.hallTop()) - 1 : (int) Math.floor(c.tunnelFloor()) + 5;
+                int hi = c.hallStyle() != null ? (int) Math.ceil(c.hallTop()) + dev.cobbleregions.gen.ShapeFunctions.ROOF_SHELL + 1
+                        : (int) Math.floor(c.tunnelFloor()) + 20;
+                for (int y = Math.max(minY, lo); y <= Math.min(maxY, hi); y++) {
+                    if (!dev.cobbleregions.gen.ShapeFunctions.roofShell(c, y)) continue;
+                    if (mask == null) mask = proto.getOrCreateCarvingMask(step);
+                    mask.set(x, y, z);
+                }
+            }
             if (c.road() == null || c.roadEdge() > CORRIDOR) continue;
             if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 2) continue;
             int grade = c.onBridge() ? (int) c.deck() : Places.surfaceY(c.flatH());

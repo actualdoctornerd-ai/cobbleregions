@@ -125,6 +125,15 @@ public final class CobbleRegionsConfig {
             {0.55, -0.40}, {0.70, -0.55}, {0.82, -0.70}, {0.92, -0.82}, {1.00, -0.92}};
 
     /**
+     * Plateau tiles (elevation token with a {@code p} suffix, e.g. {@code 9p}): broad, smooth high ground instead of
+     * crags, e.g. a summit site. Low erosion keeps the land high, while the ridge noise is pinned to a middling
+     * peaks-and-valleys value, below the band where vanilla's jaggedness spline makes spikes (about 0.55 at erosion
+     * -0.82). The peaks value rises from plateauPeaksRim on the plateau's edge tiles to plateauPeaksCrown at
+     * plateauRiseTiles tiles in, so the plateau climbs gently toward its middle (about 198 -> 212 in vanilla's splines).
+     */
+    public double plateauErosion = -0.82, plateauPeaksRim = 0.30, plateauPeaksCrown = 0.50, plateauRiseTiles = 2;
+
+    /**
      * height: continentalness target (how high the land sits). erosion: erosion target (low = rugged peaks,
      * high = flat); NaN = natural. Codes with height >= 0.75 and no erosion get mountain erosion (-0.7).
      */
@@ -252,6 +261,14 @@ public final class CobbleRegionsConfig {
                 JsonArray a = lv.get(i).getAsJsonArray();
                 c.elevationLevels[i] = new double[]{a.get(0).getAsDouble(), a.get(1).getAsDouble()};
             }
+        }
+
+        JsonObject plateau = obj(root, "plateau");
+        if (plateau != null) {
+            c.plateauErosion = num(plateau, "erosion", c.plateauErosion);
+            c.plateauPeaksRim = num(plateau, "peaksRim", c.plateauPeaksRim);
+            c.plateauPeaksCrown = num(plateau, "peaksCrown", c.plateauPeaksCrown);
+            c.plateauRiseTiles = Math.max(1, num(plateau, "riseTiles", c.plateauRiseTiles));
         }
 
         JsonObject islets = obj(root, "islets");

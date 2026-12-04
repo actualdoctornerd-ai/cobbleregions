@@ -20,8 +20,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Keeps trees, huge mushrooms, boulders and bamboo from starting on or right beside a road, or in or before a cave
- * mouth. (Plants, snow and overhanging leaves are cleared afterwards by {@link dev.cobbleregions.gen.RoadDecorator}.)
- * Mod trees, e.g. Cobblemon's apricorn trees, are matched by class name.
+ * mouth; and lakes and springs off roads, towns and cave mouths. (Plants, snow and overhanging leaves are cleared
+ * afterwards by {@link dev.cobbleregions.gen.RoadDecorator}.) Mod trees, e.g. Cobblemon's apricorn trees, are matched
+ * by class name.
  */
 @Mixin(ConfiguredFeature.class)
 public abstract class RoadClearanceMixin {
@@ -38,7 +39,11 @@ public abstract class RoadClearanceMixin {
             if (!CobbleRegionsState.isOverworld(generator)) return;
             Places.Column c = s.column(origin.getX(), origin.getZ());
             boolean infrastructure = c.road() != null && c.roadEdge() <= 12.0 || c.town() != null || c.flatW() >= 0.3;
-            if (infrastructure && (c.flatW() <= 0 || origin.getY() >= Places.surfaceY(c.flatH()) - 12)) cir.setReturnValue(false);
+            if (infrastructure && (c.flatW() <= 0 || origin.getY() >= Places.surfaceY(c.flatH()) - 12)) { cir.setReturnValue(false); return; }
+            // nor at a cave mouth: a floating lake stood where the route east of Pewter comes out (09.14.41). A lake
+            // spreads ~8 blocks from its origin, so the mouth, its cut and its approach keep 16 clear.
+            var pl = s.placesAt(origin.getX(), origin.getZ());
+            if (pl != null && pl.nearCaveMouth(origin.getX(), origin.getZ(), 16)) cir.setReturnValue(false);
             return;
         }
         if (!(f instanceof TreeFeature || f instanceof AbstractHugeMushroomFeature || f instanceof BlockBlobFeature || f instanceof BambooFeature)) {

@@ -301,6 +301,8 @@ public final class Places {
         }
         public double length() { return ps[ps.length - 1]; }
         public boolean isCave() { return cave; }
+        /** Whether arc length s is within `d` blocks of a surface mouth (an end that isn't inside a cavern). */
+        public boolean nearSurfaceEnd(double s, double d) { return endA == null && s < d || endB == null && length() - s < d; }
     }
 
     /**
@@ -925,9 +927,9 @@ public final class Places {
                          double tunnelD, double tunnelFloor, double tunnelS, Tunnel tunnel,
                          Cavern cavern, double cavernFloor, double cavernTop, River river, double waterLevel,
                          double roadS, double deck, int bridge, double deckEdge,
-                         String hallStyle, double hallFloor, double hallTop, double hallOpen) {
+                         String hallStyle, double hallFloor, double hallTop, double hallOpen, double hallClear) {
         public static final Column NONE = new Column(0, 0, Double.MAX_VALUE, null, null, Double.MAX_VALUE, 0, 0, null, null, 0, 0, null, Double.NaN, 0, Double.NaN, 0, Double.MAX_VALUE,
-                null, 0, 0, 0);
+                null, 0, 0, 0, 0);
         /** A bridge deck block at Y {@link #deck()} here (style {@link #bridge()}: 1 wood, 2 stone). */
         public boolean onBridge() { return !Double.isNaN(deck); }
         /** Top water block Y of a river or lake here, or NaN. */
@@ -1194,6 +1196,7 @@ public final class Places {
                     !o.has("pier") || o.get("pier").getAsBoolean(), lighthouseOf(o),
                     o.has("boat") && o.get("boat").getAsBoolean()));
         }
+        buildTrails();
         buildIndex();
         CobbleRegions.LOG.info("[Cobble Regions] {}: {} towns, {} roads, {} cave routes, {} caverns, {}, {} landmarks",
                 lm.name, towns.size(), roads.size(), tunnels.size(), caverns.size(), rivers.size() + " rivers, " + lakes.size() + " lakes", landmarks.size());
@@ -1510,6 +1513,11 @@ public final class Places {
                         t.halfWidth + APRON_SIDE);
             }
         }
+        for (int ri = 0; ri < trails.size(); ri++) {   // side trails off natural caves, and the grotto at each one's end
+            Trail tr = trails.get(ri);
+            for (int k = 0; k < tr.px.length - 1; k++) addSegment(new int[]{11, ri, k}, tr.px[k], tr.pz[k], tr.px[k + 1], tr.pz[k + 1], TRAIL_HALF + 2);
+            if (tr.grotto) addSegment(new int[]{11, ri, -1}, tr.gx, tr.gz, tr.gx, tr.gz, GROTTO_R + 2);
+        }
         for (int ci = 0; ci < caverns.size(); ci++) {
             Cavern cv = caverns.get(ci);
             for (int i = 0; i < cv.member.length; i++) if (cv.member[i]) index[i].add(new int[]{3, ci, -1});
@@ -1753,6 +1761,7 @@ public final class Places {
         Road road = null; Town town = null; Tunnel tunnel = null; Cavern cavern = null; River river = null;
         Tunnel hall = null; double hallD = Double.MAX_VALUE, hallS = 0;
         Cavern natCavern = null; double natE = 0;
+        Trail trail = null, grotto = null; double trailD = Double.MAX_VALUE, trailU = 0, grottoD = Double.MAX_VALUE;
         for (int[] ref : refs) {
             switch (ref[0]) {
                 case 0 -> {
@@ -1843,6 +1852,13 @@ public final class Places {
                     int s = ref[2];
                     double[] p = project(t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], x, z);
                     if (p[0] < hallD) { hallD = p[0]; hall = t; hallS = t.ps[s] + (t.ps[s + 1] - t.ps[s]) * p[1]; }
+                }
+                case 11 -> {
+                    Trail tr = trails.get(ref[1]);
+                    int k = ref[2];
+                    if (k < 0) { double g = Math.hypot(x - tr.gx, z - tr.gz); if (g < grottoD) { grottoD = g; grotto = tr; } break; }
+                    double[] p = project(tr.px[k], tr.pz[k], tr.px[k + 1], tr.pz[k + 1], x, z);
+                    if (p[0] < trailD) { trailD = p[0]; trail = tr; trailU = (tr.ps[k] + (tr.ps[k + 1] - tr.ps[k]) * p[1]) / tr.ps[tr.ps.length - 1]; }
                 }
                 case 8 -> {
                     Tunnel t = tunnels.get(ref[1]);
@@ -2045,20 +2061,44 @@ public final class Places {
             double base = flatW > 0 ? flatH * flatW + naturalNear(x, z) * (1 - flatW) : naturalNear(x, z);
             flatH = base + (apronH - base) * apronW; flatW = Math.max(flatW, apronW);
         }
-        double hallFloor = 0, hallTop = 0, hallOpen = 0;
+        double hallFloor = 0, hallTop = 0, hallOpen = 0, chasmClear = 0;
         String hallStyle = null;
         if (hall != null) {
             double[] hv = hall(hall, hallS, hallD, x, z, flatW > 0.3 ? flatH : Double.NaN);
-            if (hv != null) { hallFloor = hv[0]; hallTop = hv[1]; hallOpen = hv[2]; hallStyle = hall.style; }
+            if (hv != null) { hallFloor = hv[0]; hallTop = hv[1]; hallOpen = hv[2]; hallStyle = hall.style; chasmClear = hv[3]; }
         }
         if (natCavern != null) {
             double[] hv = cavernHall(natCavern, natE, x, z, flatW > 0.3 ? flatH : Double.NaN);
-            if (hv != null && (hallStyle == null || hv[2] > hallOpen)) { hallFloor = hv[0]; hallTop = hv[1]; hallOpen = hv[2]; hallStyle = natCavern.style; }
+            if (hv != null && (hallStyle == null || hv[2] > hallOpen)) { hallFloor = hv[0]; hallTop = hv[1]; hallOpen = hv[2]; hallStyle = natCavern.style; chasmClear = 0; }
+        }
+        double hallClear = chasmClear;
+        if (trail != null && trailD < TRAIL_HALF || grotto != null && grottoD < GROTTO_R) {
+            // a side trail and its grotto open whatever rock stands in their way, at their own floor
+            // 4 more blocks of rock than a chamber keeps: Mt. Moon's first grotto came out 3 under the real ground
+            double cap = naturalNear(x, z) - CAVERN_COVER - 4;
+            if (flatW > 0.3) cap = Math.min(cap, flatH - CAVERN_COVER - 4);
+            if (trail != null && trailD < TRAIL_HALF) {
+                double tf = trailFloor(trail, trailU);
+                double top = Math.min(cap, Math.max(hallStyle != null ? hallTop : 0, tf + 6 + 2 * cheese(x, 35000, z)));
+                if (top >= tf + 4) {
+                    hallFloor = tf; hallTop = top; hallOpen = Math.max(hallStyle != null ? hallOpen : 0, 0.8);
+                    hallClear = Math.min(5, top - tf); hallStyle = trail.style;
+                }
+            }
+            if (grotto != null && grottoD < GROTTO_R) {
+                double gf = trailFloor(grotto, 1), gr = grottoD / GROTTO_R;
+                double dome = Math.min(cap, gf + 6 + 14 * Math.sqrt(1 - gr * gr) + 2 * cheese(x, 33000, z));
+                if (dome >= gf + 5) {
+                    hallTop = Math.max(hallStyle != null && hallFloor <= gf + 2 ? hallTop : 0, dome); hallFloor = gf;
+                    hallOpen = Math.max(hallStyle != null ? hallOpen : 0, 1 - gr);
+                    hallClear = Math.max(hallClear, gr < 0.75 ? dome - gf - 1 : 0); hallStyle = grotto.style;
+                }
+            }
         }
         if (flatW <= 0 && tunnel == null && road == null && cavern == null && hallStyle == null) return Column.NONE;
         return new Column(flatW, flatH, roadEdge, road, townW > 0 ? town : null, tunnelD, tunnelFloor, tunnelS, tunnel,
                 cavern, cavernFloor, cavernTop, river, water, roadS, deck, bridge, Double.isNaN(deck) ? Double.MAX_VALUE : Math.min(deckEdge, roadEdge),
-                hallStyle, hallFloor, hallTop, hallOpen);
+                hallStyle, hallFloor, hallTop, hallOpen, hallClear);
     }
 
     /**
@@ -2838,6 +2878,23 @@ public final class Places {
                 sb.append(String.format(" %d,%d,%d", (int) (t.px[i] + (t.px[i + 1] - t.px[i]) * f), (int) (t.pz[i] + (t.pz[i + 1] - t.pz[i]) * f), (int) Math.floor(tunnelFloor(t, s))));
             }
             out.add(sb.toString());
+            // Thin cover: where the natural ground stands less than 7 blocks over the arch (a cut opens to the sky), with the
+            // ground the floor was worked out from (sampled at the polyline points and interpolated) beside the exact one.
+            if (t.cave) {
+                StringBuilder thin = new StringBuilder();
+                int runs = 0;
+                for (double s = 0; s <= t.length() && runs < 12; s += step) {
+                    int i = 0;
+                    while (i < t.ps.length - 2 && t.ps[i + 1] < s) i++;
+                    double f = t.ps[i + 1] - t.ps[i] <= 0 ? 0 : (s - t.ps[i]) / (t.ps[i + 1] - t.ps[i]);
+                    double x = t.px[i] + (t.px[i + 1] - t.px[i]) * f, z = t.pz[i] + (t.pz[i + 1] - t.pz[i]) * f;
+                    double fl = Math.floor(tunnelFloor(t, s)), g = estimate(x, z);
+                    if (g - (fl + TUNNEL_ARCH) >= 7 || Math.min(s, t.length() - s) < 40) continue;
+                    thin.append(String.format(" [s %.0f at %d,%d: floor %.0f, ground %.0f, sampled %.0f]", s, (int) x, (int) z, fl, g, tunnelGround(t, s)));
+                    runs++;
+                }
+                if (thin.length() > 0) out.add(t.name + " thin cover (polyline " + t.px.length + " points):" + thin);
+            }
             // Roads that meet this route: where each is pinned, and the height its grade actually has there.
             for (Road r : roads) for (int i = 0; i < r.nx.length; i++) {
                 if (r.nodeAnchor[i] != t) continue;
@@ -3012,12 +3069,14 @@ public final class Places {
         double tf = Math.floor(tunnelFloor(t, s));
         double side = smoothstep(t.halfWidth, t.halfWidth + 12, d);
         double floor = Math.round(tf + fade * side * 6 * smoothCheese(x, z, 0.5, 7000, 8));
+        double cw = chasm(t, s, fade);   // a chasm across the chamber: the route crosses it on a deck (see ShapeFunctions.Carve)
+        if (cw > 0) floor = Math.min(floor, Math.round(tf - CHASM_DEPTH * cw));
         double r = d / reach;
         double roof = tf + 12 + fade * (reach - t.halfWidth) * 0.7 * Math.sqrt(Math.max(0, 1 - r * r)) + 5 * cheese(x, 13000, z);
         roof = Math.min(roof, naturalNear(x, z) - CAVERN_COVER);
         if (!Double.isNaN(shapedTop)) roof = Math.min(roof, shapedTop - CAVERN_COVER);
         if (roof < floor + 5) return null;
-        return new double[]{floor, roof, 1 - r};
+        return new double[]{floor, roof, 1 - r, cw > 0.3 ? tf - floor : 0};   // a chasm stays open up to the route's level
     }
 
     /**
@@ -3049,11 +3108,147 @@ public final class Places {
         return new double[]{floor, roof, open};
     }
 
+    /** How deep a chasm across a natural route's chamber drops below the route's floor. */
+    static final double CHASM_DEPTH = 22;
+
+    /** 0..1: how far a chasm opens across a natural route's chamber at arc length s (noise along s; none near the
+     *  chamber's ends or where a side trail leaves the route). */
+    double chasm(Tunnel t, double s, double fade) {
+        if (fade < 0.95) return 0;
+        for (Trail tr : trails) if (tr.tunnel == t && Math.abs(tr.s - s) < 30) return 0;
+        double c = cheese(s * 1.2, 31000, (t.name.hashCode() % 1000) * 11.0);
+        return smoothstep(0.25, 0.35, c);
+    }
+
+    // ------------------------------------------------------------------------- side trails and grottos (prototype, C-04)
+
+    /**
+     * A side trail off a natural cave: a winding path at its own floor from a point on the cave (a route's centre line,
+     * or a cavern's passage end or middle) out to an end, cut through whatever rock stands in its way. With a grotto at
+     * the end (a domed room holding a ruin), or none where it leads to the cavern's own structure.
+     */
+    public static final class Trail {
+        public final String label, style;
+        public final List<String> ruin;
+        final double[] px, pz, ps;
+        final Tunnel tunnel; final double s;   // starts on this route's centre line at arc length s, or
+        final Cavern cavern;                   // at this cavern's floor level
+        final double drop;                     // the end's floor sits this far above (+) or below (-) the start's
+        public final double gx, gz;
+        public final boolean grotto;
+        Trail(String label, String style, List<String> ruin, double[][] poly, Tunnel tunnel, double s, Cavern cavern, double drop, boolean grotto) {
+            this.label = label; this.style = style; this.ruin = ruin;
+            this.px = poly[0]; this.pz = poly[1]; this.ps = poly[2];
+            this.tunnel = tunnel; this.s = s; this.cavern = cavern; this.drop = drop; this.grotto = grotto;
+            this.gx = px[px.length - 1]; this.gz = pz[pz.length - 1];
+        }
+    }
+    public final List<Trail> trails = new ArrayList<>();
+    static final double TRAIL_HALF = 2.5, GROTTO_R = 16;
+
+    /** A trail's floor at fraction u (0 at its start, 1 at its end). */
+    double trailFloor(Trail tr, double u) {
+        double a = tr.tunnel != null ? Math.floor(tunnelFloor(tr.tunnel, tr.s)) : Math.floor(cavernFloor(tr.cavern));
+        return Math.round(a + tr.drop * smoothstep(0, 1, u));
+    }
+
+    /** Whether (x, z) is within `d` blocks of a grotto's middle. */
+    public boolean nearGrotto(double x, double z, double d) {
+        for (Trail tr : trails) if (tr.grotto && Math.hypot(x - tr.gx, z - tr.gz) < d) return true;
+        return false;
+    }
+
+    /** A grotto's floor (where its ruin stands). */
+    public double grottoFloor(Trail tr) { return trailFloor(tr, 1); }
+
+    /** A wiggling path from (ax, az) to (bx, bz): a point every 4 blocks, swinging up to `wiggle` blocks to the side
+     *  (none at either end). {px, pz, arc length}. */
+    static double[][] wigglePath(double ax, double az, double bx, double bz, double wiggle, int hash) {
+        double len = Math.hypot(bx - ax, bz - az);
+        int n = Math.max(2, (int) Math.ceil(len / 4));
+        double nx = -(bz - az) / len, nz = (bx - ax) / len, k = 1.5 + (hash & 3) * 0.3, ph = ((hash >>> 2) & 7) * 0.7;
+        double[] px = new double[n + 1], pz = new double[n + 1], ps = new double[n + 1];
+        for (int i = 0; i <= n; i++) {
+            double u = (double) i / n, w = wiggle * Math.sin(Math.PI * u) * Math.sin(Math.PI * u * k + ph);
+            px[i] = ax + (bx - ax) * u + nx * w; pz[i] = az + (bz - az) * u + nz * w;
+            if (i > 0) ps[i] = ps[i - 1] + Math.hypot(px[i] - px[i - 1], pz[i] - pz[i - 1]);
+        }
+        return new double[][]{px, pz, ps};
+    }
+
+    /** Point and unit direction {x, z, dx, dz} on a route's centre line at arc length s. */
+    static double[] pointOn(Tunnel t, double s) {
+        int k = 0;
+        while (k < t.ps.length - 2 && t.ps[k + 1] < s) k++;
+        double seg = Math.max(1e-6, t.ps[k + 1] - t.ps[k]), f = Math.max(0, Math.min(1, (s - t.ps[k]) / seg));
+        double dx = (t.px[k + 1] - t.px[k]) / seg, dz = (t.pz[k + 1] - t.pz[k]) / seg;
+        return new double[]{t.px[k] + (t.px[k + 1] - t.px[k]) * f, t.pz[k] + (t.pz[k + 1] - t.pz[k]) * f, dx, dz};
+    }
+
+    /** Cobblemon ruins for a grotto, by the cave's style (and Mt. Moon's moon-stone henge). */
+    static List<String> ruinFor(String style, String owner, int hash) {
+        String k = style == null ? "" : style.toLowerCase(java.util.Locale.ROOT);
+        String r;
+        if (k.contains("ice") || k.contains("frozen") || k.contains("snow")) r = "frozen_altar_ruins";
+        else if (k.contains("dark") || k.contains("deep")) r = "decaying_crypt_ruins";
+        else if (k.contains("volcan") || k.contains("lava") || k.contains("magma")) r = "sunscorched_shaded_ruins";
+        else if (owner.contains("Moon")) r = "luna_henge_ruins";
+        else r = new String[]{"toppled_pillars_ruins", "fallen_statue_ruins", "unstable_cave_ruins"}[Math.floorMod(hash, 3)];
+        return List.of("cobblemon:ruins/" + r);
+    }
+
+    /** Side trails: two off each natural route's middle (on opposite sides), and in each natural cavern one from every
+     *  passage end to its middle (the structure) and two out to its farthest tiles. */
+    private void buildTrails() {
+        for (Tunnel t : tunnels) {
+            if (!t.natural || t.length() < 500) continue;
+            int h = t.name.hashCode(), side = (h & 1) == 0 ? 1 : -1;
+            for (int i = 0; i < 2; i++, side = -side) {
+                double s = t.length() * (i == 0 ? 0.44 : 0.6);
+                double[] p = pointOn(t, s);
+                int hh = h * 31 + i;
+                double out = t.halfWidth + 48 + Math.floorMod(hh, 9), along = Math.floorMod(hh >>> 4, 31) - 15;
+                double bx = p[0] - p[3] * side * out + p[2] * along, bz = p[1] + p[2] * side * out + p[3] * along;
+                double drop = Math.floorMod(hh >>> 9, 12) - 8;
+                trails.add(new Trail(t.name + " grotto " + (i + 1), t.style, ruinFor(t.style, t.name, hh >>> 13),
+                        wigglePath(p[0], p[1], bx, bz, 6, hh), t, s, null, drop, true));
+            }
+        }
+        for (Cavern cv : caverns) {
+            if (!cv.natural) continue;
+            int h = cv.name.hashCode();
+            for (Tunnel t : tunnels) for (int end = 0; end < 2; end++) {
+                if ((end == 0 ? t.endA : t.endB) != cv) continue;
+                int n = end == 0 ? 0 : t.px.length - 1;
+                if (Math.hypot(t.px[n] - cv.cx, t.pz[n] - cv.cz) < 24) continue;
+                trails.add(new Trail(cv.name + " trail", cv.style, List.of(),
+                        wigglePath(t.px[n], t.pz[n], cv.cx, cv.cz, 8, h + n), null, 0, cv, 0, false));
+            }
+            List<double[]> tiles = new ArrayList<>();
+            for (int i = 0; i < cv.member.length; i++) if (cv.member[i]) tiles.add(new double[]{cx(i % lm.cols), cz(i / lm.cols)});
+            List<double[]> picked = new ArrayList<>();
+            for (int k = 0; k < 2; k++) {
+                double[] best = null; double bd = 100;   // at least 100 blocks from the middle and from the other grotto
+                for (double[] c : tiles) {
+                    double d = Math.hypot(c[0] - cv.cx, c[1] - cv.cz);
+                    for (double[] q : picked) d = Math.min(d, Math.hypot(c[0] - q[0], c[1] - q[1]));
+                    if (d > bd) { bd = d; best = c; }
+                }
+                if (best == null) break;
+                picked.add(best);
+                int hh = h * 31 + k;
+                trails.add(new Trail(cv.name + " grotto " + (k + 1), cv.style, ruinFor(cv.style, cv.name, hh >>> 13),
+                        wigglePath(cv.cx, cv.cz, best[0], best[1], 10, hh), null, 0, cv, Math.floorMod(hh >>> 9, 13) - 6, true));
+            }
+        }
+    }
+
     /** Whether the block at height y of a chamber column is open: vanilla's cheese noise against a threshold that opens
      *  the floor's walking band (save the odd pillar) and closes towards the walls and the roof. */
     public static boolean hallOpen(Column c, int x, int y, int z) {
         double f = c.hallFloor(), top = c.hallTop();
         if (y < f || y >= top) return false;
+        if (y < f + c.hallClear()) return true;   // a side trail's path and the middle of a grotto
         double n = cheese(x, y * 0.6667, z);
         double t = (y - f) / (top - f);
         if (y < f + 4 && c.hallOpen() > 0.1) return n < 0.9;

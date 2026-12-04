@@ -32,6 +32,18 @@ public final class ValidateRegions {
                     throw new IllegalArgumentException(def.name() + ": " + landmark.name()
                             + " must use anchor entrance, a levelled pad, and depth 0");
             }
+            // P-01: summit sites (Spear Pillar) stand on full-strength plateau at its crown, not among the top level's crags.
+            for (Places.Landmark landmark : p.landmarks) if (landmark.structure().contains("cobbleverse:spear_pillar")) {
+                double[] at = lm.plateau(lm.gu(landmark.x()), lm.gv(landmark.z()));
+                if (at == null || at[0] < 0.999)
+                    throw new IllegalArgumentException(def.name() + ": " + landmark.name() + " is not on a plateau (elevation '9p' tiles)");
+                for (int dx = -160; dx <= 160; dx += 80) for (int dz = -160; dz <= 160; dz += 80) {
+                    double[] o = lm.plateau(lm.gu(landmark.x() + dx), lm.gv(landmark.z() + dz));
+                    if (o != null && o[0] >= 0.999 && o[1] > at[1] + 1e-9)
+                        throw new IllegalArgumentException(def.name() + ": " + landmark.name() + " is not at its plateau's crown");
+                }
+                System.out.printf("  summit %s at %.0f, %.0f on plateau (peaks %.2f)%n", landmark.name(), landmark.x(), landmark.z(), at[1]);
+            }
             System.out.printf("%s: %d x %d tiles, %d towns, %d roads, %d cave routes, %d caverns, %d rivers, %d lakes, %d landmarks%n",
                     def.name(), lm.cols, lm.rows, p.towns.size(), p.roads.size(), p.tunnels.size(), p.caverns.size(), p.rivers.size(), p.lakes.size(), p.landmarks.size());
             for (var c : dev.cobbleregions.gen.Cities.planAll(p)) { // city builds: fit, turn, exits and their routes

@@ -46,6 +46,15 @@ public abstract class StructureTemplateMixin {
     private List<StructureTemplate.StructureBlockInfo> cobbleregions$oneTownWaystone(ServerLevelAccessor level, BlockPos offset, BlockPos pos, StructurePlaceSettings settings,
                                                                              List<StructureTemplate.StructureBlockInfo> infos,
                                                                              Operation<List<StructureTemplate.StructureBlockInfo>> original) {
-        return dev.cobbleregions.gen.Waystones.filterTemplate(level, original.call(level, offset, pos, settings, infos));
+        List<StructureTemplate.StructureBlockInfo> out = dev.cobbleregions.gen.Waystones.filterTemplate(level, original.call(level, offset, pos, settings, infos));
+        // In a natural cave's grotto (C-04) a ruin's own air would cut its whole box out of the rock, up through the
+        // grotto's roof to the sky (a frozen altar in Ice Path): there the rock stays where the template has air.
+        var s = dev.cobbleregions.world.CobbleRegionsState.get();
+        var pl = s == null ? null : s.placesAt(offset.getX(), offset.getZ());
+        if (pl != null && pl.nearGrotto(offset.getX(), offset.getZ(), 48)) {
+            out = new java.util.ArrayList<>(out);
+            out.removeIf(i -> i.state().isAir());
+        }
+        return out;
     }
 }
