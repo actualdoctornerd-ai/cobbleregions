@@ -15,7 +15,8 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // Optional: drop jars from your modpack into libs-test/ to test compatibility (e.g. C2ME, Lithium).
-    fileTree('libs-test').matching { include '*.jar' }.each { modLocalRuntime files(it) }
+    // -PnoLibsTest leaves them out (tools/snapshot.py runs vanilla + Fabric API only).
+    if (!project.hasProperty('noLibsTest')) fileTree('libs-test').matching { include '*.jar' }.each { modLocalRuntime files(it) }
 }
 
 // The built-in map: the Pokemon regions in regions/atlas, packed into the jar at build time (cobbleregions_defaults/) with an
@@ -69,6 +70,17 @@ loom {
             vmArg '-Dcobbleregions.oceanStats=' + (project.findProperty('cobbleregionsOceanStats') ?: 'false')
             vmArg '-Dcobbleregions.testCommands=' + (project.findProperty('cobbleregionsTestCommands') ?: '')
             vmArg '-Dcobbleregions.testCommandsFile=' + (project.findProperty('cobbleregionsTestCommandsFile') ?: '')
+        }
+        // Before/after snapshot (tools/snapshot.py): fixed-seed previews of a few areas, no chunk generation, then exits.
+        snapshotServer {
+            server()
+            name = 'Snapshot Server'
+            runDir = 'build/snapshot-run'
+            vmArg '-Xmx2G'
+            vmArg '-XX:ActiveProcessorCount=6'
+            vmArg '-Dcobbleregions.previewOnStart=256'
+            vmArg '-Dcobbleregions.exitAfterPreview=true'
+            vmArg '-Dcobbleregions.testCommandsFile=commands.txt'
         }
     }
 }

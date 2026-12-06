@@ -1209,6 +1209,9 @@ Repeat 1.x until a playtest finds only small things.
   - 4: one owner for route shape;
   - 5: file splits (K-02 to K-05);
   - 6: region facts into the maps (K-10).
+- **Step 0 done (2026-12-06):** `python tools/snapshot.py` records and compares a snapshot
+  ([testing guide](guides/testing.md#before-and-after-snapshot)). The baseline commit of uncommitted work still
+  needs the maintainer's OK.
 - **Size:** L (each step S to L)
 
 ### K-01 Fix stale doc paths after the docs move
@@ -1255,6 +1258,8 @@ Repeat 1.x until a playtest finds only small things.
 - **Problem:** add JUnit tests for the pure parts: config parsing, matrix parsing, structure rules matching,
   route geometry, landmass sampling.
 - **Suggested check:** `./gradlew test` runs real tests and CI runs them.
+- **Note:** can build on `tools/snapshot.py` (K-11 step 0): its validateRegions output and converter hashes are
+  ready-made expected values.
 
 ### K-07 Archive the agent notes
 - **Status:** todo (after the 2026-12-01 fixes land)

@@ -19,6 +19,16 @@ the previous run. Extra outputs: `-Pjunctions=<dir>`, `-ProadMaps=<dir>`, `-Pstr
 
 `./gradlew build` packs the current `regions/atlas` into the jar, so rebuild after converting.
 
+## Before and after snapshot
+
+For changes that must not change behaviour (refactors), run `python tools/snapshot.py` before and after the change.
+It converts both atlases into `build/snapshots/` (never into `regions/atlas*`), renders their maps, runs
+`validateRegions` with all extra outputs, and renders terrain previews of Pallet, Goldenrod, Route 110 and the
+Oreburgh Gate on seed `20261127` (a headless server, vanilla + Fabric API only, previews from noise, no
+pre-generation). The second run compares with the first and writes `build/snapshots/compare/report.txt` plus a diff
+image per changed PNG. It takes about 8 minutes at low priority (5 of them the server); `--no-preview` skips the
+server. `python tools/snapshot.py compare A B` compares any two snapshots. The server needs `build/snapshot-run/eula.txt`; it's copied from `run-preview/` if you have one.
+
 ## Quick check: headless preview (no modpack)
 
 ```sh
