@@ -350,6 +350,7 @@ fresh world.
 |---|---|
 | `convert_atlas.py` | Atlas to config folder. All map tuning tables live here: `BIOME_FIXES`, `ELEVATION_FIXES`, `PORT_TOWNS`, `RUINS`, `TOWN_BUILDINGS` and more. See [guides/converter.md](guides/converter.md). |
 | `render_cobbleregions_maps.py` | PNG review maps of a converted folder (biomes, towns, roads, caves, water, landmarks). |
+| `snapshot.py` | Before/after check for refactors: converter output, renders, `validateRegions` and fixed-seed previews, compared with the last run. See [guides/testing.md](guides/testing.md#before-and-after-snapshot). |
 | `render_biome_audit.py` | Biome crops of known places, for biome reviews. |
 | `package_cities.py` | Copies the prototype city builds and kits into `src/main/resources` as tiles and writes the city metadata (`./gradlew packageCities`). |
 | `strip_pack_entities.py` | Replaces COBBLEVERSE merchants in templates with marker placeholders (licence cleanup). |
