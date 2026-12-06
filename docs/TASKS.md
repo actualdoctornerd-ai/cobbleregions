@@ -34,8 +34,17 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### W-01 Find how water breaks roads and buildings
 - **Issue:** [#37](https://github.com/actualdoctornerd-ai/cobbleregions/issues/37)
-- **Status:** in progress (codex). Lakes and surface springs no longer start on routes, towns or levelled ground
+- **Status:** in progress (claude agent). Lakes and surface springs no longer start on routes, towns or levelled ground
   (`RoadClearanceMixin`); a planned building pad now wins over a river or lake crossing it (`Places.column`).
+  Main cause north of Saffron found and fixed 2026-12-05: `Places.seaSide` treated any natural ground under sea level
+  as sea and dredged a city's ring and lane margin to sea level - 6, which the aquifer then flooded (Route 5 planned
+  at Y 56, painted as planks on the water). Now only ground within `INLAND_FROM_COAST` of the coastline counts as
+  sea. Road audit (planned road columns vs blocks, every 2 blocks): water on 0 road columns round Saffron and Celadon
+  on seed 20261127 and round Saffron on seed 884213377. Still open: Cinnabar's edge (09.32.52) not re-checked, and
+  the second random seed. 2026-12-06: no new code; in-game checks moved to the maintainer (**check in game**, fresh
+  world, random seed: Cinnabar's edge about -1001,1214 (no water gap at the town edge); Saffron's ring and Route 5
+  north of it, box 80,-800 to 560,-320; Celadon's approach road). Lake water reaching under towns (Twinleaf, Canalave)
+  is split out as L-05.
 - **Size:** M
 - **Where:** `mixin/RoadClearanceMixin`, `mixin/RoadAquiferMixin`, `world/Places` (column shaping), `mixin/SurfacePaintMixin`
 - **Problem:** lakes, aquifers, springs and rivers remove road blocks, cut into routes and flood buildings.
@@ -46,7 +55,13 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### W-02 Saffron's edge road and gatehouse
 - **Issue:** [#37](https://github.com/actualdoctornerd-ai/cobbleregions/issues/37)
-- **Status:** in progress (codex). Pad-over-water fix is in `Places`; not yet verified in a world.
+- **Status:** in progress (claude agent); fixed, verified on seed 20261127 and random seed 884213377, needs one more
+  random seed. Two causes: the inland-basin dredging (see W-01), and `SuburbBand.lane` skipped every column with water
+  at sea level anywhere under it, so a city raised over low ground (a buried pool under its fill) lost its lane. The
+  lane now stops only where its own top is water. Saffron lane columns without road surface: 731-793 before, 2-3
+  after (a vanilla cave hole, leaf litter); all four gatehouses dry, floors at the road beside them. 2026-12-06: the
+  second random seed is unverified (in-game checks moved to the maintainer): **check in game** that Saffron's four
+  gatehouses (city edges, box 80,-800 to 560,-320) stand dry with doors at road level and the outer road is unbroken.
 - **Size:** S
 - **Where:** `world/Places`, `gen/SuburbBand` (gatehouses)
 - **Problem:** 09.20.34: at Saffron's edge the road surface is missing for a stretch (the straight grass strip
@@ -56,9 +71,14 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### H-01 Place buildings by their entrance floor, not their lowest block
 - **Issue:** [#38](https://github.com/actualdoctornerd-ai/cobbleregions/issues/38)
-- **Status:** in progress (codex). New `world/StructureReference` finds a template's entrance floor; city plots
+- **Status:** in progress (claude agent; started by codex). New `world/StructureReference` finds a template's entrance floor; city plots
   and the Day Cares use the new `"entrance"` anchor; `Grounding` and `StructureCheck` measure against it.
   The Day Care `entrance` anchor is now written by the converter (`ENTRANCE_ANCHORED`), so regenerating keeps it.
+  2026-12-05: village towns' own COBBLEVERSE Centers were lifted 3-4 blocks by `levelStrays` (it compared box bottoms,
+  so the basement looked like a sunk stray); it and `fillTown` now use the entrance floor, and `RouteCenters` uses it
+  instead of the lowest door. Fixed seed: Twinleaf's Center floor 86 -> 82 (street 81); Pallet, Cianwood, both Game
+  Corners and the three Day Cares at their ground or street. `Grounding` now ignores a basement's own rooms under the
+  floor and inside doors; that audit change and a second seed are still to be run.
 - **Size:** M
 - **Where:** `world/StructureReference`, `world/Anchoring`, `world/CobbleRegionsState`, `mixin/ChunkGeneratorMixin`
   (village swaps), `command/Grounding`, `command/StructureCheck`
@@ -94,7 +114,29 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-01 Route continuity: no gaps, jumps or shattered stretches
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** todo
+- **Status:** fixed, not committed (claude agent, 2026-12-05). Audit: `tools/worldmap/routeaudit.py <world> <roads.csv
+  from -Dcobbleregions.dumpRoads> [boxes]` walks each centreline per block (GAP no road surface, STEP >1, JUMP >=4, OFF >2
+  from the plan, SWAP surface run <24; town columns counted apart) and walks each route end to its street (JOIN).
+  `Places.profile()` also logs `<road>: grade steps N blocks in 8` for any step over MAX_GRADE that survives. Causes:
+  (1) only cave mouths had a grade cone; a town level, junction or pad pin next to a dry-valley drop or crest cut left
+  walls (Route 22-23 left Viridian at Y 70 against ground at 102: 27-block wall); (2) later passes (valley drops, crest
+  lift, smoothing) broke the grade limit again; (3) a cave route under a surface road counted as a road bore, so the road
+  was not painted over it (Route 5-6 north of Saffron: 30 blocks of bare grass over the Underground Path's entrance).
+  Fix: grade cones round every pinned height, a max pass after the valley drops and a final pass so nothing falls more
+  than MAX_GRADE per step from a neighbour (`world/Places` profile); `mixin/SurfacePaintMixin` paints the road over a
+  cave route whose roof leaves the road's ground on top. Seed 20261127, startup dump: routes with a step over 5.8 in 8
+  blocks 41 -> 3 (the 3 are name-shared entrance roads, not real steps), no `grade steps` log lines; Viridian west: wall
+  gone, smooth descent (renders `views/roads/r01_viridian_west_base1.png` / `_fix1.png`); Route 5-6 GAP 32 -> 2 (the 3
+  blocks of OFF left there are the cave mouth's mound, no step). Random seed 418877305 (an earlier build, before the
+  final grade pass): Route 45-46, Route 26-27 Johto (2) and Route 112 still logged 7-13 block steps; the final pass that
+  should remove them was not checked in game on that seed (maintainer: no more in-game checks by agents).
+  Open: 10.10.34 north of Oreburgh (random seed: one 2-block step at -7863,12215 where Oreburgh's blend ring pulls the
+  road below its profile); Scorched Slab and Giant Chasm entrance roads log 7/13-block steps on seed 20261127 (pinned
+  at both ends by their landmark pads, a pin conflict).
+- **Check in game (maintainer):** seed 20261127: Route 22-23 leaving Viridian west (-1056,-102 to -1130,-110, was a
+  27-block wall); Route 5-6 north of Saffron (205,-945 to 203,-905, over the Underground Path's entrance); the step north
+  of Oreburgh (around -7863,12215; 10.10.34); any route on a new seed: the startup log should have no `grade steps`
+  lines except the two entrance roads above.
 - **Size:** M
 - **Where:** `world/Places` (road geometry and grade), `mixin/SurfacePaintMixin`, `mixin/RoadCarverMixin`
 - **Problem:** routes have gaps or shattered surface: 08.54.17 (Route 22 west of Viridian), 09.04.59 (north of
@@ -104,7 +146,13 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-02 No abrupt short surface swaps
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** todo
+- **Status:** fixed, not committed (claude agent, 2026-12-05). Cause: the surface came from the biome at each block, so a
+  small biome patch or the snow line touching the road swapped it for a few blocks. Fix: `gen/RoadSurfaces` plans each
+  route's surface once (biome every 8 blocks at the planned road height, runs shorter than 64 blocks merged into the
+  longer neighbour); `mixin/SurfacePaintMixin` uses it where the route has no fixed surface (cities and paved city
+  approaches unchanged). Audit SWAP (runs under 24 blocks): none on Viridian, Oreburgh, Celestic and north of Saffron
+  (seed 20261127, and Celestic on 418877305).
+- **Check in game (maintainer):** north of Saffron (09.18.42, Route 5-6 around 205,-1000 to 203,-880).
 - **Size:** S
 - **Where:** `gen/Palettes`, `mixin/SurfacePaintMixin`
 - **Problem:** 09.18.42, north of Saffron: the route switches to a very different surface for a short stretch,
@@ -114,7 +162,20 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-03 Routes join town and city streets
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** todo
+- **Status:** fixed for village towns, not committed (claude agent, 2026-12-05). Causes: (1) connectors were shaped out to
+  127 blocks from the village start, past what a chunk can know when it is shaped, so they were cut off at chunk-order
+  dependent places; (2) `connectTown` aimed at a street box's corner, not its centre line; (3) the route end is painted
+  before the village pieces are placed and a street piece's grass verge went back over the last 3-6 blocks. Fix
+  (`world/Places` connectors, `connectTown`; `gen/RoadDecorator` joinStreets): connector shaping fades out between 72 and
+  127 blocks from the start chunk, joins aim at the street's centre line, and the road core in a town is re-laid as path
+  where it is grass/dirt again (also in chunks only a connector reaches). JOIN audit, seed 20261127 Viridian: 3 of 4 bad
+  (connectors 81-117 blocks) -> all ok (53-57 blocks); random seed 418877305: Celestic ok. Seed 20261127, Oreburgh: Route
+  206's end meets the street but crosses 5-deep pits with birch slabs at -7861,12235 to -7864,12246 (a village piece
+  laid below the town level: R-04, not a join gap). Not checked: big cities (`gen/Cities` exits); the last re-lay fix
+  (chunks only a connector reaches) was checked on seed 20261127 Viridian only. Also seen (R-04, not changed): Viridian
+  street pits of 5-7 blocks at about -957,-90 and -969,-109.
+- **Check in game (maintainer):** seed 20261127 Viridian: Route 22-23 at -1004,-102 and Route 2 joins; Oreburgh
+  -7861,12235; Celestic and any other village town on a new seed.
 - **Size:** M
 - **Where:** `world/Places` (route ends), `gen/Cities` (exits), `gen/SuburbBand`
 - **Problem:** routes stop short of the streets: 09.04.16 (Viridian), 09.18.42 (outskirts of Saffron). Likely in
@@ -123,7 +184,28 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-04 Smooth ground in village towns
 - **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
-- **Status:** todo
+- **Maintainer (2026-12-05):** towns and cities get a big overhaul later; for now only their kinks are fixed, and
+  jagged paths and roads in towns are one of them (not acceptable).
+- **Status:** street spikes fixed, not committed (2026-12-05). Cause: terrain-matching street pieces sit on the
+  WORLD_SURFACE_WG heightmap, which counts grass, flowers and leaves a neighbouring chunk's decoration spilled over the
+  border first, so street blocks landed 1-2 up in bands along chunk borders. Fix: `gen/TownGround` +
+  `mixin/GravityProcessorMixin` set them on the real ground, at the town level on its levelled ground; the structure
+  check reports street spikes and pits. Test worlds (Viridian, Pewter, Fuchsia, two seeds): spikes 19/7/22 and 34/9/22
+  before, 0 after. Open: rigid CCS pieces laid out off the final level (Azalea's +1/+3 terraces) and small lake/carver
+  holes in town ground (Pewter, 2 deep); visible change, needs the maintainer's look before a full regeneration.
+  Light patch (claude agent, 2026-12-06, the maintainer's chosen approach; offline checks only, needs an in-game check):
+  rigid pieces of hand-made (CCS) towns (houses, foundations, plazas, flower beds, rigid street pieces) were set on the
+  ground the jigsaw found before the town was levelled: Azalea's +1/+3 terraces and raised grass rows, and street pieces
+  laid below the level cut pits 5-7 deep with their own air (Viridian; Oreburgh's Route 206 end, slabs over pits).
+  `ChunkGeneratorMixin.levelStrays` no longer skips CCS towns: `levelCcs` moves every rigid piece whose entrance floor
+  or street-facing connector is 1-10 off the town level onto it (a piece with neither moves with the piece it touches;
+  further off, landmarks kept whole such as Pokemon Tower, and towns whose buildings stand more than 4 off the level
+  by their median are left alone). Street pits: `CobbleRegionsState.fillStreetPits` (end of each chunk's features)
+  fills holes up to 8 deep under the street layer on a town's levelled ground with dirt, an open street layer taking
+  the block at the bottom of the pit; never over water or a cave route, only open to the sky. Town levelling
+  (`Places.townWeight`) unchanged. Check in game (seed 20261127): Azalea (about -4120, 1080), Viridian streets at
+  -957, -90 and -969, -109, Oreburgh's Route 206 end -7861, 12235 to -7864, 12246; also a few other CCS towns (Pewter,
+  Fuchsia, Cinnabar) for pieces now standing on the level instead of on their old ground.
 - **Size:** M
 - **Where:** town levelling in `world/Places` and `gen/ShapeFunctions`; village street pieces
 - **Problem:** jagged roads and ground in village-based towns, all regions: 08.52.46 (Viridian), 09.08.04
@@ -134,7 +216,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-05 Roadside Pokémon Centers on flat ground
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** todo
+- **Status:** done, needs a two-seed check (claude agent, 2026-12-05). The site is picked in `CobbleRegionsState.planRoutePads` (it is chosen there, not in `gen/RouteCenters`), now once the terrain is known (called from `RandomStateMixin`): sites every 25 blocks within 150 of the route's middle, both sides, scored by `Places.padRelief` (largest gap between the ground at the road and the natural ground over the pad's disc); the first within 3 blocks wins, else the flattest. Audit: a startup log line per pad plus `Route Pokemon Center pads: N planned, worst relief, M over 8`. Seed 20261127: median planned relief 12 -> 3 blocks, pads over 8 blocks 42 -> 7 of 63 (left: Route 206 30, Route 14 26, Tohjo Falls road 27: no flat site within 150 blocks). Startup cost (2026-12-05, maintainer: no re-planning on a reboot): the picks are saved in the world's `cobbleregions/route-pads.json` and reused while a route keeps its length (restart: 30 ms); sites are scored with a quick 5-point look first, full look only for the best few, heights scanned from 40 blocks above the road. A new world's first start: ~76 s (was ~95-105); the planned-column site checks are ~97% of it (log line `Center site checks … ms`). Seed 20261127 with the new scoring: 64 pads, median relief 3, 4 over 8.
 - **Size:** S
 - **Where:** `gen/RouteCenters`
 - **Problem:** roadside Centers are placed on steep ground and need big mounds (09.36.20, 08.57.14). Score spots
@@ -144,7 +226,19 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-06 Short tunnels instead of steep climbs
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** todo
+- **Status:** todo. Found 2026-12-05: Route 216-217 into Celestic drops ~55 blocks over ~38 down Celestic's blend
+  ring (the town sits at Y 98 in a vanilla valley, the mountain at its edge at Y 170-227); the planned grade fell 115
+  blocks in its last 10. Its switchback runs alongside the town, inside the ring, so a ridge tunnel can't open outside
+  the town. Needs a design decision (switchbacks cut into the ring wall, a spiral tunnel, or a higher town level).
+  Maintainer (2026-12-05): "For celestic town, use switchbacks". Done in `Places` (claude): a town end whose climb is
+  over DESCENT_STEEP (2.5x) its distance gets `townDescent`, long legs over up to ~290 blocks with DESCENT_GAP of wall
+  between them, anchored "descent"; in `profile()` the grade on them only climbs away from the town (DESCENT_GRADE,
+  level landings), cutting ridges and filling dips, with no ridge lift or bridges there. Celestic box cel_sb2: the
+  grade climbs from Y 99 at the edge to Y 182, with landings at 113 and 144 and no dips. Render
+  `Pictures/Cobble Regions/views/celestic_switchbacks.png`. Applies to Route 216-217's two ends at Celestic; Route
+  45-46 has no room and keeps its ordinary switchback. The general ridge-tunnel option below is still todo (not
+  started by the roads agent, 2026-12-05; R-01's grade cones now keep any climb within MAX_GRADE, so an over-steep
+  climb shows up as a long cut or fill, not as a step).
 - **Size:** M
 - **Where:** route planning in `world/Places`; cave route code
 - **Problem:** routes climb steeply over ridges (09.14.41 near Mt. Moon's east exit, needing a stone bridge;
@@ -157,9 +251,39 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### B-01 Bridges join the road at both ends
 - **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
-- **Status:** todo
+- **Status:** fixed in code, last fix unverified in game (claude agent, 2026-12-06): `world/Places` (column), `tools/worldmap/bridgeaudit.py`
+- **Fix (claude, 2026-12-06):** (1) Sea bridges: past a span's end over the open sea (`offshore` columns) the road stopped, a
+  4-block drop off the deck into the sea (Route 12-15 at 924,310, Skyarrow Bridge at 9018,3863). The road now runs on over
+  the sea on a deck at its grade until it reaches land (`OFFSHORE_DECK_STYLE`: the nearest span's style within 48 blocks).
+  (2) A road crossing a river or lake at a low grade gets a deck unless it is in a cave route's passage; before, *any*
+  cave route counted, even 80 blocks away (`tunnel != null`), so the road crossed as planks on the water, 2-16 blocks
+  under the deck's end (Route 24-25 at 228,-1448 on seed 20261127, a 16-block drop; Route 24-25 at 308,-1582 to
+  330,-1601 on seed 7302915546, ~30 blocks of road on the water). Found with `-Dcobbleregions.probe`; this last fix
+  compiles but no world was generated with it (runs stopped at the maintainer's request).
+- **Checks:** `tools/worldmap/bridgeaudit.py <world> <roads.csv>` (roads.csv from `-Dcobbleregions.dumpRoads`; worlds from
+  `-Dcobbleregions.pregen=bridges`, a box round every bridge): for every span end, the step between the deck and the
+  road's top blocks within 2 blocks of the joint (END), spans with no deck (NODECK), decks never more than 4 over the
+  ground (LOW, B-02) and decks in a trench (TRENCH, B-02). Seed 20261127: before 76 spans, END 10, NODECK 4, LOW 23,
+  TRENCH 10; after (other agents' road changes included) 82 spans, END 6, NODECK 0, LOW 1, TRENCH 2; the joints: 69
+  ends step 0, 93 step 1, one 2 (Grand Underground northern entrance, -7993,9385, a cave apron), one 16 (Route 24-25,
+  fix (2) above). Seed 7302915546 (before fix 2): 81 spans, END 7, NODECK 1, LOW 2, TRENCH 2. The remaining 1.5
+  "steps" are slabs on roads at a 0.5-0.6 grade (1-block steps, R-06), not joints. Renders: `Pictures/Cobble Regions/views/bridges/`
+  (`route12-15_seaend_before/after`, `route24-25_end_fix1`, `rnd_*`).
+- **Check in game:** seed 20261127: Route 24-25 south end of its bridge, 228 ~78 -1448 (road on land, no water strip);
+  Route 12-15 sea end 926 ~67 326; Skyarrow Bridge end 9018 ~ 3863. Seed 7302915546: Route 24-25 river crossing
+  298..330, -1569..-1601 (deck, not planks on water).
+- **Open:** seed 7302915546 Scorched Slab entrance road leaves Route 120-121 in a town ring at grade 102-111 while that
+  route is at ~84, so its bridge (-2664,4263) starts 27 blocks over the road (render `rnd_scorchedslab_start.png`): the
+  branch isn't pinned to its parent route's height (R-01). Seed 7302915546 Route 22-23 -1725,-507: the joint is right
+  but an overhang stands 4-5 blocks over the road cut past the end (road cuts, R-0x). Grand Underground's 2-block step
+  is the cave apron (caves).
 - **Size:** M
 - **Where:** `gen/Bridges`, bridge spans in `world/Places`, `gen/RoadDecorator`
+- **Progress (claude, 2026-12-05):** near a bridge's end a town ring no longer pulls the road off its grade
+  (`BRIDGE_RING_EASE`), and the road's core is held at its grade over the last 8-16 blocks (`BRIDGE_END_HOLD`).
+  Route 209 at Hearthome went from an 8-block step to 1. A block-level end audit exists as a scratch script
+  (deck top vs road 3 and 6 blocks past each end, for every bridge `-Dcobbleregions.logBridges=true` lists); not yet in
+  the repo or run on two seeds.
 - **Problem:** stone route bridges connected at neither end: 08.55.17 (Route 22 by the roadside Center),
   08.57.48, 09.06.52, 09.26.42.
 - **Suggested check:** a bridge-end audit (both deck ends meet the road surface at the same height) passes for every
@@ -167,9 +291,25 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### B-02 Bridges only over real gaps; smooth road cuts
 - **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
-- **Status:** todo
+- **Status:** fixed (claude agent, 2026-12-06): `world/Places` (span detection, column), `tools/worldmap/bridgeaudit.py`
+- **Fix (claude, 2026-12-06):** cause of most low bridges: in `Places.column` the corridor of the road's own next
+  (non-span) segment reached radially under short decks (`project()` clamps to the segment's end) and filled the gap
+  the bridge was planned over, so a quarter of all bridges stood 1-3 blocks over solid ground or in a trench of their
+  own fill. Now a column whose nearest road point is on a span gets no corridor from that road (`deckRoad`; past the
+  deck's end the fill stops in an abutment face). No span on a landmark pad's disc (`padK` in `profile`).
+- **Checks:** bridge audit, seed 20261127: LOW 23 -> 1 (Route 26-27 / Johto (2) at -1698,34), TRENCH 10 -> 2 (Route
+  22-23 at -1653,-834, Route 214 at -5732,11921), NODECK 4 -> 0. Seed 7302915546: LOW 2, TRENCH 2, NODECK 1, all on
+  cave entrance roads (Meteor Falls -5228,4356, Maniac Tunnel -5740,11888) and Route 22-23 -1723,-475. Renders:
+  `route26-27_before/after.png` in `Pictures/Cobble Regions/views/bridges/`.
+- **Check in game:** seed 20261127 the Route 26-27 bridge -1652..-1631, -90 (now over a gap); Route 22-23 -1653,-834.
 - **Size:** M
 - **Where:** `world/Places` (cut and fill, bridge detection)
+- **Progress (claude, 2026-12-05):** two spans either side of a crest the grade was lifted over are no longer merged
+  into one bridge over the hilltop, and a span running up to such a crest is dropped (Route 214 south of Veilstone).
+  No span on a cave mouth's levelled approach unless it crosses water (Turnback Cave). Across a river the road holds
+  its lower bank's height (`RIVER_BANK_REACH`), so the deck isn't on the waterline. In a town ring the road is never
+  pulled below both the town's level and its own grade (it dropped into a 14-block trench between Veilstone and
+  Turnback Cave's mouth).
 - **Problem:** 09.07.13: a bridge spans a trench the road's own cut dug. Cuts must be smooth-sided and blended,
   and a bridge must never span a channel the road made.
 - **Suggested check:** every bridge spans natural terrain lower than the planned grade (river, ravine), checked in the
@@ -177,7 +317,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### B-03 Simple park bridges
 - **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
-- **Status:** todo
+- **Status:** done for Celadon (where 09.25.17 is), other cities waiting (claude agent, 2026-12-05). `parks.f_pond`: a plain 2-wide plank deck reaching one block onto both banks, no fence rails (the rail of loose fences read as gates); `parks._link_bridges` joins both ends to the nearest trail, run last so the rest of the park and the city stay the same. Audit `validate.park_bridges` (in the park report): Celadon 2 bridges, 110 fences -> 0, 4 unjoined ends -> 0; rebuilt Celadon differs from the old template in 107 blocks, all at the two ponds; packaged. The other ten pond cities pass the audit when rebuilt, but their committed templates are older than today's builders (a rebuild changes 8k-480k blocks besides the bridges), so they need a full `build_cities_dense.py` + packageCities decided by the maintainer.
 - **Size:** S
 - **Where:** city park pieces (`prototypes/skyscrapers/parks.py`, packaged by `tools/package_cities.py`)
 - **Problem:** 09.25.17: a small park bridge has too many fence gates, and they don't connect.
@@ -185,7 +325,22 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### B-04 Keep random structures off roads and bridges
 - **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
-- **Status:** todo
+- **Status:** fixed (claude agent, 2026-12-06): `mixin/ChunkGeneratorMixin`, `tools/worldmap/structroads.py`
+- **Cause:** random structures were already kept off roads (0 of 586 starts on seed 20261127). The ones on roads are
+  map landmarks: they are forced placements and skip the off-road check, and Lake Valor's ruin
+  (`cobblemon:ruins/old_garden_ruins`, 37 pieces, 50 wide) sat on Route 213's bridge. Before: 5 landmarks on roads
+  (Route 222 ruins on the 213/222 junction bridge, a berry patch on Route 214, an observatory on Route 28, a witch hut on
+  Route 24-25, a temple on Route 226-229).
+- **Fix:** `ChunkGeneratorMixin.offRoads`: a landmark without a fixed floor or town (anchor none, pad or ground) is
+  moved 2-24 blocks in 16 directions (never into a lake) to the first spot where no piece touches a road; failing that,
+  the first spot that clears its centre piece, with the remaining pieces on a road left out. Logged as `moved dx dz off
+  the road`.
+- **Checks:** `tools/worldmap/structroads.py <world> <roads.csv>`: structure starts whose pieces cover a road sample.
+  Seed 20261127: 0 of 677 and 0 of 629 (two runs); seed 7302915546: 0 of 674. Moved: Route 26 lookout, Bill's Sea
+  Cottage, Desert Ruins (Route 111), Route 118 garden, Berry Master's garden, Route 119 lookout, Route 222 ruins, Rock
+  Peak Ruins (2-16 blocks each). validateRegions passes on both atlases.
+- **Check in game:** Lake Valor ruin on the playtest world (it needs those chunks regenerated); Route 222 ruins by the
+  213/222 junction on seed 20261127 (moved 6,2).
 - **Size:** S
 - **Where:** `mixin/StructureMixin`, `world/StructureRules`
 - **Problem:** 10.14.35 (Lake Valor): a ruin generated on top of a route bridge.
@@ -193,7 +348,10 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-07 Artificial mounds blend into the terrain
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** todo
+- **Status:** on by default (maintainer 2026-12-06: "ragged edges, we want them to look like real terrain"); needs an in-game check. `-Dcobbleregions.padBlend=false` switches it off (`Places.PAD_NATURAL`). Route and landmark pads: ragged blend edges (`edgeNoise`), natural density mixed over the outer two thirds of the ring; cave-mouth mounds: ragged, lumpy flanks (apron untouched); steep parts of pad rings and mound flanks stay rock (`SurfacePaintMixin.padRock`, `Places.artificialSlope`). Renders (before / R-05 / R-05+R-07): `Pictures/Cobble Regions/views/r07_pad_*.png` (Route 22-23 and 216-217 Centers, the 09.10.05 mound, both Oreburgh Gate mouths). Rock share round the Oreburgh mouths 12/8% -> 24/18%.
+  Check in game (fresh world, seed 20261127; spots are map-cell centres, approximate): the Route 22-23 Center (route
+  middle about -1640, -280), the Route 216-217 Center (about -7800, 9720), both Oreburgh Gate mouths (about -8040, 12360
+  and -7960, 12360), the Mt. Moon mouths (about -520, -1160 and -40, -1160): pad and mound edges ragged, steep parts rock.
 - **Size:** M
 - **Where:** pads in `world/Places` (`landPadHeight`, pad blending), `gen/ShapeFunctions`
 - **Problem:** levelled pads read as smooth, round grassy mounds: under a roadside Center (08.57.14) and over a
@@ -205,7 +363,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-01 Cave mouths open at gentle ground
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** in progress. `Places`: every cave mouth gets a level approach in front (cut and filled to the mouth floor until the
+- **Status:** in progress (claude agent, cave-route audit 2026-12-05: `mixin/RoadClearanceMixin`, `world/Places` cave parts, `gen/ShapeFunctions`, `mixin/SurfacePaintMixin`). `Places`: every cave mouth gets a level approach in front (cut and filled to the mouth floor until the
   natural ground stays at or below it, up to 96 blocks), and its floor never rises or falls faster than 0.3 going in
   (longer, straighter ramps under the mouth mound). 2026-12-02: Mt. Moon west, Diglett west and both Spear Pillar path
   mouths open on the fixed and a random seed. Open: on one random seed Diglett's west mouth faced a stone hill 9 blocks
@@ -229,6 +387,12 @@ These two causes are behind many sightings in later steps. Finish them first.
   Trees (2026-12-03): no tree grows on a cave mouth's level approach or in its open cut up to `MOUTH_CUT` (32) blocks
   inside (`Places.nearCaveMouth`, checked in `RoadClearanceMixin`); an oak stood ten blocks into the cut at the Dark
   Cave and Mt. Silver entrances.
+  2026-12-05 (claude agent): powder snow at a mouth's surface turns to snow block (`SurfacePaintMixin.mouthSnow`; not
+  exercised, the fixed seed has none at Ice Path). Mouth audit in fresh worlds: every checked surface mouth opens on a
+  random seed; on the fixed seed all open except Grand Underground central B, flagged as a 5-block step that a side
+  cut shows is a walkable 1-in-2 climb. Ice Path's 2-block lip not reproduced.
+  2026-12-05 audit (claude agent): every surface mouth of every cave route opens (walk-out from the mouth floor gets
+  32+ blocks out) on the fixed seed (78 mouths) and the random seed below; Spear Pillar path both mouths open.
 - **Size:** M
 - **Where:** cave routes in `world/Places`, `mixin/SurfacePaintMixin`
 - **Problem:** mouths on steep ground don't reach the surface: the approach climbs to a crater above the tunnel
@@ -239,7 +403,73 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-02 Continuous tunnel floors
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** todo
+- **Status:** fixes in, audit passes on two seeds (claude agent, 2026-12-06; see the audit below); needs an in-game
+  check, and the deck-edge item below is open. The 2 blocks under every cave-route floor are held solid
+  (`ShapeFunctions.floorShell`, like the roof shell); lakes, springs, geodes and monster rooms stay out of the
+  corridor (`RoadClearanceMixin.nearCaveRoute`). Floor holes with a drop of 3+ along Mt. Moon: 53 (Mt. Moon dripstone
+  cave 28 deep) to 0 on two seeds; Oreburgh Gate 0. Renders: `views/caves/c02_mtmoon_floor_before.png`,
+  `c02_mtmoon_floor_after.png`. The 7-8 deep calcite/amethyst-lined void at the Lake Acuity entrance: cause found
+  and fixed, see the audit below.
+  2026-12-05 cave-route audit (claude agent; fresh worlds, every cave route on the map: 65 routes, 32,410 centre-line
+  blocks, 78 surface mouths). Causes found and fixed, all generic: (1) Lake Acuity's calcite/amethyst pit was Cobblemon's
+  "exposed geode" habitat (`cobblemon:structure` feature): it looks for a cave floor, sinks 3 and pastes a cut-open geode,
+  so it picked the route's own floor. `RoadClearanceMixin` keeps every template-pasting feature (fossils, Cobblemon
+  habitats/ruins/fossils, modded geodes and dungeons, matched by class) out of the corridor, and lush caves' clay pools
+  12 blocks clear of it (standing water in Acuity's corridor). (2) Diglett's Cave under Celadon was filled solid by the
+  city's foundations: its arch stood above the city's level. A cave route's cover ground now takes a town's level where
+  it runs under one (`Places.groundAt`). (3) Dragon's Den's entrance stepped into a cavern with 25 blocks of air under
+  its floor: the 2 blocks under a cavern floor are held like a route's floor (`ShapeFunctions.cavernShell`, kept from
+  carvers in `RoadCarverMixin`), and a route's deck survives through a cavern it crosses. (4) Ruins in Tohjo Falls' and
+  Seaside Cave's entrance passages (sand blobs and pits across the walkway, also in Dark Cave, Seafoam, Giant Chasm, the
+  Ruins of Alph and the League's Victory Road entrances) were the mod's own natural-cavern grottos: their tiles are
+  picked farthest from the cavern's middle, which is where entrance passages come in. Grotto tiles now keep
+  `GROTTO_R + GROTTO_CLEAR` clear of every cave route (`Places.nearRouteLine`). (5) A spruce on Underground Path 5-6's
+  walkway 41 blocks into its open cut: no tree starts on a cave route's floor (`RoadClearanceMixin`). (6) Converter:
+  entrance passages no longer run through another cave's tiles or cut diagonally between two of them
+  (`cave_connectors`): Victory Road and the Grand Underground's NE entrance shared a tile 28 blocks apart in height,
+  Relic Passage and Relic Castle likewise; `regions/atlas` and `regions/atlas-test` regenerated.
+  Fixed seed 20261127 (world c02b, before fixes 4-5): every surface mouth opens, dripstone 0; Diglett NOFLOOR 61 -> 0,
+  VOID 20 -> 3, WATER 31 -> 5 (left: banks and water sealed under the floor); Acuity VOID 32 -> 0, WATER 20 -> 0;
+  Dragon's Den and Oreburgh Gate clean. Render: `views/caves/c02_diglett_under_celadon_before_after.png`.
+  Random seed 5294817736 (world c02r2, with fixes 1-6): every surface mouth opens (77), dripstone 0, no structure in any
+  corridor (grotto ruins gone), NOFLOOR 1. Found there and fixed after it, generic (verification runs below):
+  (7) Lake Verity's entrance passage and the Grand Underground southwest entrance ran just under "Lake at Y 80" with
+  their arches through its bed, and the lake fill flooded the corridor 15 deep (WATER 478 and 231); Lake Verity's cavern,
+  49 under the natural ground, lay inside the lake. A cave route's cover and a cavern's depth now count from a water
+  lake's bed (`Places.lakeBed`, its level + 1 - depth, out to its bank; lava craters unchanged). (8) Where two cave routes
+  cross (Diglett's Cave over Underground Path 5-6's entrance passage, 8 blocks apart) each column carved only its nearest
+  route: the lower arch cut away the upper floor (VOID 68/74) and the aquifer filled the other route's band (WATER 103).
+  Columns now know the second route (`Places.Column.tunnel2`): its corridor is carved, its 2-block deck kept where it
+  stands `CROSS_CLEAR` (5) above the other floor (`ShapeFunctions.crossingDeck`), kept dry (`RoadAquiferMixin`) and
+  masked from carvers. (9) Powder snow on Lake Acuity's walkway, in its open cut and under its roof (a patch 4 deep over a
+  6-deep pocket): powder snow on a cave route's floor and up to 6 under it turns to snow block
+  (`SurfacePaintMixin.mouthSnow`; was mouths only).
+  Verification, random seed (worlds c02v, c02w; Lake Verity, Valor, Acuity, Grand Underground SW, Diglett's Cave,
+  Underground Paths 5-6 and 7-8, Tohjo, Seaside: 12 routes, 6,803 centre-line blocks): NOFLOOR 0, DRIP 0, no structure
+  in a corridor, every mouth opens; Lake Verity and the GU SW entrance WATER 478 and 231 -> 0, Valor clean, Acuity VOID
+  0 and WATER 0 (powder snow left only off the corridor); the Diglett/UP 5-6 crossing VOID 68 + 74 -> 27, WATER 103 -> 8:
+  each floor runs on, what is left is the side drop where the two corridors meet 7-8 apart in height, with water sealed
+  2 under the lower floor (same class as the chamber deck edges below); Seaside 3 edge columns over a chamber. Fixed
+  seed after fixes 7-9 (world c02x, same routes): no regression, NOFLOOR 0, DRIP 0, no structure in a corridor; Diglett
+  VOID 3, WATER 5 as before (banks, sealed water), Verity, GU SW, Tohjo, Seaside, Underground Paths clean, Acuity one
+  2-block step, Valor two 3-deep pockets at the edge.
+  Deck edges (claude agent, 2026-12-06, maintainer's decision; offline checks only, needs an in-game check): where a
+  route crosses a natural chamber on its deck (Twist Mountain, Reversal passage, Relic Passage, Giant Chasm, Relic
+  Castle, Seaside) or a second cave route's corridor (the Diglett's Cave / Underground Path 5-6 crossing), the deck
+  ended at the half width with a drop of 5-45 beside the walkway and no railing (the old C-04 railing needed a natural
+  chamber's column and a void right under the deck edge). Generic rule now (`SurfacePaintMixin.dropBeside`,
+  `deckLip`): the walkway's outer column gets a rock rail wherever the ground beside it falls more than 3 blocks (a
+  neighbouring column in the chunk open from just under the walkway to 4 below; across a chunk border, judged from the
+  neighbour's plan: a cavern room, chamber or other corridor floor 4+ below). The rail is a low wall of the cave's own
+  stone (cobblestone/mossy, cobbled deepslate/tuff, blackstone, sandstone, diorite for ice and crystal caves) with
+  about every fourth block a rough lump of the same rock; walls connect once the chunk is finished. It also runs
+  through non-natural cavern rooms and, for the upper of two crossing routes, where it is the column's second route
+  (`crossingLip`). No lantern on a rail column; lanterns stay on the route only. Check in game (seed 20261127; map-cell
+  centres, approximate): Twist Mountain (about 6840, 2040), Reversal passage (about 9880, 2360), Giant Chasm entrance
+  (about 9880, 2120), Relic Passage (cavern about 7960, 3640), Relic Castle (about 8120, 3640), Seaside Cave entrance
+  (about 10360, 1320), Diglett's Cave over Underground Path 5-6 (Diglett's Cave runs -920, -920 to 520, 40): a rail
+  beside every walkway stretch over a drop, none in ordinary enclosed corridors. Still open: single sculk catalysts
+  make 2-block bumps on deep-dark floors (Acuity, Turnback), walkable round.
 - **Size:** S
 - **Where:** `mixin/SurfacePaintMixin` (tunnel finishing), `mixin/RoadCarverMixin`
 - **Problem:** 09.11.02: a natural cave cut through the tunnel floor after the route was made. Bridge real voids,
@@ -248,7 +478,21 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-03 Lanterns mark the path; dripstone off the corridor
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** todo
+- **Status:** lanterns done, dripstone needs an in-game check. Maintainer (2026-12-05): drop every cave lantern not on
+  the path. `SurfacePaintMixin` already places them only along cave routes (`finishTunnel`, one every ~20 blocks on
+  alternating walls); halls and caverns get none. Earlier (2026-12-04): "Reduce the number of lanterns in custom caves a little bit. Have
+  them focused around the route itself, with the sporadic lanterns out and about." `SurfacePaintMixin`: lanterns at
+  1 in 60 floor spots beside the cave route, 1 in 80 along trails and side passages, 1 in 350 elsewhere. The cave
+  biomes (`tools/gen_cave_biomes.py`, `DROP`) no longer place large dripstone, dripstone clusters or pointed
+  dripstone; the stalactites left are in vanilla's natural pockets (1,451, was 3,019). Needs an in-game check.
+  2026-12-05 (claude agent): `RoadClearanceMixin` keeps pointed dripstone, clusters and large dripstone out of a cave
+  route's corridor and headroom (`nearCaveRoute`). Dripstone in the corridor: 997 on the old play world (Lake Acuity
+  652, Grand Underground 241), 0 on two seeds. Lanterns: only along the route (`finishTunnel`, about one per 20
+  blocks; Mt. Moon 15, Oreburgh Gate 3, Lake Acuity 6-8), 0 within 24 blocks beside it. The 1-in-60/80/350 code above
+  no longer exists: a later maintainer note in `finishHall` removed lanterns off the routes, so there are no sporadic
+  ones. Needs the maintainer's call on whether to bring some back.
+  2026-12-05 audit (claude agent), every cave route on the fixed and a random seed: no pointed dripstone in any
+  corridor or its headroom (0 of 32,410 centre-line blocks, 14 blocks up).
 - **Size:** S
 - **Where:** `mixin/SurfacePaintMixin`, `mixin/LakeCleanupMixin` (for the clutter pattern)
 - **Problem:** caves have lanterns scattered over cavern floors and too many stalagmites and stalactites on the
@@ -257,7 +501,12 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-04 Caverns as several natural chambers
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** todo. Surface entrances done (2026-12-03): every cavern is reached by a cave route or an entrance
+- **Status:** natural chambers are the normal behaviour (maintainer 2026-12-06: "just go for it"; prototype wording
+  dropped from the code): tile caverns (not pool caverns) and side caverns are natural unless
+  `-Dcobbleregions.naturalCaves=off` or a name list limits them; chambers along a route's own middle stay replaced by
+  side caverns (`-Dcobbleregions.routeChambers`, the maintainer's 2026-12-04 call). Walkways over chambers now get rock
+  rails (C-02 deck edges). Needs an in-game look. Earlier: before/after renders for review 2026-12-04,
+  `Pictures/Cobble Regions/views/caves`. Square roof drops of about 20 blocks in Dark Cave's chambers (`Places.coverGround` took the plain lowest 8-block grid estimate) fixed 2026-12-04: a low reading now fades with distance, making a rounded bulge. Cave waystones: one just inside each surface mouth of a cave route (`Waystones.placeCaves`). Surface entrances done (2026-12-03): every cavern is reached by a cave route or an entrance
   passage (converter `cave_connectors`). The maintainer's ask for the rest: "really large natural caves, with
   lanterns in them and more structures", like the huge caves found in the wild; the cave route goes through, "with
   bridges/cave floor", with "some forks in the route going through the cave"; special ones get block replacement; not
@@ -326,7 +575,19 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-06 Oreburgh Gate between Oreburgh and Jubilife
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** todo
+- **Status:** in progress (claude agent, 2026-12-05). Cause: before the 12-03 cave connectors no road reached either
+  Gate mouth (Route 203 in the atlas is only the cave route, so the user walked overland). It now generates and is
+  walkable on the fixed and a random seed. Its east mouth is 40 blocks from Oreburgh and 9 above it, and the mouth's
+  level approach made a 7-block wall (fixed seed) or an 8-deep pit (random seed) at the exit; `Places.apronLength` now
+  stops a mouth's approach `APRON_FADE` short of a town its road reaches. Walk test reaches the far mouth on both
+  seeds, continuous climb. Open (road/town code): the connector ends at the town cell edge while the village ground
+  starts about 16 blocks in; whether the town ring covers that gap depends on whether the village was laid out before
+  those chunks (town mask null at the probe).
+  2026-12-05 (claude agent): the connector's town end is pulled to within `END_REACH` (104) of the village's
+  start chunk (`Places.edgePoint`; Oreburgh's west edge lay ~170 from it, outside what is laid out before those
+  chunks). Fixed seed: the Gate is clean (no holes, water or steps), both mouths open, and the road from the east
+  mouth runs level at y 68 to -7904, 12312; flat grass at the same height carries on 10-15 blocks to the first village
+  street (render `views/caves/c06_oreburgh_east_mouth_road_c02b.png`). Open (village layout/road): that last grass gap.
 - **Size:** S
 - **Where:** `tools/convert_atlas.py` (Route 203 cave), cave routes in `world/Places`
 - **Problem:** the user didn't meet Oreburgh Gate on Route 203. Find out whether it generated, is too short, is
@@ -353,7 +614,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### S-01 Sea routes reach the shore
 - **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
-- **Status:** todo
+- **Status:** in progress (claude agent): code done (SeaRoutes landings run the path to the shore; pier towns approached along the pier line). 2026-12-05: the five far landings fixed: ROUTE_FIXES for Hoenn 122 (lands on Route 123's loop), Sinnoh 223 (Surf to the League island's south shore + a short Route 223 road to the League pad) and Unova 17–18 (to P2 Laboratory's islet); `Places.snapToLandPads` no longer runs a Surf-landing road end back to a pad behind it (fixed Routes 221 and 226–229, also Route 103 west and Route 27/Tohjo Falls). The audit now FAILS a landing over 120 blocks from anything built; validateRegions passes on atlas and atlas-test (worst landing 100 blocks). World check 2026-12-05, seed 20261127 (world sea_s1): Olivine's path runs to the end of its pier; the Seafloor cove box has no water above y 63. Second seed still to do. 2026-12-06: random-seed check unverified (in-game checks moved to the maintainer): **check in game** that Olivine's Surf path reaches its pier end (Olivine about -5040,-320 to -4720,0, pier on the west side) and that other landings (Hoenn Route 122, Sinnoh Route 223 to the League island) meet a road or shore
 - **Size:** M
 - **Where:** `gen/SeaRoutes`, `gen/PortDecorator`
 - **Problem:** sea routes stop short of land (Olivine's and others). Each must run to its town's pier or shore and
@@ -362,7 +623,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### S-02 No orphan sea-route segments
 - **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
-- **Status:** todo
+- **Status:** in progress (claude agent): code done (chains joined at sea, Ts snapped, loose sea ends led to the nearest place; orphan-segment check in validateRegions passes on both atlases). World check 2026-12-05, seed 20261127 (world sea_s1): the elbow west of Pallet (-1726,461) is now part of a continuous path that lands on the shore at both ends, by the roads it joins (about -1865,440 and -1700,295). Second seed still to do. 2026-12-06: random-seed check unverified (in-game checks moved to the maintainer): **check in game** that the seabed path west of Pallet (about -1726,461) runs on to the shore at both ends
 - **Size:** S
 - **Where:** `gen/SeaRoutes` (chain building from `W` tiles), `tools/convert_atlas.py`
 - **Problem:** 09.32.00, about -1726,461 (sea west of Pallet): a lone elbow of seabed path that joins nothing.
@@ -380,7 +641,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### S-04 Identify the water column near Kyogre
 - **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
-- **Status:** todo
+- **Status:** in progress (claude agent): cause found: Seafloor Cavern's shipwreck cove (cavern structure) has a surface shaft piece (cove1/cave, y 44-83) that stood over the sea; ChunkGeneratorMixin now drops cavern-structure pieces rising from the seabed above the sea; test-world check still to do
 - **Size:** S
 - **Where:** use `/cobbleregions here` and the chunk's structure starts
 - **Problem:** 10.26.20, about -1241,84,5320 (Hoenn sea east of Sootopolis): a twisting column of water standing
@@ -396,7 +657,18 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### M-01 Raise and widen Mt. Coronet
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** todo
+- **Status:** option A applied (claude agent, 2026-12-06), world check to do. The maintainer chose A (high crest).
+  `edit_mountains.py coronetA` raised `elevation.bedY` on 330 Sinnoh cells along one continuous level-9 spine (map
+  only, no converter change). Knock-ons after regeneration: the Spear Pillar cave path now comes out at tile [43, 35]
+  (level 6, toward Route 209; was [44, 32], level 8) with a switchback on its entrance road; it crosses the Grand
+  Underground central sector, so that cavern's own entrance (Battle Frontier side, mouths [34, 40] and [28, 45]) and
+  its road are dropped (14 cavern passages, was 15); Route 216–217 (2) gets 11 switchbacks (was 5) and Route 209 one;
+  the Great Marsh wetland lowers 79 tiles (was 93) and pools 5-9 move; Spear Pillar stays on its summit at [38, 32]
+  (mean level 8.9 round it, was 8.7). validateRegions passes on both atlases.
+  Check **in game**: the crest from Spear Pillar (about -7240,11160) north along the range; the Spear Pillar path mouth
+  (about -6960,11600); Route 216–217 switchbacks (about -7840,9840); the Grand Underground central sector (about
+  -6765,11258) still reachable through the Spear Pillar path.
+- **Proposal (2026-12-05):** rendered, waiting for the maintainer. Two map-only options (`elevation.bedY`), both validate on both scales: A high crest (continuous level-9 spine, same footprint) and B broad massif (wider, flanks out to the roads round it). Renders `Pictures/Cobble Regions/views/mountains/coronet_*_options.png`.
 - **Size:** M
 - **Where:** `ELEVATION_FIXES` in `tools/convert_atlas.py`, `regions/atlas/sinnoh.elevation.txt`
 - **Problem:** Sinnoh's mountains should be unusually high and expansive, with a summit worthy of Spear Pillar
@@ -405,7 +677,23 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### M-02 Mt. Chimney as a huge volcano with a lava crater
 - **Issue:** [#44](https://github.com/actualdoctornerd-ai/cobbleregions/issues/44)
-- **Status:** todo
+- **Status:** in progress (claude). Lava crater prototype: lakes take `"fluid": "lava"` (converter `crater.fluid`),
+  the crater fills with lava, its banks turn to basalt, blackstone, tuff and magma for 40 blocks
+  (`SurfacePaintMixin.volcanicShore`). Render sent 2026-12-05 for approval. Elevation (a huge mountain) not started.
+  Maintainer: "Mount chiminey should be volcanic all around the crater, like the biome". Done: Terralith paints its
+  volcanic biomes only above its first guess of the surface, so the dug-down crater bowl came out as stone and grass.
+  `SurfacePaintMixin.volcanicGround` now paints reshaped columns in volcanic biomes with the biome's own mix (basalt,
+  smooth basalt, blackstone, gravel, magma seams in the crater). Box volc_t5: 0 grass tops in the volcanic crater
+  biome (was 195). Render `Pictures/Cobble Regions/views/mt_chimney_volcanic_ground.png`.
+  Crater placement (2026-12-05): the converter's `crater_spot` puts the crater on the free land tile within 4 tiles
+  whose lava disc (radius + 16 blocks) covers the fewest road and town tiles, never on a town or road tile. Normal
+  scale: one tile from the atlas spot, disc clear. Test scale: next to the summit, one road tile still under the
+  rim (reported as a warning). The "Routes 111-113 end in a lake" warnings are gone; validateRegions passes on both.
+- **Maintainer (2026-12-06):** no western shoulder (option B) and no crater code change; the crater placement is good.
+  Nothing applied from the elevation proposal. Known: at test scale only, after the Hoenn coast redraw (K-10) the crater
+  sits 2 tiles from the atlas spot (was 4) and validateRegions warns "town Lavaridge has lake water under 2 of its 36
+  quarter-tiles"; the normal scale is unchanged (crater at [17, 22], no warning).
+- **Proposal (2026-12-05):** elevation rendered, waiting for the maintainer. The atlas core is already level 9 and boxed in by Routes 111-113 and Lavaridge, so an in-place map edit changes 3 tiles (A); B adds a level 7-8 shoulder west toward Meteor Falls. Crater, Magma Hideout and the cable car keep their spots in both. Renders `Pictures/Cobble Regions/views/mountains/chimney_*_options.png`.
 - **Size:** L (split: elevation, lava crater lake, Groudon anchoring, rim path)
 - **Where:** `tools/convert_atlas.py` (elevation, lake definition), lakes in `world/Places`, `world/Anchoring`
 - **Problem:** 10.28.59: the summit is a green bowl with a water lake and Groudon's volcano sits low in it. Make a
@@ -422,9 +710,25 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### L-01 One water level for map lakes and lake structures
 - **Issue:** [#45](https://github.com/actualdoctornerd-ai/cobbleregions/issues/45)
-- **Status:** in progress (codex). Lake-guardian structures (Verity, Valor, Acuity) get a new `"lake"` anchor that
-  sets their own water surface to the planned lake's surface (`CobbleRegionsState`, `Anchoring`,
-  `Places.lakeSurfaceAt`).
+- **Maintainer approved (2026-12-05):** lakes held at sea level sit at Y 62 (one below the old 63, level with the sea), and Route 218 goes round the Y 72 lake.
+  Maintainer decided (2026-12-05): Y 62 is a minimum; a lake whose rim is higher keeps its higher level (what `Places.lakeLevel` already does).
+- **Status:** done, awaiting playtest (claude agent; started by codex). Lake-guardian structures get a `"lake"` anchor
+  (their water on the planned lake's surface, pond centred on the lake, outer piece ring left out) and
+  `gen/LakeGuardians` opens their shore band into lake water and freezes an icy guardian's lake evenly. Fixed on
+  top: the band was skipped wherever a road's shaping reach (~60 blocks) covered it (`onRoad()` now); thin skins of
+  dirt/mud/sand/ore over flooded caves under the bed are cleared (`LakeCleanupMixin`); a lake held at sea level sits
+  on the sea's top water block, Y 62 (`Places.lakeLevel`: at 63 it stood 1 over the sea beside Lake Verity); a lake
+  whose rim is higher keeps its rim level. Test worlds lakeL1..L7 (seed 20261127): one surface per lake, island
+  above it, Acuity all ice, no band remnants. Y 62 recheck (block reads): seed 20261127 (lakeL8): Valor is one
+  water body at Y 62 (66,948 columns, no water at any other level, no step against shore or sea), island above it;
+  Lake of Rage is one body at its rim level Y 73 (not sea-held), with one 13-column dip of 1-2 blocks on its
+  north-west shore near -3583,-1470 (already in lakeL5, not from this change). Second seed 507161831 (lakeL9): Valor's
+  rim puts it at Y 63, one enclosed body (62,852 columns), and its only step is a 3-column, 1-block dip at
+  -5842,12317; Lake of Rage is one body at Y 85 with dips of 1-4 blocks on 26 shore columns near -3383,-1486. Still
+  open: those small shore dips, and 306 thin shore overhangs on Valor's outer band (217 at Y 63). 2026-12-06: the
+  random-seed block read was not done (in-game checks moved to the maintainer): **check in game** Lake Valor (about
+  -5969,12226) and Lake of Rage (about -3452,-1653): one water surface, guardian island above it, Acuity (about
+  -7800,8880) evenly frozen.
 - **Size:** M
 - **Where:** `world/CobbleRegionsState`, `world/Anchoring`, lakes in `world/Places`
 - **Problem:** Lake Acuity (10.03.08): the COBBLEVERSE lake sits at the bottom of the map's lake, half water and
@@ -435,7 +739,10 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### L-02 No inner rings in lakes
 - **Issue:** [#45](https://github.com/actualdoctornerd-ai/cobbleregions/issues/45)
-- **Status:** todo (may be fixed by L-01; check first)
+- **Status:** done, awaiting playtest (claude agent). The Sinnoh rings were the guardian structures' own shore band
+  (L-01). Lake of Rage had no ring but an island pad with a bridge (its lookout landmark, now moved to the shore by
+  `Places.landmarkShore`). Random surface structures no longer start in a map lake (`StructureMixin`: a taiga
+  pyramid stood as a square island in Lake Verity, a witch hut sank in the Lake of Rage).
 - **Size:** S
 - **Where:** lakes in `world/Places`, `mixin/LakeCleanupMixin`
 - **Problem:** 09.59.42: Sinnoh's lakes have a ring of land with trees inside them. Check Lake of Rage too.
@@ -443,7 +750,15 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### L-03 No route bridges into lakes
 - **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
-- **Status:** todo
+- **Status:** done, awaiting playtest (claude agent). The Valor bridge led to the Hotel Grand Lake garden pad, which
+  the scaled-up lake covered: land landmarks in a lake move to the nearest shore (`Places.landmarkShore`, codex). On
+  top: `RouteSpec.build` keeps every non-bridge route out of lakes on its finished curve (nodes changed later by pad
+  snapping or joins, or pulled in by corner rounding, put Route 218 straight across the lake at Y 72 and Route 217
+  16 blocks into Lake Acuity), and `validateRegions` now fails on any non-bridge route whose road reaches lake water.
+  Route 218 going round the Y 72 lake was approved by the maintainer (2026-12-05). Rechecked on seed 20261127 (lakeL8)
+  and seed 507161831 (lakeL9): Valor and Lake of Rage are open water with no bridge or road across them.
+  2026-12-06: the remaining validateRegions warnings ("route ends in a lake", "town has lake water under it") are
+  all town edges inside a round lake, or the Canalave canal misread as a lake: see L-05.
 - **Size:** S
 - **Where:** route planning in `world/Places`
 - **Problem:** at Lake Valor a route bridge crosses the lake to the inner ring. Routes go round lake shores unless
@@ -452,14 +767,64 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### L-04 Rivers from the natural terrain
 - **Issue:** [#45](https://github.com/actualdoctornerd-ai/cobbleregions/issues/45)
-- **Status:** in progress (codex). New `gen/MaskedRidges` steers vanilla's ridge noise into a valley along atlas
-  rivers; the old hand-carved parabolic channel and wide banks are replaced by a shallow bed clip
-  (`Places`, `WorldMask`, `CobbleRegions`).
+- **Status:** in progress (claude agent). Maintainer approved the narrow-valley renders (2026-12-05); a second-seed check is still owed. `gen/MaskedRidges` steers
+  vanilla's ridge noise along atlas rivers; `Places.riverRidges` (used by `WorldMask.ridges`) now holds |weirdness| to
+  a narrow V (0.05 at the river's edge, rising steeply up the banks, back to natural by 70 blocks out) instead of
+  scaling it down over ~50 blocks, which had made 60-150 block lakes. Vanilla then makes the valley, river biome and
+  sea-level water; the hand-carved channel is gone (shallow bed clip only where an elevated river needs it). Test
+  world `riv_c2` (seed 20261127): Violet river 12-30 wide, Route 10 river a vanilla gorge, Route 32 bridge intact.
+  2026-12-06: the second-seed check is unverified (in-game checks moved to the maintainer): **check in game** on a
+  random seed the river south of Violet (about -3880,-120 to -3640,600), the Route 10 river (about 1160,-1160 to
+  1240,-280) and the Route 32 bridge: natural valleys, water at sea level, bridges joined at both ends.
 - **Size:** M
 - **Where:** `gen/MaskedRidges`, `world/WorldMask`, rivers in `world/Places`, `gen/Bridges`
 - **Problem:** south of Violet: an unnaturally carved river. Rivers should look like Minecraft's own.
 - **Suggested check:** rivers follow the atlas line in natural valleys, with bridges and route crossings still working;
   the user approves renders of two rivers.
+
+### L-05 Round lakes keep off towns; canals are not lakes
+- **Issue:** [#45](https://github.com/actualdoctornerd-ai/cobbleregions/issues/45)
+- **Status:** done (claude agent, 2026-12-06), world check to do. Maintainer: "keep them a bit away from towns". The
+  patch below is applied to `tools/convert_atlas.py` as proposed (canal strips, no far-lake area, `keep_lake_off_towns`).
+  Result after regeneration: normal Sinnoh canal lake gone (13 lakes to 12), Verity moved 68 blocks and radius 135 to 81,
+  Acuity moved 44; test Kanto Y 82 lake left out (Cerulean), Verity moved 24 (r 67 to 56), Acuity 56, Valor 44 (r 71 to
+  53), Unova Y 104 moved 20. Only `sinnoh.places.json` (normal) and the test `kanto_johto`, `sinnoh`, `unova` places
+  files changed. validateRegions passes on both atlases with no "lake water under town" or "ends in a lake" warning.
+  (Later the same day the Hoenn coast redraw moved the test-scale Mt. Chimney crater 2 tiles, and it now warns "town
+  Lavaridge has lake water under 2 of its 36 quarter-tiles" at test scale only; see M-02.)
+- **Size:** S
+- **Where:** `tools/convert_atlas.py` (`build_grids` raised water, the round-lake step in `build_places`)
+- **Problem:** validateRegions warns: normal scale Twinleaf (lake water under 4 of 36 quarter-tiles) and Canalave (1
+  of 64); test scale Cerulean 9/64, Twinleaf, Hearthome, Snowpoint, and route ends in lakes (normal Route 218 at
+  -9156,12211 earlier; test Route 213 (2), Route 216–217 (2), Route 3–4 (2)).
+- **Causes:** (1) Round lakes are wilderness and grow with the map (area x S^2, centred on the atlas centroid) while
+  towns keep their size, so the water reaches under towns: Lake Verity (Lake at Y 80, -8966,12749, r 135) reaches 101
+  blocks into Twinleaf; Acuity 22 into Snowpoint; at test scale the Kanto Y 82 lake sits inside Cerulean, Valor in
+  Hearthome. The converter only warned (T-12), and for Kanto not even that: lakes are made in Johto's pass, before
+  Kanto's towns are in `town_tiles`. Every "route ends in a lake" warning is a route end pinned at such a town edge.
+  (2) "Lake at Y 72" (-9160,12320, r 95, by Canalave's south-west corner) is not a lake: it is Canalave's canal, a
+  one-tile strip of river tiles (Sinnoh grid rows 59-63, col 3, waterY 68-73) beside the sea, which the map already has
+  as the "Canalave channel" river line. Not the Route 218 strait. The games have no lake there.
+- **Proposed fix:** (a) raised water in strips at most two atlas cells across (along a row or column) is a stream or
+  canal, not a lake (only Sinnoh's canal is such a group with a level range a lake could take); original-scale lakes
+  more than an atlas unit from any water no longer add their area to the nearest lake (a 2-tile one far inland had
+  been added to the canal lake, and with it gone would have grown Verity). (b) `keep_lake_off_towns`: a round lake
+  keeps 24 blocks of shore from every town footprint (all towns' planned footprints); it moves (at most 240 blocks)
+  and shrinks if needed (to no less than 0.6 of its radius), cheapest first, never with more of it over the sea; a
+  lake whose middle is under a town is left out. Uses the mod's own lake wobble, so the check is exact.
+  Result: normal: canal lake gone; Verity moved 68 blocks north-west and radius 135 to 81; Acuity moved 44 blocks.
+  Test: Kanto Y 82 lake left out (it sat in Cerulean); Verity moved 24, r 67 to 56; Acuity moved 56; Valor moved 44, r
+  71 to 53; Unova Y 104 moved 20. Only the `lakes` lists change. validateRegions on the proposed atlases: OK on both,
+  no lake warnings left. Renders (red = lake now, blue = proposed):
+  `Pictures/Cobble Regions/views/water/lakes_off_towns_*.png` (Twinleaf+Canalave and Snowpoint at normal scale;
+  Twinleaf, Hearthome, Snowpoint, Cerulean at test scale).
+- **Still open after it:** normal-scale Route 218's land stretch runs from Canalave to Canalave along the city's south
+  edge (path [52,10]-[52,8], both ends at Canalave) and goes nowhere; the Route 218 lookout hangs on its end. Map or
+  route-continuity question, not water.
+- **Suggested check:** **in game** (fresh world): Twinleaf (about -8960,12800 to -8720,13040) and Canalave (about
+  -9200,11920 to -8880,12240) dry, no lake at Canalave's south-west corner (-9160,12320); Lake Verity whole beside
+  Twinleaf (centre about -8966,12681) with its guardian island; Lake Acuity (about -7844,8880) clear of Snowpoint
+  (-7480,8920).
 
 ---
 
@@ -559,6 +924,26 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Where:** `BIOME_FIXES` in `tools/convert_atlas.py`
 - **Problem:** Pastoria sits in a different biome from the Great Marsh around it.
 - **Suggested check:** the marsh biome covers the town with buildable ground.
+
+### T-12 City footprints fit their city builds
+- **Status:** in review (claude agent, 2026-12-05). Approved by the maintainer 2026-12-05 ("Go ahead, step 1 and the converter fixes first"); the city builds themselves stay as they are.
+  Applied 2026-12-05: 12 build cities grew (Celadon, Saffron, Jubilife, Hearthome, Veilstone, Nimbasa, Opelucid 6x6;
+  Mauville 5x5; Goldenrod and Lilycove 6x4 and Slateport 3x4 with the harbour side cut back; Rustboro 5x3); Castelia
+  stays at 16 tiles, cut back on both axes for its harbour. Veilstone's `TOWN_GROWTH` dropped (Galactic HQ is on the build's plot).
+  The 2-tile road rule is now on at the normal scale too (9 one-tile nudges there). validateRegions passes on both
+  atlases; all 17 ports keep pier and open water (Vermilion at the test scale gains its pier). Open: Castelia's build
+  harbour faces north once turned (atlas sea side S). Fixed 2026-12-05: Hoenn Routes 111-113 no longer meet inside
+  the Mt. Chimney crater (see M-02)
+- **Size:** M
+- **Where:** `town_size`, `plan_towns`, `build_places` (lakes) in `tools/convert_atlas.py`; `regions/atlas*` regenerated
+- **Problem:** "cities should not be the size shown on the in game maps ... Cities should be significantly larger than
+  places not labeled as cities". Step 1: a place with a city build gets a square footprint sized from the build and its
+  band, `ceil((max(size x, size z) + 2 * band) / 80)` tiles, read from `data/cobbleregions/cities/<city>.json`. Village
+  cities and towns keep their size for now. Converter fixes: an elevated lake wholly under towns no longer crashes the
+  converter; a footprint over a map lake is a warning (and a town is nudged off a lake); a city with a build keeps its whole
+  square on the coast (sea under it becomes low land) except where its port needs the harbour water.
+- **Suggested check:** validateRegions passes on both atlases; every port keeps its pier and open water; renders in
+  `Pictures/Cobble Regions/views/city-size/*-applied.png`.
 
 ---
 
@@ -736,6 +1121,32 @@ Repeat 1.x until a playtest finds only small things.
 - **Problem:** once every region is signed off, copy the atlas and converter settings to a dated folder.
 - **Suggested check:** the frozen copy exists; geography changes from then on need the owner's OK.
 
+### G-09 Cycling Road over the sea (HeartGold/SoulSilver)
+- **Status:** done (claude agent, 2026-12-05); world check still to do (both test servers were busy)
+- **Size:** S
+- **Where:** `regions/source/region-plans.json` (Kanto `grid`, `elevation.bedY`, `elevation.waterY`), `tools/convert_atlas.py`
+- **Problem:** the maintainer chose HeartGold/SoulSilver for Kanto's Cycling Road on 2026-12-05: a raised road over the
+  sea from Route 16 to Route 18, not the FireRed/LeafGreen road on land ([research K1](research/region-map-comparison.md)).
+  The converter's `ATLAS_COAST_FIXES` 'Route 17 coast' entry filled the sea under the road with land.
+- **Done:** the land fill is gone. Kanto's map has open sea west of the road too (20 cells baked into `grid`, seabed
+  49-54 in `bedY`, `waterY` 62), between it and the Pallet/Route 1 peninsula, from a new beach at the bay's north shore
+  (where Route 16 comes down) to Route 18's beach. `16–18 / Cycling Road` stays one `bridge` route: over open sea the
+  mod already holds a bridge route on a deck (stone, piers every 8 blocks, rails and lanterns), with no length limit;
+  on land it is an ordinary road. The converter's land-gap check (`min_gap`) now measures every coast tile instead of
+  every third: the sample changed with the Kanto edit and moved Hoenn 80 blocks south (origin now `-6080, 2720`; the
+  exact check gives the same place). Both atlases regenerated and pass `validateRegions`; renders beside the HGSS map in
+  `views/cycling-road/`.
+- **Vermilion bay (research K2, 2026-12-06):** applied. After the Kanto coast redraw (K-10) the bay south of Vermilion
+  reached only row 33; 102 Kanto cells are now baked as sea (`grid` W/O, `bedY` 54/50, `waterY` 62) so the bay runs from
+  Vermilion's harbour south to Fuchsia's north shore and west to the water beside the Cycling Road, bounded east by
+  Route 12–15. Kept: Route 11 with two rows of shore south of it, Route 12–15 on land except its Silence Bridge stretch
+  (3 tiles over open water again, as before the redraw), Route 18 on its beach, Vermilion's harbour (now opens on
+  the bay), Fuchsia's footprint, and a 3-tile strip of land from Fuchsia's north shore up to the Safari Zone landmark. Maintainer (2026-12-06): keep the land strip.
+  The S.S. Anne moved to tile [34, 85] in the bay. validateRegions passes on both atlases.
+- **Left:** a fresh test world: a block cut of the deck over the sea; **in game** the bay from Vermilion (about 280,40)
+  south to Fuchsia's north shore (about 120,720), the S.S. Anne (about 400,400), Silence Bridge (about 1040,160 to
+  1040,320) and the Safari Zone strip (about 160,560).
+
 ---
 
 ## 3. Final quality check
@@ -786,6 +1197,20 @@ Repeat 1.x until a playtest finds only small things.
 
 ## Housekeeping
 
+### K-11 Refactor for longevity (2026-12-06)
+- **Status:** planned; waiting for the maintainer's decisions in the plan. One Opus agent, one step at a time; no other
+  code agents in the areas a step touches.
+- **Plan:** [proposals/refactor-plan-2026-12-06.md](proposals/refactor-plan-2026-12-06.md), from the
+  [code audit](proposals/code-audit-2026-12-06.md). Steps:
+  - 0: baseline commit and before/after check;
+  - 1: shared basics (ground scan, `PieceKinds`, helpers, biome tags, dead code);
+  - 2: chunk rule and terrain repair passes;
+  - 3: towns (ground before layout, beards, one Center placer; closes H-01 and T-01);
+  - 4: one owner for route shape;
+  - 5: file splits (K-02 to K-05);
+  - 6: region facts into the maps (K-10).
+- **Size:** L (each step S to L)
+
 ### K-01 Fix stale doc paths after the docs move
 - **Status:** todo (wait until codex's batch lands)
 - **Size:** S
@@ -797,7 +1222,7 @@ Repeat 1.x until a playtest finds only small things.
 - **Suggested check:** `grep -rn "docs/" src tools` only finds paths that exist.
 
 ### K-02 Split Places.java
-- **Status:** todo (after codex's batch lands)
+- **Status:** todo (now step 5 of K-11: re-plan with current line counts after steps 1-4)
 - **Size:** L (plan the split first: towns, roads, caves and caverns, lakes and rivers, pads)
 - **Where:** `world/Places.java` (2967 lines)
 - **Problem:** one file holds every kind of place; hard to navigate and to work on in parallel.
@@ -805,20 +1230,20 @@ Repeat 1.x until a playtest finds only small things.
   fixed seed).
 
 ### K-03 Split CobbleRegionsState.java
-- **Status:** todo (after codex's batch lands)
+- **Status:** todo (now step 5 of K-11: re-plan with current line counts after steps 1-4)
 - **Size:** M
 - **Where:** `world/CobbleRegionsState.java` (1087 lines)
 - **Suggested check:** split with no behaviour change, as K-02.
 
 ### K-04 Split ChunkGeneratorMixin.java
-- **Status:** todo (after codex's batch lands)
+- **Status:** todo (now step 5 of K-11: re-plan with current line counts after steps 1-4)
 - **Size:** M
 - **Where:** `mixin/ChunkGeneratorMixin.java` (821 lines): move the town and landmark logic into `gen/`, keep the
   mixin a thin hook.
 - **Suggested check:** split with no behaviour change, as K-02.
 
 ### K-05 Split convert_atlas.py
-- **Status:** todo (after codex's batch lands)
+- **Status:** todo (now step 5 of K-11: re-plan with current line counts after steps 1-4)
 - **Size:** L (plan first: tables, biome passes, places, writers)
 - **Where:** `tools/convert_atlas.py` (3896 lines)
 - **Suggested check:** a package of modules; converting the atlas gives byte-identical output.
@@ -850,6 +1275,51 @@ Repeat 1.x until a playtest finds only small things.
 - **Size:** S
 - **Where:** `src/main/resources/fabric.mod.json`
 - **Suggested check:** homepage, sources and issues links point at the public repo.
+
+### K-10 Move region facts into the region maps
+- **Status:** in progress. Step 1 (routes and caves) done 2026-12-05: `ROUTE_FIXES`, `ROUTE_CAVES`,
+  `ROUTE_FROM_CAVERN`, `CAVERN_ACCESS` and `ISLAND_BOATS` moved into the maps (`routes[].stretches`, `throughCave`,
+  `fromCave`; `caveSystems[].access`, `boatFrom`); output byte-identical at both scales, both atlases pass
+  `validateRegions`, renderer draws the new fields. Left: towns; grid bakes for coast, biome and elevation
+  (`CAVE_BIOMES`, `ATLAS_COAST_FIXES`, `LAND_EXTENSIONS`, `BIOME_FIXES`, `ELEVATION_FIXES`, `LAKE_TWEAKS`); `RUINS`
+  - Sinnoh coast baked into the map 2026-12-05 (maintainer approved): redrawn from the game's town map, with each
+    port's harbour water kept. Its five `ATLAS_COAST_FIXES` entries are dropped (now in `grid` and `elevation.bedY`);
+    `LAND_EXTENSIONS` Iron Island and Fullmoon Island are resized to the redrawn islets. Unova keeps its current coast.
+    The maintainer then asked for Route 218 to be Surf again: the old strait shape (once the converter's 'Route 218
+    strait' fix) is baked into the map's `grid` as sea, so Route 218 is land, Surf, land as in the games.
+  - Kanto, Johto and Hoenn coasts baked into the maps 2026-12-06 (maintainer approved the renders
+    `views/coast-redraw/{kanto,johto,hoenn}-coast.png`), the same way as Sinnoh. Kept: Kanto's Cycling Road sea (G-09,
+    66 cells changed since the proposal keep the current map), towns, landmarks and cave entrances on land, and the old
+    water along sea routes Route 27 / Kanto (Surf), Route 26–27 / Johto (Surf), Route 122, Route 126 (Sootopolis landing)
+    and the Sky Pillar approach; Route 118's Surf crossing keeps its old water body out to the sea (the redraw drew it as
+    1-2 tile channels, which the converter turns into a river). Cells changed: Johto 71 to sea / 112 to land, Kanto 101 /
+    204, Hoenn 322 / 317. All Kanto and Hoenn `ATLAS_COAST_FIXES` are dropped (Vermilion harbour bay, Dewford island
+    trimmed, Route 118 water, Route 103 water: now in `grid` and `elevation.bedY`). `LAND_EXTENSIONS` Mt. Pyre (now
+    4.67, 4.5, 0.6 x 0.6, with its two biome fixes) and Ever Grande cliffs (11.37, 5.52, 0.24 x 0.2) are fitted to the
+    redrawn islands; Seafoam Islands, Mushroom isle and Mirage Island are kept as they were (the redraw has no islet
+    where Seafoam's cavern and Mirage Island are; the maintainer may want them resized or dropped). Hoenn Route
+    105–106 now starts at x 0.9 (was 0.624): the redrawn coast west of Petalburg left its landing 130-140 blocks from
+    any road, so it now comes ashore at Petalburg's south shore. Knock-ons: Route 26–27 / Johto's Surf is one stretch
+    from the New Bark side to the Tohjo Falls entrance road (the short land piece between the two Surf stretches is
+    gone); Meteor Falls' entrance road is gone (its mouth now sits by Route 114–115); at test scale only, the Ruins of
+    Alph chambers get no entrance passage (Violet's footprint grew a column and no land is left within reach) and Route
+    110 gets a Surf stretch. No region origin moved. Unova's coast is unchanged.
+    Check **in game**: Dewford (about -4880,6480) whole on its island; Route 118's Surf crossing east of Mauville
+    (about -3730,4754 to -3460,4760); Route 27's water east of New Bark (about -1880,440 to -1560,40); Sootopolis
+    (about -1800,5160) reached by Route 126; Mt. Pyre's island (about -3280,5520); Ever Grande's east cliffs (about
+    -480,5520); Petalburg's south shore where Route 105 starts (about -4950,5500).
+- **Size:** L (split by table group: routes and caves; towns; grid bakes for coast, biome and elevation; the four-map renderer)
+- **Where:** `regions/source/region-plans.json`, `tools/convert_atlas.py`, new `tools/render_region_maps.py`,
+  `docs/guides/region-plans.md`
+- **Problem:** many per-region facts live in converter tables instead of the region maps. The maintainer wants each
+  region to be four maps (biome, elevation, routes + cities + POI, caves) that show what the world will look like,
+  with generic code and spot changes only for significant structures. The process, and where each table goes, is
+  in [guides/region-maps.md](guides/region-maps.md).
+- **Suggested check:**
+  - Data moves give byte-identical `regions/atlas*` output.
+  - Grid bakes are compared with before/after renders.
+  - Both atlases pass `validateRegions`.
+  - The four maps render for every region.
 
 ---
 

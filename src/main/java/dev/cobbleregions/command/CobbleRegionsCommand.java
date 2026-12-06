@@ -135,6 +135,23 @@ public final class CobbleRegionsCommand {
     }
 
     /** Headless pre-generation of several boxes one after the other, then save and stop. */
+    /** Pregen boxes round both ends of every bridge span (one box for a short bridge), `half` blocks out. */
+    private static String bridgeBoxes(CobbleRegionsState s, int half) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (var p : s.places) {
+            p.profileAllRoads();
+            for (var r : p.roads) for (double[] sp : r.spans()) {
+                double[] a = r.at(sp[0]), b = r.at(sp[1]);
+                if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 80)
+                    out.add((int) (Math.min(a[0], b[0]) - half) + "," + (int) (Math.min(a[1], b[1]) - half) + "," + (int) (Math.max(a[0], b[0]) + half) + "," + (int) (Math.max(a[1], b[1]) + half));
+                else for (double[] q : new double[][]{a, b})
+                    out.add((int) (q[0] - half) + "," + (int) (q[1] - half) + "," + (int) (q[0] + half) + "," + (int) (q[1] + half));
+            }
+        }
+        CobbleRegions.LOG.info("[Cobble Regions] Pregen: {} boxes round the bridges", out.size());
+        return out.isEmpty() ? "0,0,1,1" : String.join(";", out);
+    }
+
     private static void pregenBoxes(net.minecraft.server.MinecraftServer server, String[] boxes, int i) {
         if (i >= boxes.length) {
             server.saveAllChunks(false, true, true);
@@ -312,6 +329,12 @@ public final class CobbleRegionsCommand {
         }
         String pregen = System.getProperty("cobbleregions.pregen"); // "x0,z0,x1,z1[;x0,z0,x1,z1...]" (blocks): generate each, save, stop
         if (pregen != null && !pregen.isBlank()) {
+            // "bridges" or "bridges:<half>" (then more boxes after ';'): a box round both ends of every route bridge (the
+            // bridge audit, B-01/B-02)
+            if (pregen.startsWith("bridges")) {
+                String head = pregen.split(";", 2)[0], rest = pregen.contains(";") ? pregen.substring(pregen.indexOf(';')) : "";
+                pregen = bridgeBoxes(s, head.contains(":") ? Integer.parseInt(head.substring(head.indexOf(':') + 1).trim()) : 24) + rest;
+            }
             pregenBoxes(server, pregen.split(";"), 0);
             return;
         }

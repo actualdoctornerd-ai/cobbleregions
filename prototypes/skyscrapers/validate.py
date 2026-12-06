@@ -496,7 +496,44 @@ def park_checks(path):
             den = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b_)) or 1
             if num / den >= REPEAT_SIM:
                 repeats += 1
-    return {'parks': len(regions), 'sparse': sparse, 'repeated_pairs': repeats}
+    br = park_bridges(root)
+    return {'parks': len(regions), 'sparse': sparse, 'repeated_pairs': repeats, 'bridges': br[0],
+            'bridge_gates': br[1], 'bridge_ends_unjoined': br[2]}
+
+
+def park_bridges(root):
+    """Park pond bridges (B-03): plank-slab decks at street level over water. Counts the bridges, fence gates and fences on or
+    beside them (there should be none), and deck ends that don't meet a path (both ends should)."""
+    pal = [p['Name'].split(':')[-1] for p in root['palette']]
+    at = {tuple(b['pos']): pal[b['state']] for b in root['blocks']}
+    deck = {(x, z) for (x, y, z), n in at.items() if y == 1 and n.endswith('_slab') and at.get((x, 0, z)) in ('water', 'grass_block', 'mud', 'dirt_path')}
+    bridges, gates, unjoined, seen = 0, 0, 0, set()
+    for p in deck:
+        if p in seen:
+            continue
+        comp, stack = [], [p]
+        seen.add(p)
+        while stack:
+            q = stack.pop(); comp.append(q)
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                r = (q[0] + dx, q[1] + dz)
+                if r in deck and r not in seen:
+                    seen.add(r); stack.append(r)
+        if not any(at.get((x, 0, z)) == 'water' for x, z in comp) or len(comp) < 4:
+            continue
+        bridges += 1
+        cs = set(comp)
+        gates += sum(1 for x, z in comp for dx in (-1, 0, 1) for dz in (-1, 0, 1) for y in (1, 2, 3)
+                     if at.get((x + dx, y, z + dz), '').endswith(('_fence_gate', '_fence')))   # a rail of loose fences read as gates
+        # an end: a deck row's last cell on land; it must touch a path outside the deck
+        xs = [x for x, z in comp]; zs = [z for x, z in comp]
+        along_x = max(xs) - min(xs) >= max(zs) - min(zs)
+        for e in ((min(xs), max(xs)) if along_x else (min(zs), max(zs))):
+            cells = [c for c in comp if (c[0] if along_x else c[1]) == e]
+            out = [((c[0] + (1 if e == max(xs) else -1), c[1]) if along_x else (c[0], c[1] + (1 if e == max(zs) else -1))) for c in cells]
+            if not any(at.get((o[0], 0, o[1])) == 'dirt_path' and o not in cs for o in out):
+                unjoined += 1
+    return bridges, gates, unjoined
 
 
 def park_report(paths, out=None):
@@ -505,7 +542,8 @@ def park_report(paths, out=None):
     for p in paths:
         res[os.path.basename(p)] = park_checks(p)
         r = res[os.path.basename(p)]
-        print('%-30s parks %3d  sparse %3d  repeated neighbour pairs %3d' % (os.path.basename(p), r['parks'], r['sparse'], r['repeated_pairs']))
+        print('%-30s parks %3d  sparse %3d  repeated neighbour pairs %3d  pond bridges %2d (fences/gates %d, ends not on a path %d)' % (
+            os.path.basename(p), r['parks'], r['sparse'], r['repeated_pairs'], r['bridges'], r['bridge_gates'], r['bridge_ends_unjoined']))
     if out:
         with open(out, 'w') as fh:
             json.dump(res, fh, indent=1)

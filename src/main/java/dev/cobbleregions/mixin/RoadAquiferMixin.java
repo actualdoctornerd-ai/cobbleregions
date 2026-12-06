@@ -32,6 +32,11 @@ public abstract class RoadAquiferMixin {
         if (c.tunnel() != null && c.tunnel().isCave() && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 8) {
             int f = (int) Math.floor(c.tunnelFloor()), y = ctx.blockY();
             if (y >= f - 1 && y <= f + 16) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
+            // and a second cave route crossing near it (C-02: water stood in Underground Path 5-6's passage under Diglett's Cave)
+            if (c.tunnel2() != null) {
+                int f2 = (int) Math.floor(c.tunnel2Floor());
+                if (y >= f2 - 1 && y <= f2 + 16) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
+            }
         }
         // Any ground CobbleRegions shapes: a route's cut, and a town's, city's or landmark pad's levelled ground and blend ring
         // (a city ring cut into a hill south of Saffron opened the hill's aquifer at y 95, which poured down a tower).

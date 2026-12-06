@@ -46,14 +46,16 @@ public final class RoadDecorator {
         ChunkPos cp = chunk.getPos();
         WaterDecks.place(s, level, cp); // before the waystones: a Center on the water gets its deck first
         Waystones.place(s, level, cp);
+        Waystones.placeCaves(s, level, cp);
         RouteCenters.place(s, level, cp);
         PortDecorator.place(s, level, cp);
         SetPieces.decorate(s, level, cp);   // cable car, solar walkway (the Glitter Lighthouse is built with Olivine's pier)
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
         boolean any = false;
         for (Places p : s.places) for (Places.Road r : p.roads) if (r.near(x0, z0, x0 + 15, z0 + 15, r.halfWidth() + 24)) { any = true; break; }
-        if (!any) return;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        joinStreets(s, level, m, x0, z0);   // (a connector can lie far from its route's own line)
+        if (!any) return;
 
         // 1. Clear the road (this chunk plus an 8-block ring).
         for (int x = x0 - 8; x < x0 + 24; x++) for (int z = z0 - 8; z < z0 + 24; z++) {
@@ -81,6 +83,17 @@ public final class RoadDecorator {
             if (slab == null) continue;
             m.set(x, top + 1, z);
             if (!level.getBlockState(m).isAir()) continue;
+            // R-01: no half step where the road also falls a block on the other side onto a block that gets none (dirt
+            // path, gravel): the slab turned two 1-block steps into a half step and a 1.5-block step (Route 22-23).
+            boolean lowerBare = false;
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                int nx = x + d.getStepX(), nz = z + d.getStepZ();
+                Places.Column nc = s.column(nx, nz);
+                if (!roadHere(nc, 0.5)) continue;
+                int ng = ground(level, m, nx, nz, nc.flatH());
+                if (ng == top - 1) { m.set(nx, ng, nz); if (Palettes.slabFor(level.getBlockState(m)) == null) { lowerBare = true; break; } }
+            }
+            if (lowerBare) continue;
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 int nx = x + d.getStepX(), nz = z + d.getStepZ();
                 Places.Column nc = s.column(nx, nz);
@@ -140,6 +153,31 @@ public final class RoadDecorator {
     }
 
     // ------------------------------------------------------------------------------------ pieces
+
+    /**
+     * R-03: in a town, the route's last stretch (and its connector to the streets) is painted before the village's
+     * pieces are placed, and a street piece's grass verge went back over it: the road stopped 3-6 blocks short of the
+     * paving (Viridian). Its core is re-laid as path where it is grass or dirt again (this chunk only).
+     */
+    private static void joinStreets(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, int x0, int z0) {
+        boolean town = false;
+        for (int[] q : new int[][]{{0, 0}, {15, 0}, {0, 15}, {15, 15}, {8, 8}}) if (s.column(x0 + q[0], z0 + q[1]).town() != null) { town = true; break; }
+        if (!town) return;
+        for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
+            Places.Column c = s.column(x, z);
+            if (c.road() == null || c.town() == null || c.roadEdge() > 0 || c.onBridge() || c.tunnel() != null) continue;
+            int top = ground(level, m, x, z, c.flatH());
+            if (top == NONE || Math.abs(top - Places.surfaceY(c.flatH())) > 2) continue;
+            m.set(x, top, z);
+            BlockState st = level.getBlockState(m);
+            if (!st.is(Blocks.GRASS_BLOCK) && !st.is(Blocks.DIRT) && !st.is(Blocks.PODZOL)) continue;
+            m.set(x, top + 1, z);
+            if (!level.getBlockState(m).isAir() && !isClutter(level.getBlockState(m))) continue;
+            if (isClutter(level.getBlockState(m))) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+            m.set(x, top, z);
+            level.setBlock(m, Blocks.DIRT_PATH.defaultBlockState(), 2);
+        }
+    }
 
     private static boolean roadHere(Places.Column c, double maxEdge) {
         if (c.road() == null || c.roadEdge() > maxEdge) return false;

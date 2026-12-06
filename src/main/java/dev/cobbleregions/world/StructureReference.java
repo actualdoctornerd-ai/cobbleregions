@@ -67,6 +67,12 @@ public final class StructureReference {
         return floor(List.of(piece), templates);
     }
 
+    /** A template's entrance floor (template y of the solid block under the entrance), or null when nothing identifies it. */
+    public static Floor templateFloor(ResourceLocation id, StructureTemplateManager templates) {
+        Signal signal = CACHE.computeIfAbsent(id, key -> signal(key, templates));
+        return signal == NONE ? null : new Floor(signal.offset(), signal.source() + " in " + id);
+    }
+
     /**
      * The broad water/ice surface built into a structure, in world coordinates. Legendary Monuments' Sinnoh lakes
      * start at an absolute Y and carry their own lake surface several blocks above the template bottom; aligning the
@@ -90,6 +96,22 @@ public final class StructureReference {
             }
         }
         return best != null ? best : new Floor(all == null ? 0 : all.minY(), "box bottom (no water surface found)");
+    }
+
+    /**
+     * The box of the pieces that carry a broad water/ice surface (a lake guardian's pond, without its entrance
+     * building or other side pieces), or null when none does. Its middle is the middle of the structure's own lake.
+     */
+    public static BoundingBox waterBox(List<? extends StructurePiece> pieces, StructureTemplateManager templates) {
+        if (templates == null) return null;
+        List<BoundingBox> boxes = new ArrayList<>();
+        for (StructurePiece piece : pieces) {
+            if (!(piece instanceof PoolElementStructurePiece pe)) continue;
+            ResourceLocation id = templateId(pe);
+            if (id == null) continue;
+            if (WATER_CACHE.computeIfAbsent(id, key -> waterSignal(key, templates)) != NO_SURFACE) boxes.add(piece.getBoundingBox());
+        }
+        return BoundingBox.encapsulatingBoxes(boxes).orElse(null);
     }
 
     /** Extracts the installed template id from a single pool element's stable readable form. */
@@ -137,6 +159,41 @@ public final class StructureReference {
         // Doors and horizontal jigsaws occupy the first free block where a player's feet stand; the floor is below them.
         if (connectorY != null) return new Signal(connectorY - 1, "street-facing jigsaw", 1);
         return NONE;
+    }
+
+    private static final Map<String, Boolean> FROZEN_CACHE = new ConcurrentHashMap<>();
+
+    /**
+     * Whether a jigsaw structure's own lake surface is ice rather than water (Legendary Monuments' Lake Acuity), from
+     * its start pool's templates: on their broad water/ice layer, ice outnumbers water. False when it can't be read.
+     */
+    public static boolean frozenSurface(String structureId, net.minecraft.core.RegistryAccess access, StructureTemplateManager templates) {
+        return FROZEN_CACHE.computeIfAbsent(structureId, id -> {
+            try {
+                var reg = access.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+                var st = reg.get(ResourceLocation.tryParse(id));
+                if (!(st instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure js)) return false;
+                var pool = ((dev.cobbleregions.mixin.JigsawStructureAccessor) (Object) js).cobbleregions$startPool().value();
+                long ice = 0, water = 0;
+                for (var el : pool.getShuffledTemplates(net.minecraft.util.RandomSource.create(0))) {
+                    if (!(el instanceof net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement sp)) continue;
+                    ResourceLocation tid = ((dev.cobbleregions.mixin.SinglePoolElementAccessor) (Object) sp).cobbleregions$template().left().orElse(null);
+                    if (tid == null) continue;
+                    StructureTemplate t = templates.get(tid).orElse(null);
+                    SurfaceSignal sig = WATER_CACHE.computeIfAbsent(tid, key -> waterSignal(key, templates));
+                    if (t == null || sig == NO_SURFACE) continue;
+                    StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(Rotation.NONE);
+                    for (Block b : List.of(Blocks.ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.FROSTED_ICE))
+                        for (var info : t.filterBlocks(BlockPos.ZERO, settings, b)) if (info.pos().getY() == sig.offset()) ice++;
+                    for (var info : t.filterBlocks(BlockPos.ZERO, settings, Blocks.WATER)) if (info.pos().getY() == sig.offset()) water++;
+                }
+                dev.cobbleregions.CobbleRegions.LOG.info("[Cobble Regions] {}: lake surface {} (ice {}, water {})", id, ice > water ? "frozen" : "open", ice, water);
+                return ice > water;
+            } catch (Exception e) {
+                dev.cobbleregions.CobbleRegions.LOG.warn("[Cobble Regions] {}: couldn't read its lake surface ({})", id, e.toString());
+                return false;
+            }
+        });
     }
 
     private static SurfaceSignal waterSignal(ResourceLocation id, StructureTemplateManager templates) {

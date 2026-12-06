@@ -151,6 +151,10 @@ public final class RouteCenters {
             if (d instanceof net.minecraft.world.level.block.DoorBlock)
                 for (var info : t.filterBlocks(BlockPos.ZERO, new StructurePlaceSettings(), d)) doorY = Math.min(doorY, info.pos().getY());
         int baseY = doorY != Integer.MAX_VALUE ? top + 2 - doorY : top + 1 - jy; // floor block at top + 1, the door standing on it
+        // The entrance floor, not the lowest door: a Center with a basement (COBBLEVERSE's, doors on both levels) stood by
+        // its cellar door and so its real floor 4 blocks high (H-01).
+        dev.cobbleregions.world.StructureReference.Floor entrance = dev.cobbleregions.world.StructureReference.templateFloor(id, mgr);
+        if (entrance != null) { baseY = top + 1 - entrance.y(); doorY = entrance.y() + 1; }
         BlockPos origin = new BlockPos(cx - (b0.minX() + b0.maxX()) / 2, baseY, cz - (b0.minZ() + b0.maxZ()) / 2);
         BoundingBox box = t.getBoundingBox(st, origin);
 

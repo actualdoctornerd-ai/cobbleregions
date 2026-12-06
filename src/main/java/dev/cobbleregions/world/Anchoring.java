@@ -35,10 +35,23 @@ public final class Anchoring {
         BoundingBox bb = BoundingBox.encapsulatingBoxes(ps.stream().map(StructurePiece::getBoundingBox).toList()).orElseThrow();
         int dx = 0, dz = 0;
         if (pl.centre()) {
-            dx = pl.x() - (bb.minX() + bb.maxX()) / 2;
-            dz = pl.z() - (bb.minZ() + bb.maxZ()) / 2;
-            dx = Math.max(-96, Math.min(96, dx)); // stay within the chunks that look for this start's pieces
-            dz = Math.max(-96, Math.min(96, dz));
+            // A lake guardian centres its own pond (not its entrance building) on the planned lake's centre.
+            BoundingBox mid = "lake".equals(pl.anchor()) ? StructureReference.waterBox(ps, templates) : null;
+            if (mid == null) mid = bb;
+            dx = pl.x() - (mid.minX() + mid.maxX()) / 2;
+            dz = pl.z() - (mid.minZ() + mid.maxZ()) / 2;
+            if ("lake".equals(pl.anchor())) {
+                // Every piece must stay within the 8 chunks around the start chunk that look for this start's pieces.
+                int reach = 8 * 16, x0 = chunk.getPos().getMinBlockX() - reach, x1 = chunk.getPos().getMaxBlockX() + reach;
+                int z0 = chunk.getPos().getMinBlockZ() - reach, z1 = chunk.getPos().getMaxBlockZ() + reach;
+                dx = Math.max(x0 - bb.minX(), Math.min(x1 - bb.maxX(), dx));
+                dz = Math.max(z0 - bb.minZ(), Math.min(z1 - bb.maxZ(), dz));
+            } else {
+                dx = Math.max(-96, Math.min(96, dx)); // stay within the chunks that look for this start's pieces
+                dz = Math.max(-96, Math.min(96, dz));
+            }
+            if ("lake".equals(pl.anchor()))
+                CobbleRegions.LOG.info("[Cobble Regions] {}: pond centre moved by {}, {} onto the lake centre {}, {}", label, dx, dz, pl.x(), pl.z());
         }
         int dy = 0;
         if ("level".equals(pl.anchor())) {

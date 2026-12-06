@@ -169,6 +169,9 @@ public final class Grounding {
                 if (!hollow(level.getBlockState(m))) break;
                 h++;
             }
+            // Measured from an entrance floor above the box bottom, a hollow that ends on a block inside the box is the
+            // building's own basement (its rooms under the ground floor), not air under the building (H-01).
+            if (baseLo > box.minY() && c[2] - 1 - h >= box.minY()) h = 0;
             if (h >= 2) floatCols++;
             maxHollow = Math.max(maxHollow, h);
         }
@@ -191,6 +194,8 @@ public final class Grounding {
             m.set(x, y, z);
             BlockState st = level.getBlockState(m);
             if (!(st.getBlock() instanceof DoorBlock) || st.getValue(DoorBlock.HALF) != DoubleBlockHalf.LOWER) continue;
+            // an inside door (to a basement stair, between rooms) has no ground outside it: only doors near the walls count
+            if (Math.min(Math.min(x - box.minX(), box.maxX() - x), Math.min(z - box.minZ(), box.maxZ() - z)) > 4) continue;
             Direction f = st.getValue(DoorBlock.FACING);
             int best = 0, open = 0;
             for (Direction d : new Direction[]{f, f.getOpposite()}) { // the outside is whichever open side differs most from the floor

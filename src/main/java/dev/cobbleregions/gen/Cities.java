@@ -833,12 +833,18 @@ public final class Cities {
         BlockState air = Blocks.AIR.defaultBlockState(), dirt = Blocks.DIRT.defaultBlockState(), stone = Blocks.STONE.defaultBlockState();
         // 1. Level ground: clear everything above the base layer, fill any hollow below it (not on tiles left out of the outline).
         boolean[][] drop0 = droppedTiles(p);
+        boolean[][] harbour = harbour(level.getServer(), p.meta);
+        boolean coastal = base <= sea + 5;
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
             if (inBoxes(keep, x, z)) continue;
             int[] lt = p.local(x, z);
             if (lt != null && lt[0] >= 0 && lt[1] >= 0 && lt[0] / 16 < drop0.length && lt[1] / 16 < drop0[0].length && drop0[lt[0] / 16][lt[1] / 16]) continue;
+            boolean port = coastal && lt != null && lt[0] >= 0 && lt[1] >= 0 && lt[0] < p.meta.sx && lt[1] < p.meta.sz && harbour[lt[0]][lt[1]];
             int top = Math.max(level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z), S + 8);
             for (int y = S; y <= top; y++) { m.set(x, y, z); if (!level.getBlockState(m).isAir()) level.setBlock(m, air, 2); }
+            // The harbour's water is the sea's: nothing is filled under it (a stone-brick block 24 deep stood under every
+            // port, square to the build, ending in a cliff where the deep ocean began). Its floor is set in 2b.
+            if (port) continue;
             for (int y = base - 1; y >= base - 24 && y > level.getMinBuildHeight(); y--) {
                 m.set(x, y, z);
                 BlockState st = level.getBlockState(m);
@@ -871,8 +877,6 @@ public final class Cities {
         //     level over a continuous seabed, with the stone-brick quays standing above it; other water (pools, canals)
         //     stays at the build's level.
         BlockState water = Blocks.WATER.defaultBlockState();
-        boolean[][] harbour = harbour(level.getServer(), p.meta);
-        boolean coastal = base <= sea + 5;
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
             m.set(x, base, z);
             if (!level.getBlockState(m).is(Blocks.WATER)) continue;
@@ -881,6 +885,14 @@ public final class Cities {
             int top = sea0 ? Math.min(base, sea - 1) : base;
             for (int y = base; y > top; y--) { m.set(x, y, z); level.setBlock(m, air, 2); }
             int bed = sea0 ? Math.min(top - 5, sea - 6) : top - 5;
+            if (sea0) {   // deeper natural seabed under the harbour: the water goes down to it, nothing is laid on it
+                int y = bed;
+                while (y > level.getMinBuildHeight() + 1) { m.set(x, y, z); if (level.getBlockState(m).blocksMotion()) break; y--; }
+                if (y < bed) {
+                    for (int k = top; k > y; k--) { m.set(x, k, z); if (!level.getBlockState(m).is(Blocks.WATER)) level.setBlock(m, water, 2); }
+                    continue;
+                }
+            }
             for (int y = top; y > bed; y--) { m.set(x, y, z); level.setBlock(m, water, 2); }
             m.set(x, bed, z);
             level.setBlock(m, ((x * 31 + z * 17) & 3) == 0 ? Blocks.GRAVEL.defaultBlockState() : Blocks.SAND.defaultBlockState(), 2);

@@ -438,11 +438,13 @@ public final class SuburbBand {
             if (k < 1 || k > LANE + 1) continue;
             Places.Column c = s.column(x, z);
             if (c.hasWater() || c.town() != null && c.town() != p.town) continue;
-            // never out over the sea: the lane stops at the waterline (it used to run on fill across Goldenrod's harbour mouth)
-            m.set(x, level.getSeaLevel() - 1, z);
-            if (level.getBlockState(m).is(Blocks.WATER)) continue;
             int g = RoadDecorator.ground(level, m, x, z, base);
             if (g == RoadDecorator.NONE || Math.abs(g - base) > 6) continue;
+            // never out over the sea: the lane stops at the waterline (it used to run on fill across Goldenrod's harbour mouth).
+            // Water at the top, not at sea level anywhere in the column: a city raised over low ground can have a pool at sea
+            // level far under its own ground, and Saffron's whole north and east lane was left out over it (W-02).
+            m.set(x, g, z);
+            if (!level.getBlockState(m).getFluidState().isEmpty()) continue;
             for (int y = base + 1; y <= Math.max(g, base) + 8; y++) { m.set(x, y, z); if (!level.getBlockState(m).isAir()) level.setBlock(m, air, 2); }
             for (int y = base - 1; y >= base - 8; y--) {
                 m.set(x, y, z);

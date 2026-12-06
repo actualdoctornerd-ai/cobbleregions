@@ -61,6 +61,51 @@ def clear_col(c, x, z, y1=1, y2=7):
 
 
 TRUNKS = []          # (x, z) of every tree trunk placed, for the understory and ground passes
+BRIDGE_ENDS = []     # the two lawn cells just past each end of a pond bridge, until a trail is joined to them
+SOFT = set(FLOWERS) | {'short_grass', 'tall_grass', 'fern', 'large_fern', 'sugar_cane', 'big_dripleaf', 'azalea',
+                       'flowering_azalea', 'rose_bush', 'peony', 'lilac', 'sunflower'}
+BANK_ROCKS = (M + 'mossy_cobblestone', M + 'cobblestone', M + 'andesite')   # _pond_planting's bank stones
+
+
+def _link_bridges(c, cells, taken):
+    """Joins both ends of every pond bridge in `cells` to the nearest trail (a dirt path, the shortest way round over
+    lawn and planting, never through water, trees or rocks), so a park bridge is part of the path network (B-03)."""
+    def soft(x, y, z):
+        n = c.get(x, y, z)
+        return n is None or n[len(M):] in SOFT
+    trail = lambda x, z: c.get(x, 0, z) == M + 'dirt_path'
+    todo = list(BRIDGE_ENDS)
+    BRIDGE_ENDS.clear()                                                  # the bridges just built, by this region's feature
+    for ends in todo:
+        ends = [p for p in ends if p in cells]
+        if not ends:
+            continue
+        prev = {p: None for p in ends}
+        queue, hit = list(ends), None
+        for p in queue:
+            if trail(*p):
+                hit = p; break
+            if len(prev) > 4000:
+                break
+            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                q = (p[0] + a, p[1] + b)
+                if q in prev or q not in cells or c.get(q[0], 0, q[1]) not in (M + 'grass_block', M + 'mud', M + 'dirt_path', M + 'coarse_dirt') \
+                        or not soft(q[0], 1, q[1]) or not soft(q[0], 2, q[1]):
+                    continue
+                prev[q] = p
+                queue.append(q)
+        while hit is not None:
+            if not trail(*hit):
+                for y in (1, 2):
+                    c.b.pop((hit[0], y, hit[1]), None)
+                c.set(hit[0], 0, hit[1], 'dirt_path')
+            taken.add(hit)
+            hit = prev[hit]
+        for p in ends:                                                   # both deck rows meet the path
+            if c.get(p[0], 0, p[1]) in (M + 'grass_block', M + 'mud') and (soft(p[0], 1, p[1]) or c.get(p[0], 1, p[1]) in BANK_ROCKS):
+                c.b.pop((p[0], 1, p[1]), None); c.b.pop((p[0], 2, p[1]), None)
+                c.set(p[0], 0, p[1], 'dirt_path')
+                taken.add(p)
 
 
 def tree(c, x, z, rng, kind=None, y0=1):
@@ -355,14 +400,20 @@ def f_pond(c, x0, z0, w, d, rng, roles):
             put(c, x, 1, z, 'sugar_cane')
             if rng.random() < 0.5:
                 put(c, x, 2, z, 'sugar_cane')
-    zb = int(cz)                                                         # little bridge across the middle
-    for x in range(x0, x0 + w):
-        if (x, zb) in water or (x, zb + 1) in water:
+    # little bridge across the middle: a plain 2-wide plank deck, no rails or gates (B-03: a row of fences over the
+    # water read as loose fence gates), reaching one block onto the bank at both ends; the park's trail is joined to
+    # both ends afterwards (_link_bridges)
+    zb = int(cz)
+    wet = [x for x in range(x0, x0 + w) if (x, zb) in water or (x, zb + 1) in water]
+    if wet:
+        xa, xb = max(x0, wet[0] - 1), min(x0 + w - 1, wet[-1] + 1)
+        for x in range(xa, xb + 1):
             for z in (zb, zb + 1):
+                for y in (1, 2, 3):
+                    c.b.pop((x, y, z), None)
                 put(c, x, 1, z, 'spruce_slab', {'type': 'bottom', 'waterlogged': 'false'})
-                c.b.pop((x, 2, z), None)
-            put(c, x, 2, zb - 1, 'spruce_fence') if (x, zb - 1) in water else None
-            put(c, x, 2, zb + 2, 'spruce_fence') if (x, zb + 2) in water else None
+        BRIDGE_ENDS.append(((xa - 1, zb), (xa - 1, zb + 1)))
+        BRIDGE_ENDS.append(((xb + 1, zb), (xb + 1, zb + 1)))
     return w, d
 
 
@@ -664,6 +715,7 @@ def dress_region(c, cells, ctx, paved=False):
     else:
         _lawn_dressing(c, cells, rng, taken, spots)
     _double_flowers(c)
+    _link_bridges(c, cells, taken)          # last, so the park's other dressing (and the city's rng) is unchanged
     if placed:
         ctx['placed'].append((centre[0], centre[1], placed[0]))
     return placed
@@ -1259,4 +1311,5 @@ def dress_plot(c, x0, z0, w, d, ctx, gate=None, keep=()):
     _understory(c, cells, taken, trunks, rng)
     _ground_texture(c, cells, rng, trunks)
     _double_flowers(c)
+    _link_bridges(c, cells - keep, taken)   # last, so the plot's other dressing (and the city's rng) is unchanged
     return pick

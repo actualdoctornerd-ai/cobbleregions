@@ -167,7 +167,8 @@ public final class StructureCheck {
         if (!registered) { registered = true; registerTick(); }
         RoadJob j = new RoadJob(server, done);
         var p = s.places.get(0);
-        j.walk.addAll(p.roads);
+        if (spots) j.walk.addAll(p.roads);
+        else for (var pl : s.places) j.walk.addAll(pl.roads);   // the gap walk covers every landmass (water on roads, W-01)
         if (spots) addSpots(s, p, j);
         else for (int i = 0; i < p.roads.size(); i += 5) { // a few wide views of how routes curve
             var r = p.roads.get(i);
@@ -203,7 +204,7 @@ public final class StructureCheck {
         RouteGaps g = j.gaps.get(j.gaps.size() - 1);
         ServerLevel level = j.server.overworld();
         CobbleRegionsState s = CobbleRegionsState.get();
-        var pl = s.places.get(0);
+        var pl = s.places.stream().filter(q -> q.roads.contains(r)).findFirst().orElse(s.places.get(0));
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         double L = r.length(), end = Math.min(L, j.ws + 64);
         for (double d = j.ws; d <= end; d += 1) {
@@ -263,7 +264,7 @@ public final class StructureCheck {
 
     private static void gapReport(RoadJob j) {
         StringBuilder b = j.report;
-        b.append("\n## Gap walk\n\nEvery route of the first landmass, every block along its centre line (outside towns and tunnels). ")
+        b.append("\n## Gap walk\n\nEvery route of every landmass (the full road check: only the first), every block along its centre line (outside towns and tunnels). ")
                 .append("Gap = no ground, open water, more than 2 open blocks under a non-bridge surface, or the surface more than 3 below the road grade. ")
                 .append("Step = neighbouring centre columns more than 1 block apart. High = surface more than 3 above grade (not a gap).\n\n")
                 .append("| Route | columns | gap columns | gap runs | missing | water | hollow | sunk | steps | high | bridge columns |\n|---|---|---|---|---|---|---|---|---|---|---|\n");
@@ -511,6 +512,38 @@ public final class StructureCheck {
                 if (step >= 4) steep++;
             }
             r.append("- blend ring: ").append(n).append(" columns, ").append(steep).append(" with a step of 4+ blocks, steepest step ").append(worst).append('\n');
+            // Streets (R-04): the village's terrain-matching pieces on the town's levelled ground lie at the street surface.
+            // A street column 1-2 above all four street neighbours (a spike) or below them (a pit) is the defect.
+            java.util.Map<Long, Integer> top = new java.util.HashMap<>();
+            for (Object[] o : boxes) {
+                if (!(o.length > 2 && o[2] instanceof StructureStart st)) continue;
+                for (var p : st.getPieces()) {
+                    if (!(p instanceof PoolElementStructurePiece pe) || pe.getElement().getProjection()
+                            != net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING) continue;
+                    BoundingBox b = p.getBoundingBox();
+                    for (int x = b.minX(); x <= b.maxX(); x++) for (int z = b.minZ(); z <= b.maxZ(); z++) {
+                        if (pl.townWeight(t, x, z) < 0.999) continue;
+                        top.put(((long) x << 32) ^ (z & 0xFFFFFFFFL), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1);
+                    }
+                }
+            }
+            int off = 0, spikes = 0, pits = 0;
+            for (var e : top.entrySet()) {
+                int x = (int) (e.getKey() >> 32), z = (int) (long) e.getKey(), y = e.getValue();
+                if (Math.abs(y - (S - 1)) == 1 || Math.abs(y - (S - 1)) == 2) off++;
+                int hi = Integer.MIN_VALUE, lo = Integer.MAX_VALUE;
+                boolean all = true;
+                for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    Integer v = top.get(((long) (x + d[0]) << 32) ^ ((z + d[1]) & 0xFFFFFFFFL));
+                    if (v == null) { all = false; break; }
+                    hi = Math.max(hi, v); lo = Math.min(lo, v);
+                }
+                if (!all) continue;
+                if (y > hi && y - hi <= 2) spikes++;
+                if (y < lo && lo - y <= 2) pits++;
+            }
+            r.append("- streets on the levelled ground: ").append(top.size()).append(" columns, ").append(off)
+                    .append(" 1-2 blocks off the street surface, ").append(spikes).append(" spikes, ").append(pits).append(" pits\n");
         }
         // Landmark on a levelled pad: the pad's height, the structure's floor, and floor columns with nothing under them.
         for (var q : reqs) {

@@ -145,3 +145,4 @@ The maintainer plays through each region along the games' route order (gyms, Lea
 ## Deferred (not part of completion unless the maintainer asks)
 - Unova points of interest, gyms and League.
 - Ridged realistic mountains (unless picked up in 1.2).
+- Hand-made towns and cities.

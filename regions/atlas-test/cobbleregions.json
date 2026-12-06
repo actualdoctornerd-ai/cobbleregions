@@ -185,7 +185,7 @@
    "features": "hoenn.features.txt",
    "places": "hoenn.places.json",
    "originX": -3280,
-   "originZ": 2400,
+   "originZ": 2560,
    "cellSize": 80,
    "spawn": false
   },
@@ -195,8 +195,8 @@
    "elevation": "sinnoh.elevation.txt",
    "features": "sinnoh.features.txt",
    "places": "sinnoh.places.json",
-   "originX": -5920,
-   "originZ": 6160,
+   "originX": -6080,
+   "originZ": 6400,
    "cellSize": 80,
    "spawn": false
   },
@@ -234,42 +234,40 @@
   "Ŵ": "terralith:yosemite_cliffs",
   "ĭ": "terralith:cold_shrubland",
   "H": "terralith:forested_highlands",
+  "P": "minecraft:plains",
   "Ő": "terralith:alpine_grove",
   "Ř": "terralith:bryce_canyon",
   "Ŧ": "terralith:white_cliffs",
   "M": "terralith:rocky_mountains",
+  "ġ": "minecraft:sunflower_plains",
   "ē": "minecraft:meadow",
+  "ź": "terralith:shrubland",
   "Ī": "terralith:sakura_valley",
   "ğ": "minecraft:stony_peaks",
-  "Ŕ": "terralith:steppe",
   "I": "minecraft:birch_forest",
   "A": "terralith:alpine_highlands",
+  "Ŕ": "terralith:steppe",
   "L": "terralith:lavender_forest",
-  "ź": "terralith:shrubland",
-  "Ę": "minecraft:pale_garden",
   "ĩ": "terralith:valley_clearing",
   "ĝ": "minecraft:snowy_taiga",
   "Ĝ": "minecraft:snowy_slopes",
-  "ė": "minecraft:old_growth_spruce_taiga",
-  "D": "minecraft:dark_forest",
-  "U": "minecraft:flower_forest",
-  "ģ": "minecraft:windswept_forest",
   "Ŏ": "terralith:blooming_valley",
+  "ģ": "minecraft:windswept_forest",
+  "U": "minecraft:flower_forest",
+  "ė": "minecraft:old_growth_spruce_taiga",
   "č": "minecraft:grove",
   "Ţ": "terralith:blooming_plateau",
   "ď": "minecraft:jagged_peaks",
-  "ġ": "minecraft:sunflower_plains",
-  "ī": "terralith:lush_valley",
-  "ů": "terralith:lavender_valley",
-  "Ă": "minecraft:cherry_grove",
-  "P": "minecraft:plains",
   "ņ": "terralith:brushland",
+  "ī": "terralith:lush_valley",
   "ę": "minecraft:savanna",
   "X": "minecraft:desert",
   "Ŗ": "terralith:birch_taiga",
   "Q": "terralith:orchid_swamp",
+  "Ă": "minecraft:cherry_grove",
   "ĥ": "minecraft:windswept_hills",
-  "S": "minecraft:swamp",
+  "ů": "terralith:lavender_valley",
+  "D": "minecraft:dark_forest",
   "Ĕ": "minecraft:mushroom_fields",
   "V": "terralith:volcanic_peaks",
   "Ď": "minecraft:ice_spikes",
@@ -277,6 +275,7 @@
    "biome": "terralith:blooming_valley"
   },
   "Ū": "terralith:ashen_savanna",
+  "ũ": "terralith:rocky_jungle",
   "ň": "terralith:hot_shrubland",
   "Ħ": "minecraft:windswept_savanna",
   "š": "terralith:desert_canyon",
@@ -284,12 +283,10 @@
   "Y": "terralith:volcanic_crater",
   "ű": "terralith:lush_desert",
   "Ğ": "minecraft:sparse_jungle",
-  "Ĵ": "terralith:amethyst_rainforest",
+  "ā": "minecraft:bamboo_jungle",
   "Đ": "minecraft:jungle",
-  "į": "terralith:savanna_slopes",
-  "Ě": "minecraft:savanna_plateau",
   "ŧ": "terralith:cloud_forest",
-  "ń": "terralith:mirage_isles",
+  "Ě": "minecraft:savanna_plateau",
   "t:swamp": {
    "biome": "minecraft:swamp"
   },
@@ -306,13 +303,17 @@
   "ĵ": "terralith:siberian_grove",
   "ş": "terralith:red_oasis",
   "ŉ": "terralith:snowy_cherry_grove",
+  "ū": "terralith:siberian_taiga",
   "E": "minecraft:frozen_peaks",
   "Ĭ": "terralith:wintry_forest",
-  "ū": "terralith:siberian_taiga",
   "ŋ": "terralith:snowy_badlands",
+  "J": "minecraft:jungle",
   "Ĥ": "minecraft:windswept_gravelly_hills",
+  "Ę": "minecraft:pale_garden",
   "Ŋ": "terralith:temperate_highlands",
   "Ł": "terralith:shield",
+  "S": "minecraft:swamp",
+  "B": "minecraft:beach",
   "Ÿ": "terralith:ancient_sands",
   "ħ": "minecraft:wooded_badlands",
   "Ť": "terralith:amethyst_canyon",
@@ -357,7 +358,7 @@
  ],
  "spawn": {
   "x": -400,
-  "z": 400
+  "z": 240
  },
  "vanillaBeyond": {
   "radius": 15000,
@@ -387,7 +388,7 @@
    "label": "Fiery Path",
    "biome": "minecraft:sulfur_caves",
    "x": -2235,
-   "z": 3265,
+   "z": 3425,
    "radius": 598,
    "minY": -64,
    "maxY": 30
@@ -396,7 +397,7 @@
    "label": "Route 119 lush caves",
    "biome": "minecraft:lush_caves",
    "x": -1604,
-   "z": 3404,
+   "z": 3564,
    "radius": 108,
    "minY": -64,
    "maxY": 30
@@ -404,8 +405,8 @@
   {
    "label": "Turnback Cave",
    "biome": "minecraft:deep_dark",
-   "x": -3760,
-   "z": 8080,
+   "x": -3920,
+   "z": 8320,
    "radius": 521,
    "minY": -64,
    "maxY": 0
@@ -459,8 +460,8 @@
  },
  "strongholds": [
   {
-   "x": -760,
-   "z": -280
+   "x": -2360,
+   "z": -600
   }
  ],
  "biomeFallbacks": {
@@ -478,9 +479,6 @@
   ],
   "terralith:amethyst_canyon": [
    "minecraft:stony_peaks"
-  ],
-  "terralith:amethyst_rainforest": [
-   "minecraft:jungle"
   ],
   "terralith:ancient_sands": [
    "minecraft:desert"
@@ -542,9 +540,6 @@
   "terralith:lush_valley": [
    "minecraft:meadow"
   ],
-  "terralith:mirage_isles": [
-   "minecraft:plains"
-  ],
   "terralith:moonlight_valley": [
    "minecraft:meadow"
   ],
@@ -554,6 +549,9 @@
   "terralith:red_oasis": [
    "minecraft:badlands"
   ],
+  "terralith:rocky_jungle": [
+   "minecraft:jungle"
+  ],
   "terralith:rocky_mountains": [
    "minecraft:stony_peaks"
   ],
@@ -562,9 +560,6 @@
   ],
   "terralith:sandstone_valley": [
    "minecraft:desert"
-  ],
-  "terralith:savanna_slopes": [
-   "minecraft:savanna_plateau"
   ],
   "terralith:shield": [
    "minecraft:taiga"

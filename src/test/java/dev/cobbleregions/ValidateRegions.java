@@ -19,11 +19,14 @@ public final class ValidateRegions {
         Path dir = Path.of(args[0]);
         CobbleRegionsConfig cfg = CobbleRegionsConfig.parse(json(dir.resolve("cobbleregions.json")));
         int towns = 0, roads = 0, caves = 0, caverns = 0, rivers = 0, lakes = 0, marks = 0, dayCareLandmarks = 0;
+        List<Landmass> all = new java.util.ArrayList<>();
         for (CobbleRegionsConfig.LandmassDef def : cfg.landmasses) {
             List<String> matrix = Files.readAllLines(dir.resolve(def.matrix()), StandardCharsets.UTF_8);
             List<String> elevation = def.elevation() == null ? null : Files.readAllLines(dir.resolve(def.elevation()), StandardCharsets.UTF_8);
             Landmass lm = Landmass.parse(def, matrix, cfg, elevation);
             Places p = new Places(lm, Files.readAllLines(dir.resolve(def.features()), StandardCharsets.UTF_8), json(dir.resolve(def.places())), def.features(), def.places());
+            lm.places = p;
+            all.add(lm);
             if (!p.riverValleysIndexed())
                 throw new IllegalArgumentException(def.name() + ": a river segment is missing from the vanilla-valley noise mask");
             for (Places.Landmark landmark : p.landmarks) if (landmark.structure().contains("cobbleregions:day_care")) {
@@ -44,6 +47,32 @@ public final class ValidateRegions {
                 }
                 System.out.printf("  summit %s at %.0f, %.0f on plateau (peaks %.2f)%n", landmark.name(), landmark.x(), landmark.z(), at[1]);
             }
+            // L-03: routes go round lakes; only a bridge route by design (atlas "bridge") may cross one. A road whose edge
+            // reaches a lake's water is one that would be bridged out into it.
+            // An end pinned in the water (a town edge on the lake's shore line) is reported, not failed: the route
+            // itself keeps to the shore up to it.
+            for (Places.Road r : p.roads) {
+                if (r.bridgeRoute) continue;
+                double[] e0 = r.at(0), e1 = r.at(r.length());
+                boolean wet0 = p.lakeInside(e0[0], e0[1]) > -r.halfWidth(), wet1 = p.lakeInside(e1[0], e1[1]) > -r.halfWidth();
+                for (double s = 0; s <= r.length(); s += 4) {
+                    double[] q = r.at(s);
+                    if (p.lakeInside(q[0], q[1]) <= -r.halfWidth()) continue;
+                    if (wet0 && s < 60 || wet1 && s > r.length() - 60) {
+                        System.out.printf("  warning: %s ends in a lake at %.0f, %.0f%n", r.name, q[0], q[1]);
+                        break;
+                    }
+                    throw new IllegalArgumentException(String.format("%s: route %s runs into a lake at %.0f, %.0f (not a bridge route)", def.name(), r.name, q[0], q[1]));
+                }
+            }
+            // T-12: a town footprint over a lake's water (Snowpoint over Lake Acuity) is reported, so it can't slip through.
+            for (Places.Town t : p.towns) {
+                if (t.onWater) continue;
+                int wet = 0;
+                for (int[] rc : t.cells) for (double fx = 0.25; fx < 1; fx += 0.5) for (double fz = 0.25; fz < 1; fz += 0.5)
+                    if (p.lakeInside(p.lm.originX + (rc[1] + fx) * p.lm.cell, p.lm.originZ + (rc[0] + fz) * p.lm.cell) > 0) wet++;
+                if (wet > 0) System.out.printf("  warning: town %s has lake water under %d of its %d quarter-tiles%n", t.name, wet, 4 * t.cells.size());
+            }
             System.out.printf("%s: %d x %d tiles, %d towns, %d roads, %d cave routes, %d caverns, %d rivers, %d lakes, %d landmarks%n",
                     def.name(), lm.cols, lm.rows, p.towns.size(), p.roads.size(), p.tunnels.size(), p.caverns.size(), p.rivers.size(), p.lakes.size(), p.landmarks.size());
             for (var c : dev.cobbleregions.gen.Cities.planAll(p)) { // city builds: fit, turn, exits and their routes
@@ -57,6 +86,15 @@ public final class ValidateRegions {
             String maps = System.getProperty("cobbleregions.roadMaps", "");
             if (!maps.isBlank()) roadMap(p, Path.of(maps).resolve(def.name() + "-roads.png"));
             towns += p.towns.size(); roads += p.roads.size(); caves += p.tunnels.size(); caverns += p.caverns.size(); rivers += p.rivers.size(); lakes += p.lakes.size(); marks += p.landmarks.size();
+        }
+        // S-01/S-02: every Surf route end comes ashore by a town, road or pier, or meets another route at sea (two seeds:
+        // the coast's warp moves the landings).
+        for (long seed : new long[]{1, 2}) {
+            dev.cobbleregions.world.WorldMask mask = new dev.cobbleregions.world.WorldMask(cfg, all, seed);
+            System.out.println("Sea routes, seed " + seed + ":");
+            List<String> bad = new java.util.ArrayList<>();
+            for (Landmass lm : all) bad.addAll(dev.cobbleregions.gen.SeaRoutes.audit(mask, lm));
+            if (!bad.isEmpty()) throw new IllegalArgumentException("sea routes (seed " + seed + "):" + nl() + String.join(nl(), bad));
         }
         System.out.printf("OK: %d legend codes; totals %d towns, %d roads, %d cave routes, %d caverns, %d rivers, %d lakes, %d landmarks; %d Day Care landmarks entrance-anchored%n",
                 cfg.legend.size(), towns, roads, caves, caverns, rivers, lakes, marks, dayCareLandmarks);
@@ -263,6 +301,8 @@ public final class ValidateRegions {
         }
         return new double[]{best, bs};
     }
+
+    private static String nl() { return System.lineSeparator(); }
 
     private static String q(String s) { return "\"" + s.replace("\"", "'") + "\""; }
 

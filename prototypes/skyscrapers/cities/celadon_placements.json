@@ -1664,6 +1664,7 @@
   }
  ],
  "waterlogged_cleared": 0,
+ "water_sealed": 0,
  "fill": {
   "land": 86885,
   "built_or_designed_parks": 61979,
@@ -1671,6 +1672,6 @@
   "pct_buildings_parks": 71.3,
   "pct_designed_total": 100.0
  },
- "blocks": 455708,
+ "blocks": 455659,
  "entities": 10
 }

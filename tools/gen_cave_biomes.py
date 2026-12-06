@@ -2,7 +2,7 @@
 
 Writes, under src/main/resources:
   data/cobbleregions/worldgen/biome/cave/<slug>.json   a copy of its base vanilla biome (features, carvers, mobs, effects),
-                                                     so the cave keeps that biome's decoration
+                                                     so the cave keeps that biome's decoration (minus DROP)
   data/cobbleregions/spawn_pool_world/caves/<slug>.json the cave's spawn table, only in that biome
   data/cobbleregions/cave_biomes.json                place name (normalised) -> biome slug, read by gen/CaveBiomes
 
@@ -72,6 +72,9 @@ CAVES = [
                   ('northwest', 'stony_peaks'), ('northeast', 'dripstone_caves'), ('northern', 'frozen_peaks'))]
 
 BUCKETS = ('common', 'uncommon', 'rare', 'ultra-rare')
+# Base-biome features that would fill a cave route or chamber: large dripstone columns, dripstone clusters and stalactites
+# (Mt. Moon's route came out full of them), and lush caves' clay pools (water on the path).
+DROP = {'minecraft:large_dripstone', 'minecraft:dripstone_cluster', 'minecraft:pointed_dripstone', 'minecraft:lush_caves_clay'}
 
 
 def norm(name):
@@ -140,6 +143,7 @@ def main(vanilla, jar):
     mapping, missing = {}, []
     for slug, section, base, names in CAVES:
         b = json.load(open(os.path.join(vanilla, 'data', 'minecraft', 'worldgen', 'biome', base + '.json'), encoding='utf-8'))
+        b['features'] = [[f for f in step if f not in DROP] for step in b['features']]
         json.dump(b, open(os.path.join(bdir, slug + '.json'), 'w', encoding='utf-8'), indent=2)
         for n in names: mapping[norm(n)] = slug
         t = tabs.get(section)

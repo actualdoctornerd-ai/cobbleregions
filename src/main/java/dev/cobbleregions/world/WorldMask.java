@@ -183,16 +183,16 @@ public final class WorldMask {
     }
 
     /**
-     * Vanilla ridge/weirdness is zero in its river-valley band. Blend toward that band around atlas rivers so vanilla's
-     * terrain splines and biome climate make the broad valley; the atlas only says where the river should run.
+     * Vanilla ridge/weirdness is zero along its rivers. Around atlas rivers it is held to a narrow V (Places.riverRidges)
+     * so vanilla's terrain splines, biome climate and aquifer make the river; the atlas only says where it runs.
      */
     public double ridges(int x, int z, double natural) {
-        double w = 0;
+        double r = natural;
         for (Landmass lm : landmasses) {
             if (lm.places == null || !lm.places.covers(x, z)) continue;
-            w = Math.max(w, lm.places.riverValleyWeight(x, z));
+            double v = lm.places.riverRidges(x, z, natural);
+            if (Math.abs(v) < Math.abs(r)) r = v;
         }
-        double r = natural * (1 - w);
         return plateauRidges(x, z, r);
     }
 

@@ -10,6 +10,31 @@ Everything between the map's features (terrain detail, caves, ores, trees, beach
 
 > **Status: in development.** The generator works end to end, but the 2026-12-01 playtest found a list of problems (floating buildings, road gaps, cave entrances and more) that are being fixed. See the [roadmap](docs/ROADMAP.md) and the [task list](docs/TASKS.md).
 
+## How the regions are made
+
+Each region starts as four hand-researched maps, traced from the games' region maps and checked place by place:
+
+- **Biome:** what grows where: forests, snowfields, deserts, swamps, beaches and sea.
+- **Elevation:** how high the ground is: mountains such as Mt. Coronet, plateaus, valleys and sea depth.
+- **Routes, cities and points of interest:**
+  - every town and city;
+  - every route, and how you travel it: on foot, over a bridge, by Surf, through a tunnel or by boat;
+  - landmarks and legendary sites.
+- **Caves:** the underground map: each cave, how far it reaches, and which route or town it opens onto.
+
+<p align="center"><img src="docs/images/region-maps-sinnoh.jpg" width="720" alt="Sinnoh's four maps: biomes, elevation, routes with towns and landmarks, and the caves under the region"></p>
+
+The mod turns those maps into the world with one set of rules shared by every region:
+- Roads follow the ground and zig-zag up steep climbs.
+- Tunnels run under the mountains.
+- Cave passages climb to their entrances.
+- Rivers run downhill to the sea.
+- Minecraft's own generator fills in everything between.
+
+On top of that come a few hand-placed set pieces for the places that matter most: legendary sites, the Pokémon League, gyms and story buildings.
+
+Because the rules are shared, what you see on the four maps is what the world will be. Adding a region means drawing its four maps and placing its set pieces. The maps live in [`regions/source/region-plans.json`](regions/source/region-plans.json), and `python tools/render_region_maps.py regions/source/region-plans.json <folder>` draws them. The [region maps guide](docs/guides/region-maps.md) has the details.
+
 ## What you need
 
 Cobble Regions works in layers. Each layer adds to the one before; only the first is required.

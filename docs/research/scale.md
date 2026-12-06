@@ -49,7 +49,7 @@ were tuned in tiles scale by `tpu / REF_TPU`; everything else stays in blocks.
 | | lakes: the original area (matched one to one from the original scale) as round lakes 3 blocks under their rim; marsh pools (24-56 blocks) |
 | | elevation levels and heights (mountains keep their height, so slopes are steeper) |
 | | landmark tiles, cluster radii (blocks), search radii |
-| | `BIOME_FIXES`, `ELEVATION_FIXES`, `ATLAS_COAST_FIXES`, `ROUTE_FIXES` and `SMOOTHING['protect']`: they are in atlas units, so they land on the same places |
+| | `BIOME_FIXES`, `ELEVATION_FIXES`, `ATLAS_COAST_FIXES`, route `stretches` and `SMOOTHING['protect']`: they are in atlas units, so they land on the same places |
 
 No Java assumes a scale. Cobble Regions reads tile size and positions from `cobbleregions.json`, and its 400-block rule for route
 Pokémon Center pads is in blocks, so smaller scales give fewer pads.
@@ -63,8 +63,11 @@ Towns keep their size while the space between them shrinks.
   tile that is still clear.
 - **Rules:**
   - every two towns keep at least one tile of open ground between their footprints (room for gatehouses and outskirts);
-  - at the test scale, two towns a route links keep at least 2 tiles of road between their edges.
-- **Normal scale:** no nudges were needed.
+  - two towns a route links keep at least 2 tiles of road between their edges (at the normal and test scales);
+  - a footprint grown to fit a city build (T-12) moves at most 2 tiles to keep off a lake's water; other towns over a lake
+    stay put, with a warning.
+- **Normal scale:** before T-12 no nudges were needed. With the city-build footprints (2026-12-05) 9 towns move by one
+  tile: Celadon, Saffron, Oldale, Petalburg, Jubilife, Sandgem, Twinleaf, Hearthome and Solaceon.
 - **Test scale:** 31 towns moved by 1-4 tiles (80-320 blocks). Each nudge is listed in `regions/atlas-test/conversion-report.md`.
   - The largest are Veilstone (+4 columns, from Solaceon), Canalave (−3 columns, from Jubilife), and Vermilion, Cerulean,
     Saffron, Lavender, Jubilife and Solaceon (2 tiles each).
@@ -86,7 +89,8 @@ Measured as tiles of road between town edges:
   - Unova Route 16, a short spur from Nimbasa toward Lostlorn, now lies inside Nimbasa's footprint.
   - Johto Route 27, which is all Surf at both scales.
 - At the normal scale every road already has at least 2 tiles (shortest: Route 218 and Unova Route 16, 2 tiles each), so
-  the 2-tile rule changes nothing there. It is only switched on below the normal scale.
+  the 2-tile rule changed nothing there. Since T-12 (2026-12-05) the bigger city footprints can crowd their neighbours at
+  the normal scale too, so the rule is on at the normal and test scales (off at the original scale).
 
 ## Other checks
 

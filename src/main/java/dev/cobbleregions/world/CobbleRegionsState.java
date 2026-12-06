@@ -189,13 +189,29 @@ public final class CobbleRegionsState {
                     java.util.function.IntSupplier referenceY = guardianLake
                             ? () -> lp.lakeSurfaceAt(l.x(), l.z())
                             : l.pad() == null ? null : () -> lp.landPadHeight(l.pad());
+                    if (guardianLake && lp.lakeAt(l.x(), l.z()) != null)   // the lake cleanup opens up the structure's own shore
+                        lp.lakeAt(l.x(), l.z()).guardian = l.structure().stream().filter(CobbleRegionsState::isGuardianLake).findFirst().orElse(null);
                     if (guardianLake && lp.lakeAt(l.x(), l.z()) == null)
                         CobbleRegions.LOG.warn("[Cobble Regions] {} is a lake guardian structure but its atlas point is outside every planned lake; leaving its own height", l.name());
                     // No anchor: "level" keeps the structure's own depth but measures the ground over its whole footprint
                     // (Anchoring), so it no longer hangs off or digs into a slope from the one spot its own placement used.
-                    placements.put(rq, new Placement(guardianLake && lp.lakeAt(l.x(), l.z()) == null ? "level" : anchor, l.depth(), l.without(), l.centre(),
-                            (int) Math.floor(l.x()), (int) Math.floor(l.z()), l.rotation(), referenceY));
-                    addRequest(rq, (long) l.x(), (long) l.z(), cfg, structReg, setReg);
+                    // A lake guardian's pond is centred on its planned lake (round lakes), so its shore band lies inside the lake.
+                    Places.Lake gl = guardianLake ? lp.lakeAt(l.x(), l.z()) : null;
+                    boolean roundLake = gl != null && gl.radius > 0;
+                    // Only the middle of a guardian's 5x5 piece grid (island, islets, open water) is built in a round lake:
+                    // the outer row holds its own grass shore, which stood as a ring inside the bigger lake (L-02).
+                    List<String> without = l.without();
+                    if (roundLake) {
+                        String path = l.structure().stream().filter(CobbleRegionsState::isGuardianLake).findFirst().orElse("").replace("legendarymonuments:", "");
+                        without = new java.util.ArrayList<>(without);
+                        without.add(path + "/1x"); without.add(path + "/5x");   // first and last row...
+                        for (int k = 2; k <= 4; k++) { without.add(path + "/" + k + "x1]"); without.add(path + "/" + k + "x5]"); }   // ...and column
+                    }
+                    placements.put(rq, new Placement(guardianLake && gl == null ? "level" : anchor, l.depth(), without, l.centre() || roundLake,
+                            (int) Math.floor(roundLake ? gl.cx : l.x()), (int) Math.floor(roundLake ? gl.cz : l.z()), l.rotation(), referenceY));
+                    // ...and starts in the chunk at the lake's centre: its pieces may reach only 8 chunks from the start
+                    // chunk, which capped the move when the atlas point lay off-centre (Acuity: 63 of 87 blocks).
+                    addRequest(rq, (long) (roundLake ? gl.cx : l.x()), (long) (roundLake ? gl.cz : l.z()), cfg, structReg, setReg);
                 }
                 for (Places.Cavern cv : lm.places.caverns) {
                     if (cv.structure.isEmpty()) continue;
@@ -210,7 +226,7 @@ public final class CobbleRegionsState {
                                 (long) r[0], (long) r[1], cfg, structReg, setReg);
                     }
                 }
-                for (Places.Trail tr : lm.places.trails) {   // a ruin in each natural cave's grottos (prototype, C-04)
+                for (Places.Trail tr : lm.places.trails) {   // a ruin in each natural cave's grottos (C-04)
                     if (!tr.grotto || tr.ruin.isEmpty()) continue;
                     Places p = lm.places;
                     addRequest(new Request(tr.label, tr.ruin, List.of(), () -> (int) Math.floor(p.grottoFloor(tr))), (long) tr.gx, (long) tr.gz, cfg, structReg, setReg);
@@ -232,7 +248,8 @@ public final class CobbleRegionsState {
             if (lm.spawn && lm.spawnPoint() != null) { long[] p = lm.spawnPoint(); sp = new BlockPos((int) p[0], 0, (int) p[1]); break; }
         }
         this.spawn = sp;
-        planRoutePads();
+        // route Pokemon Center pads are planned once the terrain is known (planRoutePads, from RandomStateMixin), so
+        // the flattest site can be picked
         loadStreets();
     }
 
@@ -373,7 +390,16 @@ public final class CobbleRegionsState {
     private final List<int[]> foundations = new java.util.concurrent.CopyOnWriteArrayList<>();
     public void addFoundation(int minX, int minZ, int maxX, int maxZ, int y) { foundations.add(new int[]{minX, minZ, maxX, maxZ, y, 0}); }
     /** A swapped-in building (its box bottom is its floor, no cellar): a foundation, an apron and the bank above it cut back. */
-    public void addInsertFoundation(int minX, int minZ, int maxX, int maxZ, int y) { foundations.add(new int[]{minX, minZ, maxX, maxZ, y, 2}); treeFree.add(new int[]{minX, minZ, maxX, maxZ}); }
+    /**
+     * A swapped-in building: `floor` is its entrance floor, the level the ground around it meets; `bottom` and `top` its box.
+     * A template with a plinth under its door (the Center and mart: 4 layers) is sunk so the door is at ground level, and
+     * its box bottom then lies under the ground: the ground round it is cut and raised to the door, never to the box
+     * bottom (that dug a pit round Pallet's Center), and its yard is filled up to the door.
+     */
+    public void addInsertFoundation(int minX, int minZ, int maxX, int maxZ, int floor, int bottom, int top) {
+        foundations.add(new int[]{minX, minZ, maxX, maxZ, floor, 2, Math.min(bottom, floor), top});
+        treeFree.add(new int[]{minX, minZ, maxX, maxZ});
+    }
     /** Swapped-in buildings' boxes: no tree may start under or right beside one (it would grow in the hollow under an overhang). */
     private final List<int[]> treeFree = new java.util.concurrent.CopyOnWriteArrayList<>();
     public boolean blocksTree(int x, int z) {
@@ -402,6 +428,21 @@ public final class CobbleRegionsState {
                 int stop = cc.cavern() != null ? (int) Math.ceil(cc.cavernTop()) + 1 : Integer.MIN_VALUE;
                 boolean wet = f[5] == 1;
                 int from = f[4];
+                // A building sunk below its box bottom: under its walls and floor the hollow is filled from the box bottom
+                // (a cellar's floor); in its open yard (nothing over the door level) the ground comes up to the door level.
+                boolean yard = false;
+                if (f.length >= 8 && f[6] < f[4]) {
+                    yard = true;
+                    for (int y = f[4] + 1; y <= f[7] && yard; y++) {
+                        m.set(x, y, z);
+                        var st = level.getBlockState(m);
+                        if (!st.isAir() && st.canOcclude() && !st.is(net.minecraft.tags.BlockTags.LEAVES)) yard = false;
+                    }
+                    m.set(x, f[4], z);
+                    var atFloor = level.getBlockState(m);
+                    if (!(atFloor.isAir() || atFloor.canBeReplaced() && atFloor.getFluidState().isEmpty())) yard = false;
+                    if (!yard) from = f[6];
+                }
                 if (wet) {   // the lowest block the structure has here (bottom 3 layers), or nothing to stand on
                     from = Integer.MIN_VALUE;
                     for (int y = f[4]; y <= f[4] + 2; y++) {
@@ -427,12 +468,76 @@ public final class CobbleRegionsState {
                     // its leaves stopped the fill at once and Eterna's gym hung 14 blocks over a cherry grove.
                     boolean tree = st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(net.minecraft.tags.BlockTags.LOGS);
                     if (!(sea && water) && !tree && !st.isAir() && !(st.canBeReplaced() && st.getFluidState().isEmpty())) break;
-                    level.setBlock(m, (sea ? net.minecraft.world.level.block.Blocks.STONE : y >= from - 3 ? net.minecraft.world.level.block.Blocks.DIRT : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
+                    level.setBlock(m, (yard && y == from - (under ? 1 : 0) ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : sea ? net.minecraft.world.level.block.Blocks.STONE : y >= from - 3 ? net.minecraft.world.level.block.Blocks.DIRT : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
                 }
             }
         }
         buildAprons(level, x0, z0, m);
         buildCuts(level, x0, z0, m);
+    }
+
+    /** Deepest street pit filled (blocks under the street layer); deeper is a cave or a basin, left open. */
+    static final int PIT_MAX = 8;
+
+    /**
+     * R-04: pits in a village town's streets. On the town's levelled ground the street layer is the block under the town
+     * level; where a street piece (or what it carved with its own air) left that layer open over a hole, or a slab over
+     * one (Viridian, 5-7 deep; Oreburgh's Route 206 end, birch slabs over pits), the hole is filled with dirt up to the
+     * street layer, and an open street layer takes the block found at the bottom of the pit (the street block that fell
+     * into it). Only in a town's street boxes on its levelled core, open to the sky (nothing within 2 over the level), at
+     * most PIT_MAX deep, never over water (a pond, a fountain's basin) or a cave route. Runs at the end of a chunk's
+     * features, inside the chunk.
+     */
+    public void fillStreetPits(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkAccess chunk) {
+        if (streets.isEmpty()) return;
+        var cp = chunk.getPos();
+        int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
+        var m = new net.minecraft.core.BlockPos.MutableBlockPos();
+        var dirt = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
+        int filled = 0;
+        for (var e : streets.entrySet()) {
+            Places[] owner = new Places[1];
+            Places.Town t = null;
+            for (int[] b : e.getValue()) {
+                if (b[2] < x0 || b[0] > x0 + 15 || b[3] < z0 || b[1] > z0 + 15) continue;
+                if (t == null && (t = townNamed(e.getKey(), owner)) == null) break;
+                if (t.onWater || t.city != null) break;
+                int lvl = owner[0].townHeight(t);
+                int g = lvl - 1;   // the street layer
+                for (int x = Math.max(x0, b[0]); x <= Math.min(x0 + 15, b[2]); x++) for (int z = Math.max(z0, b[1]); z <= Math.min(z0 + 15, b[3]); z++) {
+                    Places.Column c = column(x, z);
+                    if (c.town() != t || c.flatW() < 0.999 || Math.abs(c.flatH() - lvl) >= 0.01 || c.hasWater()) continue;
+                    if (c.tunnel() != null && c.tunnelD() < tunnelHalfWidth(c.tunnel()) + 3 || c.cavern() != null) continue;
+                    boolean sky = true;
+                    for (int y = lvl; y <= lvl + 2 && sky; y++) sky = open(level, m.set(x, y, z));
+                    if (!sky) continue;
+                    m.set(x, g, z);
+                    var layer = level.getBlockState(m);
+                    if (!layer.getFluidState().isEmpty()) continue;
+                    boolean openLayer = open(level, m);
+                    // the bottom of the hole under the street layer
+                    int bottom = Integer.MIN_VALUE;
+                    for (int y = g - 1; y >= g - PIT_MAX - 1; y--) {
+                        m.set(x, y, z);
+                        if (!open(level, m)) { bottom = y; break; }
+                    }
+                    if (bottom == Integer.MIN_VALUE || bottom == g - 1) continue;   // too deep, or no hole
+                    m.set(x, bottom, z);
+                    var floor = level.getBlockState(m);
+                    if (!floor.getFluidState().isEmpty()) continue;
+                    for (int y = bottom + 1; y < g; y++) level.setBlock(m.set(x, y, z), dirt, 2);
+                    if (openLayer) level.setBlock(m.set(x, g, z), floor.canOcclude() ? floor : dirt, 2);
+                    filled++;
+                }
+            }
+        }
+        if (filled > 0) CobbleRegions.LOG.debug("[Cobble Regions] chunk {}: {} street pit column(s) filled", cp, filled);
+    }
+
+    /** Air or a plant (nothing to stand on), never a fluid. */
+    private static boolean open(net.minecraft.world.level.WorldGenLevel level, net.minecraft.core.BlockPos p) {
+        var st = level.getBlockState(p);
+        return st.getFluidState().isEmpty() && (st.isAir() || st.canBeReplaced());
     }
 
     /** How far (blocks) round a building natural ground standing above its base is cut back, sloping 1 in 1 up from it. */
@@ -758,36 +863,181 @@ public final class CobbleRegionsState {
         }
     }
 
-    /** A levelled pad (for a Pokemon Center) at the middle of each land route of 400+ blocks, on dry land beside it. */
-    private void planRoutePads() {
-        for (Places p : places) for (Places.Road r : p.roads) {
-            double L = r.length();
-            if (L < 400) continue;
-            int first = (r.name.hashCode() & 1) == 0 ? 1 : -1;
-            done:
-            for (double ds : new double[]{0, 50, -50, 100, -100, 150, -150}) {
-                double sAt = L / 2 + ds;
-                for (int side : new int[]{first, -first}) {
-                    if (padSiteOk(p, r, sAt, side)) { p.addPad(r, sAt, side); r.padS = sAt; break done; }
-                }
+    /** Relief (blocks of cut or fill between the road's grade and the natural ground under the pad) that counts as flat. */
+    public static final double PAD_FLAT = 3;
+    /** The audit threshold: a route Center pad needing more than this is logged as steep. */
+    public static final double PAD_RELIEF_MAX = 8;
+    private boolean routePadsPlanned;
+
+    /**
+     * A levelled pad (for a Pokemon Center) near the middle of each land route of 400+ blocks, on dry land beside it.
+     * Called once the terrain is known: the sites within 150 blocks of the middle (every 25 blocks, both sides) are scored
+     * by how far the natural ground under the pad lies from the road's grade ({@link Places#padRelief}), and the flattest
+     * is taken (the first one, from the middle outwards, within PAD_FLAT), so a Center doesn't stand on a big mound (R-05).
+     */
+    public synchronized void planRoutePads() {
+        if (routePadsPlanned) return;
+        routePadsPlanned = true;
+        long t0 = System.nanoTime();
+        int n = 0, steep = 0, fresh = 0;
+        double worst = 0;
+        // The picks are saved with the world (route-pads.json) the first time, so a restart reuses them instead of scoring
+        // the sites again. A saved pick is used only while its route keeps the same length (the map unchanged).
+        Map<String, double[]> saved = loadRoutePads();
+        // every route's sites are scored in parallel (natural-height estimates are the cost), then the pads are added in
+        // the routes' own order, so the result doesn't depend on the threads
+        List<Object[]> jobs = new ArrayList<>();
+        for (int pi = 0; pi < places.size(); pi++) {
+            Places p = places.get(pi);
+            for (int ri = 0; ri < p.roads.size(); ri++) {
+                Places.Road r = p.roads.get(ri);
+                if (r.length() < 400) continue;
+                String key = pi + "/" + ri + "/" + r.name;
+                double[] old = saved.get(key);
+                boolean ok = old != null && old.length == 5 && Math.abs(old[4] - r.length()) < 0.5;
+                jobs.add(new Object[]{p, r, ok ? java.util.Arrays.copyOf(old, 4) : null, key, ok});
             }
+        }
+        jobs.parallelStream().filter(j -> !(Boolean) j[4]).forEach(j -> j[2] = pickPadSite((Places) j[0], (Places.Road) j[1]));
+        Map<String, double[]> out = new java.util.LinkedHashMap<>();
+        for (Object[] j : jobs) {
+            Places p = (Places) j[0];
+            Places.Road r = (Places.Road) j[1];
+            double[] pick = (double[]) j[2];   // s, side, relief, the old rule's site relief
+            if (!(Boolean) j[4]) fresh++;
+            if (pick == null) { out.put((String) j[3], new double[]{Double.NaN, 0, 0, 0, r.length()}); continue; }
+            out.put((String) j[3], new double[]{pick[0], pick[1], pick[2], pick[3], r.length()});
+            if (Double.isNaN(pick[0])) continue;   // saved: no valid site on this route
+            double L = r.length();
+            Places.Pad pad = p.addPad(r, pick[0], (int) pick[1]);
+            r.padS = pick[0];
+            double rel = pick[2];
+            n++;
+            worst = Math.max(worst, rel);
+            if (rel > PAD_RELIEF_MAX) steep++;
+            CobbleRegions.LOG.info("[Cobble Regions] {}: Pokemon Center pad at {} {} (s {} of {}; {} blocks of relief, the old rule's site {})", r.name,
+                    (int) pad.x, (int) pad.z, (int) pick[0], (int) L, String.format("%.0f", rel), Double.isNaN(pick[3]) ? "not reached" : String.format("%.0f", pick[3]));
+        }
+        epoch++;
+        if (fresh > 0) saveRoutePads(out);
+        if (fresh > 0) CobbleRegions.LOG.info("[Cobble Regions] Center site checks {} ms, quick scores {} ms (thread time)", padCheckNs.get() / 1_000_000, padScoreNs.get() / 1_000_000);
+        CobbleRegions.LOG.info("[Cobble Regions] Route Pokemon Center pads: {} placed ({} routes scored, {} from route-pads.json) in {} ms, worst relief {} blocks, {} over {}",
+                n, fresh, jobs.size() - fresh, (System.nanoTime() - t0) / 1_000_000, String.format("%.0f", worst), steep, (int) PAD_RELIEF_MAX);
+    }
+
+    private Map<String, double[]> loadRoutePads() {
+        Map<String, double[]> m = new HashMap<>();
+        if (dataDir == null) return m;
+        java.nio.file.Path f = dataDir.resolve("route-pads.json");
+        if (!java.nio.file.Files.exists(f)) return m;
+        try {
+            var o = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(f)).getAsJsonObject();
+            for (var e : o.entrySet()) {
+                var a = e.getValue().getAsJsonArray();
+                double[] v = new double[a.size()];
+                for (int i = 0; i < v.length; i++) v[i] = a.get(i).isJsonNull() ? Double.NaN : a.get(i).getAsDouble();
+                m.put(e.getKey(), v);
+            }
+        } catch (Exception e) {
+            CobbleRegions.LOG.warn("[Cobble Regions] Could not read route-pads.json, scoring the Center sites again: {}", e.toString());
+            m.clear();
+        }
+        return m;
+    }
+
+    private void saveRoutePads(Map<String, double[]> picks) {
+        if (dataDir == null) return;
+        var o = new com.google.gson.JsonObject();
+        for (var e : picks.entrySet()) {
+            var a = new com.google.gson.JsonArray();
+            for (double v : e.getValue()) { if (Double.isNaN(v)) a.add(com.google.gson.JsonNull.INSTANCE); else a.add(v); }
+            o.add(e.getKey(), a);
+        }
+        try {
+            java.nio.file.Files.createDirectories(dataDir);
+            java.nio.file.Path f = dataDir.resolve("route-pads.json"), tmp = dataDir.resolve("route-pads.json.tmp");
+            java.nio.file.Files.writeString(tmp, o.toString());
+            java.nio.file.Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+        } catch (Exception e) {
+            CobbleRegions.LOG.warn("[Cobble Regions] Could not save route-pads.json: {}", e.toString());
         }
     }
 
+    /**
+     * The flattest valid pad site on route r (see planRoutePads): {s, side, relief, relief at the old rule's site}, or null.
+     * Sites go from the middle outwards. Each gets a quick look (centre and four rim points); one that looks flat gets the
+     * full look at once and, if it is flat, wins (most routes stop at the first site or two). Otherwise the PAD_FULL best
+     * quick scores get the full look and the flattest wins.
+     */
+    private double[] pickPadSite(Places p, Places.Road r) {
+        double L = r.length();
+        int first = (r.name.hashCode() & 1) == 0 ? 1 : -1;
+        List<double[]> sites = new ArrayList<>();   // {s, side, quick score, ds}
+        double midS = Double.NaN; int midSide = 0;
+        double bestS = Double.NaN, best = Double.MAX_VALUE;
+        int bestSide = 0;
+        java.util.Set<Integer> fullDone = new java.util.HashSet<>();
+        done:
+        for (double ds : new double[]{0, 25, -25, 50, -50, 75, -75, 100, -100, 125, -125, 150, -150}) {
+            double sAt = L / 2 + ds;
+            for (int side : new int[]{first, -first}) {
+                long t1 = System.nanoTime();
+                boolean okSite = padSiteOk(p, r, sAt, side);
+                padCheckNs.addAndGet(System.nanoTime() - t1);
+                if (!okSite) continue;
+                if (Double.isNaN(midS) && ds % 50 == 0) { midS = sAt; midSide = side; }   // the site the old rule took
+                t1 = System.nanoTime();
+                double q = p.padRelief(r, sAt, side, true);
+                padScoreNs.addAndGet(System.nanoTime() - t1);
+                if (Double.isNaN(q)) return new double[]{sAt, side, 0, Double.NaN};   // terrain unknown: the first good site, as before
+                sites.add(new double[]{sAt, side, q + Math.abs(ds) / 100, ds});
+                if (q <= PAD_FLAT) {
+                    fullDone.add(sites.size() - 1);
+                    double rel = p.padRelief(r, sAt, side, false);
+                    if (rel + Math.abs(ds) / 100 < best) { best = rel + Math.abs(ds) / 100; bestS = sAt; bestSide = side; }
+                    if (rel <= PAD_FLAT) break done;
+                }
+            }
+        }
+        if (sites.isEmpty()) return null;
+        if (best - Math.abs(bestS - L / 2) / 100 > PAD_FLAT || Double.isNaN(bestS)) {
+            List<Integer> order = new ArrayList<>();
+            for (int i = 0; i < sites.size(); i++) if (!fullDone.contains(i)) order.add(i);
+            order.sort(java.util.Comparator.comparingDouble(i -> sites.get(i)[2]));
+            for (int k = 0; k < Math.min(PAD_FULL, order.size()); k++) {
+                double[] v = sites.get(order.get(k));
+                double score = p.padRelief(r, v[0], (int) v[1], false) + Math.abs(v[3]) / 100;
+                if (score < best) { best = score; bestS = v[0]; bestSide = (int) v[1]; }
+            }
+        }
+        double mid = Double.isNaN(midS) ? Double.NaN : p.padRelief(r, midS, midSide, false);
+        return new double[]{bestS, bestSide, best - Math.abs(bestS - L / 2) / 100, mid};
+    }
+
+    private final java.util.concurrent.atomic.AtomicLong padCheckNs = new java.util.concurrent.atomic.AtomicLong(), padScoreNs = new java.util.concurrent.atomic.AtomicLong();
+
+    /** How many of a route's sites, best quick score first, get the full relief look. */
+    private static final int PAD_FULL = 4;
+
     private boolean padSiteOk(Places p, Places.Road r, double sAt, int side) {
         double[] q = r.at(sAt);
-        Places.Column mid = p.column((int) q[0], (int) q[1]);
-        if (mid.tunnel() != null || mid.hasWater()) return false;
         double off = r.halfWidthAt(sAt) + Places.PAD_OFFSET;
         double cx = q[0] - q[3] * side * off, cz = q[1] + q[2] * side * off;
+        // the cheap tests (land mask, map token) for every point first: a full planned column costs milliseconds
         for (int k = -1; k < 8; k++) {
             double a = k * Math.PI / 4, rad = k < 0 ? 0 : Places.PAD_RADIUS + 4;
             double x = cx + Math.cos(a) * rad, z = cz + Math.sin(a) * rad;
             if (!mask.sample(x, z).isLand()) return false;
+            if (!".".equals(p.token(x, z)) && !"R".equals(p.token(x, z))) return false;
+        }
+        Places.Column mid = p.column((int) q[0], (int) q[1]);
+        if (mid.tunnel() != null || mid.hasWater()) return false;
+        for (int k = -1; k < 8; k++) {
+            double a = k * Math.PI / 4, rad = k < 0 ? 0 : Places.PAD_RADIUS + 4;
+            double x = cx + Math.cos(a) * rad, z = cz + Math.sin(a) * rad;
             Places.Column c = p.column((int) x, (int) z);
             if (c.hasWater() || c.town() != null || c.tunnel() != null || c.cavern() != null) return false;
             if (c.road() != null && c.road() != r && c.roadEdge() < 4) return false;
-            if (!".".equals(p.token(x, z)) && !"R".equals(p.token(x, z))) return false;
         }
         return true;
     }
@@ -883,7 +1133,10 @@ public final class CobbleRegionsState {
     public boolean isPlacedOnMap(ResourceLocation id) { return placedLegendaries.contains(id); }
 
         public boolean randomAllowed(Holder<net.minecraft.world.level.levelgen.structure.Structure> h, ResourceLocation id) {
-        if (!mask.cfg.randomVillages && (villageIds.contains(id) || h.is(net.minecraft.tags.StructureTags.VILLAGE))) return false;
+        // A village in another set or untagged (Terralith's fortified_village, packs' own villages) is a village too:
+        // the maintainer still saw "the special villages associated with cobbleverse spawn randomly around the world".
+        if (!mask.cfg.randomVillages && (villageIds.contains(id) || h.is(net.minecraft.tags.StructureTags.VILLAGE)
+                || id.getPath().substring(id.getPath().lastIndexOf('/') + 1).contains("village"))) return false;
         return !placedLegendaries.contains(id);
     }
 

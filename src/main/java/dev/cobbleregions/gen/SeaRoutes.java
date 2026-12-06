@@ -6,6 +6,7 @@ import dev.cobbleregions.config.CobbleRegionsConfig;
 import dev.cobbleregions.world.Landmass;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
+import dev.cobbleregions.world.WorldMask;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
@@ -34,8 +35,11 @@ import java.util.Map;
  * </ul>
  * The routes come from the {@code W} (water route) tiles of each landmass's features overlay: the tiles are joined into
  * chains, simplified back to the atlas's straight legs, rounded and given broad meanders (like the land roads, see
- * Places.wobble) and turned into a smooth Catmull-Rom curve. Nothing is built near land, towns, harbours or roads (the
- * markers fade out over 30-60 blocks), and the water is never filled: only seabed blocks are swapped and the rocks are
+ * Places.wobble) and turned into a smooth Catmull-Rom curve. With a places file (the converter's own Surf routes) two
+ * routes meeting out at sea are one chain, a route ending on another's line is snapped onto it, an end at sea that
+ * meets nothing is led to the nearest place, and a route ending in a town with a pier comes in along the pier's line
+ * (see planned). Rocks and edge life keep away from land, towns, harbours and roads (they fade out over 30-60 blocks);
+ * the path itself runs on to the shore at each landing (S-01). The water is never filled: only seabed blocks are swapped and the rocks are
  * the only blocks above the surface. Everything follows from the route geometry and block-coordinate hashes, and each
  * chunk only touches its own columns, so neighbouring chunks agree.
  */
@@ -60,6 +64,8 @@ public final class SeaRoutes {
         final double minX, minZ, maxX, maxZ;
         final double[] strength; // per polyline point, lazily (NaN = not yet)
         final List<double[]> stones = new ArrayList<>(); // {s, x, z, nx, nz, h, shape}
+        /** Arc length where the chain leaves the land at its start / reaches it at its end (NaN: that end is out at sea). */
+        double shoreA = Double.NaN, shoreB = Double.NaN;
         Chain(String name, long seed, double[] px, double[] pz) {
             this.name = name; this.seed = seed; this.px = px; this.pz = pz;
             ps = new double[px.length];
@@ -112,12 +118,7 @@ public final class SeaRoutes {
             try {
                 List<Chain> mine;
                 if (lm.places != null && !lm.places.seaRoutes.isEmpty()) {
-                    // The converter's own Surf routes (places.json, kind "sea"): each route's line between its towns.
-                    mine = new ArrayList<>();
-                    for (Places.SeaRoute sr : lm.places.seaRoutes) {
-                        Chain ch = smooth(s, sr.name(), s.mask.seed ^ sr.name().hashCode() * 0x9E3779B97F4A7C15L, densify(sr.x(), sr.z()), densifyZ, lm.cell);
-                        if (ch != null) mine.add(ch);
-                    }
+                    mine = planned(s.mask, lm); // the converter's own Surf routes (places.json, kind "sea")
                 } else {
                     if (features == null || CobbleRegionsState.dataDir == null) continue;
                     mine = chainsOf(s, lm, ConfigLoader.readMatrix(CobbleRegionsState.dataDir, features)); // older atlases: from W tiles
@@ -149,21 +150,335 @@ public final class SeaRoutes {
         return out;
     }
 
-    private static double[] densifyZ;
-
-    /** Points every ~8 blocks along a polyline (x returned; z left in densifyZ, read straight after on the same thread). */
-    private static synchronized double[] densify(double[] x, double[] z) {
+    /** Points every ~8 blocks along a polyline. */
+    private static List<double[]> densify(List<double[]> pts) {
         List<double[]> out = new ArrayList<>();
-        for (int i = 0; i + 1 < x.length; i++) {
-            double l = Math.hypot(x[i + 1] - x[i], z[i + 1] - z[i]);
-            int n = Math.max(1, (int) Math.ceil(l / 8));
-            for (int k = 0; k < n; k++) out.add(new double[]{x[i] + (x[i + 1] - x[i]) * k / n, z[i] + (z[i + 1] - z[i]) * k / n});
+        for (int i = 0; i + 1 < pts.size(); i++) {
+            double[] a = pts.get(i), b = pts.get(i + 1);
+            int n = Math.max(1, (int) Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8));
+            for (int k = 0; k < n; k++) out.add(new double[]{a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n});
         }
-        out.add(new double[]{x[x.length - 1], z[z.length - 1]});
-        double[] ox = new double[out.size()], oz = new double[out.size()];
-        for (int i = 0; i < ox.length; i++) { ox[i] = out.get(i)[0]; oz[i] = out.get(i)[1]; }
-        densifyZ = oz;
-        return ox;
+        out.add(pts.get(pts.size() - 1));
+        return out;
+    }
+
+    // ------------------------------------------------------------------------------------ routes from the places file
+
+    /** Two Surf routes whose ends meet out at sea (no third route ending there) are one chain, so the corner is rounded. */
+    static final double JOIN_BLOCKS = 3;
+    /** A route ending in a town with a pier comes in along the pier's line from this far out (S-01). */
+    static final double PIER_APPROACH = 110, PIER_INLAND = 24;
+    /** Toward a landing (the shore where a route meets its town, pier or road) the path keeps full strength this far out from the shore, then fades to the usual rules. */
+    static final double LANDING_FULL = 90, LANDING_FADE = 60;
+
+    /**
+     * The Surf routes of one landmass from its places file (each route's atlas line between its towns, or the Surf
+     * stretch of a land route): joined where two meet out at sea, simplified back to straight legs, led in along the
+     * pier's line where a route ends in a town with a pier, smoothed, and their landings found. Needs only the mask and
+     * the places, so validateRegions can audit them without a world.
+     */
+    static List<Chain> planned(WorldMask mask, Landmass lm) {
+        Places pl = lm.places;
+        List<List<double[]>> lines = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        for (Places.SeaRoute sr : pl.seaRoutes) {
+            List<double[]> q = new ArrayList<>();
+            for (int i = 0; i < sr.x().length; i++) q.add(new double[]{sr.x()[i], sr.z()[i]});
+            lines.add(q); names.add(sr.name());
+        }
+        joinAtSea(mask, lines, names);
+        int n = lines.size();
+        for (int i = 0; i < n; i++) lines.set(i, simplify(densify(lines.get(i)), SIMPLIFY_TILES * lm.cell));
+        // Each end out at sea either meets another route (end to end: joined above; or on its line: a T, snapped to that
+        // route's smoothed curve below) or is led ashore to the nearest town, road, cave mouth or landmark (S-02).
+        int[][] tee = new int[n][]; // per line: {start's route, end's route}, -1 for none
+        for (int i = 0; i < n; i++) {
+            tee[i] = new int[]{-1, -1};
+            boolean[] free = new boolean[2];
+            for (int e = 0; e < 2; e++) {
+                double[] p = end(lines.get(i), e);
+                if (mask.sample(p[0], p[1]).land() >= 0.5) continue;
+                boolean meets = false;
+                int on = -1;
+                for (int j = 0; j < n; j++) {
+                    if (j == i) continue;
+                    if (Math.hypot(end(lines.get(j), 0)[0] - p[0], end(lines.get(j), 0)[1] - p[1]) <= JOIN_BLOCKS
+                            || Math.hypot(end(lines.get(j), 1)[0] - p[0], end(lines.get(j), 1)[1] - p[1]) <= JOIN_BLOCKS) meets = true;
+                    else if (lineDist(lines.get(j), p[0], p[1]) <= JOIN_BLOCKS) on = j;
+                }
+                if (meets) continue;
+                if (on >= 0) tee[i][e] = on;
+                else free[e] = true;
+            }
+            // A route named for its goal (Sky Pillar approach) goes to that landmark from its nearer free end (sea sites
+            // keep clear of the routes, S-03, so the goal can lie a few tiles from the atlas end, even behind it).
+            Places.Landmark goal = null;
+            int goalEnd = -1;
+            double goalD = 2 * LEAD_REACH;
+            for (Places.Landmark m : pl.landmarks) {
+                if (!names.get(i).toLowerCase(java.util.Locale.ROOT).contains(m.name().toLowerCase(java.util.Locale.ROOT))) continue;
+                for (int e = 0; e < 2; e++) {
+                    if (!free[e]) continue;
+                    double dd = Math.hypot(m.x() - end(lines.get(i), e)[0], m.z() - end(lines.get(i), e)[1]);
+                    if (dd <= goalD) { goalD = dd; goal = m; goalEnd = e; }
+                }
+            }
+            for (int e = 0; e < 2; e++) {
+                if (!free[e]) continue;
+                List<double[]> l = lines.get(i);
+                double[] p = end(l, e);
+                boolean named = goal != null && e == goalEnd;
+                double[] to = named ? new double[]{goal.x(), goal.z(), goalD} : nearestPlace(mask, pl, p[0], p[1], new String[1]);
+                if (to != null && to[2] <= (named ? 2 : 1) * LEAD_REACH) {
+                    // Never double back: drop the line's last legs while the way to the goal turns back on them.
+                    if (e == 0) java.util.Collections.reverse(l);
+                    while (l.size() >= 2) {
+                        double[] a = l.get(l.size() - 2), c = l.get(l.size() - 1);
+                        if ((c[0] - a[0]) * (to[0] - c[0]) + (c[1] - a[1]) * (to[1] - c[1]) >= 0) break;
+                        l.remove(l.size() - 1);
+                    }
+                    l.add(new double[]{to[0], to[1]});
+                    if (e == 0) java.util.Collections.reverse(l);
+                }
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            List<double[]> q = toPier(mask, pl, lines.get(i));
+            java.util.Collections.reverse(q);
+            q = toPier(mask, pl, q);
+            java.util.Collections.reverse(q);
+            lines.set(i, q);
+        }
+        // Smooth the routes others meet first, so a T's end can sit on the curve it meets.
+        Chain[] made = new Chain[n];
+        boolean[] tried = new boolean[n];
+        for (int round = 0; round < n; round++) {
+            int pick = -1;
+            for (int i = 0; i < n && pick < 0; i++)
+                if (!tried[i] && (tee[i][0] < 0 || tried[tee[i][0]]) && (tee[i][1] < 0 || tried[tee[i][1]])) pick = i;
+            for (int i = 0; i < n && pick < 0; i++) if (!tried[i]) pick = i; // a cycle of Ts: take them in order
+            tried[pick] = true;
+            List<double[]> q = new ArrayList<>(lines.get(pick));
+            for (int e = 0; e < 2; e++) {
+                Chain t = tee[pick][e] < 0 ? null : made[tee[pick][e]];
+                if (t == null) continue;
+                double[] p = end(q, e), best = null;
+                double bd = Double.MAX_VALUE;
+                for (int k = 0; k < t.px.length; k++) {
+                    double dd = Math.hypot(t.px[k] - p[0], t.pz[k] - p[1]);
+                    if (dd < bd) { bd = dd; best = new double[]{t.px[k], t.pz[k]}; }
+                }
+                q.set(e == 0 ? 0 : q.size() - 1, best);
+            }
+            List<double[]> d = densify(q);
+            double[] x = new double[d.size()], z = new double[d.size()];
+            for (int k = 0; k < x.length; k++) { x[k] = d.get(k)[0]; z[k] = d.get(k)[1]; }
+            String name = names.get(pick);
+            Chain ch = smooth(mask, name, mask.seed ^ name.hashCode() * 0x9E3779B97F4A7C15L, x, z, 1.0);
+            if (ch == null) continue;
+            landings(mask, ch);
+            made[pick] = ch;
+        }
+        List<Chain> out = new ArrayList<>();
+        for (Chain c : made) if (c != null) out.add(c);
+        return out;
+    }
+
+    /** A route end out at sea that meets nothing is led to the nearest place within this many blocks. */
+    static final double LEAD_REACH = 320;
+
+    private static double lineDist(List<double[]> l, double x, double z) {
+        double best = Double.MAX_VALUE;
+        for (int i = 0; i + 1 < l.size(); i++) best = Math.min(best, segDist(l.get(i)[0], l.get(i)[1], l.get(i + 1)[0], l.get(i + 1)[1], x, z));
+        return best;
+    }
+
+    private static void joinAtSea(WorldMask mask, List<List<double[]>> lines, List<String> names) {
+        boolean merged = true;
+        while (merged) {
+            merged = false;
+            search:
+            for (int i = 0; i < lines.size(); i++) for (int ei = 0; ei < 2; ei++) {
+                double[] p = end(lines.get(i), ei);
+                if (mask.sample(p[0], p[1]).land() >= 0.5) continue; // meeting on land (a town): separate routes
+                int other = -1, oe = -1, count = 0;
+                for (int j = 0; j < lines.size(); j++) for (int ej = 0; ej < 2; ej++) {
+                    if (j == i && ej == ei) continue;
+                    double[] r = end(lines.get(j), ej);
+                    if (Math.hypot(r[0] - p[0], r[1] - p[1]) <= JOIN_BLOCKS) { count++; other = j; oe = ej; }
+                }
+                if (count != 1 || other == i) continue;
+                List<double[]> a = new ArrayList<>(lines.get(i)), b = new ArrayList<>(lines.get(other));
+                if (ei == 0) java.util.Collections.reverse(a);   // a now ends at the meeting point
+                if (oe == 1) java.util.Collections.reverse(b);   // b now starts there
+                a.addAll(b.subList(1, b.size()));
+                String name = names.get(i) + " + " + names.get(other);
+                int hi = Math.max(i, other), lo = Math.min(i, other);
+                lines.remove(hi); names.remove(hi);
+                lines.set(lo, a); names.set(lo, name);
+                merged = true;
+                break search;
+            }
+        }
+    }
+
+    private static double[] end(List<double[]> l, int e) { return e == 0 ? l.get(0) : l.get(l.size() - 1); }
+
+    /**
+     * If the line starts in a town that has a pier, its first stretch is replaced by an approach along the pier's line:
+     * from PIER_APPROACH blocks out at sea straight in over the pier to just inland of the shore, so the path ends at the
+     * pier (gen/PortDecorator builds it on the same line, out from the town's shore). Unchanged if there is no pier, no
+     * shore on the pier's line, or the way out to the approach point would cross land.
+     */
+    private static List<double[]> toPier(WorldMask mask, Places pl, List<double[]> line) {
+        double[] e = line.get(0);
+        Places.Port port = null;
+        for (Places.Port p : pl.ports) {
+            if (!p.pier || p.town == null) continue;
+            for (Places.Town t : pl.towns) if (t.name.equals(p.town) && pl.distanceToTown(t, e[0], e[1]) <= 40) port = p;
+        }
+        double[] sh = port == null ? null : pierShore(mask, port);
+        if (sh == null) return line;
+        double sx = sh[0], sz = sh[1];
+        double ax = sx + port.dx * PIER_APPROACH, az = sz + port.dz * PIER_APPROACH;
+        double reach = PIER_APPROACH + 40;
+        // Join the old line at its first vertex (from this end) well beyond the approach point, by a leg over open sea.
+        for (int k = 1; k < line.size(); k++) {
+            double[] v = line.get(k);
+            if (Math.hypot(v[0] - sx, v[1] - sz) < reach) continue;
+            if (!overSea(mask, ax, az, v[0], v[1], k == line.size() - 1 ? 160 : 0)) return line;
+            List<double[]> out = new ArrayList<>();
+            out.add(new double[]{sx - port.dx * PIER_INLAND, sz - port.dz * PIER_INLAND});
+            out.add(new double[]{sx, sz});
+            out.add(new double[]{ax, az});
+            out.addAll(line.subList(k, line.size()));
+            return out;
+        }
+        return line;
+    }
+
+    /** Where the pier's line (from the port cell out to sea) leaves the town's shore, by the mask; null if it doesn't. */
+    private static double[] pierShore(WorldMask mask, Places.Port port) {
+        boolean land = false;
+        for (double t = 0; t <= 400; t += 2) {
+            double x = port.x + port.dx * t, z = port.z + port.dz * t;
+            if (mask.sample(x, z).land() >= 0.5) land = true;
+            else if (land) return new double[]{x, z};
+            else if (t > 160) break; // the port cell is out in the water: no shore of the town's on this line
+        }
+        return null;
+    }
+
+    /** Whether the straight line between two points stays off the land (all but the last `spare` blocks). */
+    private static boolean overSea(WorldMask mask, double x0, double z0, double x1, double z1, double spare) {
+        double l = Math.hypot(x1 - x0, z1 - z0);
+        for (double t = 0; t <= l - spare; t += 8) if (mask.sample(x0 + (x1 - x0) * t / l, z0 + (z1 - z0) * t / l).land() >= 0.5) return false;
+        return true;
+    }
+
+    /** Where each end of the chain meets the shore: the first point out at sea from an end that starts on land. */
+    private static void landings(WorldMask mask, Chain ch) {
+        int n = ch.px.length;
+        if (mask.sample(ch.px[0], ch.pz[0]).land() >= 0.5) {
+            int i = 0;
+            while (i < n && mask.sample(ch.px[i], ch.pz[i]).land() >= 0.5) i++;
+            if (i < n) ch.shoreA = ch.ps[i];
+        }
+        if (mask.sample(ch.px[n - 1], ch.pz[n - 1]).land() >= 0.5) {
+            int i = n - 1;
+            while (i >= 0 && mask.sample(ch.px[i], ch.pz[i]).land() >= 0.5) i--;
+            if (i >= 0) ch.shoreB = ch.ps[i];
+        }
+    }
+
+    /** A landing further than this from any town, road, pier, cave mouth or landmark fails validateRegions. */
+    public static final double LANDING_REACH = 120;
+
+    /**
+     * S-01/S-02 audit for validateRegions: every end of every Surf chain either comes ashore within LANDING_REACH of a
+     * town, road, pier, cave mouth or landmark, or meets another chain or a landmark out at sea. A landing far from all
+     * of them, or an end at sea that meets nothing (an orphan segment), is returned as a failure. Prints one line per chain.
+     */
+    public static List<String> audit(WorldMask mask, Landmass lm) {
+        List<String> bad = new ArrayList<>();
+        Places pl = lm.places;
+        if (pl == null || pl.seaRoutes.isEmpty()) return bad;
+        List<Chain> chains = planned(mask, lm);
+        for (Chain ch : chains) {
+            StringBuilder line = new StringBuilder();
+            for (int e = 0; e < 2; e++) {
+                double shore = e == 0 ? ch.shoreA : ch.shoreB;
+                double ex = e == 0 ? ch.px[0] : ch.px[ch.px.length - 1], ez = e == 0 ? ch.pz[0] : ch.pz[ch.pz.length - 1];
+                if (!Double.isNaN(shore)) {
+                    double[] q = ch.at(shore);
+                    String[] what = {"nothing"};
+                    double[] np = nearestPlace(mask, pl, q[0], q[1], what);
+                    double near = np == null ? Double.MAX_VALUE : np[2];
+                    line.append(String.format(" | ashore at %.0f, %.0f: %s %.0f blocks", q[0], q[1], what[0], near));
+                    // A route whose atlas line comes ashore where nothing is built: a failure, fixed in the atlas
+                    // (ROUTE_FIXES in tools/convert_atlas.py) or the road network, so every landing meets what the games join it to.
+                    if (near > LANDING_REACH)
+                        bad.add(String.format("%s: sea route %s comes ashore at %.0f, %.0f, %.0f blocks from any town, road, pier, cave mouth or landmark", lm.name, ch.name, q[0], q[1], near));
+                } else if (mask.sample(ex, ez).land() >= 0.5) {
+                    // on land from end to end at this scale (no water on its line, so no path either)
+                    line.append(" | on land all the way");
+                } else {
+                    double join = Double.MAX_VALUE;
+                    for (Chain o : chains) if (o != ch) for (int i = 0; i < o.px.length; i++) join = Math.min(join, Math.hypot(o.px[i] - ex, o.pz[i] - ez));
+                    String[] what = {"nothing"};
+                    double[] np = nearestPlace(mask, pl, ex, ez, what);
+                    double near = np == null ? Double.MAX_VALUE : np[2];
+                    line.append(String.format(" | at sea %.0f, %.0f: joins another route %.0f blocks off, %s %.0f", ex, ez, join, what[0], near));
+                    if (join > 12 && near > 40)
+                        bad.add(String.format("%s: sea route %s ends at sea at %.0f, %.0f and joins nothing (orphan segment)", lm.name, ch.name, ex, ez));
+                }
+            }
+            System.out.printf("  sea route %s (%d blocks)%s%n", ch.name, (int) ch.length(), line);
+        }
+        return bad;
+    }
+
+    /**
+     * The nearest town (its centre), built road, pier line, cave-route mouth or landmark to (x, z): {x, z, distance}, or
+     * null; what[0] gets its kind and name. A pier counts by where its line leaves the shore.
+     */
+    private static double[] nearestPlace(WorldMask mask, Places pl, double x, double z, String[] what) {
+        double best = Double.MAX_VALUE;
+        double[] at = null;
+        for (Places.Town t : pl.towns) {
+            double d = Math.max(0, pl.distanceToTown(t, x, z));
+            if (d < best) { best = d; at = new double[]{t.cx, t.cz}; what[0] = "town " + t.name; }
+        }
+        for (Places.Road r : pl.roads) for (double t = 0; t <= r.length(); t += 4) {
+            double[] q = r.at(t);
+            double d = Math.hypot(q[0] - x, q[1] - z);
+            if (d < best) { best = d; at = new double[]{q[0], q[1]}; what[0] = "road " + r.name; }
+        }
+        for (Places.Tunnel t : pl.tunnels) for (int e = 0; e < 2; e++) {
+            if (!t.surfaceEnd(e == 0)) continue;
+            double[] q = t.pointAt(e == 0 ? 0 : t.length());
+            double d = Math.hypot(q[0] - x, q[1] - z);
+            if (d < best) { best = d; at = new double[]{q[0], q[1]}; what[0] = "cave mouth " + t.name; }
+        }
+        for (Places.Port p : pl.ports) if (p.pier) {
+            double[] sh = pierShore(mask, p);
+            if (sh == null) continue;
+            double d = Math.hypot(sh[0] - x, sh[1] - z);
+            if (d < best) { best = d; at = sh; what[0] = "pier " + p.name; }
+        }
+        for (Places.Landmark m : pl.landmarks) {
+            double d = Math.hypot(m.x() - x, m.z() - z);
+            if (d < best) { best = d; at = new double[]{m.x(), m.z()}; what[0] = "landmark " + m.name(); }
+        }
+        return at == null ? null : new double[]{at[0], at[1], best};
+    }
+
+    /** 1 toward a landing (and on its landward side), fading out LANDING_FULL..+LANDING_FADE blocks out to sea. */
+    static double landing(Chain ch, double s) {
+        double v = 0;
+        if (!Double.isNaN(ch.shoreA)) v = Math.max(v, 1 - smoothstep(LANDING_FULL, LANDING_FULL + LANDING_FADE, s - ch.shoreA));
+        if (!Double.isNaN(ch.shoreB)) v = Math.max(v, 1 - smoothstep(LANDING_FULL, LANDING_FULL + LANDING_FADE, ch.shoreB - s));
+        return v;
     }
 
     private static long cellKey(double x, double z) { return ((long) Math.floorDiv((long) Math.floor(x), 64) << 32) ^ (Math.floorDiv((long) Math.floor(z), 64) & 0xFFFFFFFFL); }
@@ -267,7 +582,7 @@ public final class SeaRoutes {
             int a = nodes.get(walk.get(0)), b = nodes.get(walk.get(walk.size() - 1));
             String name = lm.name + " sea route [" + (a / cols + 1) + "," + (a % cols + 1) + "]-[" + (b / cols + 1) + "," + (b % cols + 1) + "]";
             long seed = mix(lm.name.hashCode() * 0x9E3779B97F4A7C15L ^ Math.min(a, b) * 0xC2B2AE3D27D4EB4FL ^ Math.max(a, b));
-            Chain ch = smooth(s, name, seed, x, z, lm.cell);
+            Chain ch = smooth(s.mask, name, seed, x, z, SIMPLIFY_TILES * lm.cell);
             if (ch != null) out.add(ch);
         }
         return out;
@@ -278,11 +593,11 @@ public final class SeaRoutes {
     private static void union(int[] uf, int a, int b) { int ra = find(uf, a), rb = find(uf, b); if (ra != rb) uf[Math.max(ra, rb)] = Math.min(ra, rb); }
 
     /** Tile-centre chain to a smooth meandering curve, plus its rock positions. Null if too short. */
-    private static Chain smooth(CobbleRegionsState s, String name, long seed, double[] x0, double[] z0, int cell) {
+    private static Chain smooth(WorldMask mask, String name, long seed, double[] x0, double[] z0, double eps) {
         // 1. Straight legs back (the W tiles are a rasterised line).
         List<double[]> pts = new ArrayList<>();
         for (int i = 0; i < x0.length; i++) pts.add(new double[]{x0[i], z0[i]});
-        List<double[]> simple = simplify(pts, SIMPLIFY_TILES * cell);
+        List<double[]> simple = simplify(pts, eps);
         double total = 0;
         for (int i = 1; i < simple.size(); i++) total += Math.hypot(simple.get(i)[0] - simple.get(i - 1)[0], simple.get(i)[1] - simple.get(i - 1)[1]);
         if (total < 60) return null;
@@ -318,8 +633,8 @@ public final class SeaRoutes {
                 tx[i] = dx / l; tz[i] = dz / l;
                 double u = arc[i] / D, d = Math.min(arc[i], D - arc[i]);
                 off[i] = amp * (Math.sin(Math.PI * bends * u) + 0.22 * Math.sin(Math.PI * u) * Math.sin(Math.PI * bends * 2.3 * u + ph2)) * smoothstep(0, 70, d);
-                double f = 1, was = s.mask.sample(x[i], z[i]).land();
-                if (off[i] != 0) while (f > 0.2 && s.mask.sample(x[i] - tz[i] * off[i] * f, z[i] + tx[i] * off[i] * f).land() > Math.max(0.02, was)) f /= 2;
+                double f = 1, was = mask.sample(x[i], z[i]).land();
+                if (off[i] != 0) while (f > 0.2 && mask.sample(x[i] - tz[i] * off[i] * f, z[i] + tx[i] * off[i] * f).land() > Math.max(0.02, was)) f /= 2;
                 sc[i] = f > 0.2 ? f : 0;
             }
             double[] lo = new double[m];
@@ -464,8 +779,12 @@ public final class SeaRoutes {
                 if (dd < best) { best = dd; bc = c; bestS = c.ps[i] + (c.ps[i + 1] - c.ps[i]) * t; bi = t < 0.5 ? i : i + 1; }
             }
             if (bc == null || best > 24) continue;
-            double f = strength(s, d, bc, bi);
+            double base = strength(s, d, bc, bi);
+            // Toward a landing the path runs on to the shore (its town, pier or road; S-01) whatever the land, town,
+            // harbour and road fades say: they only keep the rocks and the edge life away. Not into a river or lake.
+            double land = landing(bc, bestS), f = Math.max(base, land);
             if (f <= 0.02) continue;
+            if (land > base && s.column(x, z).hasWater()) continue;
             double hw = bc.halfWidth(bestS) * (0.55 + 0.45 * f);
             int yb = seabed(chunk, m, x, z, sea);
             if (yb == Integer.MIN_VALUE || sea - yb < 2) continue;
@@ -507,7 +826,7 @@ public final class SeaRoutes {
                     if (st.is(Blocks.KELP) || st.is(Blocks.KELP_PLANT) || st.is(Blocks.SEAGRASS) || st.is(Blocks.TALL_SEAGRASS) || st.is(Blocks.SEA_PICKLE))
                         level.setBlock(m, Blocks.WATER.defaultBlockState(), 2);
                 }
-            } else if (best > hw + 0.8 && best <= hw + 3 && f >= 0.9) {
+            } else if (best > hw + 0.8 && best <= hw + 3 && base >= 0.9) {
                 // A little life along the path's edge.
                 double r = unit(mix(h + 3));
                 m.set(x, yb + 1, z);

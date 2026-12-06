@@ -146,6 +146,64 @@ def city_build(name):
     return slug if os.path.exists(os.path.join(CITY_BUILDS, slug + '.json')) else None
 
 
+def city_build_meta(name):
+    """The packaged city build's metadata (size [x, y, z] in blocks, band), or None for a place without a build."""
+    slug = city_build(name)
+    return json.load(open(os.path.join(CITY_BUILDS, slug + '.json'), encoding='utf-8')) if slug else None
+
+
+_HARBOUR_SIDE = {}
+
+
+def build_harbour_side(name):
+    """The side (N/S/E/W, build unturned) where the city build's own harbour opens, or None. The harbour is read as
+    gen/Cities.harbour reads it: base-layer (y 0) water joined to the build's edge through water, at least HARBOUR_MIN
+    (400) columns of it; the side is the edge with the most of it. Read from the build's prototype
+    (prototypes/skyscrapers/cities/<city>.nbt, the file tools/package_cities.py packages); None if that isn't there."""
+    slug = city_build(name)
+    if not slug:
+        return None
+    if slug not in _HARBOUR_SIDE:
+        proto = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'prototypes', 'skyscrapers')
+        side = None
+        try:
+            sys.path.insert(0, proto)
+            import nbt_io
+            root = nbt_io.read_file(os.path.join(proto, 'cities', slug + '.nbt'))
+            X, _, Z = root['size']
+            water = {(b['pos'][0], b['pos'][2]) for b in root['blocks']
+                     if b['pos'][1] == 0 and root['palette'][b['state']]['Name'] == 'minecraft:water'}
+            harbour = {p for p in water if p[0] in (0, X - 1) or p[1] in (0, Z - 1)}
+            todo = list(harbour)
+            while todo:
+                x, z = todo.pop()
+                for q in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+                    if q in water and q not in harbour:
+                        harbour.add(q)
+                        todo.append(q)
+            if len(harbour) >= 400:   # gen/Cities.HARBOUR_MIN
+                edge = {'N': sum((x, 0) in harbour for x in range(X)), 'S': sum((x, Z - 1) in harbour for x in range(X)),
+                        'W': sum((0, z) in harbour for z in range(Z)), 'E': sum((X - 1, z) in harbour for z in range(Z))}
+                side = max(edge, key=edge.get)
+        except (OSError, ImportError, KeyError):
+            side = None
+        finally:
+            if sys.path and sys.path[0] == proto:
+                sys.path.pop(0)
+        _HARBOUR_SIDE[slug] = side
+    return _HARBOUR_SIDE[slug]
+
+
+def build_tiles(name):
+    """Tiles across the square footprint of a place with a city build: the build plus its band (the suburb ring round it,
+    gen/SuburbBand) on every side, ceil((max(size x, size z) + 2 * band) / TILE). The builds keep their size; the footprint
+    is fitted to them (maintainer, 2026-12-05: cities "significantly larger than places not labeled as cities"; T-12)."""
+    meta = city_build_meta(name)
+    if not meta:
+        return None
+    return int(math.ceil((max(meta['size'][0], meta['size'][2]) + 2 * meta.get('band', 60)) / TILE))
+
+
 THEMED_VILLAGE = {'Saffron': 'bca:village/fighting_large', 'Veilstone': 'bca:village/fighting_large', 'Cianwood': 'bca:village/fighting_mid',
                   'Dewford': 'bca:village/fighting_small', 'Lavender': 'bca:village/dark_small', 'Ecruteak': 'bca:village/dark_mid'}
 
@@ -388,7 +446,7 @@ RUINS = [
     # crater lake is sunk into the mountain top and the cone rises out of it, centred on the summit.
     {'region': 'Hoenn', 'name': 'Mt. Chimney (Groudon)', 'at': ('landmark', 'A'), 'legendary': True,
      'structure': {'id': 'cobbleverse:legendary/groudon', 'anchor': 'seabed', 'depth': 2, 'centre': True},
-     'crater': {'radius': 78, 'below': 34, 'bank': 64, 'depth': 24}},
+     'crater': {'radius': 78, 'below': 34, 'bank': 64, 'depth': 24, 'fluid': 'lava'}},   # M-02: a lava crater
     {'region': 'Hoenn', 'name': 'Sealed Chamber', 'at': ('legendary', 'H3'), 'mode': ('water', 1),
      'structure': {'id': 'repurposed_structures:temple_ocean', 'anchor': 'seabed', 'depth': 1}},
     {'region': 'Hoenn', 'name': 'Mt. Pyre', 'at': ('landmark', 'E'), 'structure': 'cobbleverse:crown_cemetery'},
@@ -538,21 +596,6 @@ PORT_TOWNS = {
 # the atlas grid is 8 tiles per unit); atlas cells inside become sea (minecraft:ocean, seabed Y 48). Edges are jittered
 # by smooth noise so the new shores are natural; a town's own footprint is never turned to sea.
 ATLAS_COAST_FIXES = [
-    # Vermilion: on Kanto's south coast in the games, its harbour opening south-east onto the water that Route 12's
-    # Silence Bridge (a bridge route here) crosses. The atlas had 14 rows of land south of the city.
-    ('Kanto', 'Vermilion harbour bay', [(29.5, 33.6), (30.8, 33.0), (33.5, 33.0), (36.0, 33.3), (40.0, 33.6), (43.5, 33.4), (44.6, 33.0),
-                                        (47.0, 33.0), (47.0, 38.2), (44.4, 38.0), (41.0, 37.6), (38.5, 38.3), (36.0, 38.6), (33.5, 37.6),
-                                        (31.5, 36.4), (29.8, 35.2)]),
-    # Dewford: a small island, the town on its south shore and Granite Cave to the north-west. The atlas island ran
-    # 2 km east and south of the town; its eastern and southern parts go back to sea (the Granite Cave cells stay).
-    ('Hoenn', 'Dewford island trimmed', [(14.4, 52.4), (22.5, 52.4), (22.5, 59.5), (3.5, 59.5), (3.5, 56.7), (8.5, 56.4), (11.6, 56.0),
-                                         (14.4, 55.9)]),
-    # Canalave: west-coast harbour city; the atlas had land between the city's canal and the sea to the west.
-    ('Sinnoh', 'Canalave west coast', [(-1.0, 51.5), (3.0, 51.5), (3.0, 56.5), (3.1, 60.0), (2.7, 63.0), (2.2, 66.0), (1.5, 68.5), (-1.0, 69.5)]),
-    # Sunyshore: on the sea to the east, Route 223 leaving north over the water; the atlas had 3-4 rows of land east and
-    # only the water route strip north.
-    ('Sinnoh', 'Sunyshore seafront', [(68.6, 51.5), (76.5, 51.5), (76.5, 67.5), (74.0, 67.2), (72.6, 65.6), (72.0, 63.5), (72.1, 61.0),
-                                      (71.9, 60.2), (69.6, 60.2), (68.6, 59.6)]),
     # Castelia: at the southern tip of mainland Unova, its piers facing south; the atlas ran a peninsula 14 rows south.
     ('Unova', 'Castelia south shore', [(37.4, 64.3), (43.5, 64.4), (44.2, 64.1), (47.0, 64.1), (48.2, 64.5), (52.0, 64.5), (52.0, 79.5), (37.4, 79.5)]),
     # Driftveil: on the west shore of the bay the Driftveil Drawbridge crosses; the atlas drew the bay as a 1-2 tile channel.
@@ -564,56 +607,22 @@ ATLAS_COAST_FIXES = [
     # land between them and the east coast where Route 21 is sea in the games.
     ('Unova', 'Route 21 sea and Undella Bay', [(81.9, 13.8), (88.5, 13.8), (88.5, 40.5), (83.0, 40.5), (80.5, 37.0), (78.6, 34.5), (78.3, 32.2),
                                                (78.8, 30.0), (79.6, 26.0), (79.2, 22.0), (78.9, 18.7), (80.3, 18.7), (81.9, 18.6)]),
-    # Cycling Road (Route 17): in the games it runs south on land along Kanto's west coast, the sea to its west, then
-    # Route 18 turns east to Fuchsia. The atlas had a bay north of Route 18 under the road; fill it (sea stays west of
-    # x 16.5). 'land' turns sea cells inside to land instead, with the given biome (else the nearest land's).
-    ('Kanto', 'Route 17 coast', [(16.6, 31.5), (23.8, 31.5), (24.2, 36.0), (24.0, 41.0), (24.0, 44.5), (24.5, 47.5), (17.6, 48.5),
-                                 (16.6, 45.0), (16.4, 38.0)], 'land', 'minecraft:plains'),
-    # Surf stretches the games have on routes the atlas drew over solid land (see ROUTE_FIXES for the routes themselves).
-    # Route 218: a short land stretch at each end (Jubilife's gate, Canalave's east bank) with the Surf strait between,
-    # opening south-west to the sea off Canalave.
-    ('Sinnoh', 'Route 218 strait', [(6.0, 59.6), (8.8, 59.2), (11.4, 59.8), (11.7, 62.4), (10.6, 64.4), (8.2, 66.4), (5.6, 68.4), (3.0, 70.4),
-                                    (-1.0, 71.0), (-1.0, 67.4), (2.4, 66.0), (4.4, 64.6), (5.8, 63.0)]),
-    # Route 219-220: Sandgem's south shore is a short beach, then sea; Route 221 (Pal Park) is the land across it.
-    ('Sinnoh', 'Route 219-220 sea south of Sandgem', [(11.0, 74.6), (13.0, 73.6), (14.2, 72.6), (15.6, 72.3), (17.5, 72.8), (19.6, 74.0),
-                                                      (20.6, 76.0), (20.4, 80.5), (10.5, 80.5)]),
-    # Route 230: the sea between the Fight Area and Route 229 / the Resort Area, on the Battle Zone's south side.
-    ('Sinnoh', 'Route 230 sea', [(53.8, 28.0), (57.0, 27.6), (60.5, 27.8), (63.2, 28.3), (63.2, 31.5), (53.5, 31.5)]),
-    # Route 118: land east of Mauville, the Surf crossing, then the east bank where Routes 119 and 123 start; the water
-    # opens south into the existing inlet.
-    ('Hoenn', 'Route 118 water', [(33.0, 25.0), (36.5, 24.8), (37.8, 27.0), (37.6, 30.0), (37.2, 33.5), (33.0, 33.5), (32.8, 30.0), (32.8, 27.5)]),
-    # Route 103: the pond-like sea crossing between its west part and Route 110, opening south to the sea.
-    ('Hoenn', 'Route 103 water', [(25.5, 31.3), (28.1, 31.3), (28.1, 34.5), (27.6, 37.8), (25.0, 38.4), (24.0, 37.0), (25.3, 34.5)]),
+    # Cycling Road (Route 17) follows HeartGold/SoulSilver (maintainer, 2026-12-05): a raised road over the sea, with the
+    # sea under it baked into Kanto's map (grid and elevation.bedY). The FireRed/LeafGreen 'Route 17 coast' land fill is gone.
+    # Sinnoh's coast fixes (Canalave west coast, Sunyshore seafront, Route 218 strait, Route 219-220 sea south of Sandgem,
+    # Route 230 sea) are baked into Sinnoh's map, with its coast redrawn from the game's town map (K-10, 2026-12-05).
+    # Kanto, Johto and Hoenn's coasts are redrawn from the games' town maps and baked into their maps (K-10, 2026-12-06),
+    # with Vermilion's harbour bay, Dewford's trimmed island and the Route 103 and Route 118 Surf water in `grid` and
+    # `elevation.bedY`; their coast fixes are gone. Kanto's Cycling Road sea (G-09) stays as the map had it.
 ]
-# Route corrections to the atlas so each route is travelled the way the games have it. Key: (region, atlas route name);
-# value: the routes that replace it, each (name, mode, points) with points in atlas tiles (x = column, y = row, 8 per
-# unit; None = the atlas points). Modes as in the atlas: 'land' roads are cut where they cross 2+ tiles of sea (Surf
-# stretches) and only bridge single-tile jags; 'bridge' roads keep their crossings; 'water' routes get no road.
-ROUTE_FIXES = {
-    # Sinnoh
-    ('Sinnoh', '218'): [('218', 'land', None)],            # Surf strait, not a bridge (see the coast fix)
-    ('Sinnoh', '219–221'): [('219–220', 'water', [(14.8, 70.1), (14.8, 76.6), (20.9, 76.6)]),   # Surf south and east
-                            ('221', 'land', [(20.9, 76.6), (25.2, 76.6)])],                    # Route 221 is land
-    ('Sinnoh', '201'): [('201', 'land', [(9.6, 73.3), (12.2, 72.8), (14.8, 70.1)])],          # into Sandgem from the west
-    # Hoenn
-    ('Hoenn', '118'): [('118', 'land', None)],                                                 # Surf crossing, not a bridge
-    ('Hoenn', '123'): [('123', 'land', [(45.1, 27.3), (45.6, 28.5), (51.3, 28.5), (51.3, 31.0), (39.8, 31.0)])],  # on the shore, not the sea
-    ('Hoenn', '104'): [('104', 'land', [(12.0, 36.4), (9.0, 35.6), (8.2, 33.0), (7.0, 29.5), (5.6, 26.6), (5.0, 25.3)])],  # beach, then north on land
-    ('Hoenn', '114–115'): [('114–115', 'land', [(16.0, 13.4), (11.5, 14.5), (10.0, 16.5), (8.5, 18.5), (6.5, 21.0), (5.0, 25.3)])],
-    # Johto: Routes 40-41 Surf south from Olivine, east of the islets off Cianwood (the atlas line ran over them), past
-    # the Whirl Islands, then north-west into Cianwood. Atlas points x 8 (Olivine and Cianwood exact).
-    ('Johto', '40–41'): [('40–41', 'water', [(18.4, 28.28), (20.0, 31.2), (20.0, 43.2), (14.0, 43.2), (14.0, 38.36), (9.226666667, 38.36)])],
-    # Kanto: Route 12 is the boardwalk over the sea; Routes 13-15 run west to Fuchsia on land.
-    ('Kanto', '24–25'): [('24–25', 'bridge', None)],   # Route 24 is Nugget Bridge over the water north of Cerulean
-    ('Kanto', '12–15'): [('12–15', 'bridge', [(45.1, 22.4), (45.1, 37.0), (42.5, 38.6), (38.5, 39.5), (37.0, 42.0), (33.0, 44.6), (28.8, 45.9)])],
-}
 # Towns whose big story building stands beside the village grow by a few tiles on the side the games put it, so the
 # building stays inside the town's flattened ground. Offsets (row, column) from the town's top-left tile; land only. The
 # village stays at the centre of the original square ("centre" in places.json).
 TOWN_GROWTH = {
     'Pallet': [(-1, -1), (-1, 0), (0, -1)],                       # Ash's house: the player's house, north-west
     'Cinnabar': [(-1, 1), (-1, 2), (0, 2)],                       # Blaine's gym, north-east of the island town
-    'Veilstone': [(-1, -1), (-1, 0), (-1, 1), (0, -1), (1, -1)],  # Team Galactic HQ, north-west corner of the city
+    # (Veilstone's growth for Team Galactic HQ is gone: the HQ stands on its city build's own S1 plot, 112 x 80, and the
+    # footprint now holds the whole build and its band; T-12.)
 }
 # Biome corrections so places a player knows by their environment look the way the games have them (docs/biome-audit.md).
 # Each: (region, label, shape, to, options). shape: ('ellipse', cx, cy, rx, ry) or ('poly', [(x, y), ...]) in the
@@ -666,7 +675,7 @@ BIOME_FIXES = [
     # Route 228: a sandstorm desert "with oasis pools and small patches of grass"; red sand for Stark Mountain's dust (B4).
     ('Sinnoh', 'Route 228 desert', ('poly', [(7.6, 2.0), (8.4, 1.95), (8.4, 3.0), (7.7, 3.05)]), 'terralith:red_oasis', {'small': True}),
     ('Sinnoh', 'Route 229 forest', ('poly', [(7.0, 2.95), (8.4, 2.95), (8.45, 3.5), (7.0, 3.5)]),
-     {'minecraft:mangrove_swamp': 'minecraft:forest', 'minecraft:jungle': 'minecraft:forest'}, {}),
+     {'minecraft:mangrove_swamp': 'minecraft:forest', 'minecraft:jungle': 'minecraft:forest'}, {'small': True}),   # small since Sinnoh's coast redraw (K-10): Route 229 is a strip of land
     # Route 225, Survival Area and Fight Area: a rugged, wooded mountain path in the cold north-east, not jungle (A9).
     ('Sinnoh', 'Route 225 woods', ('poly', [(6.1, 1.8), (7.2, 1.8), (7.2, 2.95), (6.1, 2.95)]),
      {'minecraft:jungle': 'minecraft:forest', 'minecraft:sparse_jungle': 'minecraft:old_growth_pine_taiga', 'terralith:lush_valley': 'terralith:valley_clearing'}, {}),
@@ -744,8 +753,8 @@ BIOME_FIXES = [
     # Route 118's west shore, where Route 119's river reaches the sea: a tropical river mouth (B6).
     ('Hoenn', 'Route 118 mangroves', ('ellipse', 4.72, 3.5, 0.38, 0.4), {'terralith:amethyst_rainforest': None, 'terralith:savanna_slopes': None, '*': 'minecraft:mangrove_swamp'}, {'max_level': 1, 'small': True}),
     # Mt. Pyre: a tall misty mountain on its island (C2; raised by LAND_EXTENSIONS 'Mt. Pyre'): rock up high, woods below.
-    ('Hoenn', 'Mt. Pyre woods', ('ellipse', 4.95, 4.85, 0.6, 0.55), {'*': 'terralith:cloud_forest'}, {'max_level': 4, 'beach': True, 'small': True}),
-    ('Hoenn', 'Mt. Pyre rock', ('ellipse', 4.95, 4.85, 0.6, 0.55), {'*': 'minecraft:stony_peaks'}, {'min_level': 5, 'beach': True, 'small': True, 'allow_low': True}),
+    ('Hoenn', 'Mt. Pyre woods', ('ellipse', 4.67, 4.5, 0.65, 0.65), {'*': 'terralith:cloud_forest'}, {'max_level': 4, 'beach': True, 'small': True}),
+    ('Hoenn', 'Mt. Pyre rock', ('ellipse', 4.67, 4.5, 0.65, 0.65), {'*': 'minecraft:stony_peaks'}, {'min_level': 5, 'beach': True, 'small': True, 'allow_low': True}),
     # Routes 101-103: tropical Hoenn, no temperate birch (D6).
     ('Hoenn', 'Routes 101-103', ('poly', [(1.4, 3.9), (3.3, 3.9), (3.3, 5.8), (1.4, 5.8)]), {'minecraft:birch_forest': 'minecraft:forest'}, {}),
     # Route 110 north of Slateport: the coastal savanna as one plateau patch.
@@ -1518,6 +1527,10 @@ ELEVATION_FIXES = [
      {'level': 0, 'ring': 4, 'keep_biomes': ['terralith:rocky_mountains'], 'keep_min_level': 6, 'max_step': 2, 'pools': (5, 20, 40)}),
     # Giant Chasm: a crater with a forest floor (D9): the floor lowered to level 2 inside a rim of level 5.
     ('Unova', 'Giant Chasm crater', ('ellipse', 8.94, 2.14, 0.3, 0.27), {'level': 2, 'ring': 1, 'rim': 5, 'max_step': 3, 'keep_min_level': 7}),
+    # Rusturf Tunnel: the rock ridge it cuts through just west of Verdanturf, joining the high ground to its north. The
+    # atlas left the tunnel under level 2-4 ground. ('raise': ground is only raised, and towns keep their height.)
+    # Waiting for the maintainer's OK on the render (views/map-fidelity/rusturf_ridge_preview.png); uncomment to apply.
+    # ('Hoenn', 'Rusturf ridge', ('ellipse', 1.92, 3.2, 0.16, 0.25), {'level': 5, 'ring': 2, 'raise': True}),
 ]
 
 # Land the atlas frame cut off, added back on a landmass's grid (after build_grids, before the elevation fixes), e.g.
@@ -1539,15 +1552,18 @@ LAND_EXTENSIONS = [
     # The mushroom islet in Kanto's southern sea (B11), clear of Mt. Ember and Birth Island.
     ('Kanto', 'Mushroom isle', ('ellipse', 2.4, 7.95, 0.42, 0.37), 'minecraft:mushroom_fields', {'level': 2}),
     # Mt. Pyre: a tall misty mountain on its island (C2), peaking at about Y 180 within three tiles of the shore.
-    ('Hoenn', 'Mt. Pyre', ('ellipse', 4.95, 4.8, 0.55, 0.5), 'minecraft:forest', {'level': 7, 'step': 3}),
+    # (Mt. Pyre and the Ever Grande cliffs are fitted to the islands of Hoenn's coast redraw, K-10 2026-12-06.)
+    ('Hoenn', 'Mt. Pyre', ('ellipse', 4.67, 4.5, 0.6, 0.6), 'minecraft:forest', {'level': 7, 'step': 3}),
     # Ever Grande: the island's east half rises in cliffs (D7), away from the town and the League.
-    ('Hoenn', 'Ever Grande cliffs', ('ellipse', 11.35, 5.3, 0.4, 0.45), 'terralith:lush_valley', {'level': 4, 'step': 2, 'min_tpu': 6}),
+    ('Hoenn', 'Ever Grande cliffs', ('ellipse', 11.37, 5.52, 0.24, 0.2), 'terralith:lush_valley', {'level': 4, 'step': 2, 'min_tpu': 6}),
     # Mirage Island on Route 130, west of Pacifidlog: a low islet for the mirage isles biome.
     ('Hoenn', 'Mirage Island', ('ellipse', 5.7, 6.1, 0.45, 0.4), 'terralith:mirage_isles', {'level': 2, 'min_tpu': 6}),
     # Iron Island: a rocky mine island off Canalave (A5, C3).
-    ('Sinnoh', 'Iron Island', ('ellipse', 1.17, 4.1, 0.35, 0.3), 'minecraft:windswept_gravelly_hills', {'level': 4, 'step': 2, 'min_tpu': 6}),
+    # (Iron Island and Fullmoon Island are sized to the islets of Sinnoh's coast redraw, K-10 2026-12-05; Iron Island keeps
+    # two tiles more on its west side so the mine's entrance passage surfaces outside the cavern, where the boat lands.)
+    ('Sinnoh', 'Iron Island', ('ellipse', 1.1, 4.26, 0.3, 0.16), 'minecraft:windswept_gravelly_hills', {'level': 4, 'step': 2, 'min_tpu': 6}),
     # Fullmoon Island off Canalave (Cresselia; B8), beside the pack's own fullmoon_island structure.
-    ('Sinnoh', 'Fullmoon Island', ('ellipse', 1.1, 0.3, 0.35, 0.3), 'terralith:moonlight_grove', {'level': 3, 'min_tpu': 6}),
+    ('Sinnoh', 'Fullmoon Island', ('ellipse', 1.1, 0.14, 0.34, 0.1), 'terralith:moonlight_grove', {'level': 3, 'min_tpu': 6}),
 ]
 # Named lakes and per-lake options: (region, (x, y) atlas units near the lake centre, name, options). 'rimQuantile' sets
 # which share of the ground round the shore the water sits under (default 0.2, the low ground): 0.5 raises a lake whose
@@ -1796,19 +1812,19 @@ def level_mid_y(lvl):
     lo = LEVEL_Y[lvl - 1] if lvl > 0 else SEA_Y
     return (lo + (LEVEL_Y[lvl] if lvl < len(LEVEL_Y) else lo + 40)) / 2
 
-# Stretches of land routes the games make caves (the atlas draws them as land): (region, route name) -> the cave system
-# the route passes through. The part of the route within ROUTE_CAVE_REACH atlas units of that cave's footprint becomes a
+# Stretches of land routes the games make caves (the atlas draws them as land): a route's `throughCave` names the cave
+# system it passes through. The part of the route within ROUTE_CAVE_REACH atlas units of that cave's footprint becomes a
 # cave route (a tunnel); a land stub shorter than ROUTE_CAVE_STUB left at either end joins the cave.
-ROUTE_CAVES = {
-    ('Kanto', '22\u201323'): 'Victory Road',
-    ('Kanto', '3\u20134'): 'Mt. Moon',
-    ('Johto', '32\u201333'): 'Union Cave',
-    ('Sinnoh', '203'): 'Oreburgh Gate',
-    ('Sinnoh', '204–205'): 'Ravaged Path',
-    ('Unova', '6'): 'Chargestone Cave',
-    ('Unova', '22\u201323 / Victory Road'): 'Victory Road \u00b7 Black/White',
-}
 ROUTE_CAVE_REACH, ROUTE_CAVE_STUB = 0.12, 0.3
+
+# Where the games put each cavern's way in comes from the Caves map: caveSystems[].access lists one entrance passage
+# per target. Without it the passage surfaces by whatever road or town is nearest. A target is a route ('Route 42': that
+# route and its numbered parts; '=Route 5–6': that part only; sea routes too, for island caves), a town ('town:Dewford')
+# or 'island': the land over the cavern, for a cave island reached by boat. The mouth is the passage end nearest the
+# target; a mouth by a sea route gets no road. A target with no land near enough falls back to the nearest road.
+# caveSystems[].boatFrom names the town a boat leaves from for an 'island' cave: a sea route runs from the town's shore
+# to the island's cave mouth. A route's `fromCave` (routes[]) starts the route inside that cavern instead of at a town.
+CAVERN_ACCESS_REACH = 16   # tiles past the shortest passage searched for a mouth by a pinned target
 
 # Land routes and the ground round them: along a route the elevation never steps more than one level from tile to tile
 # (peaks under the line are lowered), and the tiles beside it (ROUTE_BAND tiles either side) rise at most one level per
@@ -1877,6 +1893,22 @@ def add_switchbacks(lm):
             rise = abs(level_mid_y(int(lm.elev[r1][c1])) - level_mid_y(int(lm.elev[r0][c0])))
             if rise / (TILE * math.hypot(r1 - r0, c1 - c0)) > SWITCHBACK_GRADE:
                 sb.append({'at': i, 'rise': round(rise)})
+        # The links into a town at either end: the route's first or last tile against the town tile beside it (Route
+        # 216-217 climbed ~110 blocks in ~60 out of Celestic, whose tile is level 3 under a level-9 summit tile).
+        # 'at' -1 is the start town -> first tile; 'at' len(path) - 1 is the last tile -> end town.
+        for i, end in ((-1, path[0]), (len(path) - 1, path[-1])):
+            r0, c0 = end[0] - 1, end[1] - 1
+            if not (0 <= r0 < lm.rows and 0 <= c0 < lm.cols) or lm.features[r0][c0] in ('C', 'E') or lm.elev[r0][c0] == '.':
+                continue
+            towns = [(r0 + dr, c0 + dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1) if (dr or dc)
+                     and 0 <= r0 + dr < lm.rows and 0 <= c0 + dc < lm.cols and lm.features[r0 + dr][c0 + dc] == 'T' and lm.elev[r0 + dr][c0 + dc] != '.']
+            if not towns:
+                continue
+            rt_ = min(towns, key=lambda t: math.hypot(t[0] - r0, t[1] - c0))
+            rise = abs(level_mid_y(int(lm.elev[r0][c0])) - level_mid_y(int(lm.elev[rt_[0]][rt_[1]])))
+            # the road meets the town at its edge, half a tile from the route tile's centre
+            if rise / (TILE * 0.5 * math.hypot(rt_[0] - r0, rt_[1] - c0)) > SWITCHBACK_GRADE:
+                sb.append({'at': i, 'rise': round(rise), 'town': True})
         if sb:
             rt['switchbacks'] = sb
             got.append(f"{rt['name']} ({len(sb)})")
@@ -1912,6 +1944,19 @@ def apply_elevation_fixes(lm):
                                 dist[t] = d
                                 nxt.append(t)
                 frontier = nxt
+            if opt.get('raise'):   # a ridge: up to the level inside, one level less per tile outward, never lowered
+                raised = 0
+                for (r, c), d in dist.items():
+                    if (r, c) in town_cells or lm.elev[r][c] == '.':
+                        continue
+                    want = opt['level'] - d
+                    if want > int(lm.elev[r][c]):
+                        lm.elev[r][c] = str(want)
+                        lm.elevY[r][c] = max(lm.elevY[r][c] or 0, level_mid_y(want))
+                        raised += 1
+                lm.report['notes'].append(f"{m['name']}: ridge '{label}': {raised} tiles raised (to level {opt['level']} inside, "
+                                          f"one level less per tile around it) (ELEVATION_FIXES).")
+                continue
             # target: the wetland level inside, one level more per tile outward, never above the old ground
             new = {}
             for (r, c), d in dist.items():
@@ -1975,10 +2020,13 @@ def add_wetland_pools(lm):
         lm.report['notes'].append(f"{lm.name}: wetland '{label}': {len(picked)} shallow pools (ELEVATION_FIXES).")
 
 def town_size(t):
-    """Tiles across a town's square: 4 for big cities, 3 for cities and pack-village towns, 2 for the hand-made CCS
-    towns; one more for a town or city with a gym
+    """Tiles across a town's square. A place with a city build (the big cities, Mauville, Rustboro, Slateport) is sized
+    from its build and band (build_tiles: 5 or 6). Otherwise 4 for big cities, 3 for cities and pack-village towns, 2 for
+    the hand-made CCS towns; one more for a town or city with a gym
     or a big story/landmark building (Ecruteak's towers, Eterna's Galactic building), so at least 10 houses fit beside
     it. Floating towns and towns grown by TOWN_GROWTH keep their size."""
+    if t['kind'] != 'water town' and build_tiles(t['name']):
+        return build_tiles(t['name'])
     n = 4 if t['name'] in BIG_CITIES else 3 if t['kind'] in ('city', 'version site') else 2
     if t['kind'] != 'water town' and t['name'] not in BIG_CITIES and t['name'] not in TOWN_GROWTH and (
             t['name'] in GYMS or has_big_building(t['name']) or t['name'] in STORY_BUILDINGS):
@@ -1990,6 +2038,10 @@ def town_size(t):
     return n
 
 
+LAKE_TOWN_GAP = 24     # blocks of shore a round lake keeps from a town footprint (keep_lake_off_towns, T-12)
+LAKE_TOWN_MOVE = 240   # blocks a round lake moves at most to clear the towns
+LAKE_TOWN_MIN_R = 0.6  # smallest share of its radius a round lake shrinks to when moving it can't clear the towns
+LAKE_NUDGE = 2         # tiles: farthest a city-build footprint is moved to keep it off a lake's water (plan_towns, T-12)
 PORT_SIDES = {'N': (-1, 0), 'S': (1, 0), 'E': (0, 1), 'W': (0, -1)}
 PORT_OPEN_SEA = 400     # tiles: an ocean area at least this big counts as open sea
 PORT_MAX_INLET = 3      # tiles: longest inlet the converter cuts to reach open sea (longer means the coast is wrong: fix it in ATLAS_COAST_FIXES)
@@ -2204,19 +2256,21 @@ class Landmass:
         self.awater = [[None] * acols for _ in range(arows)]
         self.aowner = [[None] * acols for _ in range(arows)]   # (region, cave id) or None
         self.regions = regions
-        for m, xoff in regions:   # ROUTE_FIXES (routes travelled as in the games)
+        for m, xoff in regions:   # route stretches (routes[].stretches: each route travelled as in the games)
             if m.get('_route_fixes_done'):
                 continue
             m['_route_fixes_done'] = True
             out = []
             for rt in m['routes']:
-                fix = ROUTE_FIXES.get((m['name'], rt['name']))
+                fix = rt.get('stretches')
                 if not fix:
                     out.append(rt)
                     continue
-                for name, mode, pts in fix:
-                    out.append(dict(rt, name=name, mode=mode, pts=rt['pts'] if pts is None else [(x / A, y / A) for x, y in pts]))
-                report['notes'].append(f"{m['name']}: route {rt['name']} ({rt['mode']}) → " + ', '.join(f'{n} ({mo})' for n, mo, _ in fix) + ' (ROUTE_FIXES).')
+                rest = {k: v for k, v in rt.items() if k != 'stretches'}
+                for s in fix:   # a stretch keeps the route's other fields; no pts = the route's own line
+                    out.append(dict(rest, **{k: v for k, v in s.items() if k != 'pts'},
+                                    pts=rt['pts'] if s.get('pts') is None else [tuple(q) for q in s['pts']]))
+                report['notes'].append(f"{m['name']}: route {rt['name']} ({rt['mode']}) → " + ', '.join(f"{s['name']} ({s['mode']})" for s in fix) + ' (stretches).')
             m['routes'] = out
         for m, xoff in regions:
             ox = int(round(xoff * A))
@@ -2302,6 +2356,26 @@ class Landmass:
     def family(self, key):
         return self.B[key][4] if key in self.B else 'ocean'
 
+    def thin_raised_water(self):
+        """Atlas cells of raised water (river tiles above sea level + 4) in groups no more than two cells across at any
+        cell, along a row or a column: streams and canals, not lakes."""
+        ag = self.agrid
+        raised = {(r, c) for r in range(len(ag)) for c in range(len(ag[0]))
+                  if self.family(ag[r][c]) == 'river' and self.awater[r][c] is not None and self.awater[r][c] > SEA_Y + 4}
+        out = set()
+        for grp in components(raised):
+            g = set(grp)
+            def run(r, c, dr, dc):
+                n = 1
+                for sgn in (1, -1):
+                    k = 1
+                    while (r + sgn * dr * k, c + sgn * dc * k) in g:
+                        n += 1; k += 1
+                return n
+            if len(g) >= 2 and all(min(run(r, c, 0, 1), run(r, c, 1, 0)) <= 2 for r, c in g):
+                out |= g
+        return out
+
     def biome_id(self, key):
         bid = self.B[key][1]
         if not self.keep_replaced and bid in REPLACED:
@@ -2376,6 +2450,17 @@ class Landmass:
             near = Counter(codes[rr][cc] for rr in range(r - 2, r + 3) for cc in range(c - 2, c + 3)
                            if 0 <= rr < rows and 0 <= cc < cols and codes[rr][cc] not in (None, '.', '~'))
             codes[r][c] = near.most_common(1)[0][0] if near else '~'
+        # A strip of raised water at most two atlas tiles across (a stream or a town's canal drawn as river tiles, such as
+        # Canalave's canal beside the sea) is no lake: as one it became a round lake scaled up to the games' area (Y 72
+        # beside Canalave, Route 218's end and the city's edge in its water). Its tiles stay land; rivers are the map's lines.
+        strip = self.thin_raised_water()
+        if strip:
+            fx_of = lambda r, c: (min(len(ag) - 1, int((r + 0.5) / tpu * A)), min(len(ag[0]) - 1, int((c + 0.5) / tpu * A)))
+            gone = [(r, c, wy) for r, c, wy in self.elevated_water if fx_of(r, c) in strip]
+            if gone:
+                self.elevated_water = [w for w in self.elevated_water if fx_of(w[0], w[1]) not in strip]
+                ys = [wy for _, _, wy in gone]
+                self.report['notes'].append(f'{self.name}: narrow strip of raised water ({len(gone)} tiles, Y {min(ys)}-{max(ys)}) is a stream or canal, not made a lake.')
         # Thin strips of river water drawn as tiles become land plus a smooth river line (a 1-2 tile strip
         # would be a 80-160 block wide, ruler-straight canal). Wide water stays open water.
         self.auto_rivers = []
@@ -2517,11 +2602,17 @@ class Landmass:
         spread apart: crowded pairs push each other apart along the axis they already lie along (west stays west, north
         stays north), a little at a time, until every pair has a tile of open ground between footprints and two towns a
         route links have min_road tiles of road between their edges. Footprint tiles over water become low land (the
-        town stays whole); a water town keeps open sea."""
+        town stays whole); a water town keeps open sea. A place with a city build keeps its whole square even where the
+        original-scale map has sea under it, except a port's harbour side (port_shape). No town footprint is placed over a
+        lake's water while a spot nearby is free of it (T-12)."""
         self.town_plan, self.town_shift, self.town_masks = {}, {}, {}
+        shapes = {}   # town -> footprint offsets other than the plain square (a port city's harbour side, port_shape)
+        lake_tiles = {(r, c) for r, c, _ in self.elevated_water}
         def foot(r0, c0, n, name):
             if self.ref_masks and name in self.ref_masks:   # exactly the footprint the town has at REF_TPU
                 return [(r0 + a, c0 + b) for a, b in self.ref_masks[name]]
+            if name in shapes:
+                return [(r0 + a, c0 + b) for a, b in shapes[name]]
             cells = [(r, c) for r in range(r0, r0 + n) for c in range(c0, c0 + n)]
             cells += [(r0 + dr, c0 + dc) for dr, dc in TOWN_GROWTH.get(name, []) if (r0 + dr, c0 + dc) not in cells]
             return cells
@@ -2546,6 +2637,9 @@ class Landmass:
                 n = town_size(t)
                 cr, cc = self.tile_of(t['x'] + xoff, t['y'])
                 r0, c0 = cr - (n - 1) // 2, cc - (n - 1) // 2
+                shape = self.port_shape(t['name'], r0, c0, n)
+                if shape:
+                    shapes[t['name']] = shape
                 offs = [(r - r0, c - c0) for r, c in foot(r0, c0, n, t['name'])]
                 towns.append((m['name'], xoff, t, n, r0, c0, offs))
         need = lambda a, b: max(1, self.min_road) if frozenset((a, b)) in links else 1   # tiles of ground between edges
@@ -2555,6 +2649,17 @@ class Landmass:
             gr = max(pb[0] + rb[0] - (pa[0] + ra[1]), pa[0] + ra[0] - (pb[0] + rb[1])) - 1
             gc = max(pb[1] + rb[2] - (pa[1] + ra[3]), pa[1] + ra[2] - (pb[1] + rb[3])) - 1
             return gr, gc
+        # Towns whose atlas spot is on a small island (at most 400 tiles at the original scale), read from the atlas grid so
+        # it is the same island at every scale (at the test scale Dewford's coarse island touches the mainland): spreading
+        # leaves them be
+        size_of = {}
+        for g in components([(r, c) for r in range(len(self.agrid)) for c in range(len(self.agrid[0])) if self.agrid[r][c] != 'O']):
+            for x in g:
+                size_of[x] = len(g)
+        island = {t['name'] for _, xoff_, t, _, _, _, _ in towns
+                  if t['kind'] != 'water town' and size_of.get((int(t['y'] * 8), int((t['x'] + xoff_) * 8)), 10 ** 9) <= 400 * (8 / REF_TPU) ** 2}
+        if island:
+            self.report['notes'].append(f"{self.name}: island towns kept on their islands when crowded towns spread: {', '.join(sorted(island))}.")
         # 1. spread crowded towns apart (floating positions), each step a quarter of the shortfall per town
         pos = {t['name']: [float(r0), float(c0)] for _, _, t, _, r0, c0, _ in towns}
         names = [t['name'] for _, _, t, _, _, _, _ in towns]
@@ -2571,15 +2676,19 @@ class Landmass:
                     d = (want - max(gr, gc)) / 4 + 0.05
                     sgn = 1 if pos[nb][ax] + (box[nb][0 if ax == 0 else 2] + box[nb][1 if ax == 0 else 3]) / 2 >= \
                         pos[na][ax] + (box[na][0 if ax == 0 else 2] + box[na][1 if ax == 0 else 3]) / 2 else -1
-                    pos[na][ax] -= sgn * d
-                    pos[nb][ax] += sgn * d
+                    # An island town (Dewford, Cinnabar...) stays on its island: the mainland town takes the whole push.
+                    # (T-12: the city builds' larger footprints rippled down Hoenn's south coast and pushed Dewford off its
+                    # island at the test scale, 179 blocks from where Route 105-106 comes ashore.)
+                    ia, ib = na in island, nb in island
+                    pos[na][ax] -= sgn * d * (0 if ia and not ib else 2 if ib and not ia else 1)
+                    pos[nb][ax] += sgn * d * (0 if ib and not ia else 2 if ia and not ib else 1)
                     moved = True
             if not moved:
                 break
-        # 2. whole tiles, in atlas order; a small search fixes what rounding broke
+        # 2. whole tiles, island towns first (they keep their spot), then in atlas order; a small search fixes what rounding broke
         placed = []
         inside = lambda cells: all(1 <= r < self.rows - 1 and 1 <= c < self.cols - 1 for r, c in cells)
-        for region, xoff, t, n, ar0, ac0, offs in towns:
+        for region, xoff, t, n, ar0, ac0, offs in sorted(towns, key=lambda e: e[2]['name'] not in island):
             name = t['name']
             def clash(cells):
                 for nm in placed:
@@ -2594,25 +2703,37 @@ class Landmass:
             short = [(min(max(abs(r - a), abs(c - b)) for r, c in mine for a, b in atlas_cells[nm]) - 1 - need(nm, name), nm)
                      for nm in atlas_cells if nm != name]
             why = min(short)[1] if short and min(short)[0] < 0 else None   # the town it crowds most at the atlas spots
-            for k in range(0, 13):
-                shifts = sorted({(a, b) for a in range(-k, k + 1) for b in range(-k, k + 1) if max(abs(a), abs(b)) == k},
-                                key=lambda d: (math.hypot(base[0] + d[0] - ar0, base[1] + d[1] - ac0)
-                                               + 0.6 * sum(1 for r, c in foot(base[0] + d[0], base[1] + d[1], n, name)
-                                                           if not self.is_land(r, c)) * (t['kind'] != 'water town'),   # stay on land
-                                               math.hypot(*d)))
-                for d in shifts:
-                    cells = foot(base[0] + d[0], base[1] + d[1], n, name)
-                    if inside(cells) and not clash(cells):
-                        best = (base[0] + d[0] - ar0, base[1] + d[1] - ac0)
-                        break
-                if best:
-                    break
+            # Kept off lakes: the places whose footprint grew to fit their city build (T-12). Other towns over a lake keep their
+            # spot and get a warning (build_places, the lakes).
+            on_lake = lambda cells: bool(build_tiles(name)) and any(x in lake_tiles for x in cells)
+            def search(avoid_lake):
+                for k in range(0, 13):
+                    shifts = sorted({(a, b) for a in range(-k, k + 1) for b in range(-k, k + 1) if max(abs(a), abs(b)) == k},
+                                    key=lambda d: (math.hypot(base[0] + d[0] - ar0, base[1] + d[1] - ac0)
+                                                   + 0.6 * sum(1 for r, c in foot(base[0] + d[0], base[1] + d[1], n, name)
+                                                               if not self.is_land(r, c)) * (t['kind'] != 'water town'),   # stay on land
+                                                   math.hypot(*d)))
+                    for d in shifts:
+                        cells = foot(base[0] + d[0], base[1] + d[1], n, name)
+                        if inside(cells) and not clash(cells) and not (avoid_lake and on_lake(cells)):
+                            return (base[0] + d[0] - ar0, base[1] + d[1] - ac0)
+                return None
+            best = search(True)
+            plain = search(False)   # where it would stand if lakes didn't count
+            # Off the lake by at most LAKE_NUDGE tiles: further (Hearthome went 4 rows south into the Great Marsh at the test
+            # scale) it stays where it was, with a warning.
+            if best is None or (plain is not None and max(abs(best[0] - plain[0]), abs(best[1] - plain[1])) > LAKE_NUDGE):
+                best = plain
+                if best is not None:
+                    self.report['warnings'].append(f"{region}: {name}'s footprint covers a lake's water: no spot within {LAKE_NUDGE} tiles is clear of it (T-12).")
             best = best or (0, 0)
+            off_lake = plain is not None and best != plain
             if best != (0, 0):
                 near = why or '?'
                 road = frozenset((near, name)) in links and self.min_road > 1
-                self.report.setdefault('nudges', []).append((region, name, best, near, road))
+                self.report.setdefault('nudges', []).append((region, name, best, 'a lake' if off_lake else near, road and not off_lake))
                 self.report['notes'].append(f"{region}: {name} nudged {best[0]:+d} rows, {best[1]:+d} columns (tiles) " + (
+                    "to keep its footprint off a lake's water." if off_lake else
                     (f"to keep {self.min_road} tiles of road" if road else "to keep a tile of open ground") + f" from {near} at this scale."
                     if why else "along with the crowded towns spread around it at this scale."))
                 self.town_shift[(round(t['x'] + xoff, 6), round(t['y'], 6))] = (best[1] / self.tpu, best[0] / self.tpu)
@@ -2621,9 +2742,12 @@ class Landmass:
             self.town_plan[name] = (r0, c0, n, cells)
             placed.append(name)
             water_town = t['kind'] == 'water town'
+            # A city with a build keeps its whole footprint (its harbour side already cut back by port_shape): the sea under
+            # it becomes low land at every scale, the original one included, so the build and its band fit (T-12).
+            whole = not water_town and bool(build_tiles(name))
             self.town_masks[name] = sorted((r - r0, c - c0) for r, c in cells
-                                           if 0 <= r < self.rows and 0 <= c < self.cols and self.is_land(r, c) != water_town)
-            if water_town or not self.ref_masks:
+                                           if 0 <= r < self.rows and 0 <= c < self.cols and (whole or self.is_land(r, c) != water_town))
+            if water_town or (not self.ref_masks and not whole):
                 continue
             for r, c in cells:   # a coastal town keeps its whole footprint: water under it becomes low land
                 if self.codes[r][c] == '.':
@@ -2632,6 +2756,54 @@ class Landmass:
                     self.codes[r][c] = near_c.most_common(1)[0][0] if near_c else '~'
                     self.elev[r][c], self.elevY[r][c] = '1', SEA_Y + 4
                     self.report.setdefault('town_land', Counter())[name] += 1
+
+    def port_shape(self, name, r0, c0, n):
+        """A coastal city with a build: its port comes first (maintainer, 2026-12-05: "it's okay if they get carved out a
+        little bit in order to make space for their ports"). On a harbour side the footprint ends at the build's own edge,
+        with no band there, so the harbour opens onto the sea and not onto a strip of filled land. Harbour sides: the
+        PORT_TOWNS side (the converter's harbour basin and pier) and the side the build's own harbour water opens on
+        (build_harbour_side). Cities.plan centres the build on the footprint, so across each such axis the footprint keeps
+        ceil(build extent / TILE) of its n tiles: the band goes on both ends of that axis. Which strip of the square is kept is
+        read from the original-scale coast: as much water just past the harbour edge, then as much land under the town, as
+        possible (the square slides inland). Offsets from (r0, c0), or None for the plain square. Worked out at the original
+        scale only; other scales carry the footprint over (ref_masks)."""
+        meta = city_build_meta(name)
+        if not meta or self.ref_masks:
+            return None
+        sides = []
+        if name in PORT_TOWNS:
+            sides.append(PORT_TOWNS[name]['side'])
+        # The build's own harbour (Goldenrod's is on its west side, off any PORT_TOWNS entry), for a city on the coast: sea
+        # under the square or in the tile ring round it at the original scale. Inland, a build's harbour water stays as built.
+        ring = [(r, c) for r in range(r0 - 1, r0 + n + 1) for c in range(c0 - 1, c0 + n + 1)]
+        hs = build_harbour_side(name) if name in PORT_TOWNS or any(not self.is_land(r, c) for r, c in ring) else None
+        if hs and hs not in sides:
+            sides.append(hs)
+        keep = {0: range(n), 1: range(n)}   # rows, columns kept (offsets)
+        for side in sides:
+            dr, dc = PORT_SIDES[side]
+            ax = 1 if dc else 0
+            if len(keep[ax]) < n:
+                continue   # this axis is already cut (the port and the build's harbour on opposite sides)
+            extent = meta['size'][0] if ax else meta['size'][2]   # the build's width across this side (built unturned)
+            k = min(n, int(math.ceil(extent / TILE)))
+            if k >= n:
+                continue
+            best = None
+            for o in range(n - k + 1):
+                rows = range(o, o + k) if ax == 0 else keep[0]
+                cols = range(o, o + k) if ax == 1 else keep[1]
+                cells = {(r0 + a, c0 + b) for a in rows for b in cols}
+                front = {(r + dr, c + dc) for r, c in cells} - cells
+                score = (2 * sum(1 for f in front if not self.is_land(*f)) + sum(1 for x in cells if self.is_land(*x)), -abs(o - (n - k) / 2))
+                if best is None or score > best[0]:
+                    best = (score, range(o, o + k))
+            keep[ax] = best[1]
+            self.report['notes'].append(f"{name}: footprint cut back to its build on the {side} (harbour) side, "
+                                        f"{len(keep[0])} x {len(keep[1])} of its {n} x {n} tiles (T-12).")
+        if len(keep[0]) == n and len(keep[1]) == n:
+            return None
+        return [(a, b) for a in keep[0] for b in keep[1]]
 
     def bed_at(self, x, y):
         """Planned ground Y (bedY) at atlas point (x, y) of the combined frame, or None (sea / outside)."""
@@ -2759,14 +2931,14 @@ class Landmass:
                 if t['name'] == 'Pallet':
                     self.spawn = ((c0 + n / 2) * TILE, (r0 + n / 2) * TILE)
             self.make_ports(region, town_tiles)   # PORT_TOWNS: shore on the sea side, pier, ship, lighthouse
-            # --- route stretches the games make caves (ROUTE_CAVES): the cave part becomes a tunnel route
+            # --- route stretches the games make caves (routes[].throughCave): the cave part becomes a tunnel route
             routes_here = []
             for rt in m['routes']:
-                cave_name = ROUTE_CAVES.get((region, rt['name']))
+                cave_name = rt.get('throughCave')
                 cs = next((c for c in m['caveSystems'] if c['name'] == cave_name), None) if cave_name else None
                 if not cs or rt['mode'] != 'land':
                     if cave_name and not cs:
-                        self.report['notes'].append(f"{region}: ROUTE_CAVES cave '{cave_name}' not found for {rt['name']}.")
+                        self.report['notes'].append(f"{region}: throughCave '{cave_name}' not found for {rt['name']}.")
                     routes_here.append(rt)
                     continue
                 oid = int(cs['id'][1:])
@@ -2799,7 +2971,7 @@ class Landmass:
                 if i0 > 0: routes_here.append({**rt, 'pts': thin(dense[:i0 + 1])})
                 routes_here.append({**rt, 'name': rt['name'] + ' / ' + cave_name.split(' \u00b7')[0], 'mode': 'tunnel', 'pts': thin(dense[i0:i1 + 1])})
                 if i1 < len(dense) - 1: routes_here.append({**rt, 'name': rt['name'] + ' (2)', 'pts': thin(dense[i1:])})
-                self.report['notes'].append(f"{region}: the {cave_name} stretch of route {rt['name']} is a cave route (ROUTE_CAVES).")
+                self.report['notes'].append(f"{region}: the {cave_name} stretch of route {rt['name']} is a cave route (throughCave).")
             m = {**m, 'routes': routes_here}
             # --- tunnels (cave routes)
             tunnel_names = []
@@ -2987,10 +3159,23 @@ class Landmass:
                 for ry, rx, n_ in getattr(self, 'ref_lakes', []):
                     if groups:
                         p_ = (ry * self.tpu + self.M, rx * self.tpu + self.M)
-                        gi = min(range(len(groups)), key=lambda i: min(math.hypot(r + 0.5 - p_[0], c + 0.5 - p_[1]) for r, c in groups[i]))
-                        ref_area[gi] += n_
+                        gap_ = lambda i: min(math.hypot(r + 0.5 - p_[0], c + 0.5 - p_[1]) for r, c in groups[i])
+                        gi = min(range(len(groups)), key=gap_)
+                        if gap_(gi) <= self.tpu:   # an original lake with no water near it here (over an atlas unit away) adds to no lake
+                            ref_area[gi] += n_
                 for gi, g in enumerate(groups):
+                    g_all = g
                     g = [t for t in g if t not in town_tiles]
+                    if not g:   # the whole lake lies under town footprints (T-12): no lake, and say so
+                        self.report['warnings'].append(
+                            f"{self.name}: elevated lake at Y {int(statistics.median(levels[t] for t in g_all))} ({len(g_all)} tiles"
+                            + (f", {ref_area[gi]} at the original scale" if ref_area[gi] else '') + ") lies entirely under "
+                            + ', '.join(sorted({town_tiles[t] for t in g_all})) + "; it is left out.")
+                        continue
+                    if len(g) < len(g_all):
+                        self.report['warnings'].append(
+                            f"{self.name}: town footprint over a lake: " + ', '.join(sorted({town_tiles[t] for t in g_all if t in town_tiles}))
+                            + f" covers {len(g_all) - len(g)} of the {len(g_all)} tiles of the lake at Y {int(statistics.median(levels[t] for t in g_all))} (T-12).")
                     if len(g) < 2 and self.S >= 1:   # at a smaller scale one tile stands for several
                         continue
                     ys = [levels[t] for t in g]
@@ -3013,7 +3198,17 @@ class Landmass:
                         for tw_region, (tx, ty), tw_name, tw_opt in LAKE_TWEAKS:
                             if tw_region == region and math.hypot(lx - tx, ly - ty) < 0.6:
                                 lake['name'] = tw_name; lake.update(tw_opt)
+                        if not self.keep_lake_off_towns(lake, town_tiles):
+                            continue
                         self.lakes.append(lake)
+                        # T-12: the round lake must not reach under a town (its centre is in tile units, 1-based)
+                        cr_, cc_, rad = lake['circle']   # as keep_lake_off_towns left it
+                        lr_, lc_, lt_ = cr_ - 0.5, cc_ - 0.5, rad / TILE   # centre in tile units from the grid corner
+                        under = sorted({nm for (r, c), nm in town_tiles.items()
+                                        if math.hypot(max(c - lc_, 0, lc_ - (c + 1)), max(r - lr_, 0, lr_ - (r + 1))) < lt_})
+                        if under:
+                            self.report['warnings'].append(f"{self.name}: town footprint over a lake: {', '.join(under)} reaches into "
+                                                           f"{lake['name']} (round lake, {int(rad)} blocks across its radius) (T-12).")
             # --- legendary sites and leagues
             for p in m['legendary']['points']:
                 sid = LEGENDARY.get((region, p['code']))
@@ -3221,6 +3416,84 @@ class Landmass:
                     self.report['notes'].append(f"{cv['region']}: {cv['name']}: end tile left the {cvn['name']} cavern, so the route opens on the surface.")
                     cvn['cells'] = kept
 
+    def island_boat(self, cvn, town, mouth, N8, inside):
+        """caveSystems[].boatFrom: a sea route over open water from the town's shore to the sea beside the island's cave mouth."""
+        sea = lambda q: inside(*q) and not self.is_land(*q)
+        tcells = set(self.town_cells.get(town, []))
+        goal = {(mouth[0] + a, mouth[1] + b) for a, b in N8 if sea((mouth[0] + a, mouth[1] + b))}
+        start = [(r + a, c + b) for r, c in tcells for a, b in N8 if sea((r + a, c + b))]
+        prev = {q: None for q in start}
+        frontier, end = list(prev), None
+        while frontier and end is None:
+            nxt = []
+            for q in frontier:
+                if q in goal:
+                    end = q
+                    break
+                for a, b in N8:
+                    n = (q[0] + a, q[1] + b)
+                    if n not in prev and sea(n):
+                        prev[n] = q; nxt.append(n)
+            frontier = nxt
+        if end is None:
+            self.report['warnings'].append(f"{cvn['region']}: no open water from {town} to {cvn['name']}'s mouth; no boat route (boatFrom).")
+            return
+        path, q = [], end
+        while q is not None:
+            path.append(q); q = prev[q]
+        path.reverse()
+        # keep the corners: a sea route is a polyline
+        pts = [path[0]] + [q for i, q in enumerate(path[1:-1], 1)
+                           if (q[0] - path[i - 1][0], q[1] - path[i - 1][1]) != (path[i + 1][0] - q[0], path[i + 1][1] - q[1])] + [path[-1]]
+        self.sea_routes.append({'name': f"{town}–{cvn['name']} boat", 'kind': 'sea', 'region': cvn['region'],
+                                'pts': [[r + 0.5, c + 0.5] for r, c in pts]})
+        self.report['notes'].append(f"{cvn['region']}: boat route from {town} to {cvn['name']}: {len(path)} sea tiles (boatFrom).")
+
+    def detour_passage(self, cells, tgt, need, passable, surface_ok, towns0, N8):
+        """An entrance passage for a deep cavern under a small island (Sootopolis, Iron Island): no land on it lies a
+        passage's length from the cavern, so the passage leaves the cavern, runs out under the sea to a turning tile and
+        comes back up to a mouth beside the target. Returns the path (cavern tile first) or None."""
+        def bfs(seeds, cap, avoid=()):
+            dist, par = {}, {}
+            frontier = []
+            for q, p in seeds:
+                if q not in dist:
+                    dist[q], par[q] = 1, p
+                    frontier.append(q)
+            for d in range(2, cap + 1):
+                nxt = []
+                for q in frontier:
+                    for a, b in N8:
+                        n = (q[0] + a, q[1] + b)
+                        if n not in dist and n not in cells and n not in avoid and passable(n):
+                            dist[n], par[n] = d, q
+                            nxt.append(n)
+                frontier = nxt
+            return dist, par
+        cap = need + CAVERN_ACCESS_REACH
+        dc, pc = bfs([((r + a, c + b), (r, c)) for r, c in cells for a, b in N8
+                      if (r + a, c + b) not in cells and passable((r + a, c + b))], cap)
+        mouths = sorted((q for q in dc if surface_ok(*q) and self.features[q[0]][q[1]] in ('.', 'R')
+                         and (q in tgt or any((q[0] + a, q[1] + b) in tgt for a, b in N8))), key=lambda q: dc[q])
+        for m in mouths:
+            dm, pm = bfs([(m, None)], cap)
+            best = None
+            for v, k in dm.items():
+                if v in dc and k + dc[v] - 1 >= need and v not in towns0:
+                    leg_a = [v]
+                    while leg_a[-1] not in cells:
+                        leg_a.append(pc[leg_a[-1]])
+                    leg_b, q = [], pm[v]
+                    while q is not None:
+                        leg_b.append(q); q = pm[q]
+                    if set(leg_a) & set(leg_b):
+                        continue
+                    if best is None or len(leg_a) + len(leg_b) < len(best[0]) + len(best[1]):
+                        best = (leg_a, leg_b)
+            if best:
+                return list(reversed(best[0])) + best[1]
+        return None
+
     def cave_connectors(self):
         """Every cave mouth and every cavern can be reached from the routes. A cavern no cave route passes through gets an
         entrance passage: a short cave route from its edge up to a surface mouth, long enough to climb from the cavern
@@ -3256,15 +3529,106 @@ class Landmass:
         for cvn in self.caverns:
             for r, c in cvn['cells']:
                 cavern_of[(r - 1, c - 1)] = cvn
+        def target_tiles(spec):
+            """caveSystems[].access target -> (tiles, has_road): the route's or town's tiles, 0-based."""
+            if spec.startswith('town:'):
+                return set(self.town_cells.get(spec[5:], [])), True
+            exact = spec.startswith('=')
+            name = spec.lstrip('=')
+            hit = lambda n: n == name or (not exact and n.startswith(name + ' ('))
+            tiles = {(r - 1, c - 1) for rt in self.routes if rt.get('kind', 'road') == 'road' and hit(rt['name']) for r, c in rt['path']}
+            has_road = bool(tiles)
+            for sr in getattr(self, 'sea_routes', []):
+                if hit(sr['name']) and sr.get('pts'):
+                    for p0, p1 in zip(sr['pts'], sr['pts'][1:] or sr['pts']):
+                        n = max(1, int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * 2))
+                        for k in range(n + 1):
+                            tiles.add((int(p0[0] + (p1[0] - p0[0]) * k / n), int(p0[1] + (p1[1] - p0[1]) * k / n)))
+            return tiles, has_road
+        def target_gap(r, c, tiles, cap):
+            """Tiles from (r, c) over surface tiles to one beside the target, or None past cap."""
+            seen, frontier = {(r, c)}, [(r, c)]
+            for d in range(cap + 1):
+                nxt = []
+                for a, b in frontier:
+                    if (a, b) in tiles or any((a + x, b + y) in tiles for x, y in N8):
+                        return d
+                    for da, db in N8:
+                        q = (a + da, b + db)
+                        if q not in seen and surface_ok(*q):
+                            seen.add(q); nxt.append(q)
+                frontier = nxt
+            return None
         passages = 0
-        # 1. Entrance passages for caverns no cave route reaches.
-        for cvn in list(self.caverns):
-            cells = {(r - 1, c - 1) for r, c in cvn['cells']}
-            if not cells or any((r - 1, c - 1) in cells for cv in self.caves for r, c in cv['path']):
+        # 0. Routes that start inside a cavern (routes[].fromCave): the start of the route, up to its first tile clear of
+        # towns, is cut off, and a passage runs back from that tile along the old line into the cavern.
+        for region, rname, cname in [(m['name'], f"Route {rt['name']}", rt['fromCave']) for m, _ in self.regions for rt in m['routes'] if rt.get('fromCave')]:
+            cvn = next((v for v in self.caverns if v['name'] == cname and v.get('region') == region), None)
+            parts = [rt for rt in self.routes if rt.get('region') == region and rt.get('kind', 'road') == 'road'
+                     and (rt['name'] == rname or rt['name'].startswith(rname + ' ('))]
+            if not cvn or not parts:
                 continue
+            cells = {(r - 1, c - 1) for r, c in cvn['cells']}
+            line = [(r - 1, c - 1, i) for i, rt in enumerate(parts) for r, c in rt['path']]
+            near_town = lambda r, c: any((r + a, c + b) in towns0 for a in range(-3, 4) for b in range(-3, 4))
+            need = max(2, math.ceil(cvn['depth'] / ACCESS_GRADE / TILE))
+            # the mouth: the first tile past every town tile on the line, at least `need` tiles on
+            first = min(self.town_cells.items(), key=lambda kv: min(max(abs(r - line[0][0]), abs(c - line[0][1])) for r, c in kv[1]))[1]
+            near_town = lambda r, c: any(max(abs(r - a), abs(c - b)) <= 3 for a, b in first)
+            last_town = max((k for k, (r, c, _) in enumerate(line[:len(line) // 2]) if near_town(r, c)), default=-1)
+            k = last_town + 1
+            j = None
+            if k < len(line):
+                p0 = next(i for i in range(len(line)) if line[i][2] == line[k][2])   # the passage stays on one part (no jumps)
+                k = max(k, p0 + need)
+                if k < len(line) and line[k][2] == line[p0][2]:
+                    j = next((j for j in range(k - need, p0 - 1, -1) if (line[j][0], line[j][1]) in cells and (line[j][0], line[j][1]) not in towns0), None)
+            if j is None or not surface_ok(line[k][0], line[k][1]):
+                self.report['warnings'].append(f"{region}: {rname} does not run out of {cname} clear of towns; left as it is (fromCave).")
+                continue
+            path = [(r, c) for r, c, _ in line[j:k + 1]]
+            dropped = {(r, c) for r, c, _ in line[:k]}
+            for idx, rt in enumerate(parts):
+                keep = [[r + 1, c + 1] for kk, (r, c, i) in enumerate(line) if i == idx and kk >= k]
+                if keep:
+                    rt['path'] = keep
+                else:
+                    self.routes.remove(rt)
+            still = {(r - 1, c - 1) for rt in self.routes if rt.get('kind', 'road') == 'road' for r, c in rt['path']}
+            for r, c in dropped - still:
+                if self.features[r][c] == 'R':
+                    self.features[r][c] = '.'
+            for kk, (r, c) in enumerate(path[1:], 1):
+                if kk == len(path) - 1:
+                    self.features[r][c] = 'E'
+                elif self.features[r][c] == '.':
+                    self.features[r][c] = 'C'
+            self.caves.append({'name': f"{rname[6:] if rname.startswith('Route ') else rname} / {cname}", 'entrances': [[path[0][0] + 1, path[0][1] + 1], [path[-1][0] + 1, path[-1][1] + 1]],
+                               'path': [[r + 1, c + 1] for r, c in path], 'width': 9, 'style': cvn.get('style', 'stone'),
+                               'region': region, 'access': cname})
+            self.report['notes'].append(f"{region}: {rname} starts inside {cname}: a {len(path)}-tile passage up to its mouth; "
+                                        f"{len(dropped)} road tiles nearer the town dropped (fromCave).")
+            passages += 1
+        # 1. Entrance passages for caverns no cave route reaches.
+        cave_spec = {(m['name'], cs['name']): cs for m, _ in self.regions for cs in m['caveSystems']}   # caveSystems[].access, .boatFrom
+        for cvn, spec in [(v, s) for v in list(self.caverns) for s in (cave_spec.get((v.get('region'), v['name']), {}).get('access') or [None])]:
+            cells = {(r - 1, c - 1) for r, c in cvn['cells']}
+            if not cells or (not spec and any((r - 1, c - 1) in cells for cv in self.caves if not cv.get('access') for r, c in cv['path'])):
+                continue
+            if spec == 'island':   # the cavern's own island, reached by boat: a mouth on it, no road
+                tgt, tgt_road = {q for q in cells if self.is_land(*q)}, False
+            else:
+                tgt, tgt_road = target_tiles(spec) if spec else (None, True)
+            if spec and not tgt:
+                self.report['warnings'].append(f"{cvn['region']}: {cvn['name']}: access target '{spec}' not found; nearest road used.")
+                tgt = None
             need = max(2, math.ceil(cvn['depth'] / ACCESS_GRADE / TILE))   # tiles from the cavern edge to the mouth
             # The passage may run under the sea (Granite Cave's islet, Seafloor Cavern): only its mouth needs land.
-            passable = lambda q: inside(*q) and q not in cavern_of and q not in towns0 and q not in lakes0 \
+            # C-02: never along or across another cave route: Victory Road's and the Grand Underground's entrance passages
+            # shared a tile 28 blocks apart in height, so each column carved only one of them and blocked the other.
+            cave_tiles = {(r - 1, c - 1) for cv in self.caves for r, c in cv['path']}
+            cross_tiles = cave_tiles - cells   # a passage's first tile in its own cavern doesn't count
+            passable = lambda q: inside(*q) and q not in cavern_of and q not in towns0 and q not in lakes0 and q not in cave_tiles \
                 and self.features[q[0]][q[1]] in ('.', 'R', 'W')
             roads = road_tiles()
             parent, dist = {}, {}
@@ -3272,44 +3636,98 @@ class Landmass:
             for r, c in cells:
                 for a, b in N8:
                     q = (r + a, c + b)
+                    if a and b and (r + a, c) in cross_tiles and (r, c + b) in cross_tiles:
+                        continue   # out of the cavern diagonally across another cave route
                     if q not in cells and q not in dist and passable(q):
                         dist[q], parent[q] = 1, (r, c)
                         frontier.append(q)
-            best = None
-            for d in range(1, need + ACCESS_REACH + 1):
-                nxt = []
-                for q in frontier:
-                    if d >= need and surface_ok(*q) and self.features[q[0]][q[1]] in ('.', 'R'):
-                        g = road_gap(q[0], q[1], roads, CONNECTOR_MAX)
-                        if g is not None:
-                            key = (g, lvl(*q), d)
-                            if best is None or key < best[0]:
-                                best = (key, q)
-                    for a, b in N8:
-                        n = (q[0] + a, q[1] + b)
-                        if n not in dist and n not in cells and passable(n):
-                            dist[n], parent[n] = d + 1, q
-                            nxt.append(n)
-                if best is not None and d >= need + 1:
-                    break
-                frontier = nxt
-            if best is None:
+            others = [(cv['path'][-1][0] - 1, cv['path'][-1][1] - 1) for cv in self.caves if cv.get('access') == cvn['name']]
+            start = frontier
+            def search(tgt):
+                best, frontier = None, start
+                for d in range(1, need + (CAVERN_ACCESS_REACH if tgt else ACCESS_REACH) + 1):
+                    nxt = []
+                    for q in frontier:
+                        if d >= need and surface_ok(*q) and self.features[q[0]][q[1]] in ('.', 'R')                                 and all(max(abs(q[0] - o[0]), abs(q[1] - o[1])) > 3 for o in others):
+                            g = target_gap(q[0], q[1], tgt, CONNECTOR_MAX) if tgt else road_gap(q[0], q[1], roads, CONNECTOR_MAX)
+                            if g is not None:
+                                key = (g, lvl(*q), d)
+                                if best is None or key < best[0]:
+                                    best = (key, q)
+                        for a, b in N8:
+                            n = (q[0] + a, q[1] + b)
+                            if a and b and (q[0] + a, q[1]) in cross_tiles and (q[0], q[1] + b) in cross_tiles:
+                                continue   # a diagonal step through another cave route's corner (an X crossing)
+                            if n not in dist and n not in cells and passable(n):
+                                dist[n], parent[n] = d + 1, q
+                                nxt.append(n)
+                    if best is not None and d >= need + 1:
+                        break
+                    frontier = nxt
+                return best
+            snap, start0 = (dict(dist), dict(parent)), start
+            best = search(tgt)
+            if tgt and (best is None or best[0][0] > 2):
+                # The cavern may lie under the target itself (Granite Cave under Dewford's island): the passage climbs
+                # through the cavern's own edge by the target instead.
+                tdist = {q: min(max(abs(q[0] - a), abs(q[1] - b)) for a, b in tgt) for q in cells}
+                reach = min(need, max(tdist.values()))   # keep the cells at least a passage's length from the target
+                edge = {q for q in cells if tdist[q] < reach}
+                if edge and edge != cells:
+                    inner = cells - edge
+                    dist.clear(); parent.clear(); start = []
+                    for r, c in inner:
+                        for a, b in N8:
+                            q = (r + a, c + b)
+                            if q not in inner and q not in dist and (q in edge or passable(q)) and q not in towns0:
+                                dist[q], parent[q] = 1, (r, c)
+                                start.append(q)
+                    cells_saved, cells = cells, inner
+                    passable0 = passable
+                    passable = lambda q, e=edge, p0=passable0: (q in e and q not in towns0) or p0(q)
+                    first, best = best, search(tgt)
+                    if best is None or (first is not None and first[0][0] <= best[0][0]):
+                        cells, passable, start, best = cells_saved, passable0, start0, None
+                        dist.clear(); dist.update(snap[0]); parent.clear(); parent.update(snap[1])
+                        if first is not None:
+                            best = search(tgt)   # the first result again (dist and parent were reused)
+            detour = None
+            if best is None and tgt:
+                detour = self.detour_passage(cells, tgt, need, passable, surface_ok, towns0, N8)
+            if best is None and tgt and not detour:
+                self.report['warnings'].append(f"{cvn['region']}: {cvn['name']}: no mouth within reach of '{spec}' (access); nearest road used.")
+                dist.clear(); dist.update(snap[0]); parent.clear(); parent.update(snap[1])
+                tgt, tgt_road = None, True
+                best = search(None)
+            if best is None and not detour:
                 self.report['warnings'].append(f"{cvn.get('region', self.name)}: {cvn['name']}: no land within {need + ACCESS_REACH} tiles "
                                                f"of the cavern for an entrance passage near a route; it stays unreachable.")
                 continue
-            q, path = best[1], []
-            while q not in cells:
-                path.append(q); q = parent[q]
-            path.append(q)
-            path.reverse()   # cavern tile first: the passage starts in the cavern and climbs to its mouth
+            if detour:
+                path = detour
+                self.report['notes'].append(f"{cvn['region']}: {cvn['name']}: no room for a {need}-tile passage beside {spec}; "
+                                            f"the passage loops out under the sea ({len(path)} tiles) and back to a mouth there.")
+            else:
+                q, path = best[1], []
+                while q not in cells:
+                    path.append(q); q = parent[q]
+                path.append(q)
+                path.reverse()   # cavern tile first: the passage starts in the cavern and climbs to its mouth
             for k, (r, c) in enumerate(path[1:], 1):
                 if k == len(path) - 1:
                     self.features[r][c] = 'E'   # even on a road: a road crossing the mouth is pinned to it
                 elif self.features[r][c] == '.':
                     self.features[r][c] = 'C'
-            self.caves.append({'name': f"{cvn['name']} entrance", 'entrances': [[path[0][0] + 1, path[0][1] + 1], [path[-1][0] + 1, path[-1][1] + 1]],
+            self.caves.append({'name': f"{cvn['name']} entrance" + (f" ({len(others) + 1})" if others else ''),
+                               'entrances': [[path[0][0] + 1, path[0][1] + 1], [path[-1][0] + 1, path[-1][1] + 1]],
                                'path': [[r + 1, c + 1] for r, c in path], 'width': 9, 'style': cvn.get('style', 'stone'),
-                               'region': cvn.get('region', self.name), 'access': cvn['name']})
+                               'region': cvn.get('region', self.name), 'access': cvn['name'],
+                               **({'toward': spec} if tgt else {}), **({} if tgt_road else {'noRoad': [-1]})})
+            if tgt:
+                self.report['notes'].append(f"{cvn['region']}: {cvn['name']}: entrance passage surfaces by {spec} (access).")
+            port = cave_spec.get((cvn.get('region'), cvn['name']), {}).get('boatFrom') if spec == 'island' and tgt else None
+            if port:
+                self.island_boat(cvn, port, path[-1], N8, inside)
             passages += 1
         # 2. A short road to every surface mouth no road reaches.
         spurs = 0
@@ -3324,10 +3742,14 @@ class Landmass:
                 if m in roads:
                     continue
                 prev, seen, frontier, goal = {m: None}, {m}, [m], None
+                toward = target_tiles(cv['toward'])[0] if cv.get('toward') else None
+                if toward and cv['toward'].startswith('town:'):
+                    toward = {(r + a, c + b) for r, c in toward for a, b in N8}
+                at_goal = (lambda q: q in toward) if toward else (lambda q: q in roads or by_town(*q))
                 for d in range(CONNECTOR_MAX + 1):
                     # the gentlest way first: within one ring, step to the tile whose level differs least
                     for q in sorted(frontier, key=lambda t: abs(lvl(*t) - lvl(*m))):
-                        if (q in roads or by_town(*q)) and goal is None:
+                        if at_goal(q) and goal is None:
                             goal = q
                     if goal is not None:
                         break
@@ -3681,7 +4103,11 @@ class Landmass:
                             break
                 elif mode[0] == 'island':
                     tile, how = (None if e.get('islet') else self.small_island(site[0], site[1], town_tiles)) or self.make_islet(site[0], site[1], name, region), 'on an island'
-                elif not e.get('crater') or site in town_tiles:   # a crater too, if a town now stands on its spot
+                elif e.get('crater'):   # a crater keeps its lava off towns and route junctions (M-02)
+                    tile = self.crater_spot(site[0], site[1], e['crater'], town_tiles)
+                    if tile != site:
+                        how = 'moved off the roads and towns its lava would cover'
+                else:
                     tile = self.free_land(site[0], site[1], town_tiles)
                 if tile is None:
                     self.report['skipped'].append(f"{region}: no spot for {name} ({sid_of(e['structure'])}).")
@@ -3692,7 +4118,8 @@ class Landmass:
             if e.get('crater'):
                 cr = e['crater']
                 self.lakes.append({'name': f'{name} crater lake', 'circle': [tile[0] + 1, tile[1] + 1, cr['radius']],
-                                   'below': cr['below'], 'bank': cr['bank'], 'depth': cr['depth']})
+                                   'below': cr['below'], 'bank': cr['bank'], 'depth': cr['depth'],
+                                   **({'fluid': cr['fluid']} if cr.get('fluid') else {})})
                 self.ruins.append((region, name, '(crater lake)', [tile[0] + 1, tile[1] + 1],
                                    f"round lake r={cr['radius']}, water {cr['below']} below the rim, {cr['bank']}-block slopes, {cr['depth']} deep"))
             if e.get('cluster'):
@@ -3713,6 +4140,36 @@ class Landmass:
         self.landmarks.append(lm)
         extra = ', '.join(f'{k} {st[k]}' for k in ('anchor', 'depth', 'without', 'centre') if isinstance(st, dict) and k in st)
         self.ruins.append((region, name, sid, lm['cells'][0], how + (f' ({extra})' if extra else '')))
+
+    def crater_spot(self, r, c, cr, town_tiles, maxrad=4):
+        """A crater lake's centre: the free land tile within maxrad of its atlas spot (r, c) whose lava disc (radius plus
+        a 16-block margin) covers the fewest road and town tiles; the nearest, then the highest ground, among equals.
+        Never a town or road tile itself. The atlas spot wins when its disc is clear."""
+        keep = (cr['radius'] + 16) / TILE + 0.5
+        k = int(math.ceil(keep))
+        def covered(r0, c0):
+            n = 0
+            for rr in range(r0 - k, r0 + k + 1):
+                for cc in range(c0 - k, c0 + k + 1):
+                    if 0 <= rr < self.rows and 0 <= cc < self.cols and math.hypot(rr - r0, cc - c0) <= keep                             and (self.features[rr][cc] in ('R', 'T') or (rr, cc) in town_tiles):
+                        n += 1
+            return n
+        def level(rr, cc):
+            v = self.elev[rr][cc]
+            return int(v[0]) if v and v[0].isdigit() else 0
+        cands = [(rr, cc) for rr in range(r - maxrad, r + maxrad + 1) for cc in range(c - maxrad, c + maxrad + 1)
+                 if 0 <= rr < self.rows and 0 <= cc < self.cols and self.is_land(rr, cc)
+                 and self.features[rr][cc] == '.' and (rr, cc) not in town_tiles]
+        if not cands:
+            return self.free_land(r, c, town_tiles)
+        best = min(cands, key=lambda t: (covered(*t), round(math.hypot(t[0] - r, t[1] - c)), -level(*t)))
+        if covered(r, c) == 0 and (r, c) in cands:
+            best = (r, c)
+        n = covered(*best)
+        if n:
+            self.report['warnings'].append(f"{self.name}: crater at {(best[0] + 1, best[1] + 1)}: its lava still covers {n} road/town tile(s); "
+                                           f"no spot within {maxrad} tiles of {(r + 1, c + 1)} is clear")
+        return best
 
     def free_land(self, r, c, town_tiles, maxrad=6):
         for rad in range(0, maxrad):
@@ -3739,6 +4196,76 @@ class Landmass:
                                              -abs(math.hypot(t[0] - r0, t[1] - c0) - R)))
             chosen.append(best); cands.remove(best)
         return chosen
+
+    def keep_lake_off_towns(self, lake, town_tiles):
+        """T-12: a round lake keeps LAKE_TOWN_GAP blocks of shore between its water and every town footprint. Lakes are
+        wilderness and grow with the map (S^2) while towns keep their size, so at the normal scale Lake Verity's water
+        reached 101 blocks into Twinleaf. The lake moves (at most LAKE_TOWN_MOVE) and if need be shrinks (to no less than
+        LAKE_TOWN_MIN_R of its radius) by the least it takes to clear every town without putting more of it over the sea. The water shape is the mod's (Places.roundInside, the same wobble), so the check is exact."""
+        r0, c0, rad = lake['circle']
+        h = 0
+        for ch in lake['name']:
+            h = (31 * h + ord(ch)) & 0xFFFFFFFF
+        h = h - (1 << 32) if h >= 1 << 31 else h
+        wob = lambda a: 1 + 0.11 * math.sin(3 * a + (h & 7)) + 0.07 * math.sin(5 * a + ((h >> 3) & 7)) + 0.05 * math.sin(2 * a + ((h >> 6) & 7))
+        # every town's planned footprint (plan_towns), not only those of the regions laid so far: the lakes are made in the
+        # first region's pass (Kanto's Cerulean was missed beside Kanto's lake)
+        tiles = set(town_tiles) | {tuple(x) for p_ in self.town_plan.values() for x in p_[3]}
+        near = (rad * 1.25 + LAKE_TOWN_GAP + LAKE_TOWN_MOVE) / TILE + 1.5
+        pts = [(r + fr, c + fc) for r, c in tiles if math.hypot(r + 0.5 - (r0 - 0.5), c + 0.5 - (c0 - 0.5)) < near
+               for fr in (0, 0.25, 0.5, 0.75, 1) for fc in (0, 0.25, 0.5, 0.75, 1)]
+        def reach(cr, cc, rd):   # blocks the water plus its gap reaches into the nearest town (<= 0: clear)
+            lr, lc, w = cr - 0.5, cc - 0.5, -1e9
+            for pr, pc in pts:
+                dz, dx = (pr - lr) * TILE, (pc - lc) * TILE
+                d = math.hypot(dx, dz)
+                if d < rd * 1.25 + LAKE_TOWN_GAP:
+                    w = max(w, rd * wob(math.atan2(dz, dx)) + LAKE_TOWN_GAP - d)
+            return w
+        def sea(cr, cc, rd):   # share of the water over sea tiles
+            n = s = 0
+            lr, lc, k = cr - 0.5, cc - 0.5, rd / TILE
+            for i in range(-12, 13):
+                for j in range(-12, 13):
+                    pr, pc = lr + i / 12 * k, lc + j / 12 * k
+                    if i * i + j * j > 144:
+                        continue
+                    r, c = int(math.floor(pr)), int(math.floor(pc))
+                    n += 1
+                    s += not (0 <= r < self.rows and 0 <= c < self.cols) or self.codes[r][c] == '.'
+            return s / max(1, n)
+        before = reach(r0, c0, rad)
+        if before <= 0:
+            return True
+        if (int(math.floor(r0 - 0.5)), int(math.floor(c0 - 0.5))) in tiles:   # its middle is a town's ground: no lake
+            self.report['warnings'].append(f"{self.name}: {lake['name']} (radius {int(rad)}) has its middle under a town footprint; it is left out (T-12).")
+            return False
+        sea0 = sea(r0, c0, rad)
+        # Every spot within LAKE_TOWN_MOVE and radius down to LAKE_TOWN_MIN_R that clears the towns with no more of the
+        # lake over the sea; the cheapest wins: a move costs its share of the radius, a shrink 1.5 times its share.
+        best = None
+        for f in range(20, int(LAKE_TOWN_MIN_R * 20) - 1, -1):
+            rd = rad * f / 20
+            for step in range(0, int(LAKE_TOWN_MOVE / TILE * 20) + 1):
+                s = step / 20
+                cost = s * TILE / rad + 1.5 * (1 - f / 20)
+                if best and cost >= best[0]:
+                    break
+                for k in range(24 if step else 1):
+                    a = k * math.pi / 12
+                    cr, cc = r0 + s * math.sin(a), c0 + s * math.cos(a)
+                    if reach(cr, cc, rd) > 0 or sea(cr, cc, rd) > sea0 + 0.01:
+                        continue
+                    best = (cost, cr, cc, rd, s)
+                    break
+        if best:
+            _, cr, cc, rd, s = best
+            lake['circle'] = [round(cr, 2), round(cc, 2), int(rd)]
+            self.report['notes'].append(f"{self.name}: {lake['name']} moved {s * TILE:.0f} blocks" + (f", radius {int(rad)} to {int(rd)}," if rd < rad else '')
+                                        + f" to keep {LAKE_TOWN_GAP} blocks of shore from the towns its water reached ({before - LAKE_TOWN_GAP:.0f} blocks in) (T-12).")
+            return True
+        self.report['warnings'].append(f"{self.name}: {lake['name']} reaches {before - LAKE_TOWN_GAP:.0f} blocks into a town and no move or shrink clears it (T-12).")
+        return True
 
     def near_town(self, tname, hint, town_tiles):
         """Free land 2 tiles (else 1, 3, 4) from the town's edge, as far as possible toward hint (dx, dy)."""
@@ -3967,13 +4494,15 @@ def validate(lm, legend, report):
             assert lm.features[r - 1][c - 1] == 'T' and (lm.codes[r - 1][c - 1] != '.') != bool(t.get('onWater')), f"{lm.name}: town {t['name']} tile {r},{c} invalid"
 
 def min_gap(a, b):
-    """Smallest block distance between land tiles of two placed landmasses (tile centres)."""
+    """Smallest block distance between land tiles of two placed landmasses (tile centres). Every coast tile is checked:
+    a sample (every third coast tile in list order) changed with any coast edit elsewhere in a region and moved the
+    other regions by a tile or two (Hoenn moved 80 blocks when Kanto's Cycling Road bay opened, 2026-12-05)."""
     def edge(lm):
         pts = []
         for r, c in lm.land_tiles():
             if any(not lm.is_land(r + dr, c + dc) for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 pts.append((lm.originX + (c + 0.5) * TILE, lm.originZ + (r + 0.5) * TILE))
-        return pts[::3] or pts
+        return pts
     pa, pb = edge(a), edge(b)
     return min(math.hypot(x1 - x2, z1 - z2) for x1, z1 in pa for x2, z2 in pb) - TILE
 
@@ -3989,7 +4518,9 @@ def main():
     a = ap.parse_args()
     if a.blocks_per_unit is None:
         a.blocks_per_unit = SCALES[a.scale]
-    min_road = 2 if a.blocks_per_unit < SCALES['normal'] else 0   # crowded test worlds: at least 2 tiles of road between linked towns
+    # At least 2 tiles of road between two towns a route links, at every scale: first for the crowded test worlds, at the
+    # normal scale too since the city builds' footprints grew (T-12: Routes 7-8 and 202 were down to one tile).
+    min_road = 2 if a.blocks_per_unit <= SCALES['normal'] else 0
     atlas = json.load(open(a.atlas, encoding='utf-8'))
     tpu = a.blocks_per_unit / TILE
     if abs(tpu - round(tpu * 2) / 2) > 1e-9:

@@ -43,6 +43,7 @@ public final class CobbleRegions implements ModInitializer {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "flatten_keep"), dev.cobbleregions.gen.ShapeFunctions.Keep.MAP_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "flatten_target"), dev.cobbleregions.gen.ShapeFunctions.Target.MAP_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "tunnel_carve"), dev.cobbleregions.gen.ShapeFunctions.Carve.MAP_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "cave_bias"), dev.cobbleregions.gen.ShapeFunctions.Bias.MAP_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "masked_erosion"), dev.cobbleregions.gen.MaskedErosion.MAP_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "masked_ridges"), dev.cobbleregions.gen.MaskedRidges.MAP_CODEC);
         dev.cobbleregions.gen.CityBiome.registerFeatureCleanup();

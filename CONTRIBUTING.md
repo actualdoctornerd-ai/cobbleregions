@@ -28,7 +28,7 @@ The full index is [docs/README.md](docs/README.md).
 2. Once triaged, each problem becomes a **task** in [docs/TASKS.md](docs/TASKS.md), grouped by cause (one task per cause, not per sighting), under a step of the [roadmap](docs/ROADMAP.md).
 3. **Pick a task** marked `todo`, preferring the earliest roadmap step. Mark it `in progress (<your name>)` and say which files you'll touch, so two people never edit the same files at once. A task sized `L` gets split into smaller ones first.
 4. **Fix the algorithm, for every seed and every region,** not just the spot in the screenshot or the seed it was seen on. Never hand-edit generated files (`regions/atlas*`, packaged templates) or hard-code values that only suit one world; change the converter or the generator so the fix holds everywhere. Where the task names an audit, add or extend it so the problem can't silently come back (see the testing guide).
-5. **Verify in a fresh test world on at least two random seeds** before calling it done. Never reuse a world whose map has changed.
+5. **Verify offline** before calling it done: `./gradlew build`, `validateRegions` on both atlases, and a render if the change shows from above. In-game testing is done by the maintainer; agents run test worlds only when asked, and then always in a fresh world. See the principles in [AGENTS.md](AGENTS.md#principles).
 6. Open a pull request that says what the cause was, what changed, and what the test world showed. Mark the task `done` in the same PR.
 
 Anything visual or design-heavy (a new set piece, a reshaped mountain, a town restyle) needs a render and the maintainer's OK before it goes into a full regeneration.

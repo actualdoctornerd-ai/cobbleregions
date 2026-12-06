@@ -5,9 +5,11 @@ by tracing the games' region maps and checking each place against Bulbapedia and
 inside). It's written in abstract **planning units**, not blocks. The converter scales it to blocks
 ([converter.md](converter.md)): 480 blocks per unit at normal scale, 240 at test scale.
 
-You rarely edit this file. Most corrections belong in the converter's fix tables (`BIOME_FIXES`, `ROUTE_FIXES`,
-`ELEVATION_FIXES`, `ATLAS_COAST_FIXES`, `TOWN_GROWTH`…), which are applied on top of it and documented in each
-conversion's `conversion-report.md`. Edit the atlas itself only when the underlying research was wrong.
+This file is where every per-region fact belongs: its four maps (biome, elevation, routes + cities + POI, caves).
+See [region-maps.md](region-maps.md) for the process. Route stretches, cave routes and cave entrances already live
+here. Some corrections still live in the converter's fix tables (`BIOME_FIXES`, `ELEVATION_FIXES`,
+`ATLAS_COAST_FIXES`, the town tables…) until they are moved here (task K-10). New corrections go here, not into new
+converter tables.
 
 ## Coordinates
 
@@ -42,13 +44,32 @@ conversion's `conversion-report.md`. Edit the atlas itself only when the underly
 - `towns`: `name`, `x`, `y`, `kind` (`town`, `city`, `water town`), `biome`.
 - `landmarks`: named sites with a position and a short `description`.
 - `routes`: `name`, `pts` (polyline), `mode`: `land`, `water` (Surf), `bridge`, `tunnel`, `ferry` or `flight`.
+  Optional fields say how the route is travelled in the games:
+  - `stretches`: the route as the games travel it, replacing the route's own line. A list of `{name, mode, pts}`:
+    each stretch is its own route with its own mode (for example a land road, then a tunnel; or Surf, then a short
+    walk ashore). `pts` is in planning units; leave it out to use the route's own `pts` (a route that only changes
+    mode). A stretch keeps the route's other fields. `land` stretches are cut where they cross 2+ tiles of sea
+    (Surf) and only bridge single-tile jags; `bridge` stretches keep their crossings; `water` stretches get no road.
+  - `throughCave`: the name of a cave system (`caveSystems[].name`) the land route passes through. The part of the
+    route near that cave's footprint becomes a tunnel route (`<route> / <cave>`); a short land stub at either end joins
+    the cave.
+  - `fromCave`: the route starts inside this cave system instead of at a town. The start of the route, up to its
+    first tile clear of towns, becomes a passage climbing out of the cave, so the route begins at a cave mouth
+    (Route 216 leaving Mt. Coronet).
 - `rivers`: `name`, `pts`, `estimated` (true where the games don't show it exactly).
 - `labels`: map labels (mostly empty).
 
 **Terrain**
 - `elevation`: `seaY`; `bedY` (a ground-height grid, one Y per cell); `waterY`; `peaks` (name, position, `target`
   Y, `radius`, `kind`); `valleys`, `cliffZones`, `lakes` (position, `level`, `radius`), `waterBodies`.
-- `caveSystems`: named caves with a path (`pts`), cave biomes, `floorTargetY` and a note.
+- `caveSystems`: named caves with a path (`pts`), cave biomes, `floorTargetY` and a note. Optional:
+  - `access`: where the cave opens, one entrance passage per target. A target is a route (`"Route 42"`: that route
+    and its numbered parts; `"=Route 5–6"`: that part only; sea routes too, for island caves), a town
+    (`"town:Dewford"`) or `"island"`: the land over the cave, for a cave island reached by boat. The mouth is the
+    passage end nearest the target; a mouth by a sea route gets no road. Without `access`, the passage surfaces by the
+    nearest road or town; a target with no land near enough falls back to that too.
+  - `boatFrom`: for an `"island"` cave, the town a boat leaves from. The converter finds the sea path from the town's
+    shore to the sea beside the cave's mouth and adds it as a sea route (`<town>–<cave> boat`).
 - `cavePlan`: per-cell cave ownership (`ownerGrid`), floor and ceiling Y, rock cover, chamber heights.
 - `coastline`, `surface_diversity`, `regional_guide`: what each review pass changed in this region and why.
 
@@ -60,6 +81,6 @@ conversion's `conversion-report.md`. Edit the atlas itself only when the underly
 
 ## What the converter reads
 
-Mainly `grid`, `biomes`, `towns`, `landmarks`, `routes` (by `mode`), `rivers`, `elevation` (`bedY`, `waterY`,
-`lakes`), `caveSystems`, `cavePlan` (`ownerGrid`, `floorY`) and `legendary.points`. The review and research fields
+Mainly `grid`, `biomes`, `towns`, `landmarks`, `routes` (by `mode`, with `stretches`, `throughCave`, `fromCave`), `rivers`, `elevation` (`bedY`, `waterY`,
+`lakes`), `caveSystems` (with `access`, `boatFrom`), `cavePlan` (`ownerGrid`, `floorY`) and `legendary.points`. The review and research fields
 are there to explain decisions; changing them has no effect on the world.

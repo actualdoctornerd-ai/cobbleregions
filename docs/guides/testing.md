@@ -60,7 +60,7 @@ Rules for test worlds:
 - Keep machine load sane: one or two servers at a time.
 
 Useful places (block coordinates, normal scale): Pallet Town is about `-945, 580`. Region origins: Kanto+Johto
-`-6400, -2320`, Hoenn `-6080, 2640`, Sinnoh `-9760, 8160`. A places-file cell `[row, col]` is at
+`-6400, -2320`, Hoenn `-6080, 2720`, Sinnoh `-9760, 8160`. A places-file cell `[row, col]` is at
 `x = originX + col * 80`, `z = originZ + row * 80`.
 
 ## Review renders
@@ -89,6 +89,6 @@ screenshot, and what you expected instead.
 ## Before you open a pull request
 
 - `./gradlew build` and `validateRegions` (both atlases) pass.
-- The task's problem is fixed in fresh worlds on two random seeds.
-- The structure check shows no new grounding flags in the areas you touched.
+- The report lists what the maintainer should check in game, with coordinates. Test worlds and the structure check
+  run only when the task or the maintainer asks ([AGENTS.md principle 4](../../AGENTS.md#principles)).
 - No new errors in the log (COBBLEVERSE's known `Tried to load invalid item` template noise is expected).

@@ -55,6 +55,22 @@ public abstract class RoadCarverMixin {
                     mask.set(x, y, z);
                 }
             }
+            // a second cave route crossing here (Places.Column.tunnel2): its cross-section too
+            if (c.tunnel2() != null && c.tunnel2D() < CobbleRegionsState.tunnelHalfWidth(c.tunnel2()) + 2) {
+                int f2 = (int) Math.floor(c.tunnel2Floor());
+                for (int y = Math.max(minY, f2 - 2); y <= Math.min(maxY, f2 + 20); y++) {
+                    if (mask == null) mask = proto.getOrCreateCarvingMask(step);
+                    mask.set(x, y, z);
+                }
+            }
+            // and the rock under a cavern's floor (ShapeFunctions.cavernShell): a carver under it left the floor hanging
+            if (c.cavern() != null) {
+                int f = (int) Math.floor(c.cavernFloor());
+                for (int y = Math.max(minY, f - dev.cobbleregions.gen.ShapeFunctions.FLOOR_SHELL); y < Math.min(maxY + 1, f); y++) {
+                    if (mask == null) mask = proto.getOrCreateCarvingMask(step);
+                    mask.set(x, y, z);
+                }
+            }
             if (c.road() == null || c.roadEdge() > CORRIDOR) continue;
             if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 2) continue;
             int grade = c.onBridge() ? (int) c.deck() : Places.surfaceY(c.flatH());

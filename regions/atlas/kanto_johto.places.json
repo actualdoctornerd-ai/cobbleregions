@@ -265,6 +265,22 @@
    ],
    "cells": [
     [
+     32,
+     24
+    ],
+    [
+     32,
+     25
+    ],
+    [
+     32,
+     26
+    ],
+    [
+     32,
+     27
+    ],
+    [
      33,
      24
     ],
@@ -326,6 +342,22 @@
     ],
     [
      36,
+     27
+    ],
+    [
+     37,
+     24
+    ],
+    [
+     37,
+     25
+    ],
+    [
+     37,
+     26
+    ],
+    [
+     37,
      27
     ]
    ],
@@ -1186,6 +1218,38 @@
    ],
    "cells": [
     [
+     20,
+     73
+    ],
+    [
+     20,
+     74
+    ],
+    [
+     20,
+     75
+    ],
+    [
+     20,
+     76
+    ],
+    [
+     20,
+     77
+    ],
+    [
+     20,
+     78
+    ],
+    [
+     21,
+     73
+    ],
+    [
+     21,
+     74
+    ],
+    [
      21,
      75
     ],
@@ -1203,6 +1267,14 @@
     ],
     [
      22,
+     73
+    ],
+    [
+     22,
+     74
+    ],
+    [
+     22,
      75
     ],
     [
@@ -1219,6 +1291,14 @@
     ],
     [
      23,
+     73
+    ],
+    [
+     23,
+     74
+    ],
+    [
+     23,
      75
     ],
     [
@@ -1235,6 +1315,14 @@
     ],
     [
      24,
+     73
+    ],
+    [
+     24,
+     74
+    ],
+    [
+     24,
      75
     ],
     [
@@ -1247,6 +1335,30 @@
     ],
     [
      24,
+     78
+    ],
+    [
+     25,
+     73
+    ],
+    [
+     25,
+     74
+    ],
+    [
+     25,
+     75
+    ],
+    [
+     25,
+     76
+    ],
+    [
+     25,
+     77
+    ],
+    [
+     25,
      78
     ]
    ],
@@ -1276,6 +1388,30 @@
    ],
    "cells": [
     [
+     20,
+     82
+    ],
+    [
+     20,
+     83
+    ],
+    [
+     20,
+     84
+    ],
+    [
+     20,
+     85
+    ],
+    [
+     20,
+     86
+    ],
+    [
+     20,
+     87
+    ],
+    [
      21,
      82
     ],
@@ -1290,6 +1426,14 @@
     [
      21,
      85
+    ],
+    [
+     21,
+     86
+    ],
+    [
+     21,
+     87
     ],
     [
      22,
@@ -1308,6 +1452,14 @@
      85
     ],
     [
+     22,
+     86
+    ],
+    [
+     22,
+     87
+    ],
+    [
      23,
      82
     ],
@@ -1324,6 +1476,14 @@
      85
     ],
     [
+     23,
+     86
+    ],
+    [
+     23,
+     87
+    ],
+    [
      24,
      82
     ],
@@ -1338,6 +1498,38 @@
     [
      24,
      85
+    ],
+    [
+     24,
+     86
+    ],
+    [
+     24,
+     87
+    ],
+    [
+     25,
+     82
+    ],
+    [
+     25,
+     83
+    ],
+    [
+     25,
+     84
+    ],
+    [
+     25,
+     85
+    ],
+    [
+     25,
+     86
+    ],
+    [
+     25,
+     87
     ]
    ],
    "village": [
@@ -1612,8 +1804,16 @@
      34
     ],
     [
+     34,
+     35
+    ],
+    [
      35,
-     34
+     35
+    ],
+    [
+     36,
+     35
     ],
     [
      36,
@@ -1665,10 +1865,6 @@
     ],
     [
      40,
-     26
-    ],
-    [
-     40,
      25
     ],
     [
@@ -1677,10 +1873,6 @@
     ],
     [
      38,
-     25
-    ],
-    [
-     37,
      25
     ]
    ],
@@ -1691,10 +1883,6 @@
    "name": "Route 35–37",
    "kind": "road",
    "path": [
-    [
-     32,
-     25
-    ],
     [
      31,
      25
@@ -1757,7 +1945,14 @@
     ]
    ],
    "width": 12,
-   "bridge": false
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": 14,
+     "rise": 12,
+     "town": true
+    }
+   ]
   },
   {
    "name": "Route 38–39",
@@ -1870,6 +2065,16 @@
     {
      "at": 3,
      "rise": 24
+    },
+    {
+     "at": -1,
+     "rise": 48,
+     "town": true
+    },
+    {
+     "at": 4,
+     "rise": 36,
+     "town": true
     }
    ]
   },
@@ -1915,7 +2120,14 @@
     ]
    ],
    "width": 12,
-   "bridge": false
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": -1,
+     "rise": 16,
+     "town": true
+    }
+   ]
   },
   {
    "name": "Route 45–46",
@@ -2020,6 +2232,11 @@
     {
      "at": 6,
      "rise": 24
+    },
+    {
+     "at": -1,
+     "rise": 164,
+     "town": true
     }
    ]
   },
@@ -2109,7 +2326,14 @@
     ]
    ],
    "width": 12,
-   "bridge": false
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": -1,
+     "rise": 15,
+     "town": true
+    }
+   ]
   },
   {
    "name": "Route 28 / Mt. Silver",
@@ -2174,6 +2398,10 @@
     {
      "at": 6,
      "rise": 28
+    },
+    {
+     "at": 9,
+     "rise": 60
     }
    ]
   },
@@ -2181,10 +2409,6 @@
    "name": "Route 1",
    "kind": "road",
    "path": [
-    [
-     35,
-     69
-    ],
     [
      34,
      68
@@ -2284,6 +2508,11 @@
     {
      "at": 1,
      "rise": 24
+    },
+    {
+     "at": -1,
+     "rise": 36,
+     "town": true
     }
    ]
   },
@@ -2309,7 +2538,14 @@
     ]
    ],
    "width": 12,
-   "bridge": false
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": 3,
+     "rise": 21,
+     "town": true
+    }
+   ]
   },
   {
    "name": "Route 24–25",
@@ -2382,14 +2618,6 @@
     [
      19,
      83
-    ],
-    [
-     20,
-     83
-    ],
-    [
-     20,
-     84
     ]
    ],
    "width": 12,
@@ -2399,10 +2627,6 @@
    "name": "Route 5–6 (2)",
    "kind": "road",
    "path": [
-    [
-     25,
-     83
-    ],
     [
      26,
      83
@@ -2441,18 +2665,14 @@
    "path": [
     [
      22,
-     86
-    ],
-    [
-     22,
-     87
-    ],
-    [
-     22,
      88
     ],
     [
      22,
+     89
+    ],
+    [
+     23,
      89
     ],
     [
@@ -2476,11 +2696,11 @@
    "kind": "road",
    "path": [
     [
-     13,
+     14,
      86
     ],
     [
-     13,
+     14,
      87
     ],
     [
@@ -2678,32 +2898,16 @@
    "kind": "road",
    "path": [
     [
-     23,
-     74
-    ],
-    [
-     24,
-     74
-    ],
-    [
-     25,
-     74
-    ],
-    [
      26,
-     74
-    ],
-    [
-     27,
-     74
+     73
     ],
     [
      27,
      73
     ],
     [
-     28,
-     73
+     27,
+     74
     ],
     [
      28,
@@ -2750,8 +2954,8 @@
      74
     ],
     [
-     39,
-     74
+     38,
+     75
     ],
     [
      39,
@@ -2768,6 +2972,14 @@
     [
      40,
      77
+    ],
+    [
+     41,
+     77
+    ],
+    [
+     41,
+     78
     ],
     [
      40,
@@ -2871,7 +3083,11 @@
    "switchbacks": [
     {
      "at": 2,
-     "rise": 24
+     "rise": 36
+    },
+    {
+     "at": 3,
+     "rise": 60
     },
     {
      "at": 4,
@@ -2884,6 +3100,11 @@
     {
      "at": 10,
      "rise": 24
+    },
+    {
+     "at": -1,
+     "rise": 21,
+     "town": true
     }
    ]
   },
@@ -2892,24 +3113,12 @@
    "kind": "road",
    "path": [
     [
-     33,
-     59
+     30,
+     61
     ],
     [
-     32,
-     59
-    ]
-   ],
-   "width": 12,
-   "bridge": false
-  },
-  {
-   "name": "Route 26–27 / Johto (2)",
-   "kind": "road",
-   "path": [
-    [
-     30,
-     60
+     29,
+     61
     ],
     [
      29,
@@ -2921,17 +3130,7 @@
     ]
    ],
    "width": 12,
-   "bridge": false,
-   "switchbacks": [
-    {
-     "at": 0,
-     "rise": 21
-    },
-    {
-     "at": 1,
-     "rise": 60
-    }
-   ]
+   "bridge": false
   },
   {
    "name": "44 / Ice Path entrance road",
@@ -3014,8 +3213,8 @@
    "kind": "road",
    "path": [
     [
-     17,
-     39
+     18,
+     50
     ]
    ],
    "width": 8,
@@ -3023,12 +3222,160 @@
    "connector": true
   },
   {
-   "name": "Whirl Islands entrance road",
+   "name": "Mt. Silver entrance road",
    "kind": "road",
    "path": [
     [
-     37,
-     13
+     26,
+     62
+    ],
+    [
+     27,
+     61
+    ],
+    [
+     28,
+     60
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true,
+   "switchbacks": [
+    {
+     "at": 1,
+     "rise": 89
+    }
+   ]
+  },
+  {
+   "name": "Cerulean Cave entrance road",
+   "kind": "road",
+   "path": [
+    [
+     13,
+     86
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Tohjo Falls entrance road",
+   "kind": "road",
+   "path": [
+    [
+     32,
+     62
+    ],
+    [
+     31,
+     62
+    ],
+    [
+     30,
+     61
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Underground Path · Routes 5–6 entrance road",
+   "kind": "road",
+   "path": [
+    [
+     16,
+     86
+    ],
+    [
+     17,
+     85
+    ],
+    [
+     17,
+     84
+    ],
+    [
+     17,
+     83
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Underground Path · Routes 5–6 entrance road",
+   "kind": "road",
+   "path": [
+    [
+     26,
+     86
+    ],
+    [
+     26,
+     85
+    ],
+    [
+     26,
+     84
+    ],
+    [
+     26,
+     83
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Underground Path · Routes 7–8 entrance road",
+   "kind": "road",
+   "path": [
+    [
+     19,
+     79
+    ],
+    [
+     20,
+     79
+    ],
+    [
+     21,
+     79
+    ],
+    [
+     22,
+     79
+    ]
+   ],
+   "width": 8,
+   "bridge": false,
+   "connector": true
+  },
+  {
+   "name": "Underground Path · Routes 7–8 entrance road",
+   "kind": "road",
+   "path": [
+    [
+     19,
+     87
+    ],
+    [
+     20,
+     88
+    ],
+    [
+     21,
+     88
+    ],
+    [
+     22,
+     88
     ]
    ],
    "width": 8,
@@ -3148,20 +3495,6 @@
      59.5
     ],
     [
-     32.5,
-     58.5
-    ]
-   ]
-  },
-  {
-   "name": "Route 26–27 / Johto (Surf 2)",
-   "kind": "sea",
-   "pts": [
-    [
-     31.5,
-     58.5
-    ],
-    [
      31.5,
      59.5
     ],
@@ -3170,8 +3503,12 @@
      59.5
     ],
     [
+     30.5,
+     60.5
+    ],
+    [
      29.5,
-     59.5
+     60.5
     ]
    ]
   }
@@ -3543,6 +3880,45 @@
    "name": "Dark Cave entrance",
    "entrances": [
     [
+     27,
+     44
+    ],
+    [
+     31,
+     40
+    ]
+   ],
+   "path": [
+    [
+     27,
+     44
+    ],
+    [
+     28,
+     43
+    ],
+    [
+     29,
+     42
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     31,
+     40
+    ]
+   ],
+   "width": 9,
+   "style": "dark",
+   "access": "Dark Cave",
+   "toward": "Route 30–31"
+  },
+  {
+   "name": "Dark Cave entrance (2)",
+   "entrances": [
+    [
      30,
      48
     ],
@@ -3575,183 +3951,230 @@
    ],
    "width": 9,
    "style": "dark",
-   "access": "Dark Cave"
+   "access": "Dark Cave",
+   "toward": "Route 45–46"
+  },
+  {
+   "name": "Slowpoke Well entrance",
+   "entrances": [
+    [
+     43,
+     27
+    ],
+    [
+     40,
+     25
+    ]
+   ],
+   "path": [
+    [
+     43,
+     27
+    ],
+    [
+     42,
+     26
+    ],
+    [
+     41,
+     25
+    ],
+    [
+     40,
+     25
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Slowpoke Well",
+   "toward": "town:Azalea"
   },
   {
    "name": "Mt. Mortar entrance",
    "entrances": [
     [
-     19,
+     20,
      27
     ],
     [
      19,
-     22
+     32
     ]
    ],
    "path": [
     [
-     19,
+     20,
      27
     ],
     [
-     18,
-     26
+     21,
+     28
     ],
     [
-     17,
-     25
+     21,
+     29
     ],
     [
-     17,
-     24
+     21,
+     30
     ],
     [
-     18,
-     23
+     21,
+     31
+    ],
+    [
+     20,
+     32
     ],
     [
      19,
-     22
+     32
     ]
    ],
    "width": 9,
    "style": "stone",
-   "access": "Mt. Mortar"
+   "access": "Mt. Mortar",
+   "toward": "Route 42"
   },
   {
    "name": "Dragon’s Den entrance",
    "entrances": [
     [
-     17,
-     45
+     12,
+     47
     ],
     [
-     17,
-     39
+     18,
+     50
     ]
    ],
    "path": [
     [
-     17,
-     45
+     12,
+     47
     ],
     [
-     16,
-     44
-    ],
-    [
-     15,
-     43
+     13,
+     46
     ],
     [
      14,
-     42
+     47
     ],
     [
      15,
-     41
+     48
     ],
     [
      16,
-     40
+     49
     ],
     [
      17,
-     39
+     50
+    ],
+    [
+     18,
+     50
     ]
    ],
    "width": 9,
    "style": "stone",
-   "access": "Dragon’s Den"
+   "access": "Dragon’s Den",
+   "toward": "town:Blackthorn"
   },
   {
    "name": "Mt. Silver entrance",
    "entrances": [
     [
-     31,
-     50
+     25,
+     55
     ],
     [
-     36,
-     43
+     26,
+     62
     ]
    ],
    "path": [
     [
-     31,
-     50
+     25,
+     55
     ],
     [
-     30,
-     49
+     24,
+     56
     ],
     [
-     31,
-     48
+     23,
+     57
     ],
     [
-     32,
-     47
+     22,
+     58
     ],
     [
-     33,
-     46
+     23,
+     59
     ],
     [
-     34,
-     45
+     24,
+     60
     ],
     [
-     35,
-     44
+     25,
+     61
     ],
     [
-     36,
-     43
+     26,
+     62
     ]
    ],
    "width": 9,
    "style": "stone",
-   "access": "Mt. Silver"
+   "access": "Mt. Silver",
+   "toward": "Route 28 / Mt. Silver"
   },
   {
    "name": "Whirl Islands entrance",
    "entrances": [
     [
-     35,
-     17
+     31,
+     15
     ],
     [
-     37,
-     13
+     35,
+     17
     ]
    ],
    "path": [
     [
-     35,
-     17
-    ],
-    [
-     35,
-     16
-    ],
-    [
-     36,
+     31,
      15
     ],
     [
-     37,
+     32,
      14
     ],
     [
-     37,
-     13
+     33,
+     15
+    ],
+    [
+     34,
+     16
+    ],
+    [
+     35,
+     17
     ]
    ],
    "width": 9,
    "style": "stone",
-   "access": "Whirl Islands"
+   "access": "Whirl Islands",
+   "toward": "Route 40–41",
+   "noRoad": [
+    -1
+   ]
   },
   {
    "name": "Ruins of Alph · chambers entrance",
@@ -3788,46 +4211,97 @@
    "access": "Ruins of Alph · chambers"
   },
   {
-   "name": "Seafoam Islands entrance",
+   "name": "Cerulean Cave entrance",
    "entrances": [
     [
-     43,
-     76
+     7,
+     80
     ],
     [
-     38,
-     74
+     13,
+     86
     ]
    ],
    "path": [
     [
+     7,
+     80
+    ],
+    [
+     8,
+     81
+    ],
+    [
+     9,
+     82
+    ],
+    [
+     10,
+     83
+    ],
+    [
+     11,
+     84
+    ],
+    [
+     12,
+     85
+    ],
+    [
+     13,
+     86
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Cerulean Cave",
+   "toward": "town:Cerulean"
+  },
+  {
+   "name": "Seafoam Islands entrance",
+   "entrances": [
+    [
+     44,
+     71
+    ],
+    [
      43,
-     76
+     67
+    ]
+   ],
+   "path": [
+    [
+     44,
+     71
+    ],
+    [
+     43,
+     71
     ],
     [
      42,
-     75
+     70
     ],
     [
      41,
-     74
+     69
     ],
     [
-     40,
-     73
+     42,
+     68
     ],
     [
-     39,
-     73
-    ],
-    [
-     38,
-     74
+     43,
+     67
     ]
    ],
    "width": 9,
    "style": "ice",
-   "access": "Seafoam Islands"
+   "access": "Seafoam Islands",
+   "toward": "Route 19–20",
+   "noRoad": [
+    -1
+   ]
   },
   {
    "name": "Tohjo Falls entrance",
@@ -3838,7 +4312,7 @@
     ],
     [
      32,
-     59
+     62
     ]
    ],
    "path": [
@@ -3848,20 +4322,192 @@
     ],
     [
      34,
-     58
+     60
     ],
     [
      33,
-     59
+     61
     ],
     [
      32,
-     59
+     62
     ]
    ],
    "width": 9,
    "style": "stone",
-   "access": "Tohjo Falls"
+   "access": "Tohjo Falls",
+   "toward": "Route 26–27 / Johto"
+  },
+  {
+   "name": "Tohjo Falls entrance (2)",
+   "entrances": [
+    [
+     36,
+     59
+    ],
+    [
+     35,
+     57
+    ]
+   ],
+   "path": [
+    [
+     36,
+     59
+    ],
+    [
+     35,
+     58
+    ],
+    [
+     35,
+     57
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Tohjo Falls",
+   "toward": "Route 27 / Kanto"
+  },
+  {
+   "name": "Underground Path · Routes 5–6 entrance",
+   "entrances": [
+    [
+     18,
+     83
+    ],
+    [
+     16,
+     86
+    ]
+   ],
+   "path": [
+    [
+     18,
+     83
+    ],
+    [
+     17,
+     84
+    ],
+    [
+     17,
+     85
+    ],
+    [
+     16,
+     86
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Underground Path · Routes 5–6",
+   "toward": "=Route 5–6"
+  },
+  {
+   "name": "Underground Path · Routes 5–6 entrance (2)",
+   "entrances": [
+    [
+     28,
+     83
+    ],
+    [
+     26,
+     86
+    ]
+   ],
+   "path": [
+    [
+     28,
+     83
+    ],
+    [
+     27,
+     84
+    ],
+    [
+     26,
+     85
+    ],
+    [
+     26,
+     86
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Underground Path · Routes 5–6",
+   "toward": "=Route 5–6 (2)"
+  },
+  {
+   "name": "Underground Path · Routes 7–8 entrance",
+   "entrances": [
+    [
+     22,
+     81
+    ],
+    [
+     19,
+     79
+    ]
+   ],
+   "path": [
+    [
+     22,
+     81
+    ],
+    [
+     21,
+     80
+    ],
+    [
+     20,
+     79
+    ],
+    [
+     19,
+     79
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Underground Path · Routes 7–8",
+   "toward": "=Route 7–8"
+  },
+  {
+   "name": "Underground Path · Routes 7–8 entrance (2)",
+   "entrances": [
+    [
+     22,
+     87
+    ],
+    [
+     19,
+     87
+    ]
+   ],
+   "path": [
+    [
+     22,
+     87
+    ],
+    [
+     21,
+     88
+    ],
+    [
+     20,
+     88
+    ],
+    [
+     19,
+     87
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "access": "Underground Path · Routes 7–8",
+   "toward": "=Route 7–8 (2)"
   }
  ],
  "caverns": [
@@ -5163,7 +5809,7 @@
      22
     ]
    ],
-   "depth": 84,
+   "depth": 82,
    "height": 12,
    "style": "stone",
    "structure": null,
@@ -6188,11 +6834,6 @@
     [
      45,
      33,
-     65
-    ],
-    [
-     46,
-     32,
      61
     ]
    ],
@@ -6200,27 +6841,6 @@
   },
   {
    "name": "Kanto + Johto river 1",
-   "points": [
-    [
-     11.5,
-     83,
-     73
-    ],
-    [
-     12.0,
-     85,
-     65
-    ],
-    [
-     13.0,
-     87,
-     61
-    ]
-   ],
-   "width": 18
-  },
-  {
-   "name": "Kanto + Johto river 2",
    "points": [
     [
      15,
@@ -6256,20 +6876,20 @@
    "width": 16
   },
   {
-   "name": "Kanto + Johto river 3",
+   "name": "Kanto + Johto river 2",
    "points": [
     [
-     32,
-     83.5,
+     33,
+     15.0,
      61
     ],
     [
-     33,
-     84.0,
+     35,
+     15.0,
      61
     ]
    ],
-   "width": 19
+   "width": 16
   },
   {
    "name": "Cerulean / Route 24 water",
@@ -6354,9 +6974,9 @@
   {
    "name": "Lake at Y 82",
    "circle": [
-    8.42,
-    83.08,
-    140
+    9.19,
+    83.19,
+    156
    ],
    "below": 2,
    "depth": 9
@@ -6734,8 +7354,8 @@
    "name": "Day Care (Route 34)",
    "cells": [
     [
-     38,
-     26
+     39,
+     24
     ]
    ],
    "structure": [
@@ -6790,8 +7410,8 @@
    "name": "S.S. Anne",
    "cells": [
     [
-     32,
-     88
+     34,
+     85
     ]
    ],
    "structure": [
@@ -6827,7 +7447,7 @@
    "cells": [
     [
      51,
-     65
+     61
     ]
    ],
    "structure": [
@@ -6899,7 +7519,7 @@
    "name": "Safari Zone (2)",
    "cells": [
     [
-     34,
+     38,
      81
     ]
    ],
@@ -6913,8 +7533,8 @@
    "name": "Safari Zone (3)",
    "cells": [
     [
-     35,
-     84
+     38,
+     83
     ]
    ],
    "structure": [
@@ -6927,8 +7547,8 @@
    "name": "Safari Zone (4)",
    "cells": [
     [
-     37,
-     80
+     35,
+     81
     ]
    ],
    "structure": [
@@ -6998,7 +7618,7 @@
    "cells": [
     [
      52,
-     59
+     55
     ]
    ],
    "structure": [
@@ -7060,8 +7680,8 @@
    "name": "Tohjo Falls shrine",
    "cells": [
     [
-     33,
-     58
+     30,
+     60
     ]
    ],
    "structure": [
@@ -7084,7 +7704,7 @@
    "cells": [
     [
      30,
-     59
+     62
     ]
    ],
    "structure": [
