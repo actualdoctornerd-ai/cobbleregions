@@ -1203,12 +1203,15 @@ Repeat 1.x until a playtest finds only small things.
 - **Plan:** [proposals/refactor-plan-2026-12-06.md](proposals/refactor-plan-2026-12-06.md), from the
   [code audit](proposals/code-audit-2026-12-06.md). Steps:
   - 0: baseline commit and before/after check;
-  - 1: shared basics (ground scan, `PieceKinds`, helpers, biome tags, dead code);
-  - 2: chunk rule and terrain repair passes;
-  - 3: towns (ground before layout, beards, one Center placer; closes H-01 and T-01);
-  - 4: one owner for route shape;
+  - 1: towns and buildings (ground before layout, beards, one Center placer, `PieceKinds`, ground scan; closes H-01
+    and T-01);
+  - 2: routes, roads and caves (one owner for route shape, no forks, route ends, small cave mouths);
+  - 3: terrain repair passes and the chunk rule;
+  - 4: remaining clean-up (helpers, dead code, switches);
   - 5: file splits (K-02 to K-05);
   - 6: region facts into the maps (K-10).
+- The 2026-12-06 playtest items are folded into steps 1, 2 and 6
+  ([playtest-2026-12-06.md](agent-notes/playtest-2026-12-06.md)).
 - **Size:** L (each step S to L)
 
 ### K-01 Fix stale doc paths after the docs move
