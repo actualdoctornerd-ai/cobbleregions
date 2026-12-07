@@ -1226,6 +1226,10 @@
     [
      21,
      12
+    ],
+    [
+     21,
+     13
     ]
    ],
    "width": 12,
@@ -1313,19 +1317,7 @@
     ]
    ],
    "width": 12,
-   "bridge": false,
-   "switchbacks": [
-    {
-     "at": -1,
-     "rise": 21,
-     "town": true
-    },
-    {
-     "at": 0,
-     "rise": 21,
-     "town": true
-    }
-   ]
+   "bridge": false
   },
   {
    "name": "Route 111 (2)",
@@ -1360,8 +1352,8 @@
      15
     ],
     [
-     12,
-     14
+     11,
+     15
     ],
     [
      11,
@@ -1375,10 +1367,6 @@
    "width": 12,
    "bridge": false,
    "switchbacks": [
-    {
-     "at": 1,
-     "rise": 28
-    },
     {
      "at": 2,
      "rise": 24
@@ -1442,8 +1430,8 @@
      9
     ],
     [
-     10,
-     9
+     9,
+     8
     ],
     [
      10,
@@ -1556,7 +1544,50 @@
    "bridge": false
   },
   {
+   "name": "Route 119 (2)",
+   "kind": "road",
+   "path": [
+    [
+     12,
+     18
+    ],
+    [
+     12,
+     17
+    ]
+   ],
+   "width": 12,
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": -1,
+     "rise": 21,
+     "town": true
+    }
+   ]
+  },
+  {
    "name": "Route 120–121",
+   "kind": "road",
+   "path": [
+    [
+     12,
+     17
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     12,
+     19
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 120–121 (2)",
    "kind": "road",
    "path": [
     [
@@ -1564,12 +1595,19 @@
      20
     ],
     [
-     12,
+     11,
      21
     ]
    ],
    "width": 12,
-   "bridge": false
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": 1,
+     "rise": 27,
+     "town": true
+    }
+   ]
   },
   {
    "name": "Route 123",
@@ -1610,101 +1648,6 @@
    ],
    "width": 12,
    "bridge": false
-  },
-  {
-   "name": "116 / Rusturf entrance road",
-   "kind": "road",
-   "path": [
-    [
-     14,
-     10
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "116 / Rusturf entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     15,
-     11
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Victory Road entrance road",
-   "kind": "road",
-   "path": [
-    [
-     20,
-     37
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Victory Road entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     18,
-     36
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Granite Cave entrance road",
-   "kind": "road",
-   "path": [
-    [
-     21,
-     11
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Seafloor Cavern entrance road",
-   "kind": "road",
-   "path": [
-    [
-     23,
-     26
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "New Mauville entrance road",
-   "kind": "road",
-   "path": [
-    [
-     21,
-     15
-    ],
-    [
-     20,
-     16
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
   },
   {
    "name": "Route 103 west (Surf)",
@@ -2319,17 +2262,25 @@
    "entrances": [
     [
      13,
-     17
+     21
     ],
     [
      12,
-     21
+     17
     ]
    ],
    "path": [
     [
      13,
-     17
+     21
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     12,
+     19
     ],
     [
      12,
@@ -2337,15 +2288,7 @@
     ],
     [
      12,
-     19
-    ],
-    [
-     11,
-     20
-    ],
-    [
-     12,
-     21
+     17
     ]
    ],
    "width": 9,
@@ -3686,8 +3629,8 @@
   {
    "name": "Mt. Chimney (Groudon) crater lake",
    "circle": [
-    12,
-    11,
+    13,
+    13,
     78
    ],
    "below": 34,
@@ -3827,8 +3770,8 @@
    "name": "Desert Ruins surroundings (1)",
    "cells": [
     [
-     11,
-     15
+     12,
+     13
     ]
    ],
    "structure": [
@@ -3838,25 +3781,11 @@
    "allow": []
   },
   {
-   "name": "Desert Ruins surroundings (2)",
+   "name": "Mt. Chimney (Groudon)",
    "cells": [
     [
      13,
      13
-    ]
-   ],
-   "structure": [
-    "cobblemon:ruins/deserted_gimmi_tower"
-   ],
-   "placement": "map",
-   "allow": []
-  },
-  {
-   "name": "Mt. Chimney (Groudon)",
-   "cells": [
-    [
-     12,
-     11
     ]
    ],
    "structure": [
@@ -3909,7 +3838,7 @@
    "name": "Weather Institute",
    "cells": [
     [
-     11,
+     10,
      21
     ]
    ],
@@ -3951,7 +3880,7 @@
    "name": "Meteor Falls (Jirachi)",
    "cells": [
     [
-     11,
+     10,
      9
     ]
    ],
@@ -4003,7 +3932,7 @@
    "cells": [
     [
      12,
-     13
+     14
     ]
    ],
    "structure": [
@@ -4065,7 +3994,7 @@
    "name": "Berry Master's garden",
    "cells": [
     [
-     21,
+     14,
      13
     ]
    ],
@@ -4163,8 +4092,8 @@
    "name": "Day Care (Route 117)",
    "cells": [
     [
-     12,
-     10
+     11,
+     9
     ]
    ],
    "structure": [
@@ -4184,7 +4113,7 @@
    "name": "Magma Hideout (1)",
    "cells": [
     [
-     14,
+     16,
      13
     ]
    ],
@@ -4198,8 +4127,8 @@
    "name": "Team Aqua Hideout",
    "cells": [
     [
-     10,
-     21
+     16,
+     29
     ]
    ],
    "structure": [
@@ -4212,8 +4141,8 @@
    "name": "Safari Zone",
    "cells": [
     [
-     12,
-     12
+     18,
+     29
     ]
    ],
    "structure": [

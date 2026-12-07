@@ -133,9 +133,6 @@ public final class Places {
         double[] depth; // |grade - natural ground| per profile sample
         /** A bridge route by design (atlas "bridge": Route 12's boardwalk, Cycling Road, Nugget Bridge): crosses the sea on a deck. */
         public boolean bridgeRoute;
-        /** A short road to a cave mouth (atlas "connector", tools/convert_atlas.py cave_connectors): it cuts through the
-         *  hillside to the mouth instead of being lifted over the top (MAX_CUT) or bored through. */
-        public boolean connector;
         /** Stretches over open sea on an ordinary route {start s, end s}: a Surf gap, no road is built there. */
         volatile double[][] seaGaps = new double[0][];
         public boolean seaGapAt(double s) {
@@ -298,9 +295,8 @@ public final class Places {
         Double[] ground;   // natural ground at each polyline point (lazy), to keep the tunnel underground
         /** A cave route (not a ridge bore under a road): its surface ends get a mound with an arched mouth (see column). */
         boolean cave;
-        /** Per surface end (lazy): how far the floor ramps from the mouth down to its covered depth, and how far the level
-         *  approach in front of the mouth reaches (see rampLength, apronLength). */
-        volatile Double rampA, rampB, apronA, apronB;
+        /** Per surface end (lazy): how far the floor ramps from the mouth down to its covered depth (see rampLength). */
+        volatile Double rampA, rampB;
         /** A cave route's grade-limited floor every ~FLOOR_STEP blocks (lazy, see floorProfile). */
         volatile double[] profile;
         /** Prototype (C-04): natural chambers open round this cave route's middle stretch (see hall). */
@@ -1008,7 +1004,7 @@ public final class Places {
             for (double[] dr : descents)
                 for (int k = Math.max(0, (int) Math.floor(dr[0] / ds)); k <= Math.min(n - 1, (int) Math.ceil(dr[1] / ds)); k++) descK[k] = true;
             for (int k = 0; k < n; k++) {
-                if (r.connector || pin[k] != null || descK[k] || a[k] >= ridge[k] - MAX_CUT) continue;
+                if (pin[k] != null || descK[k] || a[k] >= ridge[k] - MAX_CUT) continue;
                 int k1 = k;
                 while (k1 + 1 < n && pin[k1 + 1] == null && !descK[k1 + 1] && a[k1 + 1] < ridge[k1 + 1] - MAX_CUT) k1++;
                 boolean bore = (k1 - k + 1) * ds >= MIN_ROAD_TUNNEL && (k1 - k + 1) * ds <= MAX_ROAD_TUNNEL && !r.bridgeRoute && k > 1 && k1 < n - 2 && townAt(r, k * ds) == null && townAt(r, k1 * ds) == null;
@@ -1619,7 +1615,6 @@ public final class Places {
             avoidLakes(name, nodes, anchors, width / 2);
             RouteSpec spec = new RouteSpec(name, width / 2, str(o, "surface", null), nodes, anchors);
             spec.bridge = o.has("bridge") && o.get("bridge").isJsonPrimitive() && o.get("bridge").getAsBoolean();
-            spec.connector = o.has("connector") && o.get("connector").isJsonPrimitive() && o.get("connector").getAsBoolean();
             Road road = spec.build();
             roads.add(road);
             specs.add(spec);
@@ -3337,7 +3332,7 @@ public final class Places {
         RouteSpec(String name, double halfWidth, String surface, List<double[]> nodes, List<Object> anchors) {
             this.name = name; this.halfWidth = halfWidth; this.surface = surface; this.nodes = nodes; this.anchors = anchors;
         }
-        boolean bridge, connector;
+        boolean bridge;
         Road build() {
             // L-03: a route goes round a lake's shore, never across it (unless it is a bridge route by design). Its nodes
             // can change after the first avoidLakes (an end run on to a landmark pad across the lake, a join), and the
@@ -3396,7 +3391,6 @@ public final class Places {
             double[][] curved = wobble(nx, nz, anc, name.hashCode());
             Road r = new Road(name, halfWidth, surface, curved[0], curved[1], anc.toArray(), polyline(curved[0], curved[1], 6, true));
             r.bridgeRoute = bridge;
-            r.connector = connector;
             return r;
         }
     }
@@ -3538,7 +3532,8 @@ public final class Places {
                 }
                 if (best == null) continue;
                 double dx = e[0] - bc[0], dz = e[1] - bc[1], dl = Math.max(1e-6, Math.hypot(dx, dz));
-                double[] at = {bc[0] + dx / dl * Math.max(4, bc[2] - 3), bc[1] + dz / dl * Math.max(4, bc[2] - 3)};
+                // The route ends at the pad's rim, not inside it, so a landmark that fits its pad never stands on the road.
+                double[] at = {bc[0] + dx / dl * Math.max(4, bc[2]), bc[1] + dz / dl * Math.max(4, bc[2])};
                 // Drop end nodes now inside the pad (or right at its edge), then end on the pad edge.
                 while (sp.nodes.size() > 2) {
                     int k = end == 0 ? 0 : sp.nodes.size() - 1;
@@ -3989,6 +3984,22 @@ public final class Places {
                 f = Math.max(th - reach, Math.min(th + reach, f));
             }
         }
+        // P4: a mouth that opens onto a town or a landmark's pad (Victory Road beside the League's plateau) takes its height,
+        // within a walkable grade over the gap, even if the mouth then sits cut into the hill.
+        for (Town tn : towns) {
+            if (tn.onWater) continue;
+            double d = townDistance(tn, x, z);
+            if (d > MOUTH_PLACE_REACH) continue;
+            double th = townHeight(tn), reach = 2 + TOWN_GRADE * d;
+            f = Math.max(th - reach, Math.min(th + reach, f));
+        }
+        for (LandPad lp : landPads) {
+            double d = Double.MAX_VALUE;
+            for (double[] c : lp.circles) d = Math.min(d, Math.max(0, Math.hypot(x - c[0], z - c[1]) - c[2]));
+            if (d > MOUTH_PLACE_REACH) continue;
+            double ph = landPadHeight(lp), reach = 2 + TOWN_GRADE * d;
+            f = Math.max(ph - reach, Math.min(ph + reach, f));
+        }
         // Never below a river or lake beside it: Wayward Cave's mouth sat on a river bank 3-4 blocks under the water, so
         // its level approach stood in the river with a wall of water hanging beside it.
         double wet = Double.NEGATIVE_INFINITY;
@@ -4001,6 +4012,8 @@ public final class Places {
     }
     /** How far round a surface mouth river and lake water lifts its floor (its level approach, APRON_SIDE, plus 8). */
     static final double MOUTH_WATER_CLEAR = 24;
+    /** A town or landmark pad this close to a surface mouth (blocks past its edge) sets the mouth's height (P4). */
+    static final double MOUTH_PLACE_REACH = 96;
 
     private double mouthFloor(double x, double z) {
         for (LandPad lp : landPads) for (double[] c : lp.circles)
@@ -4460,39 +4473,17 @@ public final class Places {
         return new double[]{w, tunnelFloor(t, atA ? 0 : t.length())};
     }
 
-    /** How far the level approach in front of a surface mouth reaches: until the natural ground stays at or below the floor (lazy). */
-    double apronLength(Tunnel t, boolean atA) {
-        Double v = atA ? t.apronA : t.apronB;
-        if (v != null) return v;
-        double[] m = mouthDir(t, atA);
-        double floor = tunnelFloor(t, atA ? 0 : t.length());
-        double len = MAX_APRON;
-        search:
-        for (double d = 8; d <= MAX_APRON; d += 4) {   // the first spot from which the ground stays at or below the floor
-            for (double e = d; e <= d + 24; e += 4)
-                if (estimate(m[0] + m[2] * e, m[1] + m[3] * e) > floor + 1) continue search;
-            len = d; break;
-        }
-        // Never into the town the mouth's road runs to (C-06): the approach is gone by the road's end at the town's edge.
-        // Oreburgh Gate's east mouth is 40 blocks from Oreburgh and 9 above it; its approach, levelled to the mouth's floor
-        // for 96 blocks, filled the gap between the road's end and the village's streets with a 7-block wall (fixed seed)
-        // or an 8-deep pit (a random seed) across the way into town.
-        for (Road r : roads) for (int i = 0; i < r.nx.length; i++) {
-            if (r.nodeAnchor[i] != t || Math.hypot(r.nx[i] - m[0], r.nz[i] - m[1]) >= 1) continue;
-            for (int e : new int[]{0, r.nx.length - 1}) {
-                if (e == i || !(r.nodeAnchor[e] instanceof Town)) continue;
-                double ahead = (r.nx[e] - m[0]) * m[2] + (r.nz[e] - m[1]) * m[3];
-                if (ahead > 0) len = Math.min(len, Math.max(0, ahead - APRON_FADE));
-            }
-        }
-        if (estimator != null) { if (atA) t.apronA = len; else t.apronB = len; }
-        return len;
-    }
+    /**
+     * How far the level step in front of a surface mouth reaches: MAX_APRON, a small step only (P7: the old approach,
+     * levelled until the natural ground dropped below the floor, cut 96-block trenches into hills and raised blocks on
+     * low ground). The road's own grade brings the route down to the step.
+     */
+    double apronLength(Tunnel t, boolean atA) { return MAX_APRON; }
 
     /** Longest ramp from a surface mouth, as a share of the route and in blocks, and its target grade. */
     static final double MAX_RAMP = 400, MAX_RAMP_SHARE = 0.6, RAMP_GRADE = 0.3;
-    /** The level approach in front of a cave mouth: longest reach, fade-out beyond it, and side blend (blocks). */
-    static final double MAX_APRON = 96, APRON_FADE = 16, APRON_SIDE = 14;
+    /** The level step in front of a cave mouth: reach, fade-out beyond it, and side blend (blocks). */
+    static final double MAX_APRON = 12, APRON_FADE = 8, APRON_SIDE = 3;
 
     /** Rock over a cave route's floor under open land: the arch (TUNNEL_ARCH) plus 7. */
     static final double TUNNEL_COVER = 7 + 14;

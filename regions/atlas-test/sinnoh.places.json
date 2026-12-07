@@ -1513,10 +1513,6 @@
      9
     ],
     [
-     32,
-     10
-    ],
-    [
      31,
      10
     ]
@@ -1543,6 +1539,10 @@
     [
      30,
      10
+    ],
+    [
+     30,
+     9
     ]
    ],
    "width": 12,
@@ -1577,6 +1577,14 @@
      12
     ],
     [
+     23,
+     12
+    ],
+    [
+     22,
+     12
+    ],
+    [
      21,
      12
     ],
@@ -1589,8 +1597,8 @@
      12
     ],
     [
-     19,
-     13
+     18,
+     12
     ],
     [
      18,
@@ -1688,11 +1696,35 @@
    "path": [
     [
      30,
+     19
+    ]
+   ],
+   "width": 12,
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": -1,
+     "rise": 21,
+     "town": true
+    },
+    {
+     "at": 0,
+     "rise": 21,
+     "town": true
+    }
+   ]
+  },
+  {
+   "name": "Route 212 (2)",
+   "kind": "road",
+   "path": [
+    [
+     30,
      26
     ],
     [
-     30,
-     27
+     29,
+     26
     ],
     [
      29,
@@ -1704,22 +1736,6 @@
   },
   {
    "name": "Route 213",
-   "kind": "road",
-   "path": [
-    [
-     29,
-     27
-    ],
-    [
-     28,
-     27
-    ]
-   ],
-   "width": 12,
-   "bridge": false
-  },
-  {
-   "name": "Route 213 (2)",
    "kind": "road",
    "path": [
     [
@@ -1743,16 +1759,8 @@
      28
     ],
     [
-     24,
-     27
-    ],
-    [
      25,
-     27
-    ],
-    [
-     26,
-     27
+     28
     ],
     [
      26,
@@ -1761,10 +1769,6 @@
     [
      27,
      28
-    ],
-    [
-     27,
-     27
     ]
    ],
    "width": 12,
@@ -1787,9 +1791,13 @@
    "bridge": false
   },
   {
-   "name": "Route 216–217 (2)",
+   "name": "Route 216–217",
    "kind": "road",
    "path": [
+    [
+     13,
+     18
+    ],
     [
      13,
      17
@@ -1811,8 +1819,12 @@
      14
     ],
     [
+     12,
+     13
+    ],
+    [
      11,
-     14
+     13
     ],
     [
      10,
@@ -1839,15 +1851,15 @@
    "bridge": false,
    "switchbacks": [
     {
-     "at": 3,
+     "at": 1,
+     "rise": 53
+    },
+    {
+     "at": 11,
      "rise": 24
     },
     {
-     "at": 9,
-     "rise": 24
-    },
-    {
-     "at": 10,
+     "at": 12,
      "rise": 82,
      "town": true
     }
@@ -1873,10 +1885,6 @@
    "name": "Route 222",
    "kind": "road",
    "path": [
-    [
-     27,
-     28
-    ],
     [
      27,
      29
@@ -1939,6 +1947,18 @@
     ],
     [
      9,
+     27
+    ],
+    [
+     9,
+     28
+    ],
+    [
+     8,
+     28
+    ],
+    [
+     9,
      29
     ],
     [
@@ -1968,182 +1988,6 @@
    ],
    "width": 12,
    "bridge": false
-  },
-  {
-   "name": "203 / Oreburgh Gate entrance road",
-   "kind": "road",
-   "path": [
-    [
-     28,
-     12
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "203 / Oreburgh Gate entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     28,
-     13
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "204–205 / Ravaged Path entrance road",
-   "kind": "road",
-   "path": [
-    [
-     25,
-     10
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "207–208 entrance road",
-   "kind": "road",
-   "path": [
-    [
-     26,
-     17
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "207–208 entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     26,
-     19
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "211 entrance road",
-   "kind": "road",
-   "path": [
-    [
-     17,
-     18
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "211 entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     17,
-     19
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Stark Mountain entrance road",
-   "kind": "road",
-   "path": [
-    [
-     16,
-     33
-    ],
-    [
-     17,
-     32
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Iron Island entrance road",
-   "kind": "road",
-   "path": [
-    [
-     23,
-     9
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Lake Verity · cavern entrance road",
-   "kind": "road",
-   "path": [
-    [
-     35,
-     13
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Grand Underground · southeast sector entrance road",
-   "kind": "road",
-   "path": [
-    [
-     19,
-     34
-    ],
-    [
-     18,
-     33
-    ],
-    [
-     17,
-     32
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Grand Underground · northeast sector entrance road",
-   "kind": "road",
-   "path": [
-    [
-     16,
-     35
-    ],
-    [
-     16,
-     34
-    ],
-    [
-     16,
-     33
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
   },
   {
    "name": "Route 218 (Surf)",
@@ -2387,15 +2231,19 @@
    "name": "216–217 / Mt. Coronet",
    "entrances": [
     [
-     18,
+     19,
      18
     ],
     [
      13,
-     17
+     18
     ]
    ],
    "path": [
+    [
+     19,
+     18
+    ],
     [
      18,
      18
@@ -2417,12 +2265,8 @@
      18
     ],
     [
-     14,
-     17
-    ],
-    [
      13,
-     17
+     18
     ]
    ],
    "width": 9,
@@ -2468,21 +2312,17 @@
    "name": "Ruin Maniac Cave / Maniac Tunnel entrance",
    "entrances": [
     [
-     23,
-     24
+     24,
+     25
     ],
     [
      24,
-     27
+     29
     ]
    ],
    "path": [
     [
-     23,
-     24
-    ],
-    [
-     23,
+     24,
      25
     ],
     [
@@ -2492,6 +2332,14 @@
     [
      24,
      27
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     24,
+     29
     ]
    ],
    "width": 9,
@@ -7045,8 +6893,8 @@
    "name": "Turnback Cave",
    "cells": [
     [
-     25,
-     28
+     23,
+     24
     ]
    ],
    "structure": [
@@ -7073,8 +6921,8 @@
    "name": "Valor Cavern",
    "cells": [
     [
-     23,
-     24
+     30,
+     27
     ]
    ],
    "structure": [
@@ -7151,7 +6999,7 @@
    "cells": [
     [
      18,
-     34
+     33
     ]
    ],
    "structure": [
@@ -7276,7 +7124,7 @@
    "cells": [
     [
      14,
-     16
+     17
     ]
    ],
    "structure": [
@@ -7381,7 +7229,7 @@
    "cells": [
     [
      13,
-     18
+     19
     ]
    ],
    "structure": [
@@ -7459,8 +7307,8 @@
    "name": "Hotel Grand Lake garden",
    "cells": [
     [
-     32,
-     24
+     27,
+     27
     ]
    ],
    "structure": [
@@ -7470,6 +7318,27 @@
    "allow": [],
    "pad": {
     "radius": 17,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Hotel Grand Lake garden (2)",
+   "cells": [
+    [
+     22,
+     24
+    ]
+   ],
+   "structure": [
+    "terralith:valley_lodge"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 19,
     "blend": 24
    },
    "anchor": "pad",
@@ -7617,8 +7486,8 @@
    "name": "Lost Tower",
    "cells": [
     [
-     22,
-     24
+     25,
+     27
     ]
    ],
    "structure": [
@@ -7673,8 +7542,8 @@
    "name": "Great Marsh observatory",
    "cells": [
     [
-     23,
-     21
+     26,
+     27
     ]
    ],
    "structure": [

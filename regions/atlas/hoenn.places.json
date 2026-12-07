@@ -1265,6 +1265,14 @@
     ],
     [
      30,
+     20
+    ],
+    [
+     30,
+     21
+    ],
+    [
+     30,
      22
     ],
     [
@@ -1308,8 +1316,8 @@
      11
     ],
     [
-     28,
-     11
+     29,
+     10
     ],
     [
      28,
@@ -1447,8 +1455,8 @@
      27
     ],
     [
-     22,
-     27
+     21,
+     26
     ],
     [
      22,
@@ -1577,8 +1585,12 @@
    "kind": "road",
    "path": [
     [
-     16,
+     15,
      16
+    ],
+    [
+     15,
+     15
     ],
     [
      16,
@@ -1629,7 +1641,7 @@
    "bridge": false,
    "switchbacks": [
     {
-     "at": 1,
+     "at": 2,
      "rise": 44
     },
     {
@@ -1638,7 +1650,7 @@
      "town": true
     },
     {
-     "at": 11,
+     "at": 12,
      "rise": 15,
      "town": true
     }
@@ -1653,11 +1665,15 @@
      12
     ],
     [
-     25,
+     24,
+     12
+    ],
+    [
+     24,
      13
     ],
     [
-     25,
+     24,
      14
     ],
     [
@@ -1765,8 +1781,8 @@
      39
     ],
     [
-     21,
-     38
+     20,
+     39
     ],
     [
      20,
@@ -1777,24 +1793,48 @@
      37
     ],
     [
-     20,
+     21,
+     37
+    ],
+    [
+     21,
      36
     ],
     [
-     20,
+     21,
      35
     ],
     [
-     20,
+     22,
+     35
+    ],
+    [
+     22,
      34
     ],
     [
-     20,
+     22,
      33
     ],
     [
-     19,
+     21,
      33
+    ],
+    [
+     21,
+     32
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     20,
+     31
+    ],
+    [
+     20,
+     32
     ],
     [
      19,
@@ -1810,19 +1850,39 @@
    "path": [
     [
      19,
-     33
+     32
     ],
     [
      20,
-     33
+     32
     ],
     [
      20,
-     34
+     31
     ],
     [
      21,
+     31
+    ],
+    [
+     21,
+     32
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     22,
+     33
+    ],
+    [
+     22,
      34
+    ],
+    [
+     22,
+     35
     ],
     [
      21,
@@ -1861,7 +1921,7 @@
    "bridge": false,
    "switchbacks": [
     {
-     "at": 11,
+     "at": 16,
      "rise": 43,
      "town": true
     }
@@ -1901,11 +1961,15 @@
     ],
     [
      28,
-     45
+     44
     ],
     [
      28,
-     44
+     45
+    ],
+    [
+     29,
+     45
     ],
     [
      29,
@@ -1950,120 +2014,6 @@
    ],
    "width": 12,
    "bridge": false
-  },
-  {
-   "name": "116 / Rusturf entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     25,
-     18
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Victory Road entrance road",
-   "kind": "road",
-   "path": [
-    [
-     33,
-     69
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Victory Road entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     32,
-     69
-    ],
-    [
-     33,
-     68
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true,
-   "switchbacks": [
-    {
-     "at": 1,
-     "rise": 21,
-     "town": true
-    }
-   ]
-  },
-  {
-   "name": "Shoal Cave entrance road",
-   "kind": "road",
-   "path": [
-    [
-     23,
-     59
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Cave of Origin entrance road",
-   "kind": "road",
-   "path": [
-    [
-     33,
-     55
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "New Mauville entrance road",
-   "kind": "road",
-   "path": [
-    [
-     34,
-     26
-    ],
-    [
-     33,
-     27
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Scorched Slab entrance road",
-   "kind": "road",
-   "path": [
-    [
-     23,
-     32
-    ],
-    [
-     22,
-     33
-    ],
-    [
-     21,
-     34
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
   },
   {
    "name": "Route 103 crossing",
@@ -2443,15 +2393,19 @@
    "name": "Fiery Path / Mt. Chimney depths entrance",
    "entrances": [
     [
-     16,
-     21
+     15,
+     20
     ],
     [
-     23,
-     28
+     22,
+     27
     ]
    ],
    "path": [
+    [
+     15,
+     20
+    ],
     [
      16,
      21
@@ -2479,10 +2433,6 @@
     [
      22,
      27
-    ],
-    [
-     23,
-     28
     ]
    ],
    "width": 9,

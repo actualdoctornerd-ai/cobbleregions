@@ -22,9 +22,9 @@ import argparse, heapq, json, math, os, re, statistics, sys
 from collections import Counter, defaultdict
 
 TILE = 80                     # Cobble Regions tile: 5x5 chunks
-# Cave connectors (cave_connectors): an entrance passage climbs from its cavern at about ACCESS_GRADE; roads to cave
-# mouths are CONNECTOR_WIDTH wide (before Cobble Regions' ROAD_NARROWING) and reach at most CONNECTOR_MAX tiles.
-ACCESS_GRADE, ACCESS_REACH, CONNECTOR_WIDTH, CONNECTOR_MAX = 0.28, 8, 8, 12   # ACCESS_REACH: tiles searched past the shortest passage
+# Cave connectors (cave_connectors): an entrance passage climbs from its cavern at about ACCESS_GRADE, and its mouth
+# lies within CONNECTOR_MAX tiles of a route or town.
+ACCESS_GRADE, ACCESS_REACH, CONNECTOR_MAX = 0.28, 8, 12   # ACCESS_REACH: tiles searched past the shortest passage
 REF_TPU = 12                  # tiles per atlas unit the tile-based tables were tuned at (960 blocks per unit);
                               # wilderness sizes (margins, coast bends, sea areas, biome patches) scale by tpu / REF_TPU,
                               # while towns, ports, roads, rivers, lakes, caverns and heights keep their size in blocks
@@ -3041,8 +3041,8 @@ class Landmass:
                                                 'pts': [[round(y * self.tpu + self.M, 3), round(x * self.tpu + self.M, 3)] for x, y in spts]})
                     continue
                 pts = [self.shift_pt(x + xoff, y) for x, y in rt['pts']]
-                # Natural roads: round the atlas's right-angle corners and let the road wander a little.
-                # Points inside towns stay pinned so the road still runs into each town.
+                # The atlas line, resampled and bent through lower ground (valley seeking). Its curves come from the mod
+                # (Places.wobble), not from here: one owner for a route's shape. Points inside towns stay pinned.
                 def in_town(p):
                     return self.tile_of(*p) in town_tiles
                 def keep(px, py):
@@ -3057,7 +3057,7 @@ class Landmass:
                     pieces.append(cur)
                 smooth = []
                 for k, piece in enumerate(pieces):
-                    curve = meander(chaikin(piece), self.seed + sum(map(ord, rt['name'])) * 31 + k, keep=keep)
+                    curve = meander(piece, 0, amplitude=0)   # resampling only, for seek_valley
                     if rt['mode'] == 'land':
                         curve, moved = seek_valley(curve, lambda x, y: self.bed_at(x, y), keep)
                         if moved * tpu * TILE >= 40:
@@ -3495,10 +3495,9 @@ class Landmass:
         return None
 
     def cave_connectors(self):
-        """Every cave mouth and every cavern can be reached from the routes. A cavern no cave route passes through gets an
-        entrance passage: a short cave route from its edge up to a surface mouth, long enough to climb from the cavern
-        floor at about ACCESS_GRADE. Then every surface mouth no road reaches gets a short road (CONNECTOR_WIDTH) to the
-        nearest route or town. Both are ordinary cave routes and roads, so Cobble Regions builds them like the others."""
+        """Every cavern can be reached: a cavern no cave route passes through gets an entrance passage, a short cave route
+        from its edge up to a surface mouth near a route or town, long enough to climb from the cavern floor at about
+        ACCESS_GRADE. No road is added to a mouth (no branches off the routes)."""
         towns0 = {(r, c) for cells in self.town_cells.values() for r, c in cells}
         lakes0 = {(r - 1, c - 1) for lk in getattr(self, 'lakes', []) for r, c in lk.get('cells', [])}
         lvl = lambda r, c: int(self.elev[r][c]) if self.elev[r][c] not in ('.', None) else 0
@@ -3729,54 +3728,10 @@ class Landmass:
             if port:
                 self.island_boat(cvn, port, path[-1], N8, inside)
             passages += 1
-        # 2. A short road to every surface mouth no road reaches.
-        spurs = 0
-        for cv in list(self.caves):
-            for k in (0, -1):
-                if k in cv.get('noRoad', []):
-                    continue
-                m = (cv['path'][k][0] - 1, cv['path'][k][1] - 1)
-                if m in cavern_of or (k == 0 and cv.get('access')):
-                    continue
-                roads = road_tiles()
-                if m in roads:
-                    continue
-                prev, seen, frontier, goal = {m: None}, {m}, [m], None
-                toward = target_tiles(cv['toward'])[0] if cv.get('toward') else None
-                if toward and cv['toward'].startswith('town:'):
-                    toward = {(r + a, c + b) for r, c in toward for a, b in N8}
-                at_goal = (lambda q: q in toward) if toward else (lambda q: q in roads or by_town(*q))
-                for d in range(CONNECTOR_MAX + 1):
-                    # the gentlest way first: within one ring, step to the tile whose level differs least
-                    for q in sorted(frontier, key=lambda t: abs(lvl(*t) - lvl(*m))):
-                        if at_goal(q) and goal is None:
-                            goal = q
-                    if goal is not None:
-                        break
-                    nxt = []
-                    for q in frontier:
-                        for a, b in sorted(N8, key=lambda ab: abs(lvl(q[0] + ab[0], q[1] + ab[1]) - lvl(*q)) if inside(q[0] + ab[0], q[1] + ab[1]) else 99):
-                            n = (q[0] + a, q[1] + b)
-                            if n not in seen and surface_ok(*n):
-                                seen.add(n); prev[n] = q; nxt.append(n)
-                    frontier = nxt
-                if goal is None:
-                    self.report['warnings'].append(f"{cv['region']}: {cv['name']}: no route or town within {CONNECTOR_MAX} tiles of its mouth; no road to it.")
-                    continue
-                path, q = [], goal
-                while q is not None:
-                    path.append(q); q = prev[q]
-                path.reverse()   # from the mouth to the route or town
-                for r, c in path:
-                    if self.features[r][c] == '.':
-                        self.features[r][c] = 'R'
-                base = cv['access'] if cv.get('access') else cv['name']
-                self.routes.append({'name': f"{base} entrance road" + ('' if k == 0 or cv.get('access') else ' (2)'), 'kind': 'road',
-                                    'path': [[r + 1, c + 1] for r, c in path], 'width': CONNECTOR_WIDTH, 'bridge': False, 'connector': True,
-                                    'region': cv['region']})
-                spurs += 1
-        if passages or spurs:
-            self.report['notes'].append(f"{self.name}: {passages} cavern entrance passage(s) and {spurs} road(s) to cave mouths (cave_connectors).")
+        # No roads are added to cave mouths: a route goes where the map says, with no branches (maintainer, 2026-12-06:
+        # "Routes go to where they are supposed to, no forks unless they go multiple places").
+        if passages:
+            self.report['notes'].append(f"{self.name}: {passages} cavern entrance passage(s) (cave_connectors).")
 
     def indigo_plateau(self):
         """Both leagues at Indigo Plateau as one complex: side by side on one plateau, facing a shared plaza at the end of

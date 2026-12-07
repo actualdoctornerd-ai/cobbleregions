@@ -215,6 +215,7 @@ def png_diff(pa, pb, out):
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')   # map letters like 'Ŋ' when output goes to a file
     args = sys.argv[1:]
     if args[:1] == ['compare'] and len(args) == 3: sys.exit(compare(args[1], args[2]))
     if args in ([], ['--no-preview']): sys.exit(take(bool(args)))

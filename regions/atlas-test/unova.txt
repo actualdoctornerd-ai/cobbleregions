@@ -29,7 +29,7 @@
 . . . . ĩ ĩ t:meadow t:meadow t:meadow I I t:plains t:plains t:plains . . . . Ņ Ņ Ņ Ā ~ . . . . ġ t:plains t:plains t:plains ĕ ĕ ĕ ĕ ĕ . . . . .
 . . . . ĩ ĩ ĩ ĩ I I I I I . . . . . I Ņ t:plains t:plains t:plains t:plains . . . . . . ĕ ĕ ĕ ĕ ĕ ĕ . . . . .
 . . . ĩ ĩ ĩ ĩ ĩ I I I I I . . . . . . I t:plains t:plains t:plains t:plains . . . . . . . . t:plains t:plains t:plains ĕ ~ . . . .
-. . . ĩ t:plains t:plains t:plains I I I I . . . . . . . . I t:plains t:plains t:plains t:plains . . . . . . . . t:plains t:plains t:plains ĕ ~ . . . .
+. . . ĩ t:plains t:plains t:plains I I I I . . . . . . . . . t:plains t:plains t:plains t:plains . . . . . . . . t:plains t:plains t:plains ĕ ~ . . . .
 . . . . t:plains t:plains t:plains I I I . . . . . . . . . I t:plains t:plains t:plains t:plains . . . . . . . ~ t:plains t:plains t:plains ĕ . . . . .
 . . . . t:plains t:plains t:plains I . . . . . . . . ~ . . . . . . . ~ . . . . . . . ĕ ĕ ĕ . . . . . .
 . . . . . . I I . . . . . . . . I . . . . . . ~ . . . . . . . . . ĕ . . . . . . .

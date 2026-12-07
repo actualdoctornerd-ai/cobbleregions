@@ -229,6 +229,8 @@ public final class SeaRoutes {
                 double[] p = end(l, e);
                 boolean named = goal != null && e == goalEnd;
                 double[] to = named ? new double[]{goal.x(), goal.z(), goalD} : nearestPlace(mask, pl, p[0], p[1], new String[1]);
+                // P9: with no place near, the route still reaches land: it runs on to the nearest shore ahead of it.
+                if (to == null || to[2] > (named ? 2 : 1) * LEAD_REACH) to = nearestShore(mask, l, e);
                 if (to != null && to[2] <= (named ? 2 : 1) * LEAD_REACH) {
                     // Never double back: drop the line's last legs while the way to the goal turns back on them.
                     if (e == 0) java.util.Collections.reverse(l);
@@ -283,6 +285,27 @@ public final class SeaRoutes {
         for (Chain c : made) if (c != null) out.add(c);
         return out;
     }
+
+    /**
+     * The nearest land within LEAD_REACH of a line's end `e`, not behind it (at most 100 degrees off its heading), and
+     * SHORE_IN blocks onto it so the seabed path runs up the beach: {x, z, distance}, or null.
+     */
+    private static double[] nearestShore(WorldMask mask, List<double[]> l, int e) {
+        if (l.size() < 2) return null;
+        double[] p = end(l, e), q = e == 0 ? l.get(1) : l.get(l.size() - 2);
+        double hx = p[0] - q[0], hz = p[1] - q[1], hl = Math.hypot(hx, hz);
+        if (hl < 1e-6) return null;
+        hx /= hl; hz /= hl;
+        for (double r = 8; r <= LEAD_REACH; r += 8)
+            for (int a = 0; a < 64; a++) {
+                double ang = a * Math.PI / 32, dx = Math.cos(ang), dz = Math.sin(ang);
+                if (dx * hx + dz * hz < -0.17) continue;
+                double x = p[0] + dx * r, z = p[1] + dz * r;
+                if (mask.sample(x, z).land() >= 0.5) return new double[]{x + dx * SHORE_IN, z + dz * SHORE_IN, r + SHORE_IN};
+            }
+        return null;
+    }
+    static final double SHORE_IN = 6;
 
     /** A route end out at sea that meets nothing is led to the nearest place within this many blocks. */
     static final double LEAD_REACH = 320;

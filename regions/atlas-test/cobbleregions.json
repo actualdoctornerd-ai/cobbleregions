@@ -285,6 +285,7 @@
   "Ğ": "minecraft:sparse_jungle",
   "ā": "minecraft:bamboo_jungle",
   "Đ": "minecraft:jungle",
+  "C": "terralith:caldera",
   "ŧ": "terralith:cloud_forest",
   "Ě": "minecraft:savanna_plateau",
   "t:swamp": {
@@ -296,6 +297,7 @@
   "Ń": "terralith:wintry_lowlands",
   "Ż": "terralith:snowy_shield",
   "ŗ": "terralith:moonlight_valley",
+  "Ĭ": "terralith:wintry_forest",
   "N": "minecraft:snowy_plains",
   "İ": "terralith:ice_marsh",
   "ų": "terralith:glacial_chasm",
@@ -303,10 +305,9 @@
   "ĵ": "terralith:siberian_grove",
   "ş": "terralith:red_oasis",
   "ŉ": "terralith:snowy_cherry_grove",
-  "ū": "terralith:siberian_taiga",
   "E": "minecraft:frozen_peaks",
-  "Ĭ": "terralith:wintry_forest",
   "ŋ": "terralith:snowy_badlands",
+  "ū": "terralith:siberian_taiga",
   "J": "minecraft:jungle",
   "Ĥ": "minecraft:windswept_gravelly_hills",
   "Ę": "minecraft:pale_garden",
@@ -503,6 +504,9 @@
   ],
   "terralith:bryce_canyon": [
    "minecraft:eroded_badlands"
+  ],
+  "terralith:caldera": [
+   "minecraft:stony_peaks"
   ],
   "terralith:cloud_forest": [
    "minecraft:windswept_forest"

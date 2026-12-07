@@ -131,6 +131,9 @@ public abstract class SurfacePaintMixin {
         }
     }
 
+    /** Blocks below the road's level past which the top block found is not the road's ground (a cave floor). */
+    private static final int ROAD_GROUND_GAP = 6;
+
     private static void paintRoad(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, int lx, int lz, long h, int sea,
                                   Places here, dev.cobbleregions.gen.RoadSurfaces.BiomeAt biomes) {
         double e = c.roadEdge() + ((h & 0xFF) / 255.0 - 0.5) * 1.4; // ragged edges
@@ -149,6 +152,9 @@ public abstract class SurfacePaintMixin {
         }
         if (!core && !edge) return;
         if (st.isAir() || !st.isSolid()) return;
+        // P11: the road's own ground isn't here (a cavern opened under the route, Mt. Silver): the top found is the cave
+        // floor far below the road's level, and painting it left a route-shaped strip on the cavern floor.
+        if (top < Places.surfaceY(c.flatH()) - ROAD_GROUND_GAP) return;
         if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) && top > c.tunnelFloor() + 2
                 && !(c.tunnel().isCave() && Math.abs(top - Places.surfaceY(c.flatH())) <= 3)) return; // mountain above a tunnel
         // (but not a cave route passing under the road with the road's own ground on top: R-01, Route 5-6 lost 30 blocks

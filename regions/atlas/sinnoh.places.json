@@ -1558,11 +1558,7 @@
    "path": [
     [
      48,
-     16
-    ],
-    [
-     47,
-     16
+     17
     ],
     [
      47,
@@ -1581,8 +1577,20 @@
      18
     ],
     [
-     41,
+     40,
      19
+    ],
+    [
+     40,
+     20
+    ],
+    [
+     41,
+     20
+    ],
+    [
+     42,
+     20
     ],
     [
      41,
@@ -1617,7 +1625,19 @@
      21
     ],
     [
+     35,
+     20
+    ],
+    [
      34,
+     20
+    ],
+    [
+     33,
+     20
+    ],
+    [
+     33,
      21
     ],
     [
@@ -1662,15 +1682,11 @@
     ],
     [
      42,
-     25
+     24
     ],
     [
      43,
-     25
-    ],
-    [
-     44,
-     25
+     24
     ],
     [
      44,
@@ -1717,12 +1733,12 @@
      39
     ],
     [
-     46,
-     39
+     47,
+     40
     ],
     [
-     46,
-     40
+     47,
+     41
     ],
     [
      46,
@@ -1731,6 +1747,10 @@
     [
      45,
      41
+    ],
+    [
+     45,
+     42
     ]
    ],
    "width": 12,
@@ -1756,14 +1776,6 @@
      42
     ],
     [
-     40,
-     41
-    ],
-    [
-     39,
-     41
-    ],
-    [
      39,
      42
     ],
@@ -1772,8 +1784,12 @@
      42
     ],
     [
+     38,
+     41
+    ],
+    [
      37,
-     42
+     41
     ],
     [
      36,
@@ -1788,8 +1804,8 @@
      41
     ],
     [
-     34,
-     40
+     33,
+     41
     ],
     [
      33,
@@ -1820,11 +1836,11 @@
    "bridge": false,
    "switchbacks": [
     {
-     "at": 15,
+     "at": 14,
      "rise": 24
     },
     {
-     "at": 16,
+     "at": 15,
      "rise": 60,
      "town": true
     }
@@ -1851,20 +1867,28 @@
      36
     ],
     [
+     54,
+     35
+    ],
+    [
      55,
-     36
+     35
     ],
     [
      56,
+     35
+    ],
+    [
+     57,
+     35
+    ],
+    [
+     57,
      36
     ],
     [
-     56,
+     57,
      37
-    ],
-    [
-     56,
-     38
     ],
     [
      57,
@@ -1915,8 +1939,8 @@
      51
     ],
     [
-     56,
-     51
+     57,
+     52
     ],
     [
      56,
@@ -1935,8 +1959,8 @@
      52
     ],
     [
-     53,
-     51
+     52,
+     52
     ],
     [
      52,
@@ -1971,24 +1995,16 @@
      52
     ],
     [
-     44,
-     51
-    ],
-    [
      45,
-     51
+     52
     ],
     [
      46,
-     51
+     52
     ],
     [
      47,
-     51
-    ],
-    [
-     48,
-     51
+     52
     ],
     [
      48,
@@ -2001,14 +2017,6 @@
     [
      50,
      52
-    ],
-    [
-     50,
-     51
-    ],
-    [
-     51,
-     51
     ],
     [
      51,
@@ -2028,15 +2036,19 @@
    "path": [
     [
      41,
-     41
-    ],
-    [
-     40,
-     41
-    ],
-    [
-     40,
      42
+    ],
+    [
+     41,
+     41
+    ],
+    [
+     40,
+     41
+    ],
+    [
+     39,
+     41
     ],
     [
      39,
@@ -2071,24 +2083,24 @@
      33
     ],
     [
-     25,
-     32
+     24,
+     33
     ],
     [
      24,
      32
     ],
     [
-     24,
-     31
+     23,
+     32
     ],
     [
-     23,
-     31
+     22,
+     32
     ],
     [
-     23,
-     30
+     22,
+     31
     ],
     [
      22,
@@ -2103,44 +2115,48 @@
      28
     ],
     [
-     23,
-     28
-    ],
-    [
-     23,
+     22,
      27
     ],
     [
+     22,
+     26
+    ],
+    [
      23,
      26
     ],
     [
-     22,
-     26
-    ],
-    [
-     22,
+     23,
      25
     ],
     [
-     21,
-     25
+     23,
+     24
+    ],
+    [
+     22,
+     24
     ],
     [
      21,
      24
+    ],
+    [
+     21,
+     23
     ],
     [
      20,
-     24
+     23
     ],
     [
      19,
-     24
+     23
     ],
     [
      18,
-     24
+     23
     ],
     [
      17,
@@ -2195,47 +2211,27 @@
    "bridge": false,
    "switchbacks": [
     {
-     "at": 2,
-     "rise": 40
-    },
-    {
-     "at": 3,
-     "rise": 40
-    },
-    {
-     "at": 4,
-     "rise": 40
-    },
-    {
-     "at": 5,
-     "rise": 40
+     "at": 1,
+     "rise": 35
     },
     {
      "at": 7,
      "rise": 35
     },
     {
-     "at": 8,
-     "rise": 35
-    },
-    {
      "at": 9,
-     "rise": 35
-    },
-    {
-     "at": 10,
      "rise": 28
     },
     {
-     "at": 12,
+     "at": 11,
      "rise": 24
     },
     {
-     "at": 24,
+     "at": 25,
      "rise": 24
     },
     {
-     "at": 30,
+     "at": 31,
      "rise": 82,
      "town": true
     }
@@ -2294,23 +2290,19 @@
      52
     ],
     [
-     51,
-     52
-    ],
-    [
-     51,
+     52,
      53
     ],
     [
-     51,
+     52,
      54
     ],
     [
-     51,
+     52,
      55
     ],
     [
-     51,
+     52,
      56
     ]
    ],
@@ -2347,7 +2339,11 @@
    "path": [
     [
      24,
-     44
+     45
+    ],
+    [
+     23,
+     45
     ],
     [
      23,
@@ -2386,8 +2382,8 @@
      48
     ],
     [
-     19,
-     48
+     18,
+     49
     ],
     [
      19,
@@ -2402,8 +2398,8 @@
      51
     ],
     [
-     18,
-     51
+     19,
+     52
     ],
     [
      18,
@@ -2430,8 +2426,20 @@
      53
     ],
     [
+     13,
+     53
+    ],
+    [
+     13,
+     52
+    ],
+    [
      14,
      52
+    ],
+    [
+     14,
+     51
     ],
     [
      13,
@@ -2446,8 +2454,8 @@
      53
     ],
     [
-     15,
-     53
+     14,
+     54
     ],
     [
      15,
@@ -2511,291 +2519,6 @@
    ],
    "width": 12,
    "bridge": false
-  },
-  {
-   "name": "203 / Oreburgh Gate entrance road",
-   "kind": "road",
-   "path": [
-    [
-     52,
-     21
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "203 / Oreburgh Gate entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     52,
-     22
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "204–205 / Ravaged Path entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     44,
-     17
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "207–208 entrance road",
-   "kind": "road",
-   "path": [
-    [
-     52,
-     27
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "207–208 entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     47,
-     31
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "211 entrance road",
-   "kind": "road",
-   "path": [
-    [
-     33,
-     28
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "211 entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     33,
-     32
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Mt. Coronet / Spear Pillar path entrance road (2)",
-   "kind": "road",
-   "path": [
-    [
-     43,
-     35
-    ],
-    [
-     44,
-     35
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true,
-   "switchbacks": [
-    {
-     "at": 1,
-     "rise": 60,
-     "town": true
-    }
-   ]
-  },
-  {
-   "name": "Wayward Cave entrance road",
-   "kind": "road",
-   "path": [
-    [
-     46,
-     23
-    ],
-    [
-     45,
-     24
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Ruin Maniac Cave / Maniac Tunnel entrance road",
-   "kind": "road",
-   "path": [
-    [
-     48,
-     50
-    ],
-    [
-     47,
-     51
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Stark Mountain entrance road",
-   "kind": "road",
-   "path": [
-    [
-     26,
-     54
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Lake Verity · cavern entrance road",
-   "kind": "road",
-   "path": [
-    [
-     62,
-     10
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Lake Valor · cavern entrance road",
-   "kind": "road",
-   "path": [
-    [
-     55,
-     44
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Lake Acuity · cavern entrance road",
-   "kind": "road",
-   "path": [
-    [
-     16,
-     33
-    ],
-    [
-     15,
-     32
-    ],
-    [
-     14,
-     31
-    ],
-    [
-     13,
-     30
-    ],
-    [
-     12,
-     29
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Grand Underground · southwest sector entrance road",
-   "kind": "road",
-   "path": [
-    [
-     62,
-     11
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Grand Underground · southeast sector entrance road",
-   "kind": "road",
-   "path": [
-    [
-     55,
-     60
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Grand Underground · northeast sector entrance road",
-   "kind": "road",
-   "path": [
-    [
-     16,
-     48
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
-  },
-  {
-   "name": "Grand Underground · northern sector entrance road",
-   "kind": "road",
-   "path": [
-    [
-     15,
-     19
-    ],
-    [
-     15,
-     20
-    ],
-    [
-     15,
-     21
-    ],
-    [
-     16,
-     22
-    ],
-    [
-     17,
-     23
-    ]
-   ],
-   "width": 8,
-   "bridge": false,
-   "connector": true
   },
   {
    "name": "Route 218 (Surf)",
@@ -2874,6 +2597,10 @@
     [
      23.5,
      53.5
+    ],
+    [
+     23.5,
+     52.5
     ],
     [
      24.5,
@@ -3254,7 +2981,7 @@
     ],
     [
      51,
-     51
+     52
     ],
     [
      52,
@@ -8561,8 +8288,8 @@
    "name": "Turnback Cave",
    "cells": [
     [
-     46,
-     52
+     45,
+     51
     ]
    ],
    "structure": [
@@ -8687,7 +8414,7 @@
    "name": "Valley Windworks",
    "cells": [
     [
-     42,
+     43,
      20
     ]
    ],
@@ -9038,8 +8765,8 @@
    "name": "Route 222 ruins",
    "cells": [
     [
-     52,
-     53
+     51,
+     51
     ]
    ],
    "structure": [

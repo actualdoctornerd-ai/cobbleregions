@@ -1220,8 +1220,12 @@ Repeat 1.x until a playtest finds only small things.
   towns without a Center and route pads get the installed Center for the biome as a structure with a beard;
   `RouteCenters` is gone and a route gets no Center unless a site needs 4 blocks or less of relief. Piece name lists
   are in `world/PieceKinds`; shared `world/Ground` and the `natural_ground` tag. City Center plots are unchanged.
-- **Step 2 design (claude, 2026-12-06):** [k11-step2-routes-design.md](proposals/k11-step2-routes-design.md), waiting
-  for the maintainer.
+- **Step 2 done in code (claude, 2026-12-06), to check in game:**
+  [design](proposals/k11-step2-routes-design.md). The converter no longer meanders roads (the mod's `wobble` is the
+  one curve) and adds no entrance roads to cave mouths. Cave mouths get a 12-block apron. A mouth within 96 blocks of
+  a town or landmark pad takes that place's height, graded. Sea route ends with no place near run to the nearest
+  shore. Routes end at a landmark pad's rim. `offRoads` stays as a logged guard. Roads leave no strip on cavern
+  floors. Still open: P1, P2 and P10 need F3 coordinates.
 - **Size:** L (each step S to L)
 
 ### K-01 Fix stale doc paths after the docs move

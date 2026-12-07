@@ -371,9 +371,10 @@ public abstract class ChunkGeneratorMixin {
     }
 
     /**
-     * B-04: a map landmark (ruins, an observatory, a berry patch...) never stands on a road or a bridge. A route runs on to
-     * a landmark's pad and ends 3 blocks inside it (Places.snapToLandPads), and a structure wider than the pad's inner part
-     * stood on the road's end and on the bridge leaving it (Route 222's ruins at its junction with Route 213; the old
+     * B-04: a map landmark (ruins, an observatory, a berry patch...) never stands on a road or a bridge. A route ends at
+     * a landmark pad's rim (Places.snapToLandPads), so this is only a guard for a structure wider than its pad (logged:
+     * the map's pad radius should grow); before, routes ran 3 blocks into the pad and such structures stood on the road's
+     * end and on the bridge leaving it (Route 222's ruins at its junction with Route 213; the old
      * garden ruins on Route 213's bridge at Lake Valor in the 2026-12-01 playtest). The whole structure moves the shortest
      * way off every road (up to OFF_ROAD_SHIFT blocks, never into a lake); if no move clears all its pieces, the shortest
      * move that clears its start piece is taken and the pieces still on a road are left out. Landmarks entered from the
@@ -408,7 +409,7 @@ public abstract class ChunkGeneratorMixin {
         }
         if (mv == null) CobbleRegions.LOG.warn("[Cobble Regions] {}: stands on a road and no move of up to {} blocks clears it; {} piece(s) on the road left out",
                 rq.label(), maxShift, cut);
-        else CobbleRegions.LOG.info("[Cobble Regions] {}: moved {} {} off the road{}", rq.label(), mv[0], mv[1], cut > 0 ? " and " + cut + " piece(s) on it left out" : "");
+        else CobbleRegions.LOG.warn("[Cobble Regions] {}: wider than its pad, moved {} {} off the road{}; give it a bigger pad in the map", rq.label(), mv[0], mv[1], cut > 0 ? " and " + cut + " piece(s) on it left out" : "");
         return new StructureStart(start.getStructure(), start.getChunkPos(), start.getReferences(), new PiecesContainer(pieces));
     }
 

@@ -24,15 +24,10 @@ items are from [playtest-2026-12-06.md](../agent-notes/playtest-2026-12-06.md) (
 
 ## The change
 
-1. **The converter owns the line; the mod owns the heights.**
-   - The converter writes each route's finished line (meander, valley seeking, switchback turns) in block
-     coordinates, as well as the tiles it crosses.
-   - The mod builds that line as given and only grades it: cuts, lifts, bridges, tunnels.
-   - Deleted from the mod: `wobble` for roads, `townDescent`, the switchback turn insertion. Switchbacks into towns
-     come from the converter's `add_switchbacks`, extended to town ends.
-   - One `Polyline` type (project, distance, box test) for roads, cave routes and sea routes, replacing the eleven
-     distance-to-line copies.
-   - Rivers keep their own valley seeking for now (terrain area, not routes).
+1. **The mod owns the curve** (maintainer, 2026-12-06, after the converter's curve turned out to be rounded back to
+   tiles that a dozen later passes rely on). The converter only picks the tiles a route crosses (including bending
+   through valleys) and where switchbacks are needed. Its own meander and corner rounding for roads go, so a route is
+   curved once, by the mod (`wobble`), which also lays the switchback turns.
 2. **No forks.** The converter stops adding entrance roads. A route goes where the map says. Mt. Silver's dirt path
    goes; the cave is entered from Route 28's mouth. Eight caves have no road or town at either mouth: Whirl Islands,
    Tohjo Falls, Iron Island, Mistralton Cave (reached by water in the games), the Spear Pillar path (from inside Mt.
@@ -54,12 +49,13 @@ items are from [playtest-2026-12-06.md](../agent-notes/playtest-2026-12-06.md) (
    coordinates. I'll find them with the road-walk check (`StructureCheck`) on the playtest seed, then fix the cause
    inside this step. If it is the grade, slabs on every 1-block step, as you suggested.
 
-**Deleted:** the entrance roads, `wobble` for roads, `townDescent`, the switchback insertion, the 96-block mouth
-approach, `offRoads` and nine of the eleven line-distance copies. Rough size: 600-900 lines.
+**Built (2026-12-06):** the converter's road meander and the entrance roads are gone. Two changes from the plan:
+switchbacks stay split (the converter picks where, the mod lays the turns), and `offRoads` stays as a logged guard,
+because pads are still sized in the map, not from the structure footprint. Item 7 waits for coordinates.
 
 ## What you'll see in game
 
-- Routes keep about the same paths, but their curves come from the converter only. Each route's shape changes a
+- Routes keep about the same paths, but their curves come from the mod only. Each route's shape changes a
   little, so a new world is needed.
 - No side branches to cave mouths. Victory Road has no surface road over it, and its League end is at the League's
   level.
