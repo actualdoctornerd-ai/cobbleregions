@@ -152,6 +152,14 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
 - **Problem:** 09.33.49 (-7223,231,11241): the north entrance looks a bit weird, not natural enough. The rest of the
   site looks great.
 
+### P-16 Mt. Chimney's crater spawns
+- **Status:** done in code (claude, 2026-12-07), in-game check owed: Pokémon on the crater's lava (-4360,4040).
+  The lava lake gets its own biome, `cobbleregions:lake/mt_chimney_crater` (P-12's mechanism), in
+  `#cobblemon:is_volcanic` (so Cobblemon's own lava Slugma spawn there) with a lava-surface table: Slugma, Magby;
+  Magcargo, Magmar; rare Magmortar, Heatmor.
+- **Size:** S
+- **Problem:** the crater's biome should spawn Slugma and the like in the lava (maintainer 2026-12-07).
+
 ### P-15 Lavaridge in ashen savanna
 - **Status:** done in the map (claude, 2026-12-07), in-game check owed: Lavaridge's town biome and the Yellowstone and
   shrubland cells round it are ashen savanna (`region-plans.json`, Hoenn); `terralith:ashen_savanna` is now a flat town
@@ -1178,7 +1186,11 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** renders of the cave with pillars; its spawn table matches the games' late-game list.
 
 ### P-12 Lake of Rage biome
-- **Status:** todo, next (maintainer 2026-12-07); after K-11; 2026-12-06 playtest notes.
+- **Status:** done in code (claude, 2026-12-07), in-game check owed: F3 on Lake of Rage's water (-3452,-1653) shows
+  `cobbleregions:lake/lake_of_rage`. Named lakes get their own biome in their water and 4 blocks over it
+  (`StateBiomes.ownLakeBiome`, `lake_biomes.json`, `tools/gen_lake_biomes.py`). Spawns on, in and under the water and
+  on a rod: Magikarp 70% of common (with Goldeen, Psyduck, Poliwag, Wooper), Gyarados 60% of uncommon at 40-55 (with
+  Seaking, Golduck, Poliwhirl, Quagsire), rare Marill, Azumarill, Poliwrath, Politoed.
 - **Size:** S
 - **Problem:** the lake needs its own biome. 2026-12-07: Magikarp the common spawn and Gyarados the uncommon one, the
   two taking up most of their spawn pools; the rest filled with reasonable lake spawns.

@@ -1,0 +1,109 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "mt_chimney_crater-slugma",
+   "type": "pokemon",
+   "pokemon": "slugma",
+   "bucket": "common",
+   "level": "25-35",
+   "weight": 70.0,
+   "presets": [
+    "lava"
+   ],
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/mt_chimney_crater"
+    ]
+   }
+  },
+  {
+   "id": "mt_chimney_crater-magby",
+   "type": "pokemon",
+   "pokemon": "magby",
+   "bucket": "common",
+   "level": "25-35",
+   "weight": 30.0,
+   "presets": [
+    "lava"
+   ],
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/mt_chimney_crater"
+    ]
+   }
+  },
+  {
+   "id": "mt_chimney_crater-magcargo",
+   "type": "pokemon",
+   "pokemon": "magcargo",
+   "bucket": "uncommon",
+   "level": "38-50",
+   "weight": 60.0,
+   "presets": [
+    "lava"
+   ],
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/mt_chimney_crater"
+    ]
+   }
+  },
+  {
+   "id": "mt_chimney_crater-magmar",
+   "type": "pokemon",
+   "pokemon": "magmar",
+   "bucket": "uncommon",
+   "level": "30-45",
+   "weight": 40.0,
+   "presets": [
+    "lava"
+   ],
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/mt_chimney_crater"
+    ]
+   }
+  },
+  {
+   "id": "mt_chimney_crater-magmortar",
+   "type": "pokemon",
+   "pokemon": "magmortar",
+   "bucket": "rare",
+   "level": "50-60",
+   "weight": 50.0,
+   "presets": [
+    "lava"
+   ],
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/mt_chimney_crater"
+    ]
+   }
+  },
+  {
+   "id": "mt_chimney_crater-heatmor",
+   "type": "pokemon",
+   "pokemon": "heatmor",
+   "bucket": "rare",
+   "level": "30-45",
+   "weight": 50.0,
+   "presets": [
+    "lava"
+   ],
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/mt_chimney_crater"
+    ]
+   }
+  }
+ ]
+}

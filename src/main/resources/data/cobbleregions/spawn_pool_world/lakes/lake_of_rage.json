@@ -1,0 +1,595 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "id": "lake_of_rage-magikarp-water",
+   "type": "pokemon",
+   "pokemon": "magikarp",
+   "bucket": "common",
+   "level": "15-30",
+   "weight": 70.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-magikarp-surface",
+   "type": "pokemon",
+   "pokemon": "magikarp",
+   "bucket": "common",
+   "level": "15-30",
+   "weight": 70.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-magikarp-rod",
+   "type": "pokemon",
+   "pokemon": "magikarp",
+   "bucket": "common",
+   "level": "15-30",
+   "weight": 70.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-goldeen-water",
+   "type": "pokemon",
+   "pokemon": "goldeen",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 10.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-goldeen-surface",
+   "type": "pokemon",
+   "pokemon": "goldeen",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 10.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-goldeen-rod",
+   "type": "pokemon",
+   "pokemon": "goldeen",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 10.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-psyduck-water",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 8.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-psyduck-surface",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 8.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-psyduck-rod",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 8.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 6.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwag-surface",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 6.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 6.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-wooper-water",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 6.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-wooper-surface",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 6.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-wooper-rod",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 6.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "uncommon",
+   "level": "40-55",
+   "weight": 60.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-surface",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "uncommon",
+   "level": "40-55",
+   "weight": 60.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "uncommon",
+   "level": "40-55",
+   "weight": 60.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-seaking-water",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "uncommon",
+   "level": "33-45",
+   "weight": 12.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-seaking-surface",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "uncommon",
+   "level": "33-45",
+   "weight": 12.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-seaking-rod",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "uncommon",
+   "level": "33-45",
+   "weight": 12.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-golduck-water",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "33-45",
+   "weight": 10.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-golduck-surface",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "33-45",
+   "weight": 10.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-golduck-rod",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "33-45",
+   "weight": 10.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "25-40",
+   "weight": 10.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwhirl-surface",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "25-40",
+   "weight": 10.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "25-40",
+   "weight": 10.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-quagsire-water",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "25-40",
+   "weight": 8.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-quagsire-surface",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "25-40",
+   "weight": 8.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-quagsire-rod",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "25-40",
+   "weight": 8.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-marill-water",
+   "type": "pokemon",
+   "pokemon": "marill",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 4.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-marill-surface",
+   "type": "pokemon",
+   "pokemon": "marill",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 4.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-marill-rod",
+   "type": "pokemon",
+   "pokemon": "marill",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 4.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-azumarill-water",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "rare",
+   "level": "30-45",
+   "weight": 2.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-azumarill-surface",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "rare",
+   "level": "30-45",
+   "weight": 2.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-azumarill-rod",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "rare",
+   "level": "30-45",
+   "weight": 2.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "40-50",
+   "weight": 3.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwrath-surface",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "40-50",
+   "weight": 3.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "rare",
+   "level": "40-50",
+   "weight": 3.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "rare",
+   "level": "40-50",
+   "weight": 3.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-politoed-surface",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "rare",
+   "level": "40-50",
+   "weight": 3.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "rare",
+   "level": "40-50",
+   "weight": 3.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  }
+ ]
+}

@@ -168,6 +168,24 @@ public final class StateBiomes {
         return h != null && y < surfaceAt(x, z, c) - 6 ? h : null;
     }
 
+    /**
+     * A named lake's own biome (gen/CaveBiomes.forLake) in its water, from its bed up to LAKE_BIOME_ABOVE over the top
+     * water block (a Pokémon on the surface, a rod's bobber); else null. The shore keeps its own biome.
+     */
+    Holder<Biome> ownLakeBiome(int x, int y, int z) {
+        if (dev.cobbleregions.gen.CaveBiomes.all().isEmpty()) return null;
+        Places p = host.placesAt(x, z);
+        if (p == null) return null;
+        Lake lk = p.lakeAt(x, z);
+        if (lk == null) return null;
+        Holder<Biome> h = dev.cobbleregions.gen.CaveBiomes.forLake(lk.name);
+        if (h == null) return null;
+        double top = p.waterWork.lakeLevel(lk);
+        return y <= top + LAKE_BIOME_ABOVE && y >= top - lk.depth - 8 ? h : null;
+    }
+
+    static final int LAKE_BIOME_ABOVE = 4;
+
     double surfaceAt(int x, int z, Column col) {
         if (col.flatW() >= 0.3) return col.flatH();
         Places p = host.placesAt(x, z);
@@ -199,6 +217,8 @@ public final class StateBiomes {
         }
         Holder<Biome> cave = ownCaveBiome(blockX, blockY, blockZ);   // a major cave's own biome (gen/CaveBiomes)
         if (cave != null) return cave;
+        Holder<Biome> lake = ownLakeBiome(blockX, blockY, blockZ);   // a named lake's own biome (P-12, Mt. Chimney's crater)
+        if (lake != null) return lake;
         WorldMask.Sample s = host.mask.sample(blockX, blockZ);
         if (s.vanilla() < 0.5 && s.land() < 0.5) {
             Holder<Biome> sea = climateOcean(s, blockX, blockZ, natural);
