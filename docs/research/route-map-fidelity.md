@@ -84,7 +84,7 @@ Distances are in tiles (80 blocks) from the new mouth to its target.
 
 ## Renders
 
-`C:\Users\theca\Pictures\Cobble Regions\views\map-fidelity\caves_<landmass>.png`:
+`Pictures\Cobble Regions\views\map-fidelity\caves_<landmass>.png`:
 - Green o: new mouths.
 - Red x: old mouths that moved.
 - Green: entrance passages and their roads.

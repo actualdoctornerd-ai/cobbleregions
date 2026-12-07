@@ -49,11 +49,11 @@ Each sheet shows our converted map on the left, with numbered red circles for th
 right. The game maps are screenshots of Bulbapedia's file pages, taken in the browser. Nothing from the games is in
 the repository.
 
-- `C:\Users\theca\Pictures\Cobble Regions\views\map-compare\kanto-compare.png` (HeartGold/SoulSilver Kanto map, `HGSS_Kanto.png`)
-- `C:\Users\theca\Pictures\Cobble Regions\views\map-compare\johto-compare.png` (HeartGold/SoulSilver Johto map, `JohtoMap.png`)
-- `C:\Users\theca\Pictures\Cobble Regions\views\map-compare\hoenn-compare.png` (Omega Ruby/Alpha Sapphire town map, `Hoenn_ORAS_Map.png`)
-- `C:\Users\theca\Pictures\Cobble Regions\views\map-compare\sinnoh-compare.png` (Platinum region map, `Pt_Sinnoh.png`)
-- `C:\Users\theca\Pictures\Cobble Regions\views\map-compare\unova-compare.png` (Black 2/White 2 town map, `Unova_2.png`)
+- `Pictures\Cobble Regions\views\map-compare\kanto-compare.png` (HeartGold/SoulSilver Kanto map, `HGSS_Kanto.png`)
+- `Pictures\Cobble Regions\views\map-compare\johto-compare.png` (HeartGold/SoulSilver Johto map, `JohtoMap.png`)
+- `Pictures\Cobble Regions\views\map-compare\hoenn-compare.png` (Omega Ruby/Alpha Sapphire town map, `Hoenn_ORAS_Map.png`)
+- `Pictures\Cobble Regions\views\map-compare\sinnoh-compare.png` (Platinum region map, `Pt_Sinnoh.png`)
+- `Pictures\Cobble Regions\views\map-compare\unova-compare.png` (Black 2/White 2 town map, `Unova_2.png`)
 
 ## Method and limits
 
