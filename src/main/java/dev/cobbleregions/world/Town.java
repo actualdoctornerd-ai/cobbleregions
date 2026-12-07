@@ -55,6 +55,8 @@ public final class Town {
     public volatile boolean fixedMask;
     /** A city build's own box {minX, minZ, maxX, maxZ} (its mask also covers the lane round it); null for a village. */
     public volatile int[] buildBox;
+    /** A city build's harbour for the ground shaping: 0 on its water, blocks sideways to its mouth outside (Cities.Plan). */
+    public volatile java.util.function.IntBinaryOperator harbour;
     Town(String name, List<String> village, List<List<String>> inserts, List<String> allow) {
         this.name = name; this.village = village; this.inserts = inserts; this.allow = allow;
     }

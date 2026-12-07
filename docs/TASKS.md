@@ -1034,11 +1034,19 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** a flood-fill check from the main roads reaches every street and car park, for every city.
 
 ### T-10 Harbours open to the sea
-- **Status:** todo
+- **Status:** done in code (claude, 2026-12-07), in-game check owed. Causes were in the ground shaping, not the
+  band: the ring kept natural land in front of Goldenrod's mouth (a 2-wide stone ridge the lane then ran on), a
+  1-wide land wall stood along every build's east and south edges (`<= max + 1`, Lilycove, Slateport), and each basin
+  was land dug out to a flat sand floor at sea level - 6 (the "big tile"). Now `TownShape.seaSide` shapes a coastal
+  build's harbour as seabed (5-9 deep, rolling, the biome's own floor) and cuts a channel through the ring in front
+  of its mouth (`Cities.Plan.harbourDistance`); the lane stops at the water. Offline (seed 5631482889): no land across
+  any of the three mouths, basin floors natural (dirt, sand, clay, gravel). Check Goldenrod -4560,400, Slateport
+  -3920,5835, Lilycove -2480,4240: open water out of each basin, no square floor under it.
 - **Size:** S
-- **Where:** `gen/SuburbBand`, `gen/CityHarbour`
+- **Where:** `world/TownShape.seaSide`, `gen/Cities` (harbour, placeCity 2b)
 - **Problem:** 09.39.08: Goldenrod's outer band still cuts across part of the harbour. Check Slateport and
-  Lilycove too.
+  Lilycove too. 2026-12-07: port cities must work as ports: no land blocking them in, no big tile under the
+  water of their port.
 - **Suggested check:** the outer band stops at every harbour and the basin is open to the sea.
 
 ### T-11 Pastoria in the marsh biome

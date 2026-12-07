@@ -62,6 +62,7 @@ public final class CobbleRegions implements ModInitializer {
     /** Runs before the overworld (and its RandomState) is created, so the wrap is in place for chunk 0. */
     private static void setup(MinecraftServer server) {
         CobbleRegionsState.set(null);
+        dev.cobbleregions.gen.Cities.server = server;
         ConfigLoader.Loaded loaded;
         List<Landmass> landmasses = new ArrayList<>();
         try {

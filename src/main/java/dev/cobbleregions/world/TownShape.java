@@ -63,6 +63,14 @@ public final class TownShape {
      *  (the same margin the road profile uses for open sea). */
     static final double INLAND_FROM_COAST = 8;
 
+    /** Blocks beside a harbour mouth over which its channel through the ring rises back to the ring's ground. */
+    static final int MOUTH_SIDE = 12;
+
+    /** A city harbour's seabed (and the dredged ring round a coastal build): 5 to 9 under the sea's surface, rolling. */
+    double harbourBed(double x, double z) {
+        return host.seaLevel() - 7 + 2 * dev.cobbleregions.util.Noise.value2(x / 24, z / 24, 0x4A7B0B5EL);
+    }
+
     /**
      * A town's levelling never builds land out into the sea. Where the natural ground is under water, the blend ring (and,
      * for a city build, the flat margin round its box) only shapes the seabed: a village's ring rises to a shelf two blocks
@@ -74,18 +82,38 @@ public final class TownShape {
         if (h < host.seaLevel() - 2) return h;
         if (t.city == null && w >= 0.999) return h;      // a village's built ground and its margin stay land
         int[] bb = t.buildBox;
-        if (bb != null ? x >= bb[0] && x <= bb[2] + 1 && z >= bb[1] && z <= bb[3] + 1
-                : t.city != null && t.mask != null && maskDistance(t, x, z) <= 0) return h;   // the build's own box
+        var hb = t.harbour;
+        boolean port = t.city != null && hb != null && townHeight(t) - 1 <= host.seaLevel() + 5;   // Cities.placeCity's coastal
+        int ix = (int) Math.floor(x), iz = (int) Math.floor(z);
+        // The build's own box (blocks minX..maxX: the old "<= max + 1" raised a 1-wide wall of land along a build's east and
+        // south edges, across Lilycove's and Slateport's harbour mouths). Its harbour is the sea's: a seabed like the one
+        // outside, not land the build digs out (that left a flat sand floor square to the basin: T-10's "big tile").
+        if (bb != null ? x >= bb[0] && x < bb[2] + 1 && z >= bb[1] && z < bb[3] + 1
+                : t.city != null && t.mask != null && maskDistance(t, x, z) <= 0) {
+            return port && hb.applyAsInt(ix, iz) == 0 ? Math.min(h, Math.min(naturalNear(x, z), harbourBed(x, z))) : h;
+        }
         double nat = naturalNear(x, z);
+        // In front of a port city's harbour mouth the ring is a channel at the basin's floor out to the ring's last quarter,
+        // narrowing back to the ground over MOUTH_SIDE blocks either side: the ring kept the natural ground there (land
+        // under the build reached it through naturalNear's 8-block grid, and spits of shore lay in front of the mouth), and
+        // the lane ran on it, a 2-wide causeway across Goldenrod's harbour mouth (T-10).
+        if (port) {
+            int side = hb.applyAsInt(ix, iz);
+            if (side < MOUTH_SIDE) {
+                double cut = (1 - smoothstep(0, MOUTH_SIDE, side)) * Math.min(1, 4 * w);
+                double floor = Math.min(nat, harbourBed(x, z));
+                return Math.min(h, h + (floor - h) * cut);
+            }
+        }
         // Only the open sea is sea. Low natural ground inside the island (an inland basin under sea level) is land the town
         // levels like any other: Saffron's lane and its Route 5 exit lay in such a basin, were dredged to sea level - 6
         // and the aquifer flooded them, so the lane had a 60-block gap of water and the road ran as planks on it (W-01/W-02).
         if (host.lm.sdfBlocks(host.lm.gu(x), host.lm.gv(z)) >= INLAND_FROM_COAST) return h;
         if (t.city != null) {
             if (nat >= host.seaLevel()) return h;              // land: the ring as before
-            // the seabed runs level with a harbour basin's floor (sea level - 6, Cities.placeCity) at the build's edge and
-            // blends back to the natural seabed across the ring: one continuous floor through a basin's mouth
-            double bed = host.seaLevel() - 6;
+            // the seabed runs level with a harbour basin's floor at the build's edge and blends back to the natural seabed
+            // across the ring: one continuous floor through a basin's mouth
+            double bed = harbourBed(x, z);
             return Math.min(h, nat + (bed - nat) * Math.min(1, w));
         }
         if (nat >= host.seaLevel() - 2) return h;

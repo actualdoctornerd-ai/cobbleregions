@@ -241,6 +241,47 @@ public final class Cities {
         /** Each gated exit's gatehouse lot, levelled at the road's shaped height beside it (SuburbBand.planGate). */
         public final Map<Exit, Pad> gatePads = new java.util.IdentityHashMap<>();
 
+        /** Per side of the build (W, E, N, S), per block along it: blocks to the nearest harbour water on that edge. */
+        private volatile int[][] mouths;
+
+        /**
+         * The harbour for the ground shaping (TownShape.seaSide). Inside the build's box: 0 on harbour water, else
+         * Integer.MAX_VALUE. Outside it: blocks sideways to the harbour's mouth on the build edge it faces (0 straight in
+         * front of the mouth). Integer.MAX_VALUE off a corner, with no harbour, or before the server is up.
+         */
+        public int harbourDistance(int x, int z) {
+            boolean inX = x >= minX && x <= maxX, inZ = z >= minZ && z <= maxZ;
+            if (!inX && !inZ) return Integer.MAX_VALUE;   // off a corner
+            MinecraftServer sv = server;
+            if (sv == null) return Integer.MAX_VALUE;
+            if (inX && inZ) {
+                int[] lt = local(x, z);
+                boolean[][] h = harbour(sv, meta);
+                return lt[0] >= 0 && lt[1] >= 0 && lt[0] < meta.sx && lt[1] < meta.sz && h[lt[0]][lt[1]] ? 0 : Integer.MAX_VALUE;
+            }
+            int[][] ms = mouths;
+            if (ms == null) ms = mouths = mouthDistances(harbour(sv, meta));
+            int[] side = inZ ? ms[x < minX ? 0 : 1] : ms[z < minZ ? 2 : 3];
+            return side[inZ ? z - minZ : x - minX];
+        }
+
+        private int[][] mouthDistances(boolean[][] h) {
+            int[][] out = new int[4][];
+            for (int s = 0; s < 4; s++) {
+                int n = s < 2 ? maxZ - minZ + 1 : maxX - minX + 1;
+                int[] d = new int[n];
+                for (int i = 0; i < n; i++) {
+                    int[] lt = s < 2 ? local(s == 0 ? minX : maxX, minZ + i) : local(minX + i, s == 2 ? minZ : maxZ);
+                    boolean w = lt[0] >= 0 && lt[1] >= 0 && lt[0] < meta.sx && lt[1] < meta.sz && h[lt[0]][lt[1]];
+                    d[i] = w ? 0 : Integer.MAX_VALUE;
+                }
+                for (int i = 1; i < n; i++) if (d[i - 1] != Integer.MAX_VALUE) d[i] = Math.min(d[i], d[i - 1] + 1);
+                for (int i = n - 2; i >= 0; i--) if (d[i + 1] != Integer.MAX_VALUE) d[i] = Math.min(d[i], d[i + 1] + 1);
+                out[s] = d;
+            }
+            return out;
+        }
+
         Plan(Places places, Town town, Meta meta, Rotation rot, int ox, int oz) {
             this.places = places; this.town = town; this.meta = meta; this.rotation = rot; this.ox = ox; this.oz = oz;
             int[] a = block(0, 0), b = block(meta.sx - 1, meta.sz - 1);
@@ -436,6 +477,7 @@ public final class Cities {
         // The flat ground is the build's own box (rounded and blended into the terrain), not the town's whole tile square.
         p.setTownMask(t, List.of(new int[]{pl.minX, pl.minZ, pl.maxX, pl.maxZ}), true);
         t.buildBox = new int[]{pl.minX, pl.minZ, pl.maxX, pl.maxZ};
+        t.harbour = pl::harbourDistance;
         // Gatehouse lots: known before any terrain is shaped, so the ground under them is levelled with the road.
         for (Exit x : pl.exits) {
             Pad gp = SuburbBand.planGate(pl, x);
@@ -671,6 +713,9 @@ public final class Cities {
         }
     }
 
+    /** The running server (set before the overworld is created): the ground shaping reads the builds' harbours with it. */
+    public static volatile MinecraftServer server;
+
     static final int HARBOUR_MIN = 400;
     private static final Map<String, boolean[][]> HARBOURS = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -888,10 +933,10 @@ public final class Cities {
             int top = sea0 ? Math.min(base, sea - 1) : base;
             for (int y = base; y > top; y--) { m.set(x, y, z); level.setBlock(m, air, 2); }
             int bed = sea0 ? Math.min(top - 5, sea - 6) : top - 5;
-            if (sea0) {   // deeper natural seabed under the harbour: the water goes down to it, nothing is laid on it
-                int y = bed;
+            if (sea0) {   // the seabed under the harbour is the terrain's own (TownShape.seaSide): the water goes down to it
+                int y = top;
                 while (y > level.getMinBuildHeight() + 1) { m.set(x, y, z); if (level.getBlockState(m).blocksMotion()) break; y--; }
-                if (y < bed) {
+                if (y < top - 3) {
                     for (int k = top; k > y; k--) { m.set(x, k, z); if (!level.getBlockState(m).is(Blocks.WATER)) level.setBlock(m, water, 2); }
                     continue;
                 }
@@ -915,7 +960,7 @@ public final class Cities {
                 if (a >= 0 && b >= 0 && a < p.meta.sx && b < p.meta.sz && harbour[a][b]) { edge = true; break; }
             }
             if (!edge) continue;
-            for (int y = base - 1; y >= sea - 8; y--) { m.set(x, y, z); level.setBlock(m, quay(x, y, z), 2); }
+            for (int y = base - 1; y >= sea - 10; y--) { m.set(x, y, z); level.setBlock(m, quay(x, y, z), 2); }
         }
         // ... and where the harbour meets the build's edge, the land just outside it (the bank beside the basin's mouth)
         if (coastal) for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
