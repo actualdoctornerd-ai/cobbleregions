@@ -1,0 +1,547 @@
+package dev.cobbleregions.world;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import dev.cobbleregions.CobbleRegions;
+import dev.cobbleregions.gen.HeightEstimator;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import static dev.cobbleregions.world.Places.*;
+
+/** Part of {@link Places}: see the class comment there. */
+public final class Caves {
+    private final Places host;
+
+    Caves(Places host) { this.host = host; }
+
+    /**
+     * Whether (x, z) is on a cave mouth's level approach or within `extra` blocks of it (or of the mouth itself), so no
+     * tree grows there: a mangrove rooted in the Whirl Islands entrance stood in the mouth like a step, and an oak grew
+     * ten blocks into the open cut of the Dark Cave entrance.
+     */
+    static final double MOUTH_CUT = 32; // how far into a mouth the cut may still be open to the sky
+
+    public boolean nearCaveMouth(double x, double z, double extra) {
+        if (host.estimator == null) return false;
+        for (Tunnel t : host.tunnels) {
+            if (!t.cave) continue;
+            for (int end = 0; end < 2; end++) {
+                if ((end == 0 ? t.endA : t.endB) != null) continue;
+                double[] m = mouthDir(t, end == 0);
+                if (Math.hypot(x - m[0], z - m[1]) > MAX_APRON + APRON_FADE + t.halfWidth + APRON_SIDE + extra) continue;
+                double ahead = (x - m[0]) * m[2] + (z - m[1]) * m[3];
+                double lat = Math.abs((x - m[0]) * m[3] - (z - m[1]) * m[2]);
+                if (ahead >= -MOUTH_CUT - extra && ahead <= apronLength(t, end == 0) + APRON_FADE + extra
+                        && lat <= t.halfWidth + APRON_SIDE + extra) return true;
+            }
+        }
+        return false;
+    }
+
+    /** Blocks from (x, z) to the nearest cell that isn't part of the cavern (0 outside it). */
+    double insideCavern(Cavern cv, double x, double z) {
+        int c0 = host.col(x), r0 = host.row(z);
+        if (r0 < 0 || c0 < 0 || r0 >= host.lm.rows || c0 >= host.lm.cols || !cv.member[r0 * host.lm.cols + c0]) return 0;
+        double best = 3.0 * host.lm.cell;
+        for (int dr = -2; dr <= 2; dr++) for (int dc = -2; dc <= 2; dc++) {
+            int r = r0 + dr, c = c0 + dc;
+            boolean in = r >= 0 && c >= 0 && r < host.lm.rows && c < host.lm.cols && cv.member[r * host.lm.cols + c];
+            if (in) continue;
+            double x0 = host.lm.originX + (double) c * host.lm.cell, z0 = host.lm.originZ + (double) r * host.lm.cell;
+            double dx = Math.max(Math.max(x0 - x, 0), x - (x0 + host.lm.cell));
+            double dz = Math.max(Math.max(z0 - z, 0), z - (z0 + host.lm.cell));
+            best = Math.min(best, Math.hypot(dx, dz));
+        }
+        return best;
+    }
+
+    /** Cavern floor: `depth` below the natural ground at its centre (never into the bottom 10 blocks of the world). */
+    /** Top water block of a cavern's underground lake (one below the dry floor), or NaN without one. */
+    public double cavernWater(Cavern cv) { return cv.pool > 0 ? Math.floor(cavernFloor(cv)) - 2 : Double.NaN; }
+
+    public double cavernFloor(Cavern cv) {
+        Double f = cv.floor;
+        if (f == null) {
+            HeightEstimator e = host.estimator;
+            int bottom = e == null ? -54 : e.minY() + 10;
+            f = Math.max(bottom, Math.min(host.estimate(cv.cx, cv.cz), host.waterWork.lakeBed(cv.cx, cv.cz)) - cv.depth);   // under a lake: below its bed (C-02)
+            if (e != null) cv.floor = f;   // before the terrain is known the estimate is a placeholder: don't keep it
+        }
+        return f;
+    }
+
+    /** Dev: each cave route's centre line every `step` blocks as "x,z,floor" (-Dcobbleregions.tunnelLog). */
+    public List<String> describeTunnels(double step) {
+        List<String> out = new ArrayList<>();
+        for (Tunnel t : host.tunnels) {
+            StringBuilder sb = new StringBuilder(t.name).append(" hw ").append(t.halfWidth).append(':');
+            for (double s = 0; s <= t.length(); s += step) {
+                int i = 0;
+                while (i < t.ps.length - 2 && t.ps[i + 1] < s) i++;
+                double f = t.ps[i + 1] - t.ps[i] <= 0 ? 0 : (s - t.ps[i]) / (t.ps[i + 1] - t.ps[i]);
+                sb.append(String.format(" %d,%d,%d", (int) (t.px[i] + (t.px[i + 1] - t.px[i]) * f), (int) (t.pz[i] + (t.pz[i + 1] - t.pz[i]) * f), (int) Math.floor(tunnelFloor(t, s))));
+            }
+            out.add(sb.toString());
+            // Thin cover: where the natural ground stands less than 7 blocks over the arch (a cut opens to the sky), with the
+            // ground the floor was worked out from (sampled at the polyline points and interpolated) beside the exact one.
+            if (t.cave) {
+                StringBuilder thin = new StringBuilder();
+                int runs = 0;
+                for (double s = 0; s <= t.length() && runs < 12; s += step) {
+                    int i = 0;
+                    while (i < t.ps.length - 2 && t.ps[i + 1] < s) i++;
+                    double f = t.ps[i + 1] - t.ps[i] <= 0 ? 0 : (s - t.ps[i]) / (t.ps[i + 1] - t.ps[i]);
+                    double x = t.px[i] + (t.px[i + 1] - t.px[i]) * f, z = t.pz[i] + (t.pz[i + 1] - t.pz[i]) * f;
+                    double fl = Math.floor(tunnelFloor(t, s)), g = host.estimate(x, z);
+                    if (g - (fl + TUNNEL_ARCH) >= 7 || Math.min(s, t.length() - s) < 40) continue;
+                    thin.append(String.format(" [s %.0f at %d,%d: floor %.0f, ground %.0f, sampled %.0f]", s, (int) x, (int) z, fl, g, tunnelGround(t, s)));
+                    runs++;
+                }
+                if (thin.length() > 0) out.add(t.name + " thin cover (polyline " + t.px.length + " points):" + thin);
+            }
+            // Roads that meet this route: where each is pinned, and the height its grade actually has there.
+            for (Road r : host.roads) for (int i = 0; i < r.nx.length; i++) {
+                if (r.nodeAnchor[i] != t) continue;
+                double s = i == 0 ? 0 : i == r.nx.length - 1 ? r.length() : nodeArc(r, i);
+                out.add(String.format("%s mouth road %s node %d/%d at %d,%d: pinned %.1f, grade %.1f", t.name, r.name, i, r.nx.length - 1,
+                        (int) r.nx[i], (int) r.nz[i], host.rawNode(r, i), host.roadHeightAt(r, s)));
+                double[] q0 = r.at(s);
+                double bestS = 0, bestD = Double.MAX_VALUE;
+                for (double u = 0; u <= r.length(); u += 1) { double[] q = r.at(u); double dd = Math.hypot(q[0] - r.nx[i], q[1] - r.nz[i]); if (dd < bestD) { bestD = dd; bestS = u; } }
+                out.add(String.format("   s %.0f lands at %d,%d; nearest point to the node s %.0f (%.1f away), grade there %.1f, span %s",
+                        s, (int) q0[0], (int) q0[1], bestS, bestD, host.roadHeightAt(r, bestS), java.util.Arrays.toString(r.spanAt(bestS))));
+                StringBuilder g = new StringBuilder("   grade around it (s-48..s+48 step 8):");
+                for (double d = -48; d <= 48; d += 8) if (s + d >= 0 && s + d <= r.length()) g.append(String.format(" %.0f", host.roadHeightAt(r, s + d)));
+                out.add(g.toString());
+            }
+        }
+        for (Tunnel t : host.tunnels) if (t.cave) for (int end = 0; end < 2; end++) {
+            if ((end == 0 ? t.endA : t.endB) != null) continue;
+            boolean met = false;
+            for (Road r : host.roads) for (Object a : r.nodeAnchor) met |= a == t;
+            if (!met) out.add(String.format("%s mouth %s: no road anchored to this route", t.name, end == 0 ? "A" : "B"));
+        }
+        return out;
+    }
+
+    /**
+     * Tunnel floor: at each entrance the ground there (a landmark's levelled pad if the entrance is on one, so a cave route
+     * up a mountain opens onto the site on its summit; otherwise the natural ground), sloping evenly between them. A cave
+     * route's floor is read off its grade-limited profile (floorProfile) once the terrain is known.
+     */
+    double tunnelFloor(Tunnel t, double s) {
+        if (!t.cave || host.estimator == null) return rawTunnelFloor(t, s);
+        double[] p = t.profile;
+        if (p == null) { p = floorProfile(t); t.profile = p; }
+        int n = p.length - 1;
+        double u = Math.max(0, Math.min(n, s / t.length() * n));
+        int i = Math.min((int) u, n - 1);
+        return p[i] + (p[i + 1] - p[i]) * (u - i);
+    }
+
+    /**
+     * A cave route's floor every ~FLOOR_STEP blocks, walkable end to end: the raw floor (rawTunnelFloor) with every
+     * stretch steeper than RAMP_GRADE shaved down (only ever lowered, so the cover over the passage stays), then held
+     * within RAMP_GRADE of each end's floor, so it climbs out of a mouth and into a cavern at that grade too.
+     */
+    double[] floorProfile(Tunnel t) {
+        double L = t.length();
+        int n = Math.max(1, (int) Math.ceil(L / FLOOR_STEP));
+        double h = L / n, g = RAMP_GRADE * h;
+        double[] f = new double[n + 1];
+        for (int i = 0; i <= n; i++) f[i] = rawTunnelFloor(t, i * h);
+        for (int i = 1; i <= n; i++) f[i] = Math.min(f[i], f[i - 1] + g);       // lower envelope: no stretch climbs faster than
+        for (int i = n - 1; i >= 0; i--) f[i] = Math.min(f[i], f[i + 1] + g);   // RAMP_GRADE either way
+        double a = t.floorA, b = t.floorB;
+        for (int i = 0; i <= n; i++) {
+            double s = i * h;
+            f[i] = Math.max(f[i], Math.max(a - RAMP_GRADE * s, b - RAMP_GRADE * (L - s)));
+            f[i] = Math.min(f[i], Math.min(a + RAMP_GRADE * s, b + RAMP_GRADE * (L - s)));
+        }
+        return f;
+    }
+
+    /** Floor sample spacing along a cave route (blocks). */
+    static final double FLOOR_STEP = 4;
+
+    /** The floor before the grade limit: the line between the ends, waved, kept TUNNEL_COVER under the ground. */
+    double rawTunnelFloor(Tunnel t, double s) {
+        Double a = t.floorA, b = t.floorB;
+        // Kept only once the terrain is known: an earlier call (a road's node height while the map loads) got the
+        // placeholder estimate, 64, and every mouth asked that early stayed at Y 64 whatever the ground (Diglett's west
+        // mouth on a hillside at 97 was buried under it).
+        if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : mouthFloor(t, true); if (host.estimator != null) t.floorA = a; }
+        if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : mouthFloor(t, false); if (host.estimator != null) t.floorB = b; }
+        double f = t.length() <= 0 ? 0 : Math.max(0, Math.min(1, s / t.length()));
+        double base = a + (b - a) * f;
+        // A cave route doesn't run dead level: gentle rises and dips (about +-7 blocks over a few hundred
+        // blocks), fading out towards entrances and caverns. Under mountains it keeps this line instead of
+        // following the surface.
+        double ph = (t.name.hashCode() & 0xFFFF) / 65535.0 * Math.PI * 2;
+        double wave = 5 * Math.sin(s / 190 * Math.PI * 2 + ph) + 2.5 * Math.sin(s / 77 * Math.PI * 2 + ph * 1.7);
+        base += wave * smoothstep(0, 60, Math.min(s, t.length() - s));
+        // Under flat land the straight line between entrances would be an open trench: keep at least
+        // TUNNEL_COVER blocks of ground over the arch, ramping down from each surface entrance.
+        double ground = tunnelGround(t, s);
+        double ramp = t.cave
+                ? Math.min(t.endA != null ? 1 : rampShape(s, rampLength(t, true)), t.endB != null ? 1 : rampShape(t.length() - s, rampLength(t, false)))
+                : smoothstep(0, 40, Math.min(t.endA != null ? 1e9 : s, t.endB != null ? 1e9 : t.length() - s));
+        return base * (1 - ramp) + Math.min(base, ground - TUNNEL_COVER) * ramp;
+    }
+
+    /** Floor height of a cave route's surface mouth at (x, z): a landmark pad's height there, else the natural ground. */
+    /**
+     * A surface mouth's floor: mouthFloor(x, z), but never further above or below a town its road runs straight into than
+     * that road can climb (TOWN_GRADE near the town, MAX_GRADE beyond). A mouth on the hillside right beside a town
+     * (Ice Path's east mouth, 40 blocks from Blackthorn and 22 above it) is cut into the slope instead, so the road
+     * meets it at a walkable grade rather than climbing what it can and then stepping up to it.
+     */
+    double mouthFloor(Tunnel t, boolean atA) {
+        double x = atA ? t.ax : t.bx, z = atA ? t.az : t.bz;
+        double f = mouthFloor(x, z);
+        for (Road r : host.roads) for (int i = 0; i < r.nx.length; i++) {
+            if (r.nodeAnchor[i] != t || Math.hypot(r.nx[i] - x, r.nz[i] - z) >= 1) continue;
+            double si = i == 0 ? 0 : i == r.nx.length - 1 ? r.length() : nodeArc(r, i);
+            for (int e : new int[]{0, r.nx.length - 1}) {
+                if (e == i || !(r.nodeAnchor[e] instanceof Town tn)) continue;
+                double L = Math.abs(si - (e == 0 ? 0 : r.length()));
+                double reach = 0.9 * (TOWN_GRADE * Math.min(L, TOWN_EASE) + MAX_GRADE * Math.max(0, L - TOWN_EASE));
+                double th = host.townShape.townHeight(tn);
+                f = Math.max(th - reach, Math.min(th + reach, f));
+            }
+        }
+        // P4: a mouth that opens onto a town or a landmark's pad (Victory Road beside the League's plateau) takes its height,
+        // within a walkable grade over the gap, even if the mouth then sits cut into the hill.
+        for (Town tn : host.towns) {
+            if (tn.onWater) continue;
+            double d = host.townShape.townDistance(tn, x, z);
+            if (d > MOUTH_PLACE_REACH) continue;
+            double th = host.townShape.townHeight(tn), reach = 2 + TOWN_GRADE * d;
+            f = Math.max(th - reach, Math.min(th + reach, f));
+        }
+        for (LandPad lp : host.landPads) {
+            double d = Double.MAX_VALUE;
+            for (double[] c : lp.circles) d = Math.min(d, Math.max(0, Math.hypot(x - c[0], z - c[1]) - c[2]));
+            if (d > MOUTH_PLACE_REACH) continue;
+            double ph = host.padWork.landPadHeight(lp), reach = 2 + TOWN_GRADE * d;
+            f = Math.max(ph - reach, Math.min(ph + reach, f));
+        }
+        // Never below a river or lake beside it: Wayward Cave's mouth sat on a river bank 3-4 blocks under the water, so
+        // its level approach stood in the river with a wall of water hanging beside it.
+        double wet = Double.NEGATIVE_INFINITY;
+        for (int a = 0; a < 16; a++) for (double rr = 0; rr <= MOUTH_WATER_CLEAR; rr += 8) {
+            double w = host.waterWork.waterTop(x + rr * Math.cos(a * Math.PI / 8), z + rr * Math.sin(a * Math.PI / 8));
+            if (!Double.isNaN(w)) wet = Math.max(wet, w);
+        }
+        f = Math.max(f, wet);   // waterTop already stands 2-3 above the water
+        return f;
+    }
+
+    /** How far round a surface mouth river and lake water lifts its floor (its level approach, APRON_SIDE, plus 8). */
+    static final double MOUTH_WATER_CLEAR = 24;
+
+    /** A town or landmark pad this close to a surface mouth (blocks past its edge) sets the mouth's height (P4). */
+    static final double MOUTH_PLACE_REACH = 96;
+
+    double mouthFloor(double x, double z) {
+        for (LandPad lp : host.landPads) for (double[] c : lp.circles)
+            if (Math.hypot(x - c[0], z - c[1]) <= c[2]) return host.padWork.landPadHeight(lp);
+        return Math.max(host.seaLevel() + 1, host.estimate(x, z));
+    }
+
+    /**
+     * A natural cave route's chambers at a column `d` blocks from its centre line at arc length s: {floor, roof, open}
+     * or null where none opens. Along the middle stretch (clear of each surface mouth's ramp) the cave swells into
+     * chambers and narrows between them (noise along s), with ragged walls; the floor beside the route rises and falls
+     * a few blocks (the route's own floor is kept), and the roof domes over the middle, always CAVERN_COVER under the
+     * ground. `open` (1 on the centre line, 0 at the wall) lets the carve leave more rock towards the walls and roof.
+     */
+    double[] hall(Tunnel t, double s, double d, double x, double z, double shapedTop) {
+        if (host.estimator == null || cheese == null) return null;
+        double L = t.length();
+        double s0 = t.endA == null ? rampLength(t, true) + 24 : 0, s1 = t.endB == null ? L - rampLength(t, false) - 24 : L;
+        if (s1 - s0 < 60) return null;
+        double fade = smoothstep(s0, s0 + 40, s) * (1 - smoothstep(s1 - 40, s1, s));
+        if (fade <= 0) return null;
+        double seed = t.name.hashCode() % 1000;
+        double swell = Math.max(0, Math.min(1, 0.5 + 0.9 * cheese(s * 2, 9000, seed * 7)));
+        double reach = t.halfWidth + fade * (8 + 40 * swell + 10 * cheese(x * 2, 11000, z * 2));
+        if (d >= reach) return null;
+        double tf = Math.floor(tunnelFloor(t, s));
+        double side = smoothstep(t.halfWidth, t.halfWidth + 12, d);
+        double floor = Math.round(tf + fade * side * 6 * smoothCheese(x, z, 0.5, 7000, 8));
+        double cw = host.chasm(t, s, fade);   // a chasm across the chamber: the route crosses it on a deck (see ShapeFunctions.Carve)
+        if (cw > 0) floor = Math.min(floor, Math.round(tf - CHASM_DEPTH * cw));
+        double r = d / reach;
+        double roof = tf + 12 + fade * (reach - t.halfWidth) * 0.7 * Math.sqrt(Math.max(0, 1 - r * r)) + 5 * cheese(x, 13000, z);
+        roof = Math.min(roof, host.coverGround(x, z) - CAVERN_COVER);
+        if (!Double.isNaN(shapedTop)) roof = Math.min(roof, shapedTop - CAVERN_COVER);
+        if (roof < floor + 5) return null;
+        return new double[]{floor, roof, 1 - r, cw > 0.3 ? tf - floor : 0};   // a chasm stays open up to the route's level
+    }
+
+    /**
+     * A natural cavern's chambers at a column `e` blocks inside its tiles: {floor, roof, open} or null. The walls wander
+     * inward from the tile edges (so no square outline shows) and rock masses split it into chambers, the floor rolls
+     * ~10 blocks either way round the cavern's level (level where a passage comes in and under its structure), and
+     * the roof rises from ~16 at the walls to ~35-80 over the middle, always CAVERN_COVER under the ground.
+     */
+    double[] cavernHall(Cavern cv, double e, double x, double z, double shapedTop) {
+        if (host.estimator == null || cheese == null) return null;
+        double cf = Math.floor(cavernFloor(cv));
+        double keep = 1;   // distance-based: level ground where a passage ends and under the structure
+        for (Tunnel t : host.tunnels) {
+            if (t.endA == cv) keep = Math.min(keep, smoothstep(16, 48, Math.hypot(x - t.px[0], z - t.pz[0])));
+            if (t.endB == cv) { int n = t.px.length - 1; keep = Math.min(keep, smoothstep(16, 48, Math.hypot(x - t.px[n], z - t.pz[n]))); }
+        }
+        if (!cv.structure.isEmpty()) keep = Math.min(keep, smoothstep(24, 56, Math.hypot(x - cv.cx, z - cv.cz)));
+        // walls wander far in from the tile edges, and big rock masses stand inside, splitting it into chambers (none
+        // where a passage comes in or round the structure)
+        double ew = e - 26 + 34 * cheese(x * 0.9, 21000, z * 0.9);   // a bit smaller than before (maintainer, 2026-12-04)
+        ew = Math.min(ew, (0.42 - cheese(x * 0.6, 27000, z * 0.6)) * 120 + (1 - keep) * 200);
+        if (ew <= 0) return null;
+        double floor = Math.round(cf + keep * 30 * smoothCheese(x, z, 0.6, 23000, 16));
+        double open = smoothstep(0, 32, ew);
+        double head = Math.max(16, cv.height) + open * (14 + 30 * Math.max(0, Math.min(1, 0.5 + cheese(x * 0.6, 25000, z * 0.6))));
+        double roof = Math.min(floor + head, host.coverGround(x, z) - CAVERN_COVER);
+        if (!Double.isNaN(shapedTop)) roof = Math.min(roof, shapedTop - CAVERN_COVER);
+        if (roof < floor + 5) return null;
+        return new double[]{floor, roof, open, keep < 0.5 ? LEVEL_CLEAR : 0};
+    }
+
+    double rampLength(Tunnel t, boolean atA) {
+        Double v = atA ? t.rampA : t.rampB;
+        if (v != null) return v;
+        double floor = atA ? (t.floorA != null ? t.floorA : mouthFloor(t, true)) : (t.floorB != null ? t.floorB : mouthFloor(t, false));
+        double low = Double.MAX_VALUE, L = t.length();
+        for (double d = 0; d <= Math.min(L, MAX_RAMP); d += 16) low = Math.min(low, tunnelGround(t, atA ? d : L - d) - TUNNEL_COVER);
+        double drop = Math.max(0, floor - low);
+        v = Math.max(TUNNEL_RAMP, Math.min(Math.min(MAX_RAMP, L * MAX_RAMP_SHARE), drop * 1.2 / RAMP_GRADE));
+        if (host.estimator != null) { if (atA) t.rampA = v; else t.rampB = v; }
+        return v;
+    }
+
+    /** A mouth ramp's progress at distance d from the mouth: an S-curve for the usual ramp; for a stretched one, mostly
+     *  straight (its steepest part only ~1.2x its average grade instead of 1.5x). */
+    static double rampShape(double d, double len) {
+        double u = Math.max(0, Math.min(1, d / len));
+        return len <= TUNNEL_RAMP ? smoothstep(0, len, d) : (smoothstep(0, 1, u) + 2 * u) / 3;
+    }
+
+    /**
+     * The level approach in front of a surface mouth: {weight, height} at (x, z), or null. Out along the mouth's outward
+     * direction the ground is held at the mouth's floor until the natural ground has come down to it (at most MAX_APRON
+     * blocks), then blends back over APRON_FADE; across, full width over the passage, blending out over APRON_SIDE.
+     */
+    double[] mouthApron(Tunnel t, boolean atA, double x, double z) {
+        double[] m = mouthDir(t, atA);
+        double ahead = (x - m[0]) * m[2] + (z - m[1]) * m[3];
+        if (ahead < -4) return null;
+        double lat = Math.abs((x - m[0]) * m[3] - (z - m[1]) * m[2]);
+        double len = apronLength(t, atA);
+        double wAhead = 1 - smoothstep(len, len + APRON_FADE, ahead);
+        double wSide = 1 - smoothstep(t.halfWidth + 1, t.halfWidth + APRON_SIDE, lat);
+        double w = wAhead * wSide;
+        if (w <= 0) return null;
+        return new double[]{w, tunnelFloor(t, atA ? 0 : t.length())};
+    }
+
+    /**
+     * How far the level step in front of a surface mouth reaches: MAX_APRON, a small step only (P7: the old approach,
+     * levelled until the natural ground dropped below the floor, cut 96-block trenches into hills and raised blocks on
+     * low ground). The road's own grade brings the route down to the step.
+     */
+    double apronLength(Tunnel t, boolean atA) { return MAX_APRON; }
+
+    /** Rock over a cave route's floor under open land: the arch (TUNNEL_ARCH) plus 7. */
+    static final double TUNNEL_COVER = 7 + 14;
+
+    /**
+     * The mound height at (x, z) for a cave route's surface mouth, from this polyline segment: over the passage the arch
+     * top plus MOUND_COVER, falling MOUND_SLOPE per block beside it and steeply in front of the mouth, sinking away once the
+     * ramp has reached its depth. -inf where it doesn't apply.
+     */
+    double mouthMound(Tunnel t, int seg, double[] p, double sArc, double x, double z) {
+        double fromA = t.endA == null ? sArc : Double.MAX_VALUE, fromB = t.endB == null ? t.length() - sArc : Double.MAX_VALUE;
+        double e = Math.min(fromA, fromB);
+        double reach = rampLength(t, fromA <= fromB) + 10;
+        if (e > reach) return Double.NEGATIVE_INFINITY;
+        double top = tunnelFloor(t, sArc) + TUNNEL_ARCH + MOUND_COVER;
+        double lat = p[0], ahead = 0;
+        boolean atA = fromA <= fromB;
+        int n = t.px.length - 1;
+        if (atA && seg == 0 && p[1] <= 0) { // in front of mouth A: how far out along its outward direction
+            double ox = t.px[0] - t.px[1], oz = t.pz[0] - t.pz[1], ol = Math.hypot(ox, oz);
+            ahead = ol > 0 ? ((x - t.px[0]) * ox + (z - t.pz[0]) * oz) / ol : 0;
+        } else if (!atA && seg == n - 1 && p[1] >= 1) {
+            double ox = t.px[n] - t.px[n - 1], oz = t.pz[n] - t.pz[n - 1], ol = Math.hypot(ox, oz);
+            ahead = ol > 0 ? ((x - t.px[n]) * ox + (z - t.pz[n]) * oz) / ol : 0;
+        }
+        if (ahead > 0) lat = Math.sqrt(Math.max(0, lat * lat - ahead * ahead));
+        double side = Math.max(0, lat - t.halfWidth - 1), lump = 0;
+        if (PAD_NATURAL && side > 0) {
+            // R-07: a ragged flank instead of an even ridge: the side falls off sooner in places (never later, so
+            // the mound stays inside its indexed reach) and carries lumps that grow away from the passage (none over it)
+            side *= 1.15 + 0.15 * edgeNoise(x, z, 8);
+            lump = MOUND_LUMP * edgeNoise(x, z, 9) * smoothstep(2, 14, side);
+        }
+        double h = top - side * MOUND_SLOPE - Math.max(0, ahead) * 1.2 + lump;
+        // Past the ramp the passage is deep enough on its own: the mound sinks back into the land.
+        double fade = 1 - smoothstep(reach - 30, reach, e);
+        return h - (1 - fade) * 40;
+    }
+
+    /**
+     * Gentle meanders for a cave route (like the surface routes' wobble): each point moves sideways by up to about a fifth
+     * of a tile, in two overlaid waves, fading to nothing at both ends so the entrances stay where the map puts them.
+     */
+    double[][] meander(double[][] poly, int seed) {
+        double[] x = poly[0], z = poly[1], ps = poly[2];
+        int n = x.length;
+        if (n < 3) return poly;
+        double L = ps[n - 1], amp = 0.22 * host.lm.cell, l1 = 2.3 * host.lm.cell, l2 = 0.95 * host.lm.cell;
+        double ph = (seed & 0xFFFF) / 65535.0 * Math.PI * 2, ph2 = ((seed >>> 16) & 0xFFFF) / 65535.0 * Math.PI * 2;
+        double[] nx = new double[n], nz = new double[n];
+        for (int i = 0; i < n; i++) {
+            double dx = x[Math.min(n - 1, i + 1)] - x[Math.max(0, i - 1)], dz = z[Math.min(n - 1, i + 1)] - z[Math.max(0, i - 1)];
+            double len = Math.hypot(dx, dz);
+            double off = len < 1e-6 ? 0 : amp * (Math.sin(ps[i] / l1 * Math.PI * 2 + ph) + 0.45 * Math.sin(ps[i] / l2 * Math.PI * 2 + ph2)) / 1.45
+                    * smoothstep(0, Math.min(60, L / 3), Math.min(ps[i], L - ps[i]));
+            nx[i] = x[i] + (len < 1e-6 ? 0 : -dz / len * off);
+            nz[i] = z[i] + (len < 1e-6 ? 0 : dx / len * off);
+        }
+        double[] s2 = new double[n];
+        for (int i = 1; i < n; i++) s2[i] = s2[i - 1] + Math.hypot(nx[i] - nx[i - 1], nz[i] - nz[i - 1]);
+        return new double[][]{nx, nz, s2};
+    }
+
+    double tunnelGround(Tunnel t, double s) {
+        if (t.ground == null) t.ground = new Double[t.px.length];
+        int i = 0;
+        while (i < t.ps.length - 2 && t.ps[i + 1] < s) i++;
+        double g0 = groundAt(t, i), g1 = groundAt(t, i + 1);
+        double span = t.ps[i + 1] - t.ps[i], f = span <= 0 ? 0 : Math.max(0, Math.min(1, (s - t.ps[i]) / span));
+        return g0 + (g1 - g0) * f;
+    }
+
+    double groundAt(Tunnel t, int i) {
+        Double g = t.ground[i];
+        if (g == null) {
+            g = (double) host.estimate(t.px[i], t.pz[i]);
+            // C-02: the ground a town or city levels counts, not the hill it cut away: Diglett's Cave ran under Celadon's
+            // city build with its arch above the city's level (natural ground ~80, city 66), and the build's foundations
+            // filled ~90 blocks of the passage. A town's level reaches a tile out (its blend ring, a city build's box).
+            for (Town tn : host.towns)
+                if (!tn.onWater && host.townShape.townDistance(tn, t.px[i], t.pz[i]) <= host.lm.cell) g = Math.min(g, host.townShape.townHeight(tn));
+            // and under a map lake its bed: Lake Verity's entrance passage ran just under the lake with its arch through
+            // the bed, and the lake's water filled the corridor 15 deep (random seed)
+            g = Math.min(g, host.waterWork.lakeBed(t.px[i], t.pz[i]));
+            if (host.estimator != null) t.ground[i] = g;
+        }
+        return g;
+    }
+
+    /** Tunnel arch height above its floor (see ShapeFunctions.Carve: floor + 3 + 4 at the centreline). */
+    static final double TUNNEL_ARCH = 14;
+
+    /** Horizontal bounds of a tunnel's centreline {minX, minZ, maxX, maxZ}. */
+    double[] bounds(Tunnel t) {
+        return host.tunnelBounds.computeIfAbsent(t, k -> {
+            double[] b = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+            for (int i = 0; i < k.px.length; i++) {
+                b[0] = Math.min(b[0], k.px[i]); b[1] = Math.min(b[1], k.pz[i]);
+                b[2] = Math.max(b[2], k.px[i]); b[3] = Math.max(b[3], k.pz[i]);
+            }
+            return b;
+        });
+    }
+
+    /** The nearest cave route within `max` blocks of (x, z): {horizontal distance to its centre line, its floor there, its
+     *  half width}, or null. */
+    public double[] nearestCaveRoute(double x, double z, double max) {
+        double best = max;
+        double[] out = null;
+        for (Tunnel t : host.tunnels) {
+            if (!t.cave) continue;
+            double[] b = bounds(t);
+            if (x < b[0] - best || x > b[2] + best || z < b[1] - best || z > b[3] + best) continue;
+            for (int i = 0; i < t.px.length - 1; i++) {
+                double ax = t.px[i], az = t.pz[i], bx = t.px[i + 1], bz = t.pz[i + 1];
+                if (Math.min(ax, bx) > x + best || Math.max(ax, bx) < x - best || Math.min(az, bz) > z + best || Math.max(az, bz) < z - best) continue;
+                double[] p = project(ax, az, bx, bz, x, z);
+                if (p[0] >= best) continue;
+                best = p[0];
+                out = new double[]{p[0], tunnelFloor(t, t.ps[i] + (t.ps[i + 1] - t.ps[i]) * p[1]), t.halfWidth};
+            }
+        }
+        return out;
+    }
+
+    /** Horizontal distance from (x, z) to the nearest cave-route centreline or cavern cell (0 inside one), up to `max`. */
+    public double caveRouteDistance(double x, double z, double max) {
+        double best = max;
+        for (Tunnel t : host.tunnels) {
+            double[] b = bounds(t);
+            if (x < b[0] - best || x > b[2] + best || z < b[1] - best || z > b[3] + best) continue;
+            for (int i = 0; i < t.px.length - 1; i++) {
+                double ax = t.px[i], az = t.pz[i], bx = t.px[i + 1], bz = t.pz[i + 1];
+                if (Math.min(ax, bx) > x + best || Math.max(ax, bx) < x - best || Math.min(az, bz) > z + best || Math.max(az, bz) < z - best) continue;
+                best = Math.min(best, project(ax, az, bx, bz, x, z)[0]);
+            }
+        }
+        if (host.caverns.isEmpty()) return best;
+        int reach = (int) Math.ceil(best / host.lm.cell) + 1, c0 = host.col(x), r0 = host.row(z);
+        for (int r = Math.max(0, r0 - reach); r <= Math.min(host.lm.rows - 1, r0 + reach); r++)
+            for (int c = Math.max(0, c0 - reach); c <= Math.min(host.lm.cols - 1, c0 + reach); c++) {
+                int i = r * host.lm.cols + c;
+                boolean member = false;
+                for (Cavern cv : host.caverns) if (cv.member[i]) { member = true; break; }
+                if (!member) continue;
+                double x0 = host.lm.originX + (double) c * host.lm.cell, z0 = host.lm.originZ + (double) r * host.lm.cell;
+                double dx = Math.max(Math.max(x0 - x, 0), x - (x0 + host.lm.cell));
+                double dz = Math.max(Math.max(z0 - z, 0), z - (z0 + host.lm.cell));
+                best = Math.min(best, Math.hypot(dx, dz));
+            }
+        return best;
+    }
+
+    /**
+     * Whether a box (block coords, inclusive) cuts into a cave-route tunnel or a cavern, with `margin` blocks
+     * of rock to spare around them (sideways, below the floor and above the roof).
+     */
+    public boolean touchesTunnel(int minX, int minY, int minZ, int maxX, int maxY, int maxZ, double margin) {
+        for (Tunnel t : host.tunnels) {
+            double m = t.halfWidth + margin;
+            double[] b = bounds(t);
+            if (maxX < b[0] - m || minX > b[2] + m || maxZ < b[1] - m || minZ > b[3] + m) continue;
+            for (int i = 0; i < t.px.length - 1; i++) {
+                double ax = t.px[i], az = t.pz[i], bx = t.px[i + 1], bz = t.pz[i + 1];
+                if (Math.min(ax, bx) > maxX + m || Math.max(ax, bx) < minX - m || Math.min(az, bz) > maxZ + m || Math.max(az, bz) < minZ - m) continue;
+                double len = Math.hypot(bx - ax, bz - az);
+                int n = Math.max(1, (int) Math.ceil(len / 2));
+                for (int k = 0; k <= n; k++) {
+                    double f = (double) k / n, px = ax + (bx - ax) * f, pz = az + (bz - az) * f;
+                    double dx = Math.max(0, Math.max(minX - px, px - maxX)), dz = Math.max(0, Math.max(minZ - pz, pz - maxZ));
+                    if (Math.hypot(dx, dz) > m) continue;
+                    double floor = Math.floor(tunnelFloor(t, t.ps[i] + (t.ps[i + 1] - t.ps[i]) * f));
+                    if (maxY >= floor - margin && minY <= floor + TUNNEL_ARCH + margin) return true;
+                }
+            }
+        }
+        for (Cavern cv : host.caverns) {
+            double floor = Math.floor(cavernFloor(cv)), top = floor + cv.height;
+            if (maxY < floor - margin || minY > top + margin) continue;
+            int c0 = host.col(minX - margin), c1 = host.col(maxX + margin), r0 = host.row(minZ - margin), r1 = host.row(maxZ + margin);
+            for (int r = Math.max(0, r0); r <= Math.min(host.lm.rows - 1, r1); r++)
+                for (int c = Math.max(0, c0); c <= Math.min(host.lm.cols - 1, c1); c++)
+                    if (cv.member[r * host.lm.cols + c]) return true;
+        }
+        return false;
+    }
+}

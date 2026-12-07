@@ -125,7 +125,7 @@ these two.
 | Class | Hook | What it does |
 |---|---|---|
 | `mixin/StructureMixin` | `Structure.findValidGenerationPoint` HEAD, `generate` RETURN | Every structure start asks here first. Deny rules (`world/StructureRules`), bans on town, road and landmark cells, and the "one copy per legendary" rule apply to world generation and `/locate` alike. |
-| `mixin/ChunkGeneratorMixin` | `createStructures` TAIL (three injections) | (a) roadside: extra rolls of random structures beside routes; (b) underground points of interest near routes (`gen/UndergroundPois`); (c) forced placements, meaning the map's towns, gyms, buildings and landmarks. For a town, it generates the village, then swaps the gym and `buildings` in for the village's largest houses, removes overlapped houses, caps the building count (`-Dcobbleregions.minTownBuildings`), and records streets, masks and the Center waystone. |
+| `mixin/ChunkGeneratorMixin` | `createStructures` TAIL (three injections; (a) and (c) run in `gen/TownAssembly`) | (a) roadside: extra rolls of random structures beside routes; (b) underground points of interest near routes (`gen/UndergroundPois`); (c) forced placements, meaning the map's towns, gyms, buildings and landmarks. For a town, it generates the village, then swaps the gym and `buildings` in for the village's largest houses, removes overlapped houses, caps the building count (`-Dcobbleregions.minTownBuildings`), and records streets, masks and the Center waystone. |
 | `world/Availability` | | Which structures, pools and templates the installed mods provide. Missing placements are skipped with one summary line. |
 | `world/Anchoring` | | Applies a landmark's `Placement`: drops pieces (`without`), centres the start, and sets its height (`ground`, `seabed`, `buried`, `pad`). |
 | `world/StructureReference` | | Finds where a building meets the ground: its entrance floor, not its box bottom (Centers and Game Corners have basements). |
@@ -175,11 +175,10 @@ These run in other hooks at the same stage:
 
 Source root: `src/main/java/dev/cobbleregions/`. Line counts are as of 2026-12-01.
 
-**Three big files are slated to be split** (see [TASKS.md](TASKS.md)): `world/Places.java` (~2,970 lines: parsing,
-road routing, grades, bridges, tunnels, lakes, pads and the column lookup all in one), `world/CobbleRegionsState.java`
-(~1,090 lines) and `mixin/ChunkGeneratorMixin.java` (~820 lines, with town and gym assembly inside a mixin). Read
-them by their inner types (`Places.Town`, `Road`, `Tunnel`, `Cavern`, `Lake`, `River`, `Pad`, `Port`, `Column`) and
-by method, not top to bottom.
+`Places` and `CobbleRegionsState` were split by subject in K-11 step 5 (2026-12-06). `Places` keeps the data and the
+public lookups; each helper holds one subject and reaches the data through its `host`. The place types (`Town`, `Road`,
+`Tunnel`, `Cavern`, `Lake`, `River`, `Pad`, `Port`, `Column` and others) are top-level classes in `world/`. Two methods
+are still long: `Columns.column` (~490 lines) and `RoadProfile.profile` (~350).
 
 ### Root
 
@@ -199,8 +198,8 @@ by method, not top to bottom.
 
 | Class | Purpose |
 |---|---|
-| `CobbleRegionsState` (1,087) | Everything known about the current world: places, forced requests, placements, town masks and streets, foundations, waystones, biome overrides, bans. One instance, immutable after build apart from thread-safe caches. |
-| `Places` (2,967) | Towns, roads, tunnels, caverns, lakes, rivers, ports, landmarks and pads of one landmass, plus `column(x, z)`. Heights are estimated lazily and cached. |
+| `CobbleRegionsState` (631) | Everything known about the current world: places, forced requests, placements, town masks and streets, foundations, waystones, biome overrides, bans. One instance, immutable after build apart from thread-safe caches. Helpers: `RoutePads` (route Center pads), `StreetRecords` (streets and town layouts), `StateBiomes` (biome overrides). |
+| `Places` (782) | Towns, roads, tunnels, caverns, lakes, rivers, ports, landmarks and pads of one landmass, plus `column(x, z)`. Heights are estimated lazily and cached. Helpers: `PlaceParser` (reading the places file), `PlaceIndex` (tile index), `RouteNetwork` (road routing, bridges, junctions), `RoadProfile` (grades), `Caves` and `CaveTrails` (tunnels, caverns, trails), `Water` (rivers and lakes), `TownShape`, `Pads`, `Columns` (`column(x, z)`). |
 | `Landmass` (377) | One matrix in the world: signed coast distance, target continentalness, vanilla weight, cell lookup. |
 | `WorldMask` (208) | Combines landmasses, islets and exclusions into the per-column `Sample`. |
 | `SkyIslands` / `Islets` | Deterministic floating islands and small ocean islands. |
@@ -218,6 +217,7 @@ by method, not top to bottom.
 | `MaskedContinents`, `MaskedErosion`, `MaskedRidges` | Density-function wraps (section 2.1). |
 | `ShapeFunctions`, `SkyIslandDensity`, `HeightEstimator` | Final-density shaping and ground estimation. |
 | `Cities` (989), `SuburbBand` (611), `CityHarbour` (366), `CityBiome` | Big cities, their band, harbour and biome. |
+| `TownAssembly` (733) | Forced placements (towns, gyms, inserted buildings, landmarks) and the roadside bias, called from `ChunkGeneratorMixin`. |
 | `RoadDecorator` (373), `Bridges`, `Palettes` | Road finishing, bridge decks, surface mixes. |
 | `Centers` | The one Pokemon Center placer (towns without one, route pads): reused templates, a structure start with a beard. |
 | `SeaRoutes` (654) | Surf route waymarkers. |
@@ -349,7 +349,7 @@ fresh world.
 
 | Script | Purpose |
 |---|---|
-| `convert_atlas.py` | Atlas to config folder. All map tuning tables live here: `BIOME_FIXES`, `ELEVATION_FIXES`, `PORT_TOWNS`, `RUINS`, `TOWN_BUILDINGS` and more. See [guides/converter.md](guides/converter.md). |
+| `convert_atlas.py` | Atlas to config folder: the command line, world layout and report. The work is in `tools/atlas/`: `tables.py` (map tuning tables: `BIOME_FIXES`, `PORT_TOWNS`, `RUINS`, `TOWN_BUILDINGS` and more), `terrain.py` (elevation, `ELEVATION_FIXES`), `biomes.py` (biome passes, `SMOOTHING`), `landmass.py`, `places.py`, `caves.py`, `ports.py`. See [guides/converter.md](guides/converter.md). |
 | `render_cobbleregions_maps.py` | PNG review maps of a converted folder (biomes, towns, roads, caves, water, landmarks). |
 | `snapshot.py` | Before/after check for refactors: converter output, renders, `validateRegions` and fixed-seed previews, compared with the last run. See [guides/testing.md](guides/testing.md#before-and-after-snapshot). |
 | `render_biome_audit.py` | Biome crops of known places, for biome reviews. |

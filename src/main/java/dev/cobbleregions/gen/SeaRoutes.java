@@ -1,5 +1,11 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Landmark;
+import dev.cobbleregions.world.Port;
+import dev.cobbleregions.world.Road;
+import dev.cobbleregions.world.SeaRoute;
+import dev.cobbleregions.world.Town;
+import dev.cobbleregions.world.Tunnel;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.config.ConfigLoader;
 import dev.cobbleregions.config.CobbleRegionsConfig;
@@ -133,7 +139,7 @@ public final class SeaRoutes {
         }
         // Road centre lines (where they are built: bridges, or on and near land), for keeping the sea markers away.
         Map<Long, List<double[]>> grid = new HashMap<>();
-        for (Places p : s.places) for (Places.Road r : p.roads) {
+        for (Places p : s.places) for (Road r : p.roads) {
             double L = r.length();
             for (double t = 0; t <= L; t += 8) {
                 double[] q = r.at(t);
@@ -181,7 +187,7 @@ public final class SeaRoutes {
         Places pl = lm.places;
         List<List<double[]>> lines = new ArrayList<>();
         List<String> names = new ArrayList<>();
-        for (Places.SeaRoute sr : pl.seaRoutes) {
+        for (SeaRoute sr : pl.seaRoutes) {
             List<double[]> q = new ArrayList<>();
             for (int i = 0; i < sr.x().length; i++) q.add(new double[]{sr.x()[i], sr.z()[i]});
             lines.add(q); names.add(sr.name());
@@ -212,10 +218,10 @@ public final class SeaRoutes {
             }
             // A route named for its goal (Sky Pillar approach) goes to that landmark from its nearer free end (sea sites
             // keep clear of the routes, S-03, so the goal can lie a few tiles from the atlas end, even behind it).
-            Places.Landmark goal = null;
+            Landmark goal = null;
             int goalEnd = -1;
             double goalD = 2 * LEAD_REACH;
-            for (Places.Landmark m : pl.landmarks) {
+            for (Landmark m : pl.landmarks) {
                 if (!names.get(i).toLowerCase(java.util.Locale.ROOT).contains(m.name().toLowerCase(java.util.Locale.ROOT))) continue;
                 for (int e = 0; e < 2; e++) {
                     if (!free[e]) continue;
@@ -355,10 +361,10 @@ public final class SeaRoutes {
      */
     private static List<double[]> toPier(WorldMask mask, Places pl, List<double[]> line) {
         double[] e = line.get(0);
-        Places.Port port = null;
-        for (Places.Port p : pl.ports) {
+        Port port = null;
+        for (Port p : pl.ports) {
             if (!p.pier || p.town == null) continue;
-            for (Places.Town t : pl.towns) if (t.name.equals(p.town) && pl.distanceToTown(t, e[0], e[1]) <= 40) port = p;
+            for (Town t : pl.towns) if (t.name.equals(p.town) && pl.distanceToTown(t, e[0], e[1]) <= 40) port = p;
         }
         double[] sh = port == null ? null : pierShore(mask, port);
         if (sh == null) return line;
@@ -381,7 +387,7 @@ public final class SeaRoutes {
     }
 
     /** Where the pier's line (from the port cell out to sea) leaves the town's shore, by the mask; null if it doesn't. */
-    private static double[] pierShore(WorldMask mask, Places.Port port) {
+    private static double[] pierShore(WorldMask mask, Port port) {
         boolean land = false;
         for (double t = 0; t <= 400; t += 2) {
             double x = port.x + port.dx * t, z = port.z + port.dz * t;
@@ -468,28 +474,28 @@ public final class SeaRoutes {
     private static double[] nearestPlace(WorldMask mask, Places pl, double x, double z, String[] what) {
         double best = Double.MAX_VALUE;
         double[] at = null;
-        for (Places.Town t : pl.towns) {
+        for (Town t : pl.towns) {
             double d = Math.max(0, pl.distanceToTown(t, x, z));
             if (d < best) { best = d; at = new double[]{t.cx, t.cz}; what[0] = "town " + t.name; }
         }
-        for (Places.Road r : pl.roads) for (double t = 0; t <= r.length(); t += 4) {
+        for (Road r : pl.roads) for (double t = 0; t <= r.length(); t += 4) {
             double[] q = r.at(t);
             double d = Math.hypot(q[0] - x, q[1] - z);
             if (d < best) { best = d; at = new double[]{q[0], q[1]}; what[0] = "road " + r.name; }
         }
-        for (Places.Tunnel t : pl.tunnels) for (int e = 0; e < 2; e++) {
+        for (Tunnel t : pl.tunnels) for (int e = 0; e < 2; e++) {
             if (!t.surfaceEnd(e == 0)) continue;
             double[] q = t.pointAt(e == 0 ? 0 : t.length());
             double d = Math.hypot(q[0] - x, q[1] - z);
             if (d < best) { best = d; at = new double[]{q[0], q[1]}; what[0] = "cave mouth " + t.name; }
         }
-        for (Places.Port p : pl.ports) if (p.pier) {
+        for (Port p : pl.ports) if (p.pier) {
             double[] sh = pierShore(mask, p);
             if (sh == null) continue;
             double d = Math.hypot(sh[0] - x, sh[1] - z);
             if (d < best) { best = d; at = sh; what[0] = "pier " + p.name; }
         }
-        for (Places.Landmark m : pl.landmarks) {
+        for (Landmark m : pl.landmarks) {
             double d = Math.hypot(m.x() - x, m.z() - z);
             if (d < best) { best = d; at = new double[]{m.x(), m.z()}; what[0] = "landmark " + m.name(); }
         }
@@ -519,7 +525,7 @@ public final class SeaRoutes {
             r++;
         }
         boolean[] town = new boolean[rows * cols];
-        if (lm.places != null) for (Places.Town t : lm.places.towns) for (int[] rc : t.cells) town[rc[0] * cols + rc[1]] = true;
+        if (lm.places != null) for (Town t : lm.places.towns) for (int[] rc : t.cells) town[rc[0] * cols + rc[1]] = true;
 
         List<Integer> nodes = new ArrayList<>();
         Map<Integer, Integer> idx = new HashMap<>();
@@ -748,11 +754,11 @@ public final class SeaRoutes {
         }
         double f = 1 - smoothstep(0.12, 0.30, land);   // ~33 blocks out to sea at full strength, none within ~18
         for (Places p : s.places) {
-            for (Places.Town t : p.towns) {
+            for (Town t : p.towns) {
                 if (Math.abs(x - t.cx) > t.radius + 300 || Math.abs(z - t.cz) > t.radius + 300) continue;
                 f = Math.min(f, smoothstep(32, 72, p.distanceToTown(t, x, z)));
             }
-            for (Places.Port pt : p.ports) f = Math.min(f, smoothstep(60, 100, Math.hypot(x - pt.x, z - pt.z)));
+            for (Port pt : p.ports) f = Math.min(f, smoothstep(60, 100, Math.hypot(x - pt.x, z - pt.z)));
         }
         double road = Double.MAX_VALUE;
         long cx = Math.floorDiv((long) Math.floor(x), 64), cz = Math.floorDiv((long) Math.floor(z), 64);

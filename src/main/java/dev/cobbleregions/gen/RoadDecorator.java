@@ -1,5 +1,9 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Column;
+import dev.cobbleregions.world.Fork;
+import dev.cobbleregions.world.Road;
+import dev.cobbleregions.world.Town;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
 import net.minecraft.core.BlockPos;
@@ -51,14 +55,14 @@ public final class RoadDecorator {
         SetPieces.decorate(s, level, cp);   // cable car, solar walkway (the Glitter Lighthouse is built with Olivine's pier)
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
         boolean any = false;
-        for (Places p : s.places) for (Places.Road r : p.roads) if (r.near(x0, z0, x0 + 15, z0 + 15, r.halfWidth() + 24)) { any = true; break; }
+        for (Places p : s.places) for (Road r : p.roads) if (r.near(x0, z0, x0 + 15, z0 + 15, r.halfWidth() + 24)) { any = true; break; }
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         joinStreets(s, level, m, x0, z0);   // (a connector can lie far from its route's own line)
         if (!any) return;
 
         // 1. Clear the road (this chunk plus an 8-block ring).
         for (int x = x0 - 8; x < x0 + 24; x++) for (int z = z0 - 8; z < z0 + 24; z++) {
-            Places.Column c = s.column(x, z);
+            Column c = s.column(x, z);
             if (!roadHere(c, 1.0)) continue;
             int top = ground(level, m, x, z, c.flatH());
             if (top == NONE) continue;
@@ -71,7 +75,7 @@ public final class RoadDecorator {
 
         // 2. Half steps and 3. bridge rails (this chunk only).
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
-            Places.Column c = s.column(x, z);
+            Column c = s.column(x, z);
             boolean deckRing = c.road() != null && c.onBridge() && c.town() == null && c.deckEdge() <= 1.0;
             if (!roadHere(c, 0) && !deckRing) continue;
             int top = ground(level, m, x, z, c.flatH());
@@ -84,7 +88,7 @@ public final class RoadDecorator {
             if (!level.getBlockState(m).isAir()) continue;
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 int nx = x + d.getStepX(), nz = z + d.getStepZ();
-                Places.Column nc = s.column(nx, nz);
+                Column nc = s.column(nx, nz);
                 if (!roadHere(nc, 0.5)) continue;
                 if (ground(level, m, nx, nz, nc.flatH()) == top + 1) {
                     m.set(x, top + 1, z);
@@ -95,13 +99,13 @@ public final class RoadDecorator {
         }
 
         // 4. Signposts, lamp posts and rest stops; a signpost at each fork (e.g. the two Leagues at Indigo Plateau).
-        for (Places p : s.places) for (Places.Fork f : p.forks) guard(null, "fork sign", () -> forkSign(s, level, m, cp, f));
-        for (Places p : s.places) for (Places.Road r : p.roads) {
+        for (Places p : s.places) for (Fork f : p.forks) guard(null, "fork sign", () -> forkSign(s, level, m, cp, f));
+        for (Places p : s.places) for (Road r : p.roads) {
             if (!r.near(x0, z0, x0 + 15, z0 + 15, r.halfWidth() + 24)) continue;
             double L = r.length();
             if (L < 40) continue;
-            Places.Town a = r.startTown(), b = r.endTown();
-            final Places.Town ta = a, tb = b;
+            Town a = r.startTown(), b = r.endTown();
+            final Town ta = a, tb = b;
             guard(r, "signpost", () -> { if (ta != null) signpost(s, level, m, cp, r, 10, 1, tb); });
             guard(r, "signpost", () -> { if (tb != null) signpost(s, level, m, cp, r, L - 10, -1, ta); });
             for (int end = 0; end < 2; end++) {
@@ -118,7 +122,7 @@ public final class RoadDecorator {
         }
     }
 
-    private static void guard(Places.Road r, String what, Runnable job) {
+    private static void guard(Road r, String what, Runnable job) {
         try {
             job.run();
         } catch (Exception e) {
@@ -127,7 +131,7 @@ public final class RoadDecorator {
     }
 
     /** Rest stops on a long route: {arc length, side}. */
-    public static double[][] restStops(Places.Road r) {
+    public static double[][] restStops(Road r) {
         double L = r.length();
         if (L <= 700) return new double[0][];
         java.util.List<double[]> out = new java.util.ArrayList<>();
@@ -152,7 +156,7 @@ public final class RoadDecorator {
         for (int[] q : new int[][]{{0, 0}, {15, 0}, {0, 15}, {15, 15}, {8, 8}}) if (s.column(x0 + q[0], z0 + q[1]).town() != null) { town = true; break; }
         if (!town) return;
         for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
-            Places.Column c = s.column(x, z);
+            Column c = s.column(x, z);
             if (c.road() == null || c.town() == null || c.roadEdge() > 0 || c.onBridge() || c.tunnel() != null) continue;
             int top = ground(level, m, x, z, c.flatH());
             if (top == NONE || Math.abs(top - Places.surfaceY(c.flatH())) > 2) continue;
@@ -167,7 +171,7 @@ public final class RoadDecorator {
         }
     }
 
-    private static boolean roadHere(Places.Column c, double maxEdge) {
+    private static boolean roadHere(Column c, double maxEdge) {
         if (c.road() == null || c.roadEdge() > maxEdge) return false;
         if (c.town() != null) return false; // in a town the village's own streets rule: no clearing, half steps or rails on them
         return c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel());
@@ -175,7 +179,7 @@ public final class RoadDecorator {
 
     /** A bridge deck block at the edge of the road: over water, or on a bridge span. */
     private static boolean isRail(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int z) {
-        Places.Column c = s.column(x, z);
+        Column c = s.column(x, z);
         if (c.road() == null) return false;
         if (c.onBridge()) {
             if (c.deckEdge() > 1.0 || c.deckEdge() <= 0) return false; // rails on the deck's outer ring
@@ -193,7 +197,7 @@ public final class RoadDecorator {
     }
 
     private static void rail(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int top, int z) {
-        Places.Column here = s.column(x, z);
+        Column here = s.column(x, z);
         if (here.onBridge()) top = (int) here.deck();
         boolean stone = here.bridge() == Bridges.STONE;
         boolean[] link = new boolean[4];
@@ -224,14 +228,14 @@ public final class RoadDecorator {
     }
 
     /** {blockX, blockZ, ground y, centre x, centre z, tangent x, tangent z} beside the road, or null if not in this chunk / unsuitable. */
-    private static int[] beside(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Places.Road r, double sAt, int side, double extra) {
+    private static int[] beside(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Road r, double sAt, int side, double extra) {
         double[] q = r.at(sAt);
         double off = r.halfWidthAt(sAt) + extra;
         int bx = (int) Math.floor(q[0] - q[3] * side * off), bz = (int) Math.floor(q[1] + q[2] * side * off);
         if ((bx >> 4) != cp.x || (bz >> 4) != cp.z) return null;
-        Places.Column c = s.column(bx, bz);
+        Column c = s.column(bx, bz);
         if ((c.road() != null && c.roadEdge() <= 0.5) || c.hasWater() || c.cavern() != null) return null;
-        Places.Column centre = s.column((int) Math.floor(q[0]), (int) Math.floor(q[1]));
+        Column centre = s.column((int) Math.floor(q[0]), (int) Math.floor(q[1]));
         if (centre.onBridge() || c.onBridge()) return null; // nothing beside a bridge: the ground may be far below
         int g = ground(level, m, bx, bz, Math.max(c.flatH(), centre.flatH()));
         if (g == NONE) return null;
@@ -249,7 +253,7 @@ public final class RoadDecorator {
         }
     }
 
-    private static void signpost(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Places.Road r, double sAt, int side, Places.Town other) {
+    private static void signpost(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Road r, double sAt, int side, Town other) {
         int[] p = beside(s, level, m, cp, r, sAt, side, 1.5);
         if (p == null) return;
         int x = p[0], z = p[1], g = p[2];
@@ -273,10 +277,10 @@ public final class RoadDecorator {
     }
 
     /** A signpost at a fork, just past the split between the branches, facing the arriving road: "< Johto League". */
-    private static void forkSign(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Places.Fork f) {
+    private static void forkSign(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Fork f) {
         int x = (int) Math.floor(f.x() + f.ux() * 9), z = (int) Math.floor(f.z() + f.uz() * 9);
         if ((x >> 4) != cp.x || (z >> 4) != cp.z) return;
-        Places.Column c = s.column(x, z);
+        Column c = s.column(x, z);
         if (c.road() != null && c.roadEdge() <= 0.5) {   // a branch runs over the spot: step back to the split's side
             x = (int) Math.floor(f.x() + f.ux() * 4 + f.uz() * 6); z = (int) Math.floor(f.z() + f.uz() * 4 - f.ux() * 6);
             if ((x >> 4) != cp.x || (z >> 4) != cp.z) return;
@@ -307,7 +311,7 @@ public final class RoadDecorator {
         }
     }
 
-    private static void lampPost(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Places.Road r, double sAt, int side) {
+    private static void lampPost(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Road r, double sAt, int side) {
         int[] p = beside(s, level, m, cp, r, sAt, side, 1.5);
         if (p == null) return;
         int x = p[0], z = p[1], g = p[2];
@@ -317,7 +321,7 @@ public final class RoadDecorator {
         level.setBlock(m, Blocks.LANTERN.defaultBlockState(), 2);
     }
 
-    private static void restStop(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Places.Road r, double sAt, int side) {
+    private static void restStop(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Road r, double sAt, int side) {
         int[] p = beside(s, level, m, cp, r, sAt, side, 6);
         if (p == null) return;
         int x = p[0], z = p[1], g = p[2];
@@ -328,7 +332,7 @@ public final class RoadDecorator {
         int[][] spots = {{x + tx, z + tz}, {x - tx, z - tz}};
         int[] gy = new int[2];
         for (int i = 0; i < 2; i++) {
-            Places.Column c = s.column(spots[i][0], spots[i][1]);
+            Column c = s.column(spots[i][0], spots[i][1]);
             if ((c.road() != null && c.roadEdge() <= 1.5) || c.hasWater()) return;
             gy[i] = ground(level, m, spots[i][0], spots[i][1], g);
             if (gy[i] == NONE || Math.abs(gy[i] - g) > 1) return;

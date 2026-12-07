@@ -1,5 +1,8 @@
 package dev.cobbleregions;
 
+import dev.cobbleregions.world.Landmark;
+import dev.cobbleregions.world.Road;
+import dev.cobbleregions.world.Town;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
@@ -29,14 +32,14 @@ public final class ValidateRegions {
             all.add(lm);
             if (!p.riverValleysIndexed())
                 throw new IllegalArgumentException(def.name() + ": a river segment is missing from the vanilla-valley noise mask");
-            for (Places.Landmark landmark : p.landmarks) if (landmark.structure().contains("cobbleregions:day_care")) {
+            for (Landmark landmark : p.landmarks) if (landmark.structure().contains("cobbleregions:day_care")) {
                 dayCareLandmarks++;
                 if (!"entrance".equals(landmark.anchor()) || landmark.pad() == null || landmark.depth() != 0)
                     throw new IllegalArgumentException(def.name() + ": " + landmark.name()
                             + " must use anchor entrance, a levelled pad, and depth 0");
             }
             // P-01: summit sites (Spear Pillar) stand on full-strength plateau at its crown, not among the top level's crags.
-            for (Places.Landmark landmark : p.landmarks) if (landmark.structure().contains("cobbleverse:spear_pillar")) {
+            for (Landmark landmark : p.landmarks) if (landmark.structure().contains("cobbleverse:spear_pillar")) {
                 double[] at = lm.plateau(lm.gu(landmark.x()), lm.gv(landmark.z()));
                 if (at == null || at[0] < 0.999)
                     throw new IllegalArgumentException(def.name() + ": " + landmark.name() + " is not on a plateau (elevation '9p' tiles)");
@@ -51,7 +54,7 @@ public final class ValidateRegions {
             // reaches a lake's water is one that would be bridged out into it.
             // An end pinned in the water (a town edge on the lake's shore line) is reported, not failed: the route
             // itself keeps to the shore up to it.
-            for (Places.Road r : p.roads) {
+            for (Road r : p.roads) {
                 if (r.bridgeRoute) continue;
                 double[] e0 = r.at(0), e1 = r.at(r.length());
                 boolean wet0 = p.lakeInside(e0[0], e0[1]) > -r.halfWidth(), wet1 = p.lakeInside(e1[0], e1[1]) > -r.halfWidth();
@@ -66,7 +69,7 @@ public final class ValidateRegions {
                 }
             }
             // T-12: a town footprint over a lake's water (Snowpoint over Lake Acuity) is reported, so it can't slip through.
-            for (Places.Town t : p.towns) {
+            for (Town t : p.towns) {
                 if (t.onWater) continue;
                 int wet = 0;
                 for (int[] rc : t.cells) for (double fx = 0.25; fx < 1; fx += 0.5) for (double fz = 0.25; fz < 1; fz += 0.5)
@@ -107,7 +110,7 @@ public final class ValidateRegions {
     static void straightness(Places p) {
         double worstA = 0, worstB = 0, sumA = 0;
         java.util.List<String> rulers = new java.util.ArrayList<>();
-        for (Places.Road r : p.roads) {
+        for (Road r : p.roads) {
             double L = r.length();
             int n = (int) (L / 4);
             if (n < 3) continue;
@@ -115,7 +118,7 @@ public final class ValidateRegions {
             boolean[] town = new boolean[n];
             for (int i = 0; i < n; i++) {
                 double[] q = r.at(i * 4.0); h[i] = Math.atan2(q[3], q[2]);
-                for (Places.Town t : new Places.Town[]{r.startTown(), r.endTown()}) if (t != null && p.distanceToTown(t, q[0], q[1]) < 30) town[i] = true;
+                for (Town t : new Town[]{r.startTown(), r.endTown()}) if (t != null && p.distanceToTown(t, q[0], q[1]) < 30) town[i] = true;
             }
             double tol = Math.toRadians(2);
             int bestA = 0, bestB = 0, runB = 0, st = 0, at = 0;
@@ -160,10 +163,10 @@ public final class ValidateRegions {
         g.setColor(new java.awt.Color(30, 60, 120)); g.fillRect(0, 0, w, h);
         g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
         g.setColor(new java.awt.Color(200, 80, 80));
-        for (Places.Town t : p.towns) g.fillOval((int) ((t.cx - lm.originX) / 4) - 8, (int) ((t.cz - lm.originZ) / 4) - 8, 16, 16);
+        for (Town t : p.towns) g.fillOval((int) ((t.cx - lm.originX) / 4) - 8, (int) ((t.cz - lm.originZ) / 4) - 8, 16, 16);
         java.awt.Color[] cols = {new java.awt.Color(240, 200, 120), new java.awt.Color(150, 230, 150), new java.awt.Color(230, 150, 230), new java.awt.Color(150, 220, 240)};
         int k = 0;
-        for (Places.Road r : p.roads) {
+        for (Road r : p.roads) {
             g.setColor(cols[k++ % cols.length]);
             g.setStroke(new java.awt.BasicStroke((float) Math.max(1.5, r.halfWidth() / 2)));
             java.awt.geom.Path2D.Double path = new java.awt.geom.Path2D.Double();
@@ -191,19 +194,19 @@ public final class ValidateRegions {
     static void junctions(Places p, Path out) throws Exception {
         StringBuilder csv = new StringBuilder("kind,route,end,other,x,z,heading_change_deg,offset,stub,overlap,rough%n".formatted());
         int total = 0, rough = 0;
-        java.util.List<Places.Road> rs = p.roads;
-        for (Places.Road a : rs) {
+        java.util.List<Road> rs = p.roads;
+        for (Road a : rs) {
             for (int end = 0; end < 2; end++) {
                 double sE = end == 0 ? 0 : a.length();
                 if ((end == 0 ? a.startTown() : a.endTown()) != null) { // town ends: connectors are laid in game; listed for close-ups
                     double[] e = a.at(sE);
-                    Places.Town tw = end == 0 ? a.startTown() : a.endTown();
+                    Town tw = end == 0 ? a.startTown() : a.endTown();
                     csv.append(String.format(java.util.Locale.ROOT, "town end,%s,%d,%s,%.0f,%.0f,,,,,%s%n", q(a.name), end, q(tw.name), e[0], e[1], "n/a"));
                     continue;
                 }
                 double[] e = a.at(sE);
-                Places.Road b = null; double bd = 1e9, bs = 0;
-                for (Places.Road o : rs) {
+                Road b = null; double bd = 1e9, bs = 0;
+                for (Road o : rs) {
                     if (o == a || !o.near(e[0], e[1], e[0], e[1], 200)) continue;
                     double[] q = nearest(o, e[0], e[1]);
                     if (q[0] < bd) { bd = q[0]; b = o; bs = q[1]; }
@@ -246,7 +249,7 @@ public final class ValidateRegions {
         }
         // Route centre lines over open sea (the matrix's coast distance, more than 10 blocks out).
         int seaRoutes = 0; double seaLen = 0;
-        for (Places.Road a : rs) {
+        for (Road a : rs) {
             double len = 0, fx = 0, fz = 0;
             for (double s = 0; s <= a.length(); s += 8) {
                 double[] q = a.at(s);
@@ -258,7 +261,7 @@ public final class ValidateRegions {
             }
         }
         int lakeRoutes = 0; double lakeLen = 0;
-        for (Places.Road a : rs) {
+        for (Road a : rs) {
             double len = 0, fx = 0, fz = 0;
             for (double s = 0; s <= a.length(); s += 8) {
                 double[] q = a.at(s);
@@ -271,7 +274,7 @@ public final class ValidateRegions {
     }
 
     /** Blocks of a (sampled every 4, skipping `skip` blocks at each end) lying within both roads' half widths of b, running alongside it. */
-    static double overlap(Places.Road a, Places.Road b, double skip) {
+    static double overlap(Road a, Road b, double skip) {
         double n = 0;
         for (double s = skip; s <= a.length() - skip; s += 4) {
             double[] q = a.at(s);
@@ -286,7 +289,7 @@ public final class ValidateRegions {
     }
 
     /** {distance, arc length} of the nearest point of r's centre line. */
-    static double[] nearest(Places.Road r, double x, double z) {
+    static double[] nearest(Road r, double x, double z) {
         double best = 1e18, bs = 0;
         for (double s = 0; s <= r.length(); s += 2) {
             double[] q = r.at(s);

@@ -1,5 +1,9 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Landmark;
+import dev.cobbleregions.world.Port;
+import dev.cobbleregions.world.Road;
+import dev.cobbleregions.world.Town;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.command.Grounding;
 import dev.cobbleregions.world.Places;
@@ -245,8 +249,8 @@ public final class SetPieces {
      */
     public static boolean planPads(Places p) {
         if (CABLES.containsKey(p)) return false;
-        Places.Landmark g = p.landmarks.stream().filter(l -> l.name().equals(GROUDON)).findFirst().orElse(null);
-        Places.Road r = p.roads.stream().filter(x -> x.name.startsWith(ROUTE)).findFirst().orElse(null);
+        Landmark g = p.landmarks.stream().filter(l -> l.name().equals(GROUDON)).findFirst().orElse(null);
+        Road r = p.roads.stream().filter(x -> x.name.startsWith(ROUTE)).findFirst().orElse(null);
         if (g == null || r == null) return false;
         try {
             Cable c = planCable(p, g, r);
@@ -259,7 +263,7 @@ public final class SetPieces {
         }
     }
 
-    private static Cable planCable(Places p, Places.Landmark g, Places.Road r) {
+    private static Cable planCable(Places p, Landmark g, Road r) {
         String lake = GROUDON + " crater lake";
         double gx = g.x(), gz = g.z();
         // Route 112's point nearest the mountain (outside any town), and the base station beside it toward the mountain.
@@ -267,7 +271,7 @@ public final class SetPieces {
         for (double s = 0; s <= r.length(); s += 4) {
             double[] q = r.at(s);
             boolean town = false;
-            for (Places.Town t : p.towns) if (p.distanceToTown(t, q[0], q[1]) < 48) { town = true; break; }
+            for (Town t : p.towns) if (p.distanceToTown(t, q[0], q[1]) < 48) { town = true; break; }
             if (town) continue;
             double d = Math.hypot(q[0] - gx, q[1] - gz);
             if (d < best) { best = d; qx = q[0]; qz = q[1]; }
@@ -604,7 +608,7 @@ public final class SetPieces {
         synchronized (WALKS) {
             w = WALKS.get(p);
             if (w == null) {
-                Places.Town town = p.towns.stream().filter(t -> t.name.equals(SUNYSHORE)).findFirst().orElse(null);
+                Town town = p.towns.stream().filter(t -> t.name.equals(SUNYSHORE)).findFirst().orElse(null);
                 if (town == null) { WALKS.put(p, NO_WALK); return null; }
                 CobbleRegionsState s = CobbleRegionsState.get();
                 // the network threads between the village's buildings: wait until the village is laid out (not cached)
@@ -627,7 +631,7 @@ public final class SetPieces {
      * other ends come down to the street by stairs. The deck, its stairs, the houses and the terrace keep clear of every
      * building of the village (pillars never stand in a house); the gym, Center and Mart keep their street doors.
      */
-    private static Walk planWalk(Places p, Places.Town town, CobbleRegionsState s) {
+    private static Walk planWalk(Places p, Town town, CobbleRegionsState s) {
         List<int[]> streets = s.townStreets(town.name), obstacles = new ArrayList<>();
         for (int[] b : s.townBoxes(town.name)) {
             boolean street = false;
@@ -690,7 +694,7 @@ public final class SetPieces {
         }
         final double tcx = mcx, tcz = mcz;
         int[] sea = null;
-        for (Places.Port port : p.ports) if (SUNYSHORE.equals(port.town)) sea = new int[]{(int) port.x, (int) port.z};
+        for (Port port : p.ports) if (SUNYSHORE.equals(port.town)) sea = new int[]{(int) port.x, (int) port.z};
         // houses that fit beside a run: 7 x 7 of open ground off the streets, its deck-side wall at |w| = 3
         java.util.function.Function<Run, List<House>> sites = r -> {
             List<House> out = new ArrayList<>();
@@ -803,10 +807,10 @@ public final class SetPieces {
     // ------------------------------------------------------------------------------------ Olivine Glitter Lighthouse
 
     /** Port -> {minX, y, minZ, rotation ordinal, causeway length} of the Glitter Lighthouse standing in for its generic lighthouse. */
-    static final Map<Places.Port, int[]> GLITTERS = new ConcurrentHashMap<>();
+    static final Map<Port, int[]> GLITTERS = new ConcurrentHashMap<>();
 
     /** True for the ports whose lighthouse is the Glitter Lighthouse (Olivine). */
-    public static boolean glitter(Places.Port port) { return "Olivine".equals(port.town); }
+    public static boolean glitter(Port port) { return "Olivine".equals(port.town); }
 
     static final int GLITTER_OUT = 12;      // plinth centre: blocks seaward of the first water at the shore spot
     static final int CAUSEWAY_HALF = 2;     // causeway: 5 wide
@@ -819,7 +823,7 @@ public final class SetPieces {
      * cut down to it in steps. It used to be pulled inland onto the shore, which left it with sea on one side and the
      * rising bank 5 blocks up its landward wall.
      */
-    public static synchronized int[] planGlitter(WorldGenLevel level, Places.Port port, int[] light) {
+    public static synchronized int[] planGlitter(WorldGenLevel level, Port port, int[] light) {
         int[] g = GLITTERS.get(port);
         if (g != null) return g;
         ServerLevel sl = level.getLevel();
@@ -848,7 +852,7 @@ public final class SetPieces {
      * template, any bank within 6 blocks of the plinth cut down to a 1-in-1 slope from its floor (nothing rises against its
      * walls), and the causeway.
      */
-    public static void buildGlitter(WorldGenLevel level, Places.Port port, int[] light, ChunkPos cp) {
+    public static void buildGlitter(WorldGenLevel level, Port port, int[] light, ChunkPos cp) {
         int[] g = planGlitter(level, port, light);
         Rotation rot = Rotation.values()[g[3]];
         BoundingBox b = boxAt(GLITTER, rot, g[0], g[1], g[2]);

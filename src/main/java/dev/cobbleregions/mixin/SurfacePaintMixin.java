@@ -1,5 +1,7 @@
 package dev.cobbleregions.mixin;
 
+import dev.cobbleregions.world.Column;
+import dev.cobbleregions.world.Tunnel;
 import dev.cobbleregions.gen.Palettes;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
@@ -40,8 +42,8 @@ public abstract class SurfacePaintMixin {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
             int x = cp.getMinBlockX() + lx, z = cp.getMinBlockZ() + lz;
-            Places.Column c = s.column(x, z);
-            if (c == Places.Column.NONE) continue;
+            Column c = s.column(x, z);
+            if (c == Column.NONE) continue;
             long h = hash(x, z);
             Places pl = s.placesAt(x, z);
             double lava = pl == null ? Double.NaN : pl.lavaShore(x, z, CRATER_ROCK);
@@ -68,7 +70,7 @@ public abstract class SurfacePaintMixin {
      * C-01: powder snow (snowy slopes and groves paint patches of it) on a cave mouth's level approach or in its open cut
      * becomes snow blocks: outside Ice Path's east mouth a player sank into it on the way in.
      */
-    private static void mouthSnow(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, Places pl, int x, int z) {
+    private static void mouthSnow(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, Places pl, int x, int z) {
         int top = chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x & 15, z & 15);
         Boolean near = null;
         for (int y = top + 1; y >= top - 3; y--) {
@@ -99,7 +101,7 @@ public abstract class SurfacePaintMixin {
      * lanterns here: they stand on the cave route itself only (finishTunnel; maintainer: "lets just remove the lanterns
      * not on the routes themselves").
      */
-    private static void finishHall(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, long h) {
+    private static void finishHall(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h) {
         int f = (int) Math.floor(c.hallFloor()), top = (int) Math.ceil(c.hallTop());
         BlockState[] wall = Palettes.caveWall(c.hallStyle());
         if (wall != null) {
@@ -134,7 +136,7 @@ public abstract class SurfacePaintMixin {
     /** Blocks below the road's level past which the top block found is not the road's ground (a cave floor). */
     private static final int ROAD_GROUND_GAP = 6;
 
-    private static void paintRoad(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, int lx, int lz, long h, int sea,
+    private static void paintRoad(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, int lx, int lz, long h, int sea,
                                   Places here, dev.cobbleregions.gen.RoadSurfaces.BiomeAt biomes) {
         double e = c.roadEdge() + ((h & 0xFF) / 255.0 - 0.5) * 1.4; // ragged edges
         boolean core = e <= 0;
@@ -186,7 +188,7 @@ public abstract class SurfacePaintMixin {
      * leave bare stone. Put the biome's ground back: grass over dirt, sand in deserts and on beaches,
      * red sand in badlands, snow over dirt in snowy biomes.
      */
-    private static void resurface(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z) {
+    private static void resurface(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z) {
         int top = topBlock(chunk, m, x, z, (int) Math.min(chunk.getMaxBuildHeight() - 1, c.flatH() + 24));
         if (top < chunk.getMinBuildHeight()) return;
         m.set(x, top, z);
@@ -212,7 +214,7 @@ public abstract class SurfacePaintMixin {
      * laid grass on it (Mt. Chimney's crater bowl; maintainer: "Mount chiminey should be volcanic all around the
      * crater, like the biome").
      */
-    private static void volcanicGround(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z) {
+    private static void volcanicGround(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z) {
         int top = chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x & 15, z & 15);
         if (top < chunk.getMinBuildHeight()) return;
         m.set(x, top, z);
@@ -287,7 +289,7 @@ public abstract class SurfacePaintMixin {
         }
     }
 
-    private static void finishTunnel(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, long h) {
+    private static void finishTunnel(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h) {
         double hw = CobbleRegionsState.tunnelHalfWidth(c.tunnel());
         double r = c.tunnelD() / hw;
         int floor = (int) Math.floor(c.tunnelFloor());
@@ -327,7 +329,7 @@ public abstract class SurfacePaintMixin {
      * an enclosed corridor gets no rail); a neighbour in another chunk is judged from its plan (a cavern room, chamber or
      * other corridor floor 4+ below the walkway).
      */
-    private static boolean dropBeside(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Tunnel t, double hw, int floor, int x, int z) {
+    private static boolean dropBeside(ChunkAccess chunk, BlockPos.MutableBlockPos m, Tunnel t, double hw, int floor, int x, int z) {
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
         CobbleRegionsState s = null;
         for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
@@ -339,7 +341,7 @@ public abstract class SurfacePaintMixin {
                 continue;
             }
             if (s == null && (s = CobbleRegionsState.get()) == null) return false;
-            Places.Column n = s.column(nx, nz);
+            Column n = s.column(nx, nz);
             if (n.tunnel() == t && n.tunnelD() < hw || n.tunnel2() == t && n.tunnel2D() < hw) continue;   // more walkway
             if (n.cavern() != null && Math.floor(n.cavernFloor()) <= floor - 4 && n.cavernTop() > floor) return true;
             if (n.hallStyle() != null && n.hallFloor() <= floor - 4 && n.hallTop() > floor && (n.hallClear() > 0 || n.hallOpen() > 0.5)) return true;
@@ -349,7 +351,7 @@ public abstract class SurfacePaintMixin {
     }
 
     /** Another cave route's corridor at this column whose floor lies 4+ below the walkway and whose room reaches up to it. */
-    private static boolean lowerCorridor(Places.Tunnel o, double d, double f, Places.Tunnel t, int floor) {
+    private static boolean lowerCorridor(Tunnel o, double d, double f, Tunnel t, int floor) {
         if (o == null || o == t || !o.isCave() || Double.isNaN(f) || d >= CobbleRegionsState.tunnelHalfWidth(o)) return false;
         return Math.floor(f) <= floor - 4 && Math.floor(f) + 6 >= floor;
     }
@@ -393,8 +395,8 @@ public abstract class SurfacePaintMixin {
      * route finishTunnel never sees its walkway, so its outer column over the other corridor (the Diglett's Cave /
      * Underground Path 5-6 crossing) gets the rail here, where its deck is kept (ShapeFunctions.crossingDeck).
      */
-    private static void crossingLip(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, long h) {
-        Places.Tunnel t2 = c.tunnel2();
+    private static void crossingLip(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h) {
+        Tunnel t2 = c.tunnel2();
         if (t2 == null || !t2.isCave() || Double.isNaN(c.tunnel2Floor()) || c.tunnel() == null) return;
         double hw2 = CobbleRegionsState.tunnelHalfWidth(t2);
         if (c.tunnel2D() < hw2 - 1 || c.tunnel2D() >= hw2) return;
@@ -434,7 +436,7 @@ public abstract class SurfacePaintMixin {
         }
     }
 
-    private static void fillWater(CobbleRegionsState s, ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, boolean lava) {
+    private static void fillWater(CobbleRegionsState s, ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, boolean lava) {
         int level = (int) Math.floor(c.waterLevel());
         if (c.flatW() < 0.5 || c.flatH() > level + 1) return; // banks, or a town won here
         int top = topBlock(chunk, m, x, z, level + 8);
@@ -444,7 +446,7 @@ public abstract class SurfacePaintMixin {
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
         for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
             int nx = x + d[0], nz = z + d[1];
-            Places.Column n = s.column(nx, nz);
+            Column n = s.column(nx, nz);
             if (n.hasWater()) continue;
             int ng;
             if (nx >= x0 && nx < x0 + 16 && nz >= z0 && nz < z0 + 16) ng = topBlock(chunk, m, nx, nz, level + 8);
@@ -463,7 +465,7 @@ public abstract class SurfacePaintMixin {
     }
 
     /** Drain the cavern, give it a styled floor, and scatter a few lanterns. */
-    private static void finishCavern(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, long h) {
+    private static void finishCavern(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h) {
         int floor = (int) Math.floor(c.cavernFloor());
         // Only under rock: a column open to the sky (or with the roof missing) is not painted, flooded or lit.
         int roof = (int) Math.ceil(c.cavernTop());

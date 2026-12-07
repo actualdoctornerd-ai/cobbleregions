@@ -1,5 +1,6 @@
 package dev.cobbleregions.mixin;
 
+import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
 import net.minecraft.world.level.block.Blocks;
@@ -24,7 +25,7 @@ public abstract class RoadAquiferMixin {
         if (substance > 0) return;
         CobbleRegionsState s = CobbleRegionsState.get();
         if (s == null || s.places.isEmpty()) return;
-        Places.Column c = s.column(ctx.blockX(), ctx.blockZ());
+        Column c = s.column(ctx.blockX(), ctx.blockZ());
         // a natural chamber round a cave route stays dry (no aquifer water or lava pooled in it)
         if (c.hallStyle() != null && ctx.blockY() >= c.hallFloor() && ctx.blockY() < c.hallTop()) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
         // A cave route and the rock beside it stay dry from its floor up: the aquifer filled vanilla caves beside Mt. Moon's

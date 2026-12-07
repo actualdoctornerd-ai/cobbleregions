@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Column;
 import com.mojang.serialization.MapCodec;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
@@ -20,16 +21,16 @@ public final class ShapeFunctions {
     /** Below a flattened town or road, deeper than this, the natural terrain (and its caves) is untouched. */
     static final int FILL_DEPTH = 32;
 
-    static Places.Column col(DensityFunction.FunctionContext ctx) {
+    static Column col(DensityFunction.FunctionContext ctx) {
         CobbleRegionsState s = CobbleRegionsState.get();
-        return s == null ? Places.Column.NONE : s.column(ctx.blockX(), ctx.blockZ());
+        return s == null ? Column.NONE : s.column(ctx.blockX(), ctx.blockZ());
     }
 
     /** Rock kept over a cave route's arch: never broken by a vanilla cave from above (a skylight in Mt. Moon where the
      *  route ran 2-7 blocks under a valley and a cave opened through that), and over a natural chamber's roof. None
      *  near a surface mouth (its open cut). */
     public static final int ROOF_SHELL = 4;
-    public static boolean roofShell(Places.Column c, int y) {
+    public static boolean roofShell(Column c, int y) {
         // over a natural chamber (and its trails and grottos): the rock right above its roof
         if (c.hallStyle() != null && y >= Math.ceil(c.hallTop()) && y < c.hallTop() + ROOF_SHELL) return true;
         if (c.tunnel() == null || !c.tunnel().isCave()) return false;
@@ -48,7 +49,7 @@ public final class ShapeFunctions {
      * a chamber's chasm keeps under the route (Carve.underDeck), so its railing (3 below the floor) still finds the drop.
      */
     public static final int FLOOR_SHELL = 2;
-    public static boolean floorShell(Places.Column c, int y) {
+    public static boolean floorShell(Column c, int y) {
         if (deck2(c, y)) return true;
         if (c.tunnel() == null || !c.tunnel().isCave() || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel())) return false;
         double f = Math.floor(c.tunnelFloor());
@@ -64,12 +65,12 @@ public final class ShapeFunctions {
      * the two corridors meet.
      */
     public static final int CROSS_CLEAR = 5;
-    static boolean deck2(Places.Column c, int y) {
+    static boolean deck2(Column c, int y) {
         if (c.tunnel2() == null || c.tunnel2D() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel2())) return false;
         double f = Math.floor(c.tunnel2Floor());
         return y < f && y >= f - FLOOR_SHELL;
     }
-    static boolean carve2(Places.Column c, int y) {
+    static boolean carve2(Column c, int y) {
         if (c.tunnel2() == null) return false;
         double hw = CobbleRegionsState.tunnelHalfWidth(c.tunnel2());
         if (c.tunnel2D() >= hw) return false;
@@ -77,7 +78,7 @@ public final class ShapeFunctions {
         return y >= f && y < f + 6 + 8 * Math.sqrt(1 - r * r);
     }
     /** A deck block of the upper of two crossing routes, clear enough above the other corridor to stay. */
-    static boolean crossingDeck(Places.Column c, int y) {
+    static boolean crossingDeck(Column c, int y) {
         if (c.tunnel2() == null || c.tunnel() == null || !c.tunnel().isCave()) return false;
         double f1 = Math.floor(c.tunnelFloor()), f2 = Math.floor(c.tunnel2Floor());
         boolean in1 = c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel());
@@ -91,7 +92,7 @@ public final class ShapeFunctions {
      * floor and its lake's bed, and its entrance passage stepping off into it). Natural (chamber) caverns keep their own
      * vanilla-shaped floors and are left alone.
      */
-    public static boolean cavernShell(Places.Column c, int y) {
+    public static boolean cavernShell(Column c, int y) {
         if (c.cavern() == null) return false;
         double f = Math.floor(c.cavernFloor());
         return y < f && y >= f - FLOOR_SHELL;
@@ -101,7 +102,7 @@ public final class ShapeFunctions {
     public record Keep() implements DensityFunction.SimpleFunction {
         public static final MapCodec<Keep> MAP_CODEC = MapCodec.unit(Keep::new);
         @Override public double compute(DensityFunction.FunctionContext ctx) {
-            Places.Column c = col(ctx);
+            Column c = col(ctx);
             if (c.onBridge() && ctx.blockY() > c.deck()) return 0; // clear headroom over a bridge deck
             if (roofShell(c, ctx.blockY()) || floorShell(c, ctx.blockY()) || cavernShell(c, ctx.blockY())) return 0;
             if (ctx.blockY() > c.capY()) return 0;   // over a summit's plateau cap (P-01); false where capY is NaN
@@ -117,7 +118,7 @@ public final class ShapeFunctions {
     public record Target() implements DensityFunction.SimpleFunction {
         public static final MapCodec<Target> MAP_CODEC = MapCodec.unit(Target::new);
         @Override public double compute(DensityFunction.FunctionContext ctx) {
-            Places.Column c = col(ctx);
+            Column c = col(ctx);
             if (c.onBridge() && ctx.blockY() > c.deck()) return -1;
             if (roofShell(c, ctx.blockY()) || floorShell(c, ctx.blockY()) || cavernShell(c, ctx.blockY())) return 1;
             if (ctx.blockY() > c.capY()) return -1;
@@ -143,7 +144,7 @@ public final class ShapeFunctions {
         static final double STRENGTH = Double.parseDouble(System.getProperty("cobbleregions.caveBias", "0.3"));
         @Override public double compute(DensityFunction.FunctionContext ctx) {
             if (!Places.VANILLA_CAVES) return 0;
-            Places.Column c = col(ctx);
+            Column c = col(ctx);
             if (c.hallStyle() == null) return 0;
             int y = ctx.blockY();
             double f = c.hallFloor(), top = c.hallTop();
@@ -162,7 +163,7 @@ public final class ShapeFunctions {
         public static final MapCodec<Carve> MAP_CODEC = MapCodec.unit(Carve::new);
         static final double OUTSIDE = 64;
         @Override public double compute(DensityFunction.FunctionContext ctx) {
-            Places.Column c = col(ctx);
+            Column c = col(ctx);
             int yy = ctx.blockY();
             // a cave route entering or crossing a cavern keeps its deck (Carve.underDeck) through the cavern's room
             if (c.cavern() != null && yy >= Math.floor(c.cavernFloor()) && yy < c.cavernTop() && !underDeck(c, yy)
@@ -183,7 +184,7 @@ public final class ShapeFunctions {
             return (y >= floor && y < top || open2) && !crossingDeck(c, y) ? -1 : OUTSIDE;
         }
         /** The two blocks under a cave route's floor stay rock where a chamber's chasm opens below it: the route's deck. */
-        static boolean underDeck(Places.Column c, int yy) {
+        static boolean underDeck(Column c, int yy) {
             if (deck2(c, yy)) return true;
             if (c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel())) return false;
             double f = Math.floor(c.tunnelFloor());

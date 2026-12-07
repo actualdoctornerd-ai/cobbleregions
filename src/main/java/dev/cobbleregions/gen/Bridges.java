@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Places;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,7 +42,7 @@ public final class Bridges {
     }
 
     /** Surface stage, one column of a bridge deck (c.onBridge(), on the road). Chunk-local, so every chunk agrees. */
-    public static void paint(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z, long h) {
+    public static void paint(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h) {
         int y = (int) c.deck();
         if (y <= chunk.getMinBuildHeight() || y >= chunk.getMaxBuildHeight() - 6) return;
         int style = c.bridge();

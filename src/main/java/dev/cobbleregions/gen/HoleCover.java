@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.CobbleRegionsState;
 import dev.cobbleregions.world.Places;
 import net.minecraft.core.BlockPos;
@@ -24,7 +25,7 @@ public final class HoleCover {
     interface Setter { void set(BlockPos p, BlockState s); }
 
     /** After the surface: the chunk only (neighbours outside it aren't read). */
-    public static void cover(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places.Column c, int x, int z) {
+    public static void cover(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z) {
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
         cover(chunk, (p, s) -> chunk.setBlockState(p, s, false), chunk.getMinBuildHeight(), chunk.getMaxBuildHeight(),
                 m, c, x, z, x0, z0, x0 + 16, z0 + 16);
@@ -37,8 +38,8 @@ public final class HoleCover {
         int rx0 = bx - 16, rz0 = bz - 16, rx1 = bx + 32, rz1 = bz + 32;   // the 3x3 chunks the region can write
         for (int x = rx0; x < rx1; x++) for (int z = rz0; z < rz1; z++) {
             if (!level.hasChunk(x >> 4, z >> 4)) continue;
-            Places.Column c = s.column(x, z);
-            if (c == Places.Column.NONE) continue;
+            Column c = s.column(x, z);
+            if (c == Column.NONE) continue;
             cover(level, (p, st) -> level.setBlock(p, st, 2), chunk.getMinBuildHeight(), chunk.getMaxBuildHeight(),
                     m, c, x, z, rx0, rz0, rx1, rz1);
         }
@@ -51,7 +52,7 @@ public final class HoleCover {
      * valleys whose ground stays low are left: a skylight now and then is fine, a stray hole isn't. Neighbours are read
      * only inside [nx0, nx1) x [nz0, nz1).
      */
-    private static void cover(BlockGetter level, Setter out, int minY, int maxY, BlockPos.MutableBlockPos m, Places.Column c,
+    private static void cover(BlockGetter level, Setter out, int minY, int maxY, BlockPos.MutableBlockPos m, Column c,
                               int x, int z, int nx0, int nz0, int nx1, int nz1) {
         double top;
         if (c.hallStyle() != null) top = c.hallTop();

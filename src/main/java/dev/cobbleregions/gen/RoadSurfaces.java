@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Road;
 import dev.cobbleregions.world.Places;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -28,10 +29,10 @@ public final class RoadSurfaces {
     /** The biome at a block position (the generator's biome source, so every chunk sees the same). */
     public interface BiomeAt { Holder<Biome> at(int x, int y, int z); }
 
-    private static final Map<Places.Road, String[]> PLANS = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<Road, String[]> PLANS = Collections.synchronizedMap(new WeakHashMap<>());
 
     /** The planned surface words (as Palettes.road takes them) at arc length s of route r. */
-    public static String at(Places pl, Places.Road r, double s, BiomeAt biomes) {
+    public static String at(Places pl, Road r, double s, BiomeAt biomes) {
         String[] p = PLANS.get(r);
         if (p == null) {
             p = plan(pl, r, biomes);
@@ -41,7 +42,7 @@ public final class RoadSurfaces {
         return p[k];
     }
 
-    private static String[] plan(Places pl, Places.Road r, BiomeAt biomes) {
+    private static String[] plan(Places pl, Road r, BiomeAt biomes) {
         double L = r.length();
         int n = Math.max(1, (int) Math.ceil(L / STEP) + 1);
         String[] key = new String[n];

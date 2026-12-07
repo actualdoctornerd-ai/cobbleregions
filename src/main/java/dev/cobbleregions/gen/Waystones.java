@@ -1,5 +1,10 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Column;
+import dev.cobbleregions.world.Pad;
+import dev.cobbleregions.world.Road;
+import dev.cobbleregions.world.Town;
+import dev.cobbleregions.world.Tunnel;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
@@ -139,18 +144,18 @@ public final class Waystones {
         if (cave != null) return cave;
         Places pl = s.placesAt(p.getX(), p.getZ());
         if (pl == null) return null;
-        for (Places.Pad pad : pl.pads)
+        for (Pad pad : pl.pads)
             if (!pad.gate && Math.hypot(p.getX() - pad.x, p.getZ() - pad.z) <= pad.radius + 24) return pad.road.name + " Pok\u00e9mon Center";
-        Places.Town best = null;
+        Town best = null;
         double bestD = Double.MAX_VALUE;
-        for (Places.Town t : pl.towns) {
+        for (Town t : pl.towns) {
             double d = Math.hypot(p.getX() - t.cx, p.getZ() - t.cz) - t.radius;
             if (d < bestD) { bestD = d; best = t; }
         }
         if (best != null && bestD <= 48) return best.name;
         // Anything else (waystones that come with other structures out in the country): never a random
         // Pokemon city name - use the nearest route, else "<nearest town> Outskirts".
-        Places.Road r = pl.nearestRoad(p.getX(), p.getZ(), 400);
+        Road r = pl.nearestRoad(p.getX(), p.getZ(), 400);
         if (r != null) return r.name;
         return best != null ? best.name + " Outskirts" : null;
     }
@@ -174,7 +179,7 @@ public final class Waystones {
             CobbleRegions.LOG.info("[Cobble Regions] Town waystone from a template at {} {} {} registered as its own waystone ({})", p.getX(), p.getY(), p.getZ(), nameFor(p));
         }
         placeRouteCenters(s, level, cp);
-        for (Places pl : s.places) for (Places.Town t : pl.towns) {
+        for (Places pl : s.places) for (Town t : pl.towns) {
             if (s.hasWaystone(t.name)) continue;
             int[][] centre = t.centerSpots;
             boolean beside = centre != null;
@@ -283,7 +288,7 @@ public final class Waystones {
     public static void placeCaves(CobbleRegionsState s, WorldGenLevel level, ChunkPos cp) {
         Block block = BuiltInRegistries.BLOCK.getOptional(BLOCK).orElse(null);
         if (block == null) return;
-        for (Places pl : s.places) for (Places.Tunnel t : pl.tunnels) {
+        for (Places pl : s.places) for (Tunnel t : pl.tunnels) {
             if (!t.isCave() || t.length() < 3 * CAVE_IN) continue;
             boolean both = t.surfaceEnd(true) && t.surfaceEnd(false);
             for (boolean a : new boolean[]{true, false}) {
@@ -295,7 +300,7 @@ public final class Waystones {
                 if ((x >> 4) != cp.x || (z >> 4) != cp.z) continue;
                 String key = "cave:" + t.name + (a ? ":a" : ":b");
                 if (s.hasWaystone(key)) continue;
-                Places.Column c = s.column(x, z);
+                Column c = s.column(x, z);
                 if (c.tunnel() != t) continue;
                 String cave = caveName(t.name);
                 String name = both ? cave + " " + compass(-dx, -dz) + " Entrance" : cave;
@@ -411,7 +416,7 @@ public final class Waystones {
      * template has a waystone, that is the town's waystone; otherwise CobbleRegions places one right beside its entrance.
      * Without a Center the old street spot is used (Places.connectTown).
      */
-    public static void recordCenter(CobbleRegionsState s, String label, Places.Town town, StructureStart village, List<StructureStart> inserted,
+    public static void recordCenter(CobbleRegionsState s, String label, Town town, StructureStart village, List<StructureStart> inserted,
                                     StructureTemplateManager templates) {
         record Cand(BoundingBox box, List<PoolElementStructurePiece> pieces) {}
         List<Cand> cands = new ArrayList<>();

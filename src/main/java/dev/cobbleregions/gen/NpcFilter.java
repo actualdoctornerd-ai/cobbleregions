@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Town;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
 import net.minecraft.nbt.CompoundTag;
@@ -40,7 +41,7 @@ public final class NpcFilter {
         double x = pos.getDouble(0), z = pos.getDouble(2);
         String best = null;
         double bd = Double.MAX_VALUE;
-        for (Places p : s.places) for (Places.Town t : p.towns) {
+        for (Places p : s.places) for (Town t : p.towns) {
             double d = Math.hypot(t.cx - x, t.cz - z);
             if (d < bd) { bd = d; best = t.name; }
         }

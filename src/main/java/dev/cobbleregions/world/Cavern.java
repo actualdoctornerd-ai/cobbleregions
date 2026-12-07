@@ -1,0 +1,37 @@
+package dev.cobbleregions.world;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import dev.cobbleregions.CobbleRegions;
+import dev.cobbleregions.gen.HeightEstimator;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import static dev.cobbleregions.world.Places.*;
+
+/** A big underground room under a set of cells: flat floor `depth` blocks below the ground, domed roof. */
+public final class Cavern {
+    public final String name, style;
+    public final List<String> structure; // optional, placed on the floor
+    final boolean[] member;
+    public final double cx, cz, depth, height;
+    /** The structure's bottom sits this many blocks below the floor (e.g. tunnels at its foot open onto the floor). */
+    public int sink;
+    /** An underground lake: the floor drops `pool` blocks and fills with water, except a dry island of radius `island`
+     *  round the centre (the structure stands on it) and a ledge along the walls (where the cave routes come in). */
+    public double pool, island = 18;
+    /** Prototype (C-04): carved as natural chambers (see cavernHall) instead of one flat room. */
+    boolean natural;
+    /** The dry floor's level (cavernFloor), once worked out; NaN before. */
+    public double baseFloor() { Double f = floor; return f == null ? Double.NaN : f; }
+    volatile Double floor;
+    Cavern(String name, String style, List<String> structure, boolean[] member, double cx, double cz, double depth, double height) {
+        this.name = name; this.style = style; this.structure = structure; this.member = member;
+        this.cx = cx; this.cz = cz; this.depth = depth; this.height = height;
+    }
+}

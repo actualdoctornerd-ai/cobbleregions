@@ -1,5 +1,7 @@
 package dev.cobbleregions.command;
 
+import dev.cobbleregions.world.Road;
+import dev.cobbleregions.world.Town;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.config.ConfigLoader;
 import dev.cobbleregions.world.CobbleRegionsState;
@@ -140,7 +142,7 @@ public final class StructureCheck {
         final MinecraftServer server;
         final Deque<Spot> queue = new ArrayDeque<>();
         // Gap walk: every route of the first landmass, block by block along its centre line.
-        final List<dev.cobbleregions.world.Places.Road> walk = new ArrayList<>();
+        final List<dev.cobbleregions.world.Road> walk = new ArrayList<>();
         final List<RouteGaps> gaps = new ArrayList<>();
         final List<Spot> gapSpots = new ArrayList<>(), bridgeSpots = new ArrayList<>();
         boolean walking = true;
@@ -478,7 +480,7 @@ public final class StructureCheck {
         // Town ground: its level, what each structure's floor stands on, and how steep the blend ring around it got.
         Object[] tw = CobbleRegionsState.get().town(label);
         if (tw != null && !NO_MAPS) {
-            var t = (dev.cobbleregions.world.Places.Town) tw[0];
+            var t = (dev.cobbleregions.world.Town) tw[0];
             var pl = (dev.cobbleregions.world.Places) tw[1];
             int S = pl.townHeight(t);
             r.append("- town level: street y ").append(S).append(t.mask != null ? ", flattened to its city build (" + t.mask.length + " boxes" : ", plate radius " + (int) t.plateR + " (").append(", blended over " + (int) t.maskBlend + " blocks)").append('\n');
@@ -760,7 +762,7 @@ public final class StructureCheck {
         CobbleRegionsState s = CobbleRegionsState.get();
         String label = site.requests().get(0).label();
         Object[] tw = s.town(label);
-        dev.cobbleregions.world.Places.Town town = tw != null ? (dev.cobbleregions.world.Places.Town) tw[0] : null;
+        dev.cobbleregions.world.Town town = tw != null ? (dev.cobbleregions.world.Town) tw[0] : null;
         for (var e : starts.entrySet()) {
             StructureStart st = e.getValue();
             if (!st.isValid()) continue;

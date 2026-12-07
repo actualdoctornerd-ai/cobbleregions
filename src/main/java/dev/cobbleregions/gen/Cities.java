@@ -1,5 +1,8 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Pad;
+import dev.cobbleregions.world.Road;
+import dev.cobbleregions.world.Town;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -202,8 +205,8 @@ public final class Cities {
         public final double innerX, innerZ;          // where the exit meets the first through street
         public final Direction out;                  // pointing out of the city
         public final int[] corridor;                 // world box {minX, minZ, maxX, maxZ} of the paved corridor (may be empty)
-        public Places.Road road;                     // the (first) route joined here (null if none)
-        public final List<Places.Road> roads = new ArrayList<>(); // every route joined here
+        public Road road;                     // the (first) route joined here (null if none)
+        public final List<Road> roads = new ArrayList<>(); // every route joined here
         Exit(Entry e, double mx, double mz, double ix, double iz, Direction out, int[] corridor) {
             this.entry = e; this.mouthX = mx; this.mouthZ = mz; this.innerX = ix; this.innerZ = iz; this.out = out; this.corridor = corridor;
         }
@@ -211,7 +214,7 @@ public final class Cities {
 
     public static final class Plan {
         public final Places places;
-        public final Places.Town town;
+        public final Town town;
         public final Meta meta;
         public final Rotation rotation;
         public final int ox, oz;                           // world = origin + rotate(local), at y = streetY - 1 for local y 0
@@ -236,9 +239,9 @@ public final class Cities {
         /** Band areas kept free for those (world boxes). */
         public final List<int[]> bandReserved = new ArrayList<>();
         /** Each gated exit's gatehouse lot, levelled at the road's shaped height beside it (SuburbBand.planGate). */
-        public final Map<Exit, Places.Pad> gatePads = new java.util.IdentityHashMap<>();
+        public final Map<Exit, Pad> gatePads = new java.util.IdentityHashMap<>();
 
-        Plan(Places places, Places.Town town, Meta meta, Rotation rot, int ox, int oz) {
+        Plan(Places places, Town town, Meta meta, Rotation rot, int ox, int oz) {
             this.places = places; this.town = town; this.meta = meta; this.rotation = rot; this.ox = ox; this.oz = oz;
             int[] a = block(0, 0), b = block(meta.sx - 1, meta.sz - 1);
             minX = Math.min(a[0], b[0]); maxX = Math.max(a[0], b[0]); minZ = Math.min(a[1], b[1]); maxZ = Math.max(a[1], b[1]);
@@ -337,7 +340,7 @@ public final class Cities {
      */
     public static List<Plan> planAll(Places p) {
         List<Plan> out = new ArrayList<>();
-        for (Places.Town t : p.towns) {
+        for (Town t : p.towns) {
             if (t.city == null || t.onWater) continue;
             Meta m = meta(t.city);
             if (m == null) { CobbleRegions.LOG.warn("[Cobble Regions] {}: no packaged city '{}'; it gets a village", t.name, t.city); continue; }
@@ -351,7 +354,7 @@ public final class Cities {
         return out;
     }
 
-    private static Plan plan(Places p, Places.Town t, Meta m) {
+    private static Plan plan(Places p, Town t, Meta m) {
         var lm = p.lm;
         int r0 = Integer.MAX_VALUE, r1 = Integer.MIN_VALUE, c0 = Integer.MAX_VALUE, c1 = Integer.MIN_VALUE;
         for (int[] rc : t.cells) { r0 = Math.min(r0, rc[0]); r1 = Math.max(r1, rc[0]); c0 = Math.min(c0, rc[1]); c1 = Math.max(c1, rc[1]); }
@@ -363,7 +366,7 @@ public final class Cities {
 
         // Route ends at this town and the side of the footprint each arrives on.
         List<Object[]> ends = new ArrayList<>(); // {road, end index, x, z, side}
-        for (Places.Road r : p.roads) for (int end = 0; end < 2; end++) {
+        for (Road r : p.roads) for (int end = 0; end < 2; end++) {
             if ((end == 0 ? r.startTown() : r.endTown()) != t) continue;
             double[] e = r.at(end == 0 ? 0 : r.length());
             ends.add(new Object[]{r, end, e[0], e[1], sideOf(cx, cz, e[0], e[1])});
@@ -374,7 +377,7 @@ public final class Cities {
         for (Rotation rot : new Rotation[]{Rotation.NONE, Rotation.CLOCKWISE_90, Rotation.CLOCKWISE_180, Rotation.COUNTERCLOCKWISE_90}) {
             double score = 0;
             for (Object[] e : ends) {
-                Places.Road r = (Places.Road) e[0];
+                Road r = (Road) e[0];
                 double one = 0;
                 for (Entry en : m.entries) {
                     if (en.route().contains("(sea)")) continue;
@@ -435,7 +438,7 @@ public final class Cities {
         t.buildBox = new int[]{pl.minX, pl.minZ, pl.maxX, pl.maxZ};
         // Gatehouse lots: known before any terrain is shaped, so the ground under them is levelled with the road.
         for (Exit x : pl.exits) {
-            Places.Pad gp = SuburbBand.planGate(pl, x);
+            Pad gp = SuburbBand.planGate(pl, x);
             if (gp != null) pl.gatePads.put(x, gp);
         }
         // Gym plot, reserved plots, Pokemon Center and Mart spots.
@@ -522,7 +525,7 @@ public final class Cities {
      * the layout's own pieces). One too big for its plot, or with no plot of its own, stands in the suburb band beside a
      * route exit, on ground levelled with the city.
      */
-    private static void planBuildings(Plan pl, Places.Town t, Meta m, Rotation cityRot, Exit firstExit) {
+    private static void planBuildings(Plan pl, Town t, Meta m, Rotation cityRot, Exit firstExit) {
         java.util.Set<Special> taken = new java.util.HashSet<>();
         int outside = 0;
         for (int idx = t.hasGym ? 1 : 0; idx < t.inserts.size(); idx++) {
@@ -605,7 +608,7 @@ public final class Cities {
         return null;
     }
 
-    public static Plan of(CobbleRegionsState s, Places.Town t) {
+    public static Plan of(CobbleRegionsState s, Town t) {
         for (Plan p : s.cities) if (p.town == t) return p;
         return null;
     }

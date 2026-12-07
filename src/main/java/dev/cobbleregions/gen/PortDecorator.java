@@ -1,5 +1,7 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Port;
+import dev.cobbleregions.world.Town;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
@@ -46,7 +48,7 @@ public final class PortDecorator {
     /** Pier along t from the anchor in (dx, dz), lateral l along (lx, lz) = (-dz, dx). Deck from t = start to end. */
     /** lighthouse: one stands at the pier head; light: {x, z, base y, door step x, door step z} of the lighthouse, or null. */
     /** A planned port's lighthouse {x, z, base y, ...}, or null (not planned yet, or none). */
-    static int[] lightOf(Places.Port port) { return port.plan instanceof Plan p ? p.light() : null; }
+    static int[] lightOf(Port port) { return port.plan instanceof Plan p ? p.light() : null; }
 
     record Plan(int ax, int az, int dx, int dz, int deckY, int start, int root, int end, boolean lighthouse, int[] light, boolean boat, int seed, Set<Long> rails) {
         int x(int t, int l) { return ax + dx * t - dz * l; }
@@ -60,7 +62,7 @@ public final class PortDecorator {
     private static final Plan NONE = new Plan(0, 0, 0, 0, 0, 0, 0, -1, false, null, false, 0, Set.of());
 
     public static void place(CobbleRegionsState s, WorldGenLevel level, ChunkPos cp) {
-        for (Places p : s.places) for (Places.Port port : p.ports) {
+        for (Places p : s.places) for (Port port : p.ports) {
             if (!port.pier) continue;
             if (Math.abs(port.x - cp.getMiddleBlockX()) > SEARCH + 160 || Math.abs(port.z - cp.getMiddleBlockZ()) > SEARCH + 160) continue;
             Plan plan = plan(level, port, cp);
@@ -80,7 +82,7 @@ public final class PortDecorator {
      * The pier is planned on the town's real ground: its plate (or a city's mask) is fixed from the map, so the plan is
      * the same whichever chunk asks first.
      */
-    private static Plan plan(WorldGenLevel level, Places.Port port, ChunkPos cp) {
+    private static Plan plan(WorldGenLevel level, Port port, ChunkPos cp) {
         if (port.plan instanceof Plan p) return p;
         synchronized (port) {
             if (port.plan instanceof Plan p) return p;
@@ -96,7 +98,7 @@ public final class PortDecorator {
         }
     }
 
-    private static Plan makePlan(WorldGenLevel level, Places.Port port) {
+    private static Plan makePlan(WorldGenLevel level, Port port) {
         ServerLevel sl = level.getLevel();
         var gen = sl.getChunkSource().getGenerator();
         var rs = sl.getChunkSource().randomState();
@@ -112,7 +114,7 @@ public final class PortDecorator {
             // from a sea port cell let the islet pass as long as it lay inside the town's tiles.
             Object[] tw = port.town == null || CobbleRegionsState.get() == null ? null : CobbleRegionsState.get().town(port.town);
             if (tw != null) {
-                Places.Town town = (Places.Town) tw[0];
+                Town town = (Town) tw[0];
                 int back = (int) Math.round((ax - town.cx) * port.dx + (az - town.cz) * port.dz);   // port cell ahead of the centre
                 int sx = ax - port.dx * Math.max(0, back), sz = az - port.dz * Math.max(0, back);
                 int shore = townShore(level, gen, rs, town, (Places) tw[1], sx, sz, port.dx, port.dz, Math.max(0, back), Math.max(0, back) + SHORE_REACH, water);
@@ -182,7 +184,7 @@ public final class PortDecorator {
      * streams and canals inside the town don't count, and an islet beyond the shore is never reached.
      */
     private static int townShore(WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator gen, net.minecraft.world.level.levelgen.RandomState rs,
-                                 Places.Town town, Places places, int x, int z, int dx, int dz, int lead, int reach, int water) {
+                                 Town town, Places places, int x, int z, int dx, int dz, int lead, int reach, int water) {
         CobbleRegionsState s = CobbleRegionsState.get();
         int run = 0;
         boolean seenLand = false;
@@ -202,7 +204,7 @@ public final class PortDecorator {
     }
 
     /** Within 16 blocks of the town's level ground (its plate, or a city's mask). */
-    private static boolean ownGround(Places.Town town, Places places, int x, int z) {
+    private static boolean ownGround(Town town, Places places, int x, int z) {
         return places.plateDistance(town, x, z) <= 16;
     }
 
@@ -211,7 +213,7 @@ public final class PortDecorator {
      * edge toward that end, straight out to sea; it stands on the waterline (half on land, a small headland), door
      * toward the town.
      */
-    private static int[] shoreLight(WorldGenLevel level, Places.Port port, int cx, int cz, int deckY) {
+    private static int[] shoreLight(WorldGenLevel level, Port port, int cx, int cz, int deckY) {
         ServerLevel sl = level.getLevel();
         var gen = sl.getChunkSource().getGenerator();
         var rs = sl.getChunkSource().randomState();
@@ -261,11 +263,11 @@ public final class PortDecorator {
      * from the mask when the chunk is built (the village is always laid out by then near the town), whatever the order the
      * pier was planned in.
      */
-    private static void landPath(CobbleRegionsState s, WorldGenLevel level, Places.Port port, Plan p, ChunkPos cp) {
+    private static void landPath(CobbleRegionsState s, WorldGenLevel level, Port port, Plan p, ChunkPos cp) {
         if (port.town == null) return;
         Object[] tw = s.town(port.town);
         if (tw == null) return;
-        Places.Town town = (Places.Town) tw[0];
+        Town town = (Town) tw[0];
         // the village's built pieces (or a city's box): the path never runs over them
         java.util.List<int[]> built = town.mask != null ? java.util.Arrays.asList(town.mask) : s.townBoxes(town.name);
         int[][] mk = built == null ? null : built.toArray(new int[0][]);
@@ -295,7 +297,7 @@ public final class PortDecorator {
         }
     }
 
-    private static void build(WorldGenLevel level, Plan p, ChunkPos cp, Places.Port port) {
+    private static void build(WorldGenLevel level, Plan p, ChunkPos cp, Port port) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int deck = p.deckY();
         for (int t = p.start(); t <= p.end() + 1; t++) for (int l = -HEAD; l <= HEAD; l++) {
@@ -444,7 +446,7 @@ public final class PortDecorator {
      * Grounding audit (command/StructureCheck): where the pier meets the land (the deck's first plank against the ground
      * just landward of it, as a door step) and the lighthouse (the Glitter Lighthouse at Olivine) on its plinth.
      */
-    public static java.util.List<dev.cobbleregions.command.Grounding.Result> ground(ServerLevel level, Places.Port port) {
+    public static java.util.List<dev.cobbleregions.command.Grounding.Result> ground(ServerLevel level, Port port) {
         java.util.List<dev.cobbleregions.command.Grounding.Result> out = new java.util.ArrayList<>();
         if (!(port.plan instanceof Plan p) || p == NONE) return out;
         for (int t = p.start() - 4; t <= p.end(); t += 8) level.getChunk(p.x(t, 0) >> 4, p.z(t, 0) >> 4);

@@ -1,5 +1,6 @@
 package dev.cobbleregions.mixin;
 
+import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
 import net.minecraft.core.BlockPos;
@@ -37,7 +38,7 @@ public abstract class RoadClearanceMixin {
             // Water/lava lakes and surface springs are placed after the shaped ground. They used to sink a hole in a route
             // or pour across a city approach even though the terrain and road had already been made continuous.
             if (!CobbleRegionsState.isOverworld(generator)) return;
-            Places.Column c = s.column(origin.getX(), origin.getZ());
+            Column c = s.column(origin.getX(), origin.getZ());
             boolean infrastructure = c.road() != null && c.roadEdge() <= 12.0 || c.town() != null || c.flatW() >= 0.3;
             if (infrastructure && (c.flatW() <= 0 || origin.getY() >= Places.surfaceY(c.flatH()) - 12)) { cir.setReturnValue(false); return; }
             // nor at a cave mouth: a floating lake stood where the route east of Pewter comes out (09.14.41). A lake
@@ -93,7 +94,7 @@ public abstract class RoadClearanceMixin {
                     && !n.contains("Plant") && !n.contains("Flower") && !n.contains("Bush")) return;
         }
         if (!CobbleRegionsState.isOverworld(generator)) return;
-        Places.Column c = s.column(origin.getX(), origin.getZ());
+        Column c = s.column(origin.getX(), origin.getZ());
         if (c.road() != null && c.roadEdge() <= 3.0) { cir.setReturnValue(false); return; }
         if (!s.cities.isEmpty() && dev.cobbleregions.gen.Cities.blocksTree(s, origin.getX(), origin.getZ())) { cir.setReturnValue(false); return; }
         if (s.blocksTree(origin.getX(), origin.getZ())) { cir.setReturnValue(false); return; }

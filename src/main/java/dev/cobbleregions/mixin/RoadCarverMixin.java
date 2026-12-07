@@ -1,5 +1,6 @@
 package dev.cobbleregions.mixin;
 
+import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
 import net.minecraft.server.level.WorldGenRegion;
@@ -39,7 +40,7 @@ public abstract class RoadCarverMixin {
         int minY = chunk.getMinBuildHeight(), maxY = chunk.getMaxBuildHeight() - 1;
         for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
             int x = cp.getMinBlockX() + lx, z = cp.getMinBlockZ() + lz;
-            Places.Column c = s.column(x, z);
+            Column c = s.column(x, z);
             // the rock shell over a cave route's arch or a natural chamber's roof: no carver cuts a skylight through it
             // and a cave route's whole cross-section, floor to shell: a carver crossing Mt. Moon's route cut away the plug
             // over a shallow stretch (HoleCover runs before the carvers)
@@ -55,7 +56,7 @@ public abstract class RoadCarverMixin {
                     mask.set(x, y, z);
                 }
             }
-            // a second cave route crossing here (Places.Column.tunnel2): its cross-section too
+            // a second cave route crossing here (Column.tunnel2): its cross-section too
             if (c.tunnel2() != null && c.tunnel2D() < CobbleRegionsState.tunnelHalfWidth(c.tunnel2()) + 2) {
                 int f2 = (int) Math.floor(c.tunnel2Floor());
                 for (int y = Math.max(minY, f2 - 2); y <= Math.min(maxY, f2 + 20); y++) {

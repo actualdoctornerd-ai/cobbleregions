@@ -1,5 +1,7 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Column;
+import dev.cobbleregions.world.Lake;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.world.CobbleRegionsState;
 import dev.cobbleregions.world.Places;
@@ -64,7 +66,7 @@ public final class LakeGuardians {
     }
 
     /** Whether this lake's guardian has an ice surface, so the whole lake freezes (worked out once per lake). */
-    public static boolean frozen(Places.Lake lk, WorldGenLevel level) {
+    public static boolean frozen(Lake lk, WorldGenLevel level) {
         Boolean f = lk.frozen;
         if (f == null) {
             f = lk.guardian != null && StructureReference.frozenSurface(lk.guardian, level.registryAccess(), level.getLevel().getStructureManager());
@@ -74,12 +76,12 @@ public final class LakeGuardians {
     }
 
     /** Whether (x, z) lies inside this lake's guardian's box within its island radius (its island, islets and open middle). */
-    public static boolean onIsland(List<Guardian> gs, Places.Lake lk, int x, int z) {
+    public static boolean onIsland(List<Guardian> gs, Lake lk, int x, int z) {
         for (Guardian g : gs) if (inBox(g, lk, x, z) && Math.hypot(x + 0.5 - g.cx(), z + 0.5 - g.cz()) < g.ringR()) return true;
         return false;
     }
 
-    private static boolean onShore(List<Guardian> gs, Places.Lake lk, int x, int z) {
+    private static boolean onShore(List<Guardian> gs, Lake lk, int x, int z) {
         for (Guardian g : gs) if (inBox(g, lk, x, z) && Math.hypot(x + 0.5 - g.cx(), z + 0.5 - g.cz()) >= g.ringR()) return true;
         return false;
     }
@@ -88,7 +90,7 @@ public final class LakeGuardians {
      * The lake's top water block here: the column's, or the planned lake's own where a cavern under the lake takes the
      * column (Acuity's and Verity's caverns lie under their ponds: the band over them was left standing).
      */
-    public static int surface(Places pl, Places.Column c, int x, int z) {
+    public static int surface(Places pl, Column c, int x, int z) {
         return c.hasWater() ? (int) Math.floor(c.waterLevel()) : pl.lakeSurfaceAt(x, z);
     }
 
@@ -96,7 +98,7 @@ public final class LakeGuardians {
     static final int POND_OPEN = 5;
 
     /** The planned lake's bed block here: as deep as the lake's own basin (Places: 1 + inside/3, at most its depth). */
-    private static int bedY(Places pl, Places.Lake lk, int x, int z, int top) {
+    private static int bedY(Places pl, Lake lk, int x, int z, int top) {
         double e = Math.max(0, pl.lakeInside(x + 0.5, z + 0.5));
         return top - (int) Math.round(Math.min(lk.depth, 1 + e / 3));
     }
@@ -110,7 +112,7 @@ public final class LakeGuardians {
         return 1;
     }
 
-    private static boolean inBox(Guardian g, Places.Lake lk, int x, int z) {
+    private static boolean inBox(Guardian g, Lake lk, int x, int z) {
         return g.id().equals(lk.guardian) && x >= g.box().minX() && x <= g.box().maxX() && z >= g.box().minZ() && z <= g.box().maxZ();
     }
 
@@ -127,9 +129,9 @@ public final class LakeGuardians {
             boolean own = x >= cx && x < cx + 16 && z >= cz && z < cz + 16;
             Places pl = s.placesAt(x, z);
             if (pl == null || pl.lakes.isEmpty()) continue;
-            Places.Lake lk = pl.lakeAt(x, z);
+            Lake lk = pl.lakeAt(x, z);
             if (lk == null || lk.guardian == null || !onShore(gs, lk, x, z)) continue;
-            Places.Column c = s.column(x, z);
+            Column c = s.column(x, z);
             int top = surface(pl, c, x, z);
             if (top == Integer.MIN_VALUE || c.river() != null || c.onBridge() || c.onRoad()) continue;   // road() is set for its whole shaping reach (~60 blocks)
             for (int y = top + 1; y <= top + 24; y++) {   // plants, trees and snow on the band
@@ -158,9 +160,9 @@ public final class LakeGuardians {
         for (int x = cx; x < cx + 16; x++) for (int z = cz; z < cz + 16; z++) {
             Places pl = s.placesAt(x, z);
             if (pl == null || pl.lakes.isEmpty()) continue;
-            Places.Lake lk = pl.lakeAt(x, z);
+            Lake lk = pl.lakeAt(x, z);
             if (lk == null || lk.guardian == null || !onIsland(gs, lk, x, z)) continue;
-            Places.Column c = s.column(x, z);
+            Column c = s.column(x, z);
             int top = surface(pl, c, x, z), y = top;
             if (top == Integer.MIN_VALUE || c.river() != null || c.onBridge() || c.onRoad()) continue;   // road() is set for its whole shaping reach (~60 blocks)
             boolean open = true;

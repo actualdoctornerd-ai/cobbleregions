@@ -1225,7 +1225,13 @@ Repeat 1.x until a playtest finds only small things.
   one curve) and adds no entrance roads to cave mouths. Cave mouths get a 12-block apron. A mouth within 96 blocks of
   a town or landmark pad takes that place's height, graded. Sea route ends with no place near run to the nearest
   shore. Routes end at a landmark pad's rim. `offRoads` stays as a logged guard. Roads leave no strip on cavern
-  floors. Still open: P1, P2 and P10 need F3 coordinates.
+  floors. P1 and P10 fixed later (1f12ae6, 552f695); P2 was gone with step 2.
+- **Step 5 done (claude, 2026-12-06):** moves only; the snapshot and both converter scales are identical to before.
+  `Places` (782 lines) and `CobbleRegionsState` (631) are split into subject helpers, and the place types are
+  top-level classes. `ChunkGeneratorMixin` is thin hooks: the work is in `gen/TownAssembly`. `convert_atlas.py`
+  became the `tools/atlas/` package, with its long functions split by section. No file is over ~1,000 lines. Still
+  long: `Columns.column` (~490 lines) and `RoadProfile.profile` (~350). Their 40-50 shared locals need a per-call
+  state object, which is not a move. Seven methods are 151-176 lines.
 - **Size:** L (each step S to L)
 
 ### K-01 Fix stale doc paths after the docs move
@@ -1239,7 +1245,7 @@ Repeat 1.x until a playtest finds only small things.
 - **Suggested check:** `grep -rn "docs/" src tools` only finds paths that exist.
 
 ### K-02 Split Places.java
-- **Status:** todo (now step 5 of K-11: re-plan with current line counts after steps 1-4)
+- **Status:** done (K-11 step 5, 2026-12-06)
 - **Size:** L (plan the split first: towns, roads, caves and caverns, lakes and rivers, pads)
 - **Where:** `world/Places.java` (2967 lines)
 - **Problem:** one file holds every kind of place; hard to navigate and to work on in parallel.
@@ -1247,20 +1253,20 @@ Repeat 1.x until a playtest finds only small things.
   fixed seed).
 
 ### K-03 Split CobbleRegionsState.java
-- **Status:** todo (now step 5 of K-11: re-plan with current line counts after steps 1-4)
+- **Status:** done (K-11 step 5, 2026-12-06)
 - **Size:** M
 - **Where:** `world/CobbleRegionsState.java` (1087 lines)
 - **Suggested check:** split with no behaviour change, as K-02.
 
 ### K-04 Split ChunkGeneratorMixin.java
-- **Status:** todo (now step 5 of K-11: re-plan with current line counts after steps 1-4)
+- **Status:** done (K-11 step 5, 2026-12-06)
 - **Size:** M
 - **Where:** `mixin/ChunkGeneratorMixin.java` (821 lines): move the town and landmark logic into `gen/`, keep the
   mixin a thin hook.
 - **Suggested check:** split with no behaviour change, as K-02.
 
 ### K-05 Split convert_atlas.py
-- **Status:** todo (now step 5 of K-11: re-plan with current line counts after steps 1-4)
+- **Status:** done (K-11 step 5, 2026-12-06)
 - **Size:** L (plan first: tables, biome passes, places, writers)
 - **Where:** `tools/convert_atlas.py` (3896 lines)
 - **Suggested check:** a package of modules; converting the atlas gives byte-identical output.

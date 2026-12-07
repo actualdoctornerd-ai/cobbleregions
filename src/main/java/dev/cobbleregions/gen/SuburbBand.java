@@ -1,5 +1,8 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Column;
+import dev.cobbleregions.world.Pad;
+import dev.cobbleregions.world.Road;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
@@ -118,9 +121,9 @@ public final class SuburbBand {
      * Where a gated exit's gatehouse goes, planned with the city (before any ground is shaped): beside its route, LANE + 14
      * out from the city edge, on a pad levelled at the road's shaped surface there (Places.addGatePad). Null: no gate here.
      */
-    static Places.Pad planGate(Cities.Plan p, Cities.Exit e) {
+    static Pad planGate(Cities.Plan p, Cities.Exit e) {
         if (!e.entry.gate() || e.road == null) return null; // a gatehouse only where a route really leaves the city
-        Places.Road r = e.road;
+        Road r = e.road;
         boolean fromStart = r.startTown() == p.town && (r.endTown() != p.town
                 || Math.hypot(r.at(0)[0] - e.mouthX, r.at(0)[1] - e.mouthZ) < Math.hypot(r.at(r.length())[0] - e.mouthX, r.at(r.length())[1] - e.mouthZ));
         double sAt = fromStart ? 0 : r.length();
@@ -151,7 +154,7 @@ public final class SuburbBand {
 
         // 1. Gatehouses beside the road at the exits where the games have a gate, on the lots planned with the city.
         for (Cities.Exit e : p.exits) {
-            Places.Pad gp = p.gatePads.get(e);
+            Pad gp = p.gatePads.get(e);
             if (gp == null) continue;
             StructureTemplate t = mgr.get(kit("gatehouse")).orElse(null);
             if (t == null) break;
@@ -327,7 +330,7 @@ public final class SuburbBand {
         int mx = (box[0] + box[2]) / 2, mz = (box[1] + box[3]) / 2;
         for (int[] q : new int[][]{{box[0], box[1]}, {box[2], box[1]}, {box[0], box[3]}, {box[2], box[3]}, {mx, mz}, {mx, box[1]}, {mx, box[3]}, {box[0], mz}, {box[2], mz}}) {
             if (!s.mask.sample(q[0], q[1]).isLand()) { rj[3]++; return false; }
-            Places.Column c = s.column(q[0], q[1]);
+            Column c = s.column(q[0], q[1]);
             if (c.hasWater() || c.tunnel() != null && c.tunnelD() < 12 || c.cavern() != null) { rj[4]++; return false; }
             if (c.town() != null && c.town() != p.town) { rj[5]++; return false; }
             if (c.road() != null && c.roadEdge() < 3) { rj[6]++; return false; }
@@ -436,7 +439,7 @@ public final class SuburbBand {
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
             int k = ring(p, x, z);
             if (k < 1 || k > LANE + 1) continue;
-            Places.Column c = s.column(x, z);
+            Column c = s.column(x, z);
             if (c.hasWater() || c.town() != null && c.town() != p.town) continue;
             int g = RoadDecorator.ground(level, m, x, z, base);
             if (g == RoadDecorator.NONE || Math.abs(g - base) > 6) continue;
@@ -481,7 +484,7 @@ public final class SuburbBand {
         for (int x = Math.max(x0, b[0] - FIELD_APRON); x <= Math.min(x1, b[2] + FIELD_APRON); x++)
             for (int z = Math.max(z0, b[1] - FIELD_APRON); z <= Math.min(z1, b[3] + FIELD_APRON); z++) {
                 int d = Math.max(0, Math.max(Math.max(b[0] - x, x - b[2]), Math.max(b[1] - z, z - b[3])));
-                Places.Column c = s.column(x, z);
+                Column c = s.column(x, z);
                 if (c.hasWater() || (c.road() != null && c.roadEdge() < 2)) continue;
                 if (d > 0 && (insideOther(p, f, x, z) || ring(p, x, z) <= LANE + 1)) continue;
                 int g = groundBelowPlants(level, m, x, z, L);
@@ -502,7 +505,7 @@ public final class SuburbBand {
         int along = f.rowsAlongX() ? b[3] - b[1] - 1 : b[2] - b[0] - 1; // interior rows
         int wr0 = Math.min(5, Math.max(1, (along + 1) / 2));
         for (int x = Math.max(x0, b[0]); x <= Math.min(x1, b[2]); x++) for (int z = Math.max(z0, b[1]); z <= Math.min(z1, b[3]); z++) {
-            Places.Column c = s.column(x, z);
+            Column c = s.column(x, z);
             if (c.hasWater() || (c.road() != null && c.roadEdge() < 2)) continue;
             boolean edgeW = x == b[0], edgeE = x == b[2], edgeN = z == b[1], edgeS = z == b[3];
             if (edgeW || edgeE || edgeN || edgeS) {

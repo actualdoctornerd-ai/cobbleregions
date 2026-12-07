@@ -1,0 +1,32 @@
+package dev.cobbleregions.world;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import dev.cobbleregions.CobbleRegions;
+import dev.cobbleregions.gen.HeightEstimator;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import static dev.cobbleregions.world.Places.*;
+
+/** What the shaping/painting code needs to know about one block column. */
+public record Column(double flatW, double flatH, double roadEdge, Road road, Town town,
+                     double tunnelD, double tunnelFloor, double tunnelS, Tunnel tunnel,
+                     Cavern cavern, double cavernFloor, double cavernTop, River river, double waterLevel,
+                     double roadS, double deck, int bridge, double deckEdge,
+                     String hallStyle, double hallFloor, double hallTop, double hallOpen, double hallClear, double capY,
+                     String hallOwner,
+                     Tunnel tunnel2, double tunnel2D, double tunnel2Floor) {   // a second cave route within its half width + 8 (a crossing), or null
+    public static final Column NONE = new Column(0, 0, Double.MAX_VALUE, null, null, Double.MAX_VALUE, 0, 0, null, null, 0, 0, null, Double.NaN, 0, Double.NaN, 0, Double.MAX_VALUE,
+            null, 0, 0, 0, 0, Double.NaN, null, null, Double.MAX_VALUE, Double.NaN);
+    /** A bridge deck block at Y {@link #deck()} here (style {@link #bridge()}: 1 wood, 2 stone). */
+    public boolean onBridge() { return !Double.isNaN(deck); }
+    /** Top water block Y of a river or lake here, or NaN. */
+    public boolean hasWater() { return !Double.isNaN(waterLevel); }
+    public boolean onRoad() { return roadEdge <= 0; }
+}
