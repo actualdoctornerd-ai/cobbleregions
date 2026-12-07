@@ -97,8 +97,8 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
 ### C-09 Cave routes' roof rock above the ground
 - **Status:** reopened (claude, 2026-12-07): the lids are gone, but both spots now lie open to the sky instead (test
   world on the playtest seed). Both are road crossings, and a passage's depth ignores roads over it (`Caves.groundAt`
-  counts natural ground, towns and lake beds only): (a) -1705,-520: Route 22–23 is cut down to Y 96 where Victory
-  Road's passage floor is Y 121, so the cut slices through the passage; (b) 204,-922: Underground Path 5–6's mouth
+  counts natural ground, towns and lake beds only): (a) -1705,-520: Route 22–23 is cut down to Y 96 where Mt.
+  Silver's entrance passage floor is Y 121, so the cut slices through the passage; (b) 204,-922: Underground Path 5–6's mouth
   sits mid-way along Route 5–6 and the passage leaves diagonally, its first ~20 shallow blocks under the road. Fix to
   do: a road over a passage counts as its ground (the passage dips under with cover); a mouth on a through road starts
   its passage off the road's corridor. Earlier: fixed in code, in-game check owed. Causes: (1) the rock shells round our caves (roof,
@@ -171,8 +171,8 @@ slightly conspicuous square under the ice (minor). The ring is fixed in code 202
 
 ### In-game checks owed from the 2026-12-07 fixes
 On a fresh world (seed 5631482889 shows the reported spots): H-04 Pallet's Center and Mart, R-08 Viridian's
-streets (-961,-106), R-09 (-1714,-275 and -1698,-333), M-04 (-1313,-153), C-08 (-1646,24 and -1640,-120), C-10 (-2052,-345), C-11 (-1651,-1422), P-14 (-7240,11230), L-02 (-8966,12680) and P-15
-Lavaridge.
+streets (-961,-106), R-09 (-1714,-275 and -1698,-333), M-04 (-1313,-153), C-08 (-1646,24 and -1640,-120), C-10
+(-2052,-345), C-11 (-1651,-1422), P-14 (-7240,11230), L-02 (-8966,12680) and P-15 Lavaridge.
 
 ---
 
