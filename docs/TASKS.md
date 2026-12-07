@@ -27,6 +27,122 @@ Sinnoh -9760,8160 (cell [row, col] is at x = originX + col*80, z = originZ + row
 
 ---
 
+## 2026-12-07 playtest
+
+World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name that session's screenshots
+(`2026-12-07_HH.MM.SS.png`, not in the repo). Liked: the short tunnels; Groudon's crater ("looking fantastic").
+
+### H-04 Village Centers and Marts sunk into the ground
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Cause: a swapped-in building's floor came from an
+  exterior door first, its street connector only second. Pallet's Center (`cobblemon:village_plains/village_plains_pokecenter`)
+  has its door floor one block above the floor under its `building_entrance` jigsaw, so it sat a block low; BCA's Mart
+  (`bca:default/one_off/structure_pokemart`) has its only doors at template Y 6, over the open walk-in, while its path
+  connector (`bca:pokemart`, on the box edge) is at Y 0, so it sank into a pit. Fix (`world/StructureReference`): the
+  block under the building's street connector (a `building_entrance` jigsaw, else one on the box edge facing out) is
+  its floor, which is where the pack's own village placement puts it; doors only for templates without one. **Check in
+  game:** Pallet's Center and Mart; any other swapped-in Center, Mart, Game Corner or Day Care on a fresh world.
+- **Size:** M
+- **Where:** `world/StructureReference`, `world/Anchoring`, village swaps in `mixin/ChunkGeneratorMixin`
+- **Problem:** Pallet: the Pokémon Center (village building, 08.44.04, -929,71,585) and the Mart (08.44.21,
+  -901,73,579) are set into the ground, the Mart in a pit with dirt walls. The Mart has a door on its second floor and an
+  open walk-in on the ground floor. Maintainer: see if COBBLEVERSE's own placement code can be used; doors are not a
+  safe reference, since many buildings have their door a block or so above the ground at their intended height.
+
+### R-08 Viridian's roads still broken up and jagged
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Cause: K-11 step 1 deleted `TownGround` and
+  `GravityProcessorMixin` (R-04's fix), assuming the town plate made it unnecessary; but village street blocks still go
+  on the WORLD_SURFACE_WG heightmap, which counts grass, flowers and leaves spilled from a neighbouring chunk. The
+  playtest world's ground under Viridian is a flat plate at Y 86. Fix: both restored, simplified: on the plate a street
+  block goes at the plate's level, elsewhere in the town on the ground under plants and leaves. **Check in game:**
+  Viridian (-961,-106 and -995,-75), Pewter, Azalea streets flat.
+- **Size:** M
+- **Where:** roads and town plates in `world/Places`, `gen/RoadDecorator`
+- **Problem:** 08.47.04 (-961,91,-106) and 08.47.11 (-995,93,-75): Viridian's roads are broken up and jagged; they
+  seem to follow the terrain generated there, as a dip or as bumps.
+
+### R-09 Shattered stone route on Victory Road
+- **Status:** todo
+- **Size:** S
+- **Where:** `world/Places`, `mixin/SurfacePaintMixin`
+- **Problem:** 08.55.11 (-1714,187,-275) and 08.55.18 (-1698,162,-333): parts of the stone route are "shattered".
+
+### M-04 Sheer grass mound west of Viridian
+- **Status:** todo. Found so far (claude, 2026-12-07): the "mound" is Mt. Silver's entrance passage climbing to its
+  east mouth at about -1490,-288, Y 221-241, on high natural ground; the wall at x -1313 is a ~150-block vertical
+  south face at about z -255 dropping to water at Y 62. Not a map-cell edge, a structure box, a river or a road. Cause
+  not found yet.
+- **Size:** M
+- **Where:** set pieces and pads (`gen/SetPieces`, `world/Places`)
+- **Problem:** 08.49.27 (-1313,117,-153): a very sheer wall with a cave cut into it beside a route; looks bad on the
+  map and in person. Mt. Silver's entrance is at the top of this mound (08.56.59, -1464,241,-251).
+
+### C-08 Two short cave routes through one mountain from one spot
+- **Status:** todo. Cause found (claude, 2026-12-07): these are two R-06 road tunnels, not cave routes: Route 26–27
+  (47 blocks at -1643,-12) and Route 28 (63 blocks at -1678,-11). Route 26–27 ends on a junction with Route 28, so both
+  roads run side by side through the same ridge and each bores its own tunnel. Fix still to design (one tunnel shared
+  by both, or the junction before the ridge).
+- **Size:** S
+- **Where:** cave routes in `world/Caves`, `tools/convert_atlas.py` (caves)
+- **Problem:** 08.52.52 (-1646,80,24): two tiny cave routes go through the same mountain from the same spot. One is a
+  dead end (a route passes above its end); the other joins the route the player is on with a jagged connection.
+
+### C-09 Cave routes' roof rock above the ground
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Causes: (1) the rock shells round our caves (roof,
+  floor deck, cavern floor) were forced solid whatever the ground above, so where a route ran shallow they stood out of
+  the ground; (2) a cave route's depth came from the ground over its centre line only, so along a valley's flank (Mt.
+  Silver's entrance passage) the side and roof lay in the open air. Fix: `Column.shellTop` caps every shell at the
+  lowest ground nearby (`coverGround`) and under a road or town level; the route's ground (`Caves.groundAt`) is the
+  lowest ground across and beside it. **Check in game:** -1706,-544 and 189,-907 on a fresh world.
+- **Size:** S
+- **Where:** `gen/ShapeFunctions.roofShell`
+- **Problem:** 08.58.08 (-1706,127,-544): a cave route crosses over another route with an odd built roof over it,
+  visible on the surface, its sides open to the air. 09.28.49 (189,101,-907): a cave route comes above ground and brings
+  a lid of earth with it that covers and blocks an overland route.
+
+### C-10 Mt. Silver's cave route ending
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Cause: past either end of a cave route's centre
+  line every column projects onto the end point, so the round end cap got the route's floor as a disc and a whole ring
+  of lanterns (`SurfacePaintMixin.finishTunnel`). Fix: inside a cavern the cap is left to the cavern's floor, and no
+  lantern stands on a cap. The three "spokes" are the passages coming in; they now end in the cavern's own floor.
+  **Check in game:** Mt. Silver's cavern where the entrance passage comes in (-2052,-345).
+- **Size:** S
+- **Where:** `mixin/SurfacePaintMixin` (lanterns), cavern joins in `world/Caves`
+- **Problem:** 09.00.27 (-2052,63,-345): the cave route ending at Mt. Silver proper ends in a mass of lanterns. The
+  paths into Mt. Silver look bad: a big dirt circle with three spokes, one joining the lantern blob. "This should not be
+  so."
+
+### C-11 Victory Road's League exit under a mountain
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Cause: Victory Road's north mouth is where the
+  map puts it, about 30 blocks past the League pad's edge and under the mountain beside it; P4 gives it the pad's
+  height, so it came out ~100 blocks under the ground and its level step cut a square shaft down to it with no way out.
+  Fix (`RouteNetwork.mouthsToLandPads`): a cave route's surface mouth within 96 blocks of a plateau pad (a landmark
+  circle of radius 48 or more), with no road anchored to that end, runs on underground to just inside the pad's edge
+  and opens there. The startup log names each mouth moved: on the playtest seed, Kanto's and Hoenn's Victory Road only. **Check in game:** Victory Road's exit by the League (-1651,-1422).
+- **Size:** S
+- **Where:** cave mouths in `world/Caves`, the League pad
+- **Problem:** 09.03.31 (-1651,167,-1422): the cave route exiting by the Pokémon League ends deep under a mountain and
+  cuts a huge square hole in it. Looks bad and blocks access to the League.
+
+### P-14 Mt. Coronet's north entrance at Spear Pillar
+- **Status:** todo
+- **Size:** S
+- **Where:** `gen/SetPieces` (Spear Pillar), the summit path's mouth
+- **Problem:** 09.33.49 (-7223,231,11241): the north entrance looks a bit weird, not natural enough. The rest of the
+  site looks great.
+
+### P-15 Lavaridge in ashen savanna
+- **Status:** done in the map (claude, 2026-12-07), in-game check owed: Lavaridge's town biome and the Yellowstone and
+  shrubland cells round it are ashen savanna (`region-plans.json`, Hoenn); `terralith:ashen_savanna` is now a flat town
+  biome (`tools/atlas/tables.py`), so the town's own tiles are ashen savanna too.
+- **Size:** S
+- **Where:** `regions/source/region-plans.json` (Hoenn biomes)
+- **Problem:** Lavaridge should be in, or surrounded by, ashen savanna.
+
+L-02 (lake rings) is reopened: 09.36.24 (-8942,83,12784), one Sinnoh lake still has its ring; the frozen one has a
+slightly conspicuous square under the ice (minor).
+
+---
+
 ## 1.0 Foundations
 
 These two causes are behind many sightings in later steps. Finish them first.
@@ -715,7 +831,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
   its island is reachable; no floating stone.
 
 ### L-02 No inner rings in lakes
-- **Status:** done, awaiting playtest (claude agent). The Sinnoh rings were the guardian structures' own shore band
+- **Status:** reopened 2026-12-07 (see the 2026-12-07 playtest: one lake still has its ring). Earlier: done, awaiting playtest (claude agent). The Sinnoh rings were the guardian structures' own shore band
   (L-01). Lake of Rage had no ring but an island pad with a bridge (its lookout landmark, now moved to the shore by
   `Places.landmarkShore`). Random surface structures no longer start in a map lake (`StructureMixin`: a taiga
   pyramid stood as a square island in Lake Verity, a witch hut sank in the Lake of Rage).

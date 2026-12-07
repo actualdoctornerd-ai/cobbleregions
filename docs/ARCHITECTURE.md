@@ -128,7 +128,7 @@ these two.
 | `mixin/ChunkGeneratorMixin` | `createStructures` TAIL (three injections; (a) and (c) run in `gen/TownAssembly`) | (a) roadside: extra rolls of random structures beside routes; (b) underground points of interest near routes (`gen/UndergroundPois`); (c) forced placements, meaning the map's towns, gyms, buildings and landmarks. For a town, it generates the village, then swaps the gym and `buildings` in for the village's largest houses, removes overlapped houses, caps the building count (`-Dcobbleregions.minTownBuildings`), and records streets, masks and the Center waystone. |
 | `world/Availability` | | Which structures, pools and templates the installed mods provide. Missing placements are skipped with one summary line. |
 | `world/Anchoring` | | Applies a landmark's `Placement`: drops pieces (`without`), centres the start, and sets its height (`ground`, `seabed`, `buried`, `pad`). |
-| `world/StructureReference` | | Finds where a building meets the ground: its entrance floor, not its box bottom (Centers and Game Corners have basements). |
+| `world/StructureReference` | | Finds where a building meets the ground: its entrance floor, not its box bottom (Centers and Game Corners have basements). The floor is the block under the building's street connector (jigsaw), as the pack's own villages place it; doors only when it has none. |
 | `world/PieceNames` | | Readable names for jigsaw pieces, including Lithostitched wrappers, for logs and audits. |
 
 ### 6. Features (end of the decoration stage)
@@ -153,6 +153,7 @@ These run in other hooks at the same stage:
 | Class | Hook | What it does |
 |---|---|---|
 | `mixin/GuardianLakeMixin` | `applyBiomeDecoration` TAIL | Opens lake guardians' shores; freezes the top of frozen guardian lakes. |
+| `mixin/GravityProcessorMixin` | `GravityProcessor.processBlock` heightmap read | Village street blocks in a town go at the town plate's level, or on the real ground under plants and leaves (`gen/TownGround`). |
 | `mixin/RoadClearanceMixin` | `ConfiguredFeature.place` HEAD | Stops trees, mushrooms, boulders and bamboo from starting in the no-tree zone (`CobbleRegionsState.noTreeZone`). |
 | `mixin/FeatureGuardMixin`, `mixin/FeatureWriteMixin` | `ConfiguredFeature.place` wrap, `WorldGenRegion.setBlock` HEAD | While any feature places, refuse its blocks in a road's headroom and holes in the rock shell over our caves (`gen/FeatureGuard`), whichever chunk it started in. |
 | `mixin/WildWaystoneMixin` | `ConfiguredFeature.place` HEAD | Stops Waystones' random wild waystones. |

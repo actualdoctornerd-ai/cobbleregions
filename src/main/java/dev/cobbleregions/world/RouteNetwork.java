@@ -298,6 +298,49 @@ public final class RouteNetwork {
      * over the town's levelled ground: Eterna's west half was raised 30-40 blocks and its village and gym were laid out on
      * that hill. Ends in a cavern stay; a route that would keep fewer than two cells is left as it is.
      */
+    /**
+     * C-11: a cave route's surface mouth near a landmark's pad (within Caves.MOUTH_PLACE_REACH of its edge) already takes
+     * the pad's height (P4), but it stayed where the map put it: Victory Road's north mouth, 30 blocks past the League's
+     * pad and under the mountain beside it, came out 100 blocks under the ground, and its level step cut a square shaft
+     * down to it with no way out to the League. The route now runs on underground to just inside the pad's edge and opens
+     * there, onto the pad's level ground. Only plateau pads (a circle of PLATEAU_PAD or more: the Leagues), which a route
+     * leads onto; a building's yard beside a mouth (the Pokémon Mansion by Seafoam, the Route 5 Day Care by the
+     * Underground Path) is not where the cave comes out. Not where a route is anchored to that mouth (it brings its own
+     * approach).
+     */
+    static final double PLATEAU_PAD = 48;
+    void mouthsToLandPads(List<Places.RouteSpec> specs) {
+        if (host.landPads.isEmpty()) return;
+        for (Tunnel t : host.tunnels) {
+            if (!t.cave) continue;
+            for (boolean atA : new boolean[]{true, false}) {
+                if (!t.surfaceEnd(atA)) continue;
+                double ex = atA ? t.ax : t.bx, ez = atA ? t.az : t.bz;
+                boolean anchored = false;
+                for (Places.RouteSpec sp : specs) for (int i = 0; i < sp.anchors.size(); i++)
+                    if (sp.anchors.get(i) == t && Math.hypot(sp.nodes.get(i)[0] - ex, sp.nodes.get(i)[1] - ez) < host.lm.cell / 2.0) anchored = true;
+                if (anchored) continue;
+                double best = Double.MAX_VALUE;
+                double[] hit = null;
+                for (LandPad lp : host.landPads) {
+                    double big = 0;
+                    for (double[] c : lp.circles) big = Math.max(big, c[2]);
+                    if (big < PLATEAU_PAD) continue;
+                    for (double[] c : lp.circles) {
+                        double d = Math.hypot(ex - c[0], ez - c[1]);
+                        if (d - c[2] < best) { best = d - c[2]; hit = c; }
+                    }
+                }
+                if (hit == null || best <= 0 || best > Caves.MOUTH_PLACE_REACH) continue;
+                double d = Math.hypot(ex - hit[0], ez - hit[1]), in = Math.max(0, hit[2] - 2);
+                double tx = hit[0] + (ex - hit[0]) / d * in, tz = hit[1] + (ez - hit[1]) / d * in;
+                t.extendEnd(atA, tx, tz);
+                CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} runs on {} blocks to the pad at {} {} (C-11)",
+                        t.name, atA ? "A" : "B", (int) Math.round(best + 2), (int) tx, (int) tz);
+            }
+        }
+    }
+
     List<int[]> mouthsOutOfTowns(List<int[]> path, String placesName, String name) {
         int a = 0, b = path.size() - 1;
         while (a < b && cavernAt(path.get(a)) == null && host.owner[path.get(a)[0] * host.lm.cols + path.get(a)[1]] instanceof Town) a++;

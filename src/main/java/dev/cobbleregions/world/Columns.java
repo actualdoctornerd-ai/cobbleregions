@@ -532,10 +532,20 @@ public final class Columns {
         }
         double capY = host.trailWork.summitCap(x, z);
         if (flatW <= 0 && tunnel == null && road == null && cavern == null && hallStyle == null && Double.isNaN(capY)) return Column.NONE;
+        // C-09: the shells round a cave (roof, floor deck) only keep rock that lies under the ground: under the lowest
+        // ground nearby (coverGround) and under a road or town level here. Forced solid above it, the roof stood out of a
+        // hillside as a lid of earth over a road beside it (Underground Path 5-6) and as a built roof with open sides
+        // where Mt. Silver's entrance passage ran along a valley's flank.
+        double shellTop = Double.NaN;
+        if (tunnel != null && tunnel.cave || cavern != null || hallStyle != null) {
+            shellTop = host.trailWork.coverGround(x, z) - 1;
+            if (flatW > 0.3) shellTop = Math.min(shellTop, flatH - 2);
+        }
         return new Column(flatW, flatH, roadEdge, road, townW > 0 ? town : null, tunnelD, tunnelFloor, tunnelS, tunnel,
                 cavern, cavernFloor, cavernTop, river, water, roadS, deck, bridge, Double.isNaN(deck) ? Double.MAX_VALUE : Math.min(deckEdge, roadEdge),
                 hallStyle, hallFloor, hallTop, hallOpen, hallClear, capY, hallOwner,
                 tunnel2 != null && tunnel != null && tunnel.cave && tunnel2D < tunnel2.halfWidth + 8 ? tunnel2 : null, tunnel2D,
-                tunnel2 != null && tunnel != null && tunnel.cave && tunnel2D < tunnel2.halfWidth + 8 ? host.caveWork.tunnelFloor(tunnel2, tunnel2S) : Double.NaN);
+                tunnel2 != null && tunnel != null && tunnel.cave && tunnel2D < tunnel2.halfWidth + 8 ? host.caveWork.tunnelFloor(tunnel2, tunnel2S) : Double.NaN,
+                shellTop);
     }
 }

@@ -32,6 +32,7 @@ public final class ShapeFunctions {
      *  (FeatureGuard), so no later pass has to plug holes into our caves. */
     public static final int ROOF_SHELL = 4;
     public static boolean roofShell(Column c, int y) {
+        if (!(y <= c.shellTop())) return false;   // never above the ground (C-09; false where shellTop is NaN)
         // over a natural chamber (and its trails and grottos): the rock right above its roof
         if (c.hallStyle() != null && y >= Math.ceil(c.hallTop()) && y < c.hallTop() + ROOF_SHELL) return true;
         // over a cavern's roof (always CAVERN_COVER under the ground, so the shell stays under it)
@@ -53,6 +54,7 @@ public final class ShapeFunctions {
      */
     public static final int FLOOR_SHELL = 2;
     public static boolean floorShell(Column c, int y) {
+        if (!(y <= c.shellTop())) return false;   // a deck in the open air is a bridge, not a cave floor (C-09)
         if (deck2(c, y)) return true;
         if (c.tunnel() == null || !c.tunnel().isCave() || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel())) return false;
         double f = Math.floor(c.tunnelFloor());
@@ -96,7 +98,7 @@ public final class ShapeFunctions {
      * vanilla-shaped floors and are left alone.
      */
     public static boolean cavernShell(Column c, int y) {
-        if (c.cavern() == null) return false;
+        if (c.cavern() == null || !(y <= c.shellTop())) return false;
         double f = Math.floor(c.cavernFloor());
         return y < f && y >= f - FLOOR_SHELL;
     }

@@ -277,13 +277,15 @@
   "t:blooming_valley": {
    "biome": "terralith:blooming_valley"
   },
+  "t:ashen_savanna": {
+   "biome": "terralith:ashen_savanna"
+  },
   "Ū": "terralith:ashen_savanna",
   "ũ": "terralith:rocky_jungle",
   "ň": "terralith:hot_shrubland",
   "Ħ": "minecraft:windswept_savanna",
   "š": "terralith:desert_canyon",
   "Ŷ": "terralith:volcanic_peaks",
-  "Y": "terralith:volcanic_crater",
   "ű": "terralith:lush_desert",
   "Ğ": "minecraft:sparse_jungle",
   "ā": "minecraft:bamboo_jungle",
@@ -597,9 +599,6 @@
   ],
   "terralith:valley_clearing": [
    "minecraft:meadow"
-  ],
-  "terralith:volcanic_crater": [
-   "minecraft:stony_peaks"
   ],
   "terralith:volcanic_peaks": [
    "minecraft:stony_peaks"

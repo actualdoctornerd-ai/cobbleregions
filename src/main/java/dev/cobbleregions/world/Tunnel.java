@@ -17,8 +17,8 @@ import static dev.cobbleregions.world.Places.*;
 public final class Tunnel {
     public final String name, style;
     final double halfWidth;
-    final double[] px, pz, ps; // polyline and arc length
-    final double ax, az, bx, bz; // entrances (first/last E cell centres)
+    double[] px, pz, ps; // polyline and arc length (final once the places are parsed; see extendEnd)
+    double ax, az, bx, bz; // entrances (first/last E cell centres, or where extendEnd moved them)
     volatile Double floorA, floorB;
     Cavern endA, endB; // a tunnel may end inside a cavern instead of at a surface entrance
     Double[] ground;   // natural ground at each polyline point (lazy), to keep the tunnel underground
@@ -37,6 +37,28 @@ public final class Tunnel {
         this.ax = ax; this.az = az; this.bx = bx; this.bz = bz;
     }
     public double length() { return ps[ps.length - 1]; }
+
+    /**
+     * Run the route straight on from one end to (tx, tz), a point every ~16 blocks, and make that its entrance. Only while
+     * the places are parsed, before anything has used the polyline (C-11: a mouth moved out to the landmark pad it opens
+     * onto).
+     */
+    void extendEnd(boolean atA, double tx, double tz) {
+        int n = px.length;
+        double ex = atA ? px[0] : px[n - 1], ez = atA ? pz[0] : pz[n - 1];
+        int k = Math.max(1, (int) Math.ceil(Math.hypot(tx - ex, tz - ez) / 16));
+        double[] nx = new double[n + k], nz = new double[n + k];
+        for (int i = 0; i < n; i++) { nx[atA ? i + k : i] = px[i]; nz[atA ? i + k : i] = pz[i]; }
+        for (int j = 1; j <= k; j++) {
+            double f = (double) j / k, x = ex + (tx - ex) * f, z = ez + (tz - ez) * f;
+            int i = atA ? k - j : n - 1 + j;
+            nx[i] = x; nz[i] = z;
+        }
+        double[] ns = new double[n + k];
+        for (int i = 1; i < n + k; i++) ns[i] = ns[i - 1] + Math.hypot(nx[i] - nx[i - 1], nz[i] - nz[i - 1]);
+        px = nx; pz = nz; ps = ns;
+        if (atA) { ax = tx; az = tz; } else { bx = tx; bz = tz; }
+    }
     public boolean isCave() { return cave; }
     /** Whether arc length s is within `d` blocks of a surface mouth (an end that isn't inside a cavern). */
     public boolean nearSurfaceEnd(double s, double d) { return endA == null && s < d || endB == null && length() - s < d; }

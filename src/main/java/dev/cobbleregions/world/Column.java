@@ -21,9 +21,10 @@ public record Column(double flatW, double flatH, double roadEdge, Road road, Tow
                      double roadS, double deck, int bridge, double deckEdge,
                      String hallStyle, double hallFloor, double hallTop, double hallOpen, double hallClear, double capY,
                      String hallOwner,
-                     Tunnel tunnel2, double tunnel2D, double tunnel2Floor) {   // a second cave route within its half width + 8 (a crossing), or null
+                     Tunnel tunnel2, double tunnel2D, double tunnel2Floor,   // a second cave route within its half width + 8 (a crossing), or null
+                     double shellTop) {   // C-09: highest Y the rock shells round our caves may force solid (NaN where no cave is near)
     public static final Column NONE = new Column(0, 0, Double.MAX_VALUE, null, null, Double.MAX_VALUE, 0, 0, null, null, 0, 0, null, Double.NaN, 0, Double.NaN, 0, Double.MAX_VALUE,
-            null, 0, 0, 0, 0, Double.NaN, null, null, Double.MAX_VALUE, Double.NaN);
+            null, 0, 0, 0, 0, Double.NaN, null, null, Double.MAX_VALUE, Double.NaN, Double.NaN);
     /** A bridge deck block at Y {@link #deck()} here (style {@link #bridge()}: 1 wood, 2 stone). */
     public boolean onBridge() { return !Double.isNaN(deck); }
     /** Top water block Y of a river or lake here, or NaN. */

@@ -52,7 +52,7 @@ FLAT_TOWN_BIOMES = {'minecraft:plains', 'minecraft:meadow', 'minecraft:sunflower
                     'minecraft:snowy_plains', 'minecraft:taiga', 'terralith:valley_clearing', 'terralith:lush_valley',
                     'terralith:blooming_valley', 'terralith:shrubland', 'terralith:steppe', 'terralith:sakura_valley',
                     'terralith:lavender_valley', 'terralith:moonlight_valley', 'terralith:wintry_lowlands', 'terralith:hot_shrubland',
-                    'terralith:sandstone_valley', 'terralith:yosemite_lowlands', 'minecraft:cherry_grove'}
+                    'terralith:sandstone_valley', 'terralith:yosemite_lowlands', 'minecraft:cherry_grove', 'terralith:ashen_savanna'}
 
 GYMS = {  # town -> COBBLEVERSE gym structure (Johto/Hoenn/Sinnoh need their optional datapacks enabled)
     'Pewter': 'cobbleverse:brock', 'Cerulean': 'cobbleverse:misty', 'Vermilion': 'cobbleverse:ltsurge', 'Celadon': 'cobbleverse:erika',

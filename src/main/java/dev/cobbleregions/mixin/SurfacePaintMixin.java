@@ -280,6 +280,12 @@ public abstract class SurfacePaintMixin {
     }
 
     private static void finishTunnel(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h) {
+        // C-10: past either end of the centre line every column projects onto the end point (tunnelS 0 or the length), so
+        // the round cap there got the route's floor as a disc and a whole ring of lanterns: Mt. Silver's entrance passage
+        // ended in its cavern in a big dirt circle full of lanterns. Inside a cavern the cap is the cavern's own floor.
+        double len = c.tunnel().length();
+        boolean cap = c.tunnelS() <= 0.5 || c.tunnelS() >= len - 0.5;
+        if (cap && c.cavern() != null) return;
         double hw = CobbleRegionsState.tunnelHalfWidth(c.tunnel());
         double r = c.tunnelD() / hw;
         int floor = (int) Math.floor(c.tunnelFloor());
@@ -304,7 +310,7 @@ public abstract class SurfacePaintMixin {
         // A lantern every ~20 blocks, on alternating walls.
         int seg = (int) Math.floor(c.tunnelS() / 20);
         double along = c.tunnelS() - seg * 20;
-        if (along < 1 && Math.abs(c.tunnelD() - (hw - 1.5)) < 0.6 && (seg & 1) == (h & 1)) {
+        if (!cap && along < 1 && Math.abs(c.tunnelD() - (hw - 1.5)) < 0.6 && (seg & 1) == (h & 1)) {
             m.set(x, floor, z);
             chunk.setBlockState(m, Blocks.LANTERN.defaultBlockState(), false);
         }

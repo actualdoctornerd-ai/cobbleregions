@@ -26,8 +26,11 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * The level a surface building meets the ground. A structure's bounding-box bottom is not necessarily its floor:
  * Pokemon Centers, Game Corners and other pack buildings can have basements. The entrance is found from the installed
- * template itself, preferring an exterior lower door associated with its street-facing jigsaw connector. Results are
- * deterministic and cached per template id.
+ * template itself, the way the pack's own villages place it: a village building's {@code building_entrance} jigsaw is
+ * set on the street's ground (vanilla's jigsaw placement), so the block under it is the floor that meets the ground.
+ * Doors come only after that (H-04: a Mart whose only exterior door is on its second floor, over an open walk-in, sank
+ * a storey; many builds have their door a block or so above the ground). Results are deterministic and cached per
+ * template id.
  */
 public final class StructureReference {
     private StructureReference() {}
@@ -150,7 +153,7 @@ public final class StructureReference {
         StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(Rotation.NONE);
         BoundingBox box = template.getBoundingBox(settings, BlockPos.ZERO);
 
-        List<int[]> jigsaws = new ArrayList<>(); // {y, edge distance, outward 0/1}
+        List<int[]> jigsaws = new ArrayList<>(); // {y, edge distance, outward 0/1, building entrance 0/1, facing}
         for (var info : template.filterBlocks(BlockPos.ZERO, settings, Blocks.JIGSAW)) {
             if (!info.state().hasProperty(JigsawBlock.ORIENTATION)) continue;
             Direction front = info.state().getValue(JigsawBlock.ORIENTATION).front();
@@ -164,10 +167,15 @@ public final class StructureReference {
                 case EAST -> p.getX() >= box.maxX() - 1;
                 default -> false;
             };
-            jigsaws.add(new int[]{p.getY(), edge, outward ? 1 : 0});
+            boolean entrance = info.nbt() != null && info.nbt().getString("name").endsWith("building_entrance");
+            jigsaws.add(new int[]{p.getY(), edge, outward ? 1 : 0, entrance ? 1 : 0, front.ordinal()});
         }
-        jigsaws.sort(Comparator.<int[]>comparingInt(a -> -a[2]).thenComparingInt(a -> a[1]).thenComparingInt(a -> a[0]));
+        jigsaws.sort(Comparator.<int[]>comparingInt(a -> -a[3]).thenComparingInt(a -> -a[2]).thenComparingInt(a -> a[1]).thenComparingInt(a -> a[0]));
         Integer connectorY = jigsaws.isEmpty() ? null : jigsaws.get(0)[0];
+        // The building's own connector to its street or path (a building_entrance jigsaw, else one on the box's edge facing
+        // out: BCA's Mart joins its path with "bca:pokemart"): the pack's placement puts it on that ground, at feet level.
+        if (!jigsaws.isEmpty() && (jigsaws.get(0)[3] == 1 || jigsaws.get(0)[2] == 1))
+            return new Signal(connectorY - 1, "street-facing jigsaw", 3, Direction.values()[jigsaws.get(0)[4]]);
 
         List<int[]> doorFloors = new ArrayList<>(); // {floor y, edge distance, gap from connector, x, z}
         for (Block door : doorBlocks()) for (var info : template.filterBlocks(BlockPos.ZERO, settings, door)) {
@@ -183,7 +191,7 @@ public final class StructureReference {
             return new Signal(d[0], "exterior entrance door", 2, nearestSide(box, d[3], d[4]));
         }
         // Doors and horizontal jigsaws occupy the first free block where a player's feet stand; the floor is below them.
-        if (connectorY != null) return new Signal(connectorY - 1, "street-facing jigsaw", 1);
+        if (connectorY != null) return new Signal(connectorY - 1, "inner jigsaw", 1);
         return NONE;
     }
 

@@ -401,7 +401,10 @@ public final class Caves {
     double groundAt(Tunnel t, int i) {
         Double g = t.ground[i];
         if (g == null) {
-            g = (double) host.estimate(t.px[i], t.pz[i]);
+            // C-09: the lowest ground across the route's width and beside it, not the ground over its centre line: along a
+            // valley's flank (Mt. Silver's entrance passage) the centre line had cover while the ground 10-20 blocks to one
+            // side lay below the floor, so the passage's side and roof stood in the open air.
+            g = host.coverGround(t.px[i], t.pz[i]);
             // C-02: the ground a town or city levels counts, not the hill it cut away: Diglett's Cave ran under Celadon's
             // city build with its arch above the city's level (natural ground ~80, city 66), and the build's foundations
             // filled ~90 blocks of the passage. A town's level reaches a tile out (its blend ring, a city build's box).

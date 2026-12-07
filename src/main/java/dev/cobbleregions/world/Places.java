@@ -248,6 +248,7 @@ public final class Places {
 
         List<RouteSpec> specs = parseWork.parseRoutes(places, placesName);
         parseWork.parseLandmarks(places, placesName);
+        routeWork.mouthsToLandPads(specs);
         routeWork.snapToLandPads(specs);
         routeWork.joinRoutes(specs);
         routeWork.buildForks(places);

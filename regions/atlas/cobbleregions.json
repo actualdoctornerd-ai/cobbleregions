@@ -280,12 +280,15 @@
   "t:blooming_valley": {
    "biome": "terralith:blooming_valley"
   },
+  "t:ashen_savanna": {
+   "biome": "terralith:ashen_savanna"
+  },
+  "ň": "terralith:hot_shrubland",
   "Ū": "terralith:ashen_savanna",
   "š": "terralith:desert_canyon",
   "Ħ": "minecraft:windswept_savanna",
   "Ś": "terralith:volcanic_crater",
   "ũ": "terralith:rocky_jungle",
-  "ň": "terralith:hot_shrubland",
   "œ": "terralith:rocky_jungle",
   "Ŷ": "terralith:volcanic_peaks",
   "ű": "terralith:lush_desert",
@@ -294,11 +297,11 @@
   "Ō": "terralith:savanna_slopes",
   "ā": "minecraft:bamboo_jungle",
   "Ğ": "minecraft:sparse_jungle",
-  "Ē": "minecraft:mangrove_swamp",
   "Ě": "minecraft:savanna_plateau",
   "į": "terralith:savanna_slopes",
   "C": "terralith:caldera",
   "ŧ": "terralith:cloud_forest",
+  "Ē": "minecraft:mangrove_swamp",
   "ń": "terralith:mirage_isles",
   "t:swamp": {
    "biome": "minecraft:swamp"

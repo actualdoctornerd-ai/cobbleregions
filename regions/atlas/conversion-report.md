@@ -512,12 +512,12 @@ Patches 225 → 96, median 4 → 15.0 tiles, largest 305 → 223, under the mini
 | `minecraft:sunflower_plains` | 52 | 15 | 40 | 1 |  |
 | `terralith:blooming_valley` | 50 | 4 | 26 | 1 |  |
 | `minecraft:flower_forest` | 49 | 12 | 33 | 1 |  |
-| `minecraft:old_growth_birch_forest` | 40 | 4 | 50 | 1 |  |
 | `minecraft:snowy_slopes` | 40 | 5 | 46 | 5 |  |
+| `minecraft:old_growth_birch_forest` | 40 | 4 | 50 | 1 |  |
 | `terralith:steppe` | 36 | 5 | 47 | 1 |  |
 | `minecraft:cherry_grove` | 34 | 3 | 28 | 2 |  |
-| `minecraft:windswept_hills` | 29 | 1 | 38 | 1 |  |
 | `minecraft:jagged_peaks` | 29 | 1 | 29 | 1 |  |
+| `minecraft:windswept_hills` | 29 | 1 | 38 | 1 |  |
 | `minecraft:grove` | 28 | 7 | 48 | 5 |  |
 | `minecraft:dark_forest` | 28 | 5 | 16 | 1 |  |
 | `terralith:alpine_grove` | 27 | 2 | 21 | 2 |  |
@@ -532,18 +532,18 @@ Patches 225 → 96, median 4 → 15.0 tiles, largest 305 → 223, under the mini
 | `minecraft:savanna` | 13 | 2 | 16 | 3 |  |
 | `terralith:alpine_highlands` | 12 | 2 | 16 | 1 |  |
 | `terralith:bryce_canyon` | 11 | 1 | 16 | 1 |  |
-| `minecraft:windswept_forest` | 10 | 5 | 16 | 4 |  |
 | `terralith:blooming_plateau` | 10 | 1 | 16 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 10 | 2 | 16 | 1 |  |
+| `minecraft:windswept_forest` | 10 | 5 | 16 | 4 |  |
 | `terralith:white_cliffs` | 9 | 1 | 16 | 1 |  |
+| `terralith:yosemite_cliffs` | 8 | 1 | 16 | 1 |  |
 | `terralith:brushland` | 8 | 1 | 27 | 1 |  |
 | `terralith:sakura_valley` | 8 | 1 | 23 | 1 |  |
-| `terralith:yosemite_cliffs` | 8 | 1 | 16 | 1 |  |
-| `minecraft:taiga` | 7 | 2 | 7 | 1 |  |
 | `minecraft:swamp` | 7 | 4 | 7 | 1 |  |
-| `terralith:volcanic_peaks` | 6 | 4 | 6 | 4 |  |
-| `terralith:orchid_swamp` | 6 | 3 | 7 | 1 |  |
+| `minecraft:taiga` | 7 | 2 | 7 | 1 |  |
 | `terralith:lavender_valley` | 6 | 1 | 6 | 1 |  |
+| `terralith:orchid_swamp` | 6 | 3 | 7 | 1 |  |
+| `terralith:volcanic_peaks` | 6 | 4 | 6 | 4 |  |
 | `minecraft:snowy_taiga` | 5 | 2 | 5 | 1 |  |
 | `minecraft:desert` | 3 | 1 | 5 | 1 |  |
 | `minecraft:windswept_gravelly_hills` | 2 | 1 | 2 | 1 |  |
@@ -551,43 +551,43 @@ Patches 225 → 96, median 4 → 15.0 tiles, largest 305 → 223, under the mini
 
 ### Hoenn
 
-Patches 98 → 73, median 3.0 → 4 tiles, largest 49 → 30, under the minimum patch 92 → 63.
+Patches 98 → 71, median 3.0 → 4 tiles, largest 49 → 30, under the minimum patch 92 → 60.
 
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
-| `minecraft:forest` | 87 | 10 | 46 | 6 |  |
+| `minecraft:forest` | 87 | 10 | 49 | 5 |  |
 | `terralith:cloud_forest` | 39 | 4 | 30 | 2 |  |
 | `minecraft:jungle` | 38 | 12 | 24 | 2 |  |
 | `terralith:mirage_isles` | 33 | 2 | 34 | 2 |  |
+| `terralith:ashen_savanna` | 29 | 2 | 29 | 2 |  |
 | `minecraft:dark_forest` | 27 | 1 | 31 | 2 |  |
-| `terralith:forested_highlands` | 27 | 6 | 16 | 4 |  |
-| `terralith:ashen_savanna` | 25 | 1 | 25 | 1 |  |
+| `terralith:forested_highlands` | 27 | 6 | 17 | 5 |  |
 | `terralith:rocky_jungle` | 19 | 4 | 17 | 3 |  |
-| `terralith:amethyst_rainforest` | 17 | 2 | 18 | 1 |  |
 | `terralith:volcanic_crater` | 17 | 1 | 17 | 1 |  |
+| `terralith:amethyst_rainforest` | 17 | 2 | 18 | 1 |  |
 | `minecraft:desert` | 16 | 2 | 22 | 1 |  |
 | `terralith:volcanic_peaks` | 15 | 3 | 15 | 3 |  |
-| `minecraft:stony_peaks` | 14 | 1 | 16 | 2 |  |
+| `minecraft:stony_peaks` | 14 | 1 | 14 | 1 |  |
 | `terralith:hot_shrubland` | 13 | 2 | 16 | 3 |  |
 | `minecraft:windswept_savanna` | 12 | 4 | 16 | 4 |  |
 | `minecraft:meadow` | 10 | 1 | 8 | 1 |  |
 | `terralith:lush_valley` | 9 | 5 | 9 | 5 |  |
+| `minecraft:mangrove_swamp` | 9 | 1 | 8 | 1 |  |
 | `terralith:lush_desert` | 9 | 2 | 16 | 1 |  |
-| `minecraft:mangrove_swamp` | 9 | 1 | 10 | 1 |  |
 | `terralith:desert_canyon` | 8 | 3 | 16 | 2 |  |
 | `minecraft:birch_forest` | 8 | 4 | 17 | 3 |  |
 | `minecraft:bamboo_jungle` | 8 | 3 | 16 | 2 |  |
-| `minecraft:savanna_plateau` | 8 | 2 | 16 | 2 |  |
 | `terralith:savanna_slopes` | 8 | 3 | 17 | 3 |  |
+| `minecraft:savanna_plateau` | 8 | 2 | 16 | 2 |  |
 | `minecraft:savanna` | 8 | 2 | 16 | 3 |  |
 | `terralith:caldera` | 6 | 2 | 6 | 2 |  |
 | `minecraft:flower_forest` | 6 | 3 | 6 | 1 |  |
-| `terralith:shrubland` | 5 | 2 | 5 | 3 |  |
 | `terralith:rocky_mountains` | 4 | 2 | 4 | 2 |  |
 | `minecraft:windswept_hills` | 4 | 1 | 4 | 1 |  |
 | `minecraft:sparse_jungle` | 4 | 4 | 4 | 1 |  |
-| `terralith:blooming_valley` | 2 | 1 | 2 | 1 |  |
 | `minecraft:sunflower_plains` | 2 | 1 | 2 | 1 |  |
+| `terralith:blooming_valley` | 2 | 1 | 2 | 1 |  |
+| `terralith:shrubland` | 1 | 1 | 1 | 1 |  |
 | `terralith:orchid_swamp` | 1 | 1 | 1 | 1 |  |
 
 ### Sinnoh
@@ -605,46 +605,46 @@ Patches 190 → 90, median 4.0 → 16.0 tiles, largest 126 → 151, under the mi
 | `minecraft:birch_forest` | 69 | 7 | 58 | 1 |  |
 | `minecraft:old_growth_pine_taiga` | 66 | 6 | 58 | 2 |  |
 | `minecraft:old_growth_birch_forest` | 65 | 6 | 43 | 2 |  |
-| `minecraft:snowy_plains` | 51 | 8 | 26 | 3 |  |
 | `minecraft:snowy_taiga` | 51 | 8 | 28 | 1 |  |
+| `minecraft:snowy_plains` | 51 | 8 | 26 | 3 |  |
 | `terralith:forested_highlands` | 50 | 18 | 26 | 5 |  |
 | `minecraft:meadow` | 49 | 4 | 49 | 2 |  |
 | `minecraft:old_growth_spruce_taiga` | 39 | 2 | 30 | 1 |  |
 | `terralith:shrubland` | 32 | 1 | 35 | 1 |  |
 | `terralith:cold_shrubland` | 31 | 4 | 31 | 3 |  |
-| `terralith:birch_taiga` | 30 | 8 | 25 | 2 |  |
 | `minecraft:plains` | 30 | 2 | 35 | 1 |  |
+| `terralith:birch_taiga` | 30 | 8 | 25 | 2 |  |
 | `minecraft:stony_peaks` | 28 | 3 | 16 | 2 |  |
 | `minecraft:snowy_slopes` | 27 | 5 | 16 | 1 |  |
 | `minecraft:frozen_peaks` | 26 | 6 | 27 | 1 |  |
 | `terralith:glacial_chasm` | 22 | 1 | 37 | 1 |  |
-| `terralith:snowy_cherry_grove` | 19 | 1 | 20 | 1 |  |
 | `terralith:snowy_badlands` | 19 | 1 | 28 | 1 |  |
-| `minecraft:windswept_gravelly_hills` | 18 | 2 | 16 | 2 |  |
+| `terralith:snowy_cherry_grove` | 19 | 1 | 20 | 1 |  |
 | `minecraft:dark_forest` | 18 | 1 | 31 | 2 |  |
+| `minecraft:windswept_gravelly_hills` | 18 | 2 | 16 | 2 |  |
 | `terralith:wintry_lowlands` | 18 | 2 | 24 | 1 |  |
 | `terralith:snowy_shield` | 16 | 1 | 16 | 2 |  |
 | `minecraft:beach` | 16 | 1 | 18 | 1 |  |
-| `terralith:wintry_forest` | 16 | 7 | 17 | 2 |  |
 | `minecraft:pale_garden` | 16 | 1 | 21 | 1 |  |
+| `terralith:wintry_forest` | 16 | 7 | 17 | 2 |  |
 | `minecraft:jagged_peaks` | 15 | 2 | 16 | 1 |  |
-| `terralith:volcanic_peaks` | 15 | 1 | 15 | 1 |  |
 | `terralith:orchid_swamp` | 15 | 3 | 16 | 1 |  |
-| `terralith:siberian_taiga` | 14 | 1 | 17 | 1 |  |
+| `terralith:volcanic_peaks` | 15 | 1 | 15 | 1 |  |
 | `minecraft:flower_forest` | 14 | 4 | 17 | 2 |  |
+| `terralith:siberian_taiga` | 14 | 1 | 17 | 1 |  |
 | `terralith:shield` | 14 | 3 | 16 | 2 |  |
-| `terralith:siberian_grove` | 11 | 3 | 20 | 1 |  |
 | `terralith:temperate_highlands` | 11 | 2 | 17 | 2 |  |
-| `terralith:moonlight_valley` | 9 | 1 | 16 | 2 |  |
+| `terralith:siberian_grove` | 11 | 3 | 20 | 1 |  |
 | `terralith:ice_marsh` | 9 | 1 | 16 | 1 |  |
-| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
+| `terralith:moonlight_valley` | 9 | 1 | 16 | 2 |  |
 | `terralith:red_oasis` | 7 | 1 | 7 | 1 |  |
+| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
 | `minecraft:sparse_jungle` | 7 | 4 | 7 | 2 |  |
-| `terralith:moonlight_grove` | 4 | 1 | 4 | 1 |  |
 | `terralith:lush_valley` | 4 | 3 | 3 | 2 |  |
+| `terralith:moonlight_grove` | 4 | 1 | 4 | 1 |  |
 | `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
-| `minecraft:sunflower_plains` | 2 | 1 | 2 | 1 |  |
 | `terralith:alpine_highlands` | 2 | 1 | 2 | 1 |  |
+| `minecraft:sunflower_plains` | 2 | 1 | 2 | 1 |  |
 
 ### Unova
 
@@ -674,9 +674,9 @@ Patches 181 → 91, median 7 → 22 tiles, largest 146 → 224, under the minimu
 | `minecraft:swamp` | 25 | 3 | 23 | 1 |  |
 | `minecraft:badlands` | 24 | 1 | 33 | 1 |  |
 | `terralith:lavender_forest` | 23 | 3 | 18 | 1 |  |
+| `terralith:ancient_sands` | 18 | 2 | 16 | 2 |  |
 | `minecraft:windswept_hills` | 18 | 4 | 38 | 4 |  |
 | `terralith:volcanic_peaks` | 18 | 1 | 18 | 1 |  |
-| `terralith:ancient_sands` | 18 | 2 | 16 | 2 |  |
 | `terralith:amethyst_canyon` | 17 | 1 | 21 | 1 |  |
 | `terralith:ice_marsh` | 15 | 1 | 17 | 1 |  |
 | `terralith:brushland` | 14 | 3 | 16 | 1 |  |
@@ -696,7 +696,6 @@ Patches 181 → 91, median 7 → 22 tiles, largest 146 → 224, under the minimu
 - `terralith:fractured_savanna` → `terralith:savanna_slopes` (1 tiles)
 - `terralith:haze_mountain` → `terralith:alpine_highlands` (1 tiles)
 - `terralith:jungle_mountains` → `terralith:rocky_jungle` (1 tiles)
-- `terralith:yellowstone` → `terralith:volcanic_crater` (1 tiles)
 
 ## Not converted
 
@@ -912,7 +911,7 @@ Patches 181 → 91, median 7 → 22 tiles, largest 146 → 224, under the minimu
 - Hoenn: biome fix 'Route 118 savanna slopes': 5 tiles changed of 5 in its area (BIOME_FIXES): forest → savanna_slopes 3, mangrove_swamp → savanna_slopes 1, cloud_forest → savanna_slopes 1.
 - Hoenn: biome fix 'Route 119 amethyst rainforest': 13 tiles changed of 13 in its area (BIOME_FIXES): shrubland → amethyst_rainforest 4, jungle → amethyst_rainforest 4, savanna_slopes → amethyst_rainforest 3, rocky_jungle → amethyst_rainforest 1, sparse_jungle → amethyst_rainforest 1.
 - Hoenn: biome fix 'Mirage Island': 0 tiles changed of 26 in its area (BIOME_FIXES).
-- Hoenn: biome smoothing (SMOOTHING): elevation band 5 tiles, near-duplicates consolidated 62 tiles, majority filter 67 tiles, small patches merged 67 tiles, slivers 5 tiles, regrown to keep every biome 99 tiles. Before: 98 patches, median 3.0 tiles, largest 49, 92 under the 16-tile minimum patch; after: 73 patches, median 4 tiles, largest 30, 63 under the 16-tile minimum patch.
+- Hoenn: biome smoothing (SMOOTHING): elevation band 2 tiles, near-duplicates consolidated 62 tiles, majority filter 63 tiles, small patches merged 64 tiles, slivers 5 tiles, regrown to keep every biome 92 tiles. Before: 98 patches, median 3.0 tiles, largest 49, 92 under the 16-tile minimum patch; after: 71 patches, median 4 tiles, largest 30, 60 under the 16-tile minimum patch.
 - Hoenn: altitude rule (HIGH_BIOMES): 4 tiles of cold/high-mountain biome below its band changed: rocky_mountains → hot_shrubland 4.
 - Hoenn: 23 river points lowered to their ground (at most 6 blocks).
 - Hoenn: 2 river points out at sea past a mouth dropped.
