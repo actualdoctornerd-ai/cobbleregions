@@ -95,18 +95,19 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
   dead end (a route passes above its end); the other joins the route the player is on with a jagged connection.
 
 ### C-09 Cave routes' roof rock above the ground
-- **Status:** reopened (claude, 2026-12-07): the lids are gone, but both spots now lie open to the sky instead (test
-  world on the playtest seed). Both are road crossings, and a passage's depth ignores roads over it (`Caves.groundAt`
-  counts natural ground, towns and lake beds only): (a) -1705,-520: Route 22–23 is cut down to Y 96 where Mt.
-  Silver's entrance passage floor is Y 121, so the cut slices through the passage; (b) 204,-922: Underground Path 5–6's mouth
-  sits mid-way along Route 5–6 and the passage leaves diagonally, its first ~20 shallow blocks under the road. Fix to
-  do: a road over a passage counts as its ground (the passage dips under with cover); a mouth on a through road starts
-  its passage off the road's corridor. Earlier: fixed in code, in-game check owed. Causes: (1) the rock shells round our caves (roof,
+- **Status:** fixed in code again (claude, 2026-12-07), in-game check owed. After the first fix both spots lay open to
+  the sky (test world on the playtest seed): both are road crossings, and a passage's depth ignored the roads over it.
+  Fix: a road over a passage or cavern counts as its ground (`Caves.roadsOver`), so it dips under with cover
+  (Underground Path 5–6's floor under Route 5–6: Y 68 → 46). Mt. Silver's entrance passage still couldn't dip: 360
+  blocks short of a mouth 120 blocks up the mountain, the 0.3 climb held it at Y 119 over the road's Y 101. Now the
+  climb into an end steepens (up to 0.5) where the floor would otherwise lose its cover (`Caves.floorProfile`); floor
+  there Y 48. Test world: 0 columns open to the sky in both boxes (were 643 and 496). Earlier: Causes: (1) the rock shells round our caves (roof,
   floor deck, cavern floor) were forced solid whatever the ground above, so where a route ran shallow they stood out of
   the ground; (2) a cave route's depth came from the ground over its centre line only, so along a valley's flank (Mt.
   Silver's entrance passage) the side and roof lay in the open air. Fix: `Column.shellTop` caps every shell at the
   lowest ground nearby (`coverGround`) and under a road or town level; the route's ground (`Caves.groundAt`) is the
-  lowest ground across and beside it. **Check in game:** -1706,-544 and 189,-907 on a fresh world.
+  lowest ground across and beside it. **Check in game:** -1707,-504 (Mt. Silver's passage under Route 22–23, and its steeper climb east to the
+  mouth) and 204,-922 (Underground Path 5–6 under Route 5–6) on a fresh world.
 - **Size:** S
 - **Where:** `gen/ShapeFunctions.roofShell`
 - **Problem:** 08.58.08 (-1706,127,-544): a cave route crosses over another route with an odd built roof over it,

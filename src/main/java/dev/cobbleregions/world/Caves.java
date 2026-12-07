@@ -69,7 +69,10 @@ public final class Caves {
         if (f == null) {
             HeightEstimator e = host.estimator;
             int bottom = e == null ? -54 : e.minY() + 10;
-            f = Math.max(bottom, Math.min(host.estimate(cv.cx, cv.cz), host.waterWork.lakeBed(cv.cx, cv.cz)) - cv.depth);   // under a lake: below its bed (C-02)
+            // under a lake: below its bed (C-02); under a road: below its grade (C-09, the Underground Path under Route 5–6)
+            double g = Math.min(host.estimate(cv.cx, cv.cz), host.waterWork.lakeBed(cv.cx, cv.cz));
+            if (e != null) g = Math.min(g, roadsOver(0, cv.cx, cv.cz));
+            f = Math.max(bottom, g - cv.depth);
             if (e != null) cv.floor = f;   // before the terrain is known the estimate is a placeholder: don't keep it
         }
         return f;
@@ -157,26 +160,52 @@ public final class Caves {
         for (int i = 0; i <= n; i++) f[i] = rawTunnelFloor(t, i * h);
         for (int i = 1; i <= n; i++) f[i] = Math.min(f[i], f[i - 1] + g);       // lower envelope: no stretch climbs faster than
         for (int i = n - 1; i >= 0; i--) f[i] = Math.min(f[i], f[i + 1] + g);   // RAMP_GRADE either way
-        double a = t.floorA, b = t.floorB;
+        double a = endFloor(t, true), b = endFloor(t, false);
+        // C-09: the climb into an end is as steep as it must be (up to CLIMB_GRADE) to keep the covered floor on the way.
+        // At RAMP_GRADE Mt. Silver's entrance passage, 360 blocks short of a mouth 120 blocks up the mountain, was held
+        // at Y 119 where it crosses Route 22–23's valley at Y 101: its arch stood in the open over the road.
+        double ga = RAMP_GRADE, gb = RAMP_GRADE;
+        for (int i = 1; i < n; i++) {
+            double s = i * h;
+            ga = Math.max(ga, (a - f[i] - COVER_SLACK) / s);
+            gb = Math.max(gb, (b - f[i] - COVER_SLACK) / (L - s));
+        }
+        ga = Math.min(ga, CLIMB_GRADE); gb = Math.min(gb, CLIMB_GRADE);
         for (int i = 0; i <= n; i++) {
             double s = i * h;
-            f[i] = Math.max(f[i], Math.max(a - RAMP_GRADE * s, b - RAMP_GRADE * (L - s)));
+            f[i] = Math.max(f[i], Math.max(a - ga * s, b - gb * (L - s)));
             f[i] = Math.min(f[i], Math.min(a + RAMP_GRADE * s, b + RAMP_GRADE * (L - s)));
         }
         return f;
     }
 
+    /** The steepest climb into a cave route's end (see floorProfile): a block up every two, walkable. */
+    static final double CLIMB_GRADE = 0.5;
+    /** How far the floor may stand over its covered depth before the climb steepens: 3 blocks of rock over the arch. */
+    static final double COVER_SLACK = Caves.TUNNEL_COVER - Caves.TUNNEL_ARCH - 3;
+
     /** Floor sample spacing along a cave route (blocks). */
     static final double FLOOR_STEP = 4;
 
-    /** The floor before the grade limit: the line between the ends, waved, kept TUNNEL_COVER under the ground. */
-    double rawTunnelFloor(Tunnel t, double s) {
-        Double a = t.floorA, b = t.floorB;
+    /**
+     * The floor at one end: the cavern's floor, or the surface mouth's (mouthFloor). The floor profile always meets it
+     * exactly, and it doesn't depend on the ground along the route, so a road's height at the mouth can use it.
+     */
+    double endFloor(Tunnel t, boolean atA) {
+        Double f = atA ? t.floorA : t.floorB;
+        if (f != null) return f;
         // Kept only once the terrain is known: an earlier call (a road's node height while the map loads) got the
         // placeholder estimate, 64, and every mouth asked that early stayed at Y 64 whatever the ground (Diglett's west
         // mouth on a hillside at 97 was buried under it).
-        if (a == null) { a = t.endA != null ? cavernFloor(t.endA) : mouthFloor(t, true); if (host.estimator != null) t.floorA = a; }
-        if (b == null) { b = t.endB != null ? cavernFloor(t.endB) : mouthFloor(t, false); if (host.estimator != null) t.floorB = b; }
+        Cavern c = atA ? t.endA : t.endB;
+        double v = c != null ? cavernFloor(c) : mouthFloor(t, atA);
+        if (host.estimator != null) { if (atA) t.floorA = v; else t.floorB = v; }
+        return v;
+    }
+
+    /** The floor before the grade limit: the line between the ends, waved, kept TUNNEL_COVER under the ground. */
+    double rawTunnelFloor(Tunnel t, double s) {
+        double a = endFloor(t, true), b = endFloor(t, false);
         double f = t.length() <= 0 ? 0 : Math.max(0, Math.min(1, s / t.length()));
         double base = a + (b - a) * f;
         // A cave route doesn't run dead level: gentle rises and dips (about +-7 blocks over a few hundred
@@ -205,7 +234,7 @@ public final class Caves {
         double x = atA ? t.ax : t.bx, z = atA ? t.az : t.bz;
         double f = mouthFloor(x, z);
         for (Road r : host.roads) for (int i = 0; i < r.nx.length; i++) {
-            if (r.nodeAnchor[i] != t || Math.hypot(r.nx[i] - x, r.nz[i] - z) >= 1) continue;
+            if (r.nodeAnchor[i] != t || t.nearerA(r.nx[i], r.nz[i]) != atA) continue;
             double si = i == 0 ? 0 : i == r.nx.length - 1 ? r.length() : nodeArc(r, i);
             for (int e : new int[]{0, r.nx.length - 1}) {
                 if (e == i || !(r.nodeAnchor[e] instanceof Town tn)) continue;
@@ -415,10 +444,37 @@ public final class Caves {
             // and under a map lake its bed: Lake Verity's entrance passage ran just under the lake with its arch through
             // the bed, and the lake's water filled the corridor 15 deep (random seed)
             g = Math.min(g, host.waterWork.lakeBed(t.px[i], t.pz[i]));
+            // C-09: and a road over it, at its grade, rising 1 in 2 up its cut beyond the corridor: Route 22–23's cut
+            // (Y 96) sliced through Mt. Silver's entrance passage (floor Y 121), leaving it open to the sky on both sides.
+            if (t.cave) g = Math.min(g, roadsOver(t.halfWidth, t.px[i], t.pz[i]));
             if (host.estimator != null) t.ground[i] = g;
         }
         return g;
     }
+
+    /**
+     * The lowest a road crossing near (x, z) holds the ground over a cave `side` blocks wide either side of (x, z) (+inf
+     * if none): the road's grade, rising 1 in 2 up its cut past the corridor (see groundAt).
+     */
+    double roadsOver(double side, double x, double z) {
+        double best = Double.POSITIVE_INFINITY;
+        for (Road r : host.roads) {
+            double reach = r.halfWidth + SHOULDER + side + ROAD_OVER_SLOPE_REACH;
+            if (!r.near(x, z, x, z, reach)) continue;
+            double bd = Double.MAX_VALUE, bs = 0;
+            for (int k = 0; k < r.px.length - 1; k++) {
+                double[] q = project(r.px[k], r.pz[k], r.px[k + 1], r.pz[k + 1], x, z);
+                if (q[0] < bd) { bd = q[0]; bs = r.ps[k] + (r.ps[k + 1] - r.ps[k]) * q[1]; }
+            }
+            if (bd > reach || r.spanAt(bs) != null || r.boreAt(bs) >= 0 || r.seaGapAt(bs)) continue;
+            double out = Math.max(0, bd - r.halfWidthAt(bs) - SHOULDER - side);
+            best = Math.min(best, host.profileWork.roadHeightAt(r, bs) + out * 0.5);
+        }
+        return best;
+    }
+
+    /** How far past the road's shoulder and the passage's side a road's cut still holds the ground down (blocks). */
+    static final double ROAD_OVER_SLOPE_REACH = 40;
 
     /** Tunnel arch height above its floor (see ShapeFunctions.Carve: floor + 3 + 4 at the centreline). */
     static final double TUNNEL_ARCH = 14;

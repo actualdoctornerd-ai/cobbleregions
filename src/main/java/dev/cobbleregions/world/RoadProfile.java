@@ -37,7 +37,7 @@ public final class RoadProfile {
         int last = r.nx.length - 1;
         for (int i : new int[]{0, last}) {
             if (!(r.nodeAnchor[i] instanceof Tunnel tu) || !tu.cave) continue;
-            boolean atA = Math.hypot(r.nx[i] - tu.ax, r.nz[i] - tu.az) < 1;
+            boolean atA = tu.nearerA(r.nx[i], r.nz[i]);
             if (!tu.surfaceEnd(atA)) continue;
             best = Math.min(best, Math.abs(s - (i == 0 ? 0 : r.length())));
         }
@@ -196,7 +196,7 @@ public final class RoadProfile {
                 int k = (int) Math.round(si / ds);
                 pin[k] = rawNode(r, i);
                 if (r.nodeAnchor[i] instanceof Tunnel tu) {
-                    boolean atA = Math.hypot(r.nx[i] - tu.ax, r.nz[i] - tu.az) < 1;
+                    boolean atA = tu.nearerA(r.nx[i], r.nz[i]);
                     pinMouth[k] = (atA ? tu.endA : tu.endB) == null;
                     if (pinMouth[k]) mouthApron[k] = host.caveWork.apronLength(tu, atA);
                 }
@@ -643,7 +643,9 @@ public final class RoadProfile {
         }
         if (a instanceof Town t) return host.townShape.townHeight(t);
         if (a instanceof LandPad lp) return host.padWork.landPadHeight(lp);
-        if (a instanceof Tunnel tu) return host.caveWork.tunnelFloor(tu, Math.hypot(r.nx[i] - tu.ax, r.nz[i] - tu.az) < 1 ? 0 : tu.length());
+        // a mouth's floor only (Caves.endFloor), not the floor profile: that reads the roads over the route (C-09)
+        if (a instanceof Tunnel tu) return tu.cave ? host.caveWork.endFloor(tu, tu.nearerA(r.nx[i], r.nz[i]))
+                : host.caveWork.tunnelFloor(tu, tu.nearerA(r.nx[i], r.nz[i]) ? 0 : tu.length());
         return Math.max(host.seaLevel() + 1, host.estimate(r.nx[i], r.nz[i]));
     }
 

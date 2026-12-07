@@ -59,6 +59,9 @@ public final class Tunnel {
         px = nx; pz = nz; ps = ns;
         if (atA) { ax = tx; az = tz; } else { bx = tx; bz = tz; }
     }
+    /** Whether (x, z), a road node anchored to this route, belongs to mouth A (the nearer end) rather than B. */
+    boolean nearerA(double x, double z) { return Math.hypot(x - ax, z - az) <= Math.hypot(x - bx, z - bz); }
+
     public boolean isCave() { return cave; }
     /** Whether arc length s is within `d` blocks of a surface mouth (an end that isn't inside a cavern). */
     public boolean nearSurfaceEnd(double s, double d) { return endA == null && s < d || endB == null && length() - s < d; }
