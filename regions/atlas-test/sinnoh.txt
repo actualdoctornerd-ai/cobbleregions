@@ -13,7 +13,7 @@
 . . . . . . . . . . . N N N N Ď ĵ ~ ~ . . . ~ t:plains t:plains t:plains ş ş ş . . . . . . . . .
 . . . . . . . . . . . ŉ ŉ ŉ N Ď Ď ~ N . . . ~ H H . . . . . . . . . . . . .
 . . . . . . . . ~ . . ŉ ŉ ŉ ŉ N E E N . . . . H H . . . . . . . . . . . . .
-. . . . . . . . . . . ŉ ŉ ŉ ŉ ŋ Ĝ ū ū ū . . . t:plains t:plains t:plains . . t:plains t:plains t:plains . . . . . . .
+. . . . . . . . . . . ŉ ŉ ŉ ŉ ŉ Ĝ ū ū ū . . . t:plains t:plains t:plains . . t:plains t:plains t:plains . . . . . . .
 . . . . . . . . . . Ŗ ĝ ĝ ĝ ĝ ŋ ŋ ū ū t:plains t:plains t:plains . t:plains t:plains t:plains . J t:plains t:plains t:plains . . . . . . .
 . . . . . . . . . . Ŗ ĝ ĝ Ŗ Ŗ ŋ ŋ ŋ ū t:plains t:plains t:plains . t:plains t:plains t:plains . . t:plains t:plains t:plains . I I I . . .
 . . . . . . . Ĥ . . Ŗ ĝ ĝ t:plains t:plains t:plains t:plains ŋ H t:plains t:plains t:plains . . . . . . . . . I I I I . . .

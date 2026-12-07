@@ -226,7 +226,12 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-06 Short tunnels instead of steep climbs
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** **Sorted 2026-12-06:** Celestic switchbacks done (below). Open: the general short-tunnel option for steep climbs; nothing in K-11 does it. Earlier: Found 2026-12-05: Route 216-217 into Celestic drops ~55 blocks over ~38 down Celestic's blend
+- **Status:** done in code (claude, 2026-12-06): a ridge too long to tunnel at the grade line is climbed part-way and tunnelled
+  through the rest (`RoadProfile.partLift`) when that saves 16+ blocks of climb and the tunnel is 48-240 blocks, off the
+  road's ends and out of towns. On seed 20261127 none qualifies: the lifts left are knolls up to 31 blocks long, two
+  thin crests (Routes 212 and 215, 23 blocks long, 30 and 51 deep) shorter than the 48-block minimum, and three
+  ridges whose tunnel would open at a road's end or in a town (Routes 45-46, 112, 3-4). Earlier: Celestic
+  switchbacks done (below). Earlier: Found 2026-12-05: Route 216-217 into Celestic drops ~55 blocks over ~38 down Celestic's blend
   ring (the town sits at Y 98 in a vanilla valley, the mountain at its edge at Y 170-227); the planned grade fell 115
   blocks in its last 10. Its switchback runs alongside the town, inside the ring, so a ridge tunnel can't open outside
   the town. Needs a design decision (switchbacks cut into the ring wall, a spiral tunnel, or a higher town level).
@@ -950,7 +955,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-01 Spear Pillar on Coronet's summit
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** **Sorted 2026-12-06:** summit cap in; in-game check on two random seeds owed (the random-seed hump west of the pad). Earlier: in progress. `SUMMIT_SITES` in the converter puts Spear Pillar on the highest broad ground near
+- **Status:** **Sorted 2026-12-06:** summit cap in, checked again 2026-12-06 (the cap covers the whole 5x5 plateau at pad + 6; no change needed); in-game check on two random seeds owed (the random-seed hump west of the pad). Earlier: in progress. `SUMMIT_SITES` in the converter puts Spear Pillar on the highest broad ground near
   its atlas spot, 4+ tiles from any town, raises the 5x5 tiles around it to the top elevation level, and gives it a
   64-block levelled top (verified 2026-12-02 on the fixed seed and a random seed: grounded, away from Celestic).
   Open: on the random seed the flat top sits in a saddle below taller crags, because the top elevation level makes
@@ -1031,7 +1036,8 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-08 Ilex Forest and an open Route 34
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** **Sorted 2026-12-06:** todo (now a `biomeFixes` entry in the Johto map).
+- **Status:** done in the Johto map (claude, 2026-12-06): Ilex stays dark forest; the forest strip north of it is
+  plains, so Route 34 runs open (dark forest 10% to 8% of the Ilex crop). In-game check owed.
 - **Size:** S
 - **Where:** `BIOME_FIXES` and the Ilex Forest area in `tools/convert_atlas.py`
 - **Problem:** west of Azalea should be heavy forest with Route 34 running through it; north of it, around the
@@ -1040,7 +1046,9 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-09 No tiny out-of-climate biomes
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** **Sorted 2026-12-06:** todo (biome maps and `SMOOTHING`).
+- **Status:** done in the converter (claude, 2026-12-06): the cause was the altitude rule, which swapped a high cold
+  biome on low ground for the most common neighbour, often a warm one. Cold high biomes now become the nearest cold
+  lowland biome (`COLD_HIGH`, `tools/atlas/biomes.py`). In-game check owed (Sinnoh's north).
 - **Size:** S
 - **Where:** biome placement and `SMOOTHING` in `tools/convert_atlas.py`
 - **Problem:** 10.06.14: small patches of dappled forest and plains in Sinnoh's frozen north.

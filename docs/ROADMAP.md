@@ -18,15 +18,10 @@ towns only where something is clearly broken (maintainer, 2026-12-06).
 
 ## 1. Before the next playtest
 
-1. **Finish the refactor** (K-11, [plan](proposals/refactor-plan-2026-12-06.md); steps 0-2, 5 and 6 done):
-   - step 3: terrain patch-up passes built right the first time (chunk-edge seams, bare stone, lake water, cave-roof
-     hole covers);
-   - step 4: clean-up, including deleting the suburbs; then recheck Saffron's edge road (W-02).
-2. **Open route and terrain work:**
-   - short tunnels where a route would climb too steeply (R-06);
-   - Spear Pillar cleanly on Coronet's summit on any seed (P-01);
-   - Ilex Forest dense, with Route 34 open north of it (P-08);
-   - no tiny out-of-climate biome patches (P-09).
+1. **Finish the refactor** (K-11, [plan](proposals/refactor-plan-2026-12-06.md)): done in code 2026-12-06; biome
+   names to tags (audit T1 row 9) left for step 5.
+2. **Route and terrain work:** done in code 2026-12-06: short tunnels for steep climbs (R-06), Spear Pillar's
+   summit (P-01), Ilex Forest and Route 34 (P-08), no tiny out-of-climate biomes (P-09).
 3. **Gate 1: one fresh world, and the maintainer playtests it.** Fixed in code, waiting for that look:
    - **Routes:** no gaps, jumps or rips; one surface per stretch; joins to town streets; road slabs; no forks or
      loops; Centers only on flat spots; blended mounds (R-01, R-02, R-03, R-07; P1-P3, P5).
@@ -43,6 +38,9 @@ towns only where something is clearly broken (maintainer, 2026-12-06).
    - **Towns:** flat town ground with no oversized flattening or cut walls; buildings on their entrance floor;
      services facing the centre; Lavender all pale garden; Oak only in Pallet, Rocket only in Kanto (R-04, H-01,
      H-02, T-01, K-11 steps 1 and 6; P6).
+   - **New in this round:** no leaves or plants over roads at chunk edges, no holes into cave roofs, grass (not
+     stone) in cuts, lakes without clutter, Saffron's edge lane (K-11 steps 3 and 4, W-02); Spear Pillar, Ilex and
+     Route 34, the cold north's biomes (P-01, P-08, P-09).
 
    Repeat 1 until a playtest finds only small things.
 

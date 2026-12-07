@@ -541,6 +541,8 @@ HIGH_BIOMES = {   # biome -> lowest elevation level it may sit at
     'terralith:glacial_chasm': 6, 'terralith:frozen_cliffs': 6, 'minecraft:grove': 5, 'terralith:alpine_grove': 5,
     'terralith:alpine_highlands': 4, 'terralith:rocky_mountains': 5,
 }
+COLD_HIGH = {'minecraft:jagged_peaks', 'minecraft:frozen_peaks', 'minecraft:snowy_slopes', 'terralith:glacial_chasm',
+             'terralith:frozen_cliffs', 'minecraft:grove', 'terralith:alpine_grove'}
 _LOW_SNOW = {'minecraft:grove': 'minecraft:snowy_taiga', 'terralith:alpine_grove': 'minecraft:snowy_taiga'}
 
 def apply_altitude_rule(lm):
@@ -570,10 +572,14 @@ def apply_altitude_rule(lm):
                 near = Counter(snap[a][d] for a in range(r - 2, r + 3) for d in range(c - 2, c + 3)
                                if 0 <= a < lm.rows and 0 <= d < lm.cols and snap[a][d] in lm.B and bid(snap[a][d]) not in HIGH_BIOMES)
                 cold = sum(n for kk, n in near.items() if bid(kk) in cold_ids)
-                if near:
+                if cold and b in COLD_HIGH:
+                    # keep the climate: a snowy peak below its band among snowy lowland becomes that lowland, not a warm
+                    # neighbour's biome (plains and birch taiga specks in Sinnoh's frozen north, P-09)
+                    new = bid(max((kk for kk in near if bid(kk) in cold_ids), key=lambda kk: near[kk]))
+                elif near:
                     new = bid(near.most_common(1)[0][0])
                 else:
-                    new = 'minecraft:snowy_taiga' if b in ('minecraft:grove', 'terralith:alpine_grove') or cold else 'minecraft:plains'
+                    new = _LOW_SNOW.get(b, 'minecraft:snowy_plains') if b in COLD_HIGH else 'minecraft:plains'   # only high ground round it
             if new not in by_biome:
                 continue
             lm.codes[r][c] = by_biome[new]

@@ -316,7 +316,21 @@ public final class RoadProfile {
                 boolean bore = (k1 - k + 1) * ds >= MIN_ROAD_TUNNEL && (k1 - k + 1) * ds <= MAX_ROAD_TUNNEL && !r.bridgeRoute && k > 1 && k1 < n - 2 && townAt(r, k * ds) == null && townAt(r, k1 * ds) == null;
                 for (int j = k; j <= k1 && bore; j++) bore = g[j] - a[j] >= MAX_CUT + 6; // enough rock over the arch all the way
                 if (bore) bores.add(new double[]{Math.max(0, (k - 0.5) * ds), Math.min(L, (k1 + 0.5) * ds)});
-                else for (int j = k; j <= k1; j++) { a[j] = ridge[j] - MAX_CUT; lifted = true; crestK[j] = true; }
+                else {
+                    double[] part = partLift(a, ridge, k, k1, ds, n, r);   // R-06: climb part-way, tunnel the rest
+                    for (int j = k; j <= k1; j++) {
+                        double top = ridge[j] - MAX_CUT;
+                        a[j] = part == null ? top : Math.max(a[j], Math.min(part[0], top));
+                        lifted = true; crestK[j] = part == null || a[j] >= top;
+                    }
+                    if (part != null) {
+                        bores.add(new double[]{part[1], part[2]});
+                        double crestTop = Double.NEGATIVE_INFINITY;
+                        for (int j = k; j <= k1; j++) crestTop = Math.max(crestTop, ridge[j] - MAX_CUT);
+                        CobbleRegions.LOG.info("[Cobble Regions] {}: climbs to {} and tunnels the last {} blocks of a ridge (R-06), {} lower than over its top",
+                                r.name, (int) part[0], (int) (part[2] - part[1]), (int) (crestTop - part[0]));
+                    }
+                }
                 k = k1;
             }
             if (lifted) {
@@ -520,7 +534,42 @@ public final class RoadProfile {
         return false;
     }
 
-    /** Whether the grade just past either end of a span was lifted over a crest (the span is that crest's flank). */
+    /** Least climb saved by climbing part-way and tunnelling the rest of a ridge before that is worth a tunnel (R-06). */
+    static final double TUNNEL_SAVES = 16;
+
+    /**
+     * R-06: a deep stretch [k, k1] too long for a ridge tunnel at the grade line would be lifted over the whole ridge, a
+     * long steep climb. Instead the road may climb only to a level h, the lowest at which the rock deep enough for an
+     * arch round the crest is no wider than MAX_ROAD_TUNNEL, and go through that in a tunnel, if this saves TUNNEL_SAVES
+     * or more. Returns {h, tunnel start, tunnel end} (arc lengths), or null to lift over the top as before.
+     */
+    double[] partLift(double[] a, double[] ridge, int k, int k1, double ds, int n, Road r) {
+        if (r.bridgeRoute) return null;
+        double crest = Double.NEGATIVE_INFINITY, lo = Double.POSITIVE_INFINITY;
+        int kc = k;
+        for (int j = k; j <= k1; j++) {
+            if (ridge[j] - MAX_CUT > crest) { crest = ridge[j] - MAX_CUT; kc = j; }
+            lo = Math.min(lo, a[j]);
+        }
+        for (double h = lo; h <= crest - TUNNEL_SAVES; h += 2) {
+            if (ridge[kc] - Math.max(a[kc], h) < MAX_CUT + 6) break;   // too little rock over the crest from here up
+            int t0 = kc, t1 = kc;
+            while (t0 - 1 >= k && ridge[t0 - 1] - Math.max(a[t0 - 1], h) >= MAX_CUT + 6) t0--;
+            while (t1 + 1 <= k1 && ridge[t1 + 1] - Math.max(a[t1 + 1], h) >= MAX_CUT + 6) t1++;
+            double len = (t1 - t0 + 1) * ds;
+            if (len > MAX_ROAD_TUNNEL) continue;
+            if (len < MIN_ROAD_TUNNEL) return null;
+            // the tunnel itself stays off the road's ends and out of towns (the climb beside it may run into either)
+            if (t0 <= 1 || t1 >= n - 2 || townAt(r, t0 * ds) != null || townAt(r, t1 * ds) != null) return null;
+            // outside the tunnel the road climbs to h along the lifted line: no deep stretch may be left there
+            boolean ok = true;
+            for (int j = k; j <= k1 && ok; j++)
+                if ((j < t0 || j > t1) && ridge[j] - Math.max(a[j], Math.min(h, ridge[j] - MAX_CUT)) > MAX_CUT + 6) ok = false;
+            if (ok) return new double[]{h, Math.max(0, (t0 - 0.5) * ds), Math.min(r.length(), (t1 + 0.5) * ds)};
+        }
+        return null;
+    }
+
     /** The stretches of switchbacks down into a town {start s, end s}: from the route node before the first turn to the town edge. */
     static double[][] descents(Road r) {
         List<double[]> out = new ArrayList<>();
@@ -542,6 +591,7 @@ public final class RoadProfile {
         return out.toArray(new double[0][]);
     }
 
+    /** Whether the grade just past either end of a span was lifted over a crest (the span is that crest's flank). */
     static boolean againstCrest(boolean[] crestK, double ds, int n, double[] sp) {
         int e0 = (int) Math.floor(sp[0] / ds), e1 = (int) Math.ceil(sp[1] / ds);
         for (int k = Math.max(0, e0 - 2); k <= Math.min(n - 1, e0 + 1); k++) if (crestK[k]) return true;
