@@ -71,12 +71,13 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
 - **Problem:** 08.55.11 (-1714,187,-275) and 08.55.18 (-1698,162,-333): parts of the stone route are "shattered".
 
 ### M-04 Sheer grass mound west of Viridian
-- **Status:** diagnosed, fix needs the maintainer's choice (claude, 2026-12-07). The "mound" is Mt. Silver's entrance
-  passage climbing to its east mouth at about -1490,-288, on high natural ground. The sheer drops (48-70 blocks within
-  8) lie on map-cell edges, x -1360 and z about -160: east of them an unplanned lake at sea level (Y 62) fills
-  forest cells of elevation 4, under mountain cells. Natural ridges and valleys are only damped along map rivers
-  (`WorldMask.ridges`), so nothing softens the step. Not the biome fix, and not the elevation tokens alone. Proposal:
-  blend the ground across such a cell edge into a slope (render first), or raise those forest cells in the map.
+- **Status:** gone with the current code (claude, 2026-12-07), in-game check owed on a fresh world. In the 1206b world
+  the wall is the edge of a block of high ground (Y ~150) with straight sides on chunk borders, x -1360 and z -160,
+  dropping 60-70 blocks to the Route 22-23 corridor. The same area made with the current jar on the same seed has
+  no such block: at z -200 the ground runs Y 86 to 81 across x -1372..-1360 where 1206b drops from 150 to 81. The cell-edge blend proposed earlier is not needed (the edges were chunk
+  borders, not map cells). Which change removed it is not pinned down; the likeliest is C-09 (shells round Mt.
+  Silver's entrance passage, which runs here, no longer forced solid above the ground). **Check in game:**
+  -1313,-153 and -1400,-175.
 - **Size:** M
 - **Where:** set pieces and pads (`gen/SetPieces`, `world/Places`)
 - **Problem:** 08.49.27 (-1313,117,-153): a very sheer wall with a cave cut into it beside a route; looks bad on the
