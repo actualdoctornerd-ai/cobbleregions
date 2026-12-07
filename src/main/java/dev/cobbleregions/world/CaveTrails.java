@@ -196,8 +196,8 @@ public final class CaveTrails {
         return List.of("cobblemon:ruins/" + r);
     }
 
-    /** Side caverns off long cave routes, and in each natural cavern side trails: one from every
-     *  passage end to its middle (the structure) and two out to its farthest tiles. */
+    /** Side caverns off long cave routes, and in each natural cavern: every passage run on to its middle (the
+     *  structure), and two side trails from there out to its farthest tiles. */
     void buildTrails() {
         for (Tunnel t : host.tunnels) {
             if (t.cave && t.endA == null && t.endB == null && t.length() >= SIDE_MIN_ROUTE) addSideCavern(t);
@@ -209,8 +209,9 @@ public final class CaveTrails {
                 if ((end == 0 ? t.endA : t.endB) != cv) continue;
                 int n = end == 0 ? 0 : t.px.length - 1;
                 if (Math.hypot(t.px[n] - cv.cx, t.pz[n] - cv.cz) < 24) continue;
-                host.trails.add(new Trail(cv.name + " trail", cv.style, List.of(),
-                        wigglePath(t.px[n], t.pz[n], cv.cx, cv.cz, 8, h + n), null, 0, cv, 0, false));
+                // P-11: the cave route itself runs on to the middle, at its own width, floor and lanterns. A 5-wide
+                // trail of its own floor took over where the route ended at the cavern's edge, a jarring join.
+                t.extendAlong(end == 0, wigglePath(t.px[n], t.pz[n], cv.cx, cv.cz, 8, h + n));
             }
             List<double[]> tiles = new ArrayList<>();
             for (int i = 0; i < cv.member.length; i++) if (cv.member[i]) tiles.add(new double[]{host.cx(i % host.lm.cols), host.cz(i / host.lm.cols)});

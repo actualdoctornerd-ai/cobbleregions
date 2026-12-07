@@ -545,11 +545,17 @@ public final class Columns {
             shellTop = host.trailWork.coverGround(x, z) - 1;
             if (flatW > 0.3) shellTop = Math.min(shellTop, flatH - 2);
         }
+        // P-11: a pillar of the cavern's own, where its chamber (not a trail or grotto through it) is the hall here
+        double pillarD = Double.NaN, pillarR = Double.NaN;
+        if (natCavern != null && hallStyle != null && natCavern.name.equals(hallOwner) && hallClear <= 0) {
+            double[] pl = host.caveWork.pillarAt(natCavern, x, z);
+            if (pl != null) { pillarD = pl[0]; pillarR = pl[1]; }
+        }
         return new Column(flatW, flatH, roadEdge, road, townW > 0 ? town : null, tunnelD, tunnelFloor, tunnelS, tunnel,
                 cavern, cavernFloor, cavernTop, river, water, roadS, deck, bridge, Double.isNaN(deck) ? Double.MAX_VALUE : Math.min(deckEdge, roadEdge),
                 hallStyle, hallFloor, hallTop, hallOpen, hallClear, capY, hallOwner,
                 tunnel2 != null && tunnel != null && tunnel.cave && tunnel2D < tunnel2.halfWidth + 8 ? tunnel2 : null, tunnel2D,
                 tunnel2 != null && tunnel != null && tunnel.cave && tunnel2D < tunnel2.halfWidth + 8 ? host.caveWork.tunnelFloor(tunnel2, tunnel2S) : Double.NaN,
-                shellTop);
+                shellTop, pillarD, pillarR);
     }
 }

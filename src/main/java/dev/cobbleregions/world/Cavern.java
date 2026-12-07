@@ -32,8 +32,13 @@ public final class Cavern {
     /** The dry floor's level (cavernFloor), once worked out; NaN before. */
     public double baseFloor() { Double f = floor; return f == null ? Double.NaN : f; }
     volatile Double floor;
+    /** P-11: its pillar sites by grid cell ({x, z, radius}, or an empty array for none), see Caves.pillarAt. */
+    final Map<Long, double[]> pillars = new ConcurrentHashMap<>();
+    /** How many map tiles it covers. */
+    int tiles;
     Cavern(String name, String style, List<String> structure, boolean[] member, double cx, double cz, double depth, double height) {
         this.name = name; this.style = style; this.structure = structure; this.member = member;
         this.cx = cx; this.cz = cz; this.depth = depth; this.height = height;
+        for (boolean m : member) if (m) tiles++;
     }
 }

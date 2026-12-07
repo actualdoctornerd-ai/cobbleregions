@@ -312,6 +312,74 @@ public final class Caves {
         return new double[]{floor, roof, open, keep < 0.5 ? LEVEL_CLEAR : 0};
     }
 
+    /**
+     * P-11: big rock pillars in a large natural cavern (maintainer: "large pillars in all caves like this one", Mt.
+     * Silver; "twice as many", 2026-12-07): one in some cells of a PILLAR_SPACING grid, jittered, PILLAR_MIN_R to PILLAR_MAX_R across, where the
+     * chamber is open and tall, away from its walls, the passages in, the structure, and its trails and grottos. Returns
+     * {distance from the nearest pillar's axis, its radius} (the outline wavers a block or two), or null.
+     */
+    double[] pillarAt(Cavern cv, double x, double z) {
+        if (!cv.natural || cv.tiles < PILLAR_MIN_TILES) return null;
+        int gx = (int) Math.floor(x / PILLAR_SPACING), gz = (int) Math.floor(z / PILLAR_SPACING);
+        double[] best = null;
+        double edge = Double.MAX_VALUE;
+        for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+            double[] s = pillarSite(cv, gx + i, gz + j);
+            if (s.length == 0) continue;
+            double d = Math.hypot(x - s[0], z - s[1]);
+            if (d - s[2] < edge) { edge = d - s[2]; best = new double[]{d, s[2]}; }
+        }
+        if (best == null || edge > PILLAR_MAX_R) return null;
+        best[0] += 1.5 * cheese(x * 2, 37000, z * 2);
+        return best;
+    }
+
+    double[] pillarSite(Cavern cv, int gx, int gz) {
+        long k = ((long) gx << 32) ^ (gz & 0xffffffffL);
+        double[] s = cv.pillars.get(k);
+        if (s != null) return s;
+        long h = (gx * 0x9E3779B97F4A7C15L) ^ (gz * 0xC2B2AE3D27D4EB4FL) ^ cv.name.hashCode() * 0x165667B19E3779F9L;
+        h ^= h >>> 29; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 32;
+        double u1 = (h & 0xffff) / 65536.0, u2 = (h >>> 16 & 0xffff) / 65536.0, u3 = (h >>> 32 & 0xffff) / 65536.0, u4 = (h >>> 48) / 65536.0;
+        s = new double[0];
+        if (u1 < PILLAR_CHANCE) {
+            double x = (gx + 0.25 + 0.5 * u2) * PILLAR_SPACING, z = (gz + 0.25 + 0.5 * u3) * PILLAR_SPACING;
+            double r = PILLAR_MIN_R + (PILLAR_MAX_R - PILLAR_MIN_R) * u4, reach = r * PILLAR_FLARE + PILLAR_CLEAR;
+            boolean ok = insideCavern(cv, x, z) >= PILLAR_WALL
+                    && (cv.structure.isEmpty() || Math.hypot(x - cv.cx, z - cv.cz) >= 56 + reach)
+                    && !host.trailWork.nearRouteLine(x, z, reach)
+                    && !host.trailWork.nearGrotto(x, z, GROTTO_R + reach);
+            for (Tunnel t : host.tunnels) {
+                if (!ok) break;
+                if (t.endA == cv && Math.hypot(x - t.px[0], z - t.pz[0]) < 48 + reach) ok = false;
+                int n = t.px.length - 1;
+                if (t.endB == cv && Math.hypot(x - t.px[n], z - t.pz[n]) < 48 + reach) ok = false;
+            }
+            for (Trail tr : host.trails) {
+                if (!ok) break;
+                if (tr.cavern != cv) continue;
+                for (int i = 0; i < tr.px.length - 1 && ok; i++)
+                    if (project(tr.px[i], tr.pz[i], tr.px[i + 1], tr.pz[i + 1], x, z)[0] < tr.half + reach) ok = false;
+            }
+            if (ok) {   // only where the chamber is open and tall enough to read as a hall
+                double[] hv = cavernHall(cv, insideCavern(cv, x, z), x, z, Double.NaN);
+                ok = hv != null && hv[2] >= 0.6 && hv[1] - hv[0] >= PILLAR_MIN_HEAD;
+            }
+            if (ok) s = new double[]{x, z, r};
+        }
+        if (host.estimator != null && cv.pillars.putIfAbsent(k, s) == null && s.length > 0 && Boolean.getBoolean("cobbleregions.tunnelLog"))
+            CobbleRegions.LOG.info("[Cobble Regions] {}: pillar at {} {} r {} (P-11)", cv.name, (int) s[0], (int) s[1], (int) s[2]);
+        return s;
+    }
+
+    static final double PILLAR_SPACING = 30, PILLAR_CHANCE = 0.6, PILLAR_MIN_R = 4, PILLAR_MAX_R = 8, PILLAR_WALL = 20;
+    /** How much wider a pillar is where it meets the floor and the roof (ShapeFunctions.Bias). */
+    public static final double PILLAR_FLARE = 1.7;
+    /** Room kept round a pillar's widest part: a walkway past it. */
+    static final double PILLAR_CLEAR = 6, PILLAR_MIN_HEAD = 22;
+    /** A cavern this many map tiles or more gets pillars (not the lake guardians' chambers or Tohjo Falls). */
+    static final int PILLAR_MIN_TILES = 20;
+
     double rampLength(Tunnel t, boolean atA) {
         Double v = atA ? t.rampA : t.rampB;
         if (v != null) return v;

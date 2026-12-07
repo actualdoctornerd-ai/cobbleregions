@@ -1163,8 +1163,14 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** the spring is built from sulfur blocks (from the pack) with no magma or campfires.
 
 ### P-11 Large named caves: pillars and spawns
-- **Status:** todo, next (maintainer 2026-12-07); after K-11; 2026-12-06 playtest P11; the route-ground imprint is fixed
-  by K-11 step 2.
+- **Status:** done in code (claude, 2026-12-07), in-game check owed: Mt. Silver's cavern (-2287,-247).
+  Spawns: every species' whole evolution line, and at least 5 lines in each cave's common bucket (~90% of
+  encounters), chosen 2026-12-07; rules in [cave-biomes.md](proposals/cave-biomes.md). Pillars (maintainer OK on
+  renders, "twice as many"): in natural caverns of 20+ tiles, a 30-block grid's sites (60%), radius 4-8, flaring at
+  floor and roof, clear of walls, routes, structure, trails and grottos (`Caves.pillarAt`, `ShapeFunctions.Bias`).
+  Each cave route into a natural cavern now runs on to its middle itself (`CaveTrails.buildTrails`,
+  `Tunnel.extendAlong`); the 5-wide trail that took over at the cavern's edge made a jarring join. The two grotto side
+  trails from the middle stay trails. The route-ground imprint is fixed by K-11 step 2.
 - **Size:** M
 - **Problem:** the big cave is too bland and its spawn pool too limited. Maintainer: maybe large pillars in all caves
   like this one. 2026-12-07: large named caves get pillars and more interesting spawns, and no named cave biome's spawns

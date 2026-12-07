@@ -59,6 +59,23 @@ public final class Tunnel {
         px = nx; pz = nz; ps = ns;
         if (atA) { ax = tx; az = tz; } else { bx = tx; bz = tz; }
     }
+    /**
+     * Run the route on from one end along a path {px, pz, ...} that starts at that end, and end it there. Only while the
+     * places are parsed, before anything has used the polyline (P-11: on into its cavern's middle).
+     */
+    void extendAlong(boolean atA, double[][] path) {
+        int n = px.length, k = path[0].length - 1;
+        double[] nx = new double[n + k], nz = new double[n + k];
+        for (int i = 0; i < n; i++) { nx[atA ? i + k : i] = px[i]; nz[atA ? i + k : i] = pz[i]; }
+        for (int j = 1; j <= k; j++) {
+            int i = atA ? k - j : n - 1 + j;
+            nx[i] = path[0][j]; nz[i] = path[1][j];
+        }
+        double[] ns = new double[n + k];
+        for (int i = 1; i < n + k; i++) ns[i] = ns[i - 1] + Math.hypot(nx[i] - nx[i - 1], nz[i] - nz[i - 1]);
+        px = nx; pz = nz; ps = ns;
+        if (atA) { ax = path[0][k]; az = path[1][k]; } else { bx = path[0][k]; bz = path[1][k]; }
+    }
     /** Whether (x, z), a road node anchored to this route, belongs to mouth A (the nearer end) rather than B. */
     boolean nearerA(double x, double z) { return Math.hypot(x - ax, z - az) <= Math.hypot(x - bx, z - bz); }
 
