@@ -67,7 +67,7 @@
    "id": "grand_underground_northern-delibird",
    "type": "pokemon",
    "pokemon": "delibird",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-33",
    "weight": 10.0,
    "condition": {
@@ -400,6 +400,81 @@
    "bucket": "ultra-rare",
    "level": "20-30",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-jynx",
+   "type": "pokemon",
+   "pokemon": "jynx",
+   "bucket": "rare",
+   "level": "30-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-magneton",
+   "type": "pokemon",
+   "pokemon": "magneton",
+   "bucket": "ultra-rare",
+   "level": "30-47",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-altaria",
+   "type": "pokemon",
+   "pokemon": "altaria",
+   "bucket": "ultra-rare",
+   "level": "35-49",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-metagross",
+   "type": "pokemon",
+   "pokemon": "metagross",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northern-magnezone",
+   "type": "pokemon",
+   "pokemon": "magnezone",
+   "bucket": "ultra-rare",
+   "level": "42-54",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_northern"

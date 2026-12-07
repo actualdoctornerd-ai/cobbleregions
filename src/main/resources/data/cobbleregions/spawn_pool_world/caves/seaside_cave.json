@@ -52,9 +52,9 @@
    "id": "seaside_cave-seel",
    "type": "pokemon",
    "pokemon": "seel",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-33",
-   "weight": 10.0,
+   "weight": 12.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seaside_cave"
@@ -67,9 +67,9 @@
    "id": "seaside_cave-tynamo",
    "type": "pokemon",
    "pokemon": "tynamo",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-28",
-   "weight": 5.0,
+   "weight": 12.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seaside_cave"
@@ -280,6 +280,66 @@
    "bucket": "ultra-rare",
    "level": "39-50",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seaside_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seaside_cave-psyduck",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "rare",
+   "level": "20-32",
+   "weight": 14.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seaside_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seaside_cave-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 12.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seaside_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seaside_cave-dewgong",
+   "type": "pokemon",
+   "pokemon": "dewgong",
+   "bucket": "rare",
+   "level": "34-48",
+   "weight": 6.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seaside_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seaside_cave-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seaside_cave"

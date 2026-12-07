@@ -22,9 +22,9 @@
    "id": "ruins_of_alph-yamask",
    "type": "pokemon",
    "pokemon": "yamask",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-30",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ruins_of_alph"
@@ -37,9 +37,9 @@
    "id": "ruins_of_alph-sigilyph",
    "type": "pokemon",
    "pokemon": "sigilyph",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "24-49",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ruins_of_alph"
@@ -52,9 +52,9 @@
    "id": "ruins_of_alph-golett",
    "type": "pokemon",
    "pokemon": "golett",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-30",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ruins_of_alph"
@@ -67,9 +67,9 @@
    "id": "ruins_of_alph-elgyem",
    "type": "pokemon",
    "pokemon": "elgyem",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-34",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ruins_of_alph"

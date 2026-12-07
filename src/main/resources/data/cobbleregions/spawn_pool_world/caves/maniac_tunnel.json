@@ -22,9 +22,9 @@
    "id": "maniac_tunnel-hippopotas",
    "type": "pokemon",
    "pokemon": "hippopotas",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-33",
-   "weight": 12.0,
+   "weight": 44.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/maniac_tunnel"
@@ -67,9 +67,9 @@
    "id": "maniac_tunnel-sandile",
    "type": "pokemon",
    "pokemon": "sandile",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-29",
-   "weight": 5.0,
+   "weight": 44.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/maniac_tunnel"
@@ -82,9 +82,9 @@
    "id": "maniac_tunnel-rolycoly",
    "type": "pokemon",
    "pokemon": "rolycoly",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-25",
-   "weight": 5.0,
+   "weight": 44.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/maniac_tunnel"
@@ -97,9 +97,9 @@
    "id": "maniac_tunnel-nacli",
    "type": "pokemon",
    "pokemon": "nacli",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-28",
-   "weight": 5.0,
+   "weight": 44.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/maniac_tunnel"

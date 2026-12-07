@@ -67,9 +67,9 @@
    "id": "cave_of_origin-sigilyph",
    "type": "pokemon",
    "pokemon": "sigilyph",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "24-49",
-   "weight": 5.0,
+   "weight": 15.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cave_of_origin"
@@ -82,9 +82,9 @@
    "id": "cave_of_origin-litwick",
    "type": "pokemon",
    "pokemon": "litwick",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-28",
-   "weight": 5.0,
+   "weight": 15.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cave_of_origin"

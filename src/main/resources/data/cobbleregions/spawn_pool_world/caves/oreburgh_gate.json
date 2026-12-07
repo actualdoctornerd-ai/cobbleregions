@@ -37,9 +37,9 @@
    "id": "oreburgh_gate-geodude",
    "type": "pokemon",
    "pokemon": "geodude",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-30",
-   "weight": 15.0,
+   "weight": 17.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -67,9 +67,9 @@
    "id": "oreburgh_gate-woobat",
    "type": "pokemon",
    "pokemon": "woobat",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 5.0,
+   "weight": 17.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -82,9 +82,9 @@
    "id": "oreburgh_gate-rolycoly",
    "type": "pokemon",
    "pokemon": "rolycoly",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-25",
-   "weight": 5.0,
+   "weight": 17.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -265,6 +265,21 @@
    "bucket": "ultra-rare",
    "level": "41-54",
    "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-golduck",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "rare",
+   "level": "33-50",
+   "weight": 17.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"

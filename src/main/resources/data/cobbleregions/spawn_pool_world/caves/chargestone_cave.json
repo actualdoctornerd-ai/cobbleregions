@@ -52,7 +52,7 @@
    "id": "chargestone_cave-nosepass",
    "type": "pokemon",
    "pokemon": "nosepass",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-38",
    "weight": 10.0,
    "condition": {
@@ -67,9 +67,9 @@
    "id": "chargestone_cave-tynamo",
    "type": "pokemon",
    "pokemon": "tynamo",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-28",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/chargestone_cave"
@@ -295,6 +295,21 @@
    "bucket": "ultra-rare",
    "level": "31-51",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/chargestone_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "chargestone_cave-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/chargestone_cave"

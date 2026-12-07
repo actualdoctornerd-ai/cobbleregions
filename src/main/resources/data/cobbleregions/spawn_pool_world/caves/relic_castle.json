@@ -127,9 +127,9 @@
    "id": "relic_castle-silicobra",
    "type": "pokemon",
    "pokemon": "silicobra",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/relic_castle"

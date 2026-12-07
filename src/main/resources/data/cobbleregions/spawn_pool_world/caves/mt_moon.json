@@ -52,7 +52,7 @@
    "id": "mt_moon-paras",
    "type": "pokemon",
    "pokemon": "paras",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-29",
    "weight": 10.0,
    "condition": {
@@ -82,9 +82,9 @@
    "id": "mt_moon-clefairy",
    "type": "pokemon",
    "pokemon": "clefairy",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_moon"
@@ -280,6 +280,21 @@
    "bucket": "ultra-rare",
    "level": "42-49",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_moon-cleffa",
+   "type": "pokemon",
+   "pokemon": "cleffa",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_moon"

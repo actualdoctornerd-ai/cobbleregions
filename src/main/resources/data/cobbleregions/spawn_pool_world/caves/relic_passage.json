@@ -82,7 +82,7 @@
    "id": "relic_passage-rattata",
    "type": "pokemon",
    "pokemon": "rattata",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-25",
    "weight": 10.0,
    "condition": {
@@ -112,9 +112,9 @@
    "id": "relic_passage-onix",
    "type": "pokemon",
    "pokemon": "onix",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-39",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/relic_passage"
@@ -499,6 +499,35 @@
    "bucket": "ultra-rare",
    "level": "34-50",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "relic_passage-azurill-water",
+   "type": "pokemon",
+   "pokemon": "azurill",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/relic_passage"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "relic_passage-azurill-rod",
+   "type": "pokemon",
+   "pokemon": "azurill",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/relic_passage"

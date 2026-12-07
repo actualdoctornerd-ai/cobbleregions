@@ -52,7 +52,7 @@
    "id": "victory_road_hoenn-medicham",
    "type": "pokemon",
    "pokemon": "medicham",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "37-43",
    "weight": 15.0,
    "condition": {
@@ -67,7 +67,7 @@
    "id": "victory_road_hoenn-hariyama",
    "type": "pokemon",
    "pokemon": "hariyama",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "24-47",
    "weight": 15.0,
    "condition": {
@@ -190,6 +190,96 @@
    "bucket": "ultra-rare",
    "level": "34-52",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-whismur",
+   "type": "pokemon",
+   "pokemon": "whismur",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-aron",
+   "type": "pokemon",
+   "pokemon": "aron",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-meditite",
+   "type": "pokemon",
+   "pokemon": "meditite",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 7.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-makuhita",
+   "type": "pokemon",
+   "pokemon": "makuhita",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 7.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"

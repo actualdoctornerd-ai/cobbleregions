@@ -452,6 +452,96 @@
     "canSeeSky": false
    },
    "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-whiscash",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "rare",
+   "level": "30-47",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-nidorina",
+   "type": "pokemon",
+   "pokemon": "nidorina",
+   "bucket": "rare",
+   "level": "20-37",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-nidorino",
+   "type": "pokemon",
+   "pokemon": "nidorino",
+   "bucket": "rare",
+   "level": "20-37",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-gliscor",
+   "type": "pokemon",
+   "pokemon": "gliscor",
+   "bucket": "ultra-rare",
+   "level": "38-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-piloswine",
+   "type": "pokemon",
+   "pokemon": "piloswine",
+   "bucket": "ultra-rare",
+   "level": "33-45",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-mamoswine",
+   "type": "pokemon",
+   "pokemon": "mamoswine",
+   "bucket": "ultra-rare",
+   "level": "40-53",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
   }
  ]
 }

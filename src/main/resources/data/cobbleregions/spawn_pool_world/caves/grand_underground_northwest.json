@@ -67,7 +67,7 @@
    "id": "grand_underground_northwest-corphish",
    "type": "pokemon",
    "pokemon": "corphish",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-31",
    "weight": 10.0,
    "condition": {
@@ -340,6 +340,201 @@
    "bucket": "ultra-rare",
    "level": "26-43",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-toxicroak",
+   "type": "pokemon",
+   "pokemon": "toxicroak",
+   "bucket": "rare",
+   "level": "37-49",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-wartortle",
+   "type": "pokemon",
+   "pokemon": "wartortle",
+   "bucket": "rare",
+   "level": "20-41",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-croconaw",
+   "type": "pokemon",
+   "pokemon": "croconaw",
+   "bucket": "rare",
+   "level": "20-41",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-marshtomp",
+   "type": "pokemon",
+   "pokemon": "marshtomp",
+   "bucket": "rare",
+   "level": "20-41",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-prinplup",
+   "type": "pokemon",
+   "pokemon": "prinplup",
+   "bucket": "rare",
+   "level": "20-41",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-lickilicky",
+   "type": "pokemon",
+   "pokemon": "lickilicky",
+   "bucket": "ultra-rare",
+   "level": "34-52",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-scizor",
+   "type": "pokemon",
+   "pokemon": "scizor",
+   "bucket": "ultra-rare",
+   "level": "45-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-kleavor",
+   "type": "pokemon",
+   "pokemon": "kleavor",
+   "bucket": "ultra-rare",
+   "level": "45-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-palpitoad",
+   "type": "pokemon",
+   "pokemon": "palpitoad",
+   "bucket": "ultra-rare",
+   "level": "25-38",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-blastoise",
+   "type": "pokemon",
+   "pokemon": "blastoise",
+   "bucket": "ultra-rare",
+   "level": "36-53",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-feraligatr",
+   "type": "pokemon",
+   "pokemon": "feraligatr",
+   "bucket": "ultra-rare",
+   "level": "30-53",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-swampert",
+   "type": "pokemon",
+   "pokemon": "swampert",
+   "bucket": "ultra-rare",
+   "level": "36-54",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northwest-empoleon",
+   "type": "pokemon",
+   "pokemon": "empoleon",
+   "bucket": "ultra-rare",
+   "level": "36-53",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_northwest"
@@ -718,6 +913,35 @@
    "bucket": "ultra-rare",
    "level": "39-54",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "grand_underground_northwest-whiscash-water",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "rare",
+   "level": "30-47",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northwest"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "grand_underground_northwest-whiscash-rod",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "rare",
+   "level": "30-47",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_northwest"

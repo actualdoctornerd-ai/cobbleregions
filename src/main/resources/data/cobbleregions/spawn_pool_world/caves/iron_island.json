@@ -22,9 +22,9 @@
    "id": "iron_island-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "22-46",
-   "weight": 18.0,
+   "weight": 25.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/iron_island"
@@ -37,9 +37,9 @@
    "id": "iron_island-onix",
    "type": "pokemon",
    "pokemon": "onix",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-39",
-   "weight": 12.0,
+   "weight": 25.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/iron_island"
@@ -112,9 +112,9 @@
    "id": "iron_island-tinkatink",
    "type": "pokemon",
    "pokemon": "tinkatink",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-30",
-   "weight": 5.0,
+   "weight": 25.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/iron_island"
@@ -127,9 +127,9 @@
    "id": "iron_island-roggenrola",
    "type": "pokemon",
    "pokemon": "roggenrola",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-28",
-   "weight": 5.0,
+   "weight": 25.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/iron_island"

@@ -37,7 +37,7 @@
    "id": "wayward_cave-gible",
    "type": "pokemon",
    "pokemon": "gible",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-30",
    "weight": 20.0,
    "condition": {
@@ -52,7 +52,7 @@
    "id": "wayward_cave-zubat",
    "type": "pokemon",
    "pokemon": "zubat",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-25",
    "weight": 15.0,
    "condition": {
@@ -67,7 +67,7 @@
    "id": "wayward_cave-onix",
    "type": "pokemon",
    "pokemon": "onix",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-39",
    "weight": 15.0,
    "condition": {

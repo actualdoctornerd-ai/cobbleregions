@@ -22,9 +22,9 @@
    "id": "slowpoke_well-slowpoke",
    "type": "pokemon",
    "pokemon": "slowpoke",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 15.0,
+   "weight": 41.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -52,9 +52,9 @@
    "id": "slowpoke_well-wimpod",
    "type": "pokemon",
    "pokemon": "wimpod",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-25",
-   "weight": 5.0,
+   "weight": 41.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -67,9 +67,9 @@
    "id": "slowpoke_well-tympole",
    "type": "pokemon",
    "pokemon": "tympole",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-29",
-   "weight": 5.0,
+   "weight": 41.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -82,9 +82,9 @@
    "id": "slowpoke_well-dewpider",
    "type": "pokemon",
    "pokemon": "dewpider",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-27",
-   "weight": 5.0,
+   "weight": 41.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -205,6 +205,21 @@
    "bucket": "ultra-rare",
    "level": "41-54",
    "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-slowbro",
+   "type": "pokemon",
+   "pokemon": "slowbro",
+   "bucket": "rare",
+   "level": "37-49",
+   "weight": 20.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"

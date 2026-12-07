@@ -37,7 +37,7 @@
    "id": "whirl_islands-seel",
    "type": "pokemon",
    "pokemon": "seel",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-33",
    "weight": 15.0,
    "condition": {
@@ -82,9 +82,9 @@
    "id": "whirl_islands-frillish",
    "type": "pokemon",
    "pokemon": "frillish",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-34",
-   "weight": 5.0,
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -97,9 +97,9 @@
    "id": "whirl_islands-finizen",
    "type": "pokemon",
    "pokemon": "finizen",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 5.0,
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -190,6 +190,21 @@
    "bucket": "ultra-rare",
    "level": "37-50",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-kingler",
+   "type": "pokemon",
+   "pokemon": "kingler",
+   "bucket": "rare",
+   "level": "28-48",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"

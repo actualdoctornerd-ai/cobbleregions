@@ -4,10 +4,40 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
+   "id": "dragons_den-bagon",
+   "type": "pokemon",
+   "pokemon": "bagon",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-jangmoo",
+   "type": "pokemon",
+   "pokemon": "jangmoo",
+   "bucket": "common",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "dragons_den-goomy",
    "type": "pokemon",
    "pokemon": "goomy",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-30",
    "weight": 5.0,
    "condition": {
@@ -22,7 +52,7 @@
    "id": "dragons_den-dreepy",
    "type": "pokemon",
    "pokemon": "dreepy",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-27",
    "weight": 5.0,
    "condition": {
@@ -37,7 +67,7 @@
    "id": "dragons_den-axew",
    "type": "pokemon",
    "pokemon": "axew",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-32",
    "weight": 5.0,
    "condition": {
@@ -130,6 +160,66 @@
    "bucket": "ultra-rare",
    "level": "55-65",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-shelgon",
+   "type": "pokemon",
+   "pokemon": "shelgon",
+   "bucket": "rare",
+   "level": "30-42",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-hakamoo",
+   "type": "pokemon",
+   "pokemon": "hakamoo",
+   "bucket": "rare",
+   "level": "35-42",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-salamence",
+   "type": "pokemon",
+   "pokemon": "salamence",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 1.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dragons_den"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dragons_den-kommoo",
+   "type": "pokemon",
+   "pokemon": "kommoo",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 1.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dragons_den"

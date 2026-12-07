@@ -52,7 +52,7 @@
    "id": "tohjo_falls-slowpoke",
    "type": "pokemon",
    "pokemon": "slowpoke",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-32",
    "weight": 15.0,
    "condition": {
@@ -127,9 +127,9 @@
    "id": "tohjo_falls-tympole",
    "type": "pokemon",
    "pokemon": "tympole",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-29",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -142,9 +142,9 @@
    "id": "tohjo_falls-ducklett",
    "type": "pokemon",
    "pokemon": "ducklett",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-31",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"

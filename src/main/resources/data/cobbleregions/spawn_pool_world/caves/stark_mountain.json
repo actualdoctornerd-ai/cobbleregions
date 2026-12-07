@@ -22,7 +22,7 @@
    "id": "stark_mountain-weezing",
    "type": "pokemon",
    "pokemon": "weezing",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "35-49",
    "weight": 15.0,
    "condition": {
@@ -37,7 +37,7 @@
    "id": "stark_mountain-rhydon",
    "type": "pokemon",
    "pokemon": "rhydon",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "42-49",
    "weight": 15.0,
    "condition": {
@@ -52,7 +52,7 @@
    "id": "stark_mountain-graveler",
    "type": "pokemon",
    "pokemon": "graveler",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "25-39",
    "weight": 15.0,
    "condition": {
@@ -67,7 +67,7 @@
    "id": "stark_mountain-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "22-46",
    "weight": 15.0,
    "condition": {
@@ -355,6 +355,51 @@
    "bucket": "ultra-rare",
    "level": "30-50",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 7.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-machop",
+   "type": "pokemon",
+   "pokemon": "machop",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-numel",
+   "type": "pokemon",
+   "pokemon": "numel",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"

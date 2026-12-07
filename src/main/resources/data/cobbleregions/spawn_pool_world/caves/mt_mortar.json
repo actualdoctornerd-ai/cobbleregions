@@ -37,7 +37,7 @@
    "id": "mt_mortar-machop",
    "type": "pokemon",
    "pokemon": "machop",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-31",
    "weight": 18.0,
    "condition": {
@@ -52,7 +52,7 @@
    "id": "mt_mortar-rattata",
    "type": "pokemon",
    "pokemon": "rattata",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-25",
    "weight": 11.0,
    "condition": {
@@ -97,9 +97,9 @@
    "id": "mt_mortar-timburr",
    "type": "pokemon",
    "pokemon": "timburr",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-31",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -310,6 +310,21 @@
    "bucket": "ultra-rare",
    "level": "20-42",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-azurill",
+   "type": "pokemon",
+   "pokemon": "azurill",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"

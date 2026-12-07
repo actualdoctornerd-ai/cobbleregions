@@ -52,7 +52,7 @@
    "id": "mt_silver-golduck",
    "type": "pokemon",
    "pokemon": "golduck",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "33-50",
    "weight": 14.0,
    "condition": {
@@ -67,9 +67,9 @@
    "id": "mt_silver-heracross",
    "type": "pokemon",
    "pokemon": "heracross",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "25-50",
-   "weight": 10.0,
+   "weight": 10.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -505,6 +505,66 @@
    "bucket": "ultra-rare",
    "level": "55-65",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-wooper",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 10.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-psyduck",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "rare",
+   "level": "20-32",
+   "weight": 7.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-geodude",
+   "type": "pokemon",
+   "pokemon": "geodude",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 2.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"

@@ -19,6 +19,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "rusturf_tunnel-aron",
+   "type": "pokemon",
+   "pokemon": "aron",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "rusturf_tunnel-loudred",
    "type": "pokemon",
    "pokemon": "loudred",
@@ -37,9 +52,9 @@
    "id": "rusturf_tunnel-woobat",
    "type": "pokemon",
    "pokemon": "woobat",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -52,9 +67,9 @@
    "id": "rusturf_tunnel-nacli",
    "type": "pokemon",
    "pokemon": "nacli",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-28",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -67,9 +82,9 @@
    "id": "rusturf_tunnel-drilbur",
    "type": "pokemon",
    "pokemon": "drilbur",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-33",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -145,6 +160,36 @@
    "bucket": "ultra-rare",
    "level": "31-51",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-lairon",
+   "type": "pokemon",
+   "pokemon": "lairon",
+   "bucket": "rare",
+   "level": "32-43",
+   "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-aggron",
+   "type": "pokemon",
+   "pokemon": "aggron",
+   "bucket": "ultra-rare",
+   "level": "42-53",
+   "weight": 12.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"

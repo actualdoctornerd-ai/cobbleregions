@@ -37,7 +37,7 @@
    "id": "coronet_north-meditite",
    "type": "pokemon",
    "pokemon": "meditite",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-30",
    "weight": 17.0,
    "condition": {
@@ -52,7 +52,7 @@
    "id": "coronet_north-machop",
    "type": "pokemon",
    "pokemon": "machop",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-31",
    "weight": 10.0,
    "condition": {
@@ -67,7 +67,7 @@
    "id": "coronet_north-chingling",
    "type": "pokemon",
    "pokemon": "chingling",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-29",
    "weight": 10.0,
    "condition": {

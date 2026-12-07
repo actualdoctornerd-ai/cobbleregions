@@ -19,6 +19,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "scorched_slab-slugma",
+   "type": "pokemon",
+   "pokemon": "slugma",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "scorched_slab-crobat",
    "type": "pokemon",
    "pokemon": "crobat",
@@ -37,9 +52,9 @@
    "id": "scorched_slab-turtonator",
    "type": "pokemon",
    "pokemon": "turtonator",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "24-49",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -52,9 +67,9 @@
    "id": "scorched_slab-larvesta",
    "type": "pokemon",
    "pokemon": "larvesta",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-36",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -67,9 +82,9 @@
    "id": "scorched_slab-charcadet",
    "type": "pokemon",
    "pokemon": "charcadet",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-26",
-   "weight": 5.0,
+   "weight": 50.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -115,6 +130,36 @@
    "bucket": "ultra-rare",
    "level": "21-53",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-magcargo",
+   "type": "pokemon",
+   "pokemon": "magcargo",
+   "bucket": "rare",
+   "level": "38-43",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"

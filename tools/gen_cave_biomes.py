@@ -11,7 +11,10 @@ VANILLA_DATA: the 1.21.1 data generator's output root (java -DbundlerMainClass=n
 species' usual levels and its evolutions.
 
 Rules (decided 2026-12-04): only these tables spawn in a cave biome; levels are Cobblemon's usual range raised to at
-least 20, and 55-65 for anything whose usual range reaches 55+; water species spawn in the cave's water and on a rod."""
+least 20, and 55-65 for anything whose usual range reaches 55+; water species spawn in the cave's water and on a rod.
+P-11 (2026-12-07): every species' whole evolution line spawns (see family()).
+
+VANILLA_DATA may be '-' to rewrite only the spawn tables and cave_biomes.json (the biome copies stay as they are)."""
 import json, os, re, sys, unicodedata, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -83,12 +86,20 @@ def norm(name):
 
 
 def species_data(jar):
-    """Cobblemon's usual level range per species {key: (lo, hi)} and every species key."""
-    lv, keys = {}, set()
+    """Cobblemon's usual level range per species {key: (lo, hi)}, every species key, and the evolution links
+    {key: (pre-evolution or None, [evolutions])}, plain forms only (a regional form's own line, Hisuian Sneasel to
+    Sneasler, isn't the cave's species' line)."""
+    lv, keys, evo = {}, set(), {}
     with zipfile.ZipFile(jar) as z:
         for n in z.namelist():
             if n.startswith('data/cobblemon/species/') and n.endswith('.json'):
-                keys.add(n.rsplit('/', 1)[1][:-5])
+                k = n.rsplit('/', 1)[1][:-5]
+                keys.add(k)
+                try: d = json.loads(z.read(n))
+                except Exception: continue
+                pre = (d.get('preEvolution') or '').strip()
+                nxt = [e.get('result', '').strip() for e in d.get('evolutions', [])]
+                evo[k] = (pre if pre and ' ' not in pre else None, [r for r in nxt if r and ' ' not in r])
             if n.startswith('data/cobblemon/spawn_pool_world/') and n.endswith('.json'):
                 try: d = json.loads(z.read(n))
                 except Exception: continue
@@ -98,7 +109,52 @@ def species_data(jar):
                     if p and m:
                         lo, hi = int(m.group(1)), int(m.group(2))
                         o = lv.get(p[0]); lv[p[0]] = (min(lo, o[0]), max(hi, o[1])) if o else (lo, hi)
-    return lv, keys
+    return lv, keys, evo
+
+
+def rarer(bucket, steps=1):
+    return BUCKETS[min(len(BUCKETS) - 1, BUCKETS.index(bucket) + steps)]
+
+
+COMMON_LINES = 5
+
+
+def widen_common(rows, root):
+    """P-11 (maintainer 2026-12-07): Cobblemon picks the bucket first and common is ~90% of it, so a cave with one to
+    three common species (Mt. Silver: Ursaring, Donphan, Quagsire; Ruins of Alph: Unown) met little else. Until the
+    common bucket holds COMMON_LINES evolution lines, the cave's most frequent uncommon game species move up to it, then
+    its fitting additions (+), one per line. (A cave still short gets more additions, written as common in the
+    proposal.) A species moved up weighs at least half the lightest game common: at its old weight (5 for an addition)
+    Ruins of Alph's common bucket was still 83% Unown."""
+    lines = {root(k) for b, k, w, g in rows if b == 'common'}
+    game = [w for b, k, w, g in rows if b == 'common' and g == '']
+    least = min(game) / 2 if game else 0
+    order = sorted((r for r in rows if r[0] == 'uncommon' and r[3] == ''), key=lambda r: -r[2]) +             sorted((r for r in rows if r[0] != 'common' and r[3] == '+'), key=lambda r: (BUCKETS.index(r[0]), -r[2]))
+    for b, k, w, g in order:
+        if len(lines) >= COMMON_LINES: break
+        if root(k) in lines: continue
+        lines.add(root(k))
+        rows = [('common', k2, max(w2, least), g2) if k2 == k else (b2, k2, w2, g2) for b2, k2, w2, g2 in rows]
+    return rows
+
+
+def family(rows, evo, keys):
+    """P-11: a table's species plus the rest of their evolution lines, earlier stages and later ones, branches too
+    (Mt. Silver had Golbat without Zubat, Quagsire without Wooper). A stage not on the table takes the rarity rule of
+    the cave-biomes proposal: a later one is a step rarer than the one it evolves from, an earlier one as rare as the one
+    it evolves into; at least rare either way, at half its weight. Returns [(bucket, key, weight, added)]."""
+    out, have = [], {}
+    for bucket, k, w, _ in rows:
+        if k not in have: have[k] = len(out); out.append((bucket, k, w, False))
+    i = 0
+    while i < len(out):
+        bucket, k, w, _ = out[i]; i += 1
+        pre, nxt = evo.get(k, (None, []))
+        links = ([(pre, max(bucket, 'rare', key=BUCKETS.index))] if pre else []) +                 [(n, max(rarer(bucket), 'rare', key=BUCKETS.index)) for n in nxt]
+        for n, b in links:
+            if n in have or n not in keys: continue
+            have[n] = len(out); out.append((b, n, max(1.0, w / 2), True))
+    return out
 
 
 def key(name):
@@ -115,7 +171,8 @@ def levels(k, lv):
 
 
 def tables(md):
-    """{section: {'land'|'water': [(bucket, species, weight)]}} from the proposal."""
+    """{section: {'land'|'water': [(bucket, species, weight, marks)]}} from the proposal (marks: '' on the game's
+    table, '+' an addition, '↑' or '+↑' an evolution of one)."""
     out, cur, hab = {}, None, None
     for line in open(md, encoding='utf-8'):
         if line.startswith('### '):
@@ -130,33 +187,42 @@ def tables(md):
             item = item.strip()
             w = re.match(r'(.+?)([↑+]*)\s+(\d+(?:\.\d+)?|·)$', item)
             name, wt = (w.group(1), w.group(3)) if w else (re.sub(r'[↑+]+$', '', item), '10')
-            cur[hab].append((m.group(1), name.strip(), 5.0 if wt == '·' else max(1.0, float(wt))))
+            marks = w.group(2) if w else re.search(r'[↑+]*$', item).group(0)
+            cur[hab].append((m.group(1), name.strip(), 5.0 if wt == '·' else max(1.0, float(wt)), marks))
     return out
 
 
 def main(vanilla, jar):
-    lv, keys = species_data(jar)
+    lv, keys, evo = species_data(jar)
+
+    def root(k):
+        while evo.get(k, (None,))[0]: k = evo[k][0]
+        return k
     tabs = tables(os.path.join(ROOT, 'docs', 'proposals', 'cave-biomes.md'))
     bdir = os.path.join(RES, 'data', 'cobbleregions', 'worldgen', 'biome', 'cave')
     sdir = os.path.join(RES, 'data', 'cobbleregions', 'spawn_pool_world', 'caves')
     os.makedirs(bdir, exist_ok=True); os.makedirs(sdir, exist_ok=True)
     mapping, missing = {}, []
     for slug, section, base, names in CAVES:
-        b = json.load(open(os.path.join(vanilla, 'data', 'minecraft', 'worldgen', 'biome', base + '.json'), encoding='utf-8'))
-        b['features'] = [[f for f in step if f not in DROP] for step in b['features']]
-        json.dump(b, open(os.path.join(bdir, slug + '.json'), 'w', encoding='utf-8'), indent=2)
+        if vanilla != '-':
+            b = json.load(open(os.path.join(vanilla, 'data', 'minecraft', 'worldgen', 'biome', base + '.json'), encoding='utf-8'))
+            b['features'] = [[f for f in step if f not in DROP] for step in b['features']]
+            json.dump(b, open(os.path.join(bdir, slug + '.json'), 'w', encoding='utf-8'), indent=2)
         for n in names: mapping[norm(n)] = slug
         t = tabs.get(section)
         if t is None: raise SystemExit(f'no table for {section}')
         spawns = []
         biome = f'cobbleregions:cave/{slug}'
+        added = []
         for hab in ('land', 'water'):
-            seen = set()
-            for bucket, name, w in t[hab]:
+            rows = []
+            for bucket, name, w, marks in t[hab]:
                 k = key(name)
                 if k not in keys: missing.append(f'{section}: {name}'); continue
-                if k in seen: continue
-                seen.add(k)
+                rows.append((bucket, k, w, marks))
+            if hab == 'land': rows = widen_common(rows, root)
+            for bucket, k, w, extra in family(rows, evo, keys):
+                if extra: added.append(f'{k} ({bucket})')
                 base_entry = {'type': 'pokemon', 'pokemon': k, 'bucket': bucket, 'level': levels(k, lv), 'weight': w,
                               'condition': {'biomes': [biome], 'canSeeSky': False}}
                 if hab == 'land':
@@ -167,7 +233,7 @@ def main(vanilla, jar):
                                    'condition': {'biomes': [biome]}})
         json.dump({'enabled': True, 'neededInstalledMods': [], 'neededUninstalledMods': [], 'spawns': spawns},
                   open(os.path.join(sdir, slug + '.json'), 'w', encoding='utf-8'), indent=1)
-        print(f'{slug:28s} {base:16s} {len(spawns):3d} spawns')
+        print(f'{slug:28s} {base:16s} {len(spawns):3d} spawns' + (f'; line members added: {", ".join(added)}' if added else ''))
     dd = os.path.join(RES, 'data', 'cobbleregions')
     json.dump(mapping, open(os.path.join(dd, 'cave_biomes.json'), 'w', encoding='utf-8'), indent=1, sort_keys=True)
     if missing: print('not in Cobblemon (skipped):', '; '.join(missing))

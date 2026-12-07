@@ -542,6 +542,201 @@
     "canSeeSky": false
    },
    "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-medicham",
+   "type": "pokemon",
+   "pokemon": "medicham",
+   "bucket": "rare",
+   "level": "37-43",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-chimecho",
+   "type": "pokemon",
+   "pokemon": "chimecho",
+   "bucket": "rare",
+   "level": "24-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-xatu",
+   "type": "pokemon",
+   "pokemon": "xatu",
+   "bucket": "rare",
+   "level": "25-47",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-abra",
+   "type": "pokemon",
+   "pokemon": "abra",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-farigiraf",
+   "type": "pokemon",
+   "pokemon": "farigiraf",
+   "bucket": "rare",
+   "level": "32-45",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-hypno",
+   "type": "pokemon",
+   "pokemon": "hypno",
+   "bucket": "rare",
+   "level": "26-48",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-togetic",
+   "type": "pokemon",
+   "pokemon": "togetic",
+   "bucket": "ultra-rare",
+   "level": "20-41",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-jynx",
+   "type": "pokemon",
+   "pokemon": "jynx",
+   "bucket": "ultra-rare",
+   "level": "30-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-electabuzz",
+   "type": "pokemon",
+   "pokemon": "electabuzz",
+   "bucket": "ultra-rare",
+   "level": "30-49",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-shelgon",
+   "type": "pokemon",
+   "pokemon": "shelgon",
+   "bucket": "ultra-rare",
+   "level": "30-42",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-hattrem",
+   "type": "pokemon",
+   "pokemon": "hattrem",
+   "bucket": "ultra-rare",
+   "level": "32-37",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-togekiss",
+   "type": "pokemon",
+   "pokemon": "togekiss",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_northeast-electivire",
+   "type": "pokemon",
+   "pokemon": "electivire",
+   "bucket": "ultra-rare",
+   "level": "45-54",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_northeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
   }
  ]
 }

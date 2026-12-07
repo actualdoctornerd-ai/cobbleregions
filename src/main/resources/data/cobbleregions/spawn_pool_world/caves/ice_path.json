@@ -67,9 +67,9 @@
    "id": "ice_path-jynx",
    "type": "pokemon",
    "pokemon": "jynx",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "30-46",
-   "weight": 7.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -112,9 +112,9 @@
    "id": "ice_path-vanillite",
    "type": "pokemon",
    "pokemon": "vanillite",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-31",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -265,6 +265,21 @@
    "bucket": "ultra-rare",
    "level": "20-30",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-smoochum",
+   "type": "pokemon",
+   "pokemon": "smoochum",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"

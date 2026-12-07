@@ -37,9 +37,9 @@
    "id": "fiery_path-torkoal",
    "type": "pokemon",
    "pokemon": "torkoal",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "22-47",
-   "weight": 10.0,
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"
@@ -52,9 +52,9 @@
    "id": "fiery_path-slugma",
    "type": "pokemon",
    "pokemon": "slugma",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-25",
-   "weight": 10.0,
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"
@@ -67,9 +67,9 @@
    "id": "fiery_path-machop",
    "type": "pokemon",
    "pokemon": "machop",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-31",
-   "weight": 5.0,
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"

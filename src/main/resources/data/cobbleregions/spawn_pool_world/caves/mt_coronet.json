@@ -52,7 +52,7 @@
    "id": "mt_coronet-medicham",
    "type": "pokemon",
    "pokemon": "medicham",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "37-43",
    "weight": 17.0,
    "condition": {
@@ -67,7 +67,7 @@
    "id": "mt_coronet-bronzong",
    "type": "pokemon",
    "pokemon": "bronzong",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "33-50",
    "weight": 12.0,
    "condition": {
@@ -82,7 +82,7 @@
    "id": "mt_coronet-machoke",
    "type": "pokemon",
    "pokemon": "machoke",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "28-41",
    "weight": 10.0,
    "condition": {
@@ -475,6 +475,51 @@
    "bucket": "ultra-rare",
    "level": "40-49",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_coronet"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_coronet-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_coronet"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_coronet-hoothoot",
+   "type": "pokemon",
+   "pokemon": "hoothoot",
+   "bucket": "rare",
+   "level": "20-26",
+   "weight": 1.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_coronet"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_coronet-whismur",
+   "type": "pokemon",
+   "pokemon": "whismur",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_coronet"

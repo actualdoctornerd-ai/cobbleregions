@@ -37,7 +37,7 @@
    "id": "coronet_south-meditite",
    "type": "pokemon",
    "pokemon": "meditite",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-30",
    "weight": 17.0,
    "condition": {
@@ -52,7 +52,7 @@
    "id": "coronet_south-cleffa",
    "type": "pokemon",
    "pokemon": "cleffa",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-25",
    "weight": 12.0,
    "condition": {
@@ -67,7 +67,7 @@
    "id": "coronet_south-machop",
    "type": "pokemon",
    "pokemon": "machop",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-31",
    "weight": 10.0,
    "condition": {
@@ -369,6 +369,36 @@
    "pokemon": "boldore",
    "bucket": "ultra-rare",
    "level": "25-39",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "rare",
+   "level": "22-46",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "ultra-rare",
+   "level": "41-54",
    "weight": 2.0,
    "condition": {
     "biomes": [

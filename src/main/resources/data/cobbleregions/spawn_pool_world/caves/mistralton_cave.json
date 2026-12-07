@@ -127,9 +127,9 @@
    "id": "mistralton_cave-varoom",
    "type": "pokemon",
    "pokemon": "varoom",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-30",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mistralton_cave"
@@ -265,6 +265,21 @@
    "bucket": "ultra-rare",
    "level": "31-51",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mistralton_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mistralton_cave-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mistralton_cave"

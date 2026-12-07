@@ -37,9 +37,9 @@
    "id": "rock_tunnel-zubat",
    "type": "pokemon",
    "pokemon": "zubat",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-25",
-   "weight": 10.0,
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"
@@ -52,9 +52,9 @@
    "id": "rock_tunnel-onix",
    "type": "pokemon",
    "pokemon": "onix",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-39",
-   "weight": 10.0,
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"
@@ -67,9 +67,9 @@
    "id": "rock_tunnel-machop",
    "type": "pokemon",
    "pokemon": "machop",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-31",
-   "weight": 10.0,
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"

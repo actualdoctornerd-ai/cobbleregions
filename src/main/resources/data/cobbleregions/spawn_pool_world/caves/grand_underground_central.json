@@ -527,6 +527,141 @@
     "canSeeSky": false
    },
    "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-vibrava",
+   "type": "pokemon",
+   "pokemon": "vibrava",
+   "bucket": "rare",
+   "level": "35-40",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-sandslash",
+   "type": "pokemon",
+   "pokemon": "sandslash",
+   "bucket": "ultra-rare",
+   "level": "22-45",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-gliscor",
+   "type": "pokemon",
+   "pokemon": "gliscor",
+   "bucket": "ultra-rare",
+   "level": "38-51",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-ursaring",
+   "type": "pokemon",
+   "pokemon": "ursaring",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "ultra-rare",
+   "level": "25-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-naclstack",
+   "type": "pokemon",
+   "pokemon": "naclstack",
+   "bucket": "ultra-rare",
+   "level": "24-36",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-rhyperior",
+   "type": "pokemon",
+   "pokemon": "rhyperior",
+   "bucket": "ultra-rare",
+   "level": "44-54",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-flygon",
+   "type": "pokemon",
+   "pokemon": "flygon",
+   "bucket": "ultra-rare",
+   "level": "45-52",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-ursaluna",
+   "type": "pokemon",
+   "pokemon": "ursaluna",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
   }
  ]
 }

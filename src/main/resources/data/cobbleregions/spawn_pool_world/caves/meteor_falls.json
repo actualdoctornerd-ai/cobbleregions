@@ -67,9 +67,9 @@
    "id": "meteor_falls-noibat",
    "type": "pokemon",
    "pokemon": "noibat",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-25",
-   "weight": 5.0,
+   "weight": 12.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -82,9 +82,9 @@
    "id": "meteor_falls-minior",
    "type": "pokemon",
    "pokemon": "minior",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "25-50",
-   "weight": 5.0,
+   "weight": 12.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -250,6 +250,21 @@
    "bucket": "ultra-rare",
    "level": "27-48",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-cleffa",
+   "type": "pokemon",
+   "pokemon": "cleffa",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"

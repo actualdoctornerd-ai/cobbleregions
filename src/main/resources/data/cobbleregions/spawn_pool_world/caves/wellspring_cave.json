@@ -67,9 +67,9 @@
    "id": "wellspring_cave-toedscool",
    "type": "pokemon",
    "pokemon": "toedscool",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-34",
-   "weight": 5.0,
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wellspring_cave"
@@ -82,9 +82,9 @@
    "id": "wellspring_cave-noibat",
    "type": "pokemon",
    "pokemon": "noibat",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-25",
-   "weight": 5.0,
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wellspring_cave"
@@ -97,9 +97,9 @@
    "id": "wellspring_cave-nacli",
    "type": "pokemon",
    "pokemon": "nacli",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-28",
-   "weight": 5.0,
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wellspring_cave"
@@ -205,6 +205,36 @@
    "bucket": "ultra-rare",
    "level": "22-49",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wellspring_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wellspring_cave-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wellspring_cave"

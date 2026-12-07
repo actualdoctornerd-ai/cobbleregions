@@ -82,7 +82,7 @@
    "id": "victory_road_kanto-onix",
    "type": "pokemon",
    "pokemon": "onix",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-39",
    "weight": 15.0,
    "condition": {
@@ -280,6 +280,81 @@
    "bucket": "ultra-rare",
    "level": "44-54",
    "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-teddiursa",
+   "type": "pokemon",
+   "pokemon": "teddiursa",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-phanpy",
+   "type": "pokemon",
+   "pokemon": "phanpy",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"

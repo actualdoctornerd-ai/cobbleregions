@@ -46,6 +46,16 @@ their exact percentages.
 3. The named route caves become biomes too.
 4. Gible is uncommon in Wayward Cave.
 
+**Decided (2026-12-07, P-11):** no cave's spawns may be bland. The generator (`tools/gen_cave_biomes.py`) applies these
+on top of the tables below:
+1. Every species' whole evolution line spawns. A stage missing from a table is added, at least rare, at half its
+   relative's weight: an earlier stage as rare as the one it evolves into, a later one a step rarer (Mt. Silver gets
+   Zubat, Geodude, Wooper, Psyduck).
+2. The common bucket (~90% of encounters) holds at least 5 evolution lines on the cave floor. The cave's most
+   frequent uncommon game species move up first, then its additions (+); one per line, each at least half the weight
+   of the lightest game common. Where that wasn't enough, additions were written in as common: Bagon and Jangmo-o
+   (Dragon's Den), Aron (Rusturf Tunnel), Slugma (Scorched Slab), Spheal (Shoal Cave).
+
 ## Caves with no wild Pokémon in the games
 
 - **Underground Path (Routes 5-6, 7-8):** none. Proposal: no biome.
@@ -108,6 +118,7 @@ Newer-generation additions: Roggenrola (rocky, dazzling), Cryogonal (icy), Toeds
 
 ### Dragon's Den
 - **Cave floor:**
+  - common: Bagon+ 5, Jangmo-o+ 5
   - rare: Goomy+ 5, Dreepy+ 5, Axew+ 5
   - ultra-rare: Sliggoo+↑ 2, Haxorus+↑ 2, Goodra+↑ 2, Fraxure+↑ 2, Drakloak+↑ 2, Dragapult+↑ 2
 - **Water (surf / fishing):**
@@ -211,6 +222,7 @@ Newer-generation additions: Roggenrola (rocky, dazzling), Cryogonal (icy), Toeds
 
 ### Shoal Cave
 - **Cave floor:**
+  - common: Spheal+ 5
   - rare: Eiscue+ 5, Cetoddle+ 5, Binacle+ 5, Bergmite+ 5, Graveler ·, Geodude ·, Dewgong ·, Delibird ·, Cubchoo ·
   - ultra-rare: Cetitan+↑ 2, Barbaracle+↑ 2, Avalugg+↑ 2, Golem↑ ·, Beartic↑ ·
 - **Water (surf / fishing):**
@@ -244,7 +256,7 @@ Newer-generation additions: Roggenrola (rocky, dazzling), Cryogonal (icy), Toeds
 
 ### Scorched Slab
 - **Cave floor:**
-  - common: Golbat 100
+  - common: Golbat 100, Slugma+ 50
   - rare: Crobat↑ 50, Turtonator+ 5, Larvesta+ 5, Charcadet+ 5
   - ultra-rare: Volcarona+↑ 2, Ceruledge+↑ 2, Armarouge+↑ 2
 - **Water (surf / fishing):**
@@ -447,7 +459,7 @@ Newer-generation additions: Roggenrola (rocky, dazzling), Cryogonal (icy), Toeds
 
 ### Rusturf Tunnel
 - **Cave floor:**
-  - common: Whismur 100
+  - common: Whismur 100, Aron+ 50
   - rare: Loudred↑ 50, Woobat+ 5, Nacli+ 5, Drilbur+ 5
   - ultra-rare: Exploud↑ 25, Swoobat+↑ 2, Naclstack+↑ 2, Garganacl+↑ 2, Excadrill+↑ 2
 

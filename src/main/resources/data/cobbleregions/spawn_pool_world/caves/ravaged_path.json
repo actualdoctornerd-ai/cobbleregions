@@ -67,9 +67,9 @@
    "id": "ravaged_path-woobat",
    "type": "pokemon",
    "pokemon": "woobat",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ravaged_path"
@@ -82,9 +82,9 @@
    "id": "ravaged_path-tympole",
    "type": "pokemon",
    "pokemon": "tympole",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-29",
-   "weight": 5.0,
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ravaged_path"
@@ -175,6 +175,51 @@
    "bucket": "ultra-rare",
    "level": "31-51",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "rare",
+   "level": "22-46",
+   "weight": 32.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-golduck",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "rare",
+   "level": "33-50",
+   "weight": 17.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ravaged_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ravaged_path-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "ultra-rare",
+   "level": "41-54",
+   "weight": 16.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ravaged_path"

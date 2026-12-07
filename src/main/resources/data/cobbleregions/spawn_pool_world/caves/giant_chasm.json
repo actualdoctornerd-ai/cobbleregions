@@ -37,7 +37,7 @@
    "id": "giant_chasm-clefairy",
    "type": "pokemon",
    "pokemon": "clefairy",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-32",
    "weight": 17.0,
    "condition": {
@@ -52,7 +52,7 @@
    "id": "giant_chasm-ditto",
    "type": "pokemon",
    "pokemon": "ditto",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-29",
    "weight": 15.0,
    "condition": {
@@ -67,7 +67,7 @@
    "id": "giant_chasm-vanillish",
    "type": "pokemon",
    "pokemon": "vanillish",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "35-40",
    "weight": 12.0,
    "condition": {
@@ -340,6 +340,81 @@
    "bucket": "ultra-rare",
    "level": "20-30",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-swinub",
+   "type": "pokemon",
+   "pokemon": "swinub",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 14.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-cleffa",
+   "type": "pokemon",
+   "pokemon": "cleffa",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 8.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-vanillite",
+   "type": "pokemon",
+   "pokemon": "vanillite",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-beldum",
+   "type": "pokemon",
+   "pokemon": "beldum",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/giant_chasm"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "giant_chasm-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/giant_chasm"

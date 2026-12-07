@@ -37,9 +37,9 @@
    "id": "dark_cave-dunsparce",
    "type": "pokemon",
    "pokemon": "dunsparce",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-42",
-   "weight": 16.0,
+   "weight": 17.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -67,9 +67,9 @@
    "id": "dark_cave-wobbuffet",
    "type": "pokemon",
    "pokemon": "wobbuffet",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-41",
-   "weight": 8.0,
+   "weight": 17.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -97,9 +97,9 @@
    "id": "dark_cave-woobat",
    "type": "pokemon",
    "pokemon": "woobat",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 5.0,
+   "weight": 17.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -235,6 +235,21 @@
    "bucket": "ultra-rare",
    "level": "41-54",
    "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-wynaut",
+   "type": "pokemon",
+   "pokemon": "wynaut",
+   "bucket": "rare",
+   "level": "20-26",
+   "weight": 8.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"

@@ -214,6 +214,81 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "victory_road_unova-roggenrola",
+   "type": "pokemon",
+   "pokemon": "roggenrola",
+   "bucket": "rare",
+   "level": "20-28",
+   "weight": 40.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-shuppet",
+   "type": "pokemon",
+   "pokemon": "shuppet",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 35.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-golett",
+   "type": "pokemon",
+   "pokemon": "golett",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-deino",
+   "type": "pokemon",
+   "pokemon": "deino",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_unova-drilbur",
+   "type": "pokemon",
+   "pokemon": "drilbur",
+   "bucket": "rare",
+   "level": "20-33",
+   "weight": 2.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "victory_road_unova-poliwag-water",
    "type": "pokemon",
    "pokemon": "poliwag",
@@ -467,6 +542,35 @@
    "bucket": "rare",
    "level": "20-42",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_unova-azurill-water",
+   "type": "pokemon",
+   "pokemon": "azurill",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_unova"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_unova-azurill-rod",
+   "type": "pokemon",
+   "pokemon": "azurill",
+   "bucket": "rare",
+   "level": "20-25",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_unova"

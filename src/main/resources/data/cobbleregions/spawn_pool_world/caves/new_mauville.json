@@ -67,9 +67,9 @@
    "id": "new_mauville-tynamo",
    "type": "pokemon",
    "pokemon": "tynamo",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-28",
-   "weight": 5.0,
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"
@@ -82,9 +82,9 @@
    "id": "new_mauville-klink",
    "type": "pokemon",
    "pokemon": "klink",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-30",
-   "weight": 5.0,
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"
@@ -97,9 +97,9 @@
    "id": "new_mauville-joltik",
    "type": "pokemon",
    "pokemon": "joltik",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 5.0,
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"
@@ -220,6 +220,21 @@
    "bucket": "ultra-rare",
    "level": "39-44",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-grubbin",
+   "type": "pokemon",
+   "pokemon": "grubbin",
+   "bucket": "rare",
+   "level": "20-30",
+   "weight": 2.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"
