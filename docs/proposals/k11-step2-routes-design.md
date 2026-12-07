@@ -11,8 +11,7 @@ items are from [playtest-2026-12-06.md](../agent-notes/playtest-2026-12-06.md) (
    undone by the other. Render: Route 28 by Mt. Silver crosses itself several times (P3).
 2. **Every cave mouth gets a road.** The converter adds an "entrance road" to every mouth no route reaches (50 of
    them). These are the side branches (P5). Victory Road's second one runs on the surface right beside the cave the
-   whole way (render; P4), and
-   Mt. Silver's is the thin dirt path from Route 28 (P12).
+   whole way (render; P4), and Mt. Silver's is the thin dirt path from Route 28 (P12).
 3. **Cave mouths level a big area.** In front of each mouth, the ground is levelled to the mouth's floor for up to 96
    blocks, 28+ blocks wide, until the natural ground drops below the floor. On a hillside that is a long trench; on
    low ground a raised block (P7).
