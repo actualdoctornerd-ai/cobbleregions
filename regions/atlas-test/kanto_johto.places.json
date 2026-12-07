@@ -5649,22 +5649,6 @@
  ],
  "rivers": [
   {
-   "name": "Lake of Rage outlet (interpreted)",
-   "points": [
-    [
-     8,
-     20,
-     115
-    ],
-    [
-     10,
-     20,
-     83
-    ]
-   ],
-   "width": 8
-  },
-  {
    "name": "Proposed Violet drainage",
    "points": [
     [
@@ -5728,6 +5712,11 @@
      7,
      43,
      65
+    ],
+    [
+     8,
+     44,
+     64.0
     ]
    ],
    "width": 10
