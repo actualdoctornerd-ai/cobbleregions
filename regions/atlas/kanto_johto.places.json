@@ -822,7 +822,11 @@
      "cobbleverse:ash"
     ]
    ],
-   "allow": []
+   "allow": [],
+   "npcs": [
+    "oak",
+    "rocket"
+   ]
   },
   {
    "name": "Viridian",
@@ -907,7 +911,10 @@
     "cobbleverse:giovanni"
    ],
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "npcs": [
+    "rocket"
+   ]
   },
   {
    "name": "Pewter",
@@ -996,7 +1003,10 @@
      "cobbleregions:museum"
     ]
    ],
-   "allow": []
+   "allow": [],
+   "npcs": [
+    "rocket"
+   ]
   },
   {
    "name": "Cerulean",
@@ -1081,7 +1091,10 @@
     "cobbleverse:misty"
    ],
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "npcs": [
+    "rocket"
+   ]
   },
   {
    "name": "Lavender",
@@ -1116,7 +1129,11 @@
    ],
    "gym": null,
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "npcs": [
+    "rocket"
+   ],
+   "treeWood": "pale_oak"
   },
   {
    "name": "Vermilion",
@@ -1205,7 +1222,10 @@
      "cobbleregions:fan_club"
     ]
    ],
-   "allow": []
+   "allow": [],
+   "npcs": [
+    "rocket"
+   ]
   },
   {
    "name": "Celadon",
@@ -1375,7 +1395,10 @@
     ]
    ],
    "allow": [],
-   "city": "celadon"
+   "city": "celadon",
+   "npcs": [
+    "rocket"
+   ]
   },
   {
    "name": "Saffron",
@@ -1548,7 +1571,10 @@
     ]
    ],
    "allow": [],
-   "city": "saffron"
+   "city": "saffron",
+   "npcs": [
+    "rocket"
+   ]
   },
   {
    "name": "Fuchsia",
@@ -1633,7 +1659,10 @@
     "cobbleverse:koga"
    ],
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "npcs": [
+    "rocket"
+   ]
   },
   {
    "name": "Cinnabar",
@@ -1687,7 +1716,10 @@
     "cobbleverse:blaine"
    ],
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "npcs": [
+    "rocket"
+   ]
   }
  ],
  "routes": [
@@ -3363,7 +3395,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "ruin": "cobblemon:ruins/luna_henge_ruins"
   },
   {
    "name": "10 / Rock Tunnel",

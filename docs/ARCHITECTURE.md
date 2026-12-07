@@ -217,6 +217,7 @@ are still long: `Columns.column` (~490 lines) and `RoadProfile.profile` (~350).
 | `MaskedContinents`, `MaskedErosion`, `MaskedRidges` | Density-function wraps (section 2.1). |
 | `ShapeFunctions`, `SkyIslandDensity`, `HeightEstimator` | Final-density shaping and ground estimation. |
 | `Cities` (989), `SuburbBand` (611), `CityHarbour` (366), `CityBiome` | Big cities, their band, harbour and biome. |
+| `TownWood` | A town's own tree wood (`treeWood`, Lavender's pale oak): leaves and logs swapped after decoration. |
 | `TownAssembly` (733) | Forced placements (towns, gyms, inserted buildings, landmarks) and the roadside bias, called from `ChunkGeneratorMixin`. |
 | `RoadDecorator` (373), `Bridges`, `Palettes` | Road finishing, bridge decks, surface mixes. |
 | `Centers` | The one Pokemon Center placer (towns without one, route pads): reused templates, a structure start with a beard. |
@@ -334,9 +335,9 @@ fresh world.
 | Building floating, raised or buried | `world/Anchoring`, `world/StructureReference`, `ChunkGeneratorMixin` swap-in; audit with `command/Grounding` |
 | Wrong building in a town, or too few buildings | converter town tables (`TOWN_BUILDINGS`, `VILLAGE_STYLE`), `ChunkGeneratorMixin` (inserts, cap) |
 | Big-city streets, gates or band | `gen/Cities`, `gen/SuburbBand`; the build itself in `prototypes/` then `tools/package_cities.py` |
-| Harbour or pier | `gen/CityHarbour`, `gen/PortDecorator`; converter `PORT_TOWNS` |
+| Harbour or pier | `gen/CityHarbour`, `gen/PortDecorator`; region-plans `towns[].port` |
 | Sea route path | `gen/SeaRoutes`, the `W` tiles in `<region>.features.txt` |
-| Landmark position or height | `<region>.places.json` landmark (`anchor`, `pad`, `offset`), converter `RUINS` / `LANDMARK_PADS`, `world/Anchoring` |
+| Landmark position or height | `<region>.places.json` landmark (`anchor`, `pad`, `offset`), region-plans `maps[].sites` / converter `LANDMARK_PADS`, `world/Anchoring` |
 | A structure appears where it shouldn't | `structureRules` in `cobbleregions.json`, `world/StructureRules`, `mixin/StructureMixin` |
 | NPCs or merchants wrong | `gen/PackWorkers`, `gen/CcsNpcs`, `gen/MerchantSwap`, `gen/NpcFilter` |
 | Missing-mod blocks in our builds | `gen/TemplateCompat` (`FALLBACKS`) |
@@ -349,7 +350,7 @@ fresh world.
 
 | Script | Purpose |
 |---|---|
-| `convert_atlas.py` | Atlas to config folder: the command line, world layout and report. The work is in `tools/atlas/`: `tables.py` (map tuning tables: `BIOME_FIXES`, `PORT_TOWNS`, `RUINS`, `TOWN_BUILDINGS` and more), `terrain.py` (elevation, `ELEVATION_FIXES`), `biomes.py` (biome passes, `SMOOTHING`), `landmass.py`, `places.py`, `caves.py`, `ports.py`. See [guides/converter.md](guides/converter.md). |
+| `convert_atlas.py` | Atlas to config folder: the command line, world layout and report. The work is in `tools/atlas/`: `tables.py` (tuning tables such as `TOWN_BUILDINGS`, and the loaders that fill the per-region tables from the maps), `terrain.py` (elevation), `biomes.py` (biome passes, `SMOOTHING`), `landmass.py`, `places.py`, `caves.py`, `ports.py`. See [guides/converter.md](guides/converter.md). |
 | `render_cobbleregions_maps.py` | PNG review maps of a converted folder (biomes, towns, roads, caves, water, landmarks). |
 | `snapshot.py` | Before/after check for refactors: converter output, renders, `validateRegions` and fixed-seed previews, compared with the last run. See [guides/testing.md](guides/testing.md#before-and-after-snapshot). |
 | `render_biome_audit.py` | Biome crops of known places, for biome reviews. |

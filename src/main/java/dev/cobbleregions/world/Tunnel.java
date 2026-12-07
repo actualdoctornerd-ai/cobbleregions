@@ -30,6 +30,8 @@ public final class Tunnel {
     volatile double[] profile;
     /** Prototype (C-04): natural chambers open round this cave route's middle stretch (see hall). */
     boolean natural;
+    /** The Cobblemon ruins this cave's grottos get instead of its style's (places.json "ruin"), or null. */
+    public String ruin;
     Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {
         this.name = name; this.style = style; this.halfWidth = halfWidth;
         this.px = poly[0]; this.pz = poly[1]; this.ps = poly[2];

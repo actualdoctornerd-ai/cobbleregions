@@ -58,6 +58,39 @@ def boat_routes(m):
             yield cs, [[t['x'], t['y']], [end[0], end[1]]] if isinstance(end, (list, tuple)) else [[t['x'], t['y']], [end['x'], end['y']]]
 
 
+def outline(ax, shape, label, color, ls='-', scale=1.0):
+    """A correction's area (["ellipse", cx, cy, rx, ry] or ["poly", [[x, y], ...]], planning units) with its label."""
+    from matplotlib.patches import Ellipse, Polygon
+    if shape[0] == 'ellipse':
+        _, cx, cy, rx, ry = shape
+        ax.add_patch(Ellipse((cx, cy), 2 * rx, 2 * ry, fill=False, ec=color, ls=ls, lw=0.8))
+        at = (cx, cy)
+    else:
+        pts = [(x / scale, y / scale) for x, y in shape[1]]
+        ax.add_patch(Polygon(pts, closed=True, fill=False, ec=color, ls=ls, lw=0.8))
+        at = (sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts))
+    ax.text(at[0], at[1], label, fontsize=4, ha='center', va='center', color=color,
+            bbox=dict(boxstyle='round,pad=0.05', fc='white', ec='none', alpha=0.5))
+
+
+def site_spot(m, s):
+    """Where a site (maps[].sites) is drawn, or None: its atlas spot, a town, a landmark or a legendary point."""
+    at = s['at']
+    if at[0] == 'point':
+        return at[1], at[2]
+    if at[0] == 'town':
+        t = next((t for t in m['towns'] if t['name'] == at[1]), None)
+        return (t['x'] + 0.12 * at[2][0], t['y'] + 0.12 * at[2][1]) if t else None
+    if at[0] in ('landmark', 'legendary'):
+        pool = m.get('landmarks', []) if at[0] == 'landmark' else (m.get('legendary') or {}).get('points', [])
+        p = next((p for p in pool if p.get('id', p.get('code')) == at[1] and 'x' in p), None)
+        return (p['x'], p['y']) if p else None
+    if at[0] == 'route':
+        rt = next((r for r in m['routes'] if r['name'].startswith(at[1])), None)
+        return (sum(x for x, _ in rt['pts']) / len(rt['pts']), sum(y for _, y in rt['pts']) / len(rt['pts'])) if rt else None
+    return None
+
+
 def land_mask(m, atlas):
     B = atlas['biomes']
     return np.array([[B.get(ch, ['', '', '', '', 'ocean'])[4] != 'ocean' for ch in row] for row in m['grid']])
@@ -90,6 +123,14 @@ def biome_map(ax, m, atlas):
     top = sorted(used, key=lambda k: -used[k])[:14]
     handles = [plt.Rectangle((0, 0), 1, 1, color=B[k][2]) for k in top if k in B]
     ax.legend(handles, [B[k][0] for k in top if k in B], loc='lower left', fontsize=6, ncol=2, framealpha=0.8)
+    for e in m.get('biomeFixes', []):   # biome corrections (solid), smoothing-protected places (dotted), added land (dashed)
+        outline(ax, e['shape'], e['label'], '#1a1a1a')
+    for e in m.get('smoothingProtect', []):
+        outline(ax, e['shape'], e['label'], '#6c3483', ':')
+    for e in m.get('landExtensions', []):
+        outline(ax, e['shape'], e['label'], '#7d4e24', '--')
+    for e in m.get('coastFixes', []):   # in atlas tiles
+        outline(ax, ['poly', e['polygon']], e['label'], '#1f6fb2', '--', m.get('subdivisions', 8))
     setup(ax, m, 'Biome')
 
 
@@ -115,6 +156,10 @@ def elevation_map(ax, m, atlas):
             ax.text(p['x'], p['y'] - 0.08, f"{p.get('name', '')} {p.get('target', '')}", fontsize=5, ha='center')
     for lk in e.get('lakes', []):
         ax.add_patch(plt.Circle((lk['x'], lk['y']), lk.get('radius', 0.2), fill=False, ec='#1f6fb2', lw=0.8))
+    for e in m.get('elevationFixes', []):
+        outline(ax, e['shape'], e['label'], '#0b5345')
+    for e in m.get('landExtensions', []):
+        outline(ax, e['shape'], e['label'], '#7d4e24', '--')
     setup(ax, m, 'Elevation (block Y)')
 
 
@@ -150,9 +195,14 @@ def places_map(ax, m, atlas):
         if 'x' in p:
             ax.plot(p['x'], p['y'], '*', color='#f1c40f', mec='k', ms=10)
             ax.text(p['x'], p['y'] + 0.06, p.get('name', ''), fontsize=5, ha='center', va='top', color='#7d6608')
+    for s in m.get('sites', []):   # stand-in structures (maps[].sites)
+        spot = site_spot(m, s)
+        if spot:
+            ax.plot(spot[0], spot[1], 'v', color='#8e44ad', mec='k', ms=4)
+            ax.text(spot[0], spot[1] + 0.05, s['name'], fontsize=4, ha='center', va='top', color='#5b2c6f')
     handles = [plt.Line2D([], [], color=c, ls=s, lw=w) for c, s, w in MODE_STYLE.values()]
-    handles += [plt.Line2D([], [], marker=k, color=c, ls='', mec='k') for k, c in (('s', '#d35400'), ('D', '#16a085'), ('*', '#f1c40f'))]
-    ax.legend(handles, list(MODE_STYLE) + ['city / town', 'landmark', 'legendary site'], loc='lower left', fontsize=6, framealpha=0.8)
+    handles += [plt.Line2D([], [], marker=k, color=c, ls='', mec='k') for k, c in (('s', '#d35400'), ('D', '#16a085'), ('*', '#f1c40f'), ('v', '#8e44ad'))]
+    ax.legend(handles, list(MODE_STYLE) + ['city / town', 'landmark', 'legendary site', 'site (stand-in)'], loc='lower left', fontsize=6, framealpha=0.8)
     setup(ax, m, 'Routes + cities + POI')
 
 
@@ -188,6 +238,15 @@ def caves_map(ax, m, atlas):
     for t in m['towns']:
         ax.plot(t['x'], t['y'], 's', color='none', mec='#7f8c8d', ms=6)
         ax.text(t['x'], t['y'] - 0.08, t['name'], fontsize=5, ha='center', color='#7f8c8d')
+    for e in m.get('caveBiomes', []):   # cave biomes: a circle, or named on the cavern
+        tg = e['target']
+        if tg[0] == 'point':
+            ax.add_patch(plt.Circle((tg[1], tg[2]), tg[3], fill=False, ec='#922b21', ls='--', lw=0.8))
+            ax.text(tg[1], tg[2] + tg[3], f"{e['label']}: {e['biome']}", fontsize=4, ha='center', color='#922b21')
+        else:
+            cs = next((c for c in m['caveSystems'] if c['name'].startswith(tg[1]) and c.get('anchor')), None)
+            if cs:
+                ax.text(cs['anchor'][0], cs['anchor'][1] - 0.1, e['biome'], fontsize=4, ha='center', color='#922b21')
     setup(ax, m, 'Caves (underground)')
 
 

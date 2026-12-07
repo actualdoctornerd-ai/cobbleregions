@@ -50,7 +50,7 @@ public final class CaveTrails {
                 double diff = Math.abs(Math.atan2(Math.sin(a - in), Math.cos(a - in)));
                 if (diff < 0.7) continue;   // not across the way in
                 sc.ruins.add(new double[]{cx + Math.cos(a) * SIDE_R * 0.55, cz + Math.sin(a) * SIDE_R * 0.55});
-                sc.ruinIds.add(ruinFor(t.style, t.name, hh * 7 + i));
+                sc.ruinIds.add(ruinFor(t.style, t.ruin, hh * 7 + i));
             }
             host.sideCaverns.add(sc);
             CobbleRegions.LOG.info("[Cobble Regions] {}: side cavern at {}, {} ({} ruins), passage from s {}", t.name, (int) cx, (int) cz, sc.ruins.size(), (int) s);
@@ -183,14 +183,14 @@ public final class CaveTrails {
         return new double[]{t.px[k] + (t.px[k + 1] - t.px[k]) * f, t.pz[k] + (t.pz[k + 1] - t.pz[k]) * f, dx, dz};
     }
 
-    /** Cobblemon ruins for a grotto, by the cave's style (and Mt. Moon's moon-stone henge). */
-    static List<String> ruinFor(String style, String owner, int hash) {
+    /** Cobblemon ruins for a grotto, by the cave's style, or the cave's own (`ruin`: Mt. Moon's moon-stone henge). */
+    static List<String> ruinFor(String style, String ruin, int hash) {
         String k = style == null ? "" : style.toLowerCase(java.util.Locale.ROOT);
         String r;
         if (k.contains("ice") || k.contains("frozen") || k.contains("snow")) r = "frozen_altar_ruins";
         else if (k.contains("dark") || k.contains("deep")) r = "decaying_crypt_ruins";
         else if (k.contains("volcan") || k.contains("lava") || k.contains("magma")) r = "sunscorched_shaded_ruins";
-        else if (owner.contains("Moon")) r = "luna_henge_ruins";
+        else if (ruin != null) return List.of(ruin);
         else r = new String[]{"toppled_pillars_ruins", "fallen_statue_ruins", "unstable_cave_ruins"}[Math.floorMod(hash, 3)];
         return List.of("cobblemon:ruins/" + r);
     }
@@ -209,7 +209,7 @@ public final class CaveTrails {
                 double out = t.halfWidth + 48 + Math.floorMod(hh, 9), along = Math.floorMod(hh >>> 4, 31) - 15;
                 double bx = p[0] - p[3] * side * out + p[2] * along, bz = p[1] + p[2] * side * out + p[3] * along;
                 double drop = Math.floorMod(hh >>> 9, 12) - 8;
-                host.trails.add(new Trail(t.name + " grotto " + (i + 1), t.style, ruinFor(t.style, t.name, hh >>> 13),
+                host.trails.add(new Trail(t.name + " grotto " + (i + 1), t.style, ruinFor(t.style, t.ruin, hh >>> 13),
                         wigglePath(p[0], p[1], bx, bz, 6, hh), t, s, null, drop, true));
             }
         }
@@ -240,7 +240,7 @@ public final class CaveTrails {
                 if (best == null) break;
                 picked.add(best);
                 int hh = h * 31 + k;
-                host.trails.add(new Trail(cv.name + " grotto " + (k + 1), cv.style, ruinFor(cv.style, cv.name, hh >>> 13),
+                host.trails.add(new Trail(cv.name + " grotto " + (k + 1), cv.style, ruinFor(cv.style, cv.ruin, hh >>> 13),
                         wigglePath(cv.cx, cv.cz, best[0], best[1], 10, hh), null, 0, cv, Math.floorMod(hh >>> 9, 13) - 6, true));
             }
         }

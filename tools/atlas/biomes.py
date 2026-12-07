@@ -1,7 +1,18 @@
 """Biome passes of the atlas converter: fixes, patches, smoothing, land extensions, cave biomes."""
 import argparse, heapq, json, math, os, re, statistics, sys
 from collections import Counter, defaultdict
-from atlas.tables import BIOME_FIXES, LEVEL_Y, REF_TPU, REPLACED, SEA_Y, TILE
+from atlas.tables import (
+    BIOME_FIXES,
+    CAVE_BIOMES,
+    LAKE_TWEAKS,
+    LAND_EXTENSIONS,
+    LEVEL_Y,
+    REF_TPU,
+    REPLACED,
+    SEA_Y,
+    SMOOTHING_PROTECT,
+    TILE,
+)
 from atlas.terrain import add_wetland_pools, in_fix_area, level_mid_y, value_noise
 
 def water_distance(lm):
@@ -106,33 +117,9 @@ SMOOTHING = {
     'min_patch': 64,
     'keep_area': 64,
     'tiny': 16,   # a biome with fewer tiles than this in the whole region is a deliberate speck: kept, not grown to 8x8
-    # places checked right in docs/biome-audit.md (no BIOME_FIXES entry): their tiles may only change within their own
-    # biome group (Eterna Forest may become one forest, but not plains). (region, label, shape) as in BIOME_FIXES.
-    'protect': [
-        ('Sinnoh', 'Eterna Forest', ('ellipse', 2.2, 5.27, 0.5, 0.42)),
-        ('Sinnoh', 'Floaroma meadows', ('ellipse', 1.85, 6.04, 0.3, 0.25)),
-        ('Sinnoh', 'Lake Verity woods', ('ellipse', 0.8, 8.74, 0.25, 0.22)),
-        ('Sinnoh', 'Lake Valor shore', ('ellipse', 7.1, 7.67, 0.3, 0.28)),
-        ('Sinnoh', 'Iron Island', ('ellipse', 1.17, 4.1, 0.2, 0.2)),
-        ('Sinnoh', 'Route 212 north woods', ('poly', [(4.6, 6.95), (5.25, 6.95), (5.3, 7.5), (4.55, 7.5)])),
-        ('Hoenn', 'Route 119 rainforest', ('poly', [(5.35, 2.3), (5.95, 2.3), (5.95, 3.45), (5.35, 3.45)])),
-        ('Hoenn', 'Fortree and Route 120', ('poly', [(4.15, 1.45), (5.3, 1.45), (5.3, 2.6), (4.15, 2.6)])),
-        ('Hoenn', 'Lavaridge', ('ellipse', 2.65, 2.46, 0.25, 0.22)),
-        ('Hoenn', 'Route 114', ('poly', [(0.3, 1.3), (1.55, 1.3), (1.55, 2.05), (2.2, 2.1), (2.2, 3.1), (0.3, 3.1)])),
-        ('Hoenn', 'Sootopolis crater', ('ellipse', 7.98, 4.11, 0.4, 0.35)),
-        ('Kanto', 'Mt. Moon', ('ellipse', 2.75, 1.47, 0.35, 0.3)),
-        ('Kanto', 'Cinnabar', ('ellipse', 1.39, 6.48, 0.3, 0.3)),
-        ('Johto', 'Ilex Forest', ('ellipse', 3.3, 6.16, 0.35, 0.35)),
-        ('Johto', 'National Park', ('ellipse', 3.3, 3.36, 0.3, 0.3)),
-        ('Johto', 'Mahogany', ('ellipse', 5.3, 2.13, 0.25, 0.25)),
-        ('Johto', 'Ecruteak cherry', ('ellipse', 3.93, 2.13, 0.3, 0.3)),
-        ('Unova', 'Pinwheel Forest', ('ellipse', 8.34, 7.38, 0.4, 0.35)),
-        ('Unova', 'Twist Mountain', ('ellipse', 3.09, 3.27, 0.35, 0.3)),
-        ('Unova', 'Dragonspiral grounds', ('ellipse', 2.84, 1.79, 0.3, 0.3)),
-        ('Unova', 'Village Bridge', ('ellipse', 6.9, 2.56, 0.3, 0.25)),
-        ('Unova', 'White Forest', ('ellipse', 8.08, 5.42, 0.35, 0.3)),
-        ('Unova', 'Giant Chasm', ('ellipse', 8.94, 2.14, 0.35, 0.3)),
-    ],
+    # 'protect' (maps[].smoothingProtect, atlas.tables.SMOOTHING_PROTECT): places checked right in docs/biome-audit.md
+    # (no BIOME_FIXES entry): their tiles may only change within their own biome group (Eterna Forest may become one
+    # forest, but not plains). (region, label, shape) as in BIOME_FIXES.
     'mode_passes': [3, 3, 2, 2],   # window radius per pass (3 = 7x7, 2 = 5x5)
     'upland': {   # levels 6-7
         'minecraft:forest': 'terralith:forested_highlands', 'minecraft:birch_forest': 'terralith:forested_highlands',
@@ -230,7 +217,7 @@ def smooth_biomes(lm):
               for t, ok in fix_ok.items()}
     places = []   # audited places that were already right: (label, tiles)
     for m, xoff in lm.regions:
-        for region, label, shape in SMOOTHING.get('protect', []):
+        for region, label, shape in SMOOTHING_PROTECT:
             if region != m['name']:
                 continue
             seed = lm.seed + sum(map(ord, label))
@@ -666,36 +653,11 @@ def fit_river_levels(lm):
 # land already inside the shape to match. 'min_tpu': only at this many tiles per unit or more (6 = the normal scale): an
 # islet that would crowd the small seas of the test scale (and push sea structures off their spots) is left out there.
 # Extension tiles are their own place: island searches for other sites (small_island, near_town) never claim them.
-LAND_EXTENSIONS = [
-    # Lake of Rage (north of Mahogany via Route 43): in the games it sits inland, wooded hills round it. The atlas frame
-    # ended just north of its shore; add ~200 blocks of forested land north of it before the coast.
-    ('Johto', 'Lake of Rage north woods', ('poly', [(3.7, 0.35), (3.8, -0.2), (4.2, -0.62), (5.0, -0.68), (5.8, -0.62), (6.2, -0.2), (6.2, 0.35)]),
-     'minecraft:forest', {'level': 5}),
-    # Seafoam Islands: twin icy islets on Route 20 between Fuchsia and Cinnabar, over the Seafoam cavern (A1, C3).
-    ('Kanto', 'Seafoam Islands west', ('ellipse', 2.4, 6.58, 0.38, 0.33), 'minecraft:ice_spikes', {'level': 4, 'step': 2}),
-    ('Kanto', 'Seafoam Islands east', ('ellipse', 3.12, 6.64, 0.38, 0.33), 'minecraft:ice_spikes', {'level': 4, 'step': 2}),
-    # The mushroom islet in Kanto's southern sea (B11), clear of Mt. Ember and Birth Island.
-    ('Kanto', 'Mushroom isle', ('ellipse', 2.4, 7.95, 0.42, 0.37), 'minecraft:mushroom_fields', {'level': 2}),
-    # Mt. Pyre: a tall misty mountain on its island (C2), peaking at about Y 180 within three tiles of the shore.
-    # (Mt. Pyre and the Ever Grande cliffs are fitted to the islands of Hoenn's coast redraw, K-10 2026-12-06.)
-    ('Hoenn', 'Mt. Pyre', ('ellipse', 4.67, 4.5, 0.6, 0.6), 'minecraft:forest', {'level': 7, 'step': 3}),
-    # Ever Grande: the island's east half rises in cliffs (D7), away from the town and the League.
-    ('Hoenn', 'Ever Grande cliffs', ('ellipse', 11.37, 5.52, 0.24, 0.2), 'terralith:lush_valley', {'level': 4, 'step': 2, 'min_tpu': 6}),
-    # Mirage Island on Route 130, west of Pacifidlog: a low islet for the mirage isles biome.
-    ('Hoenn', 'Mirage Island', ('ellipse', 5.7, 6.1, 0.45, 0.4), 'terralith:mirage_isles', {'level': 2, 'min_tpu': 6}),
-    # Iron Island: a rocky mine island off Canalave (A5, C3).
-    # (Iron Island and Fullmoon Island are sized to the islets of Sinnoh's coast redraw, K-10 2026-12-05; Iron Island keeps
-    # two tiles more on its west side so the mine's entrance passage surfaces outside the cavern, where the boat lands.)
-    ('Sinnoh', 'Iron Island', ('ellipse', 1.1, 4.26, 0.3, 0.16), 'minecraft:windswept_gravelly_hills', {'level': 4, 'step': 2, 'min_tpu': 6}),
-    # Fullmoon Island off Canalave (Cresselia; B8), beside the pack's own fullmoon_island structure.
-    ('Sinnoh', 'Fullmoon Island', ('ellipse', 1.1, 0.14, 0.34, 0.1), 'terralith:moonlight_grove', {'level': 3, 'min_tpu': 6}),
-]
+# Entries: maps[].landExtensions in regions/source/region-plans.json (atlas.tables.LAND_EXTENSIONS).
 # Named lakes and per-lake options: (region, (x, y) atlas units near the lake centre, name, options). 'rimQuantile' sets
 # which share of the ground round the shore the water sits under (default 0.2, the low ground): 0.5 raises a lake whose
 # rim is low on one side only, so the high side doesn't become a steep bank.
-LAKE_TWEAKS = [
-    ('Johto', (4.8, 0.55), 'Lake of Rage', {'rimQuantile': 0.5}),
-]
+# Entries: maps[].lakeTweaks in regions/source/region-plans.json (atlas.tables.LAKE_TWEAKS).
 
 def apply_land_extensions(lm):
     for m, xoff in lm.regions:
@@ -773,19 +735,7 @@ def apply_land_extensions(lm):
 # 'maxY' (default -64 / 30; the deep dark stays below Y 0, so no sculk reaches a valley floor or cave mouth), so
 # the surface keeps its own biome; ids missing from the world are skipped with a log line. Ice caves have no biome in
 # the pack (Terralith's frostfire caves are replaced), so the Ice Path and Seafoam keep their natural caves.
-CAVE_BIOMES = [
-    # Turnback Cave, the gate to the Distortion World under Mt. Coronet: the deep dark (sculk, the warden's home).
-    ('Sinnoh', 'Turnback Cave', ('cavern', 'Turnback Cave'), 'minecraft:deep_dark', {'ring': 2, 'maxY': 0}),
-    # Fiery Path / Mt. Chimney's depths: hot sulfur caves (VanillaBackport).
-    ('Hoenn', 'Fiery Path', ('cavern', 'Fiery Path'), 'minecraft:sulfur_caves', {'ring': 1}),
-    # Under Route 119's rainforest: lush caves.
-    ('Hoenn', 'Route 119 lush caves', ('point', 5.65, 2.85, 0.45), 'minecraft:lush_caves', {}),
-    # Mt. Moon and Mt. Mortar: dripstone caves.
-    ('Kanto', 'Mt. Moon dripstone', ('point', 2.75, 1.45, 0.4), 'minecraft:dripstone_caves', {}),
-    ('Johto', 'Mt. Mortar dripstone', ('cavern', 'Mt. Mortar'), 'minecraft:dripstone_caves', {'ring': 1}),
-    # Chargestone Cave (Route 6): a crystal cave; dripstone stands in for its glowing stones.
-    ('Unova', 'Chargestone dripstone', ('point', 4.6, 2.2, 0.35), 'minecraft:dripstone_caves', {}),
-]
+# Entries: maps[].caveBiomes in regions/source/region-plans.json (atlas.tables.CAVE_BIOMES).
 
 def cave_biome_areas(lm):
     """CAVE_BIOMES as world circles {label, biome, x, z, radius, minY, maxY} (after the landmass's origin is set)."""

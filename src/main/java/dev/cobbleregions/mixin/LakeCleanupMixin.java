@@ -50,7 +50,7 @@ public abstract class LakeCleanupMixin {
                 Places pl = s.placesAt(x, z);
                 if (pl == null || pl.lakes.isEmpty()) continue;
                 Lake lk = pl.lakeAt(x, z);
-                if (lk == null || lk.name.contains("crater")) continue;
+                if (lk == null || lk.crater) continue;
                 Column c = s.column(x, z);
                 if (!c.hasWater() && lk.guardian != null && c.river() == null && LakeGuardians.frozen(lk, level)) {
                     // over a cavern the column holds no lake water, but a frozen guardian lake still freezes there

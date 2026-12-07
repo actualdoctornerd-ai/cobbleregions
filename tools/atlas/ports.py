@@ -294,7 +294,7 @@ class PortsMixin:
                 used.add(sid_of(e['structure']))
             if e.get('crater'):
                 cr = e['crater']
-                self.lakes.append({'name': f'{name} crater lake', 'circle': [tile[0] + 1, tile[1] + 1, cr['radius']],
+                self.lakes.append({'name': f'{name} crater lake', 'crater': True, 'circle': [tile[0] + 1, tile[1] + 1, cr['radius']],
                                    'below': cr['below'], 'bank': cr['bank'], 'depth': cr['depth'],
                                    **({'fluid': cr['fluid']} if cr.get('fluid') else {})})
                 self.ruins.append((region, name, '(crater lake)', [tile[0] + 1, tile[1] + 1],

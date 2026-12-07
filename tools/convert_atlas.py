@@ -21,6 +21,7 @@ Only the Python standard library is used.
 import argparse, heapq, json, math, os, re, statistics, sys
 from collections import Counter, defaultdict
 from atlas.tables import (
+    load_region_corrections,
     load_region_facts,
     ELEVATION_LEVELS,
     GAP,
@@ -109,6 +110,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
 
     load_region_facts(atlas)   # towns[] fields and maps[].sites
+    load_region_corrections(atlas)   # biome, coast, elevation, land, lake and cave-biome corrections
     defs = []   # the landmasses (world.landmasses): each region map side by side, west to east
     for lmd in atlas['world']['landmasses']:
         regs, x = [], 0

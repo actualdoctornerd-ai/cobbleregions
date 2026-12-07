@@ -377,26 +377,7 @@ LEGENDARY_PATTERNS += ['cobbleverse:kanto_league', 'cobbleverse:johto_league', '
 # docs/ports-and-coastal-towns.md for the game layouts). Each is (region, polygon in atlas tiles (x = column, y = row,
 # the atlas grid is 8 tiles per unit); atlas cells inside become sea (minecraft:ocean, seabed Y 48). Edges are jittered
 # by smooth noise so the new shores are natural; a town's own footprint is never turned to sea.
-ATLAS_COAST_FIXES = [
-    # Castelia: at the southern tip of mainland Unova, its piers facing south; the atlas ran a peninsula 14 rows south.
-    ('Unova', 'Castelia south shore', [(37.4, 64.3), (43.5, 64.4), (44.2, 64.1), (47.0, 64.1), (48.2, 64.5), (52.0, 64.5), (52.0, 79.5), (37.4, 79.5)]),
-    # Driftveil: on the west shore of the bay the Driftveil Drawbridge crosses; the atlas drew the bay as a 1-2 tile channel.
-    ('Unova', 'Driftveil bay', [(30.0, 39.4), (28.6, 41.2), (27.1, 42.0), (27.1, 44.8), (27.7, 47.0), (28.4, 50.0), (29.0, 52.5), (30.0, 53.6),
-                                (33.0, 53.6), (32.9, 50.0), (32.8, 46.0), (33.0, 42.0), (32.4, 39.4)]),
-    # Virbank: port city whose ferry leaves eastward to Castelia; two atlas rows of land kept it off the sea.
-    ('Unova', 'Virbank waterfront', [(24.0, 56.8), (26.6, 56.4), (26.6, 61.2), (24.4, 60.6), (24.0, 59.8)]),
-    # Humilau (built over the sea, Route 21's water to the south) and Undella (on Undella Bay): the atlas had a band of
-    # land between them and the east coast where Route 21 is sea in the games.
-    ('Unova', 'Route 21 sea and Undella Bay', [(81.9, 13.8), (88.5, 13.8), (88.5, 40.5), (83.0, 40.5), (80.5, 37.0), (78.6, 34.5), (78.3, 32.2),
-                                               (78.8, 30.0), (79.6, 26.0), (79.2, 22.0), (78.9, 18.7), (80.3, 18.7), (81.9, 18.6)]),
-    # Cycling Road (Route 17) follows HeartGold/SoulSilver (maintainer, 2026-12-05): a raised road over the sea, with the
-    # sea under it baked into Kanto's map (grid and elevation.bedY). The FireRed/LeafGreen 'Route 17 coast' land fill is gone.
-    # Sinnoh's coast fixes (Canalave west coast, Sunyshore seafront, Route 218 strait, Route 219-220 sea south of Sandgem,
-    # Route 230 sea) are baked into Sinnoh's map, with its coast redrawn from the game's town map (K-10, 2026-12-05).
-    # Kanto, Johto and Hoenn's coasts are redrawn from the games' town maps and baked into their maps (K-10, 2026-12-06),
-    # with Vermilion's harbour bay, Dewford's trimmed island and the Route 103 and Route 118 Surf water in `grid` and
-    # `elevation.bedY`; their coast fixes are gone. Kanto's Cycling Road sea (G-09) stays as the map had it.
-]
+# Entries: maps[].coastFixes in regions/source/region-plans.json (atlas.tables.ATLAS_COAST_FIXES).
 # Biome corrections so places a player knows by their environment look the way the games have them (docs/biome-audit.md).
 # Each: (region, label, shape, to, options). shape: ('ellipse', cx, cy, rx, ry) or ('poly', [(x, y), ...]) in the
 # region's atlas units (towns and landmarks use the same units). to: a biome for every land tile inside, or a dict
@@ -408,235 +389,7 @@ ATLAS_COAST_FIXES = [
 # small). A fix covering fewer land tiles than SMOOTHING['min_patch'] scaled to the grid (16 at the normal scale) gets a
 # warning in the report (G1). Edges are jittered by smooth noise so they never follow tile lines. Town tiles and water are never touched;
 # targets must exist in the atlas legend and survive COBBLEVERSE's biome_replacer (REPLACED). Applied after the places.
-_CORONET_ROCK = {b: 'terralith:rocky_mountains' for b in (
-    'minecraft:birch_forest', 'minecraft:forest', 'minecraft:plains', 'minecraft:taiga', 'minecraft:old_growth_birch_forest',
-    'terralith:valley_clearing', 'terralith:forested_highlands', 'terralith:temperate_highlands', 'minecraft:old_growth_spruce_taiga')}
-BIOME_FIXES = [
-    # --- Sinnoh
-    # Great Marsh: the Safari Zone of mud and reeds directly north of Pastoria; the atlas had patchy swamp among meadow,
-    # forest and valley clearing.
-    ('Sinnoh', 'Great Marsh', ('poly', [(5.3, 7.55), (5.8, 7.4), (6.4, 7.42), (6.95, 7.6), (7.0, 8.0), (6.85, 8.35), (6.55, 8.42),
-                                        (6.2, 8.5), (5.7, 8.45), (5.35, 8.15)]),
-     {'terralith:orchid_swamp': None, '*': 'minecraft:swamp'}, {'max_level': 4}),
-    # Route 212 south of Hearthome: constant rain, mud and marsh pools down to Pastoria (atlas: birch and old-growth
-    # spruce forest). The land the atlas has south of Pastoria joins the same lowland.
-    ('Sinnoh', 'Route 212 south marsh', ('poly', [(4.45, 7.5), (5.0, 7.45), (5.35, 7.7), (5.4, 8.3), (6.0, 8.5), (6.9, 8.5), (7.15, 8.75),
-                                                  (7.1, 9.2), (6.4, 9.3), (5.6, 9.3), (5.0, 9.1), (4.55, 8.8), (4.4, 8.2)]),
-     {'terralith:orchid_swamp': None, '*': 'minecraft:swamp'}, {'max_level': 4}),
-    # The rest of the sea-level wetland (ELEVATION_FIXES 'Great Marsh wetland') draining east to the coast by Route 213.
-    ('Sinnoh', 'Great Marsh lowland', ('poly', [(5.3, 7.45), (7.0, 7.45), (7.1, 8.6), (7.75, 8.85), (7.8, 9.5), (5.3, 9.65)]),
-     {'terralith:orchid_swamp': None, '*': 'minecraft:swamp'}, {'max_level': 0}),
-    # Snowpoint, Lake Acuity and Routes 216-217: all deep snow in the games; the atlas left bare rock, forested highlands
-    # and shrubland between the snow biomes.
-    ('Sinnoh', 'Northern snowfield (Routes 216-217, Acuity, Snowpoint)',
-     ('poly', [(1.8, -0.5), (5.3, -0.5), (5.3, 2.2), (5.0, 2.9), (4.6, 3.05), (3.9, 3.0), (3.3, 3.05), (2.6, 2.95), (1.8, 2.8)]),
-     {'terralith:rocky_mountains': 'minecraft:snowy_slopes', 'terralith:forested_highlands': 'minecraft:snowy_taiga',
-      'terralith:cold_shrubland': 'minecraft:snowy_plains', 'minecraft:taiga': 'minecraft:snowy_taiga', 'minecraft:forest': 'minecraft:snowy_taiga',
-      'terralith:birch_taiga': 'minecraft:snowy_taiga', 'minecraft:plains': 'minecraft:snowy_plains', 'minecraft:old_growth_spruce_taiga': 'minecraft:snowy_taiga'}, {}),
-    # Mt. Coronet: bare rock up high with a snowy summit (Spear Pillar); the atlas had snowy badlands at the summit and
-    # birch/plain forest on the upper slopes.
-    ('Sinnoh', 'Mt. Coronet high ground', ('poly', [(3.7, 3.0), (5.3, 3.0), (5.4, 5.0), (5.2, 7.3), (3.8, 7.3), (3.6, 5.0)]),
-     dict(_CORONET_ROCK, **{'terralith:snowy_badlands': 'minecraft:jagged_peaks', 'terralith:wintry_forest': 'minecraft:snowy_slopes'}),
-     {'min_level': 8}),
-    # --- Unova
-    # P2 Laboratory's islet off the south-east coast: its coast tiles took a natural biome, which came out as packed ice
-    # and snow in Unova's warm south. A plain grassy island, as in the games.
-    ('Unova', 'P2 Laboratory island', ('ellipse', 8.58, 9.75, 0.4, 0.4), {'*': 'minecraft:plains'}, {'beach': True, 'small': True}),
-    # Battle Zone (Platinum): Route 227 under Stark Mountain's ash fall, Route 228 a sandstorm desert, Route 229 forest.
-    ('Sinnoh', 'Route 227 ash fall', ('poly', [(7.35, 1.5), (8.25, 1.45), (8.3, 2.05), (7.75, 2.1), (7.4, 2.0)]),
-     {'terralith:volcanic_peaks': None, '*': 'terralith:ashen_savanna'}, {'small': True}),
-    # Route 228: a sandstorm desert "with oasis pools and small patches of grass"; red sand for Stark Mountain's dust (B4).
-    ('Sinnoh', 'Route 228 desert', ('poly', [(7.6, 2.0), (8.4, 1.95), (8.4, 3.0), (7.7, 3.05)]), 'terralith:red_oasis', {'small': True}),
-    ('Sinnoh', 'Route 229 forest', ('poly', [(7.0, 2.95), (8.4, 2.95), (8.45, 3.5), (7.0, 3.5)]),
-     {'minecraft:mangrove_swamp': 'minecraft:forest', 'minecraft:jungle': 'minecraft:forest'}, {'small': True}),   # small since Sinnoh's coast redraw (K-10): Route 229 is a strip of land
-    # Route 225, Survival Area and Fight Area: a rugged, wooded mountain path in the cold north-east, not jungle (A9).
-    ('Sinnoh', 'Route 225 woods', ('poly', [(6.1, 1.8), (7.2, 1.8), (7.2, 2.95), (6.1, 2.95)]),
-     {'minecraft:jungle': 'minecraft:forest', 'minecraft:sparse_jungle': 'minecraft:old_growth_pine_taiga', 'terralith:lush_valley': 'terralith:valley_clearing'}, {}),
-    # Iron Island: a rocky mine island (A5; raised by LAND_EXTENSIONS 'Iron Island'). Gravelly hills are allowed low.
-    ('Sinnoh', 'Iron Island rock', ('ellipse', 1.17, 4.1, 0.4, 0.35), {'*': 'minecraft:windswept_gravelly_hills'}, {'beach': True, 'small': True}),
-    # Eterna Forest: dense and dark in the games (A6), with pale wood round the Old Chateau, the haunted mansion (B5).
-    ('Sinnoh', 'Eterna Forest', ('ellipse', 2.2, 5.27, 0.55, 0.45),
-     {'minecraft:forest': 'minecraft:dark_forest', 'minecraft:old_growth_spruce_taiga': 'minecraft:dark_forest', 'minecraft:birch_forest': 'minecraft:dark_forest'}, {'max_level': 5}),
-    ('Sinnoh', 'Old Chateau grounds', ('ellipse', 2.45, 5.4, 0.45, 0.38), 'minecraft:pale_garden', {'max_level': 5}),
-    # Floaroma: flower fields round the town, not taiga (A7).
-    ('Sinnoh', 'Floaroma meadow', ('ellipse', 2.05, 6.1, 0.5, 0.4),
-     {'minecraft:taiga': 'minecraft:flower_forest', 'terralith:valley_clearing': 'minecraft:flower_forest', 'minecraft:old_growth_spruce_taiga': 'minecraft:flower_forest'}, {'small': True}),
-    # Oreburgh's rim: Route 207 and the mine country are bare rock in the warm south, not a snowy grove (A8). Stony
-    # peaks, not Terralith's rocky mountains, which carry snow from about Y 80 up (seen on Mt. Moon); allowed at level 5
-    # here (G2 'allow_low').
-    ('Sinnoh', 'Oreburgh rim rock', ('poly', [(3.4, 7.6), (4.2, 7.6), (4.2, 8.5), (3.4, 8.5)]), {'terralith:siberian_grove': 'minecraft:stony_peaks'}, {'min_level': 5, 'allow_low': True}),
-    ('Sinnoh', 'Oreburgh rim shield', ('poly', [(3.4, 7.6), (4.2, 7.6), (4.2, 8.5), (3.4, 8.5)]), {'terralith:siberian_grove': 'terralith:shield'}, {'max_level': 4, 'small': True}),
-    # North of Eterna: no snow below level 5 (D2); the snowy-badlands speck by Eterna joins the rock of Mt. Coronet.
-    ('Sinnoh', 'North of Eterna lowland', ('poly', [(2.6, 3.4), (3.6, 3.4), (3.6, 4.2), (2.6, 4.2)]),
-     {'terralith:wintry_lowlands': 'terralith:birch_taiga'}, {'max_level': 4}),
-    ('Sinnoh', 'Eterna snowy-badlands speck', ('ellipse', 3.75, 4.75, 0.25, 0.25), {'terralith:snowy_badlands': 'terralith:rocky_mountains'}, {'small': True}),
-    # Mt. Coronet's snowy north face above Route 216 (D1): frozen peaks on the summit ridge, snowy badlands below them.
-    ('Sinnoh', 'Coronet north summit', ('ellipse', 3.85, 3.05, 0.5, 0.45),
-     {'terralith:rocky_mountains': 'minecraft:frozen_peaks', 'minecraft:snowy_slopes': 'minecraft:frozen_peaks', 'minecraft:jagged_peaks': 'minecraft:frozen_peaks'}, {'min_level': 7}),
-    ('Sinnoh', 'Coronet north face', ('poly', [(3.45, 3.5), (4.25, 3.5), (4.25, 4.15), (3.45, 4.15)]), {'*': 'terralith:snowy_badlands'}, {'min_level': 6}),
-    ('Sinnoh', 'Coronet Siberian taiga', ('ellipse', 4.6, 3.35, 0.3, 0.32), {'*': 'terralith:siberian_taiga'}, {'small': True}),
-    # Snowpoint's surroundings, deep snow in the games: a glacial chasm in the Route 216 mountains, Siberian groves on
-    # the east slopes above Lake Acuity, wintry lowland round the bay west of Snowpoint.
-    ('Sinnoh', 'Route 216 glacial chasm', ('ellipse', 3.62, 2.4, 0.32, 0.38), {'*': 'terralith:glacial_chasm'}, {'min_level': 6, 'small': True}),
-    ('Sinnoh', 'Acuity Siberian grove', ('ellipse', 4.42, 2.05, 0.32, 0.45), {'*': 'terralith:siberian_grove'}, {'min_level': 5, 'small': True}),
-    ('Sinnoh', 'Route 216 snowy cherry grove', ('ellipse', 2.95, 2.7, 0.4, 0.35), {'*': 'terralith:snowy_cherry_grove'}, {}),
-    ('Sinnoh', 'Snowpoint wintry lowland', ('ellipse', 2.5, 0.45, 0.42, 0.38), {'*': 'terralith:wintry_lowlands'}, {'max_level': 6}),
-    # Snowpoint's rocky snow (snowy shield) on the hills west of Route 217.
-    ('Sinnoh', 'Route 217 snowy shield', ('ellipse', 3.3, 1.1, 0.4, 0.35),
-     {'minecraft:snowy_plains': 'terralith:snowy_shield', 'minecraft:snowy_taiga': 'terralith:snowy_shield'}, {'min_level': 5}),
-    # Fullmoon and Newmoon Islands off Canalave (B8, B9): the moonlit forest islet (LAND_EXTENSIONS) and Darkrai's clearing.
-    ('Sinnoh', 'Fullmoon Island', ('ellipse', 1.1, 0.3, 0.4, 0.35), {'*': 'terralith:moonlight_grove'}, {'beach': True, 'small': True, 'min_tpu': 6}),
-    ('Sinnoh', 'Newmoon Island', ('ellipse', 0.8, 1.3, 0.4, 0.5), {'*': 'terralith:moonlight_valley'}, {'beach': True, 'small': True}),
-    # Route 213: a sandy beach east of Pastoria (D8).
-    ('Sinnoh', 'Route 213 beach', ('poly', [(6.95, 7.7), (8.1, 7.7), (8.1, 9.0), (6.95, 9.0)]),
-     {'*': 'minecraft:beach'}, {'max_level': 1, 'coast_within': 2, 'small': True}),
-    # --- Hoenn
-    # Route 111: a sand desert with sandstorms north of Mauville (atlas: red oasis, badlands, bamboo jungle, canyon, a
-    # little desert). Rocky canyon edges stay; leftover mesa east of it becomes canyon.
-    ('Hoenn', 'Route 111 desert', ('ellipse', 3.68, 2.45, 0.55, 0.5),
-     {'terralith:desert_canyon': None, 'terralith:volcanic_peaks': None, 'terralith:volcanic_crater': None, '*': 'minecraft:desert'}, {}),
-    ('Hoenn', 'Route 111 rock edges', ('poly', [(3.3, 1.7), (4.6, 1.7), (4.6, 3.1), (3.3, 3.1)]),
-     {b: 'terralith:desert_canyon' for b in ('minecraft:badlands', 'minecraft:wooded_badlands', 'terralith:bryce_canyon', 'terralith:white_cliffs')}, {}),
-    # Route 113 and Fallarbor: volcanic ash from Mt. Chimney falls on the grass all year.
-    ('Hoenn', 'Route 113 and Fallarbor ash', ('poly', [(1.6, 1.35), (2.6, 1.4), (3.3, 1.38), (3.8, 1.45), (3.85, 1.9), (3.2, 1.95), (2.5, 1.92),
-                                                       (2.3, 2.0), (1.65, 2.0)]),
-     {'terralith:volcanic_peaks': None, 'terralith:volcanic_crater': None, 'minecraft:desert': None, '*': 'terralith:ashen_savanna'}, {}),
-    # Petalburg Woods: dense, dim woods on Route 104 between Petalburg and Rustboro (atlas: mushroom fields, rocky jungle).
-    ('Hoenn', 'Petalburg Woods', ('poly', [(0.55, 3.35), (0.95, 3.22), (1.45, 3.25), (1.85, 3.5), (1.65, 3.8), (1.35, 4.05), (0.95, 4.15), (0.6, 4.0)]),
-     'minecraft:dark_forest', {}),
-    # The ridge Rusturf Tunnel cuts through east of Rustboro is plain rock in the games, not part of Mt. Chimney's volcano.
-    # (Windswept hills, not rocky mountains: the altitude rule turned low rocky mountains back into crater, A5/G2.)
-    ('Hoenn', 'Rusturf ridge', ('poly', [(0.35, 2.3), (1.3, 2.3), (1.35, 3.0), (0.35, 3.0)]),
-     {'terralith:volcanic_crater': 'minecraft:windswept_hills', 'terralith:volcanic_peaks': 'minecraft:windswept_hills'}, {'small': True}),
-    # Safari Zone north of Route 121, west of Lilycove (grassland of Girafarig, Doduo, Phanpy, Rhyhorn); not in the atlas.
-    ('Hoenn', 'Hoenn Safari Zone', ('ellipse', 5.75, 2.13, 0.6, 0.4), 'minecraft:savanna', {'small': True}),
-    # Mt. Chimney's east flank: ash down the slope from Route 112 and Jagged Pass, not Route 111's desert (A3).
-    ('Hoenn', 'Mt. Chimney east flank', ('poly', [(2.9, 1.8), (3.6, 1.8), (3.6, 2.8), (2.9, 2.8)]), {'minecraft:desert': 'terralith:ashen_savanna'}, {'min_level': 5}),
-    # Mt. Chimney's summit: the crater round Groudon's volcano (the volcanic crater biome's home since the Rusturf fix).
-    ('Hoenn', 'Mt. Chimney crater', ('ellipse', 2.95, 2.0, 0.5, 0.45), {'terralith:volcanic_peaks': 'terralith:volcanic_crater'}, {'min_level': 7}),
-    # Routes 114-115: grassy, rocky routes with a river; smoothing had spilled Route 113's ash over them (A4, B2), with
-    # rocky windswept savanna on the hills by Fallarbor.
-    ('Hoenn', 'Route 114 grass', ('poly', [(0.3, 1.3), (1.55, 1.3), (1.55, 2.05), (2.2, 2.1), (2.2, 3.1), (0.3, 3.1)]),
-     {'terralith:ashen_savanna': 'terralith:hot_shrubland', 'terralith:volcanic_crater': 'terralith:hot_shrubland'}, {}),
-    ('Hoenn', 'Route 114 rocky hills', ('ellipse', 1.95, 2.25, 0.4, 0.35),
-     {'terralith:hot_shrubland': 'minecraft:windswept_savanna', 'terralith:ashen_savanna': 'minecraft:windswept_savanna', 'terralith:shrubland': 'minecraft:windswept_savanna'}, {'min_level': 4}),
-    # Route 111 south: the green edge of the desert with the route's only pond, by the Winstrate house (B3).
-    ('Hoenn', 'Route 111 south', ('poly', [(3.15, 2.72), (4.3, 2.72), (4.3, 3.42), (3.15, 3.42)]),
-     {'minecraft:desert': 'terralith:lush_desert', 'terralith:desert_canyon': 'terralith:lush_desert', 'terralith:white_cliffs': 'terralith:lush_desert'}, {'max_level': 3}),
-    # Route 118's west shore, where Route 119's river reaches the sea: a tropical river mouth (B6).
-    ('Hoenn', 'Route 118 mangroves', ('ellipse', 4.72, 3.5, 0.38, 0.4), {'terralith:amethyst_rainforest': None, 'terralith:savanna_slopes': None, '*': 'minecraft:mangrove_swamp'}, {'max_level': 1, 'small': True}),
-    # Mt. Pyre: a tall misty mountain on its island (C2; raised by LAND_EXTENSIONS 'Mt. Pyre'): rock up high, woods below.
-    ('Hoenn', 'Mt. Pyre woods', ('ellipse', 4.67, 4.5, 0.65, 0.65), {'*': 'terralith:cloud_forest'}, {'max_level': 4, 'beach': True, 'small': True}),
-    ('Hoenn', 'Mt. Pyre rock', ('ellipse', 4.67, 4.5, 0.65, 0.65), {'*': 'minecraft:stony_peaks'}, {'min_level': 5, 'beach': True, 'small': True, 'allow_low': True}),
-    # Routes 101-103: tropical Hoenn, no temperate birch (D6).
-    ('Hoenn', 'Routes 101-103', ('poly', [(1.4, 3.9), (3.3, 3.9), (3.3, 5.8), (1.4, 5.8)]), {'minecraft:birch_forest': 'minecraft:forest'}, {}),
-    # Route 110 north of Slateport: the coastal savanna as one plateau patch.
-    ('Hoenn', 'Route 110 plateau', ('ellipse', 3.55, 4.7, 0.45, 0.55), {'minecraft:savanna': 'minecraft:savanna_plateau'}, {}),
-    # Route 120 east of Fortree: bamboo in the rainforest.
-    ('Hoenn', 'Route 120 bamboo', ('ellipse', 4.3, 2.35, 0.4, 0.38), {'minecraft:desert': None, '*': 'minecraft:bamboo_jungle'}, {'max_level': 5, 'small': True}),
-    # Fortree and Route 120: the rocky rainforest the atlas has there (kept against the bamboo and mangrove fixes).
-    ('Hoenn', 'Fortree rocky jungle', ('ellipse', 5.0, 2.1, 0.42, 0.38), {'*': 'terralith:rocky_jungle'}, {'max_level': 6, 'small': True}),
-    # Route 119's lower valley toward Route 118: the amethyst rainforest stays where the atlas had it.
-    ('Hoenn', 'Route 118 savanna slopes', ('ellipse', 5.2, 3.92, 0.32, 0.27), {'*': 'terralith:savanna_slopes'}, {'small': True}),
-    ('Hoenn', 'Route 119 amethyst rainforest', ('ellipse', 4.8, 2.88, 0.4, 0.28), {'*': 'terralith:amethyst_rainforest'}, {'max_level': 3, 'small': True}),
-    # Mirage Island (Route 130, west of Pacifidlog; LAND_EXTENSIONS): the mirage isles' own islet.
-    ('Hoenn', 'Mirage Island', ('ellipse', 5.7, 6.1, 0.47, 0.42), {'*': 'terralith:mirage_isles'}, {'beach': True, 'min_tpu': 6}),
-    # --- Kanto
-    ('Kanto', 'Viridian Forest', ('ellipse', 1.39, 2.75, 0.45, 0.62),
-     {'minecraft:windswept_forest': 'minecraft:forest', 'terralith:shrubland': 'minecraft:forest'}, {}),
-    ('Kanto', 'Route 1', ('poly', [(1.0, 3.9), (1.8, 3.9), (1.82, 5.05), (0.98, 5.05)]), {'minecraft:birch_forest': 'minecraft:plains'}, {}),
-    # Mt. Ember (Moltres, LEGENDARY_MOVES): a volcanic island in the southern sea.
-    ('Kanto', 'Mt. Ember', ('ellipse', 0.9, 7.55, 0.42, 0.42), 'terralith:volcanic_peaks', {'beach': True}),
-    # Indigo Plateau: one grassy plateau under both Leagues (it straddled a snow/grass border).
-    ('Kanto', 'Indigo Plateau', ('ellipse', 0.0, 0.95, 0.5, 0.4), 'minecraft:meadow', {}),
-    ('Kanto', 'Kanto Safari Zone', ('ellipse', 3.75, 5.1, 0.45, 0.4), {'minecraft:swamp': None, '*': 'minecraft:savanna'}, {}),
-    # Seafoam Islands: twin icy islets on Route 20 over the Seafoam cavern (A1; raised by LAND_EXTENSIONS). A named
-    # exception to "cold only up high": ice spikes are allowed low (not a HIGH_BIOMES biome).
-    ('Kanto', 'Seafoam Islands west', ('ellipse', 2.4, 6.58, 0.42, 0.37), {'*': 'minecraft:ice_spikes'}, {'beach': True, 'small': True}),
-    ('Kanto', 'Seafoam Islands east', ('ellipse', 3.12, 6.64, 0.42, 0.37), {'*': 'minecraft:ice_spikes'}, {'beach': True, 'small': True}),
-    # A Sevii-style outlying islet in Kanto's southern sea (no game location; Three Isle's Berry Forest as the theme): the
-    # only home of the mushroom fields (B11), clear of Mt. Ember and Birth Island.
-    ('Kanto', 'Mushroom isle', ('ellipse', 2.4, 7.95, 0.45, 0.4), {'*': 'minecraft:mushroom_fields'}, {'beach': True}),
-    # Lavender Town and Pokémon Tower (user, 2026-11-30): a spooky pale garden round the town, not the lavender fields
-    # (D1). Pale garden is in Cobblemon's spooky tag, so ghost types spawn there. The valley floor only; Rock Tunnel's
-    # rock above stays (max_level).
-    ('Kanto', 'Lavender pale garden', ('ellipse', 5.75, 3.0, 0.75, 0.6), {'*': 'minecraft:pale_garden'}, {'max_level': 4}),
-    # Kanto's mountains are rock, not snow, in the games (Mt. Moon, Rock Tunnel, Victory Road; D3, user): bare stony peaks
-    # instead of Terralith's rocky mountains (snow layers from about Y 80 up) and gravelly hills (snow above ~Y 120), at
-    # every mountain level. 'late': after smoothing and the altitude rule, which would put rocky mountains back.
-    ('Kanto', 'Kanto rock summits', ('poly', [(-0.05, -1.0), (11.0, -1.0), (11.0, 9.0), (-0.05, 9.0)]),
-     {'terralith:rocky_mountains': 'minecraft:stony_peaks', 'minecraft:snowy_slopes': 'minecraft:stony_peaks', 'minecraft:jagged_peaks': 'minecraft:stony_peaks',
-      'minecraft:frozen_peaks': 'minecraft:stony_peaks', 'minecraft:grove': 'terralith:forested_highlands',
-      'minecraft:windswept_gravelly_hills': 'minecraft:stony_peaks'}, {'min_level': 5, 'late': True}),
-    # Routes 4-9 around Celadon, Saffron and Cerulean are ordinary grass and woods; no crystal canyons or moonlit groves.
-    ('Kanto', 'Central Kanto routes', ('poly', [(1.5, 1.0), (5.5, 1.0), (5.5, 3.6), (1.5, 3.6)]),
-     {'terralith:amethyst_canyon': 'minecraft:plains', 'terralith:moonlight_valley': 'terralith:shrubland',
-      'terralith:moonlight_grove': 'minecraft:forest'}, {}),
-    # --- Johto
-    # Mt. Silver: snow from the upper slopes to the summit where Red waits. The area is generous so the snow line
-    # follows the elevation contours (levels 8-9), not the shape; it ends across the ridge north of the massif.
-    ('Johto', 'Mt. Silver upper slopes', ('poly', [(7.3, 2.95), (8.0, 2.9), (8.8, 3.0), (8.8, 4.5), (7.3, 4.5)]), 'minecraft:snowy_slopes', {'min_level': 8}),
-    ('Johto', 'Mt. Silver summit', ('poly', [(7.3, 2.95), (8.0, 2.9), (8.8, 3.0), (8.8, 4.5), (7.3, 4.5)]), 'minecraft:jagged_peaks', {'min_level': 9}),
-    # Ice Path: the frozen cave lies under the ridge between Mahogany's Route 44 and Blackthorn; its crest gets snow.
-    ('Johto', 'Ice Path crest', ('poly', [(5.95, 1.75), (6.75, 1.7), (6.8, 2.5), (6.0, 2.55)]),
-     {'terralith:rocky_mountains': 'minecraft:snowy_slopes', 'terralith:alpine_highlands': 'minecraft:snowy_slopes',
-      'terralith:forested_highlands': 'minecraft:snowy_taiga'}, {'min_level': 8}),
-    ('Johto', 'Lake of Rage shores', ('poly', [(4.1, -0.5), (5.6, -0.5), (5.6, 1.1), (4.1, 1.1)]), {'terralith:sakura_grove': 'minecraft:forest'}, {}),
-    # Johto Safari Zone (HGSS): areas of different habitats; add a savannah and a desert beside the atlas swamp.
-    # (A2: the northern half savannah, a small desert corner, the orchid swamp keeps the south.)
-    ('Johto', 'Johto Safari Zone savannah', ('poly', [(-0.25, 3.8), (0.3, 3.8), (0.3, 4.33), (-0.25, 4.33)]), {'terralith:orchid_swamp': 'minecraft:savanna'}, {'small': True}),
-    ('Johto', 'Johto Safari Zone marsh', ('poly', [(-0.25, 4.33), (0.35, 4.33), (0.35, 4.55), (-0.25, 4.55)]), {'*': 'terralith:orchid_swamp'}, {'max_level': 3, 'small': True}),
-    ('Johto', 'Johto Safari Zone desert', ('ellipse', 0.5, 4.1, 0.2, 0.18), 'minecraft:desert', {'small': True}),
-    # Routes 47-48 and Cianwood: sea cliffs and grassy hills, not cherry groves.
-    ('Johto', 'Routes 47-48 cliffs', ('poly', [(-0.6, 4.45), (1.4, 4.45), (1.4, 5.45), (-0.6, 5.45)]),
-     {'terralith:sakura_grove': 'minecraft:windswept_hills'}, {}),
-    # Mt. Silver: snowy conifers on the slopes just under the snow line (B1), off the summit route and Articuno's pad.
-    ('Johto', 'Mt. Silver groves', ('poly', [(6.9, 2.95), (8.0, 2.9), (8.8, 3.0), (8.8, 4.6), (6.9, 4.6)]),
-     {'terralith:forested_highlands': 'minecraft:grove', 'terralith:rocky_mountains': 'minecraft:grove'}, {'min_level': 6, 'max_level': 7, 'off_places': True}),
-    # Mt. Mortar: a big rock mountain between Ecruteak and Mahogany (D5): rock up high, alpine meadows below.
-    ('Johto', 'Mt. Mortar rock', ('ellipse', 4.6, 2.15, 0.6, 0.55), {'terralith:forested_highlands': 'minecraft:stony_peaks', 'terralith:rocky_mountains': 'minecraft:stony_peaks'}, {'min_level': 6}),
-    # its lower slopes: wind-bent woods (the only home of windswept forest)
-    ('Johto', 'Mt. Mortar slopes', ('ellipse', 4.6, 2.15, 0.65, 0.6), {'terralith:forested_highlands': 'minecraft:windswept_forest', 'minecraft:forest': 'minecraft:windswept_forest'}, {'min_level': 3, 'max_level': 5, 'small': True}),
-    # The Ice Path ridge's west shoulder: alpine meadows above the woods.
-    ('Johto', 'Ice Path alpine meadows', ('ellipse', 6.15, 1.45, 0.45, 0.32), {'terralith:forested_highlands': 'terralith:alpine_highlands'}, {'min_level': 7, 'small': True}),
-    # The highland north of Olivine: an alpine grove patch.
-    ('Johto', 'Route 39 alpine grove', ('ellipse', 1.5, 1.45, 0.5, 0.45),
-     {'terralith:forested_highlands': 'terralith:alpine_grove', 'minecraft:taiga': 'terralith:alpine_grove', 'minecraft:old_growth_spruce_taiga': 'terralith:alpine_grove'}, {'min_level': 5}),
-    # --- Unova
-    # Desert Resort and Route 4: sand and sandstorms between Castelia and Nimbasa; Relic Castle half-buried in it.
-    ('Unova', 'Desert Resort', ('ellipse', 5.45, 6.7, 0.5, 0.48), {'terralith:ancient_sands': None, '*': 'minecraft:desert'}, {}),
-    ('Unova', 'Route 4', ('poly', [(5.5, 5.62), (5.85, 5.62), (5.88, 7.55), (5.48, 7.55)]), {'terralith:ancient_sands': None, '*': 'minecraft:desert'}, {}),
-    ('Unova', 'Relic Castle sands', ('ellipse', 5.42, 6.66, 0.3, 0.26), 'terralith:ancient_sands', {'small': True}),
-    # The rocky rim round the resort (B10, D1), the sand keeping the middle: badlands to the west, eroded badlands to the
-    # north by Nimbasa, desert oasis pools to the east, arid highlands to the south-east, a sandy valley at Route 4's
-    # south end toward Castelia.
-    ('Unova', 'Desert Resort west rim', ('poly', [(4.5, 5.85), (5.02, 5.85), (5.02, 7.15), (4.5, 7.15)]),
-     {'minecraft:desert': None, 'terralith:ancient_sands': None, 'minecraft:birch_forest': None, '*': 'minecraft:badlands'}, {'small': True}),
-    ('Unova', 'Desert Resort north rim', ('ellipse', 5.85, 5.95, 0.45, 0.17), {'terralith:ancient_sands': None, '*': 'minecraft:eroded_badlands'}, {'small': True}),
-    ('Unova', 'Desert Resort oasis', ('ellipse', 6.12, 6.62, 0.26, 0.3), {'terralith:ancient_sands': None, '*': 'terralith:desert_oasis'}, {'small': True}),
-    ('Unova', 'Desert Resort east rim', ('ellipse', 6.1, 7.15, 0.36, 0.3), {'terralith:ancient_sands': None, '*': 'terralith:arid_highlands'}, {'small': True}),
-    ('Unova', 'Route 4 sandy valley', ('ellipse', 5.15, 7.48, 0.42, 0.22), {'minecraft:desert': 'terralith:sandstone_valley', 'minecraft:birch_forest': 'terralith:sandstone_valley'}, {'small': True}),
-    # Icirrus City and Route 8: a marsh (flooded three seasons of four); a frozen fringe north of the city for its winter.
-    # (A10/C1: on the lowered wetland only, max level 3, so no swamp climbs Twist Mountain.)
-    ('Unova', 'Icirrus marsh and Route 8', ('poly', [(2.85, 2.15), (4.45, 2.15), (4.5, 3.0), (2.85, 3.0)]),
-     {'terralith:rocky_mountains': None, 'minecraft:swamp': None, '*': 'minecraft:swamp'}, {'max_level': 3}),
-    ('Unova', 'Icirrus winter fringe', ('ellipse', 3.4, 2.15, 0.6, 0.25), {'terralith:rocky_mountains': None, '*': 'terralith:ice_marsh'}, {'max_level': 3, 'small': True}),
-    # Twist Mountain: a rocky mine mountain, not forested highlands (A11).
-    ('Unova', 'Twist Mountain rock', ('ellipse', 3.1, 3.2, 0.6, 0.45), {'terralith:forested_highlands': 'terralith:rocky_mountains', 'minecraft:swamp': 'terralith:rocky_mountains'}, {'min_level': 6}),
-    # (no marsh on its north slope: the atlas swamp there sat at levels 4-7, A10)
-    ('Unova', 'Twist Mountain north slope', ('poly', [(2.7, 2.6), (4.3, 2.6), (4.3, 3.15), (2.7, 3.15)]), {'terralith:rocky_mountains': None, 'terralith:steppe': None, '*': 'terralith:forested_highlands'}, {'min_level': 4, 'max_level': 5, 'small': True}),
-    # Route 13 from Lacunosa to Undella: beaches and sandbars, grassy sea cliffs above them (A12).
-    ('Unova', 'Route 13 beaches', ('poly', [(8.2, 2.6), (10.2, 2.6), (10.2, 4.4), (8.2, 4.4)]),
-     {'minecraft:forest': 'minecraft:beach', 'minecraft:flower_forest': 'minecraft:beach', 'minecraft:windswept_hills': 'minecraft:beach',
-      'minecraft:plains': 'minecraft:beach'}, {'max_level': 2, 'coast_within': 1, 'small': True}),
-    ('Unova', 'Route 13 sea cliffs', ('poly', [(8.2, 2.6), (10.2, 2.6), (10.2, 4.4), (8.2, 4.4)]),
-     {'minecraft:forest': 'minecraft:windswept_hills', 'minecraft:dappled_forest': 'minecraft:windswept_hills', 'minecraft:flower_forest': 'minecraft:windswept_hills'},
-     {'min_level': 2, 'max_level': 5, 'coast_within': 3}),
-    # Chargestone Cave's crags at Route 6's north end, near Mistralton: crystal outcrops (B7).
-    ('Unova', 'Chargestone crags', ('ellipse', 4.6, 2.15, 0.45, 0.35), {'minecraft:old_growth_spruce_taiga': 'terralith:amethyst_canyon'}, {}),
-    # Lostlorn Forest: thick forest north of Route 16 (atlas: lush valley and flower forest).
-    ('Unova', 'Lostlorn Forest', ('ellipse', 6.17, 4.67, 0.45, 0.42), 'minecraft:dark_forest', {}),
-]
+# Entries: maps[].biomeFixes in regions/source/region-plans.json (atlas.tables.BIOME_FIXES).
 
 
 # ------------------------------------------------------------------------------------------------ facts from the maps
@@ -664,3 +417,25 @@ def load_region_facts(atlas):
             e = {'region': m['name'], **{k: v for k, v in site.items() if k != 'note'}}
             e['at'] = tuple(tuple(x) if isinstance(x, list) else x for x in e['at'])   # as the report prints it
             RUINS.append(e)
+
+# Per-region corrections, also from the maps (maps[].biomeFixes, coastFixes, elevationFixes, landExtensions, lakeTweaks,
+# caveBiomes, smoothingProtect; docs/guides/region-plans.md), as the tuples the passes read: (region, ...).
+BIOME_FIXES, ATLAS_COAST_FIXES, ELEVATION_FIXES, LAND_EXTENSIONS, LAKE_TWEAKS, CAVE_BIOMES, SMOOTHING_PROTECT = ([] for _ in range(7))
+
+
+def _shape(s):
+    """('ellipse', cx, cy, rx, ry) or ('poly', [(x, y), ...]), from its JSON list."""
+    return (s[0], [tuple(p) for p in s[1]]) if s[0] == 'poly' else tuple(s)
+
+
+def load_region_corrections(atlas):
+    """Fill the per-region correction lists from the region maps."""
+    for m in atlas['maps']:
+        r = m['name']
+        BIOME_FIXES.extend((r, e['label'], _shape(e['shape']), e['to'], e['options']) for e in m.get('biomeFixes', []))
+        ATLAS_COAST_FIXES.extend((r, e['label'], [tuple(p) for p in e['polygon']]) for e in m.get('coastFixes', []))
+        ELEVATION_FIXES.extend((r, e['label'], _shape(e['shape']), e['options']) for e in m.get('elevationFixes', []))
+        LAND_EXTENSIONS.extend((r, e['label'], _shape(e['shape']), e['biome'], e['options']) for e in m.get('landExtensions', []))
+        LAKE_TWEAKS.extend((r, tuple(e['at']), e['name'], e['options']) for e in m.get('lakeTweaks', []))
+        CAVE_BIOMES.extend((r, e['label'], tuple(e['target']), e['biome'], e['options']) for e in m.get('caveBiomes', []))
+        SMOOTHING_PROTECT.extend((r, e['label'], _shape(e['shape'])) for e in m.get('smoothingProtect', []))

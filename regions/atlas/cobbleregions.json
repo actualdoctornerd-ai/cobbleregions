@@ -222,6 +222,9 @@
   "t:meadow": {
    "biome": "minecraft:meadow"
   },
+  "t:pale_garden": {
+   "biome": "minecraft:pale_garden"
+  },
   "t:steppe": {
    "biome": "terralith:steppe"
   },

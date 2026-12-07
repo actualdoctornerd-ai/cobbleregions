@@ -27,6 +27,8 @@ public final class Cavern {
     public double pool, island = 18;
     /** Prototype (C-04): carved as natural chambers (see cavernHall) instead of one flat room. */
     boolean natural;
+    /** The Cobblemon ruins this cavern's grottos get instead of its style's (places.json "ruin"), or null. */
+    public String ruin;
     /** The dry floor's level (cavernFloor), once worked out; NaN before. */
     public double baseFloor() { Double f = floor; return f == null ? Double.NaN : f; }
     volatile Double floor;

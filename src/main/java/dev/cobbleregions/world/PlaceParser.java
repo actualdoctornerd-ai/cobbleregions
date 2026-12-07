@@ -57,6 +57,8 @@ public final class PlaceParser {
             t.city = str(o, "city", null);
             t.hasGym = o.has("gym") && !o.get("gym").isJsonNull();
             t.onWater = o.has("onWater") && o.get("onWater").getAsBoolean();
+            t.npcs = strings(o, "npcs");
+            t.treeWood = str(o, "treeWood", null);
             double sx = 0, sz = 0;
             for (JsonElement c : arr(o, "cells")) {
                 int[] rc = host.rc(c, placesName + " town " + name);
@@ -97,6 +99,7 @@ public final class PlaceParser {
             Cavern cav = new Cavern(name, str(o, "style", "stone"), st, member, sx / n, sz / n,
                     Math.max(6, num(o, "depth", 30)), Math.max(5, num(o, "height", 12)));
             cav.sink = (int) num(o, "sink", 0);
+            cav.ruin = str(o, "ruin", null);
             cav.pool = Math.max(0, num(o, "pool", 0)); cav.island = Math.max(6, num(o, "island", 18));
             cav.natural = cav.pool <= 0 && naturalCave(name);   // never a lake cavern (Dragon's Den)
             host.caverns.add(cav);
@@ -141,6 +144,7 @@ public final class PlaceParser {
                 Lake lk = new Lake(name, member, num(o, "level", Double.NaN), Math.max(2, num(o, "depth", 6)));
                 lk.cx = lx; lk.cz = lz; lk.radius = rad; lk.bank = Math.max(4, num(o, "bank", LAKE_BANK)); lk.below = num(o, "below", Double.NaN); lk.rimQuantile = Math.max(0, Math.min(1, num(o, "rimQuantile", 0.2)));
                 if (o.has("fluid")) lk.fluid = o.get("fluid").getAsString();
+                lk.crater = o.has("crater") && o.get("crater").getAsBoolean();
                 for (int r = 0; r < host.lm.rows; r++) for (int c = 0; c < host.lm.cols; c++) {
                     double x0 = host.lm.originX + (double) c * host.lm.cell, z0 = host.lm.originZ + (double) r * host.lm.cell;
                     double dx = Math.max(Math.max(x0 - lx, 0), lx - (x0 + host.lm.cell)), dz = Math.max(Math.max(z0 - lz, 0), lz - (z0 + host.lm.cell));
@@ -169,6 +173,7 @@ public final class PlaceParser {
             Tunnel t = new Tunnel(name, str(o, "style", "stone"), hw, host.caveWork.meander(polyline(nx, nz, 16, false), name.hashCode()),
                     nx[0], nz[0], nx[nx.length - 1], nz[nz.length - 1]);
             t.cave = true;
+            t.ruin = str(o, "ruin", null);
             t.endA = host.routeWork.cavernAt(path.get(0));
             t.endB = host.routeWork.cavernAt(path.get(path.size() - 1));
             t.natural = routeChambers(name) && t.endA == null && t.endB == null;

@@ -4090,6 +4090,7 @@
  "lakes": [
   {
    "name": "Mt. Chimney (Groudon) crater lake",
+   "crater": true,
    "circle": [
     17,
     22,

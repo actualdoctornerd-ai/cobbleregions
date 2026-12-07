@@ -29,6 +29,10 @@ public final class Town {
     public boolean hasGym;    // inserts.get(0) is the town's gym
     /** A town on the open sea (a floating village): no land is raised or flattened under it. */
     public boolean onWater;
+    /** Cobblemon Cities &amp; Structures NPC groups that belong here (places.json "npcs": "oak", "rocket"); see gen/NpcFilter. */
+    public List<String> npcs = List.of();
+    /** The wood its trees are made of (places.json "treeWood", e.g. "pale_oak"), or null; see gen/TownWood. */
+    public String treeWood;
     /** Short narrow roads from each route's end to the nearest village street: {ax, az, bx, bz}, with the route. */
     volatile double[][] connectors;
     volatile Road[] connectorRoads;

@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from atlas.tables import (
     BIG_CITIES,
     CCS_TOWNS,
+    ELEVATION_FIXES,
     GYMS,
     LEVEL_Y,
     REPLACED,
@@ -34,25 +35,7 @@ def in_fix_area(lm, r, c, xoff, shape, seed):
 # kept off roads and towns, for open water among the reeds. 'keep_min_level': ground at or above this level keeps its
 # height too; 'max_step': levels per tile allowed against ground that keeps its height (default 1); 'rim': raise the ring
 # round the area to this level (never lower), a crater wall. Applied before the places, so rivers and lakes follow.
-ELEVATION_FIXES = [
-    # Great Marsh: north of Pastoria and the lowland the atlas has south of it, draining to the sea; Lake Valor (Y 94) keeps
-    # its height. Route 212 west of it stays on the plateau and ramps down.
-    ('Sinnoh', 'Great Marsh wetland', ('poly', [(5.35, 7.6), (5.8, 7.45), (6.35, 7.48), (6.65, 7.65), (6.75, 8.0), (6.95, 8.35), (7.3, 8.8), (7.65, 8.95),
-                                                (7.7, 9.4), (7.05, 9.5), (6.4, 9.6), (5.7, 9.5), (5.4, 8.9), (5.3, 8.3)]),
-     {'level': 0, 'ring': 4, 'pools': (9, 28, 56)}),
-    # Icirrus City and Route 8: the flooded marsh east of the city; Twist Mountain to the south keeps its height.
-    # (C1: at 6 tiles per unit Twist Mountain's foot is only 3-5 tiles south; with one level per tile the marsh could not
-    # get below level 2-5 there, so no pool was placed. Mountains (level 6+) keep their height, and the marsh may drop two
-    # levels per tile at their foot.)
-    ('Unova', 'Icirrus wetland', ('poly', [(2.85, 2.15), (4.45, 2.15), (4.5, 3.0), (2.85, 3.0)]),
-     {'level': 0, 'ring': 4, 'keep_biomes': ['terralith:rocky_mountains'], 'keep_min_level': 6, 'max_step': 2, 'pools': (5, 20, 40)}),
-    # Giant Chasm: a crater with a forest floor (D9): the floor lowered to level 2 inside a rim of level 5.
-    ('Unova', 'Giant Chasm crater', ('ellipse', 8.94, 2.14, 0.3, 0.27), {'level': 2, 'ring': 1, 'rim': 5, 'max_step': 3, 'keep_min_level': 7}),
-    # Rusturf Tunnel: the rock ridge it cuts through just west of Verdanturf, joining the high ground to its north. The
-    # atlas left the tunnel under level 2-4 ground. ('raise': ground is only raised, and towns keep their height.)
-    # Waiting for the maintainer's OK on the render (views/map-fidelity/rusturf_ridge_preview.png); uncomment to apply.
-    # ('Hoenn', 'Rusturf ridge', ('ellipse', 1.92, 3.2, 0.16, 0.25), {'level': 5, 'ring': 2, 'raise': True}),
-]
+# Entries: maps[].elevationFixes in regions/source/region-plans.json (atlas.tables.ELEVATION_FIXES).
 
 def level_mid_y(lvl):
     lo = LEVEL_Y[lvl - 1] if lvl > 0 else SEA_Y

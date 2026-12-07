@@ -54,6 +54,9 @@ public abstract class ChunkGeneratorMixin {
         } catch (Exception e) {
             CobbleRegions.LOG.error("[Cobble Regions] City building failed in chunk {}", chunk.getPos(), e);
         }
+        try { // a town's own tree wood (Lavender's pale oak)
+            if (!CobbleRegionsState.get().places.isEmpty()) dev.cobbleregions.gen.TownWood.apply(level, chunk, CobbleRegionsState.get());
+        } catch (Exception e) { CobbleRegions.LOG.error("[Cobble Regions] Town wood failed in chunk {}", chunk.getPos(), e); }
         try {
             dev.cobbleregions.gen.RoadDecorator.decorate(level, chunk);
         } catch (Exception e) {

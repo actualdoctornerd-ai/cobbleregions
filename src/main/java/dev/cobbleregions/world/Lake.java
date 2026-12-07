@@ -30,5 +30,7 @@ public final class Lake {
     public volatile Boolean frozen;
     /** The lake's fluid: "water", or "lava" for a volcano's crater (Mt. Chimney). */
     public String fluid = "water";
+    /** A volcano's crater lake (places.json "crater"): it holds a structure, so the lake clean-up leaves it alone. */
+    public boolean crater;
     Lake(String name, boolean[] member, double level, double depth) { this.name = name; this.member = member; this.level = level; this.depth = depth; }
 }

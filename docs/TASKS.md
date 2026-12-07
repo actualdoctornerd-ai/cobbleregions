@@ -1232,6 +1232,11 @@ Repeat 1.x until a playtest finds only small things.
   became the `tools/atlas/` package, with its long functions split by section. No file is over ~1,000 lines. Still
   long: `Columns.column` (~490 lines) and `RoadProfile.profile` (~350). Their 40-50 shared locals need a per-call
   state object, which is not a move. Seven methods are 151-176 lines.
+- **Step 6 done (claude, 2026-12-06):** K-10's tables are in the maps (see K-10). Pallet's Oak, Kanto's Rocket NPCs
+  (`npcs`), the Mt. Chimney crater lake (`crater`) and the Mt. Moon henge (`caveSystems[].ruin`) are map fields the mod
+  reads; the region list and `WORLD_MAP` are the maps' `world` section. Lavender's town tiles are pale garden, and
+  `gen/TownWood` turns every leaf and log in its columns into pale oak (P6; planks stay). Converter output is
+  byte-identical except those new keys and Lavender's tiles.
 - **Size:** L (each step S to L)
 
 ### K-01 Fix stale doc paths after the docs move
@@ -1302,7 +1307,12 @@ Repeat 1.x until a playtest finds only small things.
 - **Suggested check:** homepage, sources and issues links point at the public repo.
 
 ### K-10 Move region facts into the region maps
-- **Status:** in progress. Step 1 (routes and caves) done 2026-12-05: `ROUTE_FIXES`, `ROUTE_CAVES`,
+- **Status:** done 2026-12-06 (K-11 step 6) as per-region data: towns (`towns[]` fields), `RUINS` (`maps[].sites`),
+  the region list and `WORLD_MAP` (`world`), and the corrections (`biomeFixes`, `coastFixes`, `elevationFixes`,
+  `landExtensions`, `lakeTweaks`, `caveBiomes`, `smoothingProtect`), with the renderer drawing each. Output
+  byte-identical at both scales. Not baked into the grids: some fixes depend on elevation or run after smoothing,
+  the protect zones are smoothing rules, and some land extensions reach past the frame, so baking would change the
+  world. Baking one later is optional and checked with renders. Step 1 (routes and caves) done 2026-12-05: `ROUTE_FIXES`, `ROUTE_CAVES`,
   `ROUTE_FROM_CAVERN`, `CAVERN_ACCESS` and `ISLAND_BOATS` moved into the maps (`routes[].stretches`, `throughCave`,
   `fromCave`; `caveSystems[].access`, `boatFrom`); output byte-identical at both scales, both atlases pass
   `validateRegions`, renderer draws the new fields. Left: towns; grid bakes for coast, biome and elevation

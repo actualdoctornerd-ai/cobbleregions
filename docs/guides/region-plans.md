@@ -36,6 +36,7 @@ converter tables.
 - `landmasses`, in output order: `slug` (file name), `name`, `regions` (the region maps side by side, west to east),
   `mapBox` (its box centre x, y and width in pixels on the user's world map). The first landmass has `centre`: the
   region at the centre of the world.
+- `spawnTown`: the town new players start in.
 - `placeOrder`: the order the other landmasses are placed in. Each goes along its direction from the first landmass on
   the world map, then out until 2,000+ blocks of ocean lie between it and those already placed.
 
@@ -60,10 +61,14 @@ converter tables.
   - `maxBuildings`: the building cap (Center, Mart, gym and swapped-in buildings count), instead of the default.
   - `center`: the Pokémon Center structure for a floating town, instead of the default one.
   - `townBiome`: the town's own biome when the games make it part of its character (instead of a flat stand-in).
+  - `treeWood`: the wood of every tree in the town (e.g. `pale_oak`): its leaves and logs are swapped after
+    decoration (`gen/TownWood`); nothing changes if that wood isn't installed.
   - `growth`: extra tiles `[row, col]` from the town's top-left tile, for a story building beside the village.
   - `port`: a port or shore town. `side` (N/S/E/W) faces the sea, which the converter opens up as a harbour basin.
     `pier` (false: only on the shore), `ship` (a structure moored beside the pier), `boat` (a small ferry boat),
     `lighthouse` (true: at the pier head; N/S/E/W: on the shore at that end), `what` (the games' harbour).
+  - `npcs`: Cobblemon Cities & Structures NPC groups that belong in this town (`oak`: Professor Oak). A region map's
+    own `npcs` (Kanto: `rocket`) count for all its towns. Elsewhere those NPCs are left out of reused CCS buildings.
   - `why`: the reason for any of these (a playtest note or a decision).
 - `sites`: surface stand-ins from the pack for ruins, caves and other non-legendary sites
   ([ruins-and-landmarks-proposal.md](../research/ruins-and-landmarks-proposal.md)). They may repeat and are never
@@ -74,7 +79,8 @@ converter tables.
   - `structure`: an id, or `{id, anchor, depth, without}`: `anchor` `ground` or `seabed` sets the bottom `depth`
     blocks down at its centre; `buried` sets its top `depth` blocks below the ground; `without` drops pieces.
   - Optional: `mode` (`land`, `island`, `water`), `cluster` (`[radius in blocks, [structures]]` on free land round the
-    site), `legendary`, `crater`, `islet`, `note`.
+    site), `legendary`, `crater` (a round lake round the site, e.g. Mt. Chimney's lava; written with `"crater": true`,
+    so the lake clean-up leaves it alone), `islet`, `note`.
 - `landmarks`: named sites with a position and a short `description`.
 - `routes`: `name`, `pts` (polyline), `mode`: `land`, `water` (Surf), `bridge`, `tunnel`, `ferry` or `flight`.
   Optional fields say how the route is travelled in the games:
@@ -101,8 +107,23 @@ converter tables.
     (`"town:Dewford"`) or `"island"`: the land over the cave, for a cave island reached by boat. The mouth is the
     passage end nearest the target; a mouth by a sea route gets no road. Without `access`, the passage surfaces by the
     nearest road or town; a target with no land near enough falls back to that too.
+  - `ruin`: the Cobblemon ruins its grottos get instead of the cave style's (Mt. Moon:
+    `cobblemon:ruins/luna_henge_ruins`). Its cave routes (`throughCave`) and caverns get it too.
   - `boatFrom`: for an `"island"` cave, the town a boat leaves from. The converter finds the sea path from the town's
     shore to the sea beside the cave's mouth and adds it as a sea route (`<town>–<cave> boat`).
+- Corrections to the grids, each a list of entries with a `label`, a `shape` and an optional `note`. A shape is
+  `["ellipse", cx, cy, rx, ry]` or `["poly", [[x, y], ...]]` in planning units; its edges are jittered by smooth noise.
+  The options are described above each pass in `tools/atlas/` (where the entries used to be):
+  - `biomeFixes`: `to` (a biome, or `{old: new, "*": default}`) and `options` (`min_level`, `max_level`, `beach`,
+    `coast_within`, `allow_low`, `off_places`, `late`, `small`): biome corrections (`atlas/biomes.py`).
+  - `smoothingProtect`: places whose tiles keep their biome group through smoothing (`atlas/biomes.py`).
+  - `coastFixes`: `polygon` (`[[x, y], ...]` in atlas tiles): cells inside become sea (`atlas/landmass.py`).
+  - `elevationFixes`: `options` (`level`, `ring`, `pools`, ...): wetlands lowered to sea level (`atlas/terrain.py`).
+  - `landExtensions`: `biome` and `options` (`level`, `step`, `min_tpu`): land the frame cut off, added back; the
+    shape may reach past the frame (`atlas/biomes.py`).
+  - `lakeTweaks`: `at` (`[x, y]` near the lake), `name` and `options` (`rimQuantile`).
+  - `caveBiomes`: `target` (`["cavern", name prefix]` or `["point", x, y, radius]`), `biome` and `options` (`ring`,
+    `minY`, `maxY`): cave biomes deep under the ground.
 - `cavePlan`: per-cell cave ownership (`ownerGrid`), floor and ceiling Y, rock cover, chamber heights.
 - `coastline`, `surface_diversity`, `regional_guide`: what each review pass changed in this region and why.
 
@@ -115,5 +136,6 @@ converter tables.
 ## What the converter reads
 
 Mainly `world`, `grid`, `biomes`, `towns` (with their optional fields), `sites`, `landmarks`, `routes` (by `mode`, with `stretches`, `throughCave`, `fromCave`), `rivers`, `elevation` (`bedY`, `waterY`,
-`lakes`), `caveSystems` (with `access`, `boatFrom`), `cavePlan` (`ownerGrid`, `floorY`) and `legendary.points`. The review and research fields
+`lakes`), `caveSystems` (with `access`, `boatFrom`, `ruin`), the corrections (`biomeFixes`, `smoothingProtect`, `coastFixes`,
+`elevationFixes`, `landExtensions`, `lakeTweaks`, `caveBiomes`), `cavePlan` (`ownerGrid`, `floorY`) and `legendary.points`. The review and research fields
 are there to explain decisions; changing them has no effect on the world.

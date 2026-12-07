@@ -7,20 +7,16 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 
 import java.util.Locale;
-import java.util.Set;
 
 /**
- * Named Cobblemon Cities &amp; Structures NPCs that belong to one Kanto town. CobbleRegions reuses single CCS buildings
+ * Named Cobblemon Cities &amp; Structures NPCs that belong to some towns only. CobbleRegions reuses single CCS buildings
  * elsewhere (cobbleregions:lab, cobbleregions:museum, cobbleregions:game_corner ... wrappers): their NPCs are entities saved in the
- * template, not jigsaw pieces, so the wrapper's pool aliases can't remove them. Professor Oak stays only in Pallet's lab;
- * Team Rocket (grunts, Archer, Giovanni) only in the Kanto towns. Every other NPC (scientists, the Day-Care Man, slot
- * machines, black belts...) is kept.
+ * template, not jigsaw pieces, so the wrapper's pool aliases can't remove them. Professor Oak ("oak") and Team Rocket
+ * (grunts, Archer, Giovanni: "rocket") stay only in the towns whose `npcs` list them (from the region maps: Pallet for
+ * Oak, the Kanto towns for Rocket). Every other NPC (scientists, the Day-Care Man, slot machines, black belts...) is kept.
  */
 public final class NpcFilter {
     private NpcFilter() {}
-
-    private static final Set<String> KANTO = Set.of("Pallet", "Viridian", "Pewter", "Cerulean", "Vermilion", "Lavender", "Celadon",
-            "Saffron", "Fuchsia", "Cinnabar");
 
     /** Whether the entity a template is about to place (its Pos already in the world) is left out. */
     public static boolean drop(CompoundTag tag) {
@@ -29,22 +25,22 @@ public final class NpcFilter {
         boolean oak = who.contains("professor oak") || who.contains("prof_oak");
         boolean rocket = who.contains("rocket") || who.contains("giovanni") || who.contains("archer");
         if (!oak && !rocket) return false;
-        String town = nearestTown(tag);
-        if (town == null) return false; // not a CobbleRegions world
-        return oak ? !town.equals("Pallet") : !KANTO.contains(town);
+        CobbleRegionsState s = CobbleRegionsState.get();
+        if (s == null || s.places.isEmpty() || !tag.contains("Pos", Tag.TAG_LIST)) return false; // not a CobbleRegions world
+        Town town = nearestTown(s, tag);
+        return town == null || !town.npcs.contains(oak ? "oak" : "rocket");
     }
 
-    private static String nearestTown(CompoundTag tag) {
-        CobbleRegionsState s = CobbleRegionsState.get();
-        if (s == null || s.places.isEmpty() || !tag.contains("Pos", Tag.TAG_LIST)) return null;
+    /** The nearest town within 1,500 blocks, or null if none. */
+    private static Town nearestTown(CobbleRegionsState s, CompoundTag tag) {
         var pos = tag.getList("Pos", Tag.TAG_DOUBLE);
         double x = pos.getDouble(0), z = pos.getDouble(2);
-        String best = null;
+        Town best = null;
         double bd = Double.MAX_VALUE;
         for (Places p : s.places) for (Town t : p.towns) {
             double d = Math.hypot(t.cx - x, t.cz - z);
-            if (d < bd) { bd = d; best = t.name; }
+            if (d < bd) { bd = d; best = t; }
         }
-        return bd < 1500 ? best : "";
+        return bd < 1500 ? best : null;
     }
 }

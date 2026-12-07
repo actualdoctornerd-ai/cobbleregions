@@ -7,6 +7,7 @@ from atlas.tables import (
     FLAT_TOWN_BIOMES,
     FLOATING_TOWN_CENTER,
     GYMS,
+    LAKE_TWEAKS,
     LANDMARK_PADS,
     LEAGUES,
     LEGENDARY,
@@ -29,7 +30,6 @@ from atlas.tables import (
     has_big_building,
 )
 from atlas.terrain import ROUTE_CAVE_REACH, ROUTE_CAVE_STUB, components, level_mid_y, meander, seek_valley, value_noise
-from atlas.biomes import LAKE_TWEAKS
 
 class PlacesMixin:
     """Landmass methods: places. Mixed into Landmass (atlas/landmass.py)."""
@@ -163,10 +163,12 @@ class PlacesMixin:
                                'cells': [[r + 1, c + 1] for r, c in cells], 'village': village,
                                'gym': [gym] if gym else None, 'buildings': buildings, 'allow': [],
                                **({'city': city_build(t['name'])} if city_build(t['name']) else {}),
+                               **({'npcs': npcs} if (npcs := sorted(set(m.get('npcs', []) + t.get('npcs', [])))) else {}),
+                               **({'treeWood': t['treeWood']} if t.get('treeWood') else {}),
                                'region': region})
             if city_build(t['name']):
                 self.report['notes'].append(f"{region}: {t['name']} uses the city build {city_build(t['name'])} instead of its village.")
-            if t['name'] == 'Pallet':
+            if t['name'] == self.atlas['world']['spawnTown']:
                 self.spawn = ((c0 + n / 2) * TILE, (r0 + n / 2) * TILE)
         self.make_ports(region, town_tiles)   # PORT_TOWNS: shore on the sea side, pier, ship, lighthouse
 
@@ -238,8 +240,10 @@ class PlacesMixin:
             if under and high < len(under) * 0.6:
                 self.report['notes'].append(f"{region}: tunnel '{name}' mostly runs under low ground ({high}/{len(under)} tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.")
             style = self.cave_style(m, name)
+            ruin = next((c.get('ruin') for c in m['caveSystems'] if c['name'] == rt.get('throughCave')), None)
             self.caves.append({'name': name, 'entrances': [[path[0][0] + 1, path[0][1] + 1], [path[-1][0] + 1, path[-1][1] + 1]],
-                               'path': [[r + 1, c + 1] for r, c in path], 'width': 9, 'style': style, 'region': region})
+                               'path': [[r + 1, c + 1] for r, c in path], 'width': 9, 'style': style,
+                               **({'ruin': ruin} if ruin else {}), 'region': region})
         return tunnel_names
 
     def place_caverns(self, m, region, tpu, tunnel_names, xoff):
@@ -276,7 +280,7 @@ class PlacesMixin:
             height = int(m['cavePlan'].get('chamberHeightBlocks') or 12)
             self.caverns.append({'name': cs['name'], 'cells': [[r + 1, c + 1] for r, c in cells], 'depth': max(12, min(120, depth)),
                                  'height': height, 'style': self.cave_style(m, cs['name']), 'structure': None, 'region': region,
-                                 'kind': cs['kind']})
+                                 'kind': cs['kind'], **({'ruin': cs['ruin']} if cs.get('ruin') else {})})
 
     def place_roads(self, m, region, town_tiles, tpu, xoff):
         """Roads of one region."""
