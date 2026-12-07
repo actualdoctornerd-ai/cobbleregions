@@ -172,7 +172,10 @@ L-02 (lake rings) is reopened: 09.36.24 (-8942,83,12784), one Sinnoh lake still 
 slightly conspicuous square under the ice (minor). The ring is fixed in code 2026-12-07 (see L-02); the square is L-06.
 
 ### L-06 Square under a frozen lake's ice
-- **Status:** todo. Not looked at yet; the lake is not named in the playtest note (Lake Acuity is the likely one).
+- **Status:** todo, not reproduced. 09.36.24's spot (-8942,12784) is in Sinnoh's unnamed "Lake at Y 80" (centre
+  about -8925,12721, beside Lake Verity's cavern entrance). On seed 5631482889 (world l06_a, 2026-12-07) that lake is
+  open water at Y 62, no ice, and its floor (dirt, gravel, clay, sand) shows no square. Needs the playtest world's seed
+  or a screenshot of the square.
 - **Size:** S
 - **Where:** lakes in `world/Places`, guardian shores in `world/LakeGuardians`
 - **Problem:** 2026-12-07 playtest, with 09.36.24: the frozen Sinnoh lake has a slightly conspicuous square under the
