@@ -1220,6 +1220,8 @@ Repeat 1.x until a playtest finds only small things.
   towns without a Center and route pads get the installed Center for the biome as a structure with a beard;
   `RouteCenters` is gone and a route gets no Center unless a site needs 4 blocks or less of relief. Piece name lists
   are in `world/PieceKinds`; shared `world/Ground` and the `natural_ground` tag. City Center plots are unchanged.
+- **Step 2 design (claude, 2026-12-06):** [k11-step2-routes-design.md](proposals/k11-step2-routes-design.md), waiting
+  for the maintainer.
 - **Size:** L (each step S to L)
 
 ### K-01 Fix stale doc paths after the docs move
