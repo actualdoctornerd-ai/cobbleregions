@@ -37,7 +37,7 @@ items are from [playtest-2026-12-06.md](../agent-notes/playtest-2026-12-06.md) (
    goes; the cave is entered from Route 28's mouth. Eight caves have no road or town at either mouth: Whirl Islands,
    Tohjo Falls, Iron Island, Mistralton Cave (reached by water in the games), the Spear Pillar path (from inside Mt.
    Coronet), Clay Tunnel, Relic Passage's second mouth, and the Grand Underground's northern entrance (made up).
-   Whether they keep a road is the maintainer's call, below.
+   They get no road (maintainer, 2026-12-06: "Yes, no roads").
 3. **Small cave mouths.** The level area in front of a mouth is a short apron: 12 blocks ahead, the cave's width plus
    3 blocks each side, blended over 8. The road's own grade brings the route down to it, as it already does (it cuts
    into the hill at the normal road grade). No more trench or raised block. Inside a large cavern, the route through it
@@ -68,5 +68,5 @@ approach, `offRoads` and nine of the eleven line-distance copies. Rough size: 60
 
 ## Maintainer decisions
 
-1. **The eight caves no road or town reaches:** keep one full road to each, or no road at all?
+1. ~~The eight caves no road or town reaches~~: no roads (decided 2026-12-06).
 2. Approve the design and the renders.
