@@ -13,7 +13,7 @@ This round of fixes came from in-game reports on the test-scale Kanto–Johto wo
 - **Banks.** Outside the shore, the ground rises from just above the water to the natural ground in that direction, at a
   1-in-3 slope. Each bank is 14 to 120 blocks wide, set by the height to climb, and then fades into the terrain over 12
   blocks. This replaces the old flat ring at water + 2 and the cliff behind it.
-- **Floating cave clutter** (`LakeCleanupMixin`, after decoration):
+- **Floating cave clutter** (was `LakeCleanupMixin`; since 2026-12-06 lake water goes in at the aquifer stage, `RoadAquiferMixin`):
   - any short run of solid cave material with water or air under it, inside a lake, becomes water (dripstone, moss,
     clay pools, lichen, vines, stone…);
   - air and lava in the water become water;

@@ -36,8 +36,8 @@ structure references and the 3x3 region for features are certain; the rest were 
 - **Noise and surface** see only their own column and the noise. They can't read blocks from other chunks.
 - **Features** run in a `WorldGenRegion` of 3x3 chunks. A feature that starts in this chunk may write into its 8
   neighbours. So **a neighbour's tree, lake or boulder can write into a chunk after that chunk's own
-  end-of-features hook has run.** This is why `HoleCover` had to run again after features, and why
-  `RoadClearanceMixin` stops features from *starting* near roads instead of cleaning up afterwards.
+  end-of-features hook has run.** This is why `RoadClearanceMixin` stops features from *starting* near roads, and
+  `FeatureGuard` refuses a feature's writes into a road's headroom or a cave's rock roof, instead of cleaning up afterwards.
 - **Structure pieces** are placed one chunk at a time. Each chunk builds only the part of each piece inside its own
   box. Nothing in a structure can react to blocks placed later by the next chunk.
 
@@ -206,7 +206,7 @@ Answer these in your task notes first:
 2. **What can it see?** Its own column (noise), its own chunk, a 3x3 region (features), or only the plan? Does the
    answer depend on chunk order or thread?
 3. **Who else writes these blocks or this height?** Search `Places.column`, `ShapeFunctions`, `SurfacePaintMixin`,
-   `buildFoundations` (aprons, cuts), `Cities`, `RoadDecorator`, `HoleCover`, `LakeCleanupMixin`, beards, and
+   `buildFoundations` (aprons, cuts), `Cities`, `RoadDecorator`, `FeatureGuard`, `RoadAquiferMixin`, beards, and
    vanilla features.
 4. **Which height reference** (natural, shaped or actual; box bottom or entrance floor)? Is it the same one the other
    passes and the audit use?

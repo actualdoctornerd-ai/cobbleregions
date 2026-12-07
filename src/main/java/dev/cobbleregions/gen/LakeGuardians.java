@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Lake-guardian structures (Legendary Monuments' Verity, Valor, Acuity) in the planned lakes, finished after decoration
- * (called from {@code LakeCleanupMixin}). Each is a round pond with its own grass shore band; inside a planned lake that
+ * (called from {@code GuardianLakeMixin}). Each is a round pond with its own grass shore band; inside a planned lake that
  * band stood as a ring of land, with trees, in the middle of the water (L-02). Where the planned lake's water is, the
  * band and whatever grew on it are opened up into lake water; the guardian's island and islets in the middle are kept.
  * The pond's own floor is brought down to the lake's bed, so no circle shows through the water. A guardian whose own

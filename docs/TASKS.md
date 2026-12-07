@@ -550,10 +550,9 @@ These two causes are behind many sightings in later steps. Finish them first.
   sky. No room for one on 207-208, Mt. Coronet / Spear Pillar path, Chargestone and Twist Mountain.
   Hole cover (maintainer: "something that covers up holes ... We just don't want them to be there if we can easily
   prevent them"): roofs cap against the lowest ground within 8 blocks (`Places.coverGround`), the carver mask covers
-  the whole cave-route cross-section, and `gen/HoleCover` plugs shafts from the surface into a cave (narrow ones up to
-  the ground round them; wider ones with a 2-block lid level with the highest ground round them, where 4+ blocks of
-  head room stay). It runs after the surface is painted and again after the features: on the fixed seed Mt. Moon's
-  route had rock to Y 99 over x -432, z -1230 after the surface and the carvers, and a feature opened it afterwards.
+  the whole cave-route cross-section, and (since K-11 step 3) the rock shell over cave routes and caverns is forced solid and no feature may open it
+  (`gen/FeatureGuard`); the old `gen/HoleCover` plugging pass is gone. On the fixed seed Mt. Moon's route had rock to
+  Y 99 over x -432, z -1230 after the surface and the carvers, and a feature opened it afterwards.
 - **Size:** L (split before starting: natural shape, the route through it, lanterns and structures, block replacement)
 - **Where:** caverns in `world/Places`, `gen/ShapeFunctions`
 - **Problem:** caverns are one huge, flat, regular room: 09.12.42 (east of Pewter), 09.29.20 (Seafoam Islands).

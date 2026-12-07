@@ -43,7 +43,7 @@ public abstract class RoadCarverMixin {
             Column c = s.column(x, z);
             // the rock shell over a cave route's arch or a natural chamber's roof: no carver cuts a skylight through it
             // and a cave route's whole cross-section, floor to shell: a carver crossing Mt. Moon's route cut away the plug
-            // over a shallow stretch (HoleCover runs before the carvers)
+            // over a shallow stretch
             boolean route = c.tunnel() != null && c.tunnel().isCave() && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 2;
             if (c.hallStyle() != null || route) {
                 int lo = route ? (int) Math.floor(c.tunnelFloor()) - 2 : (int) Math.floor(c.hallTop()) - 1;
@@ -64,8 +64,13 @@ public abstract class RoadCarverMixin {
                     mask.set(x, y, z);
                 }
             }
-            // and the rock under a cavern's floor (ShapeFunctions.cavernShell): a carver under it left the floor hanging
+            // and the rock under a cavern's floor (ShapeFunctions.cavernShell): a carver under it left the floor hanging;
+            // and the shell over its roof
             if (c.cavern() != null) {
+                for (int y = Math.max(minY, (int) Math.ceil(c.cavernTop())); y < Math.min(maxY + 1, c.cavernTop() + dev.cobbleregions.gen.ShapeFunctions.ROOF_SHELL); y++) {
+                    if (mask == null) mask = proto.getOrCreateCarvingMask(step);
+                    mask.set(x, y, z);
+                }
                 int f = (int) Math.floor(c.cavernFloor());
                 for (int y = Math.max(minY, f - dev.cobbleregions.gen.ShapeFunctions.FLOOR_SHELL); y < Math.min(maxY + 1, f); y++) {
                     if (mask == null) mask = proto.getOrCreateCarvingMask(step);

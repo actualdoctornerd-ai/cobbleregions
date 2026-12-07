@@ -152,8 +152,9 @@ These run in other hooks at the same stage:
 
 | Class | Hook | What it does |
 |---|---|---|
-| `mixin/LakeCleanupMixin` | `applyBiomeDecoration` TAIL | Clears cave clutter left floating inside Cobble Regions lakes. |
-| `mixin/RoadClearanceMixin` | `ConfiguredFeature.place` HEAD | Stops trees, mushrooms, boulders and bamboo from starting on or beside a road. |
+| `mixin/GuardianLakeMixin` | `applyBiomeDecoration` TAIL | Opens lake guardians' shores; freezes the top of frozen guardian lakes. |
+| `mixin/RoadClearanceMixin` | `ConfiguredFeature.place` HEAD | Stops trees, mushrooms, boulders and bamboo from starting in the no-tree zone (`CobbleRegionsState.noTreeZone`). |
+| `mixin/FeatureGuardMixin`, `mixin/FeatureWriteMixin` | `ConfiguredFeature.place` wrap, `WorldGenRegion.setBlock` HEAD | While any feature places, refuse its blocks in a road's headroom and holes in the rock shell over our caves (`gen/FeatureGuard`), whichever chunk it started in. |
 | `mixin/WildWaystoneMixin` | `ConfiguredFeature.place` HEAD | Stops Waystones' random wild waystones. |
 
 ### 7. Template processing (whenever a structure template is placed)
@@ -328,7 +329,7 @@ fresh world.
 | Wrong biome in an area | converter `BIOME_FIXES` / `SMOOTHING` (`tools/convert_atlas.py`), then `MultiNoiseBiomeSourceMixin` |
 | Biome missing without Terralith | `biomeFallbacks` (converter `BIOME_FALLBACKS`), `world/BiomeFallbacks` |
 | Road gap, jump or steep stretch | `Places` road routing and grade (`Road`, `RouteSpec`), `ShapeFunctions`, `SurfacePaintMixin`, `RoadCarverMixin` |
-| Road flooded or cut by water | `RoadAquiferMixin`, `Places` rivers and lakes, `LakeCleanupMixin` |
+| Road flooded or cut by water | `RoadAquiferMixin`, `Places` rivers and lakes (lake water also goes in there) |
 | Bridge not joined or in the wrong place | `Places` bridge spans, `gen/Bridges`, `RoadDecorator` (rails) |
 | Cave route mouth, floor or lanterns | `Places.Tunnel` and `Cavern`, `ShapeFunctions.Carve`, `SurfacePaintMixin` |
 | Town ground jagged or at the wrong level | `Places` town level and blend, `ShapeFunctions`, `CobbleRegionsState.buildFoundations` |

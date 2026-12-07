@@ -27,12 +27,15 @@ public final class ShapeFunctions {
     }
 
     /** Rock kept over a cave route's arch: never broken by a vanilla cave from above (a skylight in Mt. Moon where the
-     *  route ran 2-7 blocks under a valley and a cave opened through that), and over a natural chamber's roof. None
-     *  near a surface mouth (its open cut). */
+     *  route ran 2-7 blocks under a valley and a cave opened through that), and over a natural chamber's or a cavern's
+     *  roof. None near a surface mouth (its open cut). Carvers skip it (RoadCarverMixin) and features can't hollow it
+     *  (FeatureGuard), so no later pass has to plug holes into our caves. */
     public static final int ROOF_SHELL = 4;
     public static boolean roofShell(Column c, int y) {
         // over a natural chamber (and its trails and grottos): the rock right above its roof
         if (c.hallStyle() != null && y >= Math.ceil(c.hallTop()) && y < c.hallTop() + ROOF_SHELL) return true;
+        // over a cavern's roof (always CAVERN_COVER under the ground, so the shell stays under it)
+        if (c.cavern() != null && y >= Math.ceil(c.cavernTop()) && y < c.cavernTop() + ROOF_SHELL) return true;
         if (c.tunnel() == null || !c.tunnel().isCave()) return false;
         double hw = CobbleRegionsState.tunnelHalfWidth(c.tunnel());
         if (c.tunnelD() >= hw + 2 || c.tunnel().nearSurfaceEnd(c.tunnelS(), 48)) return false;

@@ -16,6 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Where a route, town, city or landmark pad is cut into a hillside, the open air of the cut can lie below the local
  * aquifer's water table, and the aquifer would flood it. Keep the air over shaped ground dry. CobbleRegions's own rivers and
  * lakes, the sea and cave routes are left alone. Priority above C2ME, which rewrites the aquifer.
+ *
+ * <p>Under a map lake's bed, any void (a vanilla cave below the basin) holds the lake's water from the start. Cave
+ * features (dripstone, moss, clay pools) used to grow in that air, then the lake flowed in and left them floating, and
+ * a clean-up pass after decoration cleared them. Now features and carvers see water there, as they do under the sea.
  */
 @Mixin(value = Aquifer.NoiseBasedAquifer.class, priority = 1500)
 public abstract class RoadAquiferMixin {
@@ -37,6 +41,15 @@ public abstract class RoadAquiferMixin {
             if (c.tunnel2() != null) {
                 int f2 = (int) Math.floor(c.tunnel2Floor());
                 if (y >= f2 - 1 && y <= f2 + 16) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
+            }
+        }
+        // under a map lake's bed (not a river's, nor a lava crater's): water, at the lake's level and below
+        if (c.hasWater() && c.river() == null && c.flatW() >= 0.5) {
+            int y = ctx.blockY();
+            if (y <= Math.floor(c.waterLevel()) && y <= Places.surfaceY(c.flatH())) {
+                var pl = s.placesAt(ctx.blockX(), ctx.blockZ());
+                var lk = pl == null ? null : pl.lakeAt(ctx.blockX(), ctx.blockZ());
+                if (lk != null && !lk.crater) { cir.setReturnValue(Blocks.WATER.defaultBlockState()); return; }
             }
         }
         // Any ground CobbleRegions shapes: a route's cut, and a town's, city's or landmark pad's levelled ground and blend ring

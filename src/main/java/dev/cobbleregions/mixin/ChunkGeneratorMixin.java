@@ -62,9 +62,6 @@ public abstract class ChunkGeneratorMixin {
         } catch (Exception e) {
             CobbleRegions.LOG.error("[Cobble Regions] Road finishing failed in chunk {}", chunk.getPos(), e);
         }
-        try { // holes a feature opened into one of our caves (this chunk's or a neighbour's features)
-            if (!CobbleRegionsState.get().places.isEmpty()) dev.cobbleregions.gen.HoleCover.coverAround(level, chunk, CobbleRegionsState.get());
-        } catch (Exception e) { CobbleRegions.LOG.error("[Cobble Regions] Hole cover failed in chunk {}", chunk.getPos(), e); }
         try { dev.cobbleregions.gen.SeaRoutes.decorate(level, chunk); } catch (Exception e) { CobbleRegions.LOG.error("[Cobble Regions] Sea route markers failed in chunk {}", chunk.getPos(), e); }
     }
 

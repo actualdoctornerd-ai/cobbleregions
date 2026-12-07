@@ -28,8 +28,7 @@ import java.util.Random;
 /**
  * Finishes roads after Minecraft has placed trees and plants (end of the features stage):
  * <ul>
- *   <li>clears plants, snow and overhanging leaves/branches off the road, also in the ring around the chunk
- *       (a neighbour's trees can reach in after this chunk was done);</li>
+ *   <li>clears plants, snow and leaves off the road in this chunk (features can't put them there: {@link FeatureGuard});</li>
  *   <li>half steps (slabs, or half snow) where a paved road climbs one block;</li>
  *   <li>fence rails along bridge decks, with a lantern every 8 blocks;</li>
  *   <li>a signpost where each route leaves a town ("Route 29 / to Cherrygrove"), lamp posts for the first
@@ -39,7 +38,7 @@ import java.util.Random;
  */
 public final class RoadDecorator {
 
-    private static final int HEADROOM = 5;
+    static final int HEADROOM = 5;
     public static final int NONE = Integer.MIN_VALUE;
 
     private RoadDecorator() {}
@@ -60,8 +59,9 @@ public final class RoadDecorator {
         joinStreets(s, level, m, x0, z0);   // (a connector can lie far from its route's own line)
         if (!any) return;
 
-        // 1. Clear the road (this chunk plus an 8-block ring).
-        for (int x = x0 - 8; x < x0 + 24; x++) for (int z = z0 - 8; z < z0 + 24; z++) {
+        // 1. Clear the road (this chunk only: features never put leaves, logs or plants in a road's headroom, FeatureGuard;
+        //    this clears what structures and surface decoration left).
+        for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
             Column c = s.column(x, z);
             if (!roadHere(c, 1.0)) continue;
             int top = ground(level, m, x, z, c.flatH());
@@ -171,7 +171,7 @@ public final class RoadDecorator {
         }
     }
 
-    private static boolean roadHere(Column c, double maxEdge) {
+    static boolean roadHere(Column c, double maxEdge) {
         if (c.road() == null || c.roadEdge() > maxEdge) return false;
         if (c.town() != null) return false; // in a town the village's own streets rule: no clearing, half steps or rails on them
         return c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel());

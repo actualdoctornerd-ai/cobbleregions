@@ -73,17 +73,20 @@ public abstract class RandomStateMixin {
         } else {
             dev.cobbleregions.CobbleRegions.LOG.debug("[Cobble Regions] Ignoring a RandomState with seed {} for height estimates", seed);
         }
-        DensityFunction withIslands = r.finalDensity();
+        DensityFunction withIslands = r.finalDensity(), initial = r.initialDensityWithoutJaggedness();
         if (s.sky != null) withIslands = DensityFunctions.max(withIslands, DensityFunctions.interpolated(new SkyIslandDensity(s.sky)));
         if (!s.places.isEmpty()) {
             // natural caves: vanilla's own caves widened inside them (ShapeFunctions.Bias), before the flattening's keep
             withIslands = DensityFunctions.add(withIslands, new ShapeFunctions.Bias());
             withIslands = DensityFunctions.add(DensityFunctions.mul(withIslands, new ShapeFunctions.Keep()), new ShapeFunctions.Target());
             withIslands = DensityFunctions.min(withIslands, new ShapeFunctions.Carve());
+            // Vanilla's first guess of the surface (surface rules paint grass and dirt only above it) comes from this
+            // density: shaped the same way, a town or road cut into a hill gets the biome's ground instead of bare stone.
+            initial = DensityFunctions.add(DensityFunctions.mul(initial, new ShapeFunctions.Keep()), new ShapeFunctions.Target());
         }
         if (withIslands == r.finalDensity()) return;
         this.router = new NoiseRouter(r.barrierNoise(), r.fluidLevelFloodednessNoise(), r.fluidLevelSpreadNoise(), r.lavaNoise(),
                 r.temperature(), r.vegetation(), r.continents(), r.erosion(), r.depth(), r.ridges(),
-                r.initialDensityWithoutJaggedness(), withIslands, r.veinToggle(), r.veinRidged(), r.veinGap());
+                initial, withIslands, r.veinToggle(), r.veinRidged(), r.veinGap());
     }
 }
