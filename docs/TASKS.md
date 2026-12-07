@@ -34,7 +34,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### W-01 Find how water breaks roads and buildings
 - **Issue:** [#37](https://github.com/actualdoctornerd-ai/cobbleregions/issues/37)
-- **Status:** in progress (claude agent). Lakes and surface springs no longer start on routes, towns or levelled ground
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: in progress (claude agent). Lakes and surface springs no longer start on routes, towns or levelled ground
   (`RoadClearanceMixin`); a planned building pad now wins over a river or lake crossing it (`Places.column`).
   Main cause north of Saffron found and fixed 2026-12-05: `Places.seaSide` treated any natural ground under sea level
   as sea and dredged a city's ring and lane margin to sea level - 6, which the aquifer then flooded (Route 5 planned
@@ -55,7 +55,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### W-02 Saffron's edge road and gatehouse
 - **Issue:** [#37](https://github.com/actualdoctornerd-ai/cobbleregions/issues/37)
-- **Status:** in progress (claude agent); fixed, verified on seed 20261127 and random seed 884213377, needs one more
+- **Status:** **Sorted 2026-12-06:** fixed in code; recheck after K-11 step 4, which deletes `SuburbBand` (the lane fix lives there). Earlier: in progress (claude agent); fixed, verified on seed 20261127 and random seed 884213377, needs one more
   random seed. Two causes: the inland-basin dredging (see W-01), and `SuburbBand.lane` skipped every column with water
   at sea level anywhere under it, so a city raised over low ground (a buried pool under its fill) lost its lane. The
   lane now stops only where its own top is water. Saffron lane columns without road surface: 731-793 before, 2-3
@@ -90,7 +90,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### H-02 Gyms stand on their town's ground
 - **Issue:** [#38](https://github.com/actualdoctornerd-ai/cobbleregions/issues/38)
-- **Status:** todo
+- **Status:** **Sorted 2026-12-06:** probably fixed by K-11 step 1 (town plate before layout; swapped-in buildings get a beard). Check in game: Cerulean's gym.
 - **Size:** S
 - **Where:** `mixin/ChunkGeneratorMixin` (gym swap), `world/CobbleRegionsState`
 - **Problem:** 09.16.35: Cerulean's gym floats on a ball of rock just outside the city.
@@ -114,7 +114,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-01 Route continuity: no gaps, jumps or shattered stretches
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** fixed, not committed (claude agent, 2026-12-05). Audit: `tools/worldmap/routeaudit.py <world> <roads.csv
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: fixed (claude agent, 2026-12-05). Audit: `tools/worldmap/routeaudit.py <world> <roads.csv
   from -Dcobbleregions.dumpRoads> [boxes]` walks each centreline per block (GAP no road surface, STEP >1, JUMP >=4, OFF >2
   from the plan, SWAP surface run <24; town columns counted apart) and walks each route end to its street (JOIN).
   `Places.profile()` also logs `<road>: grade steps N blocks in 8` for any step over MAX_GRADE that survives. Causes:
@@ -146,7 +146,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-02 No abrupt short surface swaps
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** fixed, not committed (claude agent, 2026-12-05). Cause: the surface came from the biome at each block, so a
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: fixed (claude agent, 2026-12-05). Cause: the surface came from the biome at each block, so a
   small biome patch or the snow line touching the road swapped it for a few blocks. Fix: `gen/RoadSurfaces` plans each
   route's surface once (biome every 8 blocks at the planned road height, runs shorter than 64 blocks merged into the
   longer neighbour); `mixin/SurfacePaintMixin` uses it where the route has no fixed surface (cities and paved city
@@ -162,7 +162,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-03 Routes join town and city streets
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** fixed for village towns, not committed (claude agent, 2026-12-05). Causes: (1) connectors were shaped out to
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. K-11 step 1 (town plates) changed the ground the joins meet, so check them on a fresh world. Earlier: fixed for village towns (claude agent, 2026-12-05). Causes: (1) connectors were shaped out to
   127 blocks from the village start, past what a chunk can know when it is shaped, so they were cut off at chunk-order
   dependent places; (2) `connectTown` aimed at a street box's corner, not its centre line; (3) the route end is painted
   before the village pieces are placed and a street piece's grass verge went back over the last 3-6 blocks. Fix
@@ -186,7 +186,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
 - **Maintainer (2026-12-05):** towns and cities get a big overhaul later; for now only their kinks are fixed, and
   jagged paths and roads in towns are one of them (not acceptable).
-- **Status:** street spikes fixed, not committed (2026-12-05). Cause: terrain-matching street pieces sit on the
+- **Status:** **Sorted 2026-12-06:** superseded by K-11 step 1: `TownGround`, `levelStrays` and `levelCcs` are deleted, and each town gets a fixed plate before layout. Check in game that Viridian, Pewter and Azalea streets are flat. Earlier: street spikes fixed (2026-12-05). Cause: terrain-matching street pieces sit on the
   WORLD_SURFACE_WG heightmap, which counts grass, flowers and leaves a neighbouring chunk's decoration spilled over the
   border first, so street blocks landed 1-2 up in bands along chunk borders. Fix: `gen/TownGround` +
   `mixin/GravityProcessorMixin` set them on the real ground, at the town level on its levelled ground; the structure
@@ -226,7 +226,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-06 Short tunnels instead of steep climbs
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** todo. Found 2026-12-05: Route 216-217 into Celestic drops ~55 blocks over ~38 down Celestic's blend
+- **Status:** **Sorted 2026-12-06:** Celestic switchbacks done (below). Open: the general short-tunnel option for steep climbs; nothing in K-11 does it. Earlier: Found 2026-12-05: Route 216-217 into Celestic drops ~55 blocks over ~38 down Celestic's blend
   ring (the town sits at Y 98 in a vanilla valley, the mountain at its edge at Y 170-227); the planned grade fell 115
   blocks in its last 10. Its switchback runs alongside the town, inside the ring, so a ridge tunnel can't open outside
   the town. Needs a design decision (switchbacks cut into the ring wall, a spiral tunnel, or a higher town level).
@@ -251,7 +251,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### B-01 Bridges join the road at both ends
 - **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
-- **Status:** fixed in code, last fix unverified in game (claude agent, 2026-12-06): `world/Places` (column), `tools/worldmap/bridgeaudit.py`
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: fixed in code, last fix unverified in game (claude agent, 2026-12-06): `world/Places` (column), `tools/worldmap/bridgeaudit.py`
 - **Fix (claude, 2026-12-06):** (1) Sea bridges: past a span's end over the open sea (`offshore` columns) the road stopped, a
   4-block drop off the deck into the sea (Route 12-15 at 924,310, Skyarrow Bridge at 9018,3863). The road now runs on over
   the sea on a deck at its grade until it reaches land (`OFFSHORE_DECK_STYLE`: the nearest span's style within 48 blocks).
@@ -291,7 +291,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### B-02 Bridges only over real gaps; smooth road cuts
 - **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
-- **Status:** fixed (claude agent, 2026-12-06): `world/Places` (span detection, column), `tools/worldmap/bridgeaudit.py`
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: fixed (claude agent, 2026-12-06): `world/Places` (span detection, column), `tools/worldmap/bridgeaudit.py`
 - **Fix (claude, 2026-12-06):** cause of most low bridges: in `Places.column` the corridor of the road's own next
   (non-span) segment reached radially under short decks (`project()` clamps to the segment's end) and filled the gap
   the bridge was planned over, so a quarter of all bridges stood 1-3 blocks over solid ground or in a trench of their
@@ -325,7 +325,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### B-04 Keep random structures off roads and bridges
 - **Issue:** [#40](https://github.com/actualdoctornerd-ai/cobbleregions/issues/40)
-- **Status:** fixed (claude agent, 2026-12-06): `mixin/ChunkGeneratorMixin`, `tools/worldmap/structroads.py`
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: fixed (claude agent, 2026-12-06): `mixin/ChunkGeneratorMixin`, `tools/worldmap/structroads.py`
 - **Cause:** random structures were already kept off roads (0 of 586 starts on seed 20261127). The ones on roads are
   map landmarks: they are forced placements and skip the off-road check, and Lake Valor's ruin
   (`cobblemon:ruins/old_garden_ruins`, 37 pieces, 50 wide) sat on Route 213's bridge. Before: 5 landmarks on roads
@@ -348,7 +348,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### R-07 Artificial mounds blend into the terrain
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
-- **Status:** on by default (maintainer 2026-12-06: "ragged edges, we want them to look like real terrain"); needs an in-game check. `-Dcobbleregions.padBlend=false` switches it off (`Places.PAD_NATURAL`). Route and landmark pads: ragged blend edges (`edgeNoise`), natural density mixed over the outer two thirds of the ring; cave-mouth mounds: ragged, lumpy flanks (apron untouched); steep parts of pad rings and mound flanks stay rock (`SurfacePaintMixin.padRock`, `Places.artificialSlope`). Renders (before / R-05 / R-05+R-07): `Pictures/Cobble Regions/views/r07_pad_*.png` (Route 22-23 and 216-217 Centers, the 09.10.05 mound, both Oreburgh Gate mouths). Rock share round the Oreburgh mouths 12/8% -> 24/18%.
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: on by default (maintainer 2026-12-06: "ragged edges, we want them to look like real terrain"); needs an in-game check. `-Dcobbleregions.padBlend=false` switches it off (`Places.PAD_NATURAL`). Route and landmark pads: ragged blend edges (`edgeNoise`), natural density mixed over the outer two thirds of the ring; cave-mouth mounds: ragged, lumpy flanks (apron untouched); steep parts of pad rings and mound flanks stay rock (`SurfacePaintMixin.padRock`, `Places.artificialSlope`). Renders (before / R-05 / R-05+R-07): `Pictures/Cobble Regions/views/r07_pad_*.png` (Route 22-23 and 216-217 Centers, the 09.10.05 mound, both Oreburgh Gate mouths). Rock share round the Oreburgh mouths 12/8% -> 24/18%.
   Check in game (fresh world, seed 20261127; spots are map-cell centres, approximate): the Route 22-23 Center (route
   middle about -1640, -280), the Route 216-217 Center (about -7800, 9720), both Oreburgh Gate mouths (about -8040, 12360
   and -7960, 12360), the Mt. Moon mouths (about -520, -1160 and -40, -1160): pad and mound edges ragged, steep parts rock.
@@ -363,7 +363,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-01 Cave mouths open at gentle ground
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** in progress (claude agent, cave-route audit 2026-12-05: `mixin/RoadClearanceMixin`, `world/Places` cave parts, `gen/ShapeFunctions`, `mixin/SurfacePaintMixin`). `Places`: every cave mouth gets a level approach in front (cut and filled to the mouth floor until the
+- **Status:** **Sorted 2026-12-06:** superseded by K-11 step 2: the 96-block level approach is now a 12-block apron, and a mouth within 96 blocks of a town or pad takes its height. Check in game. Earlier: in progress (claude agent, cave-route audit 2026-12-05: `mixin/RoadClearanceMixin`, `world/Places` cave parts, `gen/ShapeFunctions`, `mixin/SurfacePaintMixin`). `Places`: every cave mouth gets a level approach in front (cut and filled to the mouth floor until the
   natural ground stays at or below it, up to 96 blocks), and its floor never rises or falls faster than 0.3 going in
   (longer, straighter ramps under the mouth mound). 2026-12-02: Mt. Moon west, Diglett west and both Spear Pillar path
   mouths open on the fixed and a random seed. Open: on one random seed Diglett's west mouth faced a stone hill 9 blocks
@@ -403,7 +403,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-02 Continuous tunnel floors
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** fixes in, audit passes on two seeds (claude agent, 2026-12-06; see the audit below); needs an in-game
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: fixes in, audit passes on two seeds (claude agent, 2026-12-06; see the audit below); needs an in-game
   check, and the deck-edge item below is open. The 2 blocks under every cave-route floor are held solid
   (`ShapeFunctions.floorShell`, like the roof shell); lakes, springs, geodes and monster rooms stay out of the
   corridor (`RoadClearanceMixin.nearCaveRoute`). Floor holes with a drop of 3+ along Mt. Moon: 53 (Mt. Moon dripstone
@@ -478,7 +478,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-03 Lanterns mark the path; dripstone off the corridor
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** lanterns done, dripstone needs an in-game check. Maintainer (2026-12-05): drop every cave lantern not on
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: lanterns done, dripstone needs an in-game check. Maintainer (2026-12-05): drop every cave lantern not on
   the path. `SurfacePaintMixin` already places them only along cave routes (`finishTunnel`, one every ~20 blocks on
   alternating walls); halls and caverns get none. Earlier (2026-12-04): "Reduce the number of lanterns in custom caves a little bit. Have
   them focused around the route itself, with the sporadic lanterns out and about." `SurfacePaintMixin`: lanterns at
@@ -501,7 +501,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-04 Caverns as several natural chambers
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** natural chambers are the normal behaviour (maintainer 2026-12-06: "just go for it"; prototype wording
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: natural chambers are the normal behaviour (maintainer 2026-12-06: "just go for it"; prototype wording
   dropped from the code): tile caverns (not pool caverns) and side caverns are natural unless
   `-Dcobbleregions.naturalCaves=off` or a name list limits them; chambers along a route's own middle stay replaced by
   side caverns (`-Dcobbleregions.routeChambers`, the maintainer's 2026-12-04 call). Walkways over chambers now get rock
@@ -575,7 +575,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### C-06 Oreburgh Gate between Oreburgh and Jubilife
 - **Issue:** [#41](https://github.com/actualdoctornerd-ai/cobbleregions/issues/41)
-- **Status:** in progress (claude agent, 2026-12-05). Cause: before the 12-03 cave connectors no road reached either
+- **Status:** **Sorted 2026-12-06:** walkable on two seeds; the last 10-15 block grass gap to Oreburgh's first street may be closed by K-11 step 1's town plate. Check in game. Earlier: in progress (claude agent, 2026-12-05). Cause: before the 12-03 cave connectors no road reached either
   Gate mouth (Route 203 in the atlas is only the cave route, so the user walked overland). It now generates and is
   walkable on the fixed and a random seed. Its east mouth is 40 blocks from Oreburgh and 9 above it, and the mouth's
   level approach made a 7-block wall (fixed seed) or an 8-deep pit (random seed) at the exit; `Places.apronLength` now
@@ -595,7 +595,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Suggested check:** walking Route 203 from Jubilife leads through the Gate into Oreburgh.
 
 ### C-07 Cave biomes with the games' spawn tables
-- **Status:** in progress (2026-12-04). Maintainer: "make those locations custom biomes ... And then give them spawn
+- **Status:** **Sorted 2026-12-06:** built (biomes and spawn tables generated); in-game check owed. Earlier: in progress (2026-12-04). Maintainer: "make those locations custom biomes ... And then give them spawn
   tables"; "nothing on the in-game spawn tables should be anything more than rare ... their evolutions are allowed to
   be higher rarity"; "rarer categories are rarer"; "fill out caves a little bit more with newer generation Pokemon";
   "Cobblemon's usual levels ... Garchomp ... 55 to 65 ... Gibles ... 20 to 30"; named route caves too; Gible
@@ -614,7 +614,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### S-01 Sea routes reach the shore
 - **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
-- **Status:** in progress (claude agent): code done (SeaRoutes landings run the path to the shore; pier towns approached along the pier line). 2026-12-05: the five far landings fixed: ROUTE_FIXES for Hoenn 122 (lands on Route 123's loop), Sinnoh 223 (Surf to the League island's south shore + a short Route 223 road to the League pad) and Unova 17–18 (to P2 Laboratory's islet); `Places.snapToLandPads` no longer runs a Surf-landing road end back to a pad behind it (fixed Routes 221 and 226–229, also Route 103 west and Route 27/Tohjo Falls). The audit now FAILS a landing over 120 blocks from anything built; validateRegions passes on atlas and atlas-test (worst landing 100 blocks). World check 2026-12-05, seed 20261127 (world sea_s1): Olivine's path runs to the end of its pier; the Seafloor cove box has no water above y 63. Second seed still to do. 2026-12-06: random-seed check unverified (in-game checks moved to the maintainer): **check in game** that Olivine's Surf path reaches its pier end (Olivine about -5040,-320 to -4720,0, pier on the west side) and that other landings (Hoenn Route 122, Sinnoh Route 223 to the League island) meet a road or shore
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. K-11 step 2 also runs sea-route ends with no place near to the nearest shore (P9). Earlier: in progress (claude agent): code done (SeaRoutes landings run the path to the shore; pier towns approached along the pier line). 2026-12-05: the five far landings fixed: ROUTE_FIXES for Hoenn 122 (lands on Route 123's loop), Sinnoh 223 (Surf to the League island's south shore + a short Route 223 road to the League pad) and Unova 17–18 (to P2 Laboratory's islet); `Places.snapToLandPads` no longer runs a Surf-landing road end back to a pad behind it (fixed Routes 221 and 226–229, also Route 103 west and Route 27/Tohjo Falls). The audit now FAILS a landing over 120 blocks from anything built; validateRegions passes on atlas and atlas-test (worst landing 100 blocks). World check 2026-12-05, seed 20261127 (world sea_s1): Olivine's path runs to the end of its pier; the Seafloor cove box has no water above y 63. Second seed still to do. 2026-12-06: random-seed check unverified (in-game checks moved to the maintainer): **check in game** that Olivine's Surf path reaches its pier end (Olivine about -5040,-320 to -4720,0, pier on the west side) and that other landings (Hoenn Route 122, Sinnoh Route 223 to the League island) meet a road or shore
 - **Size:** M
 - **Where:** `gen/SeaRoutes`, `gen/PortDecorator`
 - **Problem:** sea routes stop short of land (Olivine's and others). Each must run to its town's pier or shore and
@@ -623,7 +623,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### S-02 No orphan sea-route segments
 - **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
-- **Status:** in progress (claude agent): code done (chains joined at sea, Ts snapped, loose sea ends led to the nearest place; orphan-segment check in validateRegions passes on both atlases). World check 2026-12-05, seed 20261127 (world sea_s1): the elbow west of Pallet (-1726,461) is now part of a continuous path that lands on the shore at both ends, by the roads it joins (about -1865,440 and -1700,295). Second seed still to do. 2026-12-06: random-seed check unverified (in-game checks moved to the maintainer): **check in game** that the seabed path west of Pallet (about -1726,461) runs on to the shore at both ends
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: in progress (claude agent): code done (chains joined at sea, Ts snapped, loose sea ends led to the nearest place; orphan-segment check in validateRegions passes on both atlases). World check 2026-12-05, seed 20261127 (world sea_s1): the elbow west of Pallet (-1726,461) is now part of a continuous path that lands on the shore at both ends, by the roads it joins (about -1865,440 and -1700,295). Second seed still to do. 2026-12-06: random-seed check unverified (in-game checks moved to the maintainer): **check in game** that the seabed path west of Pallet (about -1726,461) runs on to the shore at both ends
 - **Size:** S
 - **Where:** `gen/SeaRoutes` (chain building from `W` tiles), `tools/convert_atlas.py`
 - **Problem:** 09.32.00, about -1726,461 (sea west of Pallet): a lone elbow of seabed path that joins nothing.
@@ -641,7 +641,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### S-04 Identify the water column near Kyogre
 - **Issue:** [#42](https://github.com/actualdoctornerd-ai/cobbleregions/issues/42)
-- **Status:** in progress (claude agent): cause found: Seafloor Cavern's shipwreck cove (cavern structure) has a surface shaft piece (cove1/cave, y 44-83) that stood over the sea; ChunkGeneratorMixin now drops cavern-structure pieces rising from the seabed above the sea; test-world check still to do
+- **Status:** **Sorted 2026-12-06:** fixed in code; the test-world check is owed (in game). Earlier: in progress (claude agent): cause found: Seafloor Cavern's shipwreck cove (cavern structure) has a surface shaft piece (cove1/cave, y 44-83) that stood over the sea; ChunkGeneratorMixin now drops cavern-structure pieces rising from the seabed above the sea; test-world check still to do
 - **Size:** S
 - **Where:** use `/cobbleregions here` and the chunk's structure starts
 - **Problem:** 10.26.20, about -1241,84,5320 (Hoenn sea east of Sootopolis): a twisting column of water standing
@@ -657,7 +657,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### M-01 Raise and widen Mt. Coronet
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** option A applied (claude agent, 2026-12-06), world check to do. The maintainer chose A (high crest).
+- **Status:** **Sorted 2026-12-06:** option A applied; in-game check owed. Earlier: option A applied (claude agent, 2026-12-06), world check to do. The maintainer chose A (high crest).
   `edit_mountains.py coronetA` raised `elevation.bedY` on 330 Sinnoh cells along one continuous level-9 spine (map
   only, no converter change). Knock-ons after regeneration: the Spear Pillar cave path now comes out at tile [43, 35]
   (level 6, toward Route 209; was [44, 32], level 8) with a switchback on its entrance road; it crosses the Grand
@@ -677,7 +677,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### M-02 Mt. Chimney as a huge volcano with a lava crater
 - **Issue:** [#44](https://github.com/actualdoctornerd-ai/cobbleregions/issues/44)
-- **Status:** in progress (claude). Lava crater prototype: lakes take `"fluid": "lava"` (converter `crater.fluid`),
+- **Status:** **Sorted 2026-12-06:** done as decided (maintainer 2026-12-06: no western shoulder, crater placement kept); in-game check owed. Earlier: in progress (claude). Lava crater prototype: lakes take `"fluid": "lava"` (converter `crater.fluid`),
   the crater fills with lava, its banks turn to basalt, blackstone, tuff and magma for 40 blocks
   (`SurfacePaintMixin.volcanicShore`). Render sent 2026-12-05 for approval. Elevation (a huge mountain) not started.
   Maintainer: "Mount chiminey should be volcanic all around the crater, like the biome". Done: Terralith paints its
@@ -702,7 +702,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** the user approves an oblique render, before it goes into a full regeneration.
 
 ### M-03 Decide on ridged mountains
-- **Status:** todo
+- **Status:** **Sorted 2026-12-06:** deferred (maintainer 2026-11-30: "hold off, note it as something to try later"); a Mt. Silver prototype comes first when it returns.
 - **Size:** S (the decision); the work itself is deferred
 - **Where:** see the Deferred section
 - **Problem:** the ridged-mountains idea can be tried during 1.2 or left for later. Ask the project owner.
@@ -767,7 +767,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### L-04 Rivers from the natural terrain
 - **Issue:** [#45](https://github.com/actualdoctornerd-ai/cobbleregions/issues/45)
-- **Status:** in progress (claude agent). Maintainer approved the narrow-valley renders (2026-12-05); a second-seed check is still owed. `gen/MaskedRidges` steers
+- **Status:** **Sorted 2026-12-06:** fixed in code, committed (42ef37d); in-game check owed. Earlier: in progress (claude agent). Maintainer approved the narrow-valley renders (2026-12-05); a second-seed check is still owed. `gen/MaskedRidges` steers
   vanilla's ridge noise along atlas rivers; `Places.riverRidges` (used by `WorldMask.ridges`) now holds |weirdness| to
   a narrow V (0.05 at the river's edge, rising steeply up the banks, back to natural by 70 blocks out) instead of
   scaling it down over ~50 blocks, which had made 60-150 block lakes. Vanilla then makes the valley, river biome and
@@ -951,7 +951,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-01 Spear Pillar on Coronet's summit
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** in progress. `SUMMIT_SITES` in the converter puts Spear Pillar on the highest broad ground near
+- **Status:** **Sorted 2026-12-06:** summit cap in; in-game check on two random seeds owed (the random-seed hump west of the pad). Earlier: in progress. `SUMMIT_SITES` in the converter puts Spear Pillar on the highest broad ground near
   its atlas spot, 4+ tiles from any town, raises the 5x5 tiles around it to the top elevation level, and gives it a
   64-block levelled top (verified 2026-12-02 on the fixed seed and a random seed: grounded, away from Celestic).
   Open: on the random seed the flat top sits in a saddle below taller crags, because the top elevation level makes
@@ -975,7 +975,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-02 Cave route to Spear Pillar
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** in progress. 'Mt. Coronet / Spear Pillar path' (SUMMIT_SITES) runs from Spear Pillar's flat top south to
+- **Status:** **Sorted 2026-12-06:** fixed in code; in-game check owed with P-01. Earlier: in progress. 'Mt. Coronet / Spear Pillar path' (SUMMIT_SITES) runs from Spear Pillar's flat top south to
   beside Hearthome. 2026-12-02, fixed and random seed: both mouths open, no stretch steeper than 0.3 near either mouth,
   the steepest 20-block stretch 0.52 / 0.42 (mid-route, where it follows dips in the ground above). Open: on the random
   seed the flat top sits at the foot of a much higher peak (see P-01), so the route runs under that peak.
@@ -1032,7 +1032,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-08 Ilex Forest and an open Route 34
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** todo
+- **Status:** **Sorted 2026-12-06:** todo (now a `biomeFixes` entry in the Johto map).
 - **Size:** S
 - **Where:** `BIOME_FIXES` and the Ilex Forest area in `tools/convert_atlas.py`
 - **Problem:** west of Azalea should be heavy forest with Route 34 running through it; north of it, around the
@@ -1041,11 +1041,36 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### P-09 No tiny out-of-climate biomes
 - **Issue:** [#46](https://github.com/actualdoctornerd-ai/cobbleregions/issues/46)
-- **Status:** todo
+- **Status:** **Sorted 2026-12-06:** todo (biome maps and `SMOOTHING`).
 - **Size:** S
 - **Where:** biome placement and `SMOOTHING` in `tools/convert_atlas.py`
 - **Problem:** 10.06.14: small patches of dappled forest and plains in Sinnoh's frozen north.
 - **Suggested check:** the converter reports no biome patch below a minimum size or outside its climate band.
+
+### P-10 Cinnabar hot spring with sulfur
+- **Status:** todo (after K-11; 2026-12-06 playtest P8)
+- **Size:** S
+- **Problem:** Cinnabar's hot spring uses magma and campfires. Maintainer: "should use sulfer, not magma and campfires".
+- **Suggested check:** the spring is built from sulfur blocks (from the pack) with no magma or campfires.
+
+### P-11 Mt. Silver's cave: pillars and spawns
+- **Status:** todo (after K-11; 2026-12-06 playtest P11; the route-ground imprint is fixed by K-11 step 2)
+- **Size:** M
+- **Problem:** the big cave is too bland and its spawn pool too limited. Maintainer: maybe large pillars in all caves
+  like this one.
+- **Suggested check:** renders of the cave with pillars; its spawn table matches the games' late-game list.
+
+### P-12 Lake of Rage biome
+- **Status:** todo (after K-11; 2026-12-06 playtest notes)
+- **Size:** S
+- **Problem:** the lake needs its own biome: Gyarados common at levels 40-55, Magikarp, and the usual lake spawns.
+- **Suggested check:** F3 shows the biome on the lake; its spawn file lists those species and levels.
+
+### P-13 Olivine Lighthouse's first floor
+- **Status:** todo (after K-11; 2026-12-06 playtest notes)
+- **Size:** S
+- **Problem:** the first floor is empty while the floors above have ladders, so there is no way up.
+- **Suggested check:** a player can climb from the ground floor to the top.
 
 ### Exit check for 1.4
 Every map-placed site is grounded, reachable by a route, and in the right place against the games.
@@ -1095,7 +1120,14 @@ Repeat 1.x until a playtest finds only small things.
 - **Size:** M
 - **Where:** `tools/convert_atlas.py` (caves, caverns); `validateRegions` totals
 - **Problem:** check every game cave exists with entrances on the right routes. The list per region is in
-  ROADMAP.md 2.2 (Mt. Moon to Turnback Cave).
+  this list:
+  - **Kanto:** Mt. Moon, Rock Tunnel, Diglett's Cave, Seafoam Islands, Victory Road, Cerulean Cave, Power Plant area.
+  - **Johto:** Union Cave, Ruins of Alph chambers, Slowpoke Well, Dark Cave, Ice Path, Mt. Mortar, Whirl Islands,
+    Mt. Silver cave, Victory Road (Johto side).
+  - **Hoenn:** Rusturf Tunnel, Granite Cave, Meteor Falls, Fiery Path, Shoal Cave, Cave of Origin, Seafloor Cavern,
+    Victory Road, Sky Pillar.
+  - **Sinnoh:** Oreburgh Gate, Oreburgh Mine, Ravaged Path, Wayward Cave, Mt. Coronet (with its routes through), Iron
+    Island, Lost Tower, Victory Road, Stark Mountain, Turnback Cave.
 - **Suggested check:** each cave on the list is ticked or has its own task.
 
 ### G-06 Elevation tuning
@@ -1198,8 +1230,9 @@ Repeat 1.x until a playtest finds only small things.
 ## Housekeeping
 
 ### K-11 Refactor for longevity (2026-12-06)
-- **Status:** planned; waiting for the maintainer's decisions in the plan. One Opus agent, one step at a time; no other
-  code agents in the areas a step touches.
+- **Status:** in progress. Steps 0, 1, 2, 5 and 6 done; steps 3 (terrain repair passes and the chunk rule) and 4
+  (clean-up, incl. deleting the suburbs) not started: the maintainer went on to step 5. One Opus agent, one step at a
+  time; no other code agents in the areas a step touches.
 - **Plan:** [proposals/refactor-plan-2026-12-06.md](proposals/refactor-plan-2026-12-06.md), from the
   [code audit](proposals/code-audit-2026-12-06.md). Steps:
   - 0: baseline commit and before/after check;
@@ -1372,3 +1405,10 @@ Not part of completion unless the owner asks.
 - **Unova:** points of interest, gyms and League. Unova generates as land only today.
 - **Ridged mountains:** a heightmap-based approach for realistic ridges, to be prototyped on Mt. Silver first
   (see M-03).
+- **Hand-made towns and cities.**
+- **Kanto and Johto Leagues side by side** (maintainer, not to be built yet): the route splits at a sign, one branch
+  to each League's entrance.
+- **Sea-route markers:** maybe rocks or shallower water along Surf routes. Surf routes stay open sea otherwise.
+- **Unbuilt regions** stay ocean for now; plan them later.
+- **Rusturf Ridge** (no for now) and the **Grand Underground** (not a priority).
+- **"For now" limits:** skyscrapers at most 80 blocks tall; pillager outposts off on the map.
