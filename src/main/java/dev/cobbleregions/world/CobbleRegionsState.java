@@ -330,340 +330,62 @@ public final class CobbleRegionsState {
     }
 
     /** The boxes a town's village built on (pieces and inserted buildings), or null before it is laid out. */
-    public List<int[]> townBoxes(String town) { return masks.get(town); }
+    public List<int[]> townBoxes(String town) { return layouts.get(town); }
     /** A town's village street pieces, or an empty list. */
     public List<int[]> townStreets(String town) { return streets.getOrDefault(town, List.of()); }
 
-    /** Town -> the boxes it actually built on (see Places.townWeight), saved so the flattening survives a restart. */
-    private final Map<String, List<int[]>> masks = new java.util.concurrent.ConcurrentHashMap<>();
-
-    /** A town's village is final: from now on only its pieces and inserted buildings (plus a margin) are flattened. */
-    public void recordTownMask(Places.Town t, Places p, net.minecraft.world.level.levelgen.structure.StructureStart village,
-                               List<net.minecraft.world.level.levelgen.structure.StructureStart> inserted) {
-        List<int[]> boxes = new ArrayList<>();
-        java.util.function.Consumer<net.minecraft.world.level.levelgen.structure.StructureStart> add = st -> {
-            for (var pc : st.getPieces()) {
-                var b = pc.getBoundingBox();
-                if (b.getXSpan() * b.getZSpan() < 9) continue; // NPC spots and other markers
-                boxes.add(new int[]{b.minX(), b.minZ(), b.maxX(), b.maxZ()});
-                // No hollow under any building. Terrain-matching pieces (streets, paths) follow the ground block by block, so
-                // their box y says nothing about where they lie: an apron raised to it put dirt steps along every street.
-                if (pc instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe
-                        && pe.getElement().getProjection() == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING) continue;
-                // Only buildings: a hand-made (CCS) village's lamps, benches, flower beds and plots have no ground layer, so
-                // their box bottom is a block above the ground; an apron raised to it left lone sand / red sand / dirt bumps
-                // and trenches all over Cinnabar's and Vermilion's streets.
-                if (!foundationWorthy(pc)) continue;
-                // Terraced (mountain) villages stand their pieces at their own heights on the slope: the bank above each is cut back.
-                boolean terraced = pc instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe2 && PieceNames.of(pe2.getElement()).contains("mountain");
-                foundations.add(new int[]{b.minX(), b.minZ(), b.maxX(), b.maxZ(), b.minY(), terraced ? 2 : 0});
-            }
-        };
-        add.accept(village);
-        for (var st : inserted) add.accept(st);
-        if (boxes.isEmpty()) return;
-        p.setTownMask(t, boxes, false);
-        masks.put(t.name, boxes);
-        epoch++;
-        saveStreets();
-        CobbleRegions.LOG.info("[Cobble Regions] {}: flattening follows the village ({} boxes, blended over {} blocks)", t.name, boxes.size(), (int) t.maskBlend);
-    }
-
-    private static final String[] NOT_FOUNDATIONS = {"street", "road", "path", "decor", "lamp", "terminator", "villager", "worker",
-            "shopkeeper", "empty", "fallback", "animal", "bench", "well", "foundation", "tree", "berry", "city_npc", "flower", "garden",
-            "farm", "field", "plot", "crop", "pasture", "wheat", "potato", "carrot", "sugarcane", "beetroot", "pond", "fountain", "plaza", "statue",
-            "pool", "lake", "/park", "habitat"};   // sunk into the ground by design
-
-    public static boolean foundationWorthyPiece(net.minecraft.world.level.levelgen.structure.StructurePiece pc) { return foundationWorthy(pc); }
-
-    /** A village piece that is a building (at least 6 x 6, not a street, decoration, plot or NPC spot): it gets a foundation and apron. */
-    static boolean foundationWorthy(net.minecraft.world.level.levelgen.structure.StructurePiece pc) {
-        var b = pc.getBoundingBox();
-        if (b.getXSpan() * b.getZSpan() < 36) return false;
-        if (!(pc instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe)) return true;
-        String n = PieceNames.of(pe.getElement());
-        for (String w : NOT_FOUNDATIONS) if (n.contains(w)) return false;
-        return true;
-    }
-
-    /** Buildings swapped into towns: {minX, minZ, maxX, maxZ, bottom y}; any overhang gets ground filled under it. */
-    private final List<int[]> foundations = new java.util.concurrent.CopyOnWriteArrayList<>();
-    public void addFoundation(int minX, int minZ, int maxX, int maxZ, int y) { foundations.add(new int[]{minX, minZ, maxX, maxZ, y, 0}); }
-    /** A swapped-in building (its box bottom is its floor, no cellar): a foundation, an apron and the bank above it cut back. */
     /**
-     * A swapped-in building: `floor` is its entrance floor, the level the ground around it meets; `bottom` and `top` its box.
-     * A template with a plinth under its door (the Center and mart: 4 layers) is sunk so the door is at ground level, and
-     * its box bottom then lies under the ground: the ground round it is cut and raised to the door, never to the box
-     * bottom (that dug a pit round Pallet's Center), and its yard is filled up to the door.
+     * Town -> the boxes its village built (its pieces and the buildings swapped in), saved so they survive a restart. They
+     * never change the ground (the town's plate does that, Places.townWeight); trees, piers and set pieces keep clear of them.
      */
-    public void addInsertFoundation(int minX, int minZ, int maxX, int maxZ, int floor, int bottom, int top) {
-        foundations.add(new int[]{minX, minZ, maxX, maxZ, floor, 2, Math.min(bottom, floor), top});
-        treeFree.add(new int[]{minX, minZ, maxX, maxZ});
+    private final Map<String, List<int[]>> layouts = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** A town's village is final: remember what it built. */
+    public void recordTownLayout(Places.Town t, net.minecraft.world.level.levelgen.structure.StructureStart village,
+                                 List<net.minecraft.world.level.levelgen.structure.StructureStart> inserted) {
+        List<int[]> boxes = new ArrayList<>();
+        List<net.minecraft.world.level.levelgen.structure.StructureStart> all = new ArrayList<>(inserted);
+        all.add(0, village);
+        for (var st : all) for (var pc : st.getPieces()) {
+            var b = pc.getBoundingBox();
+            if (b.getXSpan() * b.getZSpan() < 9) continue; // NPC spots and other markers
+            boxes.add(new int[]{b.minX(), b.minZ(), b.maxX(), b.maxZ()});
+        }
+        if (boxes.isEmpty()) return;
+        layouts.put(t.name, boxes);
+        saveStreets();
     }
-    /** Swapped-in buildings' boxes: no tree may start under or right beside one (it would grow in the hollow under an overhang). */
+
+    /** Buildings CobbleRegions swaps into towns: no tree may start under or right beside one. */
     private final List<int[]> treeFree = new java.util.concurrent.CopyOnWriteArrayList<>();
+    public void addTreeFree(int minX, int minZ, int maxX, int maxZ) { treeFree.add(new int[]{minX, minZ, maxX, maxZ}); }
     public boolean blocksTree(int x, int z) {
         for (int[] b : treeFree) if (x >= b[0] - 4 && x <= b[2] + 4 && z >= b[1] - 4 && z <= b[3] + 4) return true;
         return false;
     }
-    /**
-     * A landmark's foundation: like a building's, but under water too (a sea structure's island base hung 5 blocks over the
-     * seabed: the Whirl Islands chamber), and only under columns where the structure has a block in its bottom 3 layers, so a
-     * round base gets no square plinth.
-     */
-    public void addLandmarkFoundation(int minX, int minZ, int maxX, int maxZ, int y) { foundations.add(new int[]{minX, minZ, maxX, maxZ, y, 1}); }
-
-    /** End of a chunk's features: fill the hollow under any swapped-in building in it (up to 24 blocks), dirt over stone. */
-    public void buildFoundations(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkAccess chunk) {
-        if (foundations.isEmpty()) return;
-        var cp = chunk.getPos();
-        int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
-        var m = new net.minecraft.core.BlockPos.MutableBlockPos();
-        for (int[] f : foundations) {
-            if (f[2] < x0 || f[0] > x0 + 15 || f[3] < z0 || f[1] > z0 + 15) continue;
-            for (int x = Math.max(x0, f[0]); x <= Math.min(x0 + 15, f[2]); x++) for (int z = Math.max(z0, f[1]); z <= Math.min(z0 + 15, f[3]); z++) {
-                // Never fill a cave route: a tunnel (and its open mouth) or a cavern under the building stays open.
-                Places.Column cc = column(x, z);
-                if (cc.tunnel() != null && cc.tunnelD() < tunnelHalfWidth(cc.tunnel()) + 3) continue;
-                int stop = cc.cavern() != null ? (int) Math.ceil(cc.cavernTop()) + 1 : Integer.MIN_VALUE;
-                boolean wet = f[5] == 1;
-                int from = f[4];
-                // A building sunk below its box bottom: under its walls and floor the hollow is filled from the box bottom
-                // (a cellar's floor); in its open yard (nothing over the door level) the ground comes up to the door level.
-                boolean yard = false;
-                if (f.length >= 8 && f[6] < f[4]) {
-                    yard = true;
-                    for (int y = f[4] + 1; y <= f[7] && yard; y++) {
-                        m.set(x, y, z);
-                        var st = level.getBlockState(m);
-                        if (!st.isAir() && st.canOcclude() && !st.is(net.minecraft.tags.BlockTags.LEAVES)) yard = false;
-                    }
-                    m.set(x, f[4], z);
-                    var atFloor = level.getBlockState(m);
-                    if (!(atFloor.isAir() || atFloor.canBeReplaced() && atFloor.getFluidState().isEmpty())) yard = false;
-                    if (!yard) from = f[6];
-                }
-                if (wet) {   // the lowest block the structure has here (bottom 3 layers), or nothing to stand on
-                    from = Integer.MIN_VALUE;
-                    for (int y = f[4]; y <= f[4] + 2; y++) {
-                        m.set(x, y, z);
-                        var st = level.getBlockState(m);
-                        if (st.blocksMotion() && !st.is(net.minecraft.tags.BlockTags.LEAVES)) { from = y; break; }
-                    }
-                    if (from == Integer.MIN_VALUE) continue;
-                }
-                m.set(x, from, z);
-                var top = level.getBlockState(m);
-                boolean under = !top.isAir();
-                var sea = wet && from < level.getSeaLevel();
-                for (int y = from - (under ? 1 : 0); y >= Math.max(from - 24, stop); y--) {
-                    m.set(x, y, z);
-                    var st = level.getBlockState(m);
-                    // Only air and plants are filled: water (a waterlogged slab in a farm's irrigation row, a fountain, a
-                    // pond) is the building's own and stays. Filling it turned every CCS farm's water rows into dirt.
-                    // A landmark's base under the sea is filled through the water to the seabed.
-                    boolean water = st.is(net.minecraft.world.level.block.Blocks.WATER) || st.is(net.minecraft.world.level.block.Blocks.KELP_PLANT)
-                            || st.is(net.minecraft.world.level.block.Blocks.KELP) || st.is(net.minecraft.world.level.block.Blocks.SEAGRASS) || st.is(net.minecraft.world.level.block.Blocks.TALL_SEAGRASS);
-                    // A tree that grew in the hollow under an overhang (trees come after the structures) is filled through:
-                    // its leaves stopped the fill at once and Eterna's gym hung 14 blocks over a cherry grove.
-                    boolean tree = st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(net.minecraft.tags.BlockTags.LOGS);
-                    if (!(sea && water) && !tree && !st.isAir() && !(st.canBeReplaced() && st.getFluidState().isEmpty())) break;
-                    level.setBlock(m, (yard && y == from - (under ? 1 : 0) ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : sea ? net.minecraft.world.level.block.Blocks.STONE : y >= from - 3 ? net.minecraft.world.level.block.Blocks.DIRT : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
-                }
-            }
-        }
-        buildAprons(level, x0, z0, m);
-        buildCuts(level, x0, z0, m);
-    }
-
-    /** Deepest street pit filled (blocks under the street layer); deeper is a cave or a basin, left open. */
-    static final int PIT_MAX = 8;
 
     /**
-     * R-04: pits in a village town's streets. On the town's levelled ground the street layer is the block under the town
-     * level; where a street piece (or what it carved with its own air) left that layer open over a hole, or a slab over
-     * one (Viridian, 5-7 deep; Oreburgh's Route 206 end, birch slabs over pits), the hole is filled with dirt up to the
-     * street layer, and an open street layer takes the block found at the bottom of the pit (the street block that fell
-     * into it). Only in a town's street boxes on its levelled core, open to the sky (nothing within 2 over the level), at
-     * most PIT_MAX deep, never over water (a pond, a fountain's basin) or a cave route. Runs at the end of a chunk's
-     * features, inside the chunk.
+     * Pieces of structures CobbleRegions places itself (buildings swapped into towns, landmarks set on the ground) whose
+     * structure has no terrain adaptation of its own: vanilla's beard fits the ground to them (BeardifierMixin), raised
+     * up to and cut back to their ground level, as round a village house. Piece box -> ground level (the entrance floor's
+     * top, or the box bottom). Saved, since chunks generated after a restart still need it.
      */
-    public void fillStreetPits(net.minecraft.world.level.WorldGenLevel level, net.minecraft.world.level.chunk.ChunkAccess chunk) {
-        if (streets.isEmpty()) return;
-        var cp = chunk.getPos();
-        int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
-        var m = new net.minecraft.core.BlockPos.MutableBlockPos();
-        var dirt = net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
-        int filled = 0;
-        for (var e : streets.entrySet()) {
-            Places[] owner = new Places[1];
-            Places.Town t = null;
-            for (int[] b : e.getValue()) {
-                if (b[2] < x0 || b[0] > x0 + 15 || b[3] < z0 || b[1] > z0 + 15) continue;
-                if (t == null && (t = townNamed(e.getKey(), owner)) == null) break;
-                if (t.onWater || t.city != null) break;
-                int lvl = owner[0].townHeight(t);
-                int g = lvl - 1;   // the street layer
-                for (int x = Math.max(x0, b[0]); x <= Math.min(x0 + 15, b[2]); x++) for (int z = Math.max(z0, b[1]); z <= Math.min(z0 + 15, b[3]); z++) {
-                    Places.Column c = column(x, z);
-                    if (c.town() != t || c.flatW() < 0.999 || Math.abs(c.flatH() - lvl) >= 0.01 || c.hasWater()) continue;
-                    if (c.tunnel() != null && c.tunnelD() < tunnelHalfWidth(c.tunnel()) + 3 || c.cavern() != null) continue;
-                    boolean sky = true;
-                    for (int y = lvl; y <= lvl + 2 && sky; y++) sky = open(level, m.set(x, y, z));
-                    if (!sky) continue;
-                    m.set(x, g, z);
-                    var layer = level.getBlockState(m);
-                    if (!layer.getFluidState().isEmpty()) continue;
-                    boolean openLayer = open(level, m);
-                    // the bottom of the hole under the street layer
-                    int bottom = Integer.MIN_VALUE;
-                    for (int y = g - 1; y >= g - PIT_MAX - 1; y--) {
-                        m.set(x, y, z);
-                        if (!open(level, m)) { bottom = y; break; }
-                    }
-                    if (bottom == Integer.MIN_VALUE || bottom == g - 1) continue;   // too deep, or no hole
-                    m.set(x, bottom, z);
-                    var floor = level.getBlockState(m);
-                    if (!floor.getFluidState().isEmpty()) continue;
-                    for (int y = bottom + 1; y < g; y++) level.setBlock(m.set(x, y, z), dirt, 2);
-                    if (openLayer) level.setBlock(m.set(x, g, z), floor.canOcclude() ? floor : dirt, 2);
-                    filled++;
-                }
-            }
-        }
-        if (filled > 0) CobbleRegions.LOG.debug("[Cobble Regions] chunk {}: {} street pit column(s) filled", cp, filled);
+    private final Map<String, Integer> beards = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static String boxKey(net.minecraft.world.level.levelgen.structure.BoundingBox b) {
+        return b.minX() + "," + b.minY() + "," + b.minZ() + "," + b.maxX() + "," + b.maxY() + "," + b.maxZ();
     }
 
-    /** Air or a plant (nothing to stand on), never a fluid. */
-    private static boolean open(net.minecraft.world.level.WorldGenLevel level, net.minecraft.core.BlockPos p) {
-        var st = level.getBlockState(p);
-        return st.getFluidState().isEmpty() && (st.isAir() || st.canBeReplaced());
+    /** Give every piece of a placed start a beard to the ground level `groundY` (the first air block over the ground). */
+    public void addBeard(net.minecraft.world.level.levelgen.structure.StructureStart start, int groundY) {
+        for (var p : start.getPieces()) beards.put(boxKey(p.getBoundingBox()), groundY);
+        saveStreets();
     }
 
-    /** How far (blocks) round a building natural ground standing above its base is cut back, sloping 1 in 1 up from it. */
-    static final int CUT = 4, CUT_MAX = 8;
+    public boolean anyBeards() { return !beards.isEmpty(); }
 
-    static boolean natural(net.minecraft.world.level.block.state.BlockState st) {
-        return st.is(net.minecraft.tags.BlockTags.DIRT) || st.is(net.minecraft.tags.BlockTags.SAND) || st.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
-                || st.is(net.minecraft.world.level.block.Blocks.GRAVEL) || st.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK) || st.is(net.minecraft.world.level.block.Blocks.SNOW)
-                || st.is(net.minecraft.world.level.block.Blocks.CLAY) || st.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW);
-    }
-
-    /**
-     * The other half of the aprons: natural ground that stands above a building's base just outside it is cut back, so no
-     * bank covers its walls (a hillside village piece had the slope 3-8 blocks up its uphill wall): at distance d past its
-     * edge the ground may reach base + d - 1. Only natural ground (and the plants on it) is removed, at most CUT_MAX blocks
-     * deep (a cliff stays a cliff); never inside another piece, on a street, a road or water.
-     */
-    private void buildCuts(net.minecraft.world.level.WorldGenLevel level, int x0, int z0, net.minecraft.core.BlockPos.MutableBlockPos m) {
-        List<int[]> near = new ArrayList<>();
-        for (int[] f : foundations)   // pieces whose box bottom may be a cellar (most village houses) are left out
-            if (!(f[2] < x0 - CUT || f[0] > x0 + 15 + CUT || f[3] < z0 - CUT || f[1] > z0 + 15 + CUT)) near.add(f);
-        if (near.isEmpty()) return;
-        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
-        for (int x = x0; x <= x0 + 15; x++) for (int z = z0; z <= z0 + 15; z++) {
-            int allowed = Integer.MAX_VALUE;
-            boolean inside = false;
-            for (int[] f : near) {
-                int dx = Math.max(0, Math.max(f[0] - x, x - f[2])), dz = Math.max(0, Math.max(f[1] - z, z - f[3]));
-                if (dx == 0 && dz == 0) { inside = true; break; }
-                int d = Math.max(dx, dz);
-                if (d > CUT || f[5] != 2) continue;
-                allowed = Math.min(allowed, f[4] + d - 1);
-            }
-            if (inside || allowed == Integer.MAX_VALUE) continue;
-            if (inStreets(x, z)) continue;
-            Places.Column c = column(x, z);
-            if (c.hasWater() || (c.road() != null && c.roadEdge() <= 1.5) || c.tunnel() != null && c.tunnelD() < tunnelHalfWidth(c.tunnel()) + 6) continue;
-            // the ground top above the allowed level, natural all the way down to it
-            int g = Integer.MIN_VALUE;
-            boolean ok = true;
-            for (int y = allowed + CUT_MAX + 1; y > allowed; y--) {
-                m.set(x, y, z);
-                var st = level.getBlockState(m);
-                if (st.isAir() || (st.canBeReplaced() && st.getFluidState().isEmpty())) continue;
-                if (st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(net.minecraft.tags.BlockTags.LOGS)) continue;
-                if (!natural(st)) { ok = false; break; }
-                if (g == Integer.MIN_VALUE) g = y;
-            }
-            if (!ok || g == Integer.MIN_VALUE) continue;
-            m.set(x, allowed + CUT_MAX + 1, z);
-            if (natural(level.getBlockState(m))) continue; // deeper than CUT_MAX: a cliff, left alone
-            boolean grass = false;
-            for (int y = g; y > allowed; y--) {
-                m.set(x, y, z);
-                var st = level.getBlockState(m);
-                if (st.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK)) grass = true;
-                if (natural(st) || (st.canBeReplaced() && st.getFluidState().isEmpty())) level.setBlock(m, air, 2);
-            }
-            m.set(x, allowed + 1, z);   // plants left floating on the old ground
-            for (int y = allowed + 1; y <= g + 2; y++) { m.set(x, y, z); var st = level.getBlockState(m); if (st.canBeReplaced() && st.getFluidState().isEmpty() && !st.isAir()) level.setBlock(m, air, 2); }
-            m.set(x, allowed, z);
-            var top = level.getBlockState(m);
-            if (top.is(net.minecraft.world.level.block.Blocks.DIRT) || (grass && top.is(net.minecraft.world.level.block.Blocks.STONE))) level.setBlock(m, net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState(), 2);
-        }
-    }
-
-    /** How far (blocks) the ground round a building is raised to meet its base, sloping 1 in 2 back down. */
-    static final int APRON = 10;
-
-    /**
-     * Ground round each building / village piece raised to its base, so the grass is flush with it instead of the building
-     * standing on a dirt plinth: at distance d past its edge the ground rises to (base - (d - 1) / 2). Only air and plants
-     * over natural ground are filled; never inside another piece, on a road, or over water.
-     */
-    private void buildAprons(net.minecraft.world.level.WorldGenLevel level, int x0, int z0, net.minecraft.core.BlockPos.MutableBlockPos m) {
-        List<int[]> near = new ArrayList<>();
-        for (int[] f : foundations)
-            if (!(f[2] < x0 - APRON || f[0] > x0 + 15 + APRON || f[3] < z0 - APRON || f[1] > z0 + 15 + APRON)) near.add(f);
-        if (near.isEmpty()) return;
-        for (int x = x0; x <= x0 + 15; x++) for (int z = z0; z <= z0 + 15; z++) {
-            int target = Integer.MIN_VALUE, insideBase = Integer.MIN_VALUE;
-            for (int[] f : near) {
-                int dx = Math.max(0, Math.max(f[0] - x, x - f[2])), dz = Math.max(0, Math.max(f[1] - z, z - f[3]));
-                if (dx == 0 && dz == 0) { insideBase = Math.max(insideBase, f[4]); continue; }
-                int d = Math.max(dx, dz);
-                if (d > APRON) continue;
-                target = Math.max(target, f[4] - (d - 1) / 2);
-            }
-            // Inside another building's box only if that building stands lower than this apron (a hand-made village's
-            // boxes overlap a lot: skipping every covered column left Pallet's Center on a bare dirt plinth). Its own
-            // blocks are never covered: the fill stops at anything that isn't natural ground.
-            if (target == Integer.MIN_VALUE || target <= insideBase) continue;
-            if (inStreets(x, z)) continue; // a village street keeps its own level
-            Places.Column c = column(x, z);
-            if (c.hasWater() || (c.road() != null && c.roadEdge() <= 1.5) || c.tunnel() != null && c.tunnelD() < tunnelHalfWidth(c.tunnel()) + 6) continue;
-            // the natural ground top: first solid block down from above the target (plants and air skipped)
-            int g = Integer.MIN_VALUE;
-            net.minecraft.world.level.block.state.BlockState gs = null;
-            for (int y = target + 4; y >= target - 24; y--) {
-                m.set(x, y, z);
-                var st = level.getBlockState(m);
-                if (st.isAir() || st.canBeReplaced() || st.is(net.minecraft.tags.BlockTags.LEAVES) || st.is(net.minecraft.tags.BlockTags.FLOWERS)) continue;
-                g = y; gs = st; break;
-            }
-            if (g == Integer.MIN_VALUE || g >= target || !gs.getFluidState().isEmpty()) continue;
-            if (!(gs.is(net.minecraft.tags.BlockTags.DIRT) || gs.is(net.minecraft.tags.BlockTags.SAND) || gs.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)
-                    || gs.is(net.minecraft.world.level.block.Blocks.GRAVEL) || gs.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK))) continue; // not natural ground
-            var fill = gs.is(net.minecraft.tags.BlockTags.SAND) ? gs : net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
-            var top = gs.is(net.minecraft.tags.BlockTags.SAND) ? gs : gs.is(net.minecraft.tags.BlockTags.DIRT) && !gs.is(net.minecraft.world.level.block.Blocks.DIRT) ? gs
-                    : net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState();
-            m.set(x, g, z);
-            if (gs.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK)) level.setBlock(m, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2);
-            for (int y = g + 1; y <= target; y++) {
-                m.set(x, y, z);
-                level.setBlock(m, y == target ? top : fill, 2);
-            }
-            m.set(x, target + 1, z);   // a plant that stood on the old ground is now buried; clear what's left above
-            if (level.getBlockState(m).canBeReplaced() && !level.getBlockState(m).isAir()) level.setBlock(m, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
-        }
-    }
-
-    /** Whether (x, z) lies on a recorded village street piece. */
-    private boolean inStreets(int x, int z) {
-        for (List<int[]> l : streets.values()) for (int[] b : l) if (x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3]) return true;
-        return false;
-    }
+    /** The ground level a piece's beard fits to, or null if CobbleRegions gave it none. */
+    public Integer beardGround(net.minecraft.world.level.levelgen.structure.BoundingBox b) { return beards.get(boxKey(b)); }
 
     private final Set<String> waystones = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
@@ -771,22 +493,13 @@ public final class CobbleRegionsState {
         try {
             java.nio.file.Files.writeString(dataDir.resolve("streets.json"), new com.google.gson.Gson().toJson(streets));
             java.nio.file.Files.writeString(dataDir.resolve("waystones.json"), new com.google.gson.Gson().toJson(new java.util.TreeSet<>(waystones)));
-            java.nio.file.Files.writeString(dataDir.resolve("masks.json"), new com.google.gson.Gson().toJson(masks));
-            java.nio.file.Files.writeString(dataDir.resolve("foundations.json"), new com.google.gson.Gson().toJson(foundations));
+            java.nio.file.Files.writeString(dataDir.resolve("town-layouts.json"), new com.google.gson.Gson().toJson(layouts));
+            java.nio.file.Files.writeString(dataDir.resolve("beards.json"), new com.google.gson.Gson().toJson(beards));
+            java.nio.file.Files.writeString(dataDir.resolve("tree-free.json"), new com.google.gson.Gson().toJson(treeFree));
             java.nio.file.Files.writeString(dataDir.resolve("centers.json"), new com.google.gson.Gson().toJson(Map.of("keep", centerKeep, "spots", centerSpots, "decks", decks)));
         } catch (Exception e) {
             CobbleRegions.LOG.warn("[Cobble Regions] Could not save village streets: {}", e.toString());
         }
-    }
-
-    private final Map<Places.Town, Object[]> pendingMasks = new java.util.concurrent.ConcurrentHashMap<>();
-
-    /** Masks read back from masks.json, applied once the terrain estimator exists (called when it is set). */
-    @SuppressWarnings("unchecked")
-    public void applyPendingMasks() {
-        for (var e : pendingMasks.entrySet()) ((Places) e.getValue()[0]).setTownMask(e.getKey(), (List<int[]>) e.getValue()[1], false);
-        if (!pendingMasks.isEmpty()) epoch++;
-        pendingMasks.clear();
     }
 
     private void loadStreets() {
@@ -817,29 +530,19 @@ public final class CobbleRegionsState {
             CobbleRegions.LOG.warn("[Cobble Regions] Could not read Pokemon Center waystones: {}", e.toString());
         }
         try {
-            java.nio.file.Path mf = dataDir.resolve("masks.json");
-            if (java.nio.file.Files.exists(mf)) {
-                var o = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(mf)).getAsJsonObject();
-                var g = new com.google.gson.Gson();
-                for (var e : o.entrySet()) {
-                    Places[] owner = new Places[1];
-                    Places.Town t = townNamed(e.getKey(), owner);
-                    if (t == null || t.fixedMask) continue;
-                    List<int[]> boxes = new ArrayList<>(java.util.Arrays.asList(g.fromJson(e.getValue(), int[][].class)));
-                    masks.put(e.getKey(), boxes);
-                    pendingMasks.put(t, new Object[]{owner[0], boxes}); // relief needs the terrain: applied when the estimator is set
-                }
-                epoch++;
-            }
+            var g = new com.google.gson.Gson();
+            java.nio.file.Path lf = dataDir.resolve("town-layouts.json");
+            if (java.nio.file.Files.exists(lf))
+                for (var e : com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(lf)).getAsJsonObject().entrySet())
+                    layouts.put(e.getKey(), new ArrayList<>(java.util.Arrays.asList(g.fromJson(e.getValue(), int[][].class))));
+            java.nio.file.Path bf = dataDir.resolve("beards.json");
+            if (java.nio.file.Files.exists(bf))
+                for (var e : com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(bf)).getAsJsonObject().entrySet())
+                    beards.put(e.getKey(), e.getValue().getAsInt());
+            java.nio.file.Path tf = dataDir.resolve("tree-free.json");
+            if (java.nio.file.Files.exists(tf)) treeFree.addAll(java.util.Arrays.asList(g.fromJson(java.nio.file.Files.readString(tf), int[][].class)));
         } catch (Exception e) {
-            CobbleRegions.LOG.warn("[Cobble Regions] Could not read town flattening masks: {}", e.toString());
-        }
-        try {
-            java.nio.file.Path ff = dataDir.resolve("foundations.json");
-            if (java.nio.file.Files.exists(ff))
-                foundations.addAll(java.util.Arrays.asList(new com.google.gson.Gson().fromJson(java.nio.file.Files.readString(ff), int[][].class)));
-        } catch (Exception e) {
-            CobbleRegions.LOG.warn("[Cobble Regions] Could not read building foundations: {}", e.toString());
+            CobbleRegions.LOG.warn("[Cobble Regions] Could not read town layouts or beards: {}", e.toString());
         }
         java.nio.file.Path f = dataDir.resolve("streets.json");
         if (!java.nio.file.Files.exists(f)) return;
@@ -865,15 +568,16 @@ public final class CobbleRegionsState {
 
     /** Relief (blocks of cut or fill between the road's grade and the natural ground under the pad) that counts as flat. */
     public static final double PAD_FLAT = 3;
-    /** The audit threshold: a route Center pad needing more than this is logged as steep. */
-    public static final double PAD_RELIEF_MAX = 8;
+    /** A route gets no Center when its flattest site needs more relief than this: a Center never reshapes the land much. */
+    public static final double PAD_RELIEF_MAX = 4;
     private boolean routePadsPlanned;
 
     /**
      * A levelled pad (for a Pokemon Center) near the middle of each land route of 400+ blocks, on dry land beside it.
      * Called once the terrain is known: the sites within 150 blocks of the middle (every 25 blocks, both sides) are scored
      * by how far the natural ground under the pad lies from the road's grade ({@link Places#padRelief}), and the flattest
-     * is taken (the first one, from the middle outwards, within PAD_FLAT), so a Center doesn't stand on a big mound (R-05).
+     * is taken (the first one, from the middle outwards, within PAD_FLAT). A route whose flattest site needs more than
+     * PAD_RELIEF_MAX gets no Center, so a Center never stands on a big mound or bends its route.
      */
     public synchronized void planRoutePads() {
         if (routePadsPlanned) return;
@@ -909,19 +613,25 @@ public final class CobbleRegionsState {
             out.put((String) j[3], new double[]{pick[0], pick[1], pick[2], pick[3], r.length()});
             if (Double.isNaN(pick[0])) continue;   // saved: no valid site on this route
             double L = r.length();
+            if (pick[2] > PAD_RELIEF_MAX) {
+                steep++;
+                worst = Math.max(worst, pick[2]);
+                CobbleRegions.LOG.info("[Cobble Regions] {}: no Pokemon Center (flattest site needs {} blocks of relief, over {})", r.name,
+                        String.format("%.0f", pick[2]), (int) PAD_RELIEF_MAX);
+                continue;
+            }
             Places.Pad pad = p.addPad(r, pick[0], (int) pick[1]);
             r.padS = pick[0];
             double rel = pick[2];
             n++;
             worst = Math.max(worst, rel);
-            if (rel > PAD_RELIEF_MAX) steep++;
             CobbleRegions.LOG.info("[Cobble Regions] {}: Pokemon Center pad at {} {} (s {} of {}; {} blocks of relief, the old rule's site {})", r.name,
                     (int) pad.x, (int) pad.z, (int) pick[0], (int) L, String.format("%.0f", rel), Double.isNaN(pick[3]) ? "not reached" : String.format("%.0f", pick[3]));
         }
         epoch++;
         if (fresh > 0) saveRoutePads(out);
         if (fresh > 0) CobbleRegions.LOG.info("[Cobble Regions] Center site checks {} ms, quick scores {} ms (thread time)", padCheckNs.get() / 1_000_000, padScoreNs.get() / 1_000_000);
-        CobbleRegions.LOG.info("[Cobble Regions] Route Pokemon Center pads: {} placed ({} routes scored, {} from route-pads.json) in {} ms, worst relief {} blocks, {} over {}",
+        CobbleRegions.LOG.info("[Cobble Regions] Route Pokemon Center pads: {} placed ({} routes scored, {} from route-pads.json) in {} ms, worst relief {} blocks, {} routes skipped (over {})",
                 n, fresh, jobs.size() - fresh, (System.nanoTime() - t0) / 1_000_000, String.format("%.0f", worst), steep, (int) PAD_RELIEF_MAX);
     }
 

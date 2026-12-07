@@ -832,7 +832,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ### T-01 Service buildings face the town centre
 - **Issue:** [#43](https://github.com/actualdoctornerd-ai/cobbleregions/issues/43)
-- **Status:** todo
+- **Status:** done in code, to check in game (K-11 step 1): a swapped-in building turns its exterior door to the town centre
 - **Size:** S
 - **Where:** building swaps in `mixin/ChunkGeneratorMixin`
 - **Problem:** Pallet's Pokémon Center and Mart face away from the centre (Ash's house faces it correctly).
@@ -1214,7 +1214,12 @@ Repeat 1.x until a playtest finds only small things.
   ([playtest-2026-12-06.md](agent-notes/playtest-2026-12-06.md)).
 - **Step 0 done (2026-12-06):** baseline committed (42ef37d); `python tools/snapshot.py` records and compares a
   snapshot ([testing guide](guides/testing.md#before-and-after-snapshot)).
-- **Step 1 in progress (claude, 2026-12-06):** design and renders first.
+- **Step 1 in progress (claude, 2026-12-06):** [design](proposals/k11-step1-towns-design.md) approved. Part A done:
+  each town has a fixed plate before layout; swapped-in buildings and ground landmarks get vanilla's beard and face
+  the town by their door; foundations, aprons, cuts, pit fills, `levelStrays`, `levelCcs`, `fillTown` and `TownGround`
+  are gone; a route gets no Center unless a site needs 4 blocks or less of relief; shared `Ground` and the
+  `natural_ground` tag. Part B left: one Center placer (towns, routes, cities) with reused templates, `PieceKinds`,
+  and dropping `BASICS`.
 - **Size:** L (each step S to L)
 
 ### K-01 Fix stale doc paths after the docs move

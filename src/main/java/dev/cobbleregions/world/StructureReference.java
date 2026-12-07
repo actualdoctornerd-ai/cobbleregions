@@ -33,7 +33,10 @@ public final class StructureReference {
     private StructureReference() {}
 
     public record Floor(int y, String source) {}
-    private record Signal(int offset, String source, int rank) {}
+    /** front: the side of the unrotated template its entrance faces, or null when no exterior door shows it. */
+    private record Signal(int offset, String source, int rank, Direction front) {
+        Signal(int offset, String source, int rank) { this(offset, source, rank, null); }
+    }
     private record SurfaceSignal(int offset, int blocks, String source) {}
     private static final Signal NONE = new Signal(Integer.MIN_VALUE, "box bottom", 0);
     private static final SurfaceSignal NO_SURFACE = new SurfaceSignal(Integer.MIN_VALUE, 0, "box bottom");
@@ -61,6 +64,26 @@ public final class StructureReference {
             }
         }
         return best != null ? best : new Floor(all == null ? 0 : all.minY(), "box bottom");
+    }
+
+    /**
+     * The world side the entrance door of a placed structure faces (from its biggest piece with an exterior door, turned
+     * with that piece), or null when no template shows one.
+     */
+    public static Direction entranceSide(List<? extends StructurePiece> pieces, StructureTemplateManager templates) {
+        if (templates == null) return null;
+        Direction best = null;
+        long bestArea = -1;
+        for (StructurePiece piece : pieces) {
+            if (!(piece instanceof PoolElementStructurePiece pe)) continue;
+            ResourceLocation id = templateId(pe);
+            if (id == null) continue;
+            Signal signal = CACHE.computeIfAbsent(id, key -> signal(key, templates));
+            if (signal.front() == null) continue;
+            long area = (long) piece.getBoundingBox().getXSpan() * piece.getBoundingBox().getZSpan();
+            if (area > bestArea) { bestArea = area; best = pe.getRotation().rotate(signal.front()); }
+        }
+        return best;
     }
 
     public static Floor floor(StructurePiece piece, StructureTemplateManager templates) {
@@ -146,16 +169,19 @@ public final class StructureReference {
         jigsaws.sort(Comparator.<int[]>comparingInt(a -> -a[2]).thenComparingInt(a -> a[1]).thenComparingInt(a -> a[0]));
         Integer connectorY = jigsaws.isEmpty() ? null : jigsaws.get(0)[0];
 
-        List<int[]> doorFloors = new ArrayList<>(); // {floor y, edge distance, gap from connector}
+        List<int[]> doorFloors = new ArrayList<>(); // {floor y, edge distance, gap from connector, x, z}
         for (Block door : doorBlocks()) for (var info : template.filterBlocks(BlockPos.ZERO, settings, door)) {
             if (!info.state().hasProperty(DoorBlock.HALF) || info.state().getValue(DoorBlock.HALF) != DoubleBlockHalf.LOWER) continue;
             int edge = edgeDistance(box, info.pos());
             if (edge > 4) continue; // an interior door cannot define the terrain reference
             int floor = info.pos().getY() - 1;
-            doorFloors.add(new int[]{floor, edge, connectorY == null ? 0 : Math.abs(floor - connectorY)});
+            doorFloors.add(new int[]{floor, edge, connectorY == null ? 0 : Math.abs(floor - connectorY), info.pos().getX(), info.pos().getZ()});
         }
         doorFloors.sort(Comparator.<int[]>comparingInt(a -> a[2]).thenComparingInt(a -> a[1]).thenComparingInt(a -> a[0]));
-        if (!doorFloors.isEmpty()) return new Signal(doorFloors.get(0)[0], "exterior entrance door", 2);
+        if (!doorFloors.isEmpty()) {
+            int[] d = doorFloors.get(0);
+            return new Signal(d[0], "exterior entrance door", 2, nearestSide(box, d[3], d[4]));
+        }
         // Doors and horizontal jigsaws occupy the first free block where a player's feet stand; the floor is below them.
         if (connectorY != null) return new Signal(connectorY - 1, "street-facing jigsaw", 1);
         return NONE;
@@ -210,6 +236,12 @@ public final class StructureReference {
         // A decorative pond is not a structure's reference waterline. The lake pieces cover most of a template layer.
         if (best.getValue() < Math.max(16, footprint / 8)) return NO_SURFACE;
         return new SurfaceSignal(best.getKey(), best.getValue(), "broad water/ice surface");
+    }
+
+    private static Direction nearestSide(BoundingBox box, int x, int z) {
+        int n = z - box.minZ(), so = box.maxZ() - z, w = x - box.minX(), e = box.maxX() - x;
+        int m = Math.min(Math.min(n, so), Math.min(w, e));
+        return m == n ? Direction.NORTH : m == so ? Direction.SOUTH : m == w ? Direction.WEST : Direction.EAST;
     }
 
     private static int edgeDistance(BoundingBox box, BlockPos p) {

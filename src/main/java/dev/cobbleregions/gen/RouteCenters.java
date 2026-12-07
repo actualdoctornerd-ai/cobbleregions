@@ -71,17 +71,11 @@ public final class RouteCenters {
         int x0 = Math.max(b.minX(), chunkBox.minX()), x1 = Math.min(b.maxX(), chunkBox.maxX());
         int z0 = Math.max(b.minZ(), chunkBox.minZ()), z1 = Math.min(b.maxZ(), chunkBox.maxZ());
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
-            // Clear trees and plants out of the way, then give the building a foundation down to the ground.
+            // Clear trees and plants out of the way; the pad under it is level ground (only near-flat sites get a Center).
             for (int y = floor; y <= b.maxY() + 6; y++) {
                 m.set(x, y, z);
                 BlockState st = level.getBlockState(m);
                 if (st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES) || RoadDecorator.isClutter(st)) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
-            }
-            for (int y = floor - 1; y >= floor - 12; y--) {
-                m.set(x, y, z);
-                BlockState st = level.getBlockState(m);
-                if (!st.isAir() && st.getFluidState().isEmpty() && !st.canBeReplaced()) break;
-                level.setBlock(m, (y == floor - 1 ? Blocks.COARSE_DIRT : Blocks.DIRT).defaultBlockState(), 2);
             }
         }
         StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(plan.rotation()).setBoundingBox(chunkBox)

@@ -40,7 +40,6 @@ public abstract class RandomStateMixin {
             dev.cobbleregions.world.Places.cheese = ((RandomState) (Object) this).getOrCreateNoise(net.minecraft.world.level.levelgen.Noises.CAVE_CHEESE);
             var estimator = new HeightEstimator(r.finalDensity(), settings.seaLevel(), minY, minY + settings.noiseSettings().height());
             for (var p : s.places) p.setEstimator(estimator);
-            s.applyPendingMasks();
             s.planRoutePads();   // R-05: needs the terrain, to pick the flattest site
             if (Boolean.getBoolean("cobbleregions.logBridges")) for (var p : s.places) p.profileAllRoads();
             // debugging: -Dcobbleregions.dumpRoads=file writes every road's centre line and planned height (R-01 audit)

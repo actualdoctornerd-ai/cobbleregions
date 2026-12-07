@@ -58,12 +58,12 @@ public final class Anchoring {
             // Its own placement set it by the ground at the chunk's corner (jigsaw start); move it by how much the median ground
             // under its footprint differs from that.
             int own = gen.getBaseHeight(chunk.getPos().getMinBlockX(), chunk.getPos().getMinBlockZ(), Heightmap.Types.OCEAN_FLOOR_WG, chunk, rs);
-            dy = footprintGround(bb.moved(dx, 0, dz), gen, rs, chunk) - own;
+            dy = Ground.footprint(bb.moved(dx, 0, dz), gen, rs, chunk) - own;
             if (Math.abs(dy) > 24) dy = 0; // not a surface structure (or a cliff edge): leave it
         } else if (pl.anchor() != null) {
             int cx = (bb.minX() + bb.maxX()) / 2 + dx, cz = (bb.minZ() + bb.maxZ()) / 2 + dz;
             int ground = ("pad".equals(pl.anchor()) || "entrance".equals(pl.anchor()) || "lake".equals(pl.anchor())) && pl.padY() != null ? pl.padY().getAsInt() // the levelled pad / lake under it
-                    : "ground".equals(pl.anchor()) ? footprintGround(bb.moved(dx, 0, dz), gen, rs, chunk) // the median over its footprint
+                    : "ground".equals(pl.anchor()) ? Ground.footprint(bb.moved(dx, 0, dz), gen, rs, chunk) // the median over its footprint
                     : gen.getBaseHeight(cx, cz, Heightmap.Types.OCEAN_FLOOR_WG, chunk, rs); // first free block above solid ground or seabed
             StructureReference.Floor reference = "lake".equals(pl.anchor())
                     ? StructureReference.waterSurface(ps, templates) : StructureReference.floor(ps, templates);
@@ -86,28 +86,15 @@ public final class Anchoring {
             if (bb.minY() + dy < lo) dy = lo - bb.minY();
             if (bb.maxY() + dy > hi) dy = hi - bb.maxY();
         }
-        // A structure set on the ground: a foundation under any part of its bottom that overhangs a slope (CobbleRegionsState fills it).
-        if (("ground".equals(pl.anchor()) || "level".equals(pl.anchor())) && CobbleRegionsState.get() != null) {
-            BoundingBox f = bb.moved(dx, dy, dz);
-            CobbleRegionsState.get().addLandmarkFoundation(f.minX(), f.minZ(), f.maxX(), f.maxZ(), f.minY());
+        StructureStart out = start;
+        if (dx != 0 || dy != 0 || dz != 0 || ps.size() != start.getPieces().size()) {
+            for (StructurePiece p : ps) p.move(dx, dy, dz);
+            out = new StructureStart(structure, chunk.getPos(), start.getReferences(), new PiecesContainer(ps));
         }
-        if (dx == 0 && dy == 0 && dz == 0 && ps.size() == start.getPieces().size()) return start;
-        for (StructurePiece p : ps) p.move(dx, dy, dz);
-        return new StructureStart(structure, chunk.getPos(), start.getReferences(), new PiecesContainer(ps));
-    }
-
-    /**
-     * First free block over the ground under a footprint: the median of its centre, corners and edge midpoints (the centre
-     * alone set a structure on a slope by one spot: one side floated, the other was buried).
-     */
-    static int footprintGround(BoundingBox b, ChunkGenerator gen, RandomState rs, ChunkAccess chunk) {
-        int mx = (b.minX() + b.maxX()) / 2, mz = (b.minZ() + b.maxZ()) / 2;
-        int[][] pts = {{mx, mz}, {b.minX(), b.minZ()}, {b.maxX(), b.minZ()}, {b.minX(), b.maxZ()}, {b.maxX(), b.maxZ()},
-                {mx, b.minZ()}, {mx, b.maxZ()}, {b.minX(), mz}, {b.maxX(), mz}};
-        int[] hs = new int[pts.length];
-        for (int i = 0; i < pts.length; i++) hs[i] = gen.getBaseHeight(pts[i][0], pts[i][1], Heightmap.Types.OCEAN_FLOOR_WG, chunk, rs);
-        java.util.Arrays.sort(hs);
-        return hs[hs.length / 2];
+        // A structure set on the ground: vanilla's beard fits the ground to its bottom (BeardifierMixin), as under a village house.
+        if (("ground".equals(pl.anchor()) || "level".equals(pl.anchor())) && CobbleRegionsState.get() != null)
+            CobbleRegionsState.get().addBeard(out, bb.minY() + dy + pl.depth());
+        return out;
     }
 
     /** A piece matches by its piece type id (e.g. minecraft:shpr) or, for jigsaw pieces, its template name. */

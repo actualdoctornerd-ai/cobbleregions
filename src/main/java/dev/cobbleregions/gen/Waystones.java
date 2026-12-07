@@ -589,11 +589,7 @@ public final class Waystones {
         if (g == RoadDecorator.NONE) return false;
         m.set(x, g, z);
         BlockState ground = level.getBlockState(m);
-        // Dirt tag: grass, podzol, moss, rooted dirt, mud, muddy roots (lush-cave and swamp ground too).
-        boolean natural = ground.is(BlockTags.DIRT) || ground.is(BlockTags.SAND) || ground.is(Blocks.GRAVEL) || ground.is(Blocks.CLAY)
-                || ground.is(Blocks.PACKED_MUD) || ground.is(Blocks.SNOW_BLOCK) || ground.is(Blocks.DIRT_PATH) || ground.is(Blocks.FARMLAND)
-                || ground.is(BlockTags.BASE_STONE_OVERWORLD) || ground.is(BlockTags.TERRACOTTA) || ground.is(Blocks.SANDSTONE)
-                || ground.is(Blocks.RED_SANDSTONE) || ground.is(Blocks.MOSSY_COBBLESTONE) || ground.is(Blocks.COBBLESTONE);
+        boolean natural = ground.is(dev.cobbleregions.world.Ground.NATURAL);
         if (!natural || !ground.getFluidState().isEmpty()) return false;
         for (int y = g + 1; y <= g + 2; y++) {
             m.set(x, y, z);

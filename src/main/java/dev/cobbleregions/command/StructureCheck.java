@@ -481,7 +481,7 @@ public final class StructureCheck {
             var t = (dev.cobbleregions.world.Places.Town) tw[0];
             var pl = (dev.cobbleregions.world.Places) tw[1];
             int S = pl.townHeight(t);
-            r.append("- town level: street y ").append(S).append(t.mask != null ? ", flattened to its own layout (" + t.mask.length + " boxes, blended over " + (int) t.maskBlend + " blocks)" : ", tile square flattened").append('\n');
+            r.append("- town level: street y ").append(S).append(t.mask != null ? ", flattened to its city build (" + t.mask.length + " boxes" : ", plate radius " + (int) t.plateR + " (").append(", blended over " + (int) t.maskBlend + " blocks)").append('\n');
             BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
             for (Object[] o : boxes) {
                 BoundingBox b = (BoundingBox) o[1];

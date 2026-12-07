@@ -15,7 +15,6 @@
     "MonumentBuildingAccessor",
     "ChunkGeneratorMixin",
     "StructureTemplateMixin",
-    "GravityProcessorMixin",
     "MinecraftServerMixin",
     "RandomStateMixin",
     "PackOrderMixin",

@@ -608,7 +608,7 @@ public final class SetPieces {
                 if (town == null) { WALKS.put(p, NO_WALK); return null; }
                 CobbleRegionsState s = CobbleRegionsState.get();
                 // the network threads between the village's buildings: wait until the village is laid out (not cached)
-                if (s == null || town.mask == null || s.townBoxes(town.name) == null) return null;
+                if (s == null || s.townBoxes(town.name) == null) return null;
                 try { w = planWalk(p, town, s); } catch (Exception e) { CobbleRegions.LOG.warn("[Cobble Regions] Sunyshore walkway could not be planned: {}", e.toString()); }
                 WALKS.put(p, w == null ? NO_WALK : w);
             }

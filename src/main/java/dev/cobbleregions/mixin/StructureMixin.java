@@ -91,14 +91,9 @@ public abstract class StructureMixin {
         if (b.minY() >= sea - SEABED_GAP) return start;
         int mx = (b.minX() + b.maxX()) / 2, mz = (b.minZ() + b.maxZ()) / 2;
         if (s.mask.sample(mx, mz).land() > 0) return start;
-        int[][] pts = {{mx, mz}, {b.minX(), b.minZ()}, {b.maxX(), b.minZ()}, {b.minX(), b.maxZ()}, {b.maxX(), b.maxZ()},
-                {mx, b.minZ()}, {mx, b.maxZ()}, {b.minX(), mz}, {b.maxX(), mz}};
-        int[] hs = new int[pts.length];
-        for (int i = 0; i < pts.length; i++) hs[i] = gen.getBaseHeight(pts[i][0], pts[i][1], net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG, height, rs);
-        java.util.Arrays.sort(hs);
         // The middle of the floor: the seabed mound (gen/SeabedMounds) builds up the lower side. Set lower, a monument
         // buried its high side, and its own water box cut a square pit with a sheer wall into the seabed there.
-        int floor = hs[hs.length / 2];
+        int floor = dev.cobbleregions.world.Ground.footprint(b, gen, rs, height);
         if (b.minY() - floor <= SEABED_GAP || floor >= sea || floor < height.getMinBuildHeight() + 8) return start;
         int dy = floor - b.minY();
         var pieces = new java.util.ArrayList<>(start.getPieces());

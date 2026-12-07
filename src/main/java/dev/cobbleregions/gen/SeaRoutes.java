@@ -906,8 +906,7 @@ public final class SeaRoutes {
     }
 
     private static boolean natural(BlockState st) {
-        return st.is(BlockTags.SAND) || st.is(Blocks.GRAVEL) || st.is(Blocks.CLAY) || st.is(BlockTags.DIRT) || st.is(Blocks.MUD)
-                || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(Blocks.SANDSTONE) || st.is(Blocks.CALCITE) || st.is(Blocks.MAGMA_BLOCK);
+        return st.is(dev.cobbleregions.world.Ground.NATURAL);
     }
 
     private static Climate climate(WorldGenLevel level, BlockPos pos) {

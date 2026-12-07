@@ -77,21 +77,11 @@ public final class PortDecorator {
     // ------------------------------------------------------------------------------------ planning
 
     /**
-     * The pier is planned on the town's real ground, so only once its village is laid out (its flattening mask is known):
-     * before that the town's ground is the natural terrain, which on some seeds is sea where the town will stand (seed 1:
-     * Vermilion's whole town is raised out of the bay), so the town's own shore can't be found and an islet passed for it.
-     * A chunk decorated before then gets no pier blocks (the plan isn't cached); that can only happen more than 8 chunks
-     * from the village's start chunk, since every chunk within 8 is generated after the village. Within 8 chunks with
-     * still no mask, the village was never placed (or floats on the water): plan on the ground as it is.
+     * The pier is planned on the town's real ground: its plate (or a city's mask) is fixed from the map, so the plan is
+     * the same whichever chunk asks first.
      */
     private static Plan plan(WorldGenLevel level, Places.Port port, ChunkPos cp) {
         if (port.plan instanceof Plan p) return p;
-        Object[] tw = port.town == null || CobbleRegionsState.get() == null ? null : CobbleRegionsState.get().town(port.town);
-        if (tw != null) {
-            Places.Town town = (Places.Town) tw[0];
-            int scx = (int) Math.floor(town.cx) >> 4, scz = (int) Math.floor(town.cz) >> 4;
-            if (town.mask == null && !town.fixedMask && Math.max(Math.abs(cp.x - scx), Math.abs(cp.z - scz)) > 8) return NONE;
-        }
         synchronized (port) {
             if (port.plan instanceof Plan p) return p;
             Plan p;
@@ -211,12 +201,9 @@ public final class PortDecorator {
         return -1;
     }
 
-    /** Within 16 blocks of the town's built ground (its flattening mask), or inside its tiles while it has none. */
+    /** Within 16 blocks of the town's level ground (its plate, or a city's mask). */
     private static boolean ownGround(Places.Town town, Places places, int x, int z) {
-        int[][] mk = town.mask;
-        if (mk == null) return places.distanceToTown(town, x, z) <= 0;
-        for (int[] q : mk) if (x >= q[0] - 16 && x <= q[2] + 16 && z >= q[1] - 16 && z <= q[3] + 16) return true;
-        return false;
+        return places.plateDistance(town, x, z) <= 16;
     }
 
     /**
@@ -279,9 +266,11 @@ public final class PortDecorator {
         Object[] tw = s.town(port.town);
         if (tw == null) return;
         Places.Town town = (Places.Town) tw[0];
-        int[][] mk = town.mask;
+        // the village's built pieces (or a city's box): the path never runs over them
+        java.util.List<int[]> built = town.mask != null ? java.util.Arrays.asList(town.mask) : s.townBoxes(town.name);
+        int[][] mk = built == null ? null : built.toArray(new int[0][]);
         // A straight path from the town centre to the pier's landward end (the same line whatever order chunks come in);
-        // the village's own built ground along it is left as built. A chunk shaped before the village existed is far out.
+        // the village's own built ground along it is left as built.
         int sx = p.x(p.start(), 0), sz = p.z(p.start(), 0);
         int qx = (int) Math.floor(town.cx), qz = (int) Math.floor(town.cz);
         double best = Math.hypot(sx - qx, sz - qz);

@@ -127,8 +127,6 @@ public abstract class ChunkGeneratorMixin {
             CobbleRegions.LOG.error("[Cobble Regions] Route-side underground features failed in chunk {}", chunk.getPos(), e);
         }
         try { // big cities first: the Pokemon Center waystone and the routes' last stretch go on top of them
-            CobbleRegionsState.get().buildFoundations(level, chunk);
-            CobbleRegionsState.get().fillStreetPits(level, chunk);   // R-04: holes under a town's street layer
             dev.cobbleregions.gen.Cities.place(CobbleRegionsState.get(), level, chunk, structureManager);
         } catch (Exception e) {
             CobbleRegions.LOG.error("[Cobble Regions] City building failed in chunk {}", chunk.getPos(), e);
@@ -222,11 +220,9 @@ public abstract class ChunkGeneratorMixin {
                 }
                 if (rq.maxBuildings() > 0) start = trimVillage(start, rq, inserted);
                 if (town != null) start = limitFarms(start, rq);
-                if (town != null && !town.onWater) start = fillTown(start, rq, town, townPlaces, s, templates, inserted, chunk);
-                if (town != null && !town.onWater) start = levelStrays(start, rq, town, townPlaces, templates);
                 structureManager.setStartForStructure(SectionPos.bottomOf(chunk), structure, start, chunk);
                 if (town != null) dev.cobbleregions.gen.Waystones.recordCenter(s, rq.label(), town, start, insertedStarts, templates); // the town waystone, at its Pokemon Center
-                if (town != null && !town.onWater) s.recordTownMask(town, townPlaces, start, insertedStarts); // flatten only what was built
+                if (town != null && !town.onWater) s.recordTownLayout(town, start, insertedStarts); // what it built (trees, piers keep clear)
                 if (town != null || rq.options().stream().anyMatch(o -> o.contains("village")) || !rq.inserts().isEmpty()) s.recordStreets(rq.label(), start, templates);
                 CobbleRegions.LOG.info("[Cobble Regions] {}: placed {} at chunk {} ({} ms)", rq.label(), structures.getKey(structure), chunk.getPos(), (System.nanoTime() - t0) / 1_000_000);
             } finally {
@@ -279,110 +275,6 @@ public abstract class ChunkGeneratorMixin {
         }
         return best;
     }
-
-    /**
-     * A village's buildings stand on the town's level ground (the flattening covers every piece's box), but the jigsaw set
-     * each rigid piece on the ground it found when the village was laid out, before that flattening: a house down a slope
-     * (Mossdeep's mid_2 and pen, 9 below the rest) ended up buried in the levelled ground. Such strays (3 to 10 blocks off
-     * the level most of the village's rigid buildings share) are moved to it. Not terraced (mountain) villages, whose pieces
-     * keep their own heights. Hand-made (CCS) towns: see levelCcs.
-     * Pieces are compared by their entrance floor (H-01), not their box bottom: a building with a basement (COBBLEVERSE's
-     * Pokemon Center, 3 layers under its yard) was taken for a stray sunk into the ground and lifted 3-4 blocks.
-     */
-    private static StructureStart levelStrays(StructureStart village, CobbleRegionsState.Request rq, Places.Town town, Places places,
-                                              StructureTemplateManager templates) {
-        List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
-        boolean ccs = false;
-        for (StructurePiece p : pieces) {
-            if (!(p instanceof PoolElementStructurePiece pe) || pe.getElement().getProjection() != net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID) continue;
-            String n = dev.cobbleregions.world.PieceNames.of(pe.getElement());
-            if (n.contains("mountain")) return village;
-            if (n.contains("ccs:")) ccs = true;
-        }
-        if (ccs) return levelCcs(village, pieces, rq, town, places, templates);
-        List<Integer> ys = new ArrayList<>();
-        List<StructurePiece> rigid = new ArrayList<>();
-        java.util.Map<StructurePiece, Integer> floors = new java.util.HashMap<>();
-        for (StructurePiece p : pieces) {
-            if (!(p instanceof PoolElementStructurePiece pe) || pe.getElement().getProjection() != net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID) continue;
-            if (!CobbleRegionsState.foundationWorthyPiece(p)) continue;
-            int floor = StructureReference.floor(p, templates).y();
-            rigid.add(p); ys.add(floor); floors.put(p, floor);
-        }
-        if (rigid.size() < 6) return village;
-        java.util.Collections.sort(ys);
-        int med = ys.get(ys.size() / 2);
-        // only where the village does stand on the town's level (a hill town's pieces follow its slope)
-        if (Math.abs(med - (places.townHeight(town) - 1)) > 2) return village;
-        int moved = 0;
-        for (StructurePiece p : rigid) {
-            int dy = med - floors.get(p);
-            if (Math.abs(dy) < 3 || Math.abs(dy) > 10) continue;   // further off: a hillside the flattening may not reach
-            p.move(0, dy, 0);
-            moved++;
-            CobbleRegions.LOG.info("[Cobble Regions] {}: {} moved {} to the village's level ({})", rq.label(), dev.cobbleregions.world.PieceNames.of(p), dy, med);
-        }
-        if (moved == 0) return village;
-        return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
-    }
-
-    /**
-     * R-04, hand-made (CCS) towns: the jigsaw set each rigid piece (houses, foundations, plazas, flower beds, rigid street
-     * pieces) on the ground it found at its connector when the village was laid out, before the town's ground was
-     * levelled to the town level over the village's boxes. Pieces a block or a few off that level stood as +1/+3 terraces
-     * and raised grass rows (Azalea), and street pieces laid below it left pits 5-7 deep under their own air (Viridian,
-     * Oreburgh's Route 206 end, with slabs over them). Every rigid piece whose entrance floor or street-facing connector
-     * (StructureReference.floor) lies 1 to 10 off the town level is moved onto it; a piece with neither moves with the
-     * signalled piece it touches most. Further off is a hillside the levelling may not reach: left as it is. Landmarks
-     * kept whole (keepWhole: Pokemon Tower, graveyard, cave mouths) keep their own heights. Only where the village's
-     * buildings, by their median, stand within MAX_CCS_TOWN_OFF of the level (not a town on a slope).
-     */
-    private static StructureStart levelCcs(StructureStart village, List<StructurePiece> pieces, CobbleRegionsState.Request rq, Places.Town town,
-                                           Places places, StructureTemplateManager templates) {
-        int lvl = places.townHeight(town) - 1;   // the levelled ground's top block, where an entrance floor belongs
-        java.util.Map<StructurePiece, Integer> dys = new java.util.LinkedHashMap<>();
-        List<StructurePiece> unsignalled = new ArrayList<>();
-        List<Integer> buildings = new ArrayList<>();
-        for (StructurePiece p : pieces) {
-            if (!(p instanceof PoolElementStructurePiece pe) || pe.getElement().getProjection() != net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.RIGID) continue;
-            if (keepWhole(p)) continue;
-            BoundingBox b = p.getBoundingBox();
-            if (b.getXSpan() * b.getZSpan() < 4) continue;   // NPC spots and other markers
-            StructureReference.Floor f = StructureReference.floor(p, templates);
-            if (f.source().startsWith("box bottom")) { unsignalled.add(p); continue; }
-            int dy = lvl - f.y();
-            dys.put(p, Math.abs(dy) > 10 ? 0 : dy);
-            if (CobbleRegionsState.foundationWorthyPiece(p)) buildings.add(dy);
-        }
-        if (dys.isEmpty()) return village;
-        if (!buildings.isEmpty()) {
-            buildings.sort(Integer::compare);
-            if (Math.abs(buildings.get(buildings.size() / 2)) > MAX_CCS_TOWN_OFF) return village;
-        }
-        for (StructurePiece q : unsignalled) {   // moves with the piece it is attached to
-            BoundingBox qb = q.getBoundingBox().inflatedBy(1);
-            int best = 0, bestDy = 0;
-            for (var e : dys.entrySet()) {
-                BoundingBox b = e.getKey().getBoundingBox();
-                if (!b.intersects(qb)) continue;
-                int ox = Math.min(b.maxX(), qb.maxX()) - Math.max(b.minX(), qb.minX()) + 1, oz = Math.min(b.maxZ(), qb.maxZ()) - Math.max(b.minZ(), qb.minZ()) + 1;
-                if (ox * oz > best) { best = ox * oz; bestDy = e.getValue(); }
-            }
-            if (best > 0 && bestDy != 0) dys.put(q, bestDy);
-        }
-        int moved = 0;
-        for (var e : dys.entrySet()) {
-            if (e.getValue() == 0) continue;
-            e.getKey().move(0, e.getValue(), 0);
-            moved++;
-        }
-        if (moved == 0) return village;
-        CobbleRegions.LOG.info("[Cobble Regions] {}: {} rigid piece(s) of the hand-made village moved onto the town level ({})", rq.label(), moved, lvl);
-        return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
-    }
-
-    /** A hand-made village whose buildings stand (median) further than this off the town level follows a slope: left alone. */
-    private static final int MAX_CCS_TOWN_OFF = 4;
 
     /** Minimum buildings a town's village should have (-Dcobbleregions.minTownBuildings, default 10). */
     private static final int MIN_TOWN_BUILDINGS = Integer.getInteger("cobbleregions.minTownBuildings", 10);
@@ -473,11 +365,11 @@ public abstract class ChunkGeneratorMixin {
         return false;
     }
 
-    /** How far (blocks) a town's village pieces may reach past its tiles into the blend ring before they're cut. */
-    private static final double TOWN_EDGE_MARGIN = 6;
+    /** How far (blocks) a town's village pieces may reach past its plate: only onto its flat rim, never the blend. */
+    private static final double TOWN_EDGE_MARGIN = dev.cobbleregions.world.Places.MASK_MARGIN;
 
     /**
-     * Keep a town's village inside the town: pieces reaching more than TOWN_EDGE_MARGIN past its tiles are removed
+     * Keep a town's village on its plate: pieces reaching more than TOWN_EDGE_MARGIN past it are removed
      * (with the small pieces inside them, e.g. their NPCs), and so are buildings that would stand on a route.
      */
     private static StructureStart clipToTown(StructureStart village, CobbleRegionsState.Request rq, Places.Town town, Places places, CobbleRegionsState s) {
@@ -702,22 +594,20 @@ public abstract class ChunkGeneratorMixin {
                 taken.add(host);
             }
             if (water) ty = gen.getBaseHeight(tx, tz, Heightmap.Types.WORLD_SURFACE_WG, chunk, state.randomState()); // on the sea surface
-            // On land, every building swapped in stands on the town's level ground (the level the flattening uses), its
-            // floor (template y 1) at street level: the flat mask (recordTownMask) covers its footprint, so nothing floats.
-            // In place of a village house it keeps that house's level instead: hand-made villages (CCS) set their houses on
-            // the natural ground, which can sit a few blocks below the town level (Pallet's Center stood on a plinth).
-            else if (town != null && host == null) ty = places.townHeight(town) - 1;
-            // In place of a village house it stands on the ground at its own footprint (the median over its centre, corners and
-            // edge midpoints), not at the replaced house's level: that house's box can start above or below the street (a
-            // stilted or terraced house), which left Oreburgh's museum 3 blocks over the street.
-            else if (town != null) ty = footprintGround(at(bb, tx, 0, tz), gen, state.randomState(), chunk) - 1;
-            // A building with a known front (FRONTS) turns to face the middle of the town.
-            net.minecraft.core.Direction front = town == null ? null : FRONTS.get(String.valueOf(structures.getKey(b)));
-            if (front != null) {
+            // On land, every building swapped in stands with its entrance floor at street level: the town's plate is level
+            // at the town height (Places.townWeight), and a beard (below) fits the ground to it where the plate runs out.
+            else if (town != null) ty = places.townHeight(town) - 1;
+            // Its entrance turns to face the middle of the town: the side from its exterior door (StructureReference), or a
+            // known front (FRONTS) where the template's doors mislead.
+            if (town != null) {
                 net.minecraft.core.Direction toward = net.minecraft.core.Direction.getNearest(town.cx - tx, 0, town.cz - tz);
-                for (net.minecraft.world.level.block.Rotation r : net.minecraft.world.level.block.Rotation.values()) {
-                    if (r.rotate(front) != toward) continue;
-                    StructureStart turned = generateTurned(rq, b, access, gen, state, templates, chunk, r.ordinal());
+                net.minecraft.world.level.block.Rotation r0 = bs.getPieces().get(0) instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe0
+                        ? pe0.getRotation() : net.minecraft.world.level.block.Rotation.NONE;
+                net.minecraft.core.Direction known = FRONTS.get(String.valueOf(structures.getKey(b)));
+                net.minecraft.core.Direction side = known != null ? r0.rotate(known) : StructureReference.entranceSide(bs.getPieces(), templates);
+                if (side != null && side != toward) for (net.minecraft.world.level.block.Rotation r : net.minecraft.world.level.block.Rotation.values()) {
+                    if (r.rotate(side) != toward) continue;
+                    StructureStart turned = generateTurned(rq, b, access, gen, state, templates, chunk, r0.getRotated(r).ordinal());
                     if (turned.isValid()) {
                         bs = turned;
                         bb = BoundingBox.encapsulatingBoxes(bs.getPieces().stream().map(StructurePiece::getBoundingBox).toList()).orElse(bs.getBoundingBox());
@@ -741,9 +631,11 @@ public abstract class ChunkGeneratorMixin {
             // Remove the replaced house and any unprotected house, street or decoration under the new building.
             pieces.removeIf(p -> p != centre && (!isProtected(p) || villageGyms.contains(p)) && (p == h || p.getBoundingBox().intersects(clear)));
             placedFootprints.add(footprint);
-            if (!water && town != null && CobbleRegionsState.get() != null) // ground under it, wherever the flattening runs out
-                CobbleRegionsState.get().addInsertFoundation(footprint.minX(), footprint.minZ(), footprint.maxX(), footprint.maxZ(), targetFloor, footprint.minY(), footprint.maxY());
             StructureStart placed = new StructureStart(b, chunk.getPos(), 0, new PiecesContainer(new ArrayList<>(bs.getPieces())));
+            if (!water && town != null && CobbleRegionsState.get() != null) { // vanilla's beard: the ground meets its entrance floor
+                CobbleRegionsState.get().addBeard(placed, targetFloor + 1);
+                CobbleRegionsState.get().addTreeFree(footprint.minX(), footprint.minZ(), footprint.maxX(), footprint.maxZ());
+            }
             structureManager.setStartForStructure(SectionPos.bottomOf(chunk), b, placed, chunk);
             placedOut.add(placed);
             CobbleRegions.LOG.info("[Cobble Regions] {}: {} placed {} ({}x{}){}; entrance floor {} -> {} ({})", rq.label(), structures.getKey(b),
@@ -757,17 +649,6 @@ public abstract class ChunkGeneratorMixin {
             CobbleRegions.LOG.info("[Cobble Regions] {}: removed {} gym building(s) of the village itself (one COBBLEVERSE gym per town)", rq.label(), villageGyms.size());
         }
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
-    }
-
-    /** First free block over the ground under a footprint (worldgen heightmap with the town's levelling): the median of 9 points. */
-    private static int footprintGround(BoundingBox b, ChunkGenerator gen, net.minecraft.world.level.levelgen.RandomState rs, ChunkAccess chunk) {
-        int mx = (b.minX() + b.maxX()) / 2, mz = (b.minZ() + b.maxZ()) / 2;
-        int[][] pts = {{mx, mz}, {b.minX(), b.minZ()}, {b.maxX(), b.minZ()}, {b.minX(), b.maxZ()}, {b.maxX(), b.maxZ()},
-                {mx, b.minZ()}, {mx, b.maxZ()}, {b.minX(), mz}, {b.maxX(), mz}};
-        int[] hs = new int[pts.length];
-        for (int i = 0; i < pts.length; i++) hs[i] = gen.getBaseHeight(pts[i][0], pts[i][1], Heightmap.Types.OCEAN_FLOOR_WG, chunk, rs);
-        java.util.Arrays.sort(hs);
-        return hs[hs.length / 2];
     }
 
     private static int countStarts(ChunkAccess chunk) { return chunk.getAllStarts().size(); }
@@ -835,75 +716,6 @@ public abstract class ChunkGeneratorMixin {
         String name = dev.cobbleregions.world.PieceNames.of(pe.getElement());
         for (String w : PROTECTED) if (name.contains(w)) return true;
         return false;
-    }
-
-    /**
-     * A town still short of MIN_TOWN_BUILDINGS after its re-rolls gets more of its own houses: copies of the village's
-     * ordinary houses (so the style matches), set along its streets on free ground, facing the street, inside the town and
-     * off the routes, at the town level.
-     */
-    private static StructureStart fillTown(StructureStart village, CobbleRegionsState.Request rq, Places.Town town, Places places, CobbleRegionsState s,
-                                           StructureTemplateManager templates, int inserted, ChunkAccess chunk) {
-        List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
-        StructurePiece centre = pieces.get(0);
-        int have = inserted;
-        List<PoolElementStructurePiece> houses = new ArrayList<>();
-        for (StructurePiece p : pieces) {
-            if (p == centre || !isBuilding(p)) continue;
-            have++;
-            if (!isProtected(p) && !isVillageGym(p) && !isFarm(p) && p instanceof PoolElementStructurePiece pe) houses.add(pe);
-        }
-        if (have >= MIN_TOWN_BUILDINGS || houses.isEmpty()) return village;
-        houses.sort(java.util.Comparator.comparingInt(p -> p.getBoundingBox().getXSpan() * p.getBoundingBox().getZSpan()));
-        List<int[]> streets = CobbleRegionsState.streetBoxes(village);
-        if (streets.isEmpty()) return village;
-        int floor = places.townHeight(town) - 1;
-        double sx = Math.floor(town.cx / 16) * 16 + 8, sz = Math.floor(town.cz / 16) * 16 + 8;
-        int added = 0, k = 0;
-        RandomSource rnd = RandomSource.create(town.name.hashCode() * 31L + chunk.getPos().toLong());
-        outer:
-        for (int[] st : streets) {
-            for (int side = 0; side < 4; side++) {
-                if (have + added >= MIN_TOWN_BUILDINGS) break outer;
-                PoolElementStructurePiece src = houses.get((k++) % houses.size());
-                // the house's front faces the street: north-facing (unturned) when it stands south of the street, etc.
-                net.minecraft.world.level.block.Rotation rot = switch (side) {
-                    case 0 -> net.minecraft.world.level.block.Rotation.CLOCKWISE_180;    // north of the street: faces south
-                    case 1 -> net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90; // east of it: faces west
-                    case 2 -> net.minecraft.world.level.block.Rotation.NONE;             // south: faces north
-                    default -> net.minecraft.world.level.block.Rotation.CLOCKWISE_90;    // west: faces east
-                };
-                BoundingBox b0 = src.getElement().getBoundingBox(templates, net.minecraft.core.BlockPos.ZERO, rot);
-                int w = b0.getXSpan(), d = b0.getZSpan();
-                int mx = (st[0] + st[2]) / 2, mz = (st[1] + st[3]) / 2;
-                int x0, z0;
-                switch (side) {
-                    case 0 -> { x0 = mx - w / 2; z0 = st[1] - 2 - d; }
-                    case 1 -> { x0 = st[2] + 2; z0 = mz - d / 2; }
-                    case 2 -> { x0 = mx - w / 2; z0 = st[3] + 2; }
-                    default -> { x0 = st[0] - 2 - w; z0 = mz - d / 2; }
-                }
-                BoundingBox want = new BoundingBox(x0, floor, z0, x0 + w - 1, floor + b0.getYSpan() - 1, z0 + d - 1);
-                boolean free = true;
-                for (StructurePiece p : pieces) if (p.getBoundingBox().intersects(want.inflatedBy(1))) { free = false; break; }
-                if (!free || places.boxOutsideTown(town, want.minX(), want.minZ(), want.maxX(), want.maxZ()) > TOWN_EDGE_MARGIN
-                        || s.touchesRoad(want.minX() - 2, want.minZ() - 2, want.maxX() + 2, want.maxZ() + 2)
-                        || Math.max(Math.max(Math.abs(want.minX() - sx), Math.abs(want.maxX() - sx)), Math.max(Math.abs(want.minZ() - sz), Math.abs(want.maxZ() - sz))) > 96)
-                    continue;
-                net.minecraft.core.BlockPos pos = new net.minecraft.core.BlockPos(x0 - b0.minX(), floor - b0.minY(), z0 - b0.minZ());
-                BoundingBox bb = src.getElement().getBoundingBox(templates, pos, rot);
-                PoolElementStructurePiece copy = new PoolElementStructurePiece(templates, src.getElement(), pos, src.getGroundLevelDelta(), rot, bb,
-                        net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings.APPLY_WATERLOGGING);
-                // its entrance floor on the street's top block, not its box bottom (a house with a cellar stood that much high, H-01)
-                StructureReference.Floor ref = StructureReference.floor(copy, templates);
-                if (ref.y() > bb.minY()) copy.move(0, floor - ref.y(), 0);
-                pieces.add(copy);
-                added++;
-            }
-        }
-        if (added == 0) { CobbleRegions.LOG.warn("[Cobble Regions] {}: {} buildings and no free street frontage for more", rq.label(), have); return village; }
-        CobbleRegions.LOG.info("[Cobble Regions] {}: {} more house(s) along its streets ({} buildings now)", rq.label(), added, have + added);
-        return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
 
     /** Crop plots a town keeps at most (Viridian's CCS layout rolled up to 8 fenced fields). */

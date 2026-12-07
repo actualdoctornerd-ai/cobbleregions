@@ -23,8 +23,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Places {
 
     public static final double TOWN_BLEND = 24;   // blocks over which a town's flat ground blends out
-    /** Around a laid-out village: flat this far past its pieces, then blended out over 24-48 blocks (more against steep ground). */
+    /** Round a plate or a city's mask: flat this far past it, then blended out over 28-64 blocks (more against steep ground). */
     public static final double MASK_MARGIN = 4, MASK_BLEND_MIN = 28, MASK_BLEND_MAX = 64;
+    /** A village's plate radius is PLATE_SCALE x sqrt(its tile count): 60 blocks for 4 tiles, 90 for 9, 120 for 16. */
+    public static final double PLATE_SCALE = 30;
     /**
      * A village's flattening fades to nothing between these distances from its start chunk: chunks within 8 chunks of it are
      * only shaped after the village is laid out, so nothing farther may depend on the layout (or on its absence).
@@ -83,15 +85,17 @@ public final class Places {
         /** Spots right beside the Pokemon Center's entrance {x, z, facing, door y}, best first, when the Center has no waystone of its own. */
         public volatile int[][] centerSpots;
         public double radius;     // rough radius of its cells, in blocks
-        volatile Integer height;
         /**
-         * The ground actually built on (village pieces and inserted buildings, or a city build's box), as boxes
-         * {minX, minZ, maxX, maxZ}: once known, only this (plus MASK_MARGIN, blended out over maskBlend blocks) is
-         * flattened instead of the town's whole tile square. Null until the village is laid out.
+         * A village's plate: the disc (radius plateR round cx, cz) that is level at the town height, fixed from the map
+         * before the village is laid out, so the village is laid out on its final ground (K-11 step 1).
          */
+        public double plateR;
+        volatile Integer height;
+        /** A city build's flattened ground (its box and the lane round it), {minX, minZ, maxX, maxZ}; null for a village. */
         public volatile int[][] mask;
+        /** Blocks over which the plate (or a city's mask) blends into the terrain: wider against steep ground. */
         public volatile double maskBlend = MASK_BLEND_MIN;
-        /** A city build's mask is fixed from the start (no reach limit around the village start chunk). */
+        /** A city build's mask is set (cities only; villages use their plate). */
         public volatile boolean fixedMask;
         /** A city build's own box {minX, minZ, maxX, maxZ} (its mask also covers the lane round it); null for a village. */
         public volatile int[] buildBox;
@@ -1459,6 +1463,7 @@ public final class Places {
                 t.cx = lm.originX + (ce.get(1).getAsDouble() - 1) * lm.cell;
             }
             t.radius = Math.sqrt(t.cells.size()) * lm.cell / 2.0;
+            t.plateR = PLATE_SCALE * Math.sqrt(t.cells.size());
             towns.add(t);
             townByName.put(name, t);
         }
@@ -2144,6 +2149,7 @@ public final class Places {
     public void setEstimator(HeightEstimator e) {
         if (this.estimator != null) return;
         this.estimator = e;
+        setPlateBlends();
         // Now the terrain is known: rivers move onto the low ground nearby, then the lookup index follows them.
         for (River rv : rivers) seekValley(rv);
         // Set pieces that need the terrain to be planned (the Mt. Chimney cable car's station pads): added now, before any chunk.
@@ -3143,42 +3149,41 @@ public final class Places {
     }
 
     /**
-     * How much of the town's flat level applies here (0..1). A laid-out village (or a city build) flattens its own ground
-     * plus a few blocks, blended into the terrain around it; before the layout is known (while the village itself is
-     * being laid out) the town's tiles are flat. Villages fade out by MASK_REACH from their start chunk either way.
+     * How much of the town's flat level applies here (0..1). A village's plate (a disc fixed from the map) or a city build's
+     * mask is level, plus MASK_MARGIN, then blends into the terrain over maskBlend blocks. Both are known before anything
+     * is laid out, so the ground never changes under a village after its layout (K-11 step 1).
      */
-    private static final java.util.Set<String> EARLY = ConcurrentHashMap.newKeySet();
-
     public double townWeight(Town t, double x, double z) {
+        return 1 - smoothstep(MASK_MARGIN, MASK_MARGIN + t.maskBlend, plateDistance(t, x, z));
+    }
+
+    /** Blocks from (x, z) to the town's level ground (0 inside): a village's plate, a city's mask, else its tiles. */
+    public double plateDistance(Town t, double x, double z) {
         int[][] mk = t.mask;
-        double w;
-        if (mk != null) {
-            double d = Double.MAX_VALUE;
-            for (int[] b : mk) {
-                double dx = Math.max(0, Math.max(b[0] - x, x - (b[2] + 1))), dz = Math.max(0, Math.max(b[1] - z, z - (b[3] + 1)));
-                d = Math.min(d, Math.hypot(dx, dz));
-                if (d == 0) break;
+        if (mk != null) return maskDistance(t, x, z);
+        if (t.city == null) return Math.max(0, Math.hypot(x - t.cx, z - t.cz) - t.plateR);
+        return townDistance(t, x, z);   // a city whose build isn't planned (its village fallback): its tiles
+    }
+
+    /** Whether a box (block coords) lies on the town's level ground: inside its plate (or a city's mask) plus the margin. */
+    public boolean onPlate(Town t, int minX, int minZ, int maxX, int maxZ) {
+        for (int[] q : new int[][]{{minX, minZ}, {maxX, minZ}, {minX, maxZ}, {maxX, maxZ}})
+            if (townWeight(t, q[0], q[1]) < 0.999) return false;
+        return true;
+    }
+
+    /** Plate blend widths from the relief round each village's plate (the terrain is known now). */
+    private void setPlateBlends() {
+        for (Town t : towns) {
+            if (t.city != null || t.onWater) continue;
+            int level = townHeight(t);
+            double relief = 0, r = t.plateR + MASK_MARGIN + 12;
+            for (int k = 0; k < 16; k++) {
+                double a = k * Math.PI / 8;
+                relief = Math.max(relief, Math.abs(estimate(t.cx + Math.cos(a) * r, t.cz + Math.sin(a) * r) - level));
             }
-            w = 1 - smoothstep(MASK_MARGIN, MASK_MARGIN + t.maskBlend, d);
-        } else if (t.fixedMask || CobbleRegionsState.FORCING.get()) {
-            w = 1 - smoothstep(0, TOWN_BLEND, townDistance(t, x, z));
-        } else {
-            // The village isn't laid out yet and this isn't its layout: shape nothing here. Flattening the town's whole tiles
-            // for whatever is shaped this early (and the mask afterwards) left tile-sized flat boxes, flooded below the
-            // water table, with straight walls along the chunk borders (north-west of Pallet).
-            w = 1 - smoothstep(0, TOWN_BLEND, townDistance(t, x, z));
-            // only worth a warning where the village's flattening will reach (past MASK_REACH from its start chunk it never does)
-            double sx0 = (Math.floor(t.cx / 16) * 16 + 8), sz0 = (Math.floor(t.cz / 16) * 16 + 8);
-            if (Math.max(Math.abs(x - sx0), Math.abs(z - sz0)) >= MASK_REACH) return 0;
-            if (w > 0 && EARLY.add(t.name))
-                CobbleRegions.LOG.warn("[Cobble Regions] {}: ground at {} {} shaped before the village was laid out (thread {}); left natural",
-                        t.name, (int) x, (int) z, Thread.currentThread().getName());
-            return 0;
+            t.maskBlend = Math.max(MASK_BLEND_MIN, Math.min(MASK_BLEND_MAX, MASK_BLEND_MIN + 1.5 * relief));
         }
-        if (w <= 0 || t.fixedMask) return w;
-        double sx = (Math.floor(t.cx / 16) * 16 + 8), sz = (Math.floor(t.cz / 16) * 16 + 8);
-        // chunk-grid (Chebyshev) distance: everything within 8 chunks of the start chunk is shaped after its layout exists
-        return w * (1 - smoothstep(MASK_REACH_FADE, MASK_REACH, Math.max(Math.abs(x - sx), Math.abs(z - sz))));
     }
 
     /**
@@ -3261,11 +3266,11 @@ public final class Places {
     /** Blocks from (x, z) to the town's tiles (0 inside them). */
     public double distanceToTown(Town t, double x, double z) { return townDistance(t, x, z); }
 
-    /** How far a box (block coords) reaches beyond the town's tiles: the largest distance of its corners and edge midpoints. */
+    /** How far a box (block coords) reaches beyond the town's plate: the largest distance of its corners and edge midpoints. */
     public double boxOutsideTown(Town t, int minX, int minZ, int maxX, int maxZ) {
         double mx = (minX + maxX) / 2.0, mz = (minZ + maxZ) / 2.0, worst = 0;
         double[][] pts = {{minX, minZ}, {maxX, minZ}, {minX, maxZ}, {maxX, maxZ}, {mx, minZ}, {mx, maxZ}, {minX, mz}, {maxX, mz}};
-        for (double[] p : pts) worst = Math.max(worst, townDistance(t, p[0], p[1]));
+        for (double[] p : pts) worst = Math.max(worst, plateDistance(t, p[0], p[1]));
         return worst;
     }
 
