@@ -146,7 +146,11 @@ public final class RoadProfile {
 
     static final double MAX_ROAD_TUNNEL = 240;   // longest ridge tunnel on an ordinary route
 
-    static final double MIN_ROAD_TUNNEL = 48;    // shorter deep stretches (a thin crest) lift the grade instead: a stub tunnel looked like a floating slab          // deepest cut below the (lightly smoothed) ground before the grade is lifted
+    static final double MIN_ROAD_TUNNEL = 48;    // shorter deep stretches lift the grade instead (a stub tunnel looked like a floating slab)...
+    /** ...unless the crest is a real mountain, at least SHORT_TUNNEL_ROCK of rock over the grade at its top (the arch
+     *  still needs MAX_CUT + 6 all the way): then a tunnel down to SHORT_ROAD_TUNNEL long goes through it instead of the road climbing over (maintainer, 2026-12-06:
+     *  "Allow short tunnels"; Routes 212 and 215 cross 23-block crests 30-51 blocks deep). */
+    static final double SHORT_ROAD_TUNNEL = 16, SHORT_TUNNEL_ROCK = 30;
 
     static final double RIVER_BANK_REACH = 48; // how far either side of a river the road looks for the bank it holds across
 
@@ -313,7 +317,9 @@ public final class RoadProfile {
                 if (pin[k] != null || descK[k] || a[k] >= ridge[k] - MAX_CUT) continue;
                 int k1 = k;
                 while (k1 + 1 < n && pin[k1 + 1] == null && !descK[k1 + 1] && a[k1 + 1] < ridge[k1 + 1] - MAX_CUT) k1++;
-                boolean bore = (k1 - k + 1) * ds >= MIN_ROAD_TUNNEL && (k1 - k + 1) * ds <= MAX_ROAD_TUNNEL && !r.bridgeRoute && k > 1 && k1 < n - 2 && townAt(r, k * ds) == null && townAt(r, k1 * ds) == null;
+                double blen = (k1 - k + 1) * ds, rockTop = 0;
+                for (int j = k; j <= k1; j++) rockTop = Math.max(rockTop, g[j] - a[j]);
+                boolean bore = blen >= (rockTop >= SHORT_TUNNEL_ROCK ? SHORT_ROAD_TUNNEL : MIN_ROAD_TUNNEL) && blen <= MAX_ROAD_TUNNEL && !r.bridgeRoute && k > 1 && k1 < n - 2 && townAt(r, k * ds) == null && townAt(r, k1 * ds) == null;
                 for (int j = k; j <= k1 && bore; j++) bore = g[j] - a[j] >= MAX_CUT + 6; // enough rock over the arch all the way
                 if (bore) bores.add(new double[]{Math.max(0, (k - 0.5) * ds), Math.min(L, (k1 + 0.5) * ds)});
                 else {
@@ -558,7 +564,7 @@ public final class RoadProfile {
             while (t1 + 1 <= k1 && ridge[t1 + 1] - Math.max(a[t1 + 1], h) >= MAX_CUT + 6) t1++;
             double len = (t1 - t0 + 1) * ds;
             if (len > MAX_ROAD_TUNNEL) continue;
-            if (len < MIN_ROAD_TUNNEL) return null;
+            if (len < (ridge[kc] - Math.max(a[kc], h) >= SHORT_TUNNEL_ROCK ? SHORT_ROAD_TUNNEL : MIN_ROAD_TUNNEL)) return null;   // short only under a real mountain
             // the tunnel itself stays off the road's ends and out of towns (the climb beside it may run into either)
             if (t0 <= 1 || t1 >= n - 2 || townAt(r, t0 * ds) != null || townAt(r, t1 * ds) != null) return null;
             // outside the tunnel the road climbs to h along the lifted line: no deep stretch may be left there

@@ -228,9 +228,12 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Issue:** [#39](https://github.com/actualdoctornerd-ai/cobbleregions/issues/39)
 - **Status:** done in code (claude, 2026-12-06): a ridge too long to tunnel at the grade line is climbed part-way and tunnelled
   through the rest (`RoadProfile.partLift`) when that saves 16+ blocks of climb and the tunnel is 48-240 blocks, off the
-  road's ends and out of towns. On seed 20261127 none qualifies: the lifts left are knolls up to 31 blocks long, two
-  thin crests (Routes 212 and 215, 23 blocks long, 30 and 51 deep) shorter than the 48-block minimum, and three
-  ridges whose tunnel would open at a road's end or in a town (Routes 45-46, 112, 3-4). Earlier: Celestic
+  road's ends and out of towns. Short tunnels (16-48 blocks) are allowed under a real mountain, 30+ blocks of rock at
+  the crest (maintainer, 2026-12-06: "Allow short tunnels"). On seed 20261127 that adds a 23-block tunnel on Route 212
+  (-6891, 12545) and a 31-block one on Route 216-217 (-7679, 9842), beside the existing 55-block one on Route 215
+  (-6161, 11207). Still climbing over: knolls under 30 blocks deep, Route 215's other thin crest (too little rock at its
+  edges for an arch), and three ridges whose tunnel would open at a road's end or in a town (Routes 45-46, 112, 3-4).
+  In-game check owed at the two new tunnels. Earlier: Celestic
   switchbacks done (below). Earlier: Found 2026-12-05: Route 216-217 into Celestic drops ~55 blocks over ~38 down Celestic's blend
   ring (the town sits at Y 98 in a vanilla valley, the mountain at its edge at Y 170-227); the planned grade fell 115
   blocks in its last 10. Its switchback runs alongside the town, inside the ring, so a ridge tunnel can't open outside
