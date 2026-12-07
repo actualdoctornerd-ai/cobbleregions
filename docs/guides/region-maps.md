@@ -52,8 +52,9 @@ checked by regenerating and comparing against the output from before the move:
 | `ISLAND_BOATS` | Caves | **moved:** `caveSystems[].boatFrom` (the converter still finds the sea path) |
 | `CAVERN_ACCESS` | Caves | **moved:** `caveSystems[].access` (`CAVERN_ACCESS_REACH` stays: a generic search distance) |
 | `CAVE_BIOMES` | Caves | baked into `cavesGrid` |
-| `PORT_TOWNS`, `TOWN_GROWTH`, `TOWN_BIOME`, `TOWN_MAX_BUILDINGS`, `SMALL_VILLAGE`, `VILLAGE_STYLE`, `THEMED_VILLAGE`, `CCS_TOWNS`, `BIG_CITIES`, `FLOATING_TOWN_CENTER` | Routes + cities + POI | fields on `towns[]` |
-| `RUINS` | Routes + cities + POI | `landmarks[]` |
+| `PORT_TOWNS`, `TOWN_GROWTH`, `TOWN_BIOME`, `TOWN_MAX_BUILDINGS`, `SMALL_VILLAGE`, `VILLAGE_STYLE`, `THEMED_VILLAGE`, `CCS_TOWNS`, `BIG_CITIES`, `FLOATING_TOWN_CENTER` | Routes + cities + POI | **moved:** fields on `towns[]` (`port`, `growth`, `townBiome`, `maxBuildings`, `smallVillage`, `villageStyle`, `themedVillage`, `handMade`, `bigCity`, `center`) |
+| `RUINS` | Routes + cities + POI | **moved:** `sites[]` (beside `landmarks[]`, which the games' atlas fills) |
+| The landmass list, `WORLD_MAP`, `SMOOTHING['regions']` | — | **moved:** `world` (landmasses, world-map boxes, placement order); every region is smoothed |
 | `ATLAS_COAST_FIXES`, `LAND_EXTENSIONS` | Biome + elevation | baked into `grid` and `elevation.bedY` |
 | `BIOME_FIXES` | Biome | baked into `grid` |
 | `ELEVATION_FIXES`, `LAKE_TWEAKS` | Elevation | baked into `elevation` (`bedY`, `lakes`) |

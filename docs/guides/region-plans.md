@@ -31,6 +31,14 @@ converter tables.
 | `legendary_catalog` | Every legendary and mythical: games, structures, spawn rules, availability. Map positions are per region (`maps[].legendary`). |
 | `cave_review`, `surface_diversity_review`, `regional_guide_review`, `coastline_review` | Notes from the review passes that shaped the atlas (dates, method, what changed). Informational; the converter doesn't read them. |
 
+## The world (`world`)
+
+- `landmasses`, in output order: `slug` (file name), `name`, `regions` (the region maps side by side, west to east),
+  `mapBox` (its box centre x, y and width in pixels on the user's world map). The first landmass has `centre`: the
+  region at the centre of the world.
+- `placeOrder`: the order the other landmasses are placed in. Each goes along its direction from the first landmass on
+  the world map, then out until 2,000+ blocks of ocean lie between it and those already placed.
+
 ## A region (`maps[]`)
 
 **Layout**
@@ -41,7 +49,32 @@ converter tables.
   land past the frame.
 
 **Places**
-- `towns`: `name`, `x`, `y`, `kind` (`town`, `city`, `water town`), `biome`.
+- `towns`: `name`, `x`, `y`, `kind` (`town`, `city`, `water town`), `biome`. Optional, for the town's look and
+  layout:
+  - `bigCity`: a big city (a bigger footprint and a department store; a packaged city build if there is one).
+  - `villageStyle`: village ids tried before the BCA village; the first that exists and places wins. `{S}` is
+    ChoiceTheorem's Overhauled Village size (`small` for towns, `large` for cities). Missing packs fall back to BCA.
+  - `themedVillage`: the BCA village used as the fallback instead of the default one (e.g. `bca:village/dark_small`).
+  - `handMade`: a hand-made town build (Cobblemon Cities & Structures); keeps its size.
+  - `smallVillage`: BCA's small village (no big building in the middle).
+  - `maxBuildings`: the building cap (Center, Mart, gym and swapped-in buildings count), instead of the default.
+  - `center`: the Pokémon Center structure for a floating town, instead of the default one.
+  - `townBiome`: the town's own biome when the games make it part of its character (instead of a flat stand-in).
+  - `growth`: extra tiles `[row, col]` from the town's top-left tile, for a story building beside the village.
+  - `port`: a port or shore town. `side` (N/S/E/W) faces the sea, which the converter opens up as a harbour basin.
+    `pier` (false: only on the shore), `ship` (a structure moored beside the pier), `boat` (a small ferry boat),
+    `lighthouse` (true: at the pier head; N/S/E/W: on the shore at that end), `what` (the games' harbour).
+  - `why`: the reason for any of these (a playtest note or a decision).
+- `sites`: surface stand-ins from the pack for ruins, caves and other non-legendary sites
+  ([ruins-and-landmarks-proposal.md](../research/ruins-and-landmarks-proposal.md)). They may repeat and are never
+  banned. Each has `name`, `structure` and `at`:
+  - `at`: `["legendary", code]`, `["landmark", id]`, `["point", x, y]` (planning units), `["town", name, [dx, dy]]`
+    (beside a town), `["structure", id]` (the tile of a landmark already placed), `["route", name]` (the middle of
+    the route whose name starts so) or `["route_end", route, index]` (a point of the laid route's path: -1 its end).
+  - `structure`: an id, or `{id, anchor, depth, without}`: `anchor` `ground` or `seabed` sets the bottom `depth`
+    blocks down at its centre; `buried` sets its top `depth` blocks below the ground; `without` drops pieces.
+  - Optional: `mode` (`land`, `island`, `water`), `cluster` (`[radius in blocks, [structures]]` on free land round the
+    site), `legendary`, `crater`, `islet`, `note`.
 - `landmarks`: named sites with a position and a short `description`.
 - `routes`: `name`, `pts` (polyline), `mode`: `land`, `water` (Surf), `bridge`, `tunnel`, `ferry` or `flight`.
   Optional fields say how the route is travelled in the games:
@@ -81,6 +114,6 @@ converter tables.
 
 ## What the converter reads
 
-Mainly `grid`, `biomes`, `towns`, `landmarks`, `routes` (by `mode`, with `stretches`, `throughCave`, `fromCave`), `rivers`, `elevation` (`bedY`, `waterY`,
+Mainly `world`, `grid`, `biomes`, `towns` (with their optional fields), `sites`, `landmarks`, `routes` (by `mode`, with `stretches`, `throughCave`, `fromCave`), `rivers`, `elevation` (`bedY`, `waterY`,
 `lakes`), `caveSystems` (with `access`, `boatFrom`), `cavePlan` (`ownerGrid`, `floorY`) and `legendary.points`. The review and research fields
 are there to explain decisions; changing them has no effect on the world.

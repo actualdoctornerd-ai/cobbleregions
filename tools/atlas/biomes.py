@@ -102,9 +102,7 @@ def apply_biome_fixes(lm, late=False):
 #      removes one-tile slivers and the merge repeats;
 #   5. a continuous transition band only where biomes truly clash (snow against desert or jungle: cold shrubland;
 #      marsh against snowy peaks: taiga).
-# Only the regions listed are smoothed (a trial on Sinnoh first).
 SMOOTHING = {
-    'regions': ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova'],
     'min_patch': 64,
     'keep_area': 64,
     'tiny': 16,   # a biome with fewer tiles than this in the whole region is a deliberate speck: kept, not grown to 8x8
@@ -207,9 +205,6 @@ def patch_stats(lm, codes=None, small=64):
 
 def smooth_biomes(lm):
     """SMOOTHING on a built landmass (after BIOME_FIXES)."""
-    names = {m['name'] for m, _ in lm.regions}
-    if not names & set(SMOOTHING['regions']):
-        return
     by_biome = {}
     for k, v in lm.B.items():
         if v[3] == 'surface' and v[1] not in REPLACED:
@@ -929,11 +924,3 @@ LEAGUE_LINK = {
                'button': [91, 2, 56], 'arrive': [89, 2, 60], 'label': 'Kanto League'},
 }
 
-# The user's world map (2026-11-29): each region's box centre (x, y) and width, in that map's pixels. Unbuilt regions
-# (Kalos, Orre, Fiore, Sevii, Orange Islands...) are open ocean for now.
-WORLD_MAP = {
-    'Kanto + Johto': (380, 368, 340),
-    'Hoenn': (360, 517, 245),
-    'Unova': (795, 480, 240),
-    'Sinnoh': (222, 727, 285),
-}

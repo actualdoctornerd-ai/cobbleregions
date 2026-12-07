@@ -1087,7 +1087,26 @@
           "y": 5.145,
           "kind": "town",
           "id": 1,
-          "biome": "B"
+          "biome": "B",
+          "handMade": true,
+          "villageStyle": [
+            "ccs:pallet"
+          ],
+          "growth": [
+            [
+              -1,
+              -1
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              -1
+            ]
+          ],
+          "why": "growth: Ash's house (the player's house) stands north-west of the village."
         },
         {
           "name": "Viridian",
@@ -1095,7 +1114,11 @@
           "y": 3.6750000000000003,
           "kind": "city",
           "id": 2,
-          "biome": "P"
+          "biome": "P",
+          "handMade": true,
+          "villageStyle": [
+            "ccs:viridian"
+          ]
         },
         {
           "name": "Pewter",
@@ -1103,7 +1126,11 @@
           "y": 1.47,
           "kind": "city",
           "id": 3,
-          "biome": "H"
+          "biome": "H",
+          "handMade": true,
+          "villageStyle": [
+            "ccs:pewter"
+          ]
         },
         {
           "name": "Cerulean",
@@ -1111,7 +1138,11 @@
           "y": 1.47,
           "kind": "city",
           "id": 4,
-          "biome": "ē"
+          "biome": "ē",
+          "handMade": true,
+          "villageStyle": [
+            "ccs:cerulean"
+          ]
         },
         {
           "name": "Lavender",
@@ -1119,7 +1150,12 @@
           "y": 2.8000000000000003,
           "kind": "town",
           "id": 5,
-          "biome": "L"
+          "biome": "L",
+          "handMade": true,
+          "villageStyle": [
+            "ccs:lavender"
+          ],
+          "themedVillage": "bca:village/dark_small"
         },
         {
           "name": "Vermilion",
@@ -1127,7 +1163,17 @@
           "y": 3.9549999999999996,
           "kind": "city",
           "id": 6,
-          "biome": "Ŕ"
+          "biome": "Ŕ",
+          "handMade": true,
+          "villageStyle": [
+            "ccs:vermilion"
+          ],
+          "port": {
+            "side": "S",
+            "pier": true,
+            "ship": "ccs:ss_anne",
+            "what": "Vermilion Harbor, S.S. Anne (and S.S. Aqua in Gen 2)"
+          }
         },
         {
           "name": "Celadon",
@@ -1135,7 +1181,8 @@
           "y": 2.8000000000000003,
           "kind": "city",
           "id": 7,
-          "biome": "ŵ"
+          "biome": "ŵ",
+          "bigCity": true
         },
         {
           "name": "Saffron",
@@ -1143,7 +1190,9 @@
           "y": 2.8000000000000003,
           "kind": "city",
           "id": 8,
-          "biome": "P"
+          "biome": "P",
+          "bigCity": true,
+          "themedVillage": "bca:village/fighting_large"
         },
         {
           "name": "Fuchsia",
@@ -1151,7 +1200,11 @@
           "y": 5.739999999999999,
           "kind": "city",
           "id": 9,
-          "biome": "S"
+          "biome": "S",
+          "handMade": true,
+          "villageStyle": [
+            "ccs:fuchsia"
+          ]
         },
         {
           "name": "Cinnabar",
@@ -1159,7 +1212,32 @@
           "y": 6.4750000000000005,
           "kind": "town",
           "id": 10,
-          "biome": "V"
+          "biome": "V",
+          "handMade": true,
+          "villageStyle": [
+            "ccs:cinnabar"
+          ],
+          "growth": [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "port": {
+            "side": "S",
+            "pier": true,
+            "boat": true,
+            "what": "Seagallop Ferry dock (FRLG)"
+          },
+          "why": "growth: Blaine's gym stands north-east of the island town."
         }
       ],
       "landmarks": [
@@ -27190,7 +27268,95 @@
           }
         ],
         "notes": "Square = structure/site; circle = encounter only; diamond = colocated site plus encounter. Grouped park rooms share their parent marker. Roaming-activation and access-only markers are not capture points. X codes are non-geographic/off-frame entries."
-      }
+      },
+      "sites": [
+        {
+          "name": "Safari Zone",
+          "at": [
+            "landmark",
+            "F"
+          ],
+          "structure": "cobblemon:habitats/freshwater_pond",
+          "cluster": [
+            160,
+            [
+              "cobblemon:habitats/berry_patch",
+              "cobblemon:habitats/lush_peat_bog",
+              "minecraft:abandoned_camp_swamp"
+            ]
+          ],
+          "note": "Kanto (The Power Plant ruin cluster beside Zapdos is gone: its only spots were on the steep mountain, where its pad dug a pit.)"
+        },
+        {
+          "name": "Pokémon Mansion",
+          "at": [
+            "town",
+            "Cinnabar",
+            [
+              1,
+              0
+            ]
+          ],
+          "structure": "cobblemon:ruins/deserted_town_center_ruins",
+          "note": "the burnt-out Pokémon Mansion: a 27x27 ruin fits the island (the 64x64 mansion's pad made a terrace ring in the sea)"
+        },
+        {
+          "name": "Pokémon Tower",
+          "at": [
+            "town",
+            "Lavender",
+            [
+              0,
+              -1
+            ]
+          ],
+          "structure": "cobbleverse:crown_cemetery",
+          "cluster": [
+            80,
+            [
+              "cobblemon:ruins/temperate_gimmi_tower"
+            ]
+          ]
+        },
+        {
+          "name": "Birth Island (Deoxys)",
+          "at": [
+            "point",
+            0.0,
+            7.7
+          ],
+          "mode": [
+            "island"
+          ],
+          "islet": true,
+          "legendary": true,
+          "structure": "cobbleverse:mythical/deoxys",
+          "note": "Not in the atlas: Southern Island south of Route 131, the Abandoned Ship on Route 108. Mythicals (user, 2026-11-29): each once on the map; random copies stay banned (*:mythical/*). FRLG/Emerald: a lone islet in the southern sea, here SW of Cinnabar"
+        },
+        {
+          "name": "Bill's Sea Cottage",
+          "at": [
+            "route_end",
+            "Route 24–25",
+            -1
+          ],
+          "structure": "terralith:witch_hut",
+          "note": "Route 25 ends at Bill's"
+        },
+        {
+          "name": "Day Care (Route 5)",
+          "at": [
+            "town",
+            "Cerulean",
+            [
+              0,
+              1
+            ]
+          ],
+          "structure": "cobbleregions:day_care",
+          "note": "---- Points of interest (docs/poi-audit-2026-11.md; Unova and the custom set pieces, M5, left for later)"
+        }
+      ]
     },
     {
       "name": "Johto",
@@ -27212,7 +27378,9 @@
           "y": 5.04,
           "kind": "town",
           "id": 1,
-          "biome": "P"
+          "biome": "P",
+          "smallVillage": true,
+          "why": "smallVillage: playtest 2026-12-01, \"should not have the huge structure in the middle. It should be the smallest one in that region.\""
         },
         {
           "name": "Cherrygrove",
@@ -27220,7 +27388,8 @@
           "y": 5.04,
           "kind": "city",
           "id": 2,
-          "biome": "ġ"
+          "biome": "ġ",
+          "why": "No villageStyle (user, 2026-12-01): a standard-looking town, the BCA default village like New Bark."
         },
         {
           "name": "Violet",
@@ -27228,7 +27397,10 @@
           "y": 3.36,
           "kind": "city",
           "id": 3,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "repurposed_structures:village_cherry"
+          ]
         },
         {
           "name": "Azalea",
@@ -27236,7 +27408,8 @@
           "y": 6.16,
           "kind": "town",
           "id": 4,
-          "biome": "ĕ"
+          "biome": "ĕ",
+          "why": "No villageStyle (user, 2026-12-01): a standard-looking town, the BCA default village like New Bark."
         },
         {
           "name": "Goldenrod",
@@ -27244,7 +27417,8 @@
           "y": 4.795,
           "kind": "city",
           "id": 5,
-          "biome": "P"
+          "biome": "P",
+          "bigCity": true
         },
         {
           "name": "Ecruteak",
@@ -27252,7 +27426,11 @@
           "y": 2.135,
           "kind": "city",
           "id": 6,
-          "biome": "K"
+          "biome": "K",
+          "villageStyle": [
+            "repurposed_structures:village_cherry"
+          ],
+          "themedVillage": "bca:village/dark_mid"
         },
         {
           "name": "Olivine",
@@ -27260,7 +27438,18 @@
           "y": 3.535,
           "kind": "city",
           "id": 7,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "port": {
+            "side": "S",
+            "pier": true,
+            "boat": true,
+            "lighthouse": "W",
+            "what": "Olivine Harbor, S.S. Aqua, Glitter Lighthouse"
+          },
+          "why": "port: the lighthouse is the Glitter Lighthouse set piece (gen/SetPieces)."
         },
         {
           "name": "Cianwood",
@@ -27268,7 +27457,16 @@
           "y": 4.795,
           "kind": "city",
           "id": 8,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "themedVillage": "bca:village/fighting_mid",
+          "port": {
+            "side": "E",
+            "pier": true,
+            "what": "seaside city across the strait from Olivine (beach, no ferry)"
+          }
         },
         {
           "name": "Mahogany",
@@ -27276,7 +27474,10 @@
           "y": 2.135,
           "kind": "town",
           "id": 9,
-          "biome": "H"
+          "biome": "H",
+          "villageStyle": [
+            "repurposed_structures:village_bamboo"
+          ]
         },
         {
           "name": "Blackthorn",
@@ -27284,7 +27485,10 @@
           "y": 2.135,
           "kind": "city",
           "id": 10,
-          "biome": "A"
+          "biome": "A",
+          "villageStyle": [
+            "repurposed_structures:village_mountains"
+          ]
         }
       ],
       "landmarks": [
@@ -53358,7 +53562,191 @@
           }
         ],
         "notes": "Square = structure/site; circle = encounter only; diamond = colocated site plus encounter. Grouped park rooms share their parent marker. Roaming-activation and access-only markers are not capture points. X codes are non-geographic/off-frame entries."
-      }
+      },
+      "sites": [
+        {
+          "name": "Ruins of Alph",
+          "at": [
+            "landmark",
+            "C"
+          ],
+          "structure": "minecraft:trail_ruins",
+          "cluster": [
+            120,
+            [
+              "cobblemon:ruins/stonjourner_henge_ruins",
+              "cobblemon:ruins/sol_henge_ruins",
+              "cobblemon:ruins/luna_henge_ruins",
+              "cobblemon:ruins/toppled_pillars_ruins"
+            ]
+          ],
+          "note": "Johto"
+        },
+        {
+          "name": "Sprout Tower",
+          "at": [
+            "town",
+            "Violet",
+            [
+              0,
+              -1
+            ]
+          ],
+          "structure": {
+            "id": "terralith:mage_tower_autumn",
+            "anchor": "ground",
+            "depth": 1
+          }
+        },
+        {
+          "name": "Team Rocket Hideout",
+          "at": [
+            "town",
+            "Mahogany",
+            [
+              0,
+              1
+            ]
+          ],
+          "structure": "cobblemon:ruins/hidden_bunker_ruins"
+        },
+        {
+          "name": "Embedded Tower",
+          "at": [
+            "legendary",
+            "J6"
+          ],
+          "structure": {
+            "id": "terralith:mage_tower_winter",
+            "anchor": "ground",
+            "depth": 1
+          }
+        },
+        {
+          "name": "Safari Zone",
+          "at": [
+            "landmark",
+            "H"
+          ],
+          "structure": "cobblemon:habitats/freshwater_pond",
+          "cluster": [
+            160,
+            [
+              "cobblemon:habitats/berry_patch",
+              "cobblemon:habitats/lush_peat_bog",
+              "minecraft:abandoned_camp_swamp"
+            ]
+          ]
+        },
+        {
+          "name": "National Park",
+          "at": [
+            "landmark",
+            "B"
+          ],
+          "structure": "cobblemon:habitats/flowerbed_clearing",
+          "cluster": [
+            80,
+            [
+              "cobblemon:habitats/pinkflowerbed_clearing",
+              "cobblemon:habitats/sunflowerbed_clearing",
+              "cobblemon:habitats/freshwater_pond"
+            ]
+          ]
+        },
+        {
+          "name": "Mt. Silver summit (Articuno)",
+          "at": [
+            "route_end",
+            "Route 28 / Mt. Silver",
+            0
+          ],
+          "legendary": true,
+          "structure": "cobbleverse:legendary/articuno",
+          "note": "---- Dead ends (user, 2026-11-29): every land route ends at a town, cave, league, another route or a destination. ('route_end', route label, 0 | -1): beside that end of the route (its first / last path tile); the route runs on to the destination's levelled pad (Places.snapToLandPads). Game sites where the games have one. Mt. Silver: the route climbs the frozen mountain to Articuno's tower on the summit (Red's summit in the games)."
+        },
+        {
+          "name": "Tohjo Falls shrine",
+          "at": [
+            "route_end",
+            "Route 26–27 / Johto",
+            0
+          ],
+          "structure": "cobblemon:ruins/ancient_dais_ruins",
+          "note": "Routes 26-27 run to Tohjo Falls (here a cavern under the falls): a small shrine by the falls."
+        },
+        {
+          "name": "Route 26 lookout",
+          "at": [
+            "route_end",
+            "Route 26–27 / Johto (2)",
+            0
+          ],
+          "structure": "mega_showdown:observatory"
+        },
+        {
+          "name": "Lake of Rage lookout",
+          "at": [
+            "route_end",
+            "Route 43",
+            -1
+          ],
+          "structure": "mega_showdown:observatory"
+        },
+        {
+          "name": "Safari Zone gate",
+          "at": [
+            "route_end",
+            "Route 47–48",
+            -1
+          ],
+          "structure": "cobblemon:ruins/old_garden_ruins"
+        },
+        {
+          "name": "Mr. Pokémon's house",
+          "at": [
+            "town",
+            "Cherrygrove",
+            [
+              0,
+              -1
+            ]
+          ],
+          "structure": "terralith:valley_lodge",
+          "note": "Route 30"
+        },
+        {
+          "name": "Day Care (Route 34)",
+          "at": [
+            "town",
+            "Goldenrod",
+            [
+              0,
+              1
+            ]
+          ],
+          "structure": "cobbleregions:day_care"
+        },
+        {
+          "name": "Moomoo Farm",
+          "at": [
+            "town",
+            "Olivine",
+            [
+              0,
+              -1
+            ]
+          ],
+          "structure": "terralith:valley_lodge",
+          "cluster": [
+            60,
+            [
+              "cobblemon:habitats/berry_patch"
+            ]
+          ],
+          "note": "Route 39"
+        }
+      ]
     },
     {
       "name": "Hoenn",
@@ -53404,7 +53792,10 @@
           "y": 3.1578947368421053,
           "kind": "city",
           "id": 4,
-          "biome": "H"
+          "biome": "H",
+          "villageStyle": [
+            "repurposed_structures:village_mountains"
+          ]
         },
         {
           "name": "Dewford",
@@ -53412,7 +53803,17 @@
           "y": 6.836565096952908,
           "kind": "town",
           "id": 5,
-          "biome": "G"
+          "biome": "G",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "themedVillage": "bca:village/fighting_small",
+          "port": {
+            "side": "S",
+            "pier": true,
+            "boat": true,
+            "what": "island town, Mr. Briney's boat dock, fishing pier"
+          }
         },
         {
           "name": "Slateport",
@@ -53420,7 +53821,14 @@
           "y": 5.429362880886426,
           "kind": "city",
           "id": 6,
-          "biome": "B"
+          "biome": "B",
+          "bigCity": true,
+          "port": {
+            "side": "E",
+            "pier": true,
+            "boat": true,
+            "what": "Slateport Harbor, S.S. Tidal, Stern's Shipyard, beach"
+          }
         },
         {
           "name": "Mauville",
@@ -53436,7 +53844,10 @@
           "y": 3.3795013850415514,
           "kind": "town",
           "id": 8,
-          "biome": "Ŏ"
+          "biome": "Ŏ",
+          "villageStyle": [
+            "repurposed_structures:village_cherry"
+          ]
         },
         {
           "name": "Lavaridge",
@@ -53444,7 +53855,10 @@
           "y": 2.4598337950138505,
           "kind": "town",
           "id": 9,
-          "biome": "Y"
+          "biome": "Y",
+          "villageStyle": [
+            "ctov:{S}/village_mesa"
+          ]
         },
         {
           "name": "Fallarbor",
@@ -53452,7 +53866,10 @@
           "y": 1.6731301939058172,
           "kind": "town",
           "id": 10,
-          "biome": "Ŭ"
+          "biome": "Ŭ",
+          "villageStyle": [
+            "ctov:{S}/village_desert"
+          ]
         },
         {
           "name": "Fortree",
@@ -53460,7 +53877,10 @@
           "y": 1.6731301939058172,
           "kind": "city",
           "id": 11,
-          "biome": "Đ"
+          "biome": "Đ",
+          "villageStyle": [
+            "ctov:{S}/village_jungle_tree"
+          ]
         },
         {
           "name": "Lilycove",
@@ -53468,7 +53888,14 @@
           "y": 2.481994459833795,
           "kind": "city",
           "id": 12,
-          "biome": "B"
+          "biome": "B",
+          "bigCity": true,
+          "port": {
+            "side": "E",
+            "pier": true,
+            "boat": true,
+            "what": "Lilycove Harbor, S.S. Tidal / ferry to the Battle Frontier, beach"
+          }
         },
         {
           "name": "Mossdeep",
@@ -53476,7 +53903,15 @@
           "y": 3.03601108033241,
           "kind": "city",
           "id": 13,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "port": {
+            "side": "S",
+            "pier": true,
+            "what": "island city, Space Center, shoreline"
+          }
         },
         {
           "name": "Sootopolis",
@@ -53484,7 +53919,10 @@
           "y": 4.110803324099723,
           "kind": "city",
           "id": 14,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "terralith:fortified_village"
+          ]
         },
         {
           "name": "Pacifidlog",
@@ -53492,7 +53930,12 @@
           "y": 5.429362880886426,
           "kind": "water town",
           "id": 15,
-          "biome": "O"
+          "biome": "O",
+          "villageStyle": [
+            "joshie:village_ocean"
+          ],
+          "center": "cobbleregions:pokecenter_wooden",
+          "why": "center: playtest 2026-12-01, \"use one of the other village centers, a very wooden one\" (Cobblemon's jungle-village Center, placed by id)."
         },
         {
           "name": "Ever Grande",
@@ -91232,7 +91675,305 @@
           }
         ],
         "notes": "Square = structure/site; circle = encounter only; diamond = colocated site plus encounter. Grouped park rooms share their parent marker. Roaming-activation and access-only markers are not capture points. X codes are non-geographic/off-frame entries."
-      }
+      },
+      "sites": [
+        {
+          "name": "Desert Ruins surroundings",
+          "at": [
+            "structure",
+            "cobbleverse:legendary/regirock"
+          ],
+          "structure": null,
+          "cluster": [
+            100,
+            [
+              "cobblemon:ruins/deserted_monument_ruins",
+              "cobblemon:ruins/deserted_gimmi_tower"
+            ]
+          ],
+          "note": "Hoenn"
+        },
+        {
+          "name": "Mt. Chimney (Groudon)",
+          "at": [
+            "landmark",
+            "A"
+          ],
+          "legendary": true,
+          "structure": {
+            "id": "cobbleverse:legendary/groudon",
+            "anchor": "seabed",
+            "depth": 2,
+            "centre": true
+          },
+          "crater": {
+            "radius": 78,
+            "below": 34,
+            "bank": 64,
+            "depth": 24,
+            "fluid": "lava"
+          },
+          "note": "Groudon's volcano (93x64x95 deepslate cone, lava crater on top, chamber inside) is Mt. Chimney's summit: a round crater lake is sunk into the mountain top and the cone rises out of it, centred on the summit. M-02: a lava crater"
+        },
+        {
+          "name": "Sealed Chamber",
+          "at": [
+            "legendary",
+            "H3"
+          ],
+          "mode": [
+            "water",
+            1
+          ],
+          "structure": {
+            "id": "repurposed_structures:temple_ocean",
+            "anchor": "seabed",
+            "depth": 1
+          }
+        },
+        {
+          "name": "Mt. Pyre",
+          "at": [
+            "landmark",
+            "E"
+          ],
+          "structure": "cobbleverse:crown_cemetery"
+        },
+        {
+          "name": "Weather Institute",
+          "at": [
+            "landmark",
+            "D"
+          ],
+          "structure": "mega_showdown:observatory"
+        },
+        {
+          "name": "Faraway Island (Mew)",
+          "at": [
+            "point",
+            4.5,
+            7.7
+          ],
+          "mode": [
+            "island"
+          ],
+          "legendary": true,
+          "structure": "cobbleverse:mythical/mew",
+          "note": "Emerald: a jungle island far out in Hoenn's warm southern sea"
+        },
+        {
+          "name": "Meteor Falls (Jirachi)",
+          "at": [
+            "point",
+            1.2,
+            1.75
+          ],
+          "legendary": true,
+          "structure": "cobbleverse:mythical/jirachi",
+          "note": "no main-series site; beside Meteor Falls, west of Fallarbor"
+        },
+        {
+          "name": "Southern Island",
+          "at": [
+            "point",
+            7.4,
+            7.35
+          ],
+          "mode": [
+            "water",
+            4
+          ],
+          "structure": {
+            "id": "cobbleverse:secret_garden",
+            "anchor": "sea",
+            "depth": 35
+          },
+          "note": "a sky island (start 100 up): its ground layer (template y 36) set just above the sea"
+        },
+        {
+          "name": "Abandoned Ship",
+          "at": [
+            "route",
+            "107"
+          ],
+          "mode": [
+            "water",
+            1
+          ],
+          "structure": "minecraft:shipwreck"
+        },
+        {
+          "name": "Route 103 lookout",
+          "at": [
+            "route_end",
+            "Route 103 west",
+            -1
+          ],
+          "structure": "mega_showdown:observatory"
+        },
+        {
+          "name": "Route 113 ash ruins",
+          "at": [
+            "route_end",
+            "Route 113",
+            0
+          ],
+          "structure": "cobblemon:ruins/toppled_pillars_ruins"
+        },
+        {
+          "name": "Route 118 garden",
+          "at": [
+            "route_end",
+            "Route 118",
+            0
+          ],
+          "structure": "cobblemon:ruins/old_garden_ruins"
+        },
+        {
+          "name": "Route 119 lookout",
+          "at": [
+            "route_end",
+            "Route 119",
+            0
+          ],
+          "structure": "mega_showdown:observatory"
+        },
+        {
+          "name": "Berry Master's garden",
+          "at": [
+            "route_end",
+            "Route 123",
+            -1
+          ],
+          "structure": "cobblemon:ruins/old_garden_ruins",
+          "note": "on Route 123 in the games"
+        },
+        {
+          "name": "Lavaridge hot springs",
+          "at": [
+            "town",
+            "Lavaridge",
+            [
+              0,
+              1
+            ]
+          ],
+          "structure": "cobbleregions:hot_spring",
+          "cluster": [
+            40,
+            [
+              "cobblemon:habitats/thermal_crevices"
+            ]
+          ],
+          "note": "set piece (M5): pools, sand bath, bath house steaming ground beside the pools"
+        },
+        {
+          "name": "Mossdeep Space Center",
+          "at": [
+            "town",
+            "Mossdeep",
+            [
+              1,
+              -1
+            ]
+          ],
+          "structure": "cobbleregions:rocket_gantry",
+          "cluster": [
+            60,
+            [
+              "mega_showdown:observatory"
+            ]
+          ],
+          "note": "Space Center (ORAS): the rocket on its launch pad at the island's north-east tip, the observatory beside it as the Space Center building."
+        },
+        {
+          "name": "Battle Frontier",
+          "at": [
+            "point",
+            8.6,
+            6.3
+          ],
+          "mode": [
+            "island"
+          ],
+          "structure": "cobblemon:ruins/meteor_battleground_ruins",
+          "note": "off Routes 129-131, by ferry"
+        },
+        {
+          "name": "Day Care (Route 117)",
+          "at": [
+            "town",
+            "Verdanturf",
+            [
+              -1,
+              0
+            ]
+          ],
+          "structure": "cobbleregions:day_care"
+        },
+        {
+          "name": "Magma Hideout",
+          "at": [
+            "structure",
+            "cobbleverse:legendary/groudon"
+          ],
+          "structure": null,
+          "cluster": [
+            200,
+            [
+              "cobblemon:ruins/hidden_bunker_ruins"
+            ]
+          ],
+          "note": "in Mt. Chimney's flank, clear of the crater lake"
+        },
+        {
+          "name": "Team Aqua Hideout",
+          "at": [
+            "town",
+            "Lilycove",
+            [
+              0,
+              -1
+            ]
+          ],
+          "structure": "cobblemon:ruins/hidden_bunker_ruins"
+        },
+        {
+          "name": "Safari Zone",
+          "at": [
+            "town",
+            "Lilycove",
+            [
+              -1,
+              0
+            ]
+          ],
+          "structure": "cobblemon:habitats/freshwater_pond",
+          "cluster": [
+            160,
+            [
+              "cobblemon:habitats/berry_patch",
+              "cobblemon:habitats/lush_peat_bog",
+              "minecraft:abandoned_camp_swamp"
+            ]
+          ],
+          "note": "Route 121"
+        },
+        {
+          "name": "Mirage Tower",
+          "at": [
+            "structure",
+            "cobbleverse:legendary/regirock"
+          ],
+          "structure": null,
+          "cluster": [
+            160,
+            [
+              "cobblemon:ruins/sunscorched_gimmi_tower"
+            ]
+          ]
+        }
+      ]
     },
     {
       "name": "Sinnoh",
@@ -91261,7 +92002,10 @@
           "y": 8.766066838046273,
           "kind": "town",
           "id": 2,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ]
         },
         {
           "name": "Jubilife",
@@ -91269,7 +92013,8 @@
           "y": 7.712082262210797,
           "kind": "city",
           "id": 3,
-          "biome": "P"
+          "biome": "P",
+          "bigCity": true
         },
         {
           "name": "Oreburgh",
@@ -91277,7 +92022,10 @@
           "y": 7.712082262210797,
           "kind": "city",
           "id": 4,
-          "biome": "ř"
+          "biome": "ř",
+          "villageStyle": [
+            "ctov:{S}/village_mountain"
+          ]
         },
         {
           "name": "Floaroma",
@@ -91285,7 +92033,10 @@
           "y": 6.041131105398457,
           "kind": "town",
           "id": 5,
-          "biome": "U"
+          "biome": "U",
+          "villageStyle": [
+            "repurposed_structures:village_cherry"
+          ]
         },
         {
           "name": "Eterna",
@@ -91293,7 +92044,10 @@
           "y": 4.5629820051413885,
           "kind": "city",
           "id": 6,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "repurposed_structures:village_cherry"
+          ]
         },
         {
           "name": "Hearthome",
@@ -91301,7 +92055,8 @@
           "y": 6.876606683804627,
           "kind": "city",
           "id": 7,
-          "biome": "P"
+          "biome": "P",
+          "bigCity": true
         },
         {
           "name": "Solaceon",
@@ -91317,7 +92072,10 @@
           "y": 4.627249357326479,
           "kind": "town",
           "id": 9,
-          "biome": "I"
+          "biome": "I",
+          "villageStyle": [
+            "terralith:fortified_village"
+          ]
         },
         {
           "name": "Veilstone",
@@ -91325,7 +92083,9 @@
           "y": 5.5912596401028285,
           "kind": "city",
           "id": 10,
-          "biome": "P"
+          "biome": "P",
+          "bigCity": true,
+          "themedVillage": "bca:village/fighting_large"
         },
         {
           "name": "Pastoria",
@@ -91333,7 +92093,12 @@
           "y": 8.547557840616966,
           "kind": "city",
           "id": 11,
-          "biome": "Q"
+          "biome": "Q",
+          "villageStyle": [
+            "ctov:{S}/village_swamp"
+          ],
+          "townBiome": "minecraft:swamp",
+          "why": "townBiome: Pastoria sits in the Great Marsh (playtest 2026-12-01: \"should be in the same biome as the surrounding marsh\")."
         },
         {
           "name": "Sunyshore",
@@ -91341,7 +92106,15 @@
           "y": 7.712082262210797,
           "kind": "city",
           "id": 12,
-          "biome": "P"
+          "biome": "P",
+          "maxBuildings": 10,
+          "port": {
+            "side": "E",
+            "pier": true,
+            "lighthouse": "N",
+            "what": "Vista Lighthouse, solar-panel walkways, seaside market"
+          },
+          "why": "maxBuildings: low, so its kit buildings take the place of most of the village's cottages."
         },
         {
           "name": "Canalave",
@@ -91349,7 +92122,16 @@
           "y": 7.326478149100257,
           "kind": "city",
           "id": 13,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "port": {
+            "side": "W",
+            "pier": true,
+            "boat": true,
+            "what": "harbour city with canal and drawbridge, boat to Iron Island"
+          }
         },
         {
           "name": "Snowpoint",
@@ -91357,7 +92139,16 @@
           "y": 0.5655526992287917,
           "kind": "city",
           "id": 14,
-          "biome": "E"
+          "biome": "E",
+          "villageStyle": [
+            "ctov:{S}/village_mountain_alpine"
+          ],
+          "port": {
+            "side": "E",
+            "pier": true,
+            "boat": true,
+            "what": "Snowpoint Harbor, S.S. Spiral to the Fight Area"
+          }
         },
         {
           "name": "Fight Area",
@@ -91365,7 +92156,16 @@
           "y": 3.341902313624679,
           "kind": "town",
           "id": 15,
-          "biome": "Ğ"
+          "biome": "Ğ",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "port": {
+            "side": "W",
+            "pier": true,
+            "boat": true,
+            "what": "Battle Zone harbour, S.S. Spiral from Snowpoint"
+          }
         },
         {
           "name": "Survival Area",
@@ -91373,7 +92173,10 @@
           "y": 2.107969151670951,
           "kind": "town",
           "id": 16,
-          "biome": "H"
+          "biome": "H",
+          "villageStyle": [
+            "repurposed_structures:village_mountains"
+          ]
         },
         {
           "name": "Resort Area",
@@ -91381,7 +92184,10 @@
           "y": 3.7275064267352187,
           "kind": "town",
           "id": 17,
-          "biome": "Ğ"
+          "biome": "Ğ",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ]
         }
       ],
       "landmarks": [
@@ -134267,7 +135073,272 @@
         ],
         "unplaced": [],
         "notes": "Square = structure/site; circle = encounter only; diamond = colocated site plus encounter. Grouped park rooms share their parent marker. Roaming-activation and access-only markers are not capture points. X codes are non-geographic/off-frame entries."
-      }
+      },
+      "sites": [
+        {
+          "name": "Sea Temple (Manaphy)",
+          "at": [
+            "point",
+            6.5,
+            9.6
+          ],
+          "mode": [
+            "water",
+            5
+          ],
+          "legendary": true,
+          "structure": "cobbleverse:mythical/manaphy",
+          "note": "on a seabed hollowed to PAD_Y (the sea there is only ~6 deep)  # Pokemon Ranger's Sea Temple, out at sea south of Pastoria"
+        },
+        {
+          "name": "Old Chateau",
+          "at": [
+            "landmark",
+            "E"
+          ],
+          "structure": "minecraft:mansion",
+          "note": "Sinnoh"
+        },
+        {
+          "name": "Rock Peak Ruins",
+          "at": [
+            "legendary",
+            "S13"
+          ],
+          "structure": "cobbleverse:split_decision_temple"
+        },
+        {
+          "name": "Iceberg Ruins",
+          "at": [
+            "legendary",
+            "S14"
+          ],
+          "structure": "cobblemon:ruins/frozen_altar_ruins"
+        },
+        {
+          "name": "Ramanas Park",
+          "at": [
+            "landmark",
+            "I"
+          ],
+          "structure": "cobblemon:ruins/old_garden_ruins",
+          "cluster": [
+            120,
+            [
+              "cobbleregions:dyna_tree"
+            ]
+          ],
+          "note": "COBBLEVERSE's Dynamax tree without its snow (processor at placement)"
+        },
+        {
+          "name": "Newmoon Island",
+          "at": [
+            "point",
+            1.6,
+            0.55
+          ],
+          "mode": [
+            "island"
+          ],
+          "structure": "cobblemon:ruins/old_garden_ruins"
+        },
+        {
+          "name": "Eterna dragon statue",
+          "at": [
+            "town",
+            "Eterna",
+            [
+              1,
+              0
+            ]
+          ],
+          "structure": "cobblemon:ruins/fallen_statue_ruins"
+        },
+        {
+          "name": "Celestic shrine",
+          "at": [
+            "town",
+            "Celestic",
+            [
+              0,
+              -1
+            ]
+          ],
+          "structure": "cobblemon:ruins/ancient_dais_ruins"
+        },
+        {
+          "name": "Great Marsh",
+          "at": [
+            "landmark",
+            "F"
+          ],
+          "structure": "cobblemon:habitats/freshwater_pond",
+          "cluster": [
+            160,
+            [
+              "cobblemon:habitats/berry_patch",
+              "cobblemon:habitats/lush_peat_bog",
+              "minecraft:abandoned_camp_swamp"
+            ]
+          ]
+        },
+        {
+          "name": "Hotel Grand Lake garden",
+          "at": [
+            "route_end",
+            "Route 213",
+            -1
+          ],
+          "structure": "cobblemon:ruins/old_garden_ruins",
+          "cluster": [
+            60,
+            [
+              "terralith:valley_lodge"
+            ]
+          ],
+          "note": "the hotel itself"
+        },
+        {
+          "name": "Route 218 lookout",
+          "at": [
+            "route_end",
+            "Route 218",
+            -1
+          ],
+          "structure": "mega_showdown:observatory"
+        },
+        {
+          "name": "Route 222 ruins",
+          "at": [
+            "route_end",
+            "Route 222",
+            0
+          ],
+          "structure": "cobblemon:ruins/toppled_pillars_ruins"
+        },
+        {
+          "name": "Route 229 shrine",
+          "at": [
+            "route_end",
+            "Route 226–229 (2)",
+            0
+          ],
+          "structure": "cobblemon:ruins/ancient_dais_ruins"
+        },
+        {
+          "name": "Oreburgh Mine",
+          "at": [
+            "town",
+            "Oreburgh",
+            [
+              0,
+              1
+            ]
+          ],
+          "structure": {
+            "id": "terralith:underground/mining_outpost",
+            "anchor": "ground",
+            "depth": 1
+          },
+          "cluster": [
+            60,
+            [
+              {
+                "id": "repurposed_structures:mineshaft_stone",
+                "anchor": "buried",
+                "depth": 8
+              }
+            ]
+          ]
+        },
+        {
+          "name": "Battle Frontier",
+          "at": [
+            "town",
+            "Fight Area",
+            [
+              0,
+              1
+            ]
+          ],
+          "structure": "cobblemon:ruins/meteor_battleground_ruins"
+        },
+        {
+          "name": "Floaroma Meadow",
+          "at": [
+            "town",
+            "Floaroma",
+            [
+              0,
+              -1
+            ]
+          ],
+          "structure": "cobblemon:habitats/pinkflowerbed_clearing",
+          "cluster": [
+            60,
+            [
+              "cobblemon:habitats/sunflowerbed_clearing",
+              "cobblemon:habitats/flowerbed_clearing"
+            ]
+          ]
+        },
+        {
+          "name": "Fuego Ironworks",
+          "at": [
+            "town",
+            "Floaroma",
+            [
+              1,
+              1
+            ]
+          ],
+          "structure": {
+            "id": "terralith:underground/old_refinery",
+            "anchor": "ground",
+            "depth": 1
+          }
+        },
+        {
+          "name": "Lost Tower",
+          "at": [
+            "town",
+            "Hearthome",
+            [
+              1,
+              0
+            ]
+          ],
+          "structure": "cobbleregions:pokemon_tower",
+          "note": "Route 209"
+        },
+        {
+          "name": "Pokémon Mansion",
+          "at": [
+            "route",
+            "212"
+          ],
+          "structure": "repurposed_structures:mansion_oak",
+          "cluster": [
+            100,
+            [
+              "cobblemon:habitats/flowerbed_clearing"
+            ]
+          ],
+          "note": "Trophy Garden behind it"
+        },
+        {
+          "name": "Great Marsh observatory",
+          "at": [
+            "town",
+            "Pastoria",
+            [
+              0,
+              1
+            ]
+          ],
+          "structure": "mega_showdown:observatory"
+        }
+      ]
     },
     {
       "name": "Unova",
@@ -134321,7 +135392,14 @@
           "y": 7.7976190476190474,
           "kind": "city",
           "id": 5,
-          "biome": "P"
+          "biome": "P",
+          "bigCity": true,
+          "port": {
+            "side": "S",
+            "pier": true,
+            "boat": true,
+            "what": "Castelia piers, Liberty Pier ferry, Royal Unova cruise ship"
+          }
         },
         {
           "name": "Nimbasa",
@@ -134329,7 +135407,8 @@
           "y": 5.416666666666666,
           "kind": "city",
           "id": 6,
-          "biome": "P"
+          "biome": "P",
+          "bigCity": true
         },
         {
           "name": "Driftveil",
@@ -134337,7 +135416,15 @@
           "y": 5.416666666666666,
           "kind": "city",
           "id": 7,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "port": {
+            "side": "E",
+            "pier": true,
+            "what": "port city, cold storage docks, Driftveil Drawbridge"
+          }
         },
         {
           "name": "Mistralton",
@@ -134353,7 +135440,10 @@
           "y": 2.5595238095238093,
           "kind": "city",
           "id": 9,
-          "biome": "S"
+          "biome": "S",
+          "villageStyle": [
+            "ctov:{S}/village_swamp"
+          ]
         },
         {
           "name": "Opelucid",
@@ -134361,7 +135451,8 @@
           "y": 2.5595238095238093,
           "kind": "city",
           "id": 10,
-          "biome": "Ė"
+          "biome": "Ė",
+          "bigCity": true
         },
         {
           "name": "Lacunosa",
@@ -134369,7 +135460,10 @@
           "y": 2.5595238095238093,
           "kind": "town",
           "id": 11,
-          "biome": "ġ"
+          "biome": "ġ",
+          "villageStyle": [
+            "terralith:fortified_village"
+          ]
         },
         {
           "name": "Undella",
@@ -134377,7 +135471,15 @@
           "y": 3.988095238095238,
           "kind": "town",
           "id": 12,
-          "biome": "F"
+          "biome": "F",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "port": {
+            "side": "E",
+            "pier": false,
+            "what": "beach resort on Undella Bay"
+          }
         },
         {
           "name": "Black City / White Forest",
@@ -134417,7 +135519,16 @@
           "y": 7.321428571428571,
           "kind": "city",
           "id": 17,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_beach"
+          ],
+          "port": {
+            "side": "E",
+            "pier": true,
+            "boat": true,
+            "what": "industrial port, Virbank Complex, ferry to Castelia"
+          }
         },
         {
           "name": "Lentimas",
@@ -134425,7 +135536,10 @@
           "y": 3.988095238095238,
           "kind": "town",
           "id": 18,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_desert_oasis"
+          ]
         },
         {
           "name": "Humilau",
@@ -134433,7 +135547,15 @@
           "y": 2.142857142857143,
           "kind": "city",
           "id": 19,
-          "biome": "P"
+          "biome": "P",
+          "villageStyle": [
+            "ctov:{S}/village_swamp"
+          ],
+          "port": {
+            "side": "S",
+            "pier": true,
+            "what": "city of wooden decks over the sea, beach"
+          }
         }
       ],
       "landmarks": [
@@ -176880,7 +178002,149 @@
           }
         ],
         "notes": "Square = structure/site; circle = encounter only; diamond = colocated site plus encounter. Grouped park rooms share their parent marker. Roaming-activation and access-only markers are not capture points. X codes are non-geographic/off-frame entries."
-      }
+      },
+      "sites": [
+        {
+          "name": "Floccesy Ranch",
+          "at": [
+            "route_end",
+            "Route Ranch approach",
+            -1
+          ],
+          "structure": "cobblemon:ruins/old_garden_ruins"
+        },
+        {
+          "name": "Relic Castle ruins",
+          "at": [
+            "landmark",
+            "E"
+          ],
+          "structure": "cobblemon:ruins/deserted_town_center_ruins",
+          "cluster": [
+            120,
+            [
+              "cobblemon:ruins/deserted_monument_ruins",
+              "cobblemon:ruins/sunscorched_shaded_ruins",
+              "cobblemon:ruins/deserted_tower_ruins"
+            ]
+          ],
+          "note": "Unova"
+        },
+        {
+          "name": "Dragonspiral Tower",
+          "at": [
+            "legendary",
+            "U8"
+          ],
+          "structure": {
+            "id": "terralith:mage_tower_summer",
+            "anchor": "ground",
+            "depth": 1
+          }
+        },
+        {
+          "name": "Celestial Tower",
+          "at": [
+            "legendary",
+            "U13"
+          ],
+          "structure": "cobblemon:ruins/temperate_gimmi_tower"
+        },
+        {
+          "name": "Abundant Shrine",
+          "at": [
+            "legendary",
+            "U6"
+          ],
+          "structure": "cobblemon:ruins/ancient_dais_ruins",
+          "cluster": [
+            40,
+            [
+              "cobblemon:habitats/freshwater_pond"
+            ]
+          ]
+        },
+        {
+          "name": "Entralink",
+          "at": [
+            "landmark",
+            "D"
+          ],
+          "structure": "mega_showdown:wishing_weald"
+        },
+        {
+          "name": "Strange House",
+          "at": [
+            "legendary",
+            "U17"
+          ],
+          "structure": "terralith:witch_hut"
+        },
+        {
+          "name": "P2 Laboratory",
+          "at": [
+            "landmark",
+            "I"
+          ],
+          "mode": [
+            "island"
+          ],
+          "structure": "mega_showdown:observatory"
+        },
+        {
+          "name": "Rumination Field",
+          "at": [
+            "legendary",
+            "U5"
+          ],
+          "structure": "cobblemon:ruins/toppled_pillars_ruins",
+          "note": "rooted_arch_ruins: empty pool"
+        },
+        {
+          "name": "Victory Road Trial Chamber",
+          "at": [
+            "legendary",
+            "U4"
+          ],
+          "structure": {
+            "id": "minecraft:trial_chambers",
+            "anchor": "buried",
+            "depth": 10
+          }
+        },
+        {
+          "name": "Twist Mountain mine",
+          "at": [
+            "landmark",
+            "B"
+          ],
+          "structure": {
+            "id": "repurposed_structures:mineshaft_icy",
+            "anchor": "buried",
+            "depth": 8
+          }
+        },
+        {
+          "name": "N's Castle",
+          "at": [
+            "legendary",
+            "U7"
+          ],
+          "structure": "repurposed_structures:mansion_snowy"
+        },
+        {
+          "name": "Dreamyard",
+          "at": [
+            "legendary",
+            "U10"
+          ],
+          "structure": {
+            "id": "terralith:underground/old_refinery",
+            "anchor": "ground",
+            "depth": 1
+          }
+        }
+      ]
     }
   ],
   "catalog": [
@@ -187818,5 +189082,65 @@
       "map_points": 90,
       "off_frame_or_area_entries": 14
     }
+  },
+  "world": {
+    "note": "Landmasses in output order. regions: the region maps side by side, west to east; centre: the region at the centre of the world (the first landmass). mapBox: the landmass's box centre (x, y) and width in pixels on the user's world map (2026-11-29); unbuilt regions are open ocean. placeOrder: the order the other landmasses are placed in, each pushed out until 2,000+ blocks of ocean from those already placed.",
+    "landmasses": [
+      {
+        "slug": "kanto_johto",
+        "name": "Kanto + Johto",
+        "regions": [
+          "Johto",
+          "Kanto"
+        ],
+        "centre": "Kanto",
+        "mapBox": [
+          380,
+          368,
+          340
+        ]
+      },
+      {
+        "slug": "hoenn",
+        "name": "Hoenn",
+        "regions": [
+          "Hoenn"
+        ],
+        "mapBox": [
+          360,
+          517,
+          245
+        ]
+      },
+      {
+        "slug": "sinnoh",
+        "name": "Sinnoh",
+        "regions": [
+          "Sinnoh"
+        ],
+        "mapBox": [
+          222,
+          727,
+          285
+        ]
+      },
+      {
+        "slug": "unova",
+        "name": "Unova",
+        "regions": [
+          "Unova"
+        ],
+        "mapBox": [
+          795,
+          480,
+          240
+        ]
+      }
+    ],
+    "placeOrder": [
+      "Hoenn",
+      "Unova",
+      "Sinnoh"
+    ]
   }
 }

@@ -21,6 +21,7 @@ Only the Python standard library is used.
 import argparse, heapq, json, math, os, re, statistics, sys
 from collections import Counter, defaultdict
 from atlas.tables import (
+    load_region_facts,
     ELEVATION_LEVELS,
     GAP,
     LEGENDARY_PATTERNS,
@@ -43,7 +44,6 @@ from atlas.biomes import (
     BIOME_FALLBACKS,
     LEAGUE_LINK,
     VANILLA_BIOMES,
-    WORLD_MAP,
     apply_altitude_rule,
     apply_biome_fixes,
     apply_land_extensions,
@@ -108,12 +108,14 @@ def main():
     report = {'substituted': Counter(), 'skipped': [], 'warnings': [], 'notes': []}
     os.makedirs(a.out, exist_ok=True)
 
-    joint_w = maps['Johto']['w'] + maps['Kanto']['w']
-    joint_h = max(maps['Johto']['h'], maps['Kanto']['h'])
-    defs = [('kanto_johto', 'Kanto + Johto', joint_w, joint_h, [(maps['Johto'], 0), (maps['Kanto'], maps['Johto']['w'])]),
-            ('hoenn', 'Hoenn', maps['Hoenn']['w'], maps['Hoenn']['h'], [(maps['Hoenn'], 0)]),
-            ('sinnoh', 'Sinnoh', maps['Sinnoh']['w'], maps['Sinnoh']['h'], [(maps['Sinnoh'], 0)]),
-            ('unova', 'Unova', maps['Unova']['w'], maps['Unova']['h'], [(maps['Unova'], 0)])]
+    load_region_facts(atlas)   # towns[] fields and maps[].sites
+    defs = []   # the landmasses (world.landmasses): each region map side by side, west to east
+    for lmd in atlas['world']['landmasses']:
+        regs, x = [], 0
+        for rn in lmd['regions']:
+            regs.append((maps[rn], x))
+            x += maps[rn]['w']
+        defs.append((lmd['slug'], lmd['name'], x, max(maps[rn]['h'] for rn in lmd['regions']), regs))
     ref_masks, ref_lakes = None, {}
     if abs(tpu - REF_TPU) > 1e-9:
         # Towns keep the footprint (tile count and shape) they have at the original scale: work it out there first.
@@ -150,7 +152,7 @@ def main():
                 if k not in ('.', '~', '_') and k not in legend:
                     legend[k] = lm.biome_id(k)
 
-    cfg, gaps, kj, names, spawn = place_landmasses(a, landmasses, legend, maps, report, tpu)
+    cfg, gaps, kj, names, spawn = place_landmasses(a, atlas, landmasses, legend, maps, report, tpu)
     # Normal Minecraft generation returns beyond 15,000 blocks from spawn (user, 2026-11-29), never near a region or the
     # remote Johto League island.
     cfg['vanillaBeyond'] = {'radius': 15000, 'blend': 1500, 'keepAway': 2000}
@@ -180,25 +182,29 @@ def main():
 
     write_report(a, cfg, gaps, kj, landmasses, names, report, spawn, tpu)
 
-def place_landmasses(a, landmasses, legend, maps, report, tpu):
+def place_landmasses(a, atlas, landmasses, legend, maps, report, tpu):
     """World layout: where each landmass sits (see the comment inside)."""
-    # World layout: Kanto at the centre of the world (Johto attached to its west). The others sit where the user's world
-    # map has them (WORLD_MAP: region box centres in that map's pixels): Hoenn just south, Sinnoh far south-west, Unova
-    # east and a little south. Each is placed along its direction from Kanto + Johto, at the map's scale (Kanto + Johto's
-    # frame as wide as its map box), then pushed outward along that line until its coasts are 2,000+ blocks from the
-    # landmasses already placed.
-    kj, ho, si, un = (lm for _, lm in landmasses)
-    johto_tiles, kanto_tiles = int(maps['Johto']['w'] * tpu), int(math.ceil(maps['Kanto']['w'] * tpu))
+    # World layout (world in the source file): the first landmass's centre region (Kanto) at the centre of the world.
+    # The others sit where the user's world map has them (mapBox: box centres in that map's pixels). Each is placed, in
+    # placeOrder, along its direction from the first landmass, at the map's scale (the first landmass's frame as wide as
+    # its map box), then pushed outward along that line until its coasts are 2,000+ blocks from those already placed.
+    world = atlas['world']
+    box = {d['name']: d['mapBox'] for d in world['landmasses']}
+    kj = landmasses[0][1]
+    first = world['landmasses'][0]
+    centre = first['centre']
+    west = first['regions'][:first['regions'].index(centre)]   # regions before the centre one
     M = kj.M
-    kj.originX = -(M + johto_tiles + kanto_tiles // 2) * TILE
-    kj.originZ = -(M + int(math.ceil(maps['Kanto']['h'] * tpu)) // 2) * TILE
+    kj.originX = -(M + sum(int(maps[rn]['w'] * tpu) for rn in west) + int(math.ceil(maps[centre]['w'] * tpu)) // 2) * TILE
+    kj.originZ = -(M + int(math.ceil(maps[centre]['h'] * tpu)) // 2) * TILE
     names = [lm for _, lm in landmasses]
-    kjc = WORLD_MAP['Kanto + Johto']
+    by_name = {lm.name: lm for lm in names}
+    kjc = box[kj.name]
     bpp = kj.cols * TILE / kjc[2]   # blocks per map pixel
     kcx, kcz = kj.originX + kj.cols * TILE / 2, kj.originZ + kj.rows * TILE / 2
     placed = [kj]
-    for lm in (ho, un, si):
-        mx, my, _ = WORLD_MAP[lm.name]
+    for lm in (by_name[n] for n in world['placeOrder']):
+        mx, my, _ = box[lm.name]
         dx, dz = (mx - kjc[0]) * bpp, (my - kjc[1]) * bpp
         f = 1.0
         while True:

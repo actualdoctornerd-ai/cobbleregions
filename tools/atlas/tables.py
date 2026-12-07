@@ -48,9 +48,6 @@ REPLACED = {
 # Ground Y -> Cobble Regions elevation level 0-9 (upper bounds). Approximate: Terralith adds its own relief.
 LEVEL_Y = [66, 74, 84, 98, 116, 138, 165, 195, 235]
 
-# Towns whose own biome the games make part of the town's character, used instead of the flat stand-in.
-# Pastoria sits in the Great Marsh (playtest 2026-12-01: "should be in the same biome as the surrounding marsh").
-TOWN_BIOME = {'Pastoria': 'minecraft:swamp'}
 FLAT_TOWN_BIOMES = {'minecraft:plains', 'minecraft:meadow', 'minecraft:sunflower_plains', 'minecraft:desert', 'minecraft:savanna',
                     'minecraft:snowy_plains', 'minecraft:taiga', 'terralith:valley_clearing', 'terralith:lush_valley',
                     'terralith:blooming_valley', 'terralith:shrubland', 'terralith:steppe', 'terralith:sakura_valley',
@@ -118,7 +115,6 @@ STORY_LANDMARKS = {  # structure -> (town, name, (dx, dy))
 }
 STORY_IDS = sorted({b for v in STORY_BUILDINGS.values() for b in v} | set(STORY_LANDMARKS))
 
-BIG_CITIES = {'Celadon', 'Saffron', 'Goldenrod', 'Lilycove', 'Slateport', 'Jubilife', 'Veilstone', 'Hearthome', 'Castelia', 'Nimbasa', 'Opelucid'}
 # Packaged city builds (tools/package_cities.py -> src/main/resources/data/cobbleregions/cities/<city>.json): a town with one
 # gets "city": "<city>" and Cobble Regions places the build instead of its village (the village stays as the fallback).
 CITY_BUILDS = os.path.join(REPO, 'src', 'main', 'resources', 'data', 'cobbleregions', 'cities')
@@ -187,35 +183,7 @@ def build_tiles(name):
     return int(math.ceil((max(meta['size'][0], meta['size'][2]) + 2 * meta.get('band', 60)) / TILE))
 
 
-THEMED_VILLAGE = {'Saffron': 'bca:village/fighting_large', 'Veilstone': 'bca:village/fighting_large', 'Cianwood': 'bca:village/fighting_mid',
-                  'Dewford': 'bca:village/fighting_small', 'Lavender': 'bca:village/dark_small', 'Ecruteak': 'bca:village/dark_mid'}
 
-# Town look (docs/city-styles-proposal.md): village ids tried before the BCA village, first that exists and places wins.
-# {S} = ChoiceTheorem's Overhauled Village (CTOV) size: small for towns, large for cities. Big cities keep their BCA
-# department-store village for now. Packs: Cobblemon Cities & Structures (ccs:, Kanto), CTOV (ctov:), Tidal Towns
-# (joshie:, floating), plus Repurposed Structures and Terralith already in the pack. A missing pack falls back to BCA.
-CCS_TOWNS = {'Pallet', 'Viridian', 'Pewter', 'Cerulean', 'Vermilion', 'Lavender', 'Fuchsia', 'Cinnabar'}   # hand-made Kanto towns
-BEACH, RS_CHERRY, RS_BAMBOO, RS_MOUNTAINS, FORTIFIED = (['ctov:{S}/village_beach'], ['repurposed_structures:village_cherry'],
-    ['repurposed_structures:village_bamboo'], ['repurposed_structures:village_mountains'], ['terralith:fortified_village'])
-VILLAGE_STYLE = {
-    **{t: ['ccs:' + t.lower()] for t in CCS_TOWNS},
-    # Johto
-    # Cherrygrove and Azalea (user, 2026-12-01): standard-looking towns, so no style of their own: the BCA default village
-    # like New Bark and the other ordinary towns (Cherrygrove's cap 12 keeps it just a bit bigger than New Bark's 10).
-    'Violet': RS_CHERRY, 'Ecruteak': RS_CHERRY, 'Olivine': BEACH,
-    'Cianwood': BEACH, 'Mahogany': RS_BAMBOO, 'Blackthorn': RS_MOUNTAINS,
-    # Hoenn
-    'Rustboro': RS_MOUNTAINS, 'Dewford': BEACH, 'Verdanturf': RS_CHERRY, 'Lavaridge': ['ctov:{S}/village_mesa'],
-    'Fallarbor': ['ctov:{S}/village_desert'], 'Fortree': ['ctov:{S}/village_jungle_tree'], 'Mossdeep': BEACH,
-    'Sootopolis': FORTIFIED, 'Pacifidlog': ['joshie:village_ocean'],
-    # Sinnoh
-    'Sandgem': BEACH, 'Oreburgh': ['ctov:{S}/village_mountain'], 'Floaroma': RS_CHERRY, 'Eterna': RS_CHERRY,
-    'Celestic': FORTIFIED, 'Pastoria': ['ctov:{S}/village_swamp'], 'Canalave': BEACH,
-    'Snowpoint': ['ctov:{S}/village_mountain_alpine'], 'Fight Area': BEACH, 'Survival Area': RS_MOUNTAINS, 'Resort Area': BEACH,
-    # Unova
-    'Driftveil': BEACH, 'Virbank': BEACH, 'Icirrus': ['ctov:{S}/village_swamp'], 'Lacunosa': FORTIFIED, 'Undella': BEACH,
-    'Lentimas': ['ctov:{S}/village_desert_oasis'], 'Humilau': ['ctov:{S}/village_swamp'],
-}
 # Random copies of the new packs' towns, gyms, Pokemon Centers and floating villages are banned everywhere: Cobble Regions
 # places the ones it wants itself (its own placements bypass structure rules).
 PACK_BANS = ['ccs:*', 'joshie:*', '#ctov:village', '#ccs:cities',
@@ -225,17 +193,6 @@ PACK_BANS = ['ccs:*', 'joshie:*', '#ctov:village', '#ccs:cities',
 # (terralith:underground/mining_outpost is a mine, not an outpost: Oreburgh Mine uses it.)
 OUTPOST_BANS = ['minecraft:pillager_outpost', '#ctov:pillager_outpost', 'ctov:pillager_outpost_*',
                 'repurposed_structures:outpost_*', 'terralith:desert_outpost']
-# Building caps set by hand (counting Center, Mart, gym and buildings swapped in), over the default by town kind.
-# Sunyshore: low, so its kit buildings take the place of most of the village's cottages (10 is the floor anyway).
-TOWN_MAX_BUILDINGS = {'Sunyshore': 10}
-# Towns that use BCA's small village (a small battle-pad centre, never the mid village's big manor or academy).
-# New Bark (playtest 2026-12-01): "should not have the huge structure in the middle. It should be the smallest one
-# in that region."
-SMALL_VILLAGE = {'New Bark'}
-# Floating towns' own Pokemon Center instead of the default one (playtest 2026-12-01, Pacifidlog: "use one of the
-# other village centers, a very wooden one"). cobbleregions:pokecenter_wooden places Cobblemon's jungle-village
-# Center by id; nothing is copied.
-FLOATING_TOWN_CENTER = {'Pacifidlog': 'cobbleregions:pokecenter_wooden'}
 
 # Legendary sites moved away from their atlas spot: (region, code) -> (x, y in the region's atlas units, new name). The
 # structure stands on a small island raised there. (Articuno is no longer here: it stands at the end of the Mt. Silver
@@ -333,12 +290,6 @@ CAVERN_REPLACED = {
     ('Sinnoh', 'Solaceon Ruins'): {'id': 'minecraft:stronghold', 'anchor': 'buried', 'depth': 6, 'without': ['minecraft:shpr']},
 }
 
-GROUND = lambda sid, depth=1: {'id': sid, 'anchor': 'ground', 'depth': depth}   # fixed-height templates (Terralith towers)
-BURIED = lambda sid, depth=8: {'id': sid, 'anchor': 'buried', 'depth': depth}
-HABITATS = ['cobblemon:habitats/freshwater_pond', 'cobblemon:habitats/berry_patch', 'cobblemon:habitats/lush_peat_bog', 'minecraft:abandoned_camp_swamp']
-# Surface sites. at: ('legendary', code) | ('landmark', code) | ('point', x, y) atlas units | ('town', name, (dx, dy)) beside a
-# town | ('structure', id) the tile of an already placed landmark. mode: 'land' (default), 'island', 'water' (k tiles of
-# open sea). cluster: (radius in blocks, [structures]) placed on free land within the radius around the site.
 # Levelled pads under big surface landmarks: structure -> (template width, depth (blocks, x/z), sink). The pad is a
 # flat disc covering the template's whole box (half-diagonal + 2), blending into the ground over 24-32 blocks, and the
 # structure is set on it (`anchor: pad`): its bottom `sink` blocks below the pad's first air block, so its floor layer
@@ -405,127 +356,6 @@ PAD_Y = {'cobbleverse:mythical/manaphy': 44}
 FRONT = {'cobbleverse:kanto_league': 'E', 'cobbleverse:johto_league': 'E'}
 TURN = {('E', 'E'): 'none', ('E', 'S'): 'clockwise_90', ('E', 'W'): 'clockwise_180', ('E', 'N'): 'counterclockwise_90'}
 
-RUINS = [
-    # Kanto
-    # (The Power Plant ruin cluster beside Zapdos is gone: its only spots were on the steep mountain, where its pad dug a pit.)
-    {'region': 'Kanto', 'name': 'Safari Zone', 'at': ('landmark', 'F'), 'structure': HABITATS[0], 'cluster': (160, HABITATS[1:])},
-    {'region': 'Kanto', 'name': 'Pokémon Mansion', 'at': ('town', 'Cinnabar', (1, 0)), 'structure': 'cobblemon:ruins/deserted_town_center_ruins'},   # the burnt-out Pokémon Mansion: a 27x27 ruin fits the island (the 64x64 mansion's pad made a terrace ring in the sea)
-    {'region': 'Kanto', 'name': 'Pokémon Tower', 'at': ('town', 'Lavender', (0, -1)), 'structure': 'cobbleverse:crown_cemetery',
-     'cluster': (80, ['cobblemon:ruins/temperate_gimmi_tower'])},
-    # Johto
-    {'region': 'Johto', 'name': 'Ruins of Alph', 'at': ('landmark', 'C'), 'structure': 'minecraft:trail_ruins',
-     'cluster': (120, ['cobblemon:ruins/stonjourner_henge_ruins', 'cobblemon:ruins/sol_henge_ruins', 'cobblemon:ruins/luna_henge_ruins',
-                       'cobblemon:ruins/toppled_pillars_ruins'])},
-    {'region': 'Johto', 'name': 'Sprout Tower', 'at': ('town', 'Violet', (0, -1)), 'structure': GROUND('terralith:mage_tower_autumn')},
-    {'region': 'Johto', 'name': 'Team Rocket Hideout', 'at': ('town', 'Mahogany', (0, 1)), 'structure': 'cobblemon:ruins/hidden_bunker_ruins'},
-    {'region': 'Johto', 'name': 'Embedded Tower', 'at': ('legendary', 'J6'), 'structure': GROUND('terralith:mage_tower_winter')},
-    {'region': 'Johto', 'name': 'Safari Zone', 'at': ('landmark', 'H'), 'structure': HABITATS[0], 'cluster': (160, HABITATS[1:])},
-    {'region': 'Johto', 'name': 'National Park', 'at': ('landmark', 'B'), 'structure': 'cobblemon:habitats/flowerbed_clearing',
-     'cluster': (80, ['cobblemon:habitats/pinkflowerbed_clearing', 'cobblemon:habitats/sunflowerbed_clearing', 'cobblemon:habitats/freshwater_pond'])},
-    # Hoenn
-    {'region': 'Hoenn', 'name': 'Desert Ruins surroundings', 'at': ('structure', 'cobbleverse:legendary/regirock'), 'structure': None,
-     'cluster': (100, ['cobblemon:ruins/deserted_monument_ruins', 'cobblemon:ruins/deserted_gimmi_tower'])},
-    # Groudon's volcano (93x64x95 deepslate cone, lava crater on top, chamber inside) is Mt. Chimney's summit: a round
-    # crater lake is sunk into the mountain top and the cone rises out of it, centred on the summit.
-    {'region': 'Hoenn', 'name': 'Mt. Chimney (Groudon)', 'at': ('landmark', 'A'), 'legendary': True,
-     'structure': {'id': 'cobbleverse:legendary/groudon', 'anchor': 'seabed', 'depth': 2, 'centre': True},
-     'crater': {'radius': 78, 'below': 34, 'bank': 64, 'depth': 24, 'fluid': 'lava'}},   # M-02: a lava crater
-    {'region': 'Hoenn', 'name': 'Sealed Chamber', 'at': ('legendary', 'H3'), 'mode': ('water', 1),
-     'structure': {'id': 'repurposed_structures:temple_ocean', 'anchor': 'seabed', 'depth': 1}},
-    {'region': 'Hoenn', 'name': 'Mt. Pyre', 'at': ('landmark', 'E'), 'structure': 'cobbleverse:crown_cemetery'},
-    {'region': 'Hoenn', 'name': 'Weather Institute', 'at': ('landmark', 'D'), 'structure': 'mega_showdown:observatory'},
-    # Not in the atlas: Southern Island south of Route 131, the Abandoned Ship on Route 108.
-    # Mythicals (user, 2026-11-29): each once on the map; random copies stay banned (*:mythical/*).
-    {'region': 'Kanto', 'name': 'Birth Island (Deoxys)', 'at': ('point', 0.0, 7.7), 'mode': ('island',), 'islet': True, 'legendary': True,
-     'structure': 'cobbleverse:mythical/deoxys'},   # FRLG/Emerald: a lone islet in the southern sea, here SW of Cinnabar
-    {'region': 'Hoenn', 'name': 'Faraway Island (Mew)', 'at': ('point', 4.5, 7.7), 'mode': ('island',), 'legendary': True,
-     'structure': 'cobbleverse:mythical/mew'},      # Emerald: a jungle island far out in Hoenn's warm southern sea
-    {'region': 'Hoenn', 'name': 'Meteor Falls (Jirachi)', 'at': ('point', 1.2, 1.75), 'legendary': True,
-     'structure': 'cobbleverse:mythical/jirachi'},  # no main-series site; beside Meteor Falls, west of Fallarbor
-    {'region': 'Sinnoh', 'name': 'Sea Temple (Manaphy)', 'at': ('point', 6.5, 9.6), 'mode': ('water', 5), 'legendary': True,
-     'structure': 'cobbleverse:mythical/manaphy'},   # on a seabed hollowed to PAD_Y (the sea there is only ~6 deep)  # Pokemon Ranger's Sea Temple, out at sea south of Pastoria
-    {'region': 'Hoenn', 'name': 'Southern Island', 'at': ('point', 7.4, 7.35), 'mode': ('water', 4),
-     'structure': {'id': 'cobbleverse:secret_garden', 'anchor': 'sea', 'depth': 35}},   # a sky island (start 100 up): its ground layer (template y 36) set just above the sea
-    {'region': 'Hoenn', 'name': 'Abandoned Ship', 'at': ('route', '107'), 'mode': ('water', 1), 'structure': 'minecraft:shipwreck'},
-    # Sinnoh
-    {'region': 'Sinnoh', 'name': 'Old Chateau', 'at': ('landmark', 'E'), 'structure': 'minecraft:mansion'},
-    {'region': 'Sinnoh', 'name': 'Rock Peak Ruins', 'at': ('legendary', 'S13'), 'structure': 'cobbleverse:split_decision_temple'},
-    {'region': 'Sinnoh', 'name': 'Iceberg Ruins', 'at': ('legendary', 'S14'), 'structure': 'cobblemon:ruins/frozen_altar_ruins'},
-    {'region': 'Sinnoh', 'name': 'Ramanas Park', 'at': ('landmark', 'I'), 'structure': 'cobblemon:ruins/old_garden_ruins',
-     'cluster': (120, ['cobbleregions:dyna_tree'])},   # COBBLEVERSE's Dynamax tree without its snow (processor at placement)
-    {'region': 'Sinnoh', 'name': 'Newmoon Island', 'at': ('point', 1.6, 0.55), 'mode': ('island',), 'structure': 'cobblemon:ruins/old_garden_ruins'},
-    {'region': 'Sinnoh', 'name': 'Eterna dragon statue', 'at': ('town', 'Eterna', (1, 0)), 'structure': 'cobblemon:ruins/fallen_statue_ruins'},
-    {'region': 'Sinnoh', 'name': 'Celestic shrine', 'at': ('town', 'Celestic', (0, -1)), 'structure': 'cobblemon:ruins/ancient_dais_ruins'},
-    {'region': 'Sinnoh', 'name': 'Great Marsh', 'at': ('landmark', 'F'), 'structure': HABITATS[0], 'cluster': (160, HABITATS[1:])},
-    # ---- Dead ends (user, 2026-11-29): every land route ends at a town, cave, league, another route or a destination.
-    # ('route_end', route label, 0 | -1): beside that end of the route (its first / last path tile); the route runs on to
-    # the destination's levelled pad (Places.snapToLandPads). Game sites where the games have one.
-    # Mt. Silver: the route climbs the frozen mountain to Articuno's tower on the summit (Red's summit in the games).
-    {'region': 'Johto', 'name': 'Mt. Silver summit (Articuno)', 'at': ('route_end', 'Route 28 / Mt. Silver', 0), 'legendary': True,
-     'structure': 'cobbleverse:legendary/articuno'},
-    # Routes 26-27 run to Tohjo Falls (here a cavern under the falls): a small shrine by the falls.
-    {'region': 'Johto', 'name': 'Tohjo Falls shrine', 'at': ('route_end', 'Route 26–27 / Johto', 0), 'structure': 'cobblemon:ruins/ancient_dais_ruins'},
-    {'region': 'Johto', 'name': 'Route 26 lookout', 'at': ('route_end', 'Route 26–27 / Johto (2)', 0), 'structure': 'mega_showdown:observatory'},
-    {'region': 'Johto', 'name': 'Lake of Rage lookout', 'at': ('route_end', 'Route 43', -1), 'structure': 'mega_showdown:observatory'},
-    {'region': 'Johto', 'name': 'Safari Zone gate', 'at': ('route_end', 'Route 47–48', -1), 'structure': 'cobblemon:ruins/old_garden_ruins'},
-    {'region': 'Kanto', 'name': "Bill's Sea Cottage", 'at': ('route_end', 'Route 24–25', -1), 'structure': 'terralith:witch_hut'},   # Route 25 ends at Bill's
-    {'region': 'Hoenn', 'name': 'Route 103 lookout', 'at': ('route_end', 'Route 103 west', -1), 'structure': 'mega_showdown:observatory'},
-    {'region': 'Hoenn', 'name': 'Route 113 ash ruins', 'at': ('route_end', 'Route 113', 0), 'structure': 'cobblemon:ruins/toppled_pillars_ruins'},
-    {'region': 'Hoenn', 'name': 'Route 118 garden', 'at': ('route_end', 'Route 118', 0), 'structure': 'cobblemon:ruins/old_garden_ruins'},
-    {'region': 'Hoenn', 'name': 'Route 119 lookout', 'at': ('route_end', 'Route 119', 0), 'structure': 'mega_showdown:observatory'},
-    {'region': 'Hoenn', 'name': "Berry Master's garden", 'at': ('route_end', 'Route 123', -1), 'structure': 'cobblemon:ruins/old_garden_ruins'},   # on Route 123 in the games
-    {'region': 'Sinnoh', 'name': 'Hotel Grand Lake garden', 'at': ('route_end', 'Route 213', -1), 'structure': 'cobblemon:ruins/old_garden_ruins',
-     'cluster': (60, ['terralith:valley_lodge'])},   # the hotel itself
-    {'region': 'Sinnoh', 'name': 'Route 218 lookout', 'at': ('route_end', 'Route 218', -1), 'structure': 'mega_showdown:observatory'},
-    {'region': 'Sinnoh', 'name': 'Route 222 ruins', 'at': ('route_end', 'Route 222', 0), 'structure': 'cobblemon:ruins/toppled_pillars_ruins'},
-    {'region': 'Sinnoh', 'name': 'Route 229 shrine', 'at': ('route_end', 'Route 226–229 (2)', 0), 'structure': 'cobblemon:ruins/ancient_dais_ruins'},
-    # ---- Points of interest (docs/poi-audit-2026-11.md; Unova and the custom set pieces, M5, left for later)
-    {'region': 'Kanto', 'name': 'Day Care (Route 5)', 'at': ('town', 'Cerulean', (0, 1)), 'structure': 'cobbleregions:day_care'},
-    {'region': 'Johto', 'name': "Mr. Pokémon's house", 'at': ('town', 'Cherrygrove', (0, -1)), 'structure': 'terralith:valley_lodge'},   # Route 30
-    {'region': 'Johto', 'name': 'Day Care (Route 34)', 'at': ('town', 'Goldenrod', (0, 1)), 'structure': 'cobbleregions:day_care'},
-    {'region': 'Johto', 'name': 'Moomoo Farm', 'at': ('town', 'Olivine', (0, -1)), 'structure': 'terralith:valley_lodge',   # Route 39
-     'cluster': (60, ['cobblemon:habitats/berry_patch'])},
-    {'region': 'Hoenn', 'name': 'Lavaridge hot springs', 'at': ('town', 'Lavaridge', (0, 1)), 'structure': 'cobbleregions:hot_spring',   # set piece (M5): pools, sand bath, bath house
-     'cluster': (40, ['cobblemon:habitats/thermal_crevices'])},   # steaming ground beside the pools
-    # Space Center (ORAS): the rocket on its launch pad at the island's north-east tip, the observatory beside it as the
-    # Space Center building.
-    {'region': 'Hoenn', 'name': 'Mossdeep Space Center', 'at': ('town', 'Mossdeep', (1, -1)), 'structure': 'cobbleregions:rocket_gantry',
-     'cluster': (60, ['mega_showdown:observatory'])},
-    {'region': 'Hoenn', 'name': 'Battle Frontier', 'at': ('point', 8.6, 6.3), 'mode': ('island',), 'structure': 'cobblemon:ruins/meteor_battleground_ruins'},   # off Routes 129-131, by ferry
-    {'region': 'Hoenn', 'name': 'Day Care (Route 117)', 'at': ('town', 'Verdanturf', (-1, 0)), 'structure': 'cobbleregions:day_care'},
-    {'region': 'Hoenn', 'name': 'Magma Hideout', 'at': ('structure', 'cobbleverse:legendary/groudon'), 'structure': None,
-     'cluster': (200, ['cobblemon:ruins/hidden_bunker_ruins'])},   # in Mt. Chimney's flank, clear of the crater lake
-    {'region': 'Hoenn', 'name': 'Team Aqua Hideout', 'at': ('town', 'Lilycove', (0, -1)), 'structure': 'cobblemon:ruins/hidden_bunker_ruins'},
-    {'region': 'Hoenn', 'name': 'Safari Zone', 'at': ('town', 'Lilycove', (-1, 0)), 'structure': HABITATS[0], 'cluster': (160, HABITATS[1:])},   # Route 121
-    {'region': 'Hoenn', 'name': 'Mirage Tower', 'at': ('structure', 'cobbleverse:legendary/regirock'), 'structure': None,
-     'cluster': (160, ['cobblemon:ruins/sunscorched_gimmi_tower'])},
-    {'region': 'Sinnoh', 'name': 'Oreburgh Mine', 'at': ('town', 'Oreburgh', (0, 1)), 'structure': GROUND('terralith:underground/mining_outpost'),
-     'cluster': (60, [BURIED('repurposed_structures:mineshaft_stone', 8)])},
-    {'region': 'Sinnoh', 'name': 'Battle Frontier', 'at': ('town', 'Fight Area', (0, 1)), 'structure': 'cobblemon:ruins/meteor_battleground_ruins'},
-    {'region': 'Sinnoh', 'name': 'Floaroma Meadow', 'at': ('town', 'Floaroma', (0, -1)), 'structure': 'cobblemon:habitats/pinkflowerbed_clearing',
-     'cluster': (60, ['cobblemon:habitats/sunflowerbed_clearing', 'cobblemon:habitats/flowerbed_clearing'])},
-    {'region': 'Sinnoh', 'name': 'Fuego Ironworks', 'at': ('town', 'Floaroma', (1, 1)), 'structure': GROUND('terralith:underground/old_refinery')},
-    {'region': 'Sinnoh', 'name': 'Lost Tower', 'at': ('town', 'Hearthome', (1, 0)), 'structure': 'cobbleregions:pokemon_tower'},   # Route 209
-    {'region': 'Sinnoh', 'name': 'Pokémon Mansion', 'at': ('route', '212'), 'structure': 'repurposed_structures:mansion_oak',
-     'cluster': (100, ['cobblemon:habitats/flowerbed_clearing'])},   # Trophy Garden behind it
-    {'region': 'Sinnoh', 'name': 'Great Marsh observatory', 'at': ('town', 'Pastoria', (0, 1)), 'structure': 'mega_showdown:observatory'},
-    {'region': 'Unova', 'name': 'Floccesy Ranch', 'at': ('route_end', 'Route Ranch approach', -1), 'structure': 'cobblemon:ruins/old_garden_ruins'},
-    # Unova
-    {'region': 'Unova', 'name': 'Relic Castle ruins', 'at': ('landmark', 'E'), 'structure': 'cobblemon:ruins/deserted_town_center_ruins',
-     'cluster': (120, ['cobblemon:ruins/deserted_monument_ruins', 'cobblemon:ruins/sunscorched_shaded_ruins', 'cobblemon:ruins/deserted_tower_ruins'])},
-    {'region': 'Unova', 'name': 'Dragonspiral Tower', 'at': ('legendary', 'U8'), 'structure': GROUND('terralith:mage_tower_summer')},
-    {'region': 'Unova', 'name': 'Celestial Tower', 'at': ('legendary', 'U13'), 'structure': 'cobblemon:ruins/temperate_gimmi_tower'},
-    {'region': 'Unova', 'name': 'Abundant Shrine', 'at': ('legendary', 'U6'), 'structure': 'cobblemon:ruins/ancient_dais_ruins',
-     'cluster': (40, ['cobblemon:habitats/freshwater_pond'])},
-    {'region': 'Unova', 'name': 'Entralink', 'at': ('landmark', 'D'), 'structure': 'mega_showdown:wishing_weald'},
-    {'region': 'Unova', 'name': 'Strange House', 'at': ('legendary', 'U17'), 'structure': 'terralith:witch_hut'},
-    {'region': 'Unova', 'name': 'P2 Laboratory', 'at': ('landmark', 'I'), 'mode': ('island',), 'structure': 'mega_showdown:observatory'},
-    {'region': 'Unova', 'name': 'Rumination Field', 'at': ('legendary', 'U5'), 'structure': 'cobblemon:ruins/toppled_pillars_ruins'},  # rooted_arch_ruins: empty pool
-    {'region': 'Unova', 'name': 'Victory Road Trial Chamber', 'at': ('legendary', 'U4'), 'structure': BURIED('minecraft:trial_chambers', 10)},
-    {'region': 'Unova', 'name': 'Twist Mountain mine', 'at': ('landmark', 'B'), 'structure': BURIED('repurposed_structures:mineshaft_icy', 8)},
-    {'region': 'Unova', 'name': "N's Castle", 'at': ('legendary', 'U7'), 'structure': 'repurposed_structures:mansion_snowy'},
-    {'region': 'Unova', 'name': 'Dreamyard', 'at': ('legendary', 'U10'), 'structure': GROUND('terralith:underground/old_refinery')},
-]
 
 # Elevation levels written into the config: lowland sits clearly above sea level so natural variation
 # doesn't dip it under the sea (which made many small inland lakes).
@@ -543,37 +373,6 @@ LEGENDARY_PATTERNS += sorted(set(GYMS.values()))
 LEGENDARY_PATTERNS += ['cobbleverse:kanto_league', 'cobbleverse:johto_league', 'cobbleverse:hoenn_league', 'cobbleverse:sinnoh_league']
 
 # ------------------------------------------------------------------------------------------------ ports (docs/ports-and-coastal-towns.md)
-# Towns that are ports (or sit on the shore) in the games. side: which edge of the town faces the sea (N/S/E/W). The
-# converter makes sure the town's tiles on that side border open ocean (a small harbour basin in front of the town, plus
-# a natural inlet to the nearest open sea when the atlas has land there), then writes a port entry (places.json "ports")
-# that Cobble Regions builds as a plank pier out into water at least 5 deep (gen/PortDecorator), with a lighthouse at the pier
-# head (lighthouse True) or on the shore at one end of the town's sea edge (lighthouse 'N'/'S'/'E'/'W'), as in the
-# games. ship: a structure placed on the water beside the pier (the pack only has the S.S. Anne);
-# boat: Cobble Regions builds a small ferry boat moored beside the pier head instead (the other ferry ports).
-# pier False: a beach town that only has to be on the shore.
-PORT_TOWNS = {
-    # Kanto / Johto
-    'Vermilion': {'side': 'S', 'pier': True, 'ship': 'ccs:ss_anne', 'what': 'Vermilion Harbor, S.S. Anne (and S.S. Aqua in Gen 2)'},
-    'Cinnabar':  {'side': 'S', 'pier': True, 'boat': True, 'what': 'Seagallop Ferry dock (FRLG)'},
-    'Olivine':   {'side': 'S', 'pier': True, 'boat': True, 'lighthouse': 'W', 'what': 'Olivine Harbor, S.S. Aqua, Glitter Lighthouse'},   # the lighthouse is the Glitter Lighthouse set piece (gen/SetPieces)
-    'Cianwood':  {'side': 'E', 'pier': True, 'what': 'seaside city across the strait from Olivine (beach, no ferry)'},
-    # Hoenn
-    'Slateport': {'side': 'E', 'pier': True, 'boat': True, 'what': "Slateport Harbor, S.S. Tidal, Stern's Shipyard, beach"},
-    'Lilycove':  {'side': 'E', 'pier': True, 'boat': True, 'what': 'Lilycove Harbor, S.S. Tidal / ferry to the Battle Frontier, beach'},
-    'Dewford':   {'side': 'S', 'pier': True, 'boat': True, 'what': "island town, Mr. Briney's boat dock, fishing pier"},
-    'Mossdeep':  {'side': 'S', 'pier': True, 'what': 'island city, Space Center, shoreline'},
-    # Sinnoh
-    'Canalave':  {'side': 'W', 'pier': True, 'boat': True, 'what': 'harbour city with canal and drawbridge, boat to Iron Island'},
-    'Snowpoint': {'side': 'E', 'pier': True, 'boat': True, 'what': 'Snowpoint Harbor, S.S. Spiral to the Fight Area'},
-    'Sunyshore': {'side': 'E', 'pier': True, 'lighthouse': 'N', 'what': 'Vista Lighthouse, solar-panel walkways, seaside market'},
-    'Fight Area': {'side': 'W', 'pier': True, 'boat': True, 'what': 'Battle Zone harbour, S.S. Spiral from Snowpoint'},
-    # Unova
-    'Castelia':  {'side': 'S', 'pier': True, 'boat': True, 'what': 'Castelia piers, Liberty Pier ferry, Royal Unova cruise ship'},
-    'Driftveil': {'side': 'E', 'pier': True, 'what': 'port city, cold storage docks, Driftveil Drawbridge'},
-    'Virbank':   {'side': 'E', 'pier': True, 'boat': True, 'what': 'industrial port, Virbank Complex, ferry to Castelia'},
-    'Humilau':   {'side': 'S', 'pier': True, 'what': 'city of wooden decks over the sea, beach'},
-    'Undella':   {'side': 'E', 'pier': False, 'what': 'beach resort on Undella Bay'},
-}
 # Coast corrections to the atlas, so the port towns sit on the sea the way they do in the games (see
 # docs/ports-and-coastal-towns.md for the game layouts). Each is (region, polygon in atlas tiles (x = column, y = row,
 # the atlas grid is 8 tiles per unit); atlas cells inside become sea (minecraft:ocean, seabed Y 48). Edges are jittered
@@ -598,15 +397,6 @@ ATLAS_COAST_FIXES = [
     # with Vermilion's harbour bay, Dewford's trimmed island and the Route 103 and Route 118 Surf water in `grid` and
     # `elevation.bedY`; their coast fixes are gone. Kanto's Cycling Road sea (G-09) stays as the map had it.
 ]
-# Towns whose big story building stands beside the village grow by a few tiles on the side the games put it, so the
-# building stays inside the town's flattened ground. Offsets (row, column) from the town's top-left tile; land only. The
-# village stays at the centre of the original square ("centre" in places.json).
-TOWN_GROWTH = {
-    'Pallet': [(-1, -1), (-1, 0), (0, -1)],                       # Ash's house: the player's house, north-west
-    'Cinnabar': [(-1, 1), (-1, 2), (0, 2)],                       # Blaine's gym, north-east of the island town
-    # (Veilstone's growth for Team Galactic HQ is gone: the HQ stands on its city build's own S1 plot, 112 x 80, and the
-    # footprint now holds the whole build and its band; T-12.)
-}
 # Biome corrections so places a player knows by their environment look the way the games have them (docs/biome-audit.md).
 # Each: (region, label, shape, to, options). shape: ('ellipse', cx, cy, rx, ry) or ('poly', [(x, y), ...]) in the
 # region's atlas units (towns and landmarks use the same units). to: a biome for every land tile inside, or a dict
@@ -847,3 +637,30 @@ BIOME_FIXES = [
     # Lostlorn Forest: thick forest north of Route 16 (atlas: lush valley and flower forest).
     ('Unova', 'Lostlorn Forest', ('ellipse', 6.17, 4.67, 0.45, 0.42), 'minecraft:dark_forest', {}),
 ]
+
+
+# ------------------------------------------------------------------------------------------------ facts from the maps
+# Per-town facts and the surface sites live in the region maps (regions/source/region-plans.json: towns[] fields and
+# maps[].sites; docs/guides/region-plans.md). load_region_facts fills these lookups before any landmass is built.
+BIG_CITIES, CCS_TOWNS, SMALL_VILLAGE = set(), set(), set()
+TOWN_BIOME, THEMED_VILLAGE, VILLAGE_STYLE, TOWN_MAX_BUILDINGS, FLOATING_TOWN_CENTER, PORT_TOWNS, TOWN_GROWTH = ({} for _ in range(7))
+RUINS = []   # the surface sites: maps[].sites with their region
+
+
+def load_region_facts(atlas):
+    """Fill the town lookups and RUINS from the region maps."""
+    for m in atlas['maps']:
+        for t in m['towns']:
+            n = t['name']
+            for flag, s in (('bigCity', BIG_CITIES), ('handMade', CCS_TOWNS), ('smallVillage', SMALL_VILLAGE)):
+                if t.get(flag):
+                    s.add(n)
+            for key, table in (('townBiome', TOWN_BIOME), ('themedVillage', THEMED_VILLAGE), ('villageStyle', VILLAGE_STYLE),
+                               ('maxBuildings', TOWN_MAX_BUILDINGS), ('center', FLOATING_TOWN_CENTER), ('port', PORT_TOWNS),
+                               ('growth', TOWN_GROWTH)):
+                if key in t:
+                    table[n] = t[key]
+        for site in m.get('sites', []):
+            e = {'region': m['name'], **{k: v for k, v in site.items() if k != 'note'}}
+            e['at'] = tuple(tuple(x) if isinstance(x, list) else x for x in e['at'])   # as the report prints it
+            RUINS.append(e)
