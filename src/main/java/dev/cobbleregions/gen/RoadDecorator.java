@@ -82,17 +82,6 @@ public final class RoadDecorator {
             if (slab == null) continue;
             m.set(x, top + 1, z);
             if (!level.getBlockState(m).isAir()) continue;
-            // R-01: no half step where the road also falls a block on the other side onto a block that gets none (dirt
-            // path, gravel): the slab turned two 1-block steps into a half step and a 1.5-block step (Route 22-23).
-            boolean lowerBare = false;
-            for (Direction d : Direction.Plane.HORIZONTAL) {
-                int nx = x + d.getStepX(), nz = z + d.getStepZ();
-                Places.Column nc = s.column(nx, nz);
-                if (!roadHere(nc, 0.5)) continue;
-                int ng = ground(level, m, nx, nz, nc.flatH());
-                if (ng == top - 1) { m.set(nx, ng, nz); if (Palettes.slabFor(level.getBlockState(m)) == null) { lowerBare = true; break; } }
-            }
-            if (lowerBare) continue;
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 int nx = x + d.getStepX(), nz = z + d.getStepZ();
                 Places.Column nc = s.column(nx, nz);

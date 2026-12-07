@@ -73,6 +73,14 @@ public final class Palettes {
             {Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE_SLAB}, {Blocks.SMOOTH_RED_SANDSTONE, Blocks.SMOOTH_RED_SANDSTONE_SLAB}, {Blocks.CUT_RED_SANDSTONE, Blocks.CUT_RED_SANDSTONE_SLAB},
             {Blocks.MUD_BRICKS, Blocks.MUD_BRICK_SLAB}, {Blocks.PACKED_MUD, Blocks.MUD_BRICK_SLAB},
             {Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB}, {Blocks.STRIPPED_SPRUCE_WOOD, Blocks.SPRUCE_SLAB},
+            // Loose road blocks get the nearest-looking slab, so every 1-block step on a road has a half step (P1).
+            {Blocks.DIRT_PATH, Blocks.MUD_BRICK_SLAB}, {Blocks.COARSE_DIRT, Blocks.MUD_BRICK_SLAB}, {Blocks.ROOTED_DIRT, Blocks.MUD_BRICK_SLAB},
+            {Blocks.PODZOL, Blocks.MUD_BRICK_SLAB}, {Blocks.MUD, Blocks.MUD_BRICK_SLAB}, {Blocks.MUDDY_MANGROVE_ROOTS, Blocks.MUD_BRICK_SLAB},
+            {Blocks.MOSS_BLOCK, Blocks.MOSSY_COBBLESTONE_SLAB}, {Blocks.GRAVEL, Blocks.COBBLESTONE_SLAB},
+            {Blocks.SAND, Blocks.SMOOTH_SANDSTONE_SLAB}, {Blocks.RED_SAND, Blocks.SMOOTH_RED_SANDSTONE_SLAB},
+            {Blocks.TERRACOTTA, Blocks.SMOOTH_RED_SANDSTONE_SLAB}, {Blocks.ORANGE_TERRACOTTA, Blocks.SMOOTH_RED_SANDSTONE_SLAB},
+            {Blocks.GRAY_CONCRETE, Blocks.SMOOTH_STONE_SLAB}, {Blocks.GRAY_CONCRETE_POWDER, Blocks.SMOOTH_STONE_SLAB},
+            {Blocks.LIGHT_GRAY_CONCRETE, Blocks.SMOOTH_STONE_SLAB}, {Blocks.SMOOTH_STONE, Blocks.SMOOTH_STONE_SLAB},
         };
         for (Block[] e : m) SLABS.put(e[0], e[1].defaultBlockState());
         BlockState halfSnow = Blocks.SNOW.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS, 4);
@@ -80,7 +88,7 @@ public final class Palettes {
         SLABS.put(Blocks.PACKED_ICE, halfSnow);
     }
 
-    /** A half-height step to put on this road block where the road climbs one block, or null (dirt and gravel roads need none). */
+    /** A half-height step to put on this road block where the road climbs one block, or null (not a road block). */
     public static BlockState slabFor(BlockState road) { return SLABS.get(road.getBlock()); }
 
     /** Tunnel floor. */
