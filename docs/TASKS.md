@@ -95,7 +95,13 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
   dead end (a route passes above its end); the other joins the route the player is on with a jagged connection.
 
 ### C-09 Cave routes' roof rock above the ground
-- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Causes: (1) the rock shells round our caves (roof,
+- **Status:** reopened (claude, 2026-12-07): the lids are gone, but both spots now lie open to the sky instead (test
+  world on the playtest seed). Both are road crossings, and a passage's depth ignores roads over it (`Caves.groundAt`
+  counts natural ground, towns and lake beds only): (a) -1705,-520: Route 22–23 is cut down to Y 96 where Victory
+  Road's passage floor is Y 121, so the cut slices through the passage; (b) 204,-922: Underground Path 5–6's mouth
+  sits mid-way along Route 5–6 and the passage leaves diagonally, its first ~20 shallow blocks under the road. Fix to
+  do: a road over a passage counts as its ground (the passage dips under with cover); a mouth on a through road starts
+  its passage off the road's corridor. Earlier: fixed in code, in-game check owed. Causes: (1) the rock shells round our caves (roof,
   floor deck, cavern floor) were forced solid whatever the ground above, so where a route ran shallow they stood out of
   the ground; (2) a cave route's depth came from the ground over its centre line only, so along a valley's flank (Mt.
   Silver's entrance passage) the side and roof lay in the open air. Fix: `Column.shellTop` caps every shell at the
@@ -137,7 +143,9 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
   mouth only the mouth's own segment let the mound fall away, the next segment held it near full height, so the
   approach ran in a walled cut behind a rim. Fix: the cap stands above a mouth's mound (`Columns`); the fall-off in
   front of a mouth counts for every segment (`Caves.mouthMound`). Test world: the plateau runs level into the mouth,
-  with rock over the passage from the mouth on. **Check in game:** -7240,211,11230 looking south.
+  with rock over the passage from the mouth on. **Check in game:** -7240,211,11230 looking south. **Still open
+  (minor, seen offline):** a grass patch on the snowy plateau beside the mouth; the mound's flanks beside the approach
+  climb about a block per block (Y 211 to 226 in 6-8 blocks), which may look harsh.
 - **Size:** S
 - **Where:** `gen/SetPieces` (Spear Pillar), the summit path's mouth
 - **Problem:** 09.33.49 (-7223,231,11241): the north entrance looks a bit weird, not natural enough. The rest of the
@@ -152,7 +160,19 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
 - **Problem:** Lavaridge should be in, or surrounded by, ashen savanna.
 
 L-02 (lake rings) is reopened: 09.36.24 (-8942,83,12784), one Sinnoh lake still has its ring; the frozen one has a
-slightly conspicuous square under the ice (minor). Fixed in code 2026-12-07, see L-02.
+slightly conspicuous square under the ice (minor). The ring is fixed in code 2026-12-07 (see L-02); the square is L-06.
+
+### L-06 Square under a frozen lake's ice
+- **Status:** todo. Not looked at yet; the lake is not named in the playtest note (Lake Acuity is the likely one).
+- **Size:** S
+- **Where:** lakes in `world/Places`, guardian shores in `world/LakeGuardians`
+- **Problem:** 2026-12-07 playtest, with 09.36.24: the frozen Sinnoh lake has a slightly conspicuous square under the
+  ice (minor).
+
+### In-game checks owed from the 2026-12-07 fixes
+On a fresh world (seed 5631482889 shows the reported spots): H-04 Pallet's Center and Mart, R-08 Viridian's
+streets (-961,-106), R-09 (-1714,-275 and -1698,-333), M-04 (-1313,-153), C-08 (-1646,24 and -1640,-120), C-10 (-2052,-345), C-11 (-1651,-1422), P-14 (-7240,11230), L-02 (-8966,12680) and P-15
+Lavaridge.
 
 ---
 
@@ -1141,17 +1161,20 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Problem:** Cinnabar's hot spring uses magma and campfires. Maintainer: "should use sulfer, not magma and campfires".
 - **Suggested check:** the spring is built from sulfur blocks (from the pack) with no magma or campfires.
 
-### P-11 Mt. Silver's cave: pillars and spawns
-- **Status:** todo (after K-11; 2026-12-06 playtest P11; the route-ground imprint is fixed by K-11 step 2)
+### P-11 Large named caves: pillars and spawns
+- **Status:** todo, next (maintainer 2026-12-07); after K-11; 2026-12-06 playtest P11; the route-ground imprint is fixed
+  by K-11 step 2.
 - **Size:** M
 - **Problem:** the big cave is too bland and its spawn pool too limited. Maintainer: maybe large pillars in all caves
-  like this one.
+  like this one. 2026-12-07: large named caves get pillars and more interesting spawns, and no named cave biome's spawns
+  may be bland: each is the games' spawns for that cave, plus their full evolution lines, plus some fitting Pokémon.
 - **Suggested check:** renders of the cave with pillars; its spawn table matches the games' late-game list.
 
 ### P-12 Lake of Rage biome
-- **Status:** todo (after K-11; 2026-12-06 playtest notes)
+- **Status:** todo, next (maintainer 2026-12-07); after K-11; 2026-12-06 playtest notes.
 - **Size:** S
-- **Problem:** the lake needs its own biome: Gyarados common at levels 40-55, Magikarp, and the usual lake spawns.
+- **Problem:** the lake needs its own biome. 2026-12-07: Magikarp the common spawn and Gyarados the uncommon one, the
+  two taking up most of their spawn pools; the rest filled with reasonable lake spawns.
 - **Suggested check:** F3 shows the biome on the lake; its spawn file lists those species and levels.
 
 ### P-13 Olivine Lighthouse's first floor
