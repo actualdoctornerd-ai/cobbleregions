@@ -50,9 +50,6 @@ import java.util.Set;
 @Mixin(ChunkGenerator.class)
 public abstract class ChunkGeneratorMixin {
 
-    /** Words in a jigsaw piece's name that mark it as street/decoration rather than a building. */
-    private static final String[] NOT_BUILDINGS = {"street", "road", "path", "decor", "lamp", "terminator", "villager", "worker",
-            "shopkeeper", "empty", "fallback", "animal", "bench", "well", "foundation", "tree", "berry", "city_npc"};
 
     /**
      * Roadside bias: chunks 6-48 blocks from a route get one extra roll per small surface structure set,
@@ -159,7 +156,10 @@ public abstract class ChunkGeneratorMixin {
             long t0 = System.nanoTime();
             try {
                 var turn = s.placementOf(rq);
-                StructureStart start = turn != null && turn.rotation() >= 0 ? generateTurned(rq, structure, access, self, state, templates, chunk, turn.rotation())
+                // a route's Center (a city's Center plot keeps its own structure)
+                boolean center = s.centerOf(rq) != null;
+                StructureStart start = center ? centerStart(rq, structure, s, self, state, chunk, templates)
+                        : turn != null && turn.rotation() >= 0 ? generateTurned(rq, structure, access, self, state, templates, chunk, turn.rotation())
                         : rq.require().isEmpty() ? generate(structure, access, self, state, templates, chunk)
                         : generateWith(rq, structure, access, self, state, templates, chunk);
                 // Its own placement checks failed: try the later options of the fallback list (e.g. the BCA village).
@@ -201,6 +201,13 @@ public abstract class ChunkGeneratorMixin {
                 var placement = s.placementOf(rq); // landmark anchor (ground / seabed / buried), dropped pieces, centring
                 if (placement != null) start = dev.cobbleregions.world.Anchoring.apply(rq.label(), start, structure, placement, self, state.randomState(), chunk, templates);
                 if (placement != null && rq.floorY() == null && s.town(rq.label()) == null) start = offRoads(rq, start, placement, s);
+                CobbleRegionsState.CenterRequest cr = center ? s.centerOf(rq) : null;
+                if (cr != null) { // a route's Center: vanilla's beard to its entrance floor, no trees on it, its waystone at the door
+                    BoundingBox cb = BoundingBox.encapsulatingBoxes(start.getPieces().stream().map(StructurePiece::getBoundingBox).toList()).orElseThrow();
+                    s.addBeard(start, StructureReference.floor(start.getPieces(), templates).y() + 1);
+                    s.addTreeFree(cb.minX(), cb.minZ(), cb.maxX(), cb.maxZ());
+                    dev.cobbleregions.gen.Waystones.recordRouteCenter(s, cr.waystoneKey(), start, templates, cr.roadX(), cr.roadZ());
+                }
                 // A town's village: keep it inside the town's tiles, then add a Pokemon Center / mart if the
                 // village style has none (e.g. vanilla-style or floating villages).
                 Object[] tw = s.town(rq.label());
@@ -279,8 +286,6 @@ public abstract class ChunkGeneratorMixin {
     /** Minimum buildings a town's village should have (-Dcobbleregions.minTownBuildings, default 10). */
     private static final int MIN_TOWN_BUILDINGS = Integer.getInteger("cobbleregions.minTownBuildings", 10);
 
-    private static final String[] NOT_COUNTED = {"town_center", "waystone", "farm", "field", "plot", "crop", "pasture", "garden",
-            "pen_", "_pen", "pond", "fountain", "statue", "plaza", "meeting", "camp", "tent"};
 
     /**
      * Buildings of a village (not streets, decorations, NPC spots, farms or its plaza) that stand inside the town. A BCA
@@ -289,15 +294,7 @@ public abstract class ChunkGeneratorMixin {
     private static int townBuildings(StructureStart village, Places.Town town, Places places) {
         int n = 0;
         for (StructurePiece p : village.getPieces()) {
-            if (!(p instanceof PoolElementStructurePiece pe)) continue;
-            BoundingBox box = p.getBoundingBox();
-            if (box.getXSpan() * box.getZSpan() < 36) continue;
-            // The style's own name ("jungle_tree": CTOV's tree-house village) isn't a reason to skip its houses.
-            String name = dev.cobbleregions.world.PieceNames.of(pe.getElement()).replace("jungle_tree", "jungle-th");
-            boolean notHouse = false; // streets, decorations, NPC spots, plazas, farms and yards aren't buildings
-            for (String w : NOT_BUILDINGS) if (name.contains(w)) { notHouse = true; break; }
-            for (String w : NOT_COUNTED) if (name.contains(w)) { notHouse = true; break; }
-            if (notHouse) continue;
+            if (!dev.cobbleregions.world.PieceKinds.isHouse(p)) continue; // not streets, decorations, NPC spots, plazas or farms
             BoundingBox b = p.getBoundingBox();
             if (places.boxOutsideTown(town, b.minX(), b.minZ(), b.maxX(), b.maxZ()) <= TOWN_EDGE_MARGIN) n++;
         }
@@ -347,23 +344,7 @@ public abstract class ChunkGeneratorMixin {
         return forcedGenerate(structure, access, gen, state, templates, state.getLevelSeed(), chunk);
     }
 
-    /** Village pieces that are never replaced or cut: centres, Pokemon Centers, marts, stores and other landmarks. */
-    private static final String[] PROTECTED = {"pokecenter", "poke_center", "pokemart", "poke_mart", "mart", "store", "shop", "market",
-            "department", "battle", "academy", "lodge", "church", "tavern", "center", "centre", "meeting", "gym", "temple", "library",
-            "/lab", "museum", "game_center", "/tower", "graveyard", "/cave", "day_care", "fan_club", "dojo", "silph"};
 
-    /**
-     * CCS landmark pieces (Lavender's Pokemon Tower and graveyard, the Cerulean Cave mouth...) kept whole when they reach
-     * past the town edge: only a route under them removes them (docs/poi-audit-2026-11.md, M4).
-     */
-    private static final String[] KEEP_WHOLE = {"/tower", "graveyard", "/cave", "day_care", "fan_club", "dojo", "silph"};
-
-    private static boolean keepWhole(StructurePiece p) {
-        String n = dev.cobbleregions.world.PieceNames.of(p);
-        if (!n.contains("ccs:")) return false;
-        for (String w : KEEP_WHOLE) if (n.contains(w)) return true;
-        return false;
-    }
 
     /** How far (blocks) a town's village pieces may reach past its plate: only onto its flat rim, never the blend. */
     private static final double TOWN_EDGE_MARGIN = dev.cobbleregions.world.Places.MASK_MARGIN;
@@ -379,8 +360,8 @@ public abstract class ChunkGeneratorMixin {
         for (StructurePiece p : pieces) {
             if (p == centre) continue;
             BoundingBox b = p.getBoundingBox();
-            if ((places.boxOutsideTown(town, b.minX(), b.minZ(), b.maxX(), b.maxZ()) > TOWN_EDGE_MARGIN && !keepWhole(p))
-                    || (isBuilding(p) && s.touchesRoad(b.minX(), b.minZ(), b.maxX(), b.maxZ()))) victims.add(p);
+            if ((places.boxOutsideTown(town, b.minX(), b.minZ(), b.maxX(), b.maxZ()) > TOWN_EDGE_MARGIN && !dev.cobbleregions.world.PieceKinds.keepWhole(p))
+                    || (dev.cobbleregions.world.PieceKinds.isBuilding(p) && s.touchesRoad(b.minX(), b.minZ(), b.maxX(), b.maxZ()))) victims.add(p);
         }
         if (victims.isEmpty()) return village;
         int before = pieces.size();
@@ -464,9 +445,10 @@ public abstract class ChunkGeneratorMixin {
         pieces.removeIf(gone::contains);
     }
 
-    /** Structures CobbleRegions adds when a town's village has no Pokemon Center or mart of its own (COBBLEVERSE/BCA buildings). */
-    private static final String[][] BASICS = {{"pokecenter", "cobbleregions:pokecenter"}, {"pokemart", "cobbleregions:pokemart"}};
-
+    /**
+     * What a town's village lacks of its required pieces (rq.require, "a|b" = either): a Pokemon Center comes from the
+     * shared placer (gen/Centers, whichever Center template is installed), a mart from COBBLEVERSE's Poke Mart.
+     */
     private static List<List<String>> missingBasics(StructureStart village, CobbleRegionsState.Request rq) {
         StringBuilder names = new StringBuilder();
         for (StructurePiece p : village.getPieces()) if (p instanceof PoolElementStructurePiece pe) names.append(dev.cobbleregions.world.PieceNames.of(pe.getElement())).append(' ');
@@ -475,18 +457,13 @@ public abstract class ChunkGeneratorMixin {
             boolean has = false;
             for (String alt : req.toLowerCase(Locale.ROOT).split("\\|")) if (names.indexOf(alt) >= 0) { has = true; break; }
             if (has) continue;
-            for (String[] b : BASICS) if (req.contains(b[0])) { if (dev.cobbleregions.world.Availability.structure(b[1])) out.add(List.of(b[1])); break; }
+            if (dev.cobbleregions.world.PieceKinds.isCenter(req)) out.add(List.of(dev.cobbleregions.gen.Centers.STRUCTURE.toString()));
+            else if (req.contains("pokemart") && dev.cobbleregions.world.Availability.structure("cobbleregions:pokemart")) out.add(List.of("cobbleregions:pokemart"));
         }
         if (!out.isEmpty()) CobbleRegions.LOG.info("[Cobble Regions] {}: village has no {}; adding {}", rq.label(), rq.require(), out);
         return out;
     }
 
-    /** The village's own gym buildings (e.g. Cobblemon Cities & Structures gyms): replaced by the town's COBBLEVERSE gym. */
-    private static boolean isVillageGym(StructurePiece p) {
-        if (!(p instanceof PoolElementStructurePiece pe)) return false;
-        String n = dev.cobbleregions.world.PieceNames.of(pe.getElement());
-        return n.contains("/gym") || n.contains("_gym");
-    }
 
     /** Buildings whose front (door side, unturned template) is known; they turn to face the town centre when swapped in. */
     private static final java.util.Map<String, net.minecraft.core.Direction> FRONTS = java.util.Map.of(
@@ -507,14 +484,16 @@ public abstract class ChunkGeneratorMixin {
         var structures = access.registryOrThrow(Registries.STRUCTURE);
         // One gym per town: the village's own gym pieces go; the COBBLEVERSE gym takes the first one's lot if it fits there.
         List<StructurePiece> villageGyms = new ArrayList<>();
-        for (StructurePiece p : pieces) if (p != centre && isVillageGym(p)) villageGyms.add(p);
+        for (StructurePiece p : pieces) if (p != centre && dev.cobbleregions.world.PieceKinds.isGym(p)) villageGyms.add(p);
         boolean water = town != null && town.onWater;
         for (int idx = 0; idx < inserts.size(); idx++) {
             List<String> options = inserts.get(idx);
             boolean isGym = idx == 0 && town != null && town.hasGym;
             Structure b = resolve(options, access, gen, state, chunk, random);
             if (b == null) { CobbleRegions.LOG.debug("[Cobble Regions] {}: none of {} is installed; skipping that building", rq.label(), options); continue; }
-            StructureStart bs = generate(b, access, gen, state, templates, chunk);
+            boolean isCenter = dev.cobbleregions.gen.Centers.STRUCTURE.equals(structures.getKey(b));
+            Holder<Biome> biome = isCenter ? biomeAt(gen, state, chunk, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ()) : null;
+            StructureStart bs = isCenter ? centerOrInvalid(b, chunk, biome, null, templates) : generate(b, access, gen, state, templates, chunk);
             if (!bs.isValid()) { CobbleRegions.LOG.warn("[Cobble Regions] {}: {} could not be generated here; skipping it", rq.label(), structures.getKey(b)); continue; }
             // A wrapped CCS building (cobbleregions:museum in Pewter...) the hand-made village already rolled: keep the village's own.
             String firstName = dev.cobbleregions.world.PieceNames.of(bs.getPieces().get(0));
@@ -527,7 +506,7 @@ public abstract class ChunkGeneratorMixin {
             BoundingBox vb = new PiecesContainer(pieces).calculateBoundingBox();
             // Things the new building must not overlap: protected village pieces and buildings already inserted.
             List<BoundingBox> blocked = new ArrayList<>(placedFootprints);
-            for (StructurePiece p : pieces) if (p == centre || (isProtected(p) && !villageGyms.contains(p))) blocked.add(p.getBoundingBox());
+            for (StructurePiece p : pieces) if (p == centre || (dev.cobbleregions.world.PieceKinds.isProtected(p) && !villageGyms.contains(p))) blocked.add(p.getBoundingBox());
 
             StructurePiece host = null;
             int tx = 0, tz = 0, ty = 0;
@@ -607,7 +586,8 @@ public abstract class ChunkGeneratorMixin {
                 net.minecraft.core.Direction side = known != null ? r0.rotate(known) : StructureReference.entranceSide(bs.getPieces(), templates);
                 if (side != null && side != toward) for (net.minecraft.world.level.block.Rotation r : net.minecraft.world.level.block.Rotation.values()) {
                     if (r.rotate(side) != toward) continue;
-                    StructureStart turned = generateTurned(rq, b, access, gen, state, templates, chunk, r0.getRotated(r).ordinal());
+                    StructureStart turned = isCenter ? centerOrInvalid(b, chunk, biome, toward, templates)
+                            : generateTurned(rq, b, access, gen, state, templates, chunk, r0.getRotated(r).ordinal());
                     if (turned.isValid()) {
                         bs = turned;
                         bb = BoundingBox.encapsulatingBoxes(bs.getPieces().stream().map(StructurePiece::getBoundingBox).toList()).orElse(bs.getBoundingBox());
@@ -629,7 +609,7 @@ public abstract class ChunkGeneratorMixin {
             BoundingBox clear = footprint.inflatedBy(2);
             final StructurePiece h = host;
             // Remove the replaced house and any unprotected house, street or decoration under the new building.
-            pieces.removeIf(p -> p != centre && (!isProtected(p) || villageGyms.contains(p)) && (p == h || p.getBoundingBox().intersects(clear)));
+            pieces.removeIf(p -> p != centre && (!dev.cobbleregions.world.PieceKinds.isProtected(p) || villageGyms.contains(p)) && (p == h || p.getBoundingBox().intersects(clear)));
             placedFootprints.add(footprint);
             StructureStart placed = new StructureStart(b, chunk.getPos(), 0, new PiecesContainer(new ArrayList<>(bs.getPieces())));
             if (!water && town != null && CobbleRegionsState.get() != null) { // vanilla's beard: the ground meets its entrance floor
@@ -653,6 +633,33 @@ public abstract class ChunkGeneratorMixin {
 
     private static int countStarts(ChunkAccess chunk) { return chunk.getAllStarts().size(); }
 
+    /** A Pokemon Center from the shared placer (gen/Centers), or an invalid start when no Center template is installed. */
+    private static StructureStart centerOrInvalid(Structure b, ChunkAccess chunk, Holder<Biome> biome, net.minecraft.core.Direction facing, StructureTemplateManager templates) {
+        StructureStart st = dev.cobbleregions.gen.Centers.start(b, chunk.getPos(), biome, facing, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ(), 0, templates);
+        return st == null ? StructureStart.INVALID_START : st;
+    }
+
+    /** A route's Pokemon Center on its pad: entrance floor on the pad's ground, entrance facing the road. */
+    private static StructureStart centerStart(CobbleRegionsState.Request rq, Structure structure, CobbleRegionsState s, ChunkGenerator gen,
+                                              ChunkGeneratorStructureState state, ChunkAccess chunk, StructureTemplateManager templates) {
+        var pl = s.placementOf(rq);
+        var cr = s.centerOf(rq);
+        int x = pl != null ? pl.x() : chunk.getPos().getMiddleBlockX(), z = pl != null ? pl.z() : chunk.getPos().getMiddleBlockZ();
+        int floor = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, chunk, state.randomState()) - 1;
+        StructureStart st = dev.cobbleregions.gen.Centers.start(structure, chunk.getPos(), biomeAt(gen, state, chunk, x, z),
+                cr == null ? null : cr.facing(), x, z, floor, templates);
+        if (st == null) return StructureStart.INVALID_START;
+        CobbleRegions.LOG.info("[Cobble Regions] {}: {} at {} {} {} facing {}", rq.label(), dev.cobbleregions.world.PieceNames.of(st.getPieces().get(0)),
+                x, floor, z, cr == null ? "-" : cr.facing().getName());
+        return st;
+    }
+
+    /** The biome at the surface of x, z, the way a structure checks it. */
+    private static Holder<Biome> biomeAt(ChunkGenerator gen, ChunkGeneratorStructureState state, ChunkAccess chunk, int x, int z) {
+        int y = gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, chunk, state.randomState());
+        return gen.getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(y), QuartPos.fromBlock(z), state.randomState().sampler());
+    }
+
     private static String keyOf(net.minecraft.core.Registry<Structure> structures, Structure s) {
         ResourceLocation id = structures.getKey(s);
         return id == null ? "" : id.toString();
@@ -674,8 +681,8 @@ public abstract class ChunkGeneratorMixin {
         };
         List<StructurePiece> keep = new ArrayList<>(), houses = new ArrayList<>();
         for (StructurePiece p : pieces) {
-            if (p == centre || !isBuilding(p)) continue;
-            if (isProtected(p)) keep.add(p); else houses.add(p);
+            if (p == centre || !dev.cobbleregions.world.PieceKinds.isBuilding(p)) continue;
+            if (dev.cobbleregions.world.PieceKinds.isProtected(p)) keep.add(p); else houses.add(p);
         }
         int room = Math.max(0, Math.max(rq.maxBuildings(), 10) - inserted - keep.size()); // never fewer than 10 buildings in a town
         houses.sort(java.util.Comparator.comparingDouble(dist));
@@ -684,7 +691,7 @@ public abstract class ChunkGeneratorMixin {
         keep.addAll(houses.subList(0, Math.min(room, houses.size())));
         double reach = 20 + keep.stream().mapToDouble(dist).max().orElse(16);
         int before = pieces.size();
-        pieces.removeIf(p -> p != centre && !isProtected(p) && (dropped.contains(p) || (!isBuilding(p) && dist.applyAsDouble(p) > reach)));
+        pieces.removeIf(p -> p != centre && !dev.cobbleregions.world.PieceKinds.isProtected(p) && (dropped.contains(p) || (!dev.cobbleregions.world.PieceKinds.isBuilding(p) && dist.applyAsDouble(p) > reach)));
         CobbleRegions.LOG.info("[Cobble Regions] {}: village trimmed to {} buildings ({} kept + {} swapped in), {} pieces removed",
                 rq.label(), keep.size() + inserted, keep.size(), inserted, before - pieces.size());
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
@@ -700,7 +707,7 @@ public abstract class ChunkGeneratorMixin {
         BoundingBox cb = centre.getBoundingBox();
         int ccx = (cb.minX() + cb.maxX()) / 2, ccz = (cb.minZ() + cb.maxZ()) / 2;
         List<StructurePiece> out = new ArrayList<>();
-        for (StructurePiece p : pieces) if (p != centre && !taken.contains(p) && isBuilding(p) && !isProtected(p)) out.add(p);
+        for (StructurePiece p : pieces) if (p != centre && !taken.contains(p) && dev.cobbleregions.world.PieceKinds.isBuilding(p) && !dev.cobbleregions.world.PieceKinds.isProtected(p)) out.add(p);
         out.sort(java.util.Comparator.comparingDouble(p -> {
             BoundingBox b = p.getBoundingBox();
             double area = (double) b.getXSpan() * b.getZSpan();
@@ -711,23 +718,10 @@ public abstract class ChunkGeneratorMixin {
         return out;
     }
 
-    private static boolean isProtected(StructurePiece p) {
-        if (!(p instanceof PoolElementStructurePiece pe)) return false;
-        String name = dev.cobbleregions.world.PieceNames.of(pe.getElement());
-        for (String w : PROTECTED) if (name.contains(w)) return true;
-        return false;
-    }
 
     /** Crop plots a town keeps at most (Viridian's CCS layout rolled up to 8 fenced fields). */
     private static final int MAX_FARMS = 2;
 
-    /** A fenced crop plot (CCS houses/<town>/2x1/wheat|potato|carrot|sugarcane, village farms...). */
-    private static boolean isFarm(StructurePiece p) {
-        if (!(p instanceof PoolElementStructurePiece pe)) return false;
-        String n = dev.cobbleregions.world.PieceNames.of(pe.getElement());
-        return n.contains("farm") || n.contains("/wheat") || n.contains("/potato") || n.contains("/carrot") || n.contains("/sugarcane")
-                || n.contains("/beetroot") || n.contains("/crop") || n.contains("/field");
-    }
 
     /** A town keeps MAX_FARMS crop plots, those farthest from its centre (farms belong on the edge); the others' lots stay grass. */
     private static StructureStart limitFarms(StructureStart village, CobbleRegionsState.Request rq) {
@@ -735,7 +729,7 @@ public abstract class ChunkGeneratorMixin {
         StructurePiece centre = pieces.get(0);
         BoundingBox cb = centre.getBoundingBox();
         List<StructurePiece> farms = new ArrayList<>();
-        for (StructurePiece p : pieces) if (p != centre && isFarm(p)) farms.add(p);
+        for (StructurePiece p : pieces) if (p != centre && dev.cobbleregions.world.PieceKinds.isFarm(p)) farms.add(p);
         if (farms.size() <= MAX_FARMS) return village;
         farms.sort(java.util.Comparator.comparingDouble(p -> -Math.hypot(p.getBoundingBox().getCenter().getX() - cb.getCenter().getX(),
                 p.getBoundingBox().getCenter().getZ() - cb.getCenter().getZ())));
@@ -745,14 +739,6 @@ public abstract class ChunkGeneratorMixin {
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
 
-    private static boolean isBuilding(StructurePiece p) {
-        if (!(p instanceof PoolElementStructurePiece pe)) return false;
-        BoundingBox b = p.getBoundingBox();
-        if (b.getXSpan() * b.getZSpan() < 36) return false;
-        String name = dev.cobbleregions.world.PieceNames.of(pe.getElement());
-        for (String w : NOT_BUILDINGS) if (name.contains(w)) return false;
-        return true;
-    }
 
     private static Structure resolve(List<String> options, RegistryAccess access, ChunkGenerator gen, ChunkGeneratorStructureState state,
                                      ChunkAccess chunk, RandomSource random) {

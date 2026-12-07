@@ -492,7 +492,6 @@ public final class Places {
         public final Road road;
         public final double x, z, s, radius;
         public final int side;
-        public volatile Object plan; // filled in by the placer (template, rotation, origin)
         volatile Double level;       // padLevel, once the terrain is known
         /** A city gatehouse's pad (gen/SuburbBand), not a route Pokemon Center's. */
         public final boolean gate;

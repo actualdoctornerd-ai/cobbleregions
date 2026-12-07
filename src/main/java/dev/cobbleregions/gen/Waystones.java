@@ -173,6 +173,7 @@ public final class Waystones {
             register(level, p);
             CobbleRegions.LOG.info("[Cobble Regions] Town waystone from a template at {} {} {} registered as its own waystone ({})", p.getX(), p.getY(), p.getZ(), nameFor(p));
         }
+        placeRouteCenters(s, level, cp);
         for (Places pl : s.places) for (Places.Town t : pl.towns) {
             if (s.hasWaystone(t.name)) continue;
             int[][] centre = t.centerSpots;
@@ -192,6 +193,25 @@ public final class Waystones {
             // still gets its waystone, on a small stone base at the first spot in this chunk.
             if (firstHere != null && !s.hasWaystone(t.name) && s.triedAllWaystoneSpots(t.name, spots.length))
                 placeOnBase(s, level, firstHere[0], firstHere[1], facing(firstHere[2]), t.name);
+        }
+    }
+
+    /** Route Centers' waystones, beside their entrance (same rules as a town's, keyed "route:<route>"). */
+    private static void placeRouteCenters(CobbleRegionsState s, WorldGenLevel level, ChunkPos cp) {
+        for (var e : s.routeCenterSpots().entrySet()) {
+            String key = e.getKey();
+            if (s.hasWaystone(key)) continue;
+            int[][] spots = e.getValue();
+            int[] firstHere = null;
+            for (int i = 0; i < spots.length; i++) {
+                int[] sp = spots[i];
+                if ((sp[0] >> 4) != cp.x || (sp[1] >> 4) != cp.z) continue;
+                if (firstHere == null) firstHere = sp;
+                s.triedWaystoneSpot(key, i);
+                if (placeBeside(s, level, sp[0], sp[1], sp[3], facing(sp[2]), key)) break;
+            }
+            if (firstHere != null && !s.hasWaystone(key) && s.triedAllWaystoneSpots(key, spots.length))
+                placeOnBase(s, level, firstHere[0], firstHere[1], facing(firstHere[2]), key);
         }
     }
 
@@ -360,15 +380,6 @@ public final class Waystones {
 
     // ------------------------------------------------------------------------------------ the town's Pokemon Center
 
-    private static boolean isCenterName(String n) {
-        return n.contains("pokecenter") || n.contains("poke_center") || n.contains("pokemon_center");
-    }
-
-    private static ResourceLocation templateId(PoolElementStructurePiece pe) {
-        String n = PieceNames.of(pe.getElement());
-        int a = n.lastIndexOf('['), b = n.indexOf(']', a);
-        return a >= 0 && b > a ? ResourceLocation.tryParse(n.substring(a + 1, b)) : null;
-    }
 
     private static final Map<ResourceLocation, Boolean> TEMPLATE_HAS_WAYSTONE = new ConcurrentHashMap<>();
     private static volatile List<Block> stones, doors;
@@ -407,12 +418,12 @@ public final class Waystones {
         for (StructurePiece p : village.getPieces()) {
             if (!(p instanceof PoolElementStructurePiece pe)) continue;
             BoundingBox b = p.getBoundingBox();
-            if (b.getXSpan() * b.getZSpan() >= 36 && isCenterName(PieceNames.of(pe.getElement()))) cands.add(new Cand(b, List.of(pe)));
+            if (b.getXSpan() * b.getZSpan() >= 36 && dev.cobbleregions.world.PieceKinds.isCenter(PieceNames.of(pe.getElement()))) cands.add(new Cand(b, List.of(pe)));
         }
         for (StructureStart st : inserted) {
             List<PoolElementStructurePiece> ps = new ArrayList<>();
             boolean centre = false;
-            for (StructurePiece p : st.getPieces()) if (p instanceof PoolElementStructurePiece pe) { ps.add(pe); centre |= isCenterName(PieceNames.of(pe.getElement())); }
+            for (StructurePiece p : st.getPieces()) if (p instanceof PoolElementStructurePiece pe) { ps.add(pe); centre |= dev.cobbleregions.world.PieceKinds.isCenter(PieceNames.of(pe.getElement())); }
             if (centre) cands.add(new Cand(st.getBoundingBox(), ps));
         }
         if (cands.isEmpty()) { // BCA villages: the Center is the building Nurse Joy stands in
@@ -438,40 +449,50 @@ public final class Waystones {
         // Waystone pieces of the village (a CCS Center's ccs:waystone, a Waystones / CTOV pedestal, ...).
         List<PoolElementStructurePiece> stonePieces = new ArrayList<>();
         for (StructurePiece p : village.getPieces())
-            if (p instanceof PoolElementStructurePiece pe && hasWaystone(templateId(pe), templates)) stonePieces.add(pe);
+            if (p instanceof PoolElementStructurePiece pe && hasWaystone(dev.cobbleregions.world.StructureReference.templateId(pe), templates)) stonePieces.add(pe);
         for (StructureStart st : inserted) for (StructurePiece p : st.getPieces())
-            if (p instanceof PoolElementStructurePiece pe && hasWaystone(templateId(pe), templates)) stonePieces.add(pe);
+            if (p instanceof PoolElementStructurePiece pe && hasWaystone(dev.cobbleregions.world.StructureReference.templateId(pe), templates)) stonePieces.add(pe);
         // The Center's waystone: in the Center's own template, else a waystone piece set in or against it (its pylon).
         for (Cand c : cands) {
             BoundingBox b = c.box();
             for (PoolElementStructurePiece pe : c.pieces()) {
-                if (!hasWaystone(templateId(pe), templates)) continue;
+                if (!hasWaystone(dev.cobbleregions.world.StructureReference.templateId(pe), templates)) continue;
                 s.setCenter(label, new int[]{b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ()}, null);
-                CobbleRegions.LOG.info("[Cobble Regions] {}: the Pokemon Center's own waystone ({}) is the town waystone", label, templateId(pe));
+                CobbleRegions.LOG.info("[Cobble Regions] {}: the Pokemon Center's own waystone ({}) is the town waystone", label, dev.cobbleregions.world.StructureReference.templateId(pe));
                 return;
             }
             for (PoolElementStructurePiece pe : stonePieces) {
                 BoundingBox w = pe.getBoundingBox();
                 if (c.pieces().contains(pe) || !w.intersects(b.inflatedBy(4))) continue;
                 s.setCenter(label, new int[]{w.minX(), w.minY(), w.minZ(), w.maxX(), w.maxY(), w.maxZ()}, null);
-                CobbleRegions.LOG.info("[Cobble Regions] {}: the Pokemon Center's waystone piece ({}) is the town waystone", label, templateId(pe));
+                CobbleRegions.LOG.info("[Cobble Regions] {}: the Pokemon Center's waystone piece ({}) is the town waystone", label, dev.cobbleregions.world.StructureReference.templateId(pe));
                 return;
             }
         }
         Cand c = cands.get(0);
-        int[][] spots = entranceSpots(c.box(), c.pieces(), templates, CobbleRegionsState.streetBoxes(village), town);
+        int[][] spots = entranceSpots(c.box(), c.pieces(), templates, CobbleRegionsState.streetBoxes(village), town.cx, town.cz);
         s.setCenter(label, null, spots);
         CobbleRegions.LOG.info("[Cobble Regions] {}: Pokemon Center {} has no waystone; CobbleRegions places one beside its entrance near {} {}", label,
-                templateId(c.pieces().get(0)), spots[0][0], spots[0][1]);
+                dev.cobbleregions.world.StructureReference.templateId(c.pieces().get(0)), spots[0][0], spots[0][1]);
     }
 
     /** {x, z, facing, doorstep y} spots just outside the Center's entrance, beside the doorway, best first. */
-    private static int[][] entranceSpots(BoundingBox box, List<PoolElementStructurePiece> pieces, StructureTemplateManager templates, List<int[]> streets, Places.Town town) {
+    /** A route's Center (gen/Centers): its waystone goes beside its entrance (the side nearest the road if it has no door). */
+    public static void recordRouteCenter(CobbleRegionsState s, String key, StructureStart center, StructureTemplateManager templates, int roadX, int roadZ) {
+        List<PoolElementStructurePiece> ps = new ArrayList<>();
+        for (StructurePiece p : center.getPieces()) if (p instanceof PoolElementStructurePiece pe) ps.add(pe);
+        if (ps.isEmpty()) return;
+        BoundingBox box = BoundingBox.encapsulatingBoxes(ps.stream().map(StructurePiece::getBoundingBox).toList()).orElseThrow();
+        s.setCenterSpots(key, entranceSpots(box, ps, templates, List.of(), roadX, roadZ));
+    }
+
+    /** fx, fz: where an entrance without a door faces when there is no street (the town centre, the road). */
+    private static int[][] entranceSpots(BoundingBox box, List<PoolElementStructurePiece> pieces, StructureTemplateManager templates, List<int[]> streets, double fx, double fz) {
         if (doors == null) doors = blocks((k, b) -> b instanceof DoorBlock);
         BlockPos door = null;
         double best = Double.MAX_VALUE;
         for (PoolElementStructurePiece pe : pieces) {
-            ResourceLocation id = templateId(pe);
+            ResourceLocation id = dev.cobbleregions.world.StructureReference.templateId(pe);
             StructureTemplate t = id == null || templates == null ? null : templates.get(id).orElse(null);
             if (t == null) continue;
             StructurePlaceSettings st = new StructurePlaceSettings().setRotation(pe.getRotation());
@@ -492,7 +513,7 @@ public final class Waystones {
             double bd = Double.MAX_VALUE;
             for (int d = 0; d < 4; d++) {
                 int[] mid = sideMid(box, d);
-                double dd = Math.hypot(mid[0] - town.cx, mid[1] - town.cz) + 1e6;
+                double dd = Math.hypot(mid[0] - fx, mid[1] - fz) + 1e6;
                 for (int[] sb : streets) {
                     double qx = Math.max(sb[0], Math.min(sb[2], mid[0])), qz = Math.max(sb[1], Math.min(sb[3], mid[1]));
                     double inside = qx >= box.minX() && qx <= box.maxX() && qz >= box.minZ() && qz <= box.maxZ() ? 1e5 : 0;

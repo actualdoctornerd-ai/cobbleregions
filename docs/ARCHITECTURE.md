@@ -142,8 +142,8 @@ has placed trees and plants, in this order:
 3. `gen/Cities.place`: the big cities, as 16x16 template tiles clipped to the chunk, plus quays. Inside it are
    `gen/SuburbBand.place` (the band around the city) and `gen/CityHarbour.place` (wharves, jetties, breakwater).
 4. `gen/RoadDecorator.decorate`, which first calls, in order:
-   `gen/WaterDecks.place` (raft decks in floating towns), `gen/Waystones.place`, `gen/RouteCenters.place` (a Center
-   beside each land route), `gen/PortDecorator.place` (piers, lighthouses, ferry boats) and `gen/SetPieces.decorate`
+   `gen/WaterDecks.place` (raft decks in floating towns), `gen/Waystones.place` (town and route Center
+   waystones), `gen/PortDecorator.place` (piers, lighthouses, ferry boats) and `gen/SetPieces.decorate`
    (cable car, Sunyshore walkway). Then it clears the road, adds half steps, bridge rails, signposts, lamps and rest
    stops.
 5. `gen/SeaRoutes.decorate`: the seabed path and marker rocks along Surf routes.
@@ -218,7 +218,8 @@ by method, not top to bottom.
 | `MaskedContinents`, `MaskedErosion`, `MaskedRidges` | Density-function wraps (section 2.1). |
 | `ShapeFunctions`, `SkyIslandDensity`, `HeightEstimator` | Final-density shaping and ground estimation. |
 | `Cities` (989), `SuburbBand` (611), `CityHarbour` (366), `CityBiome` | Big cities, their band, harbour and biome. |
-| `RoadDecorator` (373), `Bridges`, `Palettes`, `RouteCenters` | Road finishing, bridge decks, surface mixes, roadside Centers. |
+| `RoadDecorator` (373), `Bridges`, `Palettes` | Road finishing, bridge decks, surface mixes. |
+| `Centers` | The one Pokemon Center placer (towns without one, route pads): reused templates, a structure start with a beard. |
 | `SeaRoutes` (654) | Surf route waymarkers. |
 | `PortDecorator` (633), `WaterDecks` | Town piers, lighthouses, boats, floating decks. |
 | `SetPieces` (909) | Multi-template set pieces: cable car, solar walkway, Glitter Lighthouse. |

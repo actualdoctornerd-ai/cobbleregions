@@ -754,9 +754,6 @@ public final class StructureCheck {
         return lm != null && x >= lm.originX && z >= lm.originZ && x < lm.originX + (double) lm.cols * lm.cell && z < lm.originZ + (double) lm.rows * lm.cell;
     }
 
-    private static final String[] STREETS = {"street", "road", "path", "decor", "lamp", "terminator", "villager", "worker", "shopkeeper", "empty",
-            "fallback", "animal", "bench", "well", "tree", "city_npc", "flower", "garden", "farm", "field", "plot", "crop", "pasture", "pond",
-            "fountain", "plaza", "statue", "camp", "tent", "waystone", "_npc", "npc/", "light", "sign", "fence", "wall"};
 
     /** Grounding of every structure built at a site: a town's village buildings one by one, everything else whole. */
     private static void groundSite(Job j, ServerLevel level, Site site, Map<Structure, StructureStart> starts, net.minecraft.core.Registry<Structure> reg) {
@@ -785,8 +782,7 @@ public final class StructureCheck {
                     BoundingBox b = pc.getBoundingBox();
                     if (b.getXSpan() * b.getZSpan() < 36) continue;
                     String n = pc instanceof PoolElementStructurePiece pe ? pieceName(pe) : pc.getClass().getSimpleName();
-                    boolean street = false;
-                    for (String w : STREETS) if (n.contains(w)) { street = true; break; }
+                    boolean street = dev.cobbleregions.world.PieceKinds.isGroundDetail(n);
                     if (street || n.contains("foundations/")) continue; // CCS foundation pieces lie under the ground by design
                     String pieceIntent = intent;
                     if (pieceIntent == null && n.contains("/swamp/")) pieceIntent = "swamp stilt house";
@@ -812,7 +808,11 @@ public final class StructureCheck {
                 String lab = pad.road.name + " Pokemon Center";
                 if (!(inLandmass(j.landmass, pad.x, pad.z) || (j.landmass == null && j.wantedLabel.test(lab)))) continue;
                 j.extras.add(new Extra(lab, (int) pad.x, (int) pad.z, level -> {
-                    BoundingBox b = dev.cobbleregions.gen.RouteCenters.boxOf(pad);
+                    // the Center is a structure start in the pad's chunk (gen/Centers)
+                    var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+                    var st = level.getChunk((int) Math.floor(pad.x) >> 4, (int) Math.floor(pad.z) >> 4).getStartForStructure(reg.get(dev.cobbleregions.gen.Centers.STRUCTURE));
+                    if (st == null || !st.isValid()) return List.of();
+                    BoundingBox b = BoundingBox.encapsulatingBoxes(st.getPieces().stream().map(p -> p.getBoundingBox()).toList()).orElse(null);
                     return b == null ? List.of() : List.of(Grounding.measure(level, lab, "route Pokemon Center", b, null));
                 }));
             }

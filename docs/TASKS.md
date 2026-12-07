@@ -71,7 +71,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 
 ### H-01 Place buildings by their entrance floor, not their lowest block
 - **Issue:** [#38](https://github.com/actualdoctornerd-ai/cobbleregions/issues/38)
-- **Status:** in progress (claude agent; started by codex). New `world/StructureReference` finds a template's entrance floor; city plots
+- **Status:** done in code, to check in game (K-11 step 1: every placed building uses `StructureReference`'s entrance floor). Earlier notes: New `world/StructureReference` finds a template's entrance floor; city plots
   and the Day Cares use the new `"entrance"` anchor; `Grounding` and `StructureCheck` measure against it.
   The Day Care `entrance` anchor is now written by the converter (`ENTRANCE_ANCHORED`), so regenerating keeps it.
   2026-12-05: village towns' own COBBLEVERSE Centers were lifted 3-4 blocks by `levelStrays` (it compared box bottoms,
@@ -1214,12 +1214,12 @@ Repeat 1.x until a playtest finds only small things.
   ([playtest-2026-12-06.md](agent-notes/playtest-2026-12-06.md)).
 - **Step 0 done (2026-12-06):** baseline committed (42ef37d); `python tools/snapshot.py` records and compares a
   snapshot ([testing guide](guides/testing.md#before-and-after-snapshot)).
-- **Step 1 in progress (claude, 2026-12-06):** [design](proposals/k11-step1-towns-design.md) approved. Part A done:
-  each town has a fixed plate before layout; swapped-in buildings and ground landmarks get vanilla's beard and face
-  the town by their door; foundations, aprons, cuts, pit fills, `levelStrays`, `levelCcs`, `fillTown` and `TownGround`
-  are gone; a route gets no Center unless a site needs 4 blocks or less of relief; shared `Ground` and the
-  `natural_ground` tag. Part B left: one Center placer (towns, routes, cities) with reused templates, `PieceKinds`,
-  and dropping `BASICS`.
+- **Step 1 done in code (claude, 2026-12-06), to check in game:** [design](proposals/k11-step1-towns-design.md).
+  Each town has a fixed plate before layout; swapped-in buildings and ground landmarks get vanilla's beard and face
+  the town by their door; the ground-repair passes and `TownGround` are gone. One Center placer (`gen/Centers`):
+  towns without a Center and route pads get the installed Center for the biome as a structure with a beard;
+  `RouteCenters` is gone and a route gets no Center unless a site needs 4 blocks or less of relief. Piece name lists
+  are in `world/PieceKinds`; shared `world/Ground` and the `natural_ground` tag. City Center plots are unchanged.
 - **Size:** L (each step S to L)
 
 ### K-01 Fix stale doc paths after the docs move

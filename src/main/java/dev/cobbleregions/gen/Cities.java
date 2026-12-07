@@ -56,7 +56,7 @@ import java.util.regex.Pattern;
  *
  * <p>The build ships as {@code data/cobbleregions/structure/cities/<city>.nbt} (street level y = 1 over a base layer
  * y = 0) with its metadata in {@code data/cobbleregions/cities/<city>.json} (route exits, gym plot, Pokemon Center door,
- * Mart merchant spots; written by tools/package_cities.py). Like {@link RouteCenters}, everything is planned once
+ * Mart merchant spots; written by tools/package_cities.py). Like {@link PortDecorator}, everything is planned once
  * from the map (position, and the turn that points the city's exits at the routes the atlas brings in), then placed
  * clipped to each chunk as it finishes its features: the template is split into 16 x 16 tiles so a chunk only
  * touches the few tiles over it, placed through {@link StructureTemplate#placeInWorld} (so the merchant swap and the

@@ -58,6 +58,14 @@ public final class CobbleRegionsState {
     }
     private final Map<Request, Placement> placements = new java.util.IdentityHashMap<>();
     public Placement placementOf(Request rq) { return placements.get(rq); }
+
+    /** A route's Pokemon Center (gen/Centers): its entrance faces the road; its waystone is keyed waystoneKey. */
+    public record CenterRequest(net.minecraft.core.Direction facing, String waystoneKey, int roadX, int roadZ) {}
+    private final Map<Request, CenterRequest> centerRequests = new java.util.IdentityHashMap<>();
+    public CenterRequest centerOf(Request rq) { return centerRequests.get(rq); }
+    // kept from the constructor for the route Center requests, which are added once the terrain is known
+    private CobbleRegionsConfig requestCfg;
+    private Registry<?> requestStructs, requestSets;
     public final List<Places> places = new ArrayList<>();
     /** Big cities built from packaged city templates instead of villages (gen/Cities). */
     public final List<dev.cobbleregions.gen.Cities.Plan> cities = new ArrayList<>();
@@ -140,6 +148,7 @@ public final class CobbleRegionsState {
         // Placed structures, keyed by the chunk at each cell's centre. Each is a fallback list.
         Registry<?> structReg = access.registryOrThrow(Registries.STRUCTURE);
         var setReg = access.registryOrThrow(Registries.STRUCTURE_SET);
+        requestCfg = cfg; requestStructs = structReg; requestSets = setReg;
         for (Landmass lm : mask.landmasses) {
             for (var e : lm.forcedCells().entrySet()) {
                 long[] p = e.getKey();
@@ -437,6 +446,20 @@ public final class CobbleRegionsState {
         saveStreets();
     }
 
+    /** A route Center's waystone spots beside its entrance (key "route:<route>"), saved with the town ones. */
+    public void setCenterSpots(String key, int[][] spots) {
+        if (spots == null || spots.length == 0) return;
+        centerSpots.put(key, spots);
+        saveStreets();
+    }
+
+    /** Route Centers' waystone spots, by key. */
+    public Map<String, int[][]> routeCenterSpots() {
+        Map<String, int[][]> out = new HashMap<>();
+        for (var e : centerSpots.entrySet()) if (e.getKey().startsWith("route:")) out.put(e.getKey(), e.getValue());
+        return out;
+    }
+
     /** Town -> indices of its waystone candidate spots already tried (this session), for the last-resort base. */
     private final Map<String, Set<Integer>> triedSpots = new java.util.concurrent.ConcurrentHashMap<>();
     public void triedWaystoneSpot(String town, int i) { triedSpots.computeIfAbsent(town, k -> java.util.concurrent.ConcurrentHashMap.newKeySet()).add(i); }
@@ -622,6 +645,13 @@ public final class CobbleRegionsState {
             }
             Places.Pad pad = p.addPad(r, pick[0], (int) pick[1]);
             r.padS = pick[0];
+            // its Center: a structure like any town building (gen/Centers), its entrance facing the road
+            double[] q = r.at(pad.s);
+            Request crq = new Request(r.name + " Pokemon Center", List.of(dev.cobbleregions.gen.Centers.STRUCTURE.toString()), List.of());
+            placements.put(crq, new Placement(null, 0, List.of(), true, (int) Math.floor(pad.x), (int) Math.floor(pad.z)));
+            centerRequests.put(crq, new CenterRequest(net.minecraft.core.Direction.getNearest(q[3] * pad.side, 0, -q[2] * pad.side),
+                    "route:" + r.name, (int) Math.floor(q[0]), (int) Math.floor(q[1])));
+            addRequest(crq, (long) Math.floor(pad.x), (long) Math.floor(pad.z), requestCfg, requestStructs, requestSets);
             double rel = pick[2];
             n++;
             worst = Math.max(worst, rel);

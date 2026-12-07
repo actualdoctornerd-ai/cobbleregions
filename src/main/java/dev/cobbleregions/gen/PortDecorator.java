@@ -29,7 +29,7 @@ import java.util.Set;
  * lighthouse on a stone-brick plinth beside the pier head, and at ferry ports a small boat moored on the other side
  * of the head ({@link Boat}).
  *
- * <p>Like {@link RouteCenters}, the layout is worked out once per port from the terrain noise (so every chunk
+ * <p>The layout is worked out once per port from the terrain noise (so every chunk
  * agrees), and each chunk places only its own blocks as it finishes its features.
  */
 public final class PortDecorator {
