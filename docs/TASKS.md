@@ -61,26 +61,33 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
   seem to follow the terrain generated there, as a dip or as bumps.
 
 ### R-09 Shattered stone route on Victory Road
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Cause: features took the road's painted top block
+  after the surface was done: an inline simple-block feature set air in it, Terralith's rocky-mountain snow set powder
+  snow, leaving bare dirt in patches. Fix: `FeatureGuard` refuses any feature write into a road's own top block. Test
+  world on the playtest seed: bare-dirt road tops 150 -> 0 and 37 -> 0 in the two reported spots. **Check in game:**
+  -1714,-275 and -1698,-333 on a fresh world.
 - **Size:** S
 - **Where:** `world/Places`, `mixin/SurfacePaintMixin`
 - **Problem:** 08.55.11 (-1714,187,-275) and 08.55.18 (-1698,162,-333): parts of the stone route are "shattered".
 
 ### M-04 Sheer grass mound west of Viridian
-- **Status:** todo. Found so far (claude, 2026-12-07): the "mound" is Mt. Silver's entrance passage climbing to its
-  east mouth at about -1490,-288, Y 221-241, on high natural ground; the wall at x -1313 is a ~150-block vertical
-  south face at about z -255 dropping to water at Y 62. Not a map-cell edge, a structure box, a river or a road. Cause
-  not found yet.
+- **Status:** diagnosed, fix needs the maintainer's choice (claude, 2026-12-07). The "mound" is Mt. Silver's entrance
+  passage climbing to its east mouth at about -1490,-288, on high natural ground. The sheer drops (48-70 blocks within
+  8) lie on map-cell edges, x -1360 and z about -160: east of them an unplanned lake at sea level (Y 62) fills
+  forest cells of elevation 4, under mountain cells. Natural ridges and valleys are only damped along map rivers
+  (`WorldMask.ridges`), so nothing softens the step. Not the biome fix, and not the elevation tokens alone. Proposal:
+  blend the ground across such a cell edge into a slope (render first), or raise those forest cells in the map.
 - **Size:** M
 - **Where:** set pieces and pads (`gen/SetPieces`, `world/Places`)
 - **Problem:** 08.49.27 (-1313,117,-153): a very sheer wall with a cave cut into it beside a route; looks bad on the
   map and in person. Mt. Silver's entrance is at the top of this mound (08.56.59, -1464,241,-251).
 
 ### C-08 Two short cave routes through one mountain from one spot
-- **Status:** todo. Cause found (claude, 2026-12-07): these are two R-06 road tunnels, not cave routes: Route 26–27
-  (47 blocks at -1643,-12) and Route 28 (63 blocks at -1678,-11). Route 26–27 ends on a junction with Route 28, so both
-  roads run side by side through the same ridge and each bores its own tunnel. Fix still to design (one tunnel shared
-  by both, or the junction before the ridge).
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Cause: two R-06 road tunnels, not cave routes.
+  Route 28 and Route 26–27 both end where the other passes (-1640,-120); `snapToLandPads` pulled both ends 143 blocks
+  on to the Tohjo Falls shrine pad, side by side through one ridge, and each bored its own tunnel. Fix: an end lying on
+  another route stays a junction unless the pad is nearer (the startup log names each, "(C-08)"); also Routes
+  111/112/113, 118/119 and 214/222. Test world: no tunnels there now. **Check in game:** -1646,24 and -1640,-120.
 - **Size:** S
 - **Where:** cave routes in `world/Caves`, `tools/convert_atlas.py` (caves)
 - **Problem:** 08.52.52 (-1646,80,24): two tiny cave routes go through the same mountain from the same spot. One is a
@@ -124,7 +131,12 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
   cuts a huge square hole in it. Looks bad and blocks access to the League.
 
 ### P-14 Mt. Coronet's north entrance at Spear Pillar
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Causes: (1) the summit's plateau cap (pad + 6)
+  cut the mouth's mound flat, so the passage lay roofless as a straight-walled trench for ~50 blocks; (2) in front of a
+  mouth only the mouth's own segment let the mound fall away, the next segment held it near full height, so the
+  approach ran in a walled cut behind a rim. Fix: the cap stands above a mouth's mound (`Columns`); the fall-off in
+  front of a mouth counts for every segment (`Caves.mouthMound`). Test world: the plateau runs level into the mouth,
+  with rock over the passage from the mouth on. **Check in game:** -7240,211,11230 looking south.
 - **Size:** S
 - **Where:** `gen/SetPieces` (Spear Pillar), the summit path's mouth
 - **Problem:** 09.33.49 (-7223,231,11241): the north entrance looks a bit weird, not natural enough. The rest of the
@@ -139,7 +151,7 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
 - **Problem:** Lavaridge should be in, or surrounded by, ashen savanna.
 
 L-02 (lake rings) is reopened: 09.36.24 (-8942,83,12784), one Sinnoh lake still has its ring; the frozen one has a
-slightly conspicuous square under the ice (minor).
+slightly conspicuous square under the ice (minor). Fixed in code 2026-12-07, see L-02.
 
 ---
 
@@ -831,7 +843,10 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
   its island is reachable; no floating stone.
 
 ### L-02 No inner rings in lakes
-- **Status:** reopened 2026-12-07 (see the 2026-12-07 playtest: one lake still has its ring). Earlier: done, awaiting playtest (claude agent). The Sinnoh rings were the guardian structures' own shore band
+- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. The ring was Lake Verity's: Verity Cavern's map
+  point lies ~65 blocks outside the lake, so the lake got no guardian and its shore band stayed. Fix:
+  `Places.guardianLake` takes the nearest lake within 160 blocks. Test world: Verity is one body of water at Y 62.
+  **Check in game:** -8966,12680. Reopened 2026-12-07 (one lake still had its ring). Earlier: done, awaiting playtest (claude agent). The Sinnoh rings were the guardian structures' own shore band
   (L-01). Lake of Rage had no ring but an island pad with a bridge (its lookout landmark, now moved to the shore by
   `Places.landmarkShore`). Random surface structures no longer start in a map lake (`StructureMixin`: a taiga
   pyramid stood as a square island in Lake Verity, a witch hut sank in the Lake of Rage).

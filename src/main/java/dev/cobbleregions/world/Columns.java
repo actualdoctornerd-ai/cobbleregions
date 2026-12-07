@@ -67,6 +67,7 @@ public final class Columns {
         double roadW = 0, townW = 0, townH = 0, riverW = 0, riverH = 0, water = Double.NaN;
         double roadEdge = Double.MAX_VALUE, riverEdge = Double.MAX_VALUE, tunnelD = Double.MAX_VALUE, tunnelFloor = 0, tunnelS = 0;
         double moundH = Double.NEGATIVE_INFINITY; // a cave mouth's mound (raises the ground only)
+        double moundTop = Double.NEGATIVE_INFINITY;   // the ground a mound raised here (P-14)
         Tunnel moundT = null; boolean moundBehind = false;   // the mound's route, and whether this column is behind its mouth
         double apronW = 0, apronH = 0;             // the level approach in front of a cave mouth (cuts and fills)
         double cavernFloor = 0, cavernTop = 0, roadS = 0, deck = Double.NaN, deckEdge = Double.MAX_VALUE, edgeH = Double.NaN, padW = 0, padH = 0, padCore = 0, landW = 0, landH = 0, landRaw = 0;
@@ -475,7 +476,7 @@ public final class Columns {
             if (moundBehind && road != null && host.profileWork.mouthDistance(road, roadS) < 1 && endsAt(road, moundT)) keep = 1;
             // a town's levelled ground (its core) is never raised by a mound
             if (town != null && townRaw >= 0.999) keep = 0;
-            if (moundH > base && keep > 0) { flatH = base + (moundH - base) * keep; flatW = 1; }
+            if (moundH > base && keep > 0) { flatH = base + (moundH - base) * keep; flatW = 1; moundTop = flatH; }
         }
         // The approach fades out into a town's ring instead of stopping at its core in a wall (9 blocks at Hearthome).
         if (town != null) apronW *= 1 - Math.max(0, Math.min(1, townRaw));
@@ -531,6 +532,9 @@ public final class Columns {
             }
         }
         double capY = host.trailWork.summitCap(x, z);
+        // P-14: a summit's plateau cap never shaves a cave mouth's mound: cut flat at the cap, Mt. Coronet's north entrance
+        // at Spear Pillar lost its roof and lay open as a straight-walled trench in the plateau. The mound stands over it.
+        if (!Double.isNaN(capY) && moundTop > capY) capY = Math.ceil(moundTop) + 1;
         if (flatW <= 0 && tunnel == null && road == null && cavern == null && hallStyle == null && Double.isNaN(capY)) return Column.NONE;
         // C-09: the shells round a cave (roof, floor deck) only keep rock that lies under the ground: under the lowest
         // ground nearby (coverGround) and under a road or town level here. Forced solid above it, the roof stood out of a

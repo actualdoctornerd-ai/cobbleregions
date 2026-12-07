@@ -363,6 +363,26 @@ public final class Places {
 
     public int lakeSurfaceAt(double x, double z) { return waterWork.lakeSurfaceAt(x, z); }
 
+    /** How far past a round lake's shore a lake guardian's atlas point may lie and still belong to that lake. */
+    static final double GUARDIAN_LAKE_REACH = 160;
+
+    /**
+     * The planned lake a lake-guardian structure at (x, z) belongs to: the lake there, else the nearest round lake whose
+     * shore is within GUARDIAN_LAKE_REACH (L-02: Verity Cavern's atlas point lies ~65 blocks outside Lake Verity, so it
+     * kept its own height, 2 under the lake, and its grass shore stood as a ring in the lake).
+     */
+    public Lake guardianLake(double x, double z) {
+        Lake here = lakeAt(x, z);
+        if (here != null) return here;
+        Lake best = null; double bd = GUARDIAN_LAKE_REACH;
+        for (Lake lk : lakes) {
+            if (!(lk.radius > 0)) continue;
+            double d = Math.hypot(x - lk.cx, z - lk.cz) - lk.radius;
+            if (d < bd) { bd = d; best = lk; }
+        }
+        return best;
+    }
+
     public double cavernFloor(Cavern cv) { return caveWork.cavernFloor(cv); }
 
     public double townWeight(Town t, double x, double z) { return townShape.townWeight(t, x, z); }

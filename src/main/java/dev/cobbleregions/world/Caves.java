@@ -344,14 +344,16 @@ public final class Caves {
         double lat = p[0], ahead = 0;
         boolean atA = fromA <= fromB;
         int n = t.px.length - 1;
-        if (atA && seg == 0 && p[1] <= 0) { // in front of mouth A: how far out along its outward direction
-            double ox = t.px[0] - t.px[1], oz = t.pz[0] - t.pz[1], ol = Math.hypot(ox, oz);
-            ahead = ol > 0 ? ((x - t.px[0]) * ox + (z - t.pz[0]) * oz) / ol : 0;
-        } else if (!atA && seg == n - 1 && p[1] >= 1) {
-            double ox = t.px[n] - t.px[n - 1], oz = t.pz[n] - t.pz[n - 1], ol = Math.hypot(ox, oz);
-            ahead = ol > 0 ? ((x - t.px[n]) * ox + (z - t.pz[n]) * oz) / ol : 0;
+        // In front of the mouth: how far out along its outward direction, whichever segment this is. P-14: only the
+        // mouth's own segment used to count it; the next one, clamped to its start, held the ground in front at nearly
+        // the full mound, so the approach to Spear Pillar's north mouth ran in a walled cut over a rim.
+        int m = atA ? 0 : n, m1 = atA ? 1 : n - 1;
+        double ox = t.px[m] - t.px[m1], oz = t.pz[m] - t.pz[m1], ol = Math.hypot(ox, oz);
+        if (ol > 0) ahead = ((x - t.px[m]) * ox + (z - t.pz[m]) * oz) / ol;
+        if (ahead > 0) {
+            double r = Math.hypot(x - t.px[m], z - t.pz[m]);
+            lat = Math.sqrt(Math.max(0, r * r - ahead * ahead));
         }
-        if (ahead > 0) lat = Math.sqrt(Math.max(0, lat * lat - ahead * ahead));
         double side = Math.max(0, lat - t.halfWidth - 1), lump = 0;
         if (side > 0) {
             // R-07: a ragged flank instead of an even ridge: the side falls off sooner in places (never later, so

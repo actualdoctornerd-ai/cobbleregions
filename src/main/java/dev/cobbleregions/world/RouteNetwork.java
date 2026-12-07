@@ -629,6 +629,15 @@ public final class RouteNetwork {
                     if (d < bd) { bd = d; best = lp; bc = c; }
                 }
                 if (best == null) continue;
+                // C-08: an end on another route is a junction (joinRoutes joins it there), unless the pad is nearer. Route 28
+                // and Route 26-27 both end where Route 22-23 passes; both were pulled 140 blocks on to the Tohjo Falls shrine's
+                // pad instead, side by side through one ridge, and each bored its own tunnel.
+                int on = nearestRoute(e[0], e[1], i, Math.min(SHARED_END, bd));
+                if (on >= 0) {
+                    CobbleRegions.LOG.info("[Cobble Regions] {}: end at {} {} joins {} rather than running {} blocks on to the {} pad (C-08)",
+                            sp.name, (int) e[0], (int) e[1], host.roads.get(on).name, (int) bd, best.group);
+                    continue;
+                }
                 double dx = e[0] - bc[0], dz = e[1] - bc[1], dl = Math.max(1e-6, Math.hypot(dx, dz));
                 // The route ends at the pad's rim, not inside it, so a landmark that fits its pad never stands on the road.
                 double[] at = {bc[0] + dx / dl * Math.max(4, bc[2]), bc[1] + dz / dl * Math.max(4, bc[2])};

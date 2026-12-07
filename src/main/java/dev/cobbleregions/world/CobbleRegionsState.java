@@ -198,17 +198,17 @@ public final class CobbleRegionsState {
                     Places lp = lm.places;
                     boolean guardianLake = l.anchor() == null && l.structure().stream().anyMatch(CobbleRegionsState::isGuardianLake);
                     String anchor = guardianLake ? "lake" : l.anchor() != null ? l.anchor() : "level";
+                    Lake gl = guardianLake ? lp.guardianLake(l.x(), l.z()) : null;
                     java.util.function.IntSupplier referenceY = guardianLake
-                            ? () -> lp.lakeSurfaceAt(l.x(), l.z())
+                            ? (gl != null && gl.radius > 0 ? () -> lp.lakeSurfaceAt(gl.cx, gl.cz) : () -> lp.lakeSurfaceAt(l.x(), l.z()))
                             : l.pad() == null ? null : () -> lp.landPadHeight(l.pad());
-                    if (guardianLake && lp.lakeAt(l.x(), l.z()) != null)   // the lake cleanup opens up the structure's own shore
-                        lp.lakeAt(l.x(), l.z()).guardian = l.structure().stream().filter(CobbleRegionsState::isGuardianLake).findFirst().orElse(null);
-                    if (guardianLake && lp.lakeAt(l.x(), l.z()) == null)
-                        CobbleRegions.LOG.warn("[Cobble Regions] {} is a lake guardian structure but its atlas point is outside every planned lake; leaving its own height", l.name());
+                    if (gl != null)   // the lake cleanup opens up the structure's own shore
+                        gl.guardian = l.structure().stream().filter(CobbleRegionsState::isGuardianLake).findFirst().orElse(null);
+                    if (guardianLake && gl == null)
+                        CobbleRegions.LOG.warn("[Cobble Regions] {} is a lake guardian structure but no planned lake is near its atlas point; leaving its own height", l.name());
                     // No anchor: "level" keeps the structure's own depth but measures the ground over its whole footprint
                     // (Anchoring), so it no longer hangs off or digs into a slope from the one spot its own placement used.
                     // A lake guardian's pond is centred on its planned lake (round lakes), so its shore band lies inside the lake.
-                    Lake gl = guardianLake ? lp.lakeAt(l.x(), l.z()) : null;
                     boolean roundLake = gl != null && gl.radius > 0;
                     // Only the middle of a guardian's 5x5 piece grid (island, islets, open water) is built in a round lake:
                     // the outer row holds its own grass shore, which stood as a ring inside the bigger lake (L-02).
