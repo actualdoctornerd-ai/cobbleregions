@@ -245,7 +245,7 @@ public final class Cities {
             this.places = places; this.town = town; this.meta = meta; this.rotation = rot; this.ox = ox; this.oz = oz;
             int[] a = block(0, 0), b = block(meta.sx - 1, meta.sz - 1);
             minX = Math.min(a[0], b[0]); maxX = Math.max(a[0], b[0]); minZ = Math.min(a[1], b[1]); maxZ = Math.max(a[1], b[1]);
-            band = SuburbBand.SUBURBS ? meta.band : Math.min(meta.band, SuburbBand.BAND_WITHOUT_SUBURBS);
+            band = Math.min(meta.band, SuburbBand.BAND);
         }
 
         /** World block (x, z) of a template block. */
@@ -798,7 +798,7 @@ public final class Cities {
                 boolean corner = (i == 0 || i == nx - 1) && (j == 0 || j == nz - 1);
                 // smooth noise along the perimeter, so dropped tiles come in runs, not a checkerboard
                 double t = (i == 0 || i == nx - 1) ? j + (i == 0 ? 0 : 100) : i + (j == 0 ? 200 : 300);
-                double n = SuburbBand.noise1(seed, t / 3.0);
+                double n = 0.5 + 0.5 * dev.cobbleregions.util.Noise.value1(seed, t / 3.0);
                 if (n >= (corner ? 0.65 : 0.4)) continue;
                 int[] b = p.box(i * 16, j * 16, Math.min(16, p.meta.sx - i * 16), Math.min(16, p.meta.sz - j * 16));
                 if (protectedTile(p, b)) continue;

@@ -133,13 +133,9 @@ public abstract class StructureMixin {
         // witch hut sank in the Lake of Rage: a planned lake is one body of water out to its shore.
         if (self.step() == net.minecraft.world.level.levelgen.GenerationStep.Decoration.SURFACE_STRUCTURES
                 && !dev.cobbleregions.gen.UndergroundPois.isUnderground(self, generator, height)) {
-            int[][] pts = {{(b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2}, {b.minX(), b.minZ()}, {b.maxX(), b.minZ()}, {b.minX(), b.maxZ()}, {b.maxX(), b.maxZ()}};
-            for (int[] q : pts) {
-                dev.cobbleregions.world.Places pl = s.placesAt(q[0], q[1]);
-                if (pl != null && !pl.lakes.isEmpty() && pl.lakeInside(q[0], q[1]) > -4) {
-                    cir.setReturnValue(net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
-                    return;
-                }
+            if (s.boxInLake(b.minX(), b.minZ(), b.maxX(), b.maxZ())) {
+                cir.setReturnValue(net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
+                return;
             }
         }
         boolean nearRoad = s.touchesRoad(b.minX(), b.minZ(), b.maxX(), b.maxZ());

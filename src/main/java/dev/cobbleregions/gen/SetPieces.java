@@ -64,7 +64,6 @@ public final class SetPieces {
     }
 
     /** Template size (x, y, z) without a level (for planning): read once from the jar. */
-    private static final Map<ResourceLocation, int[]> SIZES = new ConcurrentHashMap<>();
     static final Map<ResourceLocation, int[]> KNOWN = Map.of(BASE, new int[]{19, 14, 20}, SUMMIT, new int[]{19, 14, 20}, PYLON, new int[]{7, 26, 7},
             GONDOLA, new int[]{3, 8, 3}, WALK, new int[]{12, 10, 7}, STAIRS, new int[]{9, 7, 7}, GLITTER, new int[]{23, 58, 23});
 

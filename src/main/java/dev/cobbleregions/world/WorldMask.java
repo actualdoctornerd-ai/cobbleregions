@@ -1,5 +1,6 @@
 package dev.cobbleregions.world;
 
+import static dev.cobbleregions.util.Noise.smoothstep;
 import dev.cobbleregions.config.Region;
 import dev.cobbleregions.config.CobbleRegionsConfig;
 import net.minecraft.util.RandomSource;
@@ -223,9 +224,4 @@ public final class WorldMask {
         return deep + (shallow - deep) * shelf;
     }
 
-    static double smoothstep(double a, double b, double x) {
-        double t = (x - a) / (b - a);
-        t = t < 0 ? 0 : t > 1 ? 1 : t;
-        return t * t * (3 - 2 * t);
-    }
 }

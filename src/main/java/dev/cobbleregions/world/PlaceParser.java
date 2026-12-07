@@ -101,7 +101,7 @@ public final class PlaceParser {
             cav.sink = (int) num(o, "sink", 0);
             cav.ruin = str(o, "ruin", null);
             cav.pool = Math.max(0, num(o, "pool", 0)); cav.island = Math.max(6, num(o, "island", 18));
-            cav.natural = cav.pool <= 0 && naturalCave(name);   // never a lake cavern (Dragon's Den)
+            cav.natural = cav.pool <= 0;   // never a lake cavern (Dragon's Den)
             host.caverns.add(cav);
         }
     }
@@ -176,7 +176,6 @@ public final class PlaceParser {
             t.ruin = str(o, "ruin", null);
             t.endA = host.routeWork.cavernAt(path.get(0));
             t.endB = host.routeWork.cavernAt(path.get(path.size() - 1));
-            t.natural = routeChambers(name) && t.endA == null && t.endB == null;
             host.tunnels.add(t);
             for (int[] rc : path) host.owner[rc[0] * host.lm.cols + rc[1]] = host.owner[rc[0] * host.lm.cols + rc[1]] == null ? t : host.owner[rc[0] * host.lm.cols + rc[1]];
         }

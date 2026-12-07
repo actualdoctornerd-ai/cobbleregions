@@ -1,5 +1,6 @@
 package dev.cobbleregions.world;
 
+import static dev.cobbleregions.util.Noise.smoothstep;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -23,10 +24,9 @@ public final class Columns {
     /**
      * Whether (x, z) lies on the made slope of a levelled pad (a route Pokemon Center's or a landmark's blend ring, not its
      * level disc) or on the flank of a cave mouth's mound (not over its passage): ground whose steep parts should show
-     * rock like a natural hillside, not grass laid over the cut (R-07; false when PAD_NATURAL is switched off).
+     * rock like a natural hillside, not grass laid over the cut (R-07).
      */
     public boolean artificialSlope(int x, int z) {
-        if (!PAD_NATURAL) return false;
         int c = host.col(x), r = host.row(z);
         if (r < 0 || c < 0 || r >= host.lm.rows || c >= host.lm.cols) return false;
         for (int[] ref : host.index[r * host.lm.cols + c]) {
@@ -75,7 +75,6 @@ public final class Columns {
         double boreD = Double.MAX_VALUE, otherD = Double.MAX_VALUE; // distance to a ridge tunnel's line / to the open road
         int bridge = 0;
         Road road = null; Town town = null; Tunnel tunnel = null; Cavern cavern = null; River river = null;
-        Tunnel hall = null; double hallD = Double.MAX_VALUE, hallS = 0;
         Tunnel tunnel2 = null; double tunnel2D = Double.MAX_VALUE, tunnel2S = 0;   // a second cave route crossing near this one
         Tunnel bankT = null; double bankD = Double.MAX_VALUE, bankS = 0;   // the nearest cave route, for its banks
         Cavern natCavern = null; double natE = 0;
@@ -212,12 +211,6 @@ public final class Columns {
                         tunnelS = sArc;
                         tunnelFloor = host.caveWork.tunnelFloor(t, tunnelS);
                     } else if (t != tunnel && t.cave && p[0] < tunnel2D) { tunnel2 = t; tunnel2D = p[0]; tunnel2S = sArc; }
-                }
-                case 10 -> {
-                    Tunnel t = host.tunnels.get(ref[1]);
-                    int s = ref[2];
-                    double[] p = project(t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], x, z);
-                    if (p[0] < hallD) { hallD = p[0]; hall = t; hallS = t.ps[s] + (t.ps[s + 1] - t.ps[s]) * p[1]; }
                 }
                 case 13 -> {
                     Tunnel t = host.tunnels.get(ref[1]);
@@ -494,10 +487,6 @@ public final class Columns {
         }
         double hallFloor = 0, hallTop = 0, hallOpen = 0, chasmClear = 0;
         String hallStyle = null, hallOwner = null;   // hallOwner: the cave route or cavern the chamber belongs to
-        if (hall != null) {
-            double[] hv = host.caveWork.hall(hall, hallS, hallD, x, z, flatW > 0.3 ? flatH : Double.NaN);
-            if (hv != null) { hallFloor = hv[0]; hallTop = hv[1]; hallOpen = hv[2]; hallStyle = hall.style; hallOwner = hall.name; chasmClear = hv[3]; }
-        }
         if (natCavern != null) {
             double[] hv = host.caveWork.cavernHall(natCavern, natE, x, z, flatW > 0.3 ? flatH : Double.NaN);
             if (hv != null && (hallStyle == null || hv[2] > hallOpen)) { hallFloor = hv[0]; hallTop = hv[1]; hallOpen = hv[2]; hallStyle = natCavern.style; hallOwner = natCavern.name; chasmClear = hv[3]; }

@@ -47,8 +47,6 @@ public final class PortDecorator {
 
     /** Pier along t from the anchor in (dx, dz), lateral l along (lx, lz) = (-dz, dx). Deck from t = start to end. */
     /** lighthouse: one stands at the pier head; light: {x, z, base y, door step x, door step z} of the lighthouse, or null. */
-    /** A planned port's lighthouse {x, z, base y, ...}, or null (not planned yet, or none). */
-    static int[] lightOf(Port port) { return port.plan instanceof Plan p ? p.light() : null; }
 
     record Plan(int ax, int az, int dx, int dz, int deckY, int start, int root, int end, boolean lighthouse, int[] light, boolean boat, int seed, Set<Long> rails) {
         int x(int t, int l) { return ax + dx * t - dz * l; }

@@ -1,5 +1,6 @@
 package dev.cobbleregions.world;
 
+import static dev.cobbleregions.util.Noise.smoothstep;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -62,8 +63,6 @@ public final class Caves {
     }
 
     /** Cavern floor: `depth` below the natural ground at its centre (never into the bottom 10 blocks of the world). */
-    /** Top water block of a cavern's underground lake (one below the dry floor), or NaN without one. */
-    public double cavernWater(Cavern cv) { return cv.pool > 0 ? Math.floor(cavernFloor(cv)) - 2 : Double.NaN; }
 
     public double cavernFloor(Cavern cv) {
         Double f = cv.floor;
@@ -256,37 +255,6 @@ public final class Caves {
     }
 
     /**
-     * A natural cave route's chambers at a column `d` blocks from its centre line at arc length s: {floor, roof, open}
-     * or null where none opens. Along the middle stretch (clear of each surface mouth's ramp) the cave swells into
-     * chambers and narrows between them (noise along s), with ragged walls; the floor beside the route rises and falls
-     * a few blocks (the route's own floor is kept), and the roof domes over the middle, always CAVERN_COVER under the
-     * ground. `open` (1 on the centre line, 0 at the wall) lets the carve leave more rock towards the walls and roof.
-     */
-    double[] hall(Tunnel t, double s, double d, double x, double z, double shapedTop) {
-        if (host.estimator == null || cheese == null) return null;
-        double L = t.length();
-        double s0 = t.endA == null ? rampLength(t, true) + 24 : 0, s1 = t.endB == null ? L - rampLength(t, false) - 24 : L;
-        if (s1 - s0 < 60) return null;
-        double fade = smoothstep(s0, s0 + 40, s) * (1 - smoothstep(s1 - 40, s1, s));
-        if (fade <= 0) return null;
-        double seed = t.name.hashCode() % 1000;
-        double swell = Math.max(0, Math.min(1, 0.5 + 0.9 * cheese(s * 2, 9000, seed * 7)));
-        double reach = t.halfWidth + fade * (8 + 40 * swell + 10 * cheese(x * 2, 11000, z * 2));
-        if (d >= reach) return null;
-        double tf = Math.floor(tunnelFloor(t, s));
-        double side = smoothstep(t.halfWidth, t.halfWidth + 12, d);
-        double floor = Math.round(tf + fade * side * 6 * smoothCheese(x, z, 0.5, 7000, 8));
-        double cw = host.chasm(t, s, fade);   // a chasm across the chamber: the route crosses it on a deck (see ShapeFunctions.Carve)
-        if (cw > 0) floor = Math.min(floor, Math.round(tf - CHASM_DEPTH * cw));
-        double r = d / reach;
-        double roof = tf + 12 + fade * (reach - t.halfWidth) * 0.7 * Math.sqrt(Math.max(0, 1 - r * r)) + 5 * cheese(x, 13000, z);
-        roof = Math.min(roof, host.coverGround(x, z) - CAVERN_COVER);
-        if (!Double.isNaN(shapedTop)) roof = Math.min(roof, shapedTop - CAVERN_COVER);
-        if (roof < floor + 5) return null;
-        return new double[]{floor, roof, 1 - r, cw > 0.3 ? tf - floor : 0};   // a chasm stays open up to the route's level
-    }
-
-    /**
      * A natural cavern's chambers at a column `e` blocks inside its tiles: {floor, roof, open} or null. The walls wander
      * inward from the tile edges (so no square outline shows) and rock masses split it into chambers, the floor rolls
      * ~10 blocks either way round the cavern's level (level where a passage comes in and under its structure), and
@@ -385,7 +353,7 @@ public final class Caves {
         }
         if (ahead > 0) lat = Math.sqrt(Math.max(0, lat * lat - ahead * ahead));
         double side = Math.max(0, lat - t.halfWidth - 1), lump = 0;
-        if (PAD_NATURAL && side > 0) {
+        if (side > 0) {
             // R-07: a ragged flank instead of an even ridge: the side falls off sooner in places (never later, so
             // the mound stays inside its indexed reach) and carries lumps that grow away from the passage (none over it)
             side *= 1.15 + 0.15 * edgeNoise(x, z, 8);

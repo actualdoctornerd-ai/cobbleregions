@@ -383,12 +383,7 @@ public final class TownAssembly {
 
     /** Whether a box moved by (dx, dz) has a corner or its middle in a map lake (L-02: nothing stands in a lake). */
     private static boolean inLake(CobbleRegionsState s, BoundingBox b, int dx, int dz) {
-        int[][] pts = {{(b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2}, {b.minX(), b.minZ()}, {b.maxX(), b.minZ()}, {b.minX(), b.maxZ()}, {b.maxX(), b.maxZ()}};
-        for (int[] q : pts) {
-            Places pl = s.placesAt(q[0] + dx, q[1] + dz);
-            if (pl != null && !pl.lakes.isEmpty() && pl.lakeInside(q[0] + dx, q[1] + dz) > -4) return true;
-        }
-        return false;
+        return s.boxInLake(b.minX() + dx, b.minZ() + dz, b.maxX() + dx, b.maxZ() + dz);
     }
 
     /** Remove pieces and every small piece (NPC spots, decorations) lying inside one of them. */
@@ -514,8 +509,7 @@ public final class TownAssembly {
                     // chunks reference starts at most 8 chunks away: a building reaching past that is never built there
                     // (a Sunyshore kit 9-10 chunks out was missing); the turn to face the centre can swap its spans, so check both
                     int reach = Math.max(f0.getXSpan(), f0.getZSpan()) / 2 + 1;
-                    if (Math.abs(((sd[0] - reach) >> 4) - chunk.getPos().x) > 8 || Math.abs(((sd[0] + reach) >> 4) - chunk.getPos().x) > 8
-                            || Math.abs(((sd[1] - reach) >> 4) - chunk.getPos().z) > 8 || Math.abs(((sd[1] + reach) >> 4) - chunk.getPos().z) > 8) continue;
+                    if (!dev.cobbleregions.world.Reach.fits(chunk.getPos(), sd[0] - reach, sd[1] - reach, sd[0] + reach, sd[1] + reach)) continue;
                     // never on a route (or right beside it): another side or position instead
                     if (ts != null && ts.touchesRoad(f0.minX() - 2, f0.minZ() - 2, f0.maxX() + 2, f0.maxZ() + 2)) continue;
                     double out = town == null ? 0 : places.boxOutsideTown(town, f0.minX(), f0.minZ(), f0.maxX(), f0.maxZ());

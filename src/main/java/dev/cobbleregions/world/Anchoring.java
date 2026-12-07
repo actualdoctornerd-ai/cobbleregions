@@ -42,10 +42,8 @@ public final class Anchoring {
             dz = pl.z() - (mid.minZ() + mid.maxZ()) / 2;
             if ("lake".equals(pl.anchor())) {
                 // Every piece must stay within the 8 chunks around the start chunk that look for this start's pieces.
-                int reach = 8 * 16, x0 = chunk.getPos().getMinBlockX() - reach, x1 = chunk.getPos().getMaxBlockX() + reach;
-                int z0 = chunk.getPos().getMinBlockZ() - reach, z1 = chunk.getPos().getMaxBlockZ() + reach;
-                dx = Math.max(x0 - bb.minX(), Math.min(x1 - bb.maxX(), dx));
-                dz = Math.max(z0 - bb.minZ(), Math.min(z1 - bb.maxZ(), dz));
+                dx = Reach.clamp(dx, bb.minX(), bb.maxX(), chunk.getPos().getMinBlockX(), chunk.getPos().getMaxBlockX());
+                dz = Reach.clamp(dz, bb.minZ(), bb.maxZ(), chunk.getPos().getMinBlockZ(), chunk.getPos().getMaxBlockZ());
             } else {
                 dx = Math.max(-96, Math.min(96, dx)); // stay within the chunks that look for this start's pieces
                 dz = Math.max(-96, Math.min(96, dz));

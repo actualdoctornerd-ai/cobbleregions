@@ -81,7 +81,7 @@ final class CityHarbour {
         }
     }
 
-    private static int hash(int x, int z) { int h = x * 73856093 ^ z * 19349663; h ^= h >>> 13; return (h * 0x5bd1e995) >>> 1; }
+    private static int hash(int x, int z) { return (int) (dev.cobbleregions.util.Noise.hash(x, z, 0) >>> 33); }
 
     private static Dress plan(Cities.Plan p, boolean[][] harbour, int sea, int base) {
         int W = p.maxX - p.minX + 1, D = p.maxZ - p.minZ + 1;

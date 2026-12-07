@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * The big cities' own biome, {@code cobbleregions:city} (data/cobbleregions/worldgen/biome/city.json): temperate, no vanilla mobs,
- * no features. It covers each packaged city build (gen/Cities) and the inner half of its suburb band, in a rounded,
+ * no features. It covers each packaged city build (gen/Cities) and its perimeter lane, in a rounded,
  * slightly wobbly outline like the town biomes; caves deep below stay natural (CobbleRegionsState.overrideBiome).
  *
  * <p>The other mods do the rest through their own biome data:
@@ -90,12 +90,10 @@ public final class CityBiome {
         return s != null && at(s, x, z) != null;
     }
 
-    /** The build plus the inner half of its band (or a small margin, suburbs off), with a wobbly edge so it doesn't read as a square. */
+    /** The build, its lane and a few blocks more (10 +- 4), with a wobbly edge so it doesn't read as a square. */
     static boolean covers(Cities.Plan p, int x, int z) {
-        // With the suburbs off (SuburbBand.SUBURBS) only the build, its lane and a few blocks more (10 +- 4).
-        boolean sub = SuburbBand.SUBURBS;
-        int reach = sub ? p.band / 2 : 10;
-        double w1 = sub ? 8 : 2.5, w2 = sub ? 5 : 1.5;
+        int reach = 10;
+        double w1 = 2.5, w2 = 1.5;
         if (!p.inTemplate(x, z, (int) Math.ceil(reach + w1 + w2))) return false;
         double d = p.edgeDistance(x + 0.5, z + 0.5);
         if (d == 0) return true;

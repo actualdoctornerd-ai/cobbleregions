@@ -1,5 +1,6 @@
 package dev.cobbleregions.mixin;
 
+import dev.cobbleregions.util.Noise;
 import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Tunnel;
 import dev.cobbleregions.gen.Palettes;
@@ -44,12 +45,12 @@ public abstract class SurfacePaintMixin {
             int x = cp.getMinBlockX() + lx, z = cp.getMinBlockZ() + lz;
             Column c = s.column(x, z);
             if (c == Column.NONE) continue;
-            long h = hash(x, z);
+            long h = Noise.hash(x, z, 0);
             Places pl = s.placesAt(x, z);
             double lava = pl == null ? Double.NaN : pl.lavaShore(x, z, CRATER_ROCK);
             if (c.hasWater()) fillWater(s, chunk, m, c, x, z, !Double.isNaN(lava));
             if (c.flatW() >= 0.3 && !c.hasWater()) resurface(chunk, m, c, x, z);
-            if (Places.PAD_NATURAL && !c.hasWater() && !(c.road() != null && c.roadEdge() <= 4) && pl != null && pl.artificialSlope(x, z)) padRock(chunk, m, x, z, h);
+            if (!c.hasWater() && !(c.road() != null && c.roadEdge() <= 4) && pl != null && pl.artificialSlope(x, z)) padRock(chunk, m, x, z, h);
             if (!c.hasWater()) volcanicGround(chunk, m, c, x, z);
             // after resurfacing (it laid grass back over the rock); bank columns carry the lake's level too, with their
             // ground above it, so the shore is painted wherever the top is still dry ground
@@ -115,13 +116,13 @@ public abstract class SurfacePaintMixin {
                     m.set(nx, y + d[1], nz);
                     if (chunk.getBlockState(m).isAir()) { exposed = true; break; }
                 }
-                if (exposed) { m.set(x, y, z); chunk.setBlockState(m, wall[(int) Long.remainderUnsigned(hash(x, y * 31 + z), wall.length)], false); }
+                if (exposed) { m.set(x, y, z); chunk.setBlockState(m, wall[(int) Long.remainderUnsigned(Noise.hash(x, y * 31 + z, 0), wall.length)], false); }
             }
         }
         boolean path = c.hallClear() > 0;
         // Vanilla-shaped caves keep their own floors (stone, gravel, their biome's blocks); only trails, grottos and the
         // level ground round structures get a laid floor.
-        if (Places.VANILLA_CAVES && !path) return;
+        if (!path) return;
         for (int y = f; y < f + 4; y++) {
             m.set(x, y, z);
             if (!chunk.getBlockState(m).isAir()) continue;
@@ -240,19 +241,7 @@ public abstract class SurfacePaintMixin {
 
     /** Smooth value noise in [-1, 1] (cells of 24 blocks, plus a finer octave), for broad bands of rock. */
     private static double bandNoise(int x, int z) {
-        return 0.7 * valueNoise(x / 24.0, z / 24.0, 0x51ED) + 0.3 * valueNoise(x / 8.0, z / 8.0, 0x7A3);
-    }
-
-    private static double valueNoise(double fx, double fz, int salt) {
-        int ix = (int) Math.floor(fx), iz = (int) Math.floor(fz);
-        double tx = fx - ix, tz = fz - iz;
-        tx = tx * tx * (3 - 2 * tx); tz = tz * tz * (3 - 2 * tz);
-        double a = corner(ix, iz, salt), b = corner(ix + 1, iz, salt), c = corner(ix, iz + 1, salt), d = corner(ix + 1, iz + 1, salt);
-        return (a + (b - a) * tx) + ((c + (d - c) * tx) - (a + (b - a) * tx)) * tz;
-    }
-
-    private static double corner(int ix, int iz, int salt) {
-        return ((hash(ix * 31 + salt, iz) >>> 11) & 0xFFFF) / 32767.5 - 1;
+        return 0.7 * Noise.value2(x / 24.0, z / 24.0, 0x51ED) + 0.3 * Noise.value2(x / 8.0, z / 8.0, 0x7A3);
     }
 
     private static int topBlock(ChunkAccess chunk, BlockPos.MutableBlockPos m, int x, int z, int from) {
@@ -264,7 +253,7 @@ public abstract class SurfacePaintMixin {
     }
 
     /**
-     * R-07 (Places.PAD_NATURAL, on by default): on a pad's blend ring or a cave mouth's mound flank, the steep parts show rock
+     * R-07: on a pad's blend ring or a cave mouth's mound flank, the steep parts show rock
      * like a natural hillside instead of grass laid over the whole made slope: a 2+ block step to a neighbour is bare
      * stone, a 1-block step in broad patches. The slope is read from this chunk's own columns.
      */
@@ -279,7 +268,7 @@ public abstract class SurfacePaintMixin {
             if (nx < 0 || nx > 15 || nz < 0 || nz > 15) continue;
             drop = Math.max(drop, Math.abs(chunk.getHeight(hm, nx, nz) - top));
         }
-        if (drop < 1 || (drop < 2 && valueNoise(x / 9.0, z / 9.0, 0x2A7) < 0.15)) return;
+        if (drop < 1 || (drop < 2 && Noise.value2(x / 9.0, z / 9.0, 0x2A7) < 0.15)) return;
         BlockState rock = (h >>> 40) % 6 == 0 ? Blocks.ANDESITE.defaultBlockState() : Blocks.STONE.defaultBlockState();
         for (int y = top; y >= top - 2; y--) {
             m.set(x, y, z);
@@ -430,7 +419,7 @@ public abstract class SurfacePaintMixin {
             m.set(x, top - k, z);
             BlockState old = chunk.getBlockState(m);
             if (old.isAir() || !old.getFluidState().isEmpty()) break;
-            double v = ((hash(x, (top - k) * 131 + z) >>> 11) & 0xFFFF) / 65535.0;
+            double v = ((Noise.hash(x, (top - k) * 131 + z, 0) >>> 11) & 0xFFFF) / 65535.0;
             BlockState st = k == 0 && v < magma ? Blocks.MAGMA_BLOCK.defaultBlockState()
                     : v < 0.45 ? Blocks.BASALT.defaultBlockState() : v < 0.8 ? Blocks.BLACKSTONE.defaultBlockState() : Blocks.TUFF.defaultBlockState();
             chunk.setBlockState(m, st, false);
@@ -461,7 +450,7 @@ public abstract class SurfacePaintMixin {
         }
         if (lava) {   // the crater floor under the lava is volcanic rock too
             m.set(x, top, z);
-            if (chunk.getBlockState(m).isSolid()) chunk.setBlockState(m, ((hash(x, z) >>> 7) & 3) == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState() : Blocks.BLACKSTONE.defaultBlockState(), false);
+            if (chunk.getBlockState(m).isSolid()) chunk.setBlockState(m, ((Noise.hash(x, z, 0) >>> 7) & 3) == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState() : Blocks.BLACKSTONE.defaultBlockState(), false);
         }
     }
 
@@ -501,9 +490,4 @@ public abstract class SurfacePaintMixin {
         }
     }
 
-    private static long hash(int x, int z) {
-        long h = x * 0x9E3779B97F4A7C15L ^ z * 0xC2B2AE3D27D4EB4FL;
-        h ^= h >>> 29; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 32;
-        return h;
-    }
 }

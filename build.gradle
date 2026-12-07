@@ -67,7 +67,6 @@ loom {
             vmArg '-Dcobbleregions.previewOnStart=1536'
             vmArg '-Dcobbleregions.exitAfterPreview=true'
             vmArg '-Dcobbleregions.generateForced=true'
-            vmArg '-Dcobbleregions.oceanStats=' + (project.findProperty('cobbleregionsOceanStats') ?: 'false')
             vmArg '-Dcobbleregions.testCommands=' + (project.findProperty('cobbleregionsTestCommands') ?: '')
             vmArg '-Dcobbleregions.testCommandsFile=' + (project.findProperty('cobbleregionsTestCommandsFile') ?: '')
         }

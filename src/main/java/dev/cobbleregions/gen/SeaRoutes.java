@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.util.Noise;
 import dev.cobbleregions.world.Landmark;
 import dev.cobbleregions.world.Port;
 import dev.cobbleregions.world.Road;
@@ -95,7 +96,7 @@ public final class SeaRoutes {
             if (dd < 1e-9) { dx = 1; dz = 0; dd = 1; }
             return new double[]{px[lo] + dx * t, pz[lo] + dz * t, dx / dd, dz / dd, t < 0.5 ? lo : hi};
         }
-        double halfWidth(double s) { return HALF_WIDTH + HALF_WIDTH_VAR * valueNoise(seed, s / 18.0); }
+        double halfWidth(double s) { return HALF_WIDTH + HALF_WIDTH_VAR * Noise.value1(seed, s / 18.0); }
     }
 
     private record Data(CobbleRegionsState state, List<Chain> chains, Map<Long, List<double[]>> roadGrid) {}
@@ -505,8 +506,8 @@ public final class SeaRoutes {
     /** 1 toward a landing (and on its landward side), fading out LANDING_FULL..+LANDING_FADE blocks out to sea. */
     static double landing(Chain ch, double s) {
         double v = 0;
-        if (!Double.isNaN(ch.shoreA)) v = Math.max(v, 1 - smoothstep(LANDING_FULL, LANDING_FULL + LANDING_FADE, s - ch.shoreA));
-        if (!Double.isNaN(ch.shoreB)) v = Math.max(v, 1 - smoothstep(LANDING_FULL, LANDING_FULL + LANDING_FADE, ch.shoreB - s));
+        if (!Double.isNaN(ch.shoreA)) v = Math.max(v, 1 - Noise.smoothstep(LANDING_FULL, LANDING_FULL + LANDING_FADE, s - ch.shoreA));
+        if (!Double.isNaN(ch.shoreB)) v = Math.max(v, 1 - Noise.smoothstep(LANDING_FULL, LANDING_FULL + LANDING_FADE, ch.shoreB - s));
         return v;
     }
 
@@ -610,7 +611,7 @@ public final class SeaRoutes {
             }
             int a = nodes.get(walk.get(0)), b = nodes.get(walk.get(walk.size() - 1));
             String name = lm.name + " sea route [" + (a / cols + 1) + "," + (a % cols + 1) + "]-[" + (b / cols + 1) + "," + (b % cols + 1) + "]";
-            long seed = mix(lm.name.hashCode() * 0x9E3779B97F4A7C15L ^ Math.min(a, b) * 0xC2B2AE3D27D4EB4FL ^ Math.max(a, b));
+            long seed = Noise.mix(lm.name.hashCode() * 0x9E3779B97F4A7C15L ^ Math.min(a, b) * 0xC2B2AE3D27D4EB4FL ^ Math.max(a, b));
             Chain ch = smooth(s.mask, name, seed, x, z, SIMPLIFY_TILES * lm.cell);
             if (ch != null) out.add(ch);
         }
@@ -661,7 +662,7 @@ public final class SeaRoutes {
                 if (l < 1e-6) { dx = 1; dz = 0; l = 1; }
                 tx[i] = dx / l; tz[i] = dz / l;
                 double u = arc[i] / D, d = Math.min(arc[i], D - arc[i]);
-                off[i] = amp * (Math.sin(Math.PI * bends * u) + 0.22 * Math.sin(Math.PI * u) * Math.sin(Math.PI * bends * 2.3 * u + ph2)) * smoothstep(0, 70, d);
+                off[i] = amp * (Math.sin(Math.PI * bends * u) + 0.22 * Math.sin(Math.PI * u) * Math.sin(Math.PI * bends * 2.3 * u + ph2)) * Noise.smoothstep(0, 70, d);
                 double f = 1, was = mask.sample(x[i], z[i]).land();
                 if (off[i] != 0) while (f > 0.2 && mask.sample(x[i] - tz[i] * off[i] * f, z[i] + tx[i] * off[i] * f).land() > Math.max(0.02, was)) f /= 2;
                 sc[i] = f > 0.2 ? f : 0;
@@ -746,19 +747,19 @@ public final class SeaRoutes {
         double v = ch.strength[i];
         if (!Double.isNaN(v)) return v;
         double x = ch.px[i], z = ch.pz[i];
-        // Coast: land = smoothstep(-64, 64, blocks from the shore), so 0.23 is ~24 blocks out to sea and 0.09 ~40.
+        // Coast: land = Noise.smoothstep(-64, 64, blocks from the shore), so 0.23 is ~24 blocks out to sea and 0.09 ~40.
         double land = s.mask.sample(x, z).land();
         for (int k = 0; k < 4; k++) {
             double a = k * Math.PI / 2;
             land = Math.max(land, s.mask.sample(x + Math.cos(a) * 8, z + Math.sin(a) * 8).land());
         }
-        double f = 1 - smoothstep(0.12, 0.30, land);   // ~33 blocks out to sea at full strength, none within ~18
+        double f = 1 - Noise.smoothstep(0.12, 0.30, land);   // ~33 blocks out to sea at full strength, none within ~18
         for (Places p : s.places) {
             for (Town t : p.towns) {
                 if (Math.abs(x - t.cx) > t.radius + 300 || Math.abs(z - t.cz) > t.radius + 300) continue;
-                f = Math.min(f, smoothstep(32, 72, p.distanceToTown(t, x, z)));
+                f = Math.min(f, Noise.smoothstep(32, 72, p.distanceToTown(t, x, z)));
             }
-            for (Port pt : p.ports) f = Math.min(f, smoothstep(60, 100, Math.hypot(x - pt.x, z - pt.z)));
+            for (Port pt : p.ports) f = Math.min(f, Noise.smoothstep(60, 100, Math.hypot(x - pt.x, z - pt.z)));
         }
         double road = Double.MAX_VALUE;
         long cx = Math.floorDiv((long) Math.floor(x), 64), cz = Math.floorDiv((long) Math.floor(z), 64);
@@ -766,7 +767,7 @@ public final class SeaRoutes {
             List<double[]> l = d.roadGrid.get((a << 32) ^ (b & 0xFFFFFFFFL));
             if (l != null) for (double[] q : l) road = Math.min(road, Math.hypot(x - q[0], z - q[1]));
         }
-        f = Math.min(f, smoothstep(20, 44, road));
+        f = Math.min(f, Noise.smoothstep(20, 44, road));
         ch.strength[i] = f;
         return f;
     }
@@ -838,12 +839,12 @@ public final class SeaRoutes {
             BlockState bed = chunk.getBlockState(m);
             if (!natural(bed)) continue;
             Climate cl = climate(level, m.set(x, sea, z));
-            long h = hash(x, z, 0x5EA);
-            double u = unit(h);
+            long h = Noise.hash(x, z, 0x5EA);
+            double u = Noise.unit(h);
             // Soft, dithered edges: densest along the centre, thinning out over the outer half of the band and a little
             // past it, so the band fades into the natural seabed.
-            double edge = best > hw + 3 ? 0 : (best < 0.25 * hw ? 0.97 : 0.85) * (1 - smoothstep(0.3 * hw, hw + 3, best));
-            if (edge > 0 && unit(mix(h + 1)) < edge && unit(mix(h + 2)) < Math.min(1, f * 1.6)) {
+            double edge = best > hw + 3 ? 0 : (best < 0.25 * hw ? 0.97 : 0.85) * (1 - Noise.smoothstep(0.3 * hw, hw + 3, best));
+            if (edge > 0 && Noise.unit(Noise.mix(h + 1)) < edge && Noise.unit(Noise.mix(h + 2)) < Math.min(1, f * 1.6)) {
                 m.set(x, yb - 1, z);
                 BlockState below = chunk.getBlockState(m);
                 boolean firm = !below.isAir() && below.getFluidState().isEmpty();
@@ -857,16 +858,16 @@ public final class SeaRoutes {
                 }
             } else if (best > hw + 0.8 && best <= hw + 3 && base >= 0.9) {
                 // A little life along the path's edge.
-                double r = unit(mix(h + 3));
+                double r = Noise.unit(Noise.mix(h + 3));
                 m.set(x, yb + 1, z);
                 boolean water = chunk.getBlockState(m).is(Blocks.WATER);
                 if (cl == Climate.WARM && r < 0.03 && water && bed.isFaceSturdy(chunk, m.set(x, yb, z), net.minecraft.core.Direction.UP)) {
-                    set(level, m, x, yb + 1, z, Blocks.SEA_PICKLE.defaultBlockState().setValue(SeaPickleBlock.PICKLES, 1 + (int) (unit(mix(h + 4)) * 3)).setValue(SeaPickleBlock.WATERLOGGED, true));
+                    set(level, m, x, yb + 1, z, Blocks.SEA_PICKLE.defaultBlockState().setValue(SeaPickleBlock.PICKLES, 1 + (int) (Noise.unit(Noise.mix(h + 4)) * 3)).setValue(SeaPickleBlock.WATERLOGGED, true));
                 } else if (cl == Climate.WARM && r > 0.992 && sea - yb <= 8) {
                     m.set(x, sea + 1, z);
                     if (chunk.getBlockState(m).isAir() && chunk.getBlockState(m.set(x, sea, z)).is(Blocks.WATER)) set(level, m, x, sea + 1, z, Blocks.LILY_PAD.defaultBlockState());
                 } else if (cl == Climate.TEMPERATE && r < 0.035 && water && sea - yb >= 6) {
-                    int top = Math.min(yb + 2 + (int) (unit(mix(h + 5)) * 5), sea - 3);
+                    int top = Math.min(yb + 2 + (int) (Noise.unit(Noise.mix(h + 5)) * 5), sea - 3);
                     for (int y = yb + 1; y <= top; y++) {
                         m.set(x, y, z);
                         if (!chunk.getBlockState(m).is(Blocks.WATER)) break;
@@ -890,18 +891,18 @@ public final class SeaRoutes {
         int cx = (int) Math.floor(st[1]), cz = (int) Math.floor(st[2]);
         double nx = st[3], nz = st[4];
         int h = (int) st[5];
-        long shape = mix(c.seed ^ (long) st[6] * 0x9E3779B97F4A7C15L);
+        long shape = Noise.mix(c.seed ^ (long) st[6] * 0x9E3779B97F4A7C15L);
         Climate cl = climate(level, m.set(cx, sea, cz));
         // The rock's columns: its peak, plus up to three lower ones along the path or outward (never toward the centre line).
         int tx = (int) Math.round(nz), tz = (int) Math.round(-nx), ox = (int) Math.round(nx), oz = (int) Math.round(nz);
         int[][] extra = {{tx, tz}, {-tx, -tz}, {ox, oz}, {ox + tx, oz + tz}};
         List<int[]> cols = new ArrayList<>();
         cols.add(new int[]{cx, cz, sea + h});
-        int count = (int) (unit(shape) * 4); // 0..3 extra columns
+        int count = (int) (Noise.unit(shape) * 4); // 0..3 extra columns
         for (int k = 0; k < extra.length && count > 0; k++) {
-            if (unit(mix(shape + k + 1)) < 0.35) continue;
+            if (Noise.unit(Noise.mix(shape + k + 1)) < 0.35) continue;
             if (extra[k][0] == 0 && extra[k][1] == 0) continue;
-            int top = sea + h - 1 - (unit(mix(shape + 11 + k)) < 0.5 ? 1 : 0);
+            int top = sea + h - 1 - (Noise.unit(Noise.mix(shape + 11 + k)) < 0.5 ? 1 : 0);
             cols.add(new int[]{cx + extra[k][0], cz + extra[k][1], Math.max(sea - 1, top)});
             count--;
         }
@@ -915,7 +916,7 @@ public final class SeaRoutes {
                 BlockState old = chunk.getBlockState(m);
                 if (y == yb && !natural(old)) break;
                 if (y > yb && !(old.isAir() || old.is(Blocks.ICE) || !old.getFluidState().isEmpty())) continue;
-                level.setBlock(m, rockBlock(cl, unit(hash(x, z, y * 31 + 7)), y > sea), 2);
+                level.setBlock(m, rockBlock(cl, Noise.unit(Noise.hash(x, z, y * 31 + 7)), y > sea), 2);
             }
         }
     }
@@ -977,25 +978,4 @@ public final class SeaRoutes {
         level.setBlock(m, st, 2);
     }
 
-    // ------------------------------------------------------------------------------------ hashing
-
-    static long mix(long h) {
-        h ^= h >>> 33; h *= 0xFF51AFD7ED558CCDL; h ^= h >>> 33; h *= 0xC4CEB9FE1A85EC53L; h ^= h >>> 33;
-        return h;
-    }
-    static long hash(int x, int z, long salt) { return mix(x * 0x9E3779B97F4A7C15L ^ z * 0xC2B2AE3D27D4EB4FL ^ salt * 0x165667B19E3779F9L); }
-    static double unit(long h) { return (h >>> 11) * 0x1.0p-53; }
-
-    /** Smooth 1-D value noise in [-1, 1]. */
-    static double valueNoise(long seed, double t) {
-        long i = (long) Math.floor(t);
-        double f = t - i, w = f * f * (3 - 2 * f);
-        double a = unit(mix(seed ^ i * 0x9E3779B97F4A7C15L)) * 2 - 1, b = unit(mix(seed ^ (i + 1) * 0x9E3779B97F4A7C15L)) * 2 - 1;
-        return a + (b - a) * w;
-    }
-
-    static double smoothstep(double a, double b, double x) {
-        double t = Math.max(0, Math.min(1, (x - a) / (b - a)));
-        return t * t * (3 - 2 * t);
-    }
 }

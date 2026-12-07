@@ -140,7 +140,7 @@ has placed trees and plants, in this order:
 2. `CobbleRegionsState.buildFoundations`: fills under town and landmark buildings down to the ground (never into a
    cave route).
 3. `gen/Cities.place`: the big cities, as 16x16 template tiles clipped to the chunk, plus quays. Inside it are
-   `gen/SuburbBand.place` (the band around the city) and `gen/CityHarbour.place` (wharves, jetties, breakwater).
+   `gen/SuburbBand.place` (the perimeter lane and gatehouses) and `gen/CityHarbour.place` (wharves, jetties, breakwater).
 4. `gen/RoadDecorator.decorate`, which first calls, in order:
    `gen/WaterDecks.place` (raft decks in floating towns), `gen/Waystones.place` (town and route Center
    waystones), `gen/PortDecorator.place` (piers, lighthouses, ferry boats) and `gen/SetPieces.decorate`
@@ -217,7 +217,7 @@ are still long: `Columns.column` (~490 lines) and `RoadProfile.profile` (~350).
 |---|---|
 | `MaskedContinents`, `MaskedErosion`, `MaskedRidges` | Density-function wraps (section 2.1). |
 | `ShapeFunctions`, `SkyIslandDensity`, `HeightEstimator` | Final-density shaping and ground estimation. |
-| `Cities` (989), `SuburbBand` (611), `CityHarbour` (366), `CityBiome` | Big cities, their band, harbour and biome. |
+| `Cities` (989), `SuburbBand` (611), `CityHarbour` (366), `CityBiome` | Big cities, their lane and gatehouses, harbour and biome. |
 | `TownWood` | A town's own tree wood (`treeWood`, Lavender's pale oak): leaves and logs swapped after decoration. |
 | `TownAssembly` (733) | Forced placements (towns, gyms, inserted buildings, landmarks) and the roadside bias, called from `ChunkGeneratorMixin`. |
 | `RoadDecorator` (373), `Bridges`, `Palettes` | Road finishing, bridge decks, surface mixes. |
@@ -313,11 +313,9 @@ fresh world.
 | `testCommands="a;b"`, `testCommandsFile=<path>` | Run commands at start. |
 | `pregen=x0,z0,x1,z1[;...]` | Pre-generate rectangles, save, stop (`Pregen`). |
 | `checkStructures=...`, `checkOnly`, `checkLandmass`, `checkSpots`, `checkNoMaps` | Run and narrow the structure check at start. |
-| `oceanStats=true` | Log the natural continent noise over open ocean. |
-| `skyStats`, `tunnelLog`, `columnLog=x0,z0,x1,z1,step;...`, `seaRoutesDebug` | Extra diagnostics. |
-| `suburbs=true` | Full suburb band. The default is `false`, which keeps only a narrow band. |
+| `tunnelLog`, `columnLog=x0,z0,x1,z1,step;...`, `seaRoutesDebug` | Extra diagnostics. |
 | `minTownBuildings=<n>` | Smallest village size kept (default 10). |
-| `ccsNpcs=false`, `swapMerchants=true/false` | Turn the CCS NPC and merchant fix-ups off, or force them. |
+| `swapMerchants=true/false` | Force the merchant fix-up on or off. |
 | `straightness`, `junctions`, `roadMaps` | `validateRegions` outputs (set through `-P` flags). |
 
 ## 5. Where do I look for...
@@ -335,7 +333,7 @@ fresh world.
 | Town ground jagged or at the wrong level | `Places` town level and blend, `ShapeFunctions`, `CobbleRegionsState.buildFoundations` |
 | Building floating, raised or buried | `world/Anchoring`, `world/StructureReference`, `ChunkGeneratorMixin` swap-in; audit with `command/Grounding` |
 | Wrong building in a town, or too few buildings | converter town tables (`TOWN_BUILDINGS`, `VILLAGE_STYLE`), `ChunkGeneratorMixin` (inserts, cap) |
-| Big-city streets, gates or band | `gen/Cities`, `gen/SuburbBand`; the build itself in `prototypes/` then `tools/package_cities.py` |
+| Big-city streets, gates or lane | `gen/Cities`, `gen/SuburbBand`; the build itself in `prototypes/` then `tools/package_cities.py` |
 | Harbour or pier | `gen/CityHarbour`, `gen/PortDecorator`; region-plans `towns[].port` |
 | Sea route path | `gen/SeaRoutes`, the `W` tiles in `<region>.features.txt` |
 | Landmark position or height | `<region>.places.json` landmark (`anchor`, `pad`, `offset`), region-plans `maps[].sites` / converter `LANDMARK_PADS`, `world/Anchoring` |

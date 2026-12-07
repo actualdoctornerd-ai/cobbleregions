@@ -29,7 +29,6 @@ public final class Tunnel {
     /** A cave route's grade-limited floor every ~FLOOR_STEP blocks (lazy, see floorProfile). */
     volatile double[] profile;
     /** Prototype (C-04): natural chambers open round this cave route's middle stretch (see hall). */
-    boolean natural;
     /** The Cobblemon ruins this cave's grottos get instead of its style's (places.json "ruin"), or null. */
     public String ruin;
     Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {

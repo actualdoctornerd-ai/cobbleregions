@@ -304,14 +304,6 @@ public final class CobbleRegionsCommand {
             break;
         }
 
-        if (Boolean.getBoolean("cobbleregions.skyStats") && s.sky != null) { // dev: sky islands over land, old vs new rule
-            double x0 = Double.MAX_VALUE, z0 = Double.MAX_VALUE, x1 = -Double.MAX_VALUE, z1 = -Double.MAX_VALUE;
-            for (Landmass lm : s.mask.landmasses) {
-                x0 = Math.min(x0, lm.originX - 3000); z0 = Math.min(z0, lm.originZ - 3000);
-                x1 = Math.max(x1, lm.originX + (double) lm.cols * lm.cell + 3000); z1 = Math.max(z1, lm.originZ + (double) lm.rows * lm.cell + 3000);
-            }
-            CobbleRegions.LOG.info("[Cobble Regions] " + s.sky.census(x0, z0, x1, z1));
-        }
         if (Boolean.getBoolean("cobbleregions.tunnelLog")) for (var pl : s.places) for (String line : pl.describeTunnels(4)) CobbleRegions.LOG.info("[Cobble Regions] tunnel {}", line);
         String colLog = System.getProperty("cobbleregions.columnLog"); // dev: "x0,z0,x1,z1,step;..." logs the shaping columns there
         if (colLog != null) for (String part : colLog.split(";")) {
@@ -350,20 +342,6 @@ public final class CobbleRegionsCommand {
                 server.halt(false);
             }));
             return;
-        }
-        if (Boolean.getBoolean("cobbleregions.oceanStats")) { // dev: spread of the natural continent noise over open ocean
-            java.util.List<Double> ns = new java.util.ArrayList<>();
-            double min = s.mask.cfg.oceanMin, max = s.mask.cfg.oceanMax;
-            for (int i = 0; i < 40000; i++) {
-                int x = 5000 + (i % 200) * 97, z = 5000 + (i / 200) * 97;
-                if (s.mask.sample(x, z).land() > 0) continue;
-                double v = rs.router().continents().compute(new DensityFunction.SinglePointContext(x, 0, z));
-                ns.add((v - min) / (max - min) * 2 - 1);
-            }
-            java.util.Collections.sort(ns);
-            StringBuilder sb = new StringBuilder("[Cobble Regions] natural continents percentiles:");
-            for (int q : new int[]{1, 5, 10, 25, 40, 50, 60, 75, 90, 95, 99}) sb.append(String.format(" p%d=%.3f", q, ns.get(ns.size() * q / 100)));
-            CobbleRegions.LOG.info(sb.toString());
         }
         String prop = System.getProperty("cobbleregions.previewOnStart");
         if (prop != null) {

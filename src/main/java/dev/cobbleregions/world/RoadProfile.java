@@ -1,5 +1,6 @@
 package dev.cobbleregions.world;
 
+import static dev.cobbleregions.util.Noise.smoothstep;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

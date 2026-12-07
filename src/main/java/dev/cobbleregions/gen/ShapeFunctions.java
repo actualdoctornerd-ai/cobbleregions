@@ -144,9 +144,8 @@ public final class ShapeFunctions {
      */
     public record Bias() implements DensityFunction.SimpleFunction {
         public static final MapCodec<Bias> MAP_CODEC = MapCodec.unit(Bias::new);
-        static final double STRENGTH = Double.parseDouble(System.getProperty("cobbleregions.caveBias", "0.3"));
+        static final double STRENGTH = 0.3;
         @Override public double compute(DensityFunction.FunctionContext ctx) {
-            if (!Places.VANILLA_CAVES) return 0;
             Column c = col(ctx);
             if (c.hallStyle() == null) return 0;
             int y = ctx.blockY();
@@ -172,8 +171,7 @@ public final class ShapeFunctions {
             if (c.cavern() != null && yy >= Math.floor(c.cavernFloor()) && yy < c.cavernTop() && !underDeck(c, yy)
                     && !(c.road() != null && c.roadEdge() <= 4 && yy >= c.flatH() - 8)) return -1; // a cavern never opens under a road
             if (c.hallStyle() != null && !(c.road() != null && c.roadEdge() <= 4 && yy >= c.flatH() - 8) && !underDeck(c, yy)
-                    && (Places.VANILLA_CAVES ? yy >= Math.floor(c.hallFloor()) && yy < Math.min(c.hallTop(), c.hallFloor() + c.hallClear())
-                        : Places.hallOpen(c, ctx.blockX(), yy, ctx.blockZ()))) return -1;   // a natural chamber: its trails, grottos and level ground
+                    && yy >= Math.floor(c.hallFloor()) && yy < Math.min(c.hallTop(), c.hallFloor() + c.hallClear())) return -1;   // a natural chamber: its trails, grottos and level ground
 
             int y = ctx.blockY();
             boolean open2 = carve2(c, y);   // a second cave route crossing here (floorShell)

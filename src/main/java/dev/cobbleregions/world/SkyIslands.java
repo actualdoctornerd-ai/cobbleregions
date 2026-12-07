@@ -80,39 +80,6 @@ public final class SkyIslands {
         return new Island(cx, cz, radius, baseY, depth, biome);
     }
 
-    /**
-     * Dev census over an area: island cells that roll an island, how many the old over-ocean test (centre and 8 rim
-     * points) let through, and how many of those the full grid test rejects (land, an islet or its shelf underneath).
-     */
-    public String census(double x0, double z0, double x1, double z1) {
-        int rolled = 0, oldOk = 0, newOk = 0, oldOverLand = 0;
-        for (int gx = (int) Math.floor(x0 / cfg.spacing); gx <= (int) Math.floor(x1 / cfg.spacing); gx++)
-            for (int gz = (int) Math.floor(z0 / cfg.spacing); gz <= (int) Math.floor(z1 / cfg.spacing); gz++) {
-                RandomSource r = RandomSource.create(seed + gx * 341873128712L + gz * 132897987541L);
-                if (r.nextDouble() >= cfg.chance) continue;
-                rolled++;
-                double s = cfg.spacing, radius = cfg.minRadius + r.nextDouble() * (cfg.maxRadius - cfg.minRadius), margin = radius * 1.3 + 4;
-                double cx = gx * s + margin + r.nextDouble() * Math.max(0, s - 2 * margin), cz = gz * s + margin + r.nextDouble() * Math.max(0, s - 2 * margin);
-                boolean old = true;
-                for (int i = -1; i < 8 && old; i++) {
-                    WorldMask.Sample m = mask.sample(i < 0 ? cx : cx + Math.cos(i * Math.PI / 4) * radius * 1.5, i < 0 ? cz : cz + Math.sin(i * Math.PI / 4) * radius * 1.5);
-                    if (m.land() > 0 || m.vanilla() > 0) old = false;
-                }
-                boolean now = islandForCell(gx, gz) != null;
-                if (old) oldOk++;
-                if (now) newOk++;
-                if (old && !now) {
-                    // what the old test missed: anything with land (landmass or islet) under the island itself?
-                    boolean land = false;
-                    for (double px = cx - radius * 1.4; px <= cx + radius * 1.4 && !land; px += 8) for (double pz = cz - radius * 1.4; pz <= cz + radius * 1.4 && !land; pz += 8)
-                        if (Math.hypot(px - cx, pz - cz) <= radius * 1.4 && mask.sample(px, pz).land() > 0.5) land = true;
-                    if (land) oldOverLand++;
-                }
-            }
-        return String.format("sky islands in %.0f..%.0f x %.0f..%.0f: %d cells rolled one; old rule placed %d (%d of them over land or an islet), new rule places %d",
-                x0, x1, z0, z1, rolled, oldOk, oldOverLand, newOk);
-    }
-
     /** The island whose footprint covers this column, if any. */
     public Island at(double x, double z) {
         Island is = islandForCell((int) Math.floor(x / cfg.spacing), (int) Math.floor(z / cfg.spacing));

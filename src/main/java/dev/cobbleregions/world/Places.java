@@ -1,5 +1,7 @@
 package dev.cobbleregions.world;
 
+import static dev.cobbleregions.util.Noise.smoothstep;
+import dev.cobbleregions.util.Noise;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -42,7 +44,6 @@ public final class Places {
      * only shaped after the village is laid out, so nothing farther may depend on the layout (or on its absence).
      */
     public static final double MASK_REACH_FADE = 72, MASK_REACH = 127;   // a long fade: a short one left a straight N-S/E-W seam (ridge) round towns
-    public static final double ROAD_MARGIN = 8;   // blocks of embankment beside a road
     public static final double DEFAULT_ROAD_WIDTH = 12, DEFAULT_TUNNEL_WIDTH = 9, ROAD_NARROWING = 4, MIN_ROAD_WIDTH = 4;
     /** Routes narrow to this half width (5 blocks wide) as they reach a town, over TOWN_TAPER blocks, to merge into its streets. */
     public static final double TOWN_HALF_WIDTH = 2.5, TOWN_TAPER = 80;
@@ -78,7 +79,6 @@ public final class Places {
 
     public boolean nearLandPad(double x, double z, double extra) { return padWork.nearLandPad(x, z, extra); }
 
-
     public boolean nearCaveMouth(double x, double z, double extra) { return caveWork.nearCaveMouth(x, z, extra); }
 
     public int[] landPadArea(String landmarkName) { return padWork.landPadArea(landmarkName); }
@@ -103,45 +103,40 @@ public final class Places {
 
     public double padRelief(Road r, double s, int side, boolean quick) { return padWork.padRelief(r, s, side, quick); }
 
-
     final Map<Long, Integer> padSiteHeights = new ConcurrentHashMap<>();
 
     /**
-     * R-07 ragged edges, on by default (-Dcobbleregions.padBlend=false turns them off): route and landmark pads and
+     * R-07 ragged edges: route and landmark pads and
      * cave-mouth mounds blend like natural ground instead of reading as smooth round grassy mounds. Their blend rings get
      * ragged edges (edgeNoise), keep more of the natural ground's own shape (density mixed over the outer two thirds of
      * the ring, not the outer eighth), mounds get lumpy flanks, and their steep parts stay bare rock
      * (SurfacePaintMixin, {@link #artificialSlope}).
      */
-    public static final boolean PAD_NATURAL = !"false".equalsIgnoreCase(System.getProperty("cobbleregions.padBlend"));
     static final double MOUND_LUMP = 3;   // blocks of lumps on a mouth mound's flank (R-07)
 
-    /** A pad's blend width factor: 1 (the round ring), or between 0.6 and 1 along a ragged edge (R-07). */
-    static double padEdge(double x, double z) { return PAD_NATURAL ? 0.8 + 0.2 * edgeNoise(x, z, 6) : 1; }
+    /** A pad's blend width factor: between 0.6 and 1 along a ragged edge (R-07). */
+    static double padEdge(double x, double z) { return 0.8 + 0.2 * edgeNoise(x, z, 6); }
 
     /** How soon a pad ring takes over the ground's shape from the natural density (see RING_CONTROL). */
-    static double padControl() { return PAD_NATURAL ? 3 : RING_CONTROL; }
+    static double padControl() { return 3; }
 
     /** Smooth value noise in about [-1, 1]: two octaves with 28- and 11-block cells; `salt` picks an independent field. */
     static double edgeNoise(double x, double z, int salt) {
-        return 0.65 * valueNoise(x / 28, z / 28, salt) + 0.35 * valueNoise(x / 11, z / 11, salt * 31 + 7);
+        return 0.65 * Noise.value2(x / 28, z / 28, salt) + 0.35 * Noise.value2(x / 11, z / 11, salt * 31 + 7);
     }
 
-    static double valueNoise(double fx, double fz, int salt) {
-        int ix = (int) Math.floor(fx), iz = (int) Math.floor(fz);
-        double tx = fx - ix, tz = fz - iz;
-        tx = tx * tx * (3 - 2 * tx); tz = tz * tz * (3 - 2 * tz);
-        double a = lattice(ix, iz, salt), b = lattice(ix + 1, iz, salt), c = lattice(ix, iz + 1, salt), d = lattice(ix + 1, iz + 1, salt);
-        return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
-    }
 
-    static double lattice(int ix, int iz, int salt) {
-        long h = ix * 0x9E3779B97F4A7C15L ^ iz * 0xC2B2AE3D27D4EB4FL ^ salt * 0x165667B19E3779F9L;
-        h ^= h >>> 31; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 29; h *= 0x94D049BB133111EBL; h ^= h >>> 32;
-        return (h >>> 11) * 0x1.0p-53 * 2 - 1;
-    }
 
     public boolean artificialSlope(int x, int z) { return columnWork.artificialSlope(x, z); }
+
+    /** Whether (origin) lies within `side` blocks beside a cave route's corridor and from `below` under its floor to
+     *  `above` over it. */
+    public boolean nearCaveRoute(net.minecraft.core.BlockPos origin, double side, int below, int above) {
+        double[] r = nearestCaveRoute(origin.getX(), origin.getZ(), 48);
+        if (r == null || r[0] >= r[2] + side) return false;
+        double floor = Math.floor(r[1]);
+        return origin.getY() >= floor - below && origin.getY() <= floor + above;
+    }
 
     public double roadHeightAt(Road r, double s) { return profileWork.roadHeightAt(r, s); }
 
@@ -153,7 +148,6 @@ public final class Places {
     static final double BRIDGE_END_HOLD = 8;
     /** A road's deck over the sea past a bridge span's end takes that span's style within this many blocks of it. */
     static final double OFFSHORE_DECK_STYLE = 48;
-
 
     /** Distance along road r from arc length s to its nearest bridge span (0 on the span, infinite if it has none). */
     static double spanDistance(Road r, double s) {
@@ -181,7 +175,6 @@ public final class Places {
         return rv.halfWidth * (1 + 0.28 * Math.sin(a / 170 * Math.PI * 2 + ph) + 0.14 * Math.sin(a / 61 * Math.PI * 2 + ph * 1.9));
     }
 
-
     public void profileAllRoads() { profileWork.profileAllRoads(); }
 
     public void dumpRoads(java.io.Writer w, int[] box, java.util.function.BiFunction<Integer, Integer, Column> column) throws java.io.IOException { profileWork.dumpRoads(w, box, column); }
@@ -200,32 +193,20 @@ public final class Places {
     public static final double SHOULDER = 3, MIN_BLEND = 16, MAX_BLEND = 48, OUTER_FADE = 8, CONNECTOR_BLEND = 16;
     public static final double MAX_MARGIN = SHOULDER + MAX_BLEND + OUTER_FADE;    // widest reach of a road's shaping past its edge
 
-
     double[] corridor(double x, double z, double edge, double h, double blend) { return profileWork.corridor(x, z, edge, h, blend); }
 
     final Map<Long, Double> smoothCache = new ConcurrentHashMap<>();
 
-
-
     static final double MAX_GRADE = 0.6;
     static final double TOWN_GRADE = 0.25, TOWN_EASE = 120; // gentler grade within ~TOWN_EASE blocks of a town end      // blocks of rise per block along the road (paved roads get half steps)
 
-
-
-
     static double clamp01(double v) { return Double.isNaN(v) ? 0 : Math.max(0, Math.min(1, v)); }
-
-
-
-
-
 
     /** Arc length at control node i (where the smoothed polyline passes it). */
     static double nodeArc(Road r, int i) {
         for (int j = 0; j < r.pt.length; j++) if (r.pt[j] >= i - 1e-9) return r.ps[j];
         return r.length();
     }
-
 
     public Road nearestRoad(double x, double z, double max) { return routeWork.nearestRoad(x, z, max); }
 
@@ -240,9 +221,6 @@ public final class Places {
     /** Headroom kept open over the level floor round a cave's structure, its ruins and where its passages come in: the
      *  vanilla-shaped cave around them has no level floor of its own (ShapeFunctions.Bias). */
     public static final double LEVEL_CLEAR = 7;
-    /** How the inside of natural caves is shaped: "vanilla" (default) lets Minecraft's own cave noise open it, biased
-     *  wider inside the cave (ShapeFunctions.Bias); "carve" is the earlier smooth carve (Places.hallOpen). */
-    public static final boolean VANILLA_CAVES = !"carve".equals(System.getProperty("cobbleregions.caveShape", "vanilla"));
     public static final double RIVER_BANK = 12, RIVER_BANK_MAX = 64, RIVER_FADE = 10;
 
     // ------------------------------------------------------------------------------------ parsing
@@ -280,16 +258,6 @@ public final class Places {
                 lm.name, towns.size(), roads.size(), tunnels.size(), caverns.size(), rivers.size() + " rivers, " + lakes.size() + " lakes", landmarks.size());
     }
 
-
-
-
-
-
-
-
-
-
-
     /** Through a switchback turn the road is this much wider (each side) and level for SWITCHBACK_LANDING blocks either side. */
     static final double SWITCHBACK_WIDEN = 1.5, SWITCHBACK_LANDING = 10;
     /**
@@ -301,22 +269,10 @@ public final class Places {
      */
     static final double DESCENT_STEEP = 2.5, DESCENT_GRADE = 0.3, DESCENT_GAP = 14;
 
-
-
-
-
-
-
-
-
-
-
-
     /** Nudge interior nodes so roads don't run in perfect grid lines. Ends and town/tunnel joins stay put. */
     static final double BEND_MIN = 170, BEND_MAX = 330; // blocks between bends (half a meander wavelength)
 
     double[][] wobble(double[] nx, double[] nz, List<Object> anchors, int seed) { return routeWork.wobble(nx, nz, anchors, seed); }
-
 
     /** Catmull-Rom through the nodes. Returns {x[], z[], t[]} (t = fractional node index, or arc length if !nodeParam). */
     static double[][] polyline(double[] nx, double[] nz, int sub, boolean nodeParam) {
@@ -345,10 +301,7 @@ public final class Places {
         return new double[][]{x, z, t};
     }
 
-
     volatile List<int[]>[] building;
-
-
 
     void addArea(int[] ref, int c0, int r0, int c1, int r1) { indexWork.addArea(ref, c0, r0, c1, r1); }
 
@@ -381,28 +334,19 @@ public final class Places {
 
     public static final double RIVER_WIDEN = 1.6, RIVER_MIN_WIDTH = 12, RIVER_SEEK = 72;
 
-
-
-
-
-
     public boolean covers(double x, double z) { return indexWork.covers(x, z); }
 
     public String token(double x, double z) { return indexWork.token(x, z); }
 
     public Object ownerAt(double x, double z) { return indexWork.ownerAt(x, z); }
 
-
     public double riverRidges(double x, double z, double natural) { return waterWork.riverRidges(x, z, natural); }
-
 
     public boolean riverValleysIndexed() { return waterWork.riverValleysIndexed(); }
 
     public Column column(int x, int z) { return columnWork.column(x, z); }
 
     public int landPadHeight(LandPad lp) { return padWork.landPadHeight(lp); }
-
-
 
     /** Signed distance (blocks, + inside) to the shore of a round lake, whose radius wobbles smoothly with the angle. */
     static double roundInside(Lake lk, double x, double z) {
@@ -412,25 +356,17 @@ public final class Places {
         return lk.radius * wob - Math.hypot(dx, dz);
     }
 
-
-
-
-
     public Lake lakeAt(double x, double z) { return waterWork.lakeAt(x, z); }
 
     double signedInside(boolean[] member, double x, double z) { return waterWork.signedInside(member, x, z); }
 
-
     public int lakeSurfaceAt(double x, double z) { return waterWork.lakeSurfaceAt(x, z); }
-
 
     public double cavernFloor(Cavern cv) { return caveWork.cavernFloor(cv); }
 
     public double townWeight(Town t, double x, double z) { return townShape.townWeight(t, x, z); }
 
     public double plateDistance(Town t, double x, double z) { return townShape.plateDistance(t, x, z); }
-
-
 
     /**
      * The town's built ground is known: flatten only that from now on. The blend widens with the relief around it (how far
@@ -443,8 +379,6 @@ public final class Places {
      * ground that mix held the hill up to a third of the way in and then let it go at once, a sheer wall at the city edge.
      */
     static final double RING_CONTROL = 8;
-
-
 
     /** Blocks from (x, z) to a town's mask boxes (its built ground), 0 inside. */
     static double maskDistance(Town t, double x, double z) {
@@ -463,7 +397,6 @@ public final class Places {
     public double distanceToTown(Town t, double x, double z) { return townShape.distanceToTown(t, x, z); }
 
     public double boxOutsideTown(Town t, int minX, int minZ, int maxX, int maxZ) { return townShape.boxOutsideTown(t, minX, minZ, maxX, maxZ); }
-
 
     /** {distance, fraction along segment} */
     static double[] project(double ax, double az, double bx, double bz, double x, double z) {
@@ -493,7 +426,6 @@ public final class Places {
     int seaLevel() { HeightEstimator e = estimator; return e == null ? 63 : e.seaLevel(); }
 
     public int townHeight(Town t) { return townShape.townHeight(t); }
-
 
     /** A route as parsed (tile-centre nodes, before curving), so it can be rebuilt once the routes it joins exist. */
     final class RouteSpec {
@@ -565,35 +497,13 @@ public final class Places {
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
     public double lakeInside(double x, double z) { return waterWork.lakeInside(x, z); }
 
-
-
-
-
     double rawNode(Road r, int i) { return profileWork.rawNode(r, i); }
-
-
 
     public List<String> describeTunnels(double step) { return caveWork.describeTunnels(step); }
 
     double tunnelFloor(Tunnel t, double s) { return caveWork.tunnelFloor(t, s); }
-
-
-
-
-
 
     /**
      * How far a cave route's floor ramps from a surface mouth down to its covered depth: TUNNEL_RAMP, or longer where the
@@ -604,24 +514,6 @@ public final class Places {
 
     /** Vanilla's cheese-cave noise for this world (set with the world's RandomState), or null before it exists. */
     public static volatile NormalNoise cheese;
-    /** How far chambers may open beside a natural cave route's centre line, beyond its half width. */
-    static final double HALL_REACH = 64;
-
-    /** Natural caves (tile caverns, and a side cavern off each long cave route): on unless -Dcobbleregions.naturalCaves
-     *  is "off"; a comma-separated list of names limits them to caves whose name contains one of them. */
-    static boolean naturalCave(String name) {
-        String v = System.getProperty("cobbleregions.naturalCaves", "all").strip();
-        if (v.equals("all")) return true;
-        for (String n : v.split(",")) if (!n.isBlank() && !n.strip().equals("off") && name.contains(n.strip())) return true;
-        return false;
-    }
-
-    /** Chambers round a cave route's own middle stretch (the first design; replaced by side caverns): only for routes
-     *  named in -Dcobbleregions.routeChambers (comma-separated). */
-    static boolean routeChambers(String name) {
-        for (String n : System.getProperty("cobbleregions.routeChambers", "").split(",")) if (!n.isBlank() && name.contains(n.strip())) return true;
-        return false;
-    }
 
     static double cheese(double x, double y, double z) {
         NormalNoise n = cheese;
@@ -637,24 +529,17 @@ public final class Places {
         return (a * (1 - fx) + b * fx) * (1 - fz) + (c * (1 - fx) + d * fx) * fz;
     }
 
-
-
     // ------------------------------------------------------------------------- side caverns (C-04)
 
     public final List<SideCavern> sideCaverns = new ArrayList<>();
 
     public double sideFloor(SideCavern sc) { return trailWork.sideFloor(sc); }
 
-
-
-
-
     double coverGround(double x, double z) { return trailWork.coverGround(x, z); }
 
     // ------------------------------------------------------------------------- summit cap (P-01)
 
     volatile List<LandPad> summitPads;
-
 
     /** How deep a chasm across a natural route's chamber drops below the route's floor. */
     static final double CHASM_DEPTH = 22;
@@ -666,30 +551,9 @@ public final class Places {
     public final List<Trail> trails = new ArrayList<>();
     static final double TRAIL_HALF = 2.5, GROTTO_R = 16;
 
-
     public boolean nearGrotto(double x, double z, double d) { return trailWork.nearGrotto(x, z, d); }
 
     public double grottoFloor(Trail tr) { return trailWork.grottoFloor(tr); }
-
-
-
-
-
-
-
-    /** Whether the block at height y of a chamber column is open: vanilla's cheese noise against a threshold that opens
-     *  the floor's walking band (save the odd pillar) and closes towards the walls and the roof. */
-    public static boolean hallOpen(Column c, int x, int y, int z) {
-        double f = c.hallFloor(), top = c.hallTop();
-        if (y < f || y >= top) return false;
-        if (y < f + c.hallClear()) return true;   // a side trail's path and the middle of a grotto
-        double n = cheese(x, y * 0.6667, z);
-        double t = (y - f) / (top - f);
-        if (y < f + 4 && c.hallOpen() > 0.1) return n < 0.9;
-        return n < 0.2 + 0.8 * c.hallOpen() - 1.1 * t * t;
-    }
-
-
 
     /** A surface mouth's position and outward direction {x, z, dx, dz} (unit), from its end of the polyline. */
     static double[] mouthDir(Tunnel t, boolean atA) {
@@ -699,8 +563,6 @@ public final class Places {
         double ol = Math.hypot(ox, oz);
         return ol > 0 ? new double[]{mx, mz, ox / ol, oz / ol} : new double[]{mx, mz, 0, 0};
     }
-
-
 
     /** Longest ramp from a surface mouth, as a share of the route and in blocks, and its target grade. */
     static final double MAX_RAMP = 400, MAX_RAMP_SHARE = 0.6, RAMP_GRADE = 0.3;
@@ -716,10 +578,6 @@ public final class Places {
      * sides falling MOUND_SLOPE per block up to MOUND_SIDE blocks beside the passage, its face 1.2 per block in front.
      */
     static final double MOUTH_REACH = TUNNEL_RAMP + 10, MOUND_COVER = 4, MOUND_SIDE = 46, MOUND_SLOPE = 0.6;
-
-
-
-
 
     // ------------------------------------------------------------------------------------ helpers
 
@@ -763,16 +621,10 @@ public final class Places {
 
     static List<String> strings(JsonObject o, String k) { return o.has(k) && !o.get(k).isJsonNull() ? options(o.get(k)) : List.of(); }
 
-    static double smoothstep(double a, double b, double x) {
-        double t = (x - a) / (b - a);
-        t = t < 0 ? 0 : t > 1 ? 1 : t;
-        return t * t * (3 - 2 * t);
-    }
 
     // ------------------------------------------------------------------------------------ underground points of interest
 
     final Map<Tunnel, double[]> tunnelBounds = new ConcurrentHashMap<>();
-
 
     public double[] nearestCaveRoute(double x, double z, double max) { return caveWork.nearestCaveRoute(x, z, max); }
 

@@ -1,5 +1,6 @@
 package dev.cobbleregions.world;
 
+import static dev.cobbleregions.util.Noise.smoothstep;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -195,23 +196,11 @@ public final class CaveTrails {
         return List.of("cobblemon:ruins/" + r);
     }
 
-    /** Side trails: two off each natural route's middle (on opposite sides), and in each natural cavern one from every
+    /** Side caverns off long cave routes, and in each natural cavern side trails: one from every
      *  passage end to its middle (the structure) and two out to its farthest tiles. */
     void buildTrails() {
         for (Tunnel t : host.tunnels) {
-            if (!t.natural && t.cave && t.endA == null && t.endB == null && t.length() >= SIDE_MIN_ROUTE && naturalCave(t.name)) addSideCavern(t);
-            if (!t.natural || t.length() < 500) continue;
-            int h = t.name.hashCode(), side = (h & 1) == 0 ? 1 : -1;
-            for (int i = 0; i < 2; i++, side = -side) {
-                double s = t.length() * (i == 0 ? 0.44 : 0.6);
-                double[] p = pointOn(t, s);
-                int hh = h * 31 + i;
-                double out = t.halfWidth + 48 + Math.floorMod(hh, 9), along = Math.floorMod(hh >>> 4, 31) - 15;
-                double bx = p[0] - p[3] * side * out + p[2] * along, bz = p[1] + p[2] * side * out + p[3] * along;
-                double drop = Math.floorMod(hh >>> 9, 12) - 8;
-                host.trails.add(new Trail(t.name + " grotto " + (i + 1), t.style, ruinFor(t.style, t.ruin, hh >>> 13),
-                        wigglePath(p[0], p[1], bx, bz, 6, hh), t, s, null, drop, true));
-            }
+            if (t.cave && t.endA == null && t.endB == null && t.length() >= SIDE_MIN_ROUTE) addSideCavern(t);
         }
         for (Cavern cv : host.caverns) {
             if (!cv.natural) continue;

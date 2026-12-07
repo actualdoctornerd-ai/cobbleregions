@@ -1,5 +1,6 @@
 package dev.cobbleregions.world;
 
+import static dev.cobbleregions.util.Noise.smoothstep;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -414,18 +415,6 @@ public final class Water {
             if (host.estimator != null) lk.rimH = hs;
         }
         return hs;
-    }
-
-    /** Natural ground just outside a round lake's shore in the direction of (x, z), interpolated between the samples. */
-    double rimAt(Lake lk, double x, double z) {
-        double[] hs = rimHeights(lk);
-        double a = Math.atan2(z - lk.cz, x - lk.cx);
-        if (a < 0) a += Math.PI * 2;
-        double f = a / (Math.PI * 2) * hs.length;
-        int i = (int) Math.floor(f) % hs.length;
-        double t = f - Math.floor(f);
-        t = t * t * (3 - 2 * t);
-        return hs[i] * (1 - t) + hs[(i + 1) % hs.length] * t;
     }
 
     /** The CobbleRegions lake whose water is at (x, z), or null. */

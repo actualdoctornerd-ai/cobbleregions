@@ -34,7 +34,7 @@ import java.util.regex.Pattern;
  * Replacements stand where the CCS NPC stood, facing the same way, and are copied from the INSTALLED datapack
  * ({@link PackWorkers}); without COBBLEVERSE the CCS staff stay. Everything that does something is kept: trainers and
  * gym leaders (their dialogue battles), trades, gifts, guides, named story NPCs, teleport pads, slot machines, item
- * balls. Only CobbleRegions worlds are touched; -Dcobbleregions.ccsNpcs=false turns this off. One summary line is logged per
+ * balls. Only CobbleRegions worlds are touched. One summary line is logged per
  * CCS template the first time it is placed.
  */
 public final class CcsNpcs {
@@ -46,7 +46,6 @@ public final class CcsNpcs {
             "chef", "sailor", "medium", "channeler", "black belt", "farmer", "employee", "cashier", "team rocket grunt");
     private static final Pattern SHOP = Pattern.compile("cobblemerchant open shop ([a-z0-9_.-]+:[a-z0-9_./-]+)");
 
-    private static volatile Boolean enabled;
     private static volatile Map<String, Dialogue> dialogues;
     private static volatile ResourceManager dialoguesFrom;
     private static volatile boolean reportedMissing;
@@ -56,12 +55,6 @@ public final class CcsNpcs {
 
     /** What a CCS dialogue does: heals (Nurse Joy), opens a shop, does anything else (battle, trade, gift...), or only talks. */
     record Dialogue(boolean heals, String shop, boolean acts) {}
-
-    static boolean enabled() {
-        Boolean e = enabled;
-        if (e == null) enabled = e = !"false".equalsIgnoreCase(System.getProperty("cobbleregions.ccsNpcs"));
-        return e;
-    }
 
     /** Called when a template is loaded, so placement can name it in the log. */
     public static void remember(StructureTemplate t, ResourceLocation id) { IDS.put(t, id); }
@@ -89,7 +82,7 @@ public final class CcsNpcs {
      * Tags that aren't CCS NPCs come back unchanged.
      */
     public static CompoundTag rewrite(ServerLevelAccessor level, CompoundTag tag) {
-        if (!enabled() || !"cobblemon:npc".equals(tag.getString("id"))) return tag;
+        if (!"cobblemon:npc".equals(tag.getString("id"))) return tag;
         String cls = tag.getString("NPCClass");
         if (!cls.startsWith("ccs:")) return tag;
         CobbleRegionsState s = CobbleRegionsState.get();

@@ -1229,9 +1229,8 @@ Repeat 1.x until a playtest finds only small things.
 ## Housekeeping
 
 ### K-11 Refactor for longevity (2026-12-06)
-- **Status:** in progress. Steps 0, 1, 2, 5 and 6 done; steps 3 (terrain repair passes and the chunk rule) and 4
-  (clean-up, incl. deleting the suburbs) not started: the maintainer went on to step 5. One Opus agent, one step at a
-  time; no other code agents in the areas a step touches.
+- **Status:** steps 0 to 6 done in code (claude, 2026-12-06); in-game check owed for steps 3 and 4 (W-02 with
+  them). One Opus agent, one step at a time; no other code agents in the areas a step touches.
 - **Plan:** [proposals/refactor-plan-2026-12-06.md](proposals/refactor-plan-2026-12-06.md), from the
   [code audit](proposals/code-audit-2026-12-06.md). Steps:
   - 0: baseline commit and before/after check;
@@ -1242,6 +1241,18 @@ Repeat 1.x until a playtest finds only small things.
   - 4: remaining clean-up (helpers, dead code, switches);
   - 5: file splits (K-02 to K-05);
   - 6: region facts into the maps (K-10).
+- **Step 3 done in code (2026-12-06):** a feature (tree, lake, geode...) may no longer write leaves, logs or plants
+  into a road's headroom, nor holes into the rock roof over our caves, from whichever chunk it starts in
+  (`gen/FeatureGuard`); roads are cleared in their own chunk only. Cavern roofs get the same rock shell as cave
+  routes; `gen/HoleCover` is gone. Lake water goes in at the aquifer stage (`RoadAquiferMixin`); the lake clean-up is
+  gone (`GuardianLakeMixin` keeps only the guardians' shores and frozen tops). Vanilla's first guess of the surface is
+  shaped like the final terrain, so cuts get the biome's ground: 8925 columns still needed `resurface` against 20525
+  before, in three test areas (Mahogany, Viridian, Celestic), so `resurface` stays for the rest.
+- **Step 4 done in code (2026-12-06):** suburbs deleted (homes, shops, fields and the `suburbs` switch; the lane and
+  gatehouses stay); old switches gone (`padBlend`, `caveShape`, `caveBias`, `naturalCaves`, `routeChambers` with the
+  route-chamber code, `ccsNpcs`, `oceanStats`, `skyStats`) and unused members; one `util/Noise`,
+  `CobbleRegionsState.boxInLake` and `noTreeZone`, `world/Reach`. Not done: biome names to tags (audit T1 row 9),
+  which would change ground in Terralith biomes without a check of their tags; left for step 5's file splits.
 - The 2026-12-06 playtest items are folded into steps 1, 2 and 6
   ([playtest-2026-12-06.md](agent-notes/playtest-2026-12-06.md)).
 - **Step 0 done (2026-12-06):** baseline committed (42ef37d); `python tools/snapshot.py` records and compares a

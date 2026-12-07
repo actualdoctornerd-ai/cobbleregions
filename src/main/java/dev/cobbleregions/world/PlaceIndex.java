@@ -57,8 +57,6 @@ public final class PlaceIndex {
             }
             if (t.cave) for (int s = 0; s < t.px.length - 1; s++)   // the cave floor banked up to the route (ROUTE_BANK)
                 addSegment(new int[]{13, ti, s}, t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], t.halfWidth + ROUTE_BANK + 1);
-            if (t.natural) for (int s = 0; s < t.px.length - 1; s++)   // the natural chambers round its middle stretch
-                addSegment(new int[]{10, ti, s}, t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], t.halfWidth + HALL_REACH);
             if (t.cave) for (int end = 0; end < 2; end++) {   // the level approach in front of each surface mouth
                 if ((end == 0 ? t.endA : t.endB) != null) continue;
                 double[] m = mouthDir(t, end == 0);

@@ -343,9 +343,45 @@ public final class CobbleRegionsState {
     /** Buildings CobbleRegions swaps into towns: no tree may start under or right beside one. */
     final List<int[]> treeFree = new java.util.concurrent.CopyOnWriteArrayList<>();
     public void addTreeFree(int minX, int minZ, int maxX, int maxZ) { treeFree.add(new int[]{minX, minZ, maxX, maxZ}); }
-    public boolean blocksTree(int x, int z) {
+
+    /**
+     * Where no tree, huge mushroom, boulder or bamboo may start (RoadClearanceMixin): on or right beside a road; in a
+     * city or its lane; under or beside a building swapped into a town; in a village's streets, plots or houses (a pale
+     * oak with its creaking heart round Lavender, a cherry in Eterna) plus 3 blocks; on a landmark's level pad and inner
+     * blend ring (the Mossdeep rocket's, the Lavaridge hot spring's); in or before a cave mouth (a canopy reaches ~4
+     * blocks); on a cave route's floor open to the sky (a spruce stood 41 blocks into Underground Path 5-6's open cut,
+     * C-02); in a route Pokemon Center's yard (about 5 blocks) or on a gatehouse's lot.
+     */
+    public boolean noTreeZone(int x, int z) {
+        Column c = column(x, z);
+        if (c.road() != null && c.roadEdge() <= 3.0) return true;
+        if (!cities.isEmpty() && dev.cobbleregions.gen.Cities.blocksTree(this, x, z)) return true;
         for (int[] b : treeFree) if (x >= b[0] - 4 && x <= b[2] + 4 && z >= b[1] - 4 && z <= b[3] + 4) return true;
+        if (c.town() != null) {
+            var boxes = townBoxes(c.town().name);
+            if (boxes != null) for (int[] b : boxes) if (x >= b[0] - 3 && x <= b[2] + 3 && z >= b[1] - 3 && z <= b[3] + 3) return true;
+        }
+        Places pl = placesAt(x, z);
+        if (pl == null) return false;
+        if (pl.nearLandPad(x, z, 12) || pl.nearCaveMouth(x, z, 4)) return true;
+        for (var pad : pl.pads) if (Math.hypot(x - pad.x, z - pad.z) <= (pad.gate ? pad.radius : 13)) return true;
         return false;
+    }
+
+    /** Whether a box has a corner or its middle in a map lake (L-02: nothing stands in a lake). */
+    public boolean boxInLake(int minX, int minZ, int maxX, int maxZ) {
+        int[][] pts = {{(minX + maxX) / 2, (minZ + maxZ) / 2}, {minX, minZ}, {maxX, minZ}, {minX, maxZ}, {maxX, maxZ}};
+        for (int[] q : pts) {
+            Places pl = placesAt(q[0], q[1]);
+            if (pl != null && !pl.lakes.isEmpty() && pl.lakeInside(q[0], q[1]) > -4) return true;
+        }
+        return false;
+    }
+
+    /** The cave-route part of {@link #noTreeZone}, which needs the feature's height. */
+    public boolean treeOnCaveRoute(net.minecraft.core.BlockPos origin) {
+        Places pl = placesAt(origin.getX(), origin.getZ());
+        return pl != null && pl.nearCaveRoute(origin, 4, 3, 12);
     }
 
     /**

@@ -721,8 +721,7 @@ public final class StructureCheck {
         // the band
         var gates = dev.cobbleregions.gen.SuburbBand.gateBoxes(p);
         for (int[] g : gates) boxes.add(new Object[]{"gatehouse", new BoundingBox(g[0], 0, g[1], g[2], 0, g[3])});
-        r.append("- suburb band: ").append(dev.cobbleregions.gen.SuburbBand.lots(p)).append(" buildings, ").append(dev.cobbleregions.gen.SuburbBand.fields(p))
-                .append(" fields, ").append(gates.size()).append(" gatehouse(s)").append('\n');
+        r.append("- city band: ").append(gates.size()).append(" gatehouse(s)").append('\n');
         List<String> plots = p.meta.placeholders.stream() // without the plots a building now stands on, and the gym's
                 .filter(n -> p.buildings.stream().noneMatch(bd -> bd.onPlot && bd.label.equals(p.town.name + ": " + n))
                         && !n.toLowerCase(java.util.Locale.ROOT).contains("gym")).toList();
