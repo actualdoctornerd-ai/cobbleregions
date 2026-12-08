@@ -157,13 +157,12 @@ public final class ShapeFunctions {
             if (c.road() != null && c.roadEdge() <= 4 && y >= c.flatH() - 8) return 0;
             // P-11: a cavern pillar, flaring out where it meets the floor and the roof
             if (!Double.isNaN(c.pillarR())) {
-                double flare = 1 + (Caves.PILLAR_FLARE - 1) * Math.max(1 - smooth((y - f) / 10.0), 1 - smooth((top - y) / 10.0));
+                double flare = 1 + (Caves.PILLAR_FLARE - 1) * Math.max(1 - dev.cobbleregions.util.Noise.smoothstep(0, 1, (y - f) / 10.0), 1 - dev.cobbleregions.util.Noise.smoothstep(0, 1, (top - y) / 10.0));
                 if (c.pillarD() < c.pillarR() * flare) return PILLAR;
             }
             double taper = Math.min(1, Math.min((y - f + 1) / 5.0, (top - y) / 8.0));
             return -STRENGTH * Math.min(1, c.hallOpen() * 2.5) * taper;
         }
-        static double smooth(double u) { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); }
         @Override public double minValue() { return -STRENGTH; }
         @Override public double maxValue() { return PILLAR; }
         @Override public KeyDispatchDataCodec<? extends DensityFunction> codec() { return KeyDispatchDataCodec.of(MAP_CODEC); }

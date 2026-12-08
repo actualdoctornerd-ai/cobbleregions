@@ -1,5 +1,6 @@
 package dev.cobbleregions.command;
 
+import dev.cobbleregions.world.Ground;
 import dev.cobbleregions.world.StructureReference;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -122,11 +123,6 @@ public final class Grounding {
         }
     }
 
-    /** Something that stands on (and is judged against) the ground: solid, not foliage, logs or plants. */
-    static boolean ground(BlockState st) {
-        return st.blocksMotion() && !st.is(BlockTags.LEAVES) && !st.is(BlockTags.LOGS);
-    }
-
     static boolean hollow(BlockState st) { return !st.blocksMotion() || st.is(BlockTags.LEAVES); }
 
     /** Measures a structure in its box (chunks must be generated). baseLo..baseHi: where to look for its lowest blocks (default the box's bottom 3 layers). */
@@ -200,7 +196,7 @@ public final class Grounding {
             int best = 0, open = 0;
             for (Direction d : new Direction[]{f, f.getOpposite()}) { // the outside is whichever open side differs most from the floor
                 m.set(x + d.getStepX(), y + 1, z + d.getStepZ());
-                if (ground(level.getBlockState(m))) continue; // a wall or a decorative door against one
+                if (Ground.solid(level.getBlockState(m))) continue; // a wall or a decorative door against one
                 open++;
                 int s = doorStep(level, m, x + d.getStepX(), z + d.getStepZ(), y);
                 if (Math.abs(s) > Math.abs(best)) best = s;
@@ -217,14 +213,14 @@ public final class Grounding {
     /** Ground outside a door at sill y (the door's lower block): its top minus the floor (y - 1); 2+ = the door is covered. */
     private static int doorStep(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z, int y) {
         m.set(x, y, z);
-        if (ground(level.getBlockState(m))) {
+        if (Ground.solid(level.getBlockState(m))) {
             int k = 0;
-            while (k < 4) { m.set(x, y + k + 1, z); if (!ground(level.getBlockState(m))) break; k++; }
+            while (k < 4) { m.set(x, y + k + 1, z); if (!Ground.solid(level.getBlockState(m))) break; k++; }
             return k + 1;
         }
         for (int yy = y - 1; yy >= y - 16; yy--) {
             m.set(x, yy, z);
-            if (ground(level.getBlockState(m))) return yy - (y - 1);
+            if (Ground.solid(level.getBlockState(m))) return yy - (y - 1);
         }
         return -16;
     }
@@ -235,11 +231,11 @@ public final class Grounding {
             m.set(x, y, z);
             BlockState st = level.getBlockState(m);
             if (!st.getFluidState().isEmpty() && !st.blocksMotion()) water = true;
-            if (ground(st)) {
+            if (Ground.solid(st)) {
                 // an overhang with headroom under it (a walkway deck, a bridge, an eave) is not ground against the walls
                 if (y > floor + 1) {   // (a thin slab of up to 4 blocks: a deck with its rail post and lamp)
                     int k = y - 1;
-                    while (k > y - 5) { m.set(x, k, z); if (!ground(level.getBlockState(m))) break; k--; }
+                    while (k > y - 5) { m.set(x, k, z); if (!Ground.solid(level.getBlockState(m))) break; k--; }
                     m.set(x, k, z); boolean a1 = level.getBlockState(m).isAir();
                     m.set(x, k - 1, z); boolean a2 = level.getBlockState(m).isAir();
                     if (a1 && a2) { y = k; continue; }

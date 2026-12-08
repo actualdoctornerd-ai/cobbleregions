@@ -1043,7 +1043,4 @@ public final class Cities {
         return false;
     }
 
-    static boolean isVegetation(BlockState st) {
-        return st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES) || RoadDecorator.isClutter(st);
-    }
 }

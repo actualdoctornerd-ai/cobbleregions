@@ -29,7 +29,7 @@ public abstract class RoadCarverMixin {
 
     private static final double CORRIDOR = 3;   // blocks beyond the road edge
     private static final int BELOW = 10, ABOVE = 6;
-    /** Blocks under a cavern pool's line kept from the carvers (its deepest bed, SurfacePaintMixin.POOL_HOLE, and 2). */
+    /** Blocks under a cavern pool's line kept from the carvers (its deepest bed, CavePaint.POOL_HOLE, and 2). */
     private static final int POOL_GUARD = 18;
 
     @Inject(method = "applyCarvers", at = @At("HEAD"))
@@ -79,7 +79,7 @@ public abstract class RoadCarverMixin {
                     mask.set(x, y, z);
                 }
             }
-            // a cavern's pool and its rim (SurfacePaintMixin.fillPool, painted before the carvers): a carver through it cut
+            // a cavern's pool and its rim (CavePaint.fillPool, painted before the carvers): a carver through it cut
             // open tunnels in the water, leaving faces of it standing on air
             double pool = c.poolTop();
             if (c.hallStyle() != null) for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {

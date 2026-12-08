@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Ground;
 import dev.cobbleregions.world.Port;
 import dev.cobbleregions.world.Town;
 import dev.cobbleregions.CobbleRegions;
@@ -487,7 +488,7 @@ public final class PortDecorator {
     }
 
     private static boolean soft(BlockState st) {
-        return st.isAir() || !st.getFluidState().isEmpty() || st.canBeReplaced() || st.is(BlockTags.LEAVES) || RoadDecorator.isClutter(st);
+        return st.isAir() || !st.getFluidState().isEmpty() || st.canBeReplaced() || st.is(BlockTags.LEAVES) || Ground.clutter(st);
     }
 
     /** Column of block from y down to the first solid block. */
@@ -504,7 +505,7 @@ public final class PortDecorator {
         for (int y = y0; y < y0 + h; y++) {
             m.set(x, y, z);
             BlockState st = level.getBlockState(m);
-            if (st.is(BlockTags.LOGS) || st.is(BlockTags.LEAVES) || RoadDecorator.isClutter(st)) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+            if (Ground.vegetation(st)) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
         }
     }
 

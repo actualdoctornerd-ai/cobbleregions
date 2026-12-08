@@ -716,7 +716,7 @@ public final class RouteNetwork {
         for (String id : structures) if (id.toLowerCase(java.util.Locale.ROOT).startsWith("legendarymonuments:lake_")) return null;
         double need = reach + LANDMARK_SHORE_GAP;
         if (host.waterWork.landLakeInside(x, z) < -need) return null;
-        for (Lake lk : host.lakes) if (lk.name.contains("crater") && (lk.radius > 0 ? roundInside(lk, x, z) : host.waterWork.signedInside(lk.member, x, z)) > -need) return null;
+        for (Lake lk : host.lakes) if (lk.crater && (lk.radius > 0 ? roundInside(lk, x, z) : host.waterWork.signedInside(lk.member, x, z)) > -need) return null;
         for (double rr = 8; rr <= 480; rr += 8)
             for (int a = 0; a < 48; a++) {
                 double ang = a * Math.PI / 24, qx = x + Math.cos(ang) * rr, qz = z + Math.sin(ang) * rr;

@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Ground;
 import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Pad;
 import dev.cobbleregions.world.Road;
@@ -227,13 +228,13 @@ public final class Waystones {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int g = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
         m.set(x, g, z);
-        while (g > level.getMinBuildHeight() && (level.getBlockState(m).isAir() || RoadDecorator.isClutter(level.getBlockState(m)))) m.set(x, --g, z);
+        while (g > level.getMinBuildHeight() && (level.getBlockState(m).isAir() || Ground.clutter(level.getBlockState(m)))) m.set(x, --g, z);
         m.set(x, g + 1, z);
         level.setBlock(m, Blocks.STONE_BRICKS.defaultBlockState(), 2);
         for (int k = 2; k <= 4; k++) {
             m.set(x, g + k, z);
             BlockState st = level.getBlockState(m);
-            if (!st.isAir() && (RoadDecorator.isClutter(st) || st.is(BlockTags.LOGS))) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+            if (!st.isAir() && (Ground.clutter(st) || st.is(BlockTags.LOGS))) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
         }
         put(level, block, x, g + 1, z, facing);
         CobbleRegions.LOG.info("[Cobble Regions] {}: waystone at {} {} {} (on a stone base: no other spot worked)", key, x, g + 2, z);
@@ -255,13 +256,13 @@ public final class Waystones {
             for (int g = g0; g >= g0 - 5; g--) {
                 m.set(x, g, z);
                 BlockState ground = level.getBlockState(m);
-                if (ground.isAir() || RoadDecorator.isClutter(ground)) continue;
+                if (ground.isAir() || Ground.clutter(ground)) continue;
                 if (!ground.getFluidState().isEmpty() || ground.getCollisionShape(level, m).isEmpty() || Math.abs(g - (y - 1)) > 6) break;
                 boolean free = true;
                 for (int k = 1; k <= 2; k++) {
                     m.set(x, g + k, z);
                     BlockState st = level.getBlockState(m);
-                    if (!(st.isAir() || RoadDecorator.isClutter(st))) { free = false; break; }
+                    if (!(st.isAir() || Ground.clutter(st))) { free = false; break; }
                 }
                 if (!free) break;
                 if (!s.claimWaystone(key)) return false;
@@ -330,13 +331,13 @@ public final class Waystones {
         for (int g = y + 2; g >= y - 3; g--) {
             m.set(x, g, z);
             BlockState ground = level.getBlockState(m);
-            if (ground.isAir() || RoadDecorator.isClutter(ground)) continue;
+            if (ground.isAir() || Ground.clutter(ground)) continue;
             if (!ground.getFluidState().isEmpty() || ground.getCollisionShape(level, m).isEmpty()) break;
             boolean free = true;
             for (int k = 1; k <= 2; k++) {
                 m.set(x, g + k, z);
                 BlockState st = level.getBlockState(m);
-                if (!(st.isAir() || RoadDecorator.isClutter(st))) { free = false; break; }
+                if (!(st.isAir() || Ground.clutter(st))) { free = false; break; }
             }
             if (!free) break;
             if (!s.claimWaystone(key)) return;
@@ -620,7 +621,7 @@ public final class Waystones {
         for (int y = g + 1; y <= g + 2; y++) {
             m.set(x, y, z);
             BlockState st = level.getBlockState(m);
-            if (!(st.isAir() || RoadDecorator.isClutter(st))) return false;
+            if (!(st.isAir() || Ground.clutter(st))) return false;
         }
         if (!s.claimWaystone(key)) return false;
         put(level, block, x, g, z, facing);

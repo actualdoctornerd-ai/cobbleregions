@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Ground;
 import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Pad;
 import dev.cobbleregions.world.Road;
@@ -205,7 +206,7 @@ public final class SuburbBand {
                 m.set(x, y, z);
                 BlockState st = level.getBlockState(m);
                 if (st.isAir()) continue;
-                if (rim && !Cities.isVegetation(st) && y > floor + 1) continue; // the verge: only plants go
+                if (rim && !Ground.vegetation(st) && y > floor + 1) continue; // the verge: only plants go
                 level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
             }
             for (int y = floor - 1; y >= floor - 10; y--) {

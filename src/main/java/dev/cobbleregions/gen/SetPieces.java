@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Ground;
 import dev.cobbleregions.world.Landmark;
 import dev.cobbleregions.world.Port;
 import dev.cobbleregions.world.Road;
@@ -86,13 +87,11 @@ public final class SetPieces {
         t.placeInWorld(level, origin, origin, st, RandomSource.create(origin.asLong()), 2);
     }
 
-    static boolean solid(BlockState st) { return st.blocksMotion() && !st.is(BlockTags.LEAVES) && !st.is(BlockTags.LOGS); }
-
     /** Fills from y down (air, water, plants, foliage) until solid ground, at most depth blocks. */
     static void fillDown(WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int y, int z, BlockState with, int depth) {
         for (int yy = y; yy > y - depth; yy--) {
             m.set(x, yy, z);
-            if (solid(level.getBlockState(m))) return;
+            if (Ground.solid(level.getBlockState(m))) return;
             level.setBlock(m, with, 2);
         }
     }
@@ -571,7 +570,7 @@ public final class SetPieces {
                     for (int y = top - 1; y >= top - 40; y--) {
                         m.set(x, y, z);
                         BlockState st = level.getBlockState(m);
-                        if (solid(st)) break;
+                        if (Ground.solid(st)) break;
                         level.setBlock(m, edge ? (((x + y + z) & 3) == 0 ? Blocks.MOSSY_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState()
                                 : Blocks.STONE.defaultBlockState(), 2);
                     }
@@ -881,7 +880,7 @@ public final class SetPieces {
             if (t < len) {   // over the water: a stone-brick causeway, walls along its sides
                 if (edge) continue;
                 clearPlants(level, m, x, z, floor, floor + 6);
-                for (int y = floor + 1; y <= floor + 4; y++) { m.set(x, y, z); if (solid(level.getBlockState(m))) level.setBlock(m, air, 2); }
+                for (int y = floor + 1; y <= floor + 4; y++) { m.set(x, y, z); if (Ground.solid(level.getBlockState(m))) level.setBlock(m, air, 2); }
                 m.set(x, floor, z);
                 level.setBlock(m, brick, 2);
                 if (Math.abs(l) == CAUSEWAY_HALF && t % 6 == 3) { m.set(x, floor + 1, z); level.setBlock(m, Blocks.LANTERN.defaultBlockState(), 2); }

@@ -1438,6 +1438,22 @@ Repeat 1.x until a playtest finds only small things.
   byte-identical except those new keys and Lavender's tiles.
 - **Size:** L (each step S to L)
 
+### K-12 Code audit, 2026-12-08
+- **Status:** quick fixes and the paint split done (claude, 2026-12-08); the rest todo.
+- **Done:** the crater lake test uses `Lake.crater`, not the name; one smoothstep (`Noise.smoothstep`); the solid,
+  plant and vegetation checks are in `world/Ground` (`solid`, `clutter`, `vegetation`, `topBlock`);
+  `SurfacePaintMixin` is a thin hook into `gen/SurfacePaint` (ground and water), `gen/RoadPaint` and `gen/CavePaint`.
+  Code moved unchanged.
+- **Left:**
+  - `Columns.column` (515 lines): one pass for roads, bridges, towns, water, caves and shells. Split it into steps,
+    checked by comparing many sample columns before and after.
+  - `RoadProfile.profile` (362 lines), the same.
+  - `RoadCarverMixin` and `RoadClearanceMixin` mostly guard caves now: rename them, and keep the feature rules in one
+    place with `FeatureGuard`.
+  - Files over 900 lines: `Cities`, `SeaRoutes`, `StructureCheck`, `SetPieces` (one class per set piece).
+  - The four top-ground scans (`RoadDecorator.ground`, `PortDecorator.groundTop`, `Ground.topBlock`, `TownGround`)
+    skip different blocks on purpose; merge only with a check that nothing moves.
+
 ### K-01 Fix stale doc paths after the docs move
 - **Status:** todo (wait until codex's batch lands)
 - **Size:** S

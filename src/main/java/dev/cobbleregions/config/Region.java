@@ -34,10 +34,9 @@ public record Region(boolean circle, double minX, double minZ, double maxX, doub
         double d = outsideDistance(x, z);
         if (d <= 0) return 1;
         if (d >= blend) return 0;
-        return 1 - smooth(d / blend);
+        return 1 - dev.cobbleregions.util.Noise.smoothstep(0, 1, d / blend);
     }
 
     public boolean contains(double x, double z) { return outsideDistance(x, z) <= 0; }
 
-    static double smooth(double t) { return t * t * (3 - 2 * t); }
 }

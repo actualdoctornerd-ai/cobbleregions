@@ -115,7 +115,7 @@ public final class Landmass {
                 if (!Double.isNaN(hgt)) {
                     target[i] = hgt;
                 } else {
-                    double t = smooth(clamp01(sdf[i] * cell / Math.max(1, cfg.inlandDistance)));
+                    double t = dev.cobbleregions.util.Noise.smoothstep(0, 1, sdf[i] * cell / Math.max(1, cfg.inlandDistance));
                     target[i] = cfg.coastContinentalness + (cfg.inlandContinentalness - cfg.coastContinentalness) * t;
                 }
             }
@@ -412,5 +412,4 @@ public final class Landmass {
     }
 
     static double clamp01(double v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-    static double smooth(double t) { return t * t * (3 - 2 * t); }
 }

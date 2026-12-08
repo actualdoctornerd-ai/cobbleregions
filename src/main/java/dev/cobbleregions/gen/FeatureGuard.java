@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Ground;
 import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.CobbleRegionsState;
 import dev.cobbleregions.world.Places;
@@ -27,7 +28,7 @@ public final class FeatureGuard {
     public static void exit() { DEPTH.get()[0]--; }
 
     /**
-     * R-09: a road's own top block, as {@link dev.cobbleregions.mixin.SurfacePaintMixin} painted it. Features took it
+     * R-09: a road's own top block, as {@link RoadPaint} painted it. Features took it
      * away on Victory Road's mountain roads (a simple block of air, Terralith's powder snow), leaving bare dirt in
      * shattered patches. The road decorator runs after features and is not one, so it still sets its own blocks.
      */
@@ -45,7 +46,7 @@ public final class FeatureGuard {
         if (DEPTH.get()[0] <= 0) return false;
         if (roadTop(p)) return true;
         boolean hollow = st.isAir() || !st.getFluidState().isEmpty();
-        if (!hollow && !st.is(BlockTags.LOGS) && !RoadDecorator.isClutter(st)) return false;
+        if (!hollow && !st.is(BlockTags.LOGS) && !Ground.clutter(st)) return false;
         CobbleRegionsState s = CobbleRegionsState.get();
         if (s == null || s.places.isEmpty()) return false;
         Column c = s.column(p.getX(), p.getZ());

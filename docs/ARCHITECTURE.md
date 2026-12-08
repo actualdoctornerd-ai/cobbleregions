@@ -111,7 +111,7 @@ these two.
 
 | Class | Hook | What it does |
 |---|---|---|
-| `mixin/SurfacePaintMixin` | `NoiseBasedChunkGenerator.buildSurface` TAIL | Paints road surfaces (`gen/Palettes`), builds bridge decks (`gen/Bridges`) and plank bridges at the waterline, drains tunnels and gives them a styled floor and lanterns. Runs before trees, so vegetation stays off roads by itself. |
+| `mixin/SurfacePaintMixin` | `NoiseBasedChunkGenerator.buildSurface` TAIL | Calls `gen/SurfacePaint`: ground and water there, road surfaces in `gen/RoadPaint` (`gen/Palettes`), bridge decks in `gen/Bridges`, cave floors, lanterns, rails and pools in `gen/CavePaint`. Runs before trees, so vegetation stays off roads by itself. |
 
 ### 4. Carvers and aquifers
 
@@ -327,10 +327,10 @@ fresh world.
 | Mountain too low or flat ground too rough | `<region>.elevation.txt`, `elevationLevels`, `gen/MaskedErosion`; converter `ELEVATION_FIXES` |
 | Wrong biome in an area | converter `BIOME_FIXES` / `SMOOTHING` (`tools/convert_atlas.py`), then `MultiNoiseBiomeSourceMixin` |
 | Biome missing without Terralith | `biomeFallbacks` (converter `BIOME_FALLBACKS`), `world/BiomeFallbacks` |
-| Road gap, jump or steep stretch | `Places` road routing and grade (`Road`, `RouteSpec`), `ShapeFunctions`, `SurfacePaintMixin`, `RoadCarverMixin` |
+| Road gap, jump or steep stretch | `Places` road routing and grade (`Road`, `RouteSpec`), `ShapeFunctions`, `gen/RoadPaint`, `RoadCarverMixin` |
 | Road flooded or cut by water | `RoadAquiferMixin`, `Places` rivers and lakes (lake water also goes in there) |
 | Bridge not joined or in the wrong place | `Places` bridge spans, `gen/Bridges`, `RoadDecorator` (rails) |
-| Cave route mouth, floor or lanterns | `Places.Tunnel` and `Cavern`, `ShapeFunctions.Carve`, `SurfacePaintMixin` |
+| Cave route mouth, floor or lanterns | `Places.Tunnel` and `Cavern`, `ShapeFunctions.Carve`, `gen/CavePaint` |
 | Town ground jagged or at the wrong level | `Places` town level and blend, `ShapeFunctions`, `CobbleRegionsState.buildFoundations` |
 | Building floating, raised or buried | `world/Anchoring`, `world/StructureReference`, `ChunkGeneratorMixin` swap-in; audit with `command/Grounding` |
 | Wrong building in a town, or too few buildings | converter town tables (`TOWN_BUILDINGS`, `VILLAGE_STYLE`), `ChunkGeneratorMixin` (inserts, cap) |

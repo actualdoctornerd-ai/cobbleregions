@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Ground;
 import dev.cobbleregions.world.CobbleRegionsState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,6 +49,6 @@ public final class WaterDecks {
     private static void set(WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int y, int z, BlockState st) {
         m.set(x, y, z);
         BlockState old = level.getBlockState(m);
-        if (old.isAir() || !old.getFluidState().isEmpty() && old.canBeReplaced() || RoadDecorator.isClutter(old)) level.setBlock(m, st, 2);
+        if (old.isAir() || !old.getFluidState().isEmpty() && old.canBeReplaced() || Ground.clutter(old)) level.setBlock(m, st, 2);
     }
 }

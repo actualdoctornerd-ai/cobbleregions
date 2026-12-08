@@ -14,7 +14,7 @@ implement what comes back.
   or stone. The theme adds floor and ceiling patches (`cave_decor/*` features: moss and vines, amethyst, sculk, magma
   and basalt, ice, rubble). None start near a cave route's walkway (`RoadClearanceMixin`).
 - A natural cavern's floor dips fill with water, or lava in volcanic caves, up to a line 8 blocks under its floor
-  (`Columns` sets `Column.poolTop`, `SurfacePaintMixin.fillPool` fills it, `RoadCarverMixin` keeps carvers out of
+  (`Columns` sets `Column.poolTop`, `CavePaint.fillPool` fills it, `RoadCarverMixin` keeps carvers out of
   it). Routes and trails that run below the line keep dry, with a shore beside them.
   Check spots (seed 5631482889): Mt. Silver (-2420, 52, 230), Dark Cave (-3380, 6, -580).
 - Spawns are ours: a Cobblemon spawn file per cave lists the species below, each only in that cave's biome. Nothing

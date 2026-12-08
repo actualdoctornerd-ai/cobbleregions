@@ -110,7 +110,7 @@ public final class Places {
      * cave-mouth mounds blend like natural ground instead of reading as smooth round grassy mounds. Their blend rings get
      * ragged edges (edgeNoise), keep more of the natural ground's own shape (density mixed over the outer two thirds of
      * the ring, not the outer eighth), mounds get lumpy flanks, and their steep parts stay bare rock
-     * (SurfacePaintMixin, {@link #artificialSlope}).
+     * (SurfacePaint, {@link #artificialSlope}).
      */
     static final double MOUND_LUMP = 3;   // blocks of lumps on a mouth mound's flank (R-07)
 

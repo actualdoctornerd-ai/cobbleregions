@@ -23,7 +23,7 @@ Each chunk goes through these statuses. Different chunks are at different status
 | `structure_references` | The chunk records every start within 8 chunks whose pieces reach it. | A start's pieces must stay within 8 chunks of its start chunk, or the far pieces are never built. This is why `Anchoring` clamps its moves. |
 | `biomes` | Biomes are sampled (one per 4x4x4). | `MultiNoiseBiomeSourceMixin`, `CityBiome`, cave biomes. |
 | `noise` | The final density fills the chunk with stone, air, water and lava. Aquifers decide the fluid. The Beardifier adds or removes ground round nearby structure pieces. | `MaskedContinents/Erosion/Ridges` and `ShapeFunctions` (Keep, Target, Carve, Bias) live here. `RoadAquiferMixin` keeps cuts dry. |
-| `surface` | Surface rules paint grass, dirt, sand and so on, by depth below the surface. | `SurfacePaintMixin` paints roads, decks and tunnel floors at its TAIL. |
+| `surface` | Surface rules paint grass, dirt, sand and so on, by depth below the surface. | `SurfacePaintMixin` paints roads, decks and tunnel floors at its TAIL (`gen/SurfacePaint`). |
 | `carvers` | Old-style caves and ravines are cut, and they're flooded below the fluid level. | They run after our painting. `RoadCarverMixin` marks the road corridor in the carving mask so carvers skip it. |
 | `features` | Structure pieces and features are placed, step by step (see below). The worldgen heightmaps are replaced by the final ones. | Foundations, aprons, cuts, cities, road finishing (`ChunkGeneratorMixin` at `applyBiomeDecoration` TAIL) run here. |
 | `initialize_light`, `light`, `spawn`, `full` | Light, initial mobs, conversion to a normal chunk. | Rarely matters, except that blocks placed with the wrong update flags can leave lighting or fluid glitches. |
@@ -75,7 +75,7 @@ structures unless something stops them.
   (`MOTION_BLOCKING` and others) come after.
 - `ChunkGenerator.getBaseHeight(x, z, type, ...)` doesn't read blocks. It **evaluates the noise column**. That
   includes our shaping, but not surface paint, carvers, features or structures. Chunk mods may not have primed the
-  `_WG` heightmaps (`SurfacePaintMixin` scans for the real top block for this reason).
+  `_WG` heightmaps (`Ground.topBlock` scans for the real top block for this reason).
 
 ### Structures
 
@@ -163,7 +163,7 @@ Carve only what must be exact (a road bed, a tunnel corridor). Then check that t
 
 **Pattern:** a late pass "fixes" the blocks, so a broken plan looks fine in logs and half-fine in game.
 **Examples:** roads in a waterside town's blend ring were pulled under the water and painted as planks on the water
-(`SurfacePaintMixin.paintRoad`, Floaroma Route 205). Foundations filled 24 blocks of stone under a harbour, leaving
+(`RoadPaint`, then `SurfacePaintMixin.paintRoad`, Floaroma Route 205). Foundations filled 24 blocks of stone under a harbour, leaving
 a square slab in the deep ocean (`Cities`, "nothing is filled under it"). A cave mouth sat below the river beside
 it, leaving an unsupported water wall (Wayward Cave, `mouthFloor`).
 **Rule:** if the fallback fires, the plan was wrong. Fix the plan (the grade, the level, the footprint). Make the
@@ -205,7 +205,7 @@ Answer these in your task notes first:
    (carvers, structures, features in later steps, the neighbours' features)?
 2. **What can it see?** Its own column (noise), its own chunk, a 3x3 region (features), or only the plan? Does the
    answer depend on chunk order or thread?
-3. **Who else writes these blocks or this height?** Search `Places.column`, `ShapeFunctions`, `SurfacePaintMixin`,
+3. **Who else writes these blocks or this height?** Search `Places.column`, `ShapeFunctions`, `gen/SurfacePaint` (with `RoadPaint` and `CavePaint`),
    `buildFoundations` (aprons, cuts), `Cities`, `RoadDecorator`, `FeatureGuard`, `RoadAquiferMixin`, beards, and
    vanilla features.
 4. **Which height reference** (natural, shaped or actual; box bottom or entrance floor)? Is it the same one the other

@@ -327,7 +327,7 @@ public final class StructureCheck {
                     m.set(x, y, z);
                     BlockState st = level.getBlockState(m);
                     if (st.isAir()) continue;
-                    if (onRoad && y <= g + 3 && (dev.cobbleregions.gen.RoadDecorator.isClutter(st) || st.is(net.minecraft.tags.BlockTags.LOGS))) { clutter++; break; }
+                    if (onRoad && y <= g + 3 && (dev.cobbleregions.world.Ground.clutter(st) || st.is(net.minecraft.tags.BlockTags.LOGS))) { clutter++; break; }
                     if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath().equals("waystone")) waystones++;
                     else if (st.is(net.minecraft.tags.BlockTags.FENCES)) fences++;
                     else if (st.is(net.minecraft.world.level.block.Blocks.LANTERN)) lanterns++;

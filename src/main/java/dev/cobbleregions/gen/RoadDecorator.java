@@ -1,5 +1,6 @@
 package dev.cobbleregions.gen;
 
+import dev.cobbleregions.world.Ground;
 import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Fork;
 import dev.cobbleregions.world.Road;
@@ -69,7 +70,7 @@ public final class RoadDecorator {
             for (int y = top + 1; y <= top + HEADROOM; y++) {
                 m.set(x, y, z);
                 BlockState st = level.getBlockState(m);
-                if (isClutter(st) || st.is(BlockTags.LOGS)) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+                if (Ground.clutter(st) || st.is(BlockTags.LOGS)) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
             }
         }
 
@@ -164,8 +165,8 @@ public final class RoadDecorator {
             BlockState st = level.getBlockState(m);
             if (!st.is(Blocks.GRASS_BLOCK) && !st.is(Blocks.DIRT) && !st.is(Blocks.PODZOL)) continue;
             m.set(x, top + 1, z);
-            if (!level.getBlockState(m).isAir() && !isClutter(level.getBlockState(m))) continue;
-            if (isClutter(level.getBlockState(m))) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+            if (!level.getBlockState(m).isAir() && !Ground.clutter(level.getBlockState(m))) continue;
+            if (Ground.clutter(level.getBlockState(m))) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
             m.set(x, top, z);
             level.setBlock(m, Blocks.DIRT_PATH.defaultBlockState(), 2);
         }
@@ -249,7 +250,7 @@ public final class RoadDecorator {
         for (int y = g + 1; y <= g + h; y++) {
             m.set(x, y, z);
             BlockState st = level.getBlockState(m);
-            if (isClutter(st) || st.is(BlockTags.LOGS)) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+            if (Ground.clutter(st) || st.is(BlockTags.LOGS)) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
         }
     }
 
@@ -359,35 +360,10 @@ public final class RoadDecorator {
         for (int y = Math.min(max, from); y > min; y--) {
             m.set(x, y, z);
             BlockState st = level.getBlockState(m);
-            if (st.isAir() || isClutter(st) || isStep(st) || isDecor(st)) continue;
+            if (st.isAir() || Ground.clutter(st) || isStep(st) || isDecor(st)) continue;
             return y;
         }
         return NONE;
-    }
-
-    /** Things that shouldn't stand on a road: plants, leaves, thin snow, mushrooms, cacti. */
-    public static boolean isClutter(BlockState st) {
-        if (st.isAir() || !st.getFluidState().isEmpty()) return false;
-        if (st.is(Blocks.SNOW)) return st.getValue(SnowLayerBlock.LAYERS) < 4;
-        return st.is(BlockTags.LEAVES) || st.canBeReplaced() || st.is(BlockTags.FLOWERS) || st.is(BlockTags.SAPLINGS)
-                || st.is(Blocks.CACTUS) || st.is(Blocks.SUGAR_CANE) || st.is(Blocks.BAMBOO) || st.is(Blocks.SWEET_BERRY_BUSH)
-                || st.is(Blocks.BROWN_MUSHROOM_BLOCK) || st.is(Blocks.RED_MUSHROOM_BLOCK) || st.is(Blocks.MUSHROOM_STEM)
-                || st.is(Blocks.MOSS_CARPET) || st.is(Blocks.PINK_PETALS) || st.is(Blocks.COCOA) || st.is(Blocks.BEE_NEST)
-                || st.getBlock() instanceof net.minecraft.world.level.block.BushBlock || modPlant(st);
-    }
-
-    private static final java.util.Map<net.minecraft.world.level.block.Block, Boolean> MOD_PLANTS = new java.util.concurrent.ConcurrentHashMap<>();
-
-    /** Cobblemon berry trees, apricorns, mints and other mods' plants (by block id): clutter on a road like any plant. */
-    private static boolean modPlant(BlockState st) {
-        return MOD_PLANTS.computeIfAbsent(st.getBlock(), b -> {
-            var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
-            if (id.getNamespace().equals("minecraft") || id.getNamespace().equals("waystones")) return false;
-            String n = id.getPath();
-            return n.endsWith("_berry") || n.endsWith("_berries") || n.contains("berry_bush") || n.contains("apricorn") || n.endsWith("_mint")
-                    || n.contains("flower") || n.contains("mushroom") && !n.contains("block") || n.endsWith("_sapling") || n.contains("revival_herb")
-                    || n.contains("medicinal_leek") || n.contains("big_root") || n.contains("energy_root") || n.contains("vivichoke") || n.contains("pep_up");
-        });
     }
 
     /** Logs and the posts, signs, lanterns and fires CobbleRegions puts beside roads: never "ground". */

@@ -456,7 +456,7 @@ public final class Water {
     double landLakeInside(double x, double z) {
         double best = -1e9;
         for (Lake lk : host.lakes) {
-            if (lk.name.contains("crater")) continue;
+            if (lk.crater) continue;
             if (lk.radius > 0 && Math.hypot(x - lk.cx, z - lk.cz) > lk.radius * 1.4 + 200) continue;
             best = Math.max(best, lk.radius > 0 ? roundInside(lk, x, z) : signedInside(lk.member, x, z));
         }
