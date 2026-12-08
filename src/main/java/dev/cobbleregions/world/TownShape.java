@@ -38,6 +38,26 @@ public final class TownShape {
         return townDistance(t, x, z);   // a city whose build isn't planned (its village fallback): its tiles
     }
 
+    /** The nearest point {x, z} of the town's level ground (plateDistance's plate, mask or tiles) to (x, z). */
+    double[] nearestPlatePoint(Town t, double x, double z) {
+        if (t.mask == null && t.city == null) {
+            double r = Math.hypot(x - t.cx, z - t.cz);
+            return r <= t.plateR || r <= 0 ? new double[]{x, z} : new double[]{t.cx + (x - t.cx) / r * t.plateR, t.cz + (z - t.cz) / r * t.plateR};
+        }
+        double best = Double.MAX_VALUE;
+        double[] at = {x, z};
+        if (t.mask != null) for (int[] b : t.mask) {
+            double nx = Math.max(b[0], Math.min(b[2] + 1, x)), nz = Math.max(b[1], Math.min(b[3] + 1, z)), d = Math.hypot(nx - x, nz - z);
+            if (d < best) { best = d; at = new double[]{nx, nz}; }
+        }
+        else for (int[] c : t.cells) {
+            double x0 = host.lm.originX + (double) c[1] * host.lm.cell, z0 = host.lm.originZ + (double) c[0] * host.lm.cell;
+            double nx = Math.max(x0, Math.min(x0 + host.lm.cell, x)), nz = Math.max(z0, Math.min(z0 + host.lm.cell, z)), d = Math.hypot(nx - x, nz - z);
+            if (d < best) { best = d; at = new double[]{nx, nz}; }
+        }
+        return at;
+    }
+
     /** Whether a box (block coords) lies on the town's level ground: inside its plate (or a city's mask) plus the margin. */
     public boolean onPlate(Town t, int minX, int minZ, int maxX, int maxZ) {
         for (int[] q : new int[][]{{minX, minZ}, {maxX, minZ}, {minX, maxZ}, {maxX, maxZ}})

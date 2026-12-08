@@ -149,6 +149,23 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
 - **Problem:** maintainer, 2026-12-07: "the 3 lakes should not have caverns. Those are already built onto the
   lakes"; the caves "are a bit too large ... tone them all down by about 30%".
 
+### C-13 Cave mouths buried by a town or pad level, or raised over the ground
+- **Status:** fixed in code (claude, 2026-12-08), in-game check owed; Kanto–Johto regenerated round the changed
+  routes in Cobble Regions 1208. Cause: the town/pad level clamp (`Caves.mouthFloor`) reached 96 blocks from a town's
+  map cells, but a town levels only its plate, so mouths near Cerulean, Blackthorn, Lavender and the League came out
+  20–115 blocks under the ground. Fix: the clamp measures from the level plate (`TownShape.plateDistance`); a mouth
+  more than `MOUTH_SLACK` (4) under the plate-blended ground runs on underground toward the nearest plate point until
+  the ground matches (`Caves.placeMouths`); no mouth sits more than 4 above its natural ground. `tunnelLog` explains
+  each mouth's floor. **Check in game:** Cerulean Cave 440,155,-1083; Underground Path 5–6 439,150,-999; Dragon's Den
+  -2837,112,-757; Ice Path -2805,88,-913. **Still open:** Rock Tunnel B (1002,64,-673) has a 10-block natural ridge
+  16–24 blocks out (only the mouth point is checked, not the way out); outside Kanto–Johto, Oreburgh Gate B (16 under),
+  Unova Victory Road A (46 under, floor grade) and Seaside Cave B (32 under, held by its road).
+- **Size:** M
+- **Where:** `world/Caves` (`mouthFloor`, `placeMouths`), `world/TownShape`, `world/Places.setEstimator`
+- **Problem:** maintainer 2026-12-08: clean up cave entrances, especially odd cases where they "come out well above
+  the ground near them, like out the side of a cave or a cliff, or where they come out far below ground", most of all
+  where a city or the Pokémon League cuts out a lot of space.
+
 ### P-14 Mt. Coronet's north entrance at Spear Pillar
 - **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Causes: (1) the summit's plateau cap (pad + 6)
   cut the mouth's mound flat, so the passage lay roofless as a straight-walled trench for ~50 blocks; (2) in front of a

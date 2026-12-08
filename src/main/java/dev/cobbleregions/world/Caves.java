@@ -125,6 +125,19 @@ public final class Caves {
         }
         for (Tunnel t : host.tunnels) if (t.cave) for (int end = 0; end < 2; end++) {
             if ((end == 0 ? t.endA : t.endB) != null) continue;
+            // how the mouth's floor was set, and the natural ground round it (r 24 and 48: min / median / max)
+            StringBuilder why = new StringBuilder();
+            double floor = Math.floor(tunnelFloor(t, end == 0 ? 0 : t.length()));
+            mouthFloor(t, end == 0, why);
+            double mx = end == 0 ? t.ax : t.bx, mz = end == 0 ? t.az : t.bz;
+            StringBuilder ring = new StringBuilder();
+            for (double rr : new double[]{24, 48}) {
+                double[] g = new double[16];
+                for (int k = 0; k < 16; k++) g[k] = host.estimate(mx + rr * Math.cos(k * Math.PI / 8), mz + rr * Math.sin(k * Math.PI / 8));
+                java.util.Arrays.sort(g);
+                ring.append(String.format(" r%.0f %.0f/%.0f/%.0f", rr, g[0], g[8], g[15]));
+            }
+            out.add(String.format("%s mouth %s at %d,%d: floor %.0f;%s; natural ring%s", t.name, end == 0 ? "A" : "B", (int) mx, (int) mz, floor, why, ring));
             boolean met = false;
             for (Road r : host.roads) for (Object a : r.nodeAnchor) met |= a == t;
             if (!met) out.add(String.format("%s mouth %s: no road anchored to this route", t.name, end == 0 ? "A" : "B"));
@@ -223,16 +236,24 @@ public final class Caves {
         return base * (1 - ramp) + Math.min(base, ground - TUNNEL_COVER) * ramp;
     }
 
-    /** Floor height of a cave route's surface mouth at (x, z): a landmark pad's height there, else the natural ground. */
     /**
      * A surface mouth's floor: mouthFloor(x, z), but never further above or below a town its road runs straight into than
-     * that road can climb (TOWN_GRADE near the town, MAX_GRADE beyond). A mouth on the hillside right beside a town
-     * (Ice Path's east mouth, 40 blocks from Blackthorn and 22 above it) is cut into the slope instead, so the road
-     * meets it at a walkable grade rather than climbing what it can and then stepping up to it.
+     * that road can climb (TOWN_GRADE near the town, MAX_GRADE beyond), and within a walkable grade of a town or landmark
+     * pad close by. These only ever lower it into the ground: a mouth stands at most MOUTH_SLACK over its own ground (it
+     * was raised onto a ledge: Diglett's Cave by Pewter, 11 over the flat land). A mouth they lower deep into a hillside
+     * runs on to the foot of the slope instead (placeMouths).
      */
-    double mouthFloor(Tunnel t, boolean atA) {
-        double x = atA ? t.ax : t.bx, z = atA ? t.az : t.bz;
-        double f = mouthFloor(x, z);
+    double mouthFloor(Tunnel t, boolean atA) { return mouthFloor(t, atA, null); }
+
+    /** mouthFloor, noting in `why` (dev log, may be null) each clamp that moved it. */
+    double mouthFloor(Tunnel t, boolean atA, StringBuilder why) {
+        return mouthFloorAt(t, atA, atA ? t.ax : t.bx, atA ? t.az : t.bz, why);
+    }
+
+    /** mouthFloor for the end `atA` of t if it lay at (x, z) (placeMouths tries points out along its direction). */
+    double mouthFloorAt(Tunnel t, boolean atA, double x, double z, StringBuilder why) {
+        double ground = mouthFloor(x, z), f = ground;
+        if (why != null) why.append(String.format(" ground %.0f", f));
         for (Road r : host.roads) for (int i = 0; i < r.nx.length; i++) {
             if (r.nodeAnchor[i] != t || t.nearerA(r.nx[i], r.nz[i]) != atA) continue;
             double si = i == 0 ? 0 : i == r.nx.length - 1 ? r.length() : nodeArc(r, i);
@@ -240,25 +261,32 @@ public final class Caves {
                 if (e == i || !(r.nodeAnchor[e] instanceof Town tn)) continue;
                 double L = Math.abs(si - (e == 0 ? 0 : r.length()));
                 double reach = 0.9 * (TOWN_GRADE * Math.min(L, TOWN_EASE) + MAX_GRADE * Math.max(0, L - TOWN_EASE));
-                double th = host.townShape.townHeight(tn);
+                double th = host.townShape.townHeight(tn), was = f;
                 f = Math.max(th - reach, Math.min(th + reach, f));
+                if (why != null && f != was) why.append(String.format(" -> %.0f (road %s to %s at %.0f, %.0f away)", f, r.name, tn.name, th, L));
             }
         }
         // P4: a mouth that opens onto a town or a landmark's pad (Victory Road beside the League's plateau) takes its height,
         // within a walkable grade over the gap, even if the mouth then sits cut into the hill.
         for (Town tn : host.towns) {
             if (tn.onWater) continue;
-            double d = host.townShape.townDistance(tn, x, z);
+            double d = host.townShape.plateDistance(tn, x, z);   // to its level ground (not its map tiles: a village levels a disc round its middle)
             if (d > MOUTH_PLACE_REACH) continue;
-            double th = host.townShape.townHeight(tn), reach = 2 + TOWN_GRADE * d;
+            double th = host.townShape.townHeight(tn), reach = 2 + TOWN_GRADE * d, was = f;
             f = Math.max(th - reach, Math.min(th + reach, f));
+            if (why != null && f != was) why.append(String.format(" -> %.0f (town %s at %.0f, %.0f away)", f, tn.name, th, d));
         }
         for (LandPad lp : host.landPads) {
             double d = Double.MAX_VALUE;
             for (double[] c : lp.circles) d = Math.min(d, Math.max(0, Math.hypot(x - c[0], z - c[1]) - c[2]));
             if (d > MOUTH_PLACE_REACH) continue;
-            double ph = host.padWork.landPadHeight(lp), reach = 2 + TOWN_GRADE * d;
+            double ph = host.padWork.landPadHeight(lp), reach = 2 + TOWN_GRADE * d, was = f;
             f = Math.max(ph - reach, Math.min(ph + reach, f));
+            if (why != null && f != was) why.append(String.format(" -> %.0f (pad %s at %.0f, %.0f away)", f, lp.group, ph, d));
+        }
+        if (f > ground + MOUTH_SLACK) {
+            if (why != null) why.append(String.format(" -> %.0f (no higher than its ground + %.0f)", ground + MOUTH_SLACK, MOUTH_SLACK));
+            f = ground + MOUTH_SLACK;
         }
         // Never below a river or lake beside it: Wayward Cave's mouth sat on a river bank 3-4 blocks under the water, so
         // its level approach stood in the river with a wall of water hanging beside it.
@@ -267,8 +295,97 @@ public final class Caves {
             double w = host.waterWork.waterTop(x + rr * Math.cos(a * Math.PI / 8), z + rr * Math.sin(a * Math.PI / 8));
             if (!Double.isNaN(w)) wet = Math.max(wet, w);
         }
+        if (why != null && wet > f) why.append(String.format(" -> %.0f (water)", wet));
         f = Math.max(f, wet);   // waterTop already stands 2-3 above the water
         return f;
+    }
+
+    /** How far a mouth's floor may stand off its own ground (over it, or under it before it is moved: placeMouths). */
+    static final double MOUTH_SLACK = 4;
+
+    /**
+     * Once the terrain is known: a surface mouth whose floor a town or landmark pad nearby pulls more than MOUTH_SLACK under
+     * its ground (mouthFloor) runs on underground towards that place, to the first point where the ground has come down to
+     * the floor there (at the latest its level ground), so it opens at the foot of the slope facing it. It used to open where the
+     * map put it, in a square pit up to 115 blocks deep in the hillside (Victory Road by Ever Grande, Route 211 by Eterna,
+     * Cerulean Cave, Ice Path and Dragon's Den by Blackthorn). Ends a road is pinned to stay put (the road meets them
+     * there). Returns whether any moved.
+     */
+    boolean placeMouths() {
+        boolean moved = false;
+        for (Tunnel t : host.tunnels) {
+            if (!t.cave) continue;
+            for (boolean atA : new boolean[]{true, false}) {
+                if (!t.surfaceEnd(atA) || roadAtEnd(t, atA)) continue;
+                double ex = atA ? t.ax : t.bx, ez = atA ? t.az : t.bz;
+                double buried = placeGround(ex, ez) - mouthFloorAt(t, atA, ex, ez, null);
+                if (buried <= MOUTH_SLACK) continue;
+                double[] to = pullingPlace(ex, ez);
+                double[] hit = null;
+                if (to != null) {
+                    double len = Math.hypot(to[0] - ex, to[1] - ez), ux = (to[0] - ex) / len, uz = (to[1] - ez) / len;
+                    for (double d = Math.min(4, len); hit == null; d = Math.min(d + 4, len)) {
+                        double qx = ex + ux * d, qz = ez + uz * d;
+                        if (!Double.isNaN(host.waterWork.waterTop(qx, qz))) break;   // never on into a river or lake
+                        if (placeGround(qx, qz) - mouthFloorAt(t, atA, qx, qz, null) <= MOUTH_SLACK) hit = new double[]{qx, qz, d};
+                        if (d >= len) break;
+                    }
+                }
+                if (hit == null) {
+                    CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} lies {} blocks under its ground; no lower ground on the way to the place that sets it",
+                            t.name, atA ? "A" : "B", (int) buried);
+                    continue;
+                }
+                t.extendEnd(atA, hit[0], hit[1]);
+                moved = true;
+                CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} ({} blocks under its ground) runs on {} blocks to {} {}",
+                        t.name, atA ? "A" : "B", (int) buried, (int) hit[2], (int) hit[0], (int) hit[1]);
+            }
+        }
+        return moved;
+    }
+
+    /** The nearest edge point {x, z} of the town or landmark pad within MOUTH_PLACE_REACH that holds a mouth at (x, z)
+     *  lowest (mouthFloorAt: its height + 2 + TOWN_GRADE per block), or null. */
+    double[] pullingPlace(double x, double z) {
+        double best = Double.MAX_VALUE;
+        double[] at = null;
+        for (Town tn : host.towns) {
+            if (tn.onWater) continue;
+            double d = host.townShape.plateDistance(tn, x, z);
+            if (d > MOUTH_PLACE_REACH) continue;
+            double lim = host.townShape.townHeight(tn) + 2 + TOWN_GRADE * d;
+            if (lim >= best) continue;
+            at = host.townShape.nearestPlatePoint(tn, x, z);
+            best = lim;
+        }
+        for (LandPad lp : host.landPads) for (double[] c : lp.circles) {
+            double r = Math.hypot(x - c[0], z - c[1]), d = Math.max(0, r - c[2]);
+            if (d > MOUTH_PLACE_REACH || r <= 0) continue;
+            double lim = host.padWork.landPadHeight(lp) + 2 + TOWN_GRADE * d;
+            if (lim >= best) continue;
+            best = lim;
+            at = new double[]{c[0] + (x - c[0]) / r * c[2], c[1] + (z - c[1]) / r * c[2]};
+        }
+        return at;
+    }
+
+    /** The ground a mouth would open onto at (x, z): a landmark pad's level on it, else the natural ground drawn towards a
+     *  town's level across its plate's blend ring (TownShape.townWeight; the strongest town there). */
+    double placeGround(double x, double z) {
+        double g = mouthFloor(x, z), w = 0, th = g;
+        for (Town tn : host.towns) {
+            if (tn.onWater) continue;
+            double tw = host.townShape.townWeight(tn, x, z);
+            if (tw > w) { w = tw; th = host.townShape.townHeight(tn); }
+        }
+        return th * w + g * (1 - w);
+    }
+
+    /** Whether a road is pinned to this end of the route. */
+    boolean roadAtEnd(Tunnel t, boolean atA) {
+        for (Road r : host.roads) for (int i = 0; i < r.nx.length; i++) if (r.nodeAnchor[i] == t && t.nearerA(r.nx[i], r.nz[i]) == atA) return true;
+        return false;
     }
 
     /** How far round a surface mouth river and lake water lifts its floor (its level approach, APRON_SIDE, plus 8). */

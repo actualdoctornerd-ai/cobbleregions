@@ -313,11 +313,14 @@ public final class Places {
         if (this.estimator != null) return;
         this.estimator = e;
         townShape.setPlateBlends();
-        // Now the terrain is known: rivers move onto the low ground nearby, then the lookup index follows them.
+        // Now the terrain is known: mouths a town or pad pulls deep into a hillside run on to the foot of the slope (before
+        // the rivers, which keep off the mouths)
+        boolean mouthsMoved = caveWork.placeMouths();
+        // rivers move onto the low ground nearby, then the lookup index follows them.
         for (River rv : rivers) waterWork.seekValley(rv);
         // Set pieces that need the terrain to be planned (the Mt. Chimney cable car's station pads): added now, before any chunk.
         boolean padsAdded = dev.cobbleregions.gen.SetPieces.planPads(this);
-        if (!rivers.isEmpty() || padsAdded) indexWork.buildIndex();
+        if (!rivers.isEmpty() || padsAdded || mouthsMoved) indexWork.buildIndex();
     }
 
     public LandPad addLandPad(String group, double x, double z, double radius, double blend) { return padWork.addLandPad(group, x, z, radius, blend); }
