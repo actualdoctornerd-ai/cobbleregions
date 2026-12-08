@@ -184,7 +184,8 @@ slightly conspicuous square under the ice (minor). The ring is fixed in code 202
 ### In-game checks owed from the 2026-12-07 fixes
 On a fresh world (seed 5631482889 shows the reported spots): H-04 Pallet's Center and Mart, R-08 Viridian's
 streets (-961,-106), R-09 (-1714,-275 and -1698,-333), M-04 (-1313,-153), C-08 (-1646,24 and -1640,-120), C-10
-(-2052,-345), C-11 (-1651,-1422), P-14 (-7240,11230), L-02 (-8966,12680) and P-15 Lavaridge.
+(-2052,-345), C-11 (-1651,-1422), P-14 (-7240,11230), L-02 (-8966,12680) and P-15 Lavaridge. Cave decor and pools:
+Mt. Silver (-2420,52,230) and Dark Cave (-3380,6,-580); lava pools untested.
 
 ---
 

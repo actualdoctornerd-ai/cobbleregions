@@ -379,6 +379,12 @@ public final class Caves {
     static final double PILLAR_CLEAR = 6, PILLAR_MIN_HEAD = 22;
     /** A cavern this many map tiles or more gets pillars (not the lake guardians' chambers or Tohjo Falls). */
     static final int PILLAR_MIN_TILES = 20;
+    /** A natural cavern's pools stand this far under its level, in the dips of its floor (Columns). */
+    public static final int POOL_BELOW = 8;
+    /** No pool within this many blocks of a cave route's edge where the route runs down at or under its line. */
+    static final double POOL_ROUTE_CLEAR = 10;
+    /** How far from a low trail or route its shore reaches (the floor at the line + 1 within 3, then down 1 in 1). */
+    static final double POOL_SHORE = 16;
 
     double rampLength(Tunnel t, boolean atA) {
         Double v = atA ? t.rampA : t.rampB;

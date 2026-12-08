@@ -67,12 +67,21 @@ public abstract class RoadClearanceMixin {
             if (deny) cir.setReturnValue(false);
             return;
         }
-        if (f instanceof net.minecraft.world.level.levelgen.feature.WaterloggedVegetationPatchFeature) {
+        if (f instanceof net.minecraft.world.level.levelgen.feature.VegetationPatchFeature) {
             // C-02: lush caves' clay pools (water over a clay bowl, radius up to 7) landed on Lake Acuity's entrance floor:
-            // standing water in the corridor. None starts within its reach (up to 7) of a cave route's corridor.
+            // standing water in the corridor. None starts within its reach of a cave route's corridor; nor do the cave
+            // decoration's floor patches (pools, rubble, crystal, sculk, magma, ice, moss: radius up to 8). Ceiling
+            // patches start at the roof, above this band, and may hang over a route.
             if (!CobbleRegionsState.isOverworld(generator)) return;
             var pl = s.placesAt(origin.getX(), origin.getZ());
-            if (pl != null && pl.nearCaveRoute(origin, 12, 6, 16)) cir.setReturnValue(false);
+            if (pl != null && pl.nearCaveRoute(origin, 14, 6, 8)) cir.setReturnValue(false);
+            return;
+        }
+        if (f instanceof net.minecraft.world.level.levelgen.feature.BlockColumnFeature) {
+            // cave vines hang from the roof (up to ~25 long): none over a cave route's walkway
+            if (!CobbleRegionsState.isOverworld(generator)) return;
+            var pl = s.placesAt(origin.getX(), origin.getZ());
+            if (pl != null && pl.nearCaveRoute(origin, 3, 0, 40)) cir.setReturnValue(false);
             return;
         }
         if (f instanceof net.minecraft.world.level.levelgen.feature.PointedDripstoneFeature || f instanceof net.minecraft.world.level.levelgen.feature.DripstoneClusterFeature

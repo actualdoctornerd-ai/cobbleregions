@@ -80,7 +80,8 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "cobbleregions:cave_decor/rubble"
     ],
     [
       "minecraft:freeze_top_layer"

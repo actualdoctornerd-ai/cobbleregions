@@ -80,7 +80,11 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "cobbleregions:cave_decor/lush_floor",
+      "cobbleregions:cave_decor/lush_ceiling",
+      "cobbleregions:cave_decor/lush_vines",
+      "cobbleregions:cave_decor/lush_spores"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -29,6 +29,8 @@ public abstract class RoadCarverMixin {
 
     private static final double CORRIDOR = 3;   // blocks beyond the road edge
     private static final int BELOW = 10, ABOVE = 6;
+    /** Blocks under a cavern pool's line kept from the carvers (its deepest bed, SurfacePaintMixin.POOL_HOLE, and 2). */
+    private static final int POOL_GUARD = 18;
 
     @Inject(method = "applyCarvers", at = @At("HEAD"))
     private void cobbleregions$protectRoads(WorldGenRegion region, long seed, RandomState randomState, BiomeManager biomes, StructureManager structures,
@@ -73,6 +75,19 @@ public abstract class RoadCarverMixin {
                 }
                 int f = (int) Math.floor(c.cavernFloor());
                 for (int y = Math.max(minY, f - dev.cobbleregions.gen.ShapeFunctions.FLOOR_SHELL); y < Math.min(maxY + 1, f); y++) {
+                    if (mask == null) mask = proto.getOrCreateCarvingMask(step);
+                    mask.set(x, y, z);
+                }
+            }
+            // a cavern's pool and its rim (SurfacePaintMixin.fillPool, painted before the carvers): a carver through it cut
+            // open tunnels in the water, leaving faces of it standing on air
+            double pool = c.poolTop();
+            if (c.hallStyle() != null) for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                double np = s.column(x + d[0], z + d[1]).poolTop();
+                if (!Double.isNaN(np) && !(np <= pool)) pool = np;
+            }
+            if (!Double.isNaN(pool)) {
+                for (int y = Math.max(minY, (int) pool - POOL_GUARD); y <= Math.min(maxY, (int) pool + 1); y++) {
                     if (mask == null) mask = proto.getOrCreateCarvingMask(step);
                     mask.set(x, y, z);
                 }

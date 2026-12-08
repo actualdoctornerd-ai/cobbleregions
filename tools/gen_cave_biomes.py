@@ -14,7 +14,8 @@ Rules (decided 2026-12-04): only these tables spawn in a cave biome; levels are 
 least 20, and 55-65 for anything whose usual range reaches 55+; water species spawn in the cave's water and on a rod.
 P-11 (2026-12-07): every species' whole evolution line spawns (see family()).
 
-VANILLA_DATA may be '-' to rewrite only the spawn tables and cave_biomes.json (the biome copies stay as they are)."""
+VANILLA_DATA may be '-' to rewrite the spawn tables, cave_biomes.json and the decoration (the biome copies keep their
+base features)."""
 import json, os, re, sys, unicodedata, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -78,6 +79,110 @@ BUCKETS = ('common', 'uncommon', 'rare', 'ultra-rare')
 # Base-biome features that would fill a cave route or chamber: large dripstone columns, dripstone clusters and stalactites
 # (Mt. Moon's route came out full of them), and lush caves' clay pools (water on the path).
 DROP = {'minecraft:large_dripstone', 'minecraft:dripstone_cluster', 'minecraft:pointed_dripstone', 'minecraft:lush_caves_clay'}
+
+# Themed decoration and pools (maintainer 2026-12-07: "themed decor + pools"). Our own placed features, appended to the
+# vegetal decoration step in DECOR_ORDER (a fixed order across every biome, so there is no feature order cycle), kept off
+# the cave routes by RoadClearanceMixin. Each named cave gets its theme's set. (Pools are in the caverns' floors:
+# Columns, SurfacePaintMixin.fillPool.)
+LUSH = {'slowpoke_well', 'whirl_islands', 'seaside_cave', 'tohjo_falls', 'meteor_falls', 'union_cave', 'wellspring_cave',
+        'grand_underground_southwest', 'grand_underground_southeast'}
+CRYSTAL = {'mt_moon', 'chargestone_cave'}
+DARK = {'dark_cave', 'turnback_cave'}
+VOLCANIC = {'fiery_path', 'stark_mountain', 'scorched_slab'}
+ICE = {'ice_path', 'seafoam_islands', 'shoal_cave', 'giant_chasm', 'grand_underground_northern'}
+THEMES = {'lush': ['lush_floor', 'lush_ceiling', 'lush_vines', 'lush_spores'], 'crystal': ['crystal_floor', 'crystal_ceiling'],
+          'dark': ['dark_floor', 'dark_veins'], 'volcanic': ['volcanic_floor'], 'ice': ['ice_floor'], 'stone': ['rubble']}
+DECOR_ORDER = ['rubble', 'crystal_floor', 'crystal_ceiling', 'dark_floor', 'dark_veins', 'volcanic_floor', 'ice_floor',
+               'lush_floor', 'lush_ceiling', 'lush_vines', 'lush_spores']
+DECOR_NS = 'cobbleregions:cave_decor/'
+
+
+def theme(slug):
+    for name, group in (('lush', LUSH), ('crystal', CRYSTAL), ('dark', DARK), ('volcanic', VOLCANIC), ('ice', ICE)):
+        if slug in group: return name
+    return 'stone'
+
+
+def decorate(b, slug):
+    """The biome's features with this cave's decoration (any earlier decoration replaced)."""
+    steps = [[f for f in step if not f.startswith(DECOR_NS)] for step in b['features']]
+    t = theme(slug)
+    want = set(THEMES[t])
+    steps[9] += [DECOR_NS + k for k in DECOR_ORDER if k in want]
+    b['features'] = steps
+    return b
+
+
+def _w(*entries):
+    return {'type': 'minecraft:weighted_state_provider', 'entries': [{'weight': w, 'data': st} for w, st in entries]}
+
+
+def _b(name, **props):
+    return {'Name': 'minecraft:' + name, **({'Properties': props} if props else {})}
+
+
+def _patch(ground, veg, chance, radius, surface='floor', water=False, depth=1):
+    return {'type': 'minecraft:waterlogged_vegetation_patch' if water else 'minecraft:vegetation_patch', 'config': {
+        'replaceable': '#minecraft:moss_replaceable', 'ground_state': ground,
+        'vegetation_feature': {'feature': {'type': 'minecraft:simple_block', 'config': {'to_place': veg}}, 'placement': []},
+        'surface': surface, 'depth': depth, 'extra_bottom_block_chance': 0.5 if water else 0.0, 'vertical_range': 5,
+        'vegetation_chance': chance, 'xz_radius': {'type': 'minecraft:uniform', 'min_inclusive': radius[0], 'max_inclusive': radius[1]},
+        'extra_edge_column_chance': 0.4}}
+
+
+def _blob(patch, tries=7, spread=5):
+    """Small patches scattered round one spot: an irregular blob (one vegetation patch is a square)."""
+    return {'type': 'minecraft:random_patch', 'config': {'tries': tries, 'xz_spread': spread, 'y_spread': 2,
+                                                         'feature': {'feature': patch, 'placement': []}}}
+
+
+def _ref_veg(ground, veg_id, radius, surface='floor'):
+    p = _patch(ground, AIR, 0.0, radius, surface)
+    p['config']['vegetation_feature'] = {'feature': veg_id, 'placement': []}
+    p['config']['vegetation_chance'] = 0.6 if surface == 'floor' else 0.1
+    return p
+
+
+def _place(feature, count, up=False):
+    return {'feature': feature, 'placement': [
+        {'type': 'minecraft:count', 'count': count}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform', 'min_inclusive': {'above_bottom': 0}, 'max_inclusive': {'absolute': 256}}},
+        {'type': 'minecraft:environment_scan', 'direction_of_search': 'up' if up else 'down', 'max_steps': 12,
+         'target_condition': {'type': 'minecraft:solid'},
+         'allowed_search_condition': {'type': 'minecraft:matching_blocks', 'blocks': ['minecraft:air', 'minecraft:cave_air']}},
+        {'type': 'minecraft:random_offset', 'xz_spread': 0, 'y_spread': -1 if up else 1}, {'type': 'minecraft:biome'}]}
+
+
+AIR = {'type': 'minecraft:simple_state_provider', 'state': _b('air')}
+UP = dict(waterlogged='false')
+DECOR = {   # name: (configured feature, or a vanilla configured feature id; placements per chunk; on the ceiling)
+    'rubble': (_blob(_patch(_w((3, _b('cobblestone')), (2, _b('mossy_cobblestone')), (2, _b('gravel'))),
+                            _w((3, _b('brown_mushroom')), (1, _b('red_mushroom'))), 0.1, (1, 2))), 16, False),
+    'crystal_floor': (_blob(_patch(_w((3, _b('calcite')), (2, _b('amethyst_block'))),
+                                   _w((3, _b('amethyst_cluster', facing='up', **UP)), (2, _b('large_amethyst_bud', facing='up', **UP)),
+                                      (2, _b('medium_amethyst_bud', facing='up', **UP))), 0.3, (1, 2))), 18, False),
+    'crystal_ceiling': (_blob(_patch(_w((3, _b('calcite')), (2, _b('amethyst_block'))),
+                                     _w((3, _b('amethyst_cluster', facing='down', **UP)), (2, _b('large_amethyst_bud', facing='down', **UP))),
+                                     0.3, (1, 2), surface='ceiling')), 14, True),
+    'dark_floor': (_blob(_patch(_w((4, _b('sculk')), (1, _b('tuff'))), AIR, 0.0, (1, 3))), 18, False),
+    'dark_veins': ('minecraft:sculk_vein', 60, False),
+    'volcanic_floor': (_blob(_patch(_w((2, _b('magma_block')), (2, _b('basalt', axis='y')), (2, _b('blackstone')), (1, _b('smooth_basalt'))), AIR, 0.0, (1, 3))), 18, False),
+    'ice_floor': (_blob(_patch(_w((3, _b('packed_ice')), (1, _b('blue_ice')), (2, _b('snow_block'))), AIR, 0.0, (1, 3))), 18, False),
+    'lush_floor': (_blob(_ref_veg({'type': 'minecraft:simple_state_provider', 'state': _b('moss_block')}, 'minecraft:moss_vegetation', (1, 3))), 20, False),
+    'lush_ceiling': (_blob(_ref_veg({'type': 'minecraft:simple_state_provider', 'state': _b('moss_block')}, 'minecraft:cave_vine_in_moss', (1, 3), 'ceiling')), 14, True),
+    'lush_vines': ('minecraft:cave_vine', 60, True),
+    'lush_spores': ('minecraft:spore_blossom', 12, True),
+}
+
+
+def write_decor():
+    dd = os.path.join(RES, 'data', 'cobbleregions', 'worldgen')
+    for sub in ('configured_feature', 'placed_feature'): os.makedirs(os.path.join(dd, sub, 'cave_decor'), exist_ok=True)
+    for name, (feat, count, up) in DECOR.items():
+        if isinstance(feat, dict):
+            json.dump(feat, open(os.path.join(dd, 'configured_feature', 'cave_decor', name + '.json'), 'w', encoding='utf-8'), indent=1)
+            feat = DECOR_NS + name
+        json.dump(_place(feat, count, up), open(os.path.join(dd, 'placed_feature', 'cave_decor', name + '.json'), 'w', encoding='utf-8'), indent=1)
 
 
 def norm(name):
@@ -194,6 +299,7 @@ def tables(md):
 
 def main(vanilla, jar):
     lv, keys, evo = species_data(jar)
+    write_decor()
 
     def root(k):
         while evo.get(k, (None,))[0]: k = evo[k][0]
@@ -207,7 +313,9 @@ def main(vanilla, jar):
         if vanilla != '-':
             b = json.load(open(os.path.join(vanilla, 'data', 'minecraft', 'worldgen', 'biome', base + '.json'), encoding='utf-8'))
             b['features'] = [[f for f in step if f not in DROP] for step in b['features']]
-            json.dump(b, open(os.path.join(bdir, slug + '.json'), 'w', encoding='utf-8'), indent=2)
+        else:
+            b = json.load(open(os.path.join(bdir, slug + '.json'), encoding='utf-8'))
+        json.dump(decorate(b, slug), open(os.path.join(bdir, slug + '.json'), 'w', encoding='utf-8'), indent=2)
         for n in names: mapping[norm(n)] = slug
         t = tabs.get(section)
         if t is None: raise SystemExit(f'no table for {section}')

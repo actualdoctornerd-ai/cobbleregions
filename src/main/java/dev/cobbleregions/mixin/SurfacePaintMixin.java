@@ -41,6 +41,7 @@ public abstract class SurfacePaintMixin {
         ChunkPos cp = chunk.getPos();
         int sea = ((NoiseBasedChunkGenerator) (Object) this).getSeaLevel();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        java.util.List<int[]> pools = new java.util.ArrayList<>();
         for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
             int x = cp.getMinBlockX() + lx, z = cp.getMinBlockZ() + lz;
             Column c = s.column(x, z);
@@ -62,8 +63,10 @@ public abstract class SurfacePaintMixin {
             if (c.tunnel2() != null) crossingLip(chunk, m, c, x, z, h);
             if (c.cavern() != null) finishCavern(chunk, m, c, x, z, h);
             if (c.hallStyle() != null && (c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel()))) finishHall(chunk, m, c, x, z, h);
+            if (!Double.isNaN(c.poolTop())) fillPool(s, chunk, m, c, x, z, pools);
             if (pl != null) mouthSnow(chunk, m, c, pl, x, z);
         }
+        sealPools(s, chunk, m, pools);
     }
 
     /**
@@ -132,6 +135,72 @@ public abstract class SurfacePaintMixin {
             return;
         }
     }
+
+    /**
+     * A pool in a natural cavern's floor (Columns: its dips under the cavern's level): water, or lava in a volcanic cave,
+     * from the floor up to the pool's line. Where a neighbouring column is open lower down and no pool (a side trail, a
+     * corridor), the water here stops under that floor. Where nothing solid lies within POOL_HOLE under the line (a
+     * natural cave under the dip), a bed of the cave's rock is laid there.
+     */
+    private static void fillPool(CobbleRegionsState s, ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, java.util.List<int[]> pools) {
+        int w = (int) Math.floor(c.poolTop());
+        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+            Column n = s.column(x + d[0], z + d[1]);
+            if (!Double.isNaN(n.poolTop())) continue;
+            double nf = Double.NaN;
+            if (n.tunnel() != null && n.tunnelD() < CobbleRegionsState.tunnelHalfWidth(n.tunnel())) nf = n.tunnelFloor();
+            else if (n.hallStyle() != null && !(n.pillarD() < n.pillarR())) nf = n.hallFloor();
+            if (!Double.isNaN(nf) && nf <= w) w = Math.min(w, (int) Math.floor(nf) - 1);
+        }
+        BlockState rock = poolRock(c.hallStyle());
+        int bottom = w - POOL_HOLE;
+        for (int y = w; y > w - POOL_HOLE; y--) {
+            m.set(x, y, z);
+            BlockState st = chunk.getBlockState(m);
+            if (!st.isAir() && st.getFluidState().isEmpty()) { bottom = y; break; }
+        }
+        m.set(x, bottom, z);
+        if (chunk.getBlockState(m).isAir()) chunk.setBlockState(m, rock, false);
+        BlockState fluid = "volcanic".equals(c.hallStyle()) ? Blocks.LAVA.defaultBlockState() : Blocks.WATER.defaultBlockState();
+        boolean any = false;
+        for (int y = bottom + 1; y <= w; y++) {
+            m.set(x, y, z);
+            if (chunk.getBlockState(m).isAir()) { chunk.setBlockState(m, fluid, false); any = true; }
+        }
+        if (any) pools.add(new int[]{x, z, bottom + 1, w, "volcanic".equals(c.hallStyle()) ? 1 : 0, rockIndex(c.hallStyle())});
+    }
+
+    /** Blocks under a pool's line within which it finds its bed; deeper, a bed is laid. */
+    private static final int POOL_HOLE = 16;
+
+    /**
+     * After the chunk's pools are poured: air beside the pool's fluid in this chunk (a vanilla cave widened into the rim,
+     * a pocket under an overhang) becomes the cave's rock, so no open face of water stands to spill once a block next to
+     * it changes. Across the chunk's edge the planned rim holds it (fillPool).
+     */
+    private static void sealPools(CobbleRegionsState s, ChunkAccess chunk, BlockPos.MutableBlockPos m, java.util.List<int[]> pools) {
+        int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
+        for (int[] p : pools) {
+            BlockState rock = POOL_ROCKS[p[5]];
+            for (int y = p[2]; y <= p[3]; y++) for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int nx = p[0] + d[0], nz = p[1] + d[1];
+                if (nx < x0 || nx >= x0 + 16 || nz < z0 || nz >= z0 + 16) continue;
+                Column n = s.column(nx, nz);
+                if (n.tunnel() != null && n.tunnelD() < CobbleRegionsState.tunnelHalfWidth(n.tunnel()) + 1) continue;   // never in a route's corridor
+                m.set(nx, y, nz);
+                if (chunk.getBlockState(m).isAir()) chunk.setBlockState(m, rock, false);
+            }
+        }
+    }
+
+    private static final BlockState[] POOL_ROCKS = {Blocks.STONE.defaultBlockState(), Blocks.BASALT.defaultBlockState(),
+            Blocks.DEEPSLATE.defaultBlockState(), Blocks.PACKED_ICE.defaultBlockState()};
+
+    private static int rockIndex(String style) {
+        return "volcanic".equals(style) ? 1 : "dark".equals(style) ? 2 : "ice".equals(style) ? 3 : 0;
+    }
+
+    private static BlockState poolRock(String style) { return POOL_ROCKS[rockIndex(style)]; }
 
     /** Blocks below the road's level past which the top block found is not the road's ground (a cave floor). */
     private static final int ROAD_GROUND_GAP = 6;

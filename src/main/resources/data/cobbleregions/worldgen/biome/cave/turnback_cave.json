@@ -82,7 +82,9 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "cobbleregions:cave_decor/dark_floor",
+      "cobbleregions:cave_decor/dark_veins"
     ],
     [
       "minecraft:freeze_top_layer"

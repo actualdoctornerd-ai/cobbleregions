@@ -546,16 +546,30 @@ public final class Columns {
             if (flatW > 0.3) shellTop = Math.min(shellTop, flatH - 2);
         }
         // P-11: a pillar of the cavern's own, where its chamber (not a trail or grotto through it) is the hall here
-        double pillarD = Double.NaN, pillarR = Double.NaN;
+        double pillarD = Double.NaN, pillarR = Double.NaN, poolTop = Double.NaN;
         if (natCavern != null && hallStyle != null && natCavern.name.equals(hallOwner) && hallClear <= 0) {
             double[] pl = host.caveWork.pillarAt(natCavern, x, z);
             if (pl != null) { pillarD = pl[0]; pillarR = pl[1]; }
+            // Pools (maintainer 2026-12-07: "the low spots of the big cave floors fill with water"): where the chamber's
+            // rolling floor dips below its level by more than POOL_BELOW, water (lava in a volcanic cave) stands at that
+            // line. The rim is the floor round the dip; a route's floor is banked up beside it (ROUTE_BANK) or crosses on a
+            // bridge, so no cave route runs through the water.
+            double w = Math.floor(host.caveWork.cavernFloor(natCavern)) - Caves.POOL_BELOW;
+            // A side trail or cave route running at or under the line through a dip gets a shore: the floor beside it
+            // comes up to just over the water and slopes back down 1 in 1, so the pool lies off the path (no straight
+            // walls of rock holding the water back along it).
+            double near = Double.MAX_VALUE;
+            if (trail != null && host.trailWork.trailFloor(trail, trailU) <= w + 2) near = trailD - trail.half;
+            if (bankT != null && host.caveWork.tunnelFloor(bankT, bankS) <= w + 2) near = Math.min(near, bankD - bankT.halfWidth);
+            if (near < Caves.POOL_SHORE) hallFloor = Math.max(hallFloor, w + 1 - Math.max(0, near - 3));
+            boolean routeLow = tunnel != null && tunnelD < tunnel.halfWidth + Caves.POOL_ROUTE_CLEAR && tunnelFloor <= w + 2;
+            if (natCavern.tiles >= Caves.PILLAR_MIN_TILES && hallFloor <= w - 1 && !routeLow) poolTop = w;
         }
         return new Column(flatW, flatH, roadEdge, road, townW > 0 ? town : null, tunnelD, tunnelFloor, tunnelS, tunnel,
                 cavern, cavernFloor, cavernTop, river, water, roadS, deck, bridge, Double.isNaN(deck) ? Double.MAX_VALUE : Math.min(deckEdge, roadEdge),
                 hallStyle, hallFloor, hallTop, hallOpen, hallClear, capY, hallOwner,
                 tunnel2 != null && tunnel != null && tunnel.cave && tunnel2D < tunnel2.halfWidth + 8 ? tunnel2 : null, tunnel2D,
                 tunnel2 != null && tunnel != null && tunnel.cave && tunnel2D < tunnel2.halfWidth + 8 ? host.caveWork.tunnelFloor(tunnel2, tunnel2S) : Double.NaN,
-                shellTop, pillarD, pillarR);
+                shellTop, pillarD, pillarR, poolTop);
     }
 }

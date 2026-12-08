@@ -80,7 +80,9 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "cobbleregions:cave_decor/dark_floor",
+      "cobbleregions:cave_decor/dark_veins"
     ],
     [
       "minecraft:freeze_top_layer"
