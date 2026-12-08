@@ -134,8 +134,8 @@ public final class RouteNetwork {
     }
 
     /** Whether a box (block coords) touches a road (plus `margin`) or a roadside pad. */
-    public boolean touchesRoad(int minX, int minZ, int maxX, int maxZ, double margin) {
-        for (Pad p : host.pads) {
+    public boolean touchesRoad(int minX, int minZ, int maxX, int maxZ, double margin, boolean pads) {
+        if (pads) for (Pad p : host.pads) {
             double dx = Math.max(0, Math.max(minX - p.x, p.x - maxX)), dz = Math.max(0, Math.max(minZ - p.z, p.z - maxZ));
             if (Math.hypot(dx, dz) <= p.radius) return true;
         }
@@ -548,6 +548,45 @@ public final class RouteNetwork {
         int[] state = new int[n]; // 0 todo, 1 building, 2 done
         for (int i = 0; i < n; i++) rebuildJoined(i, specs, target, merge, state);
     }
+
+    /**
+     * C-14: the converter lays a cavern's entrance passage to surface beside the route it serves ("toward"), not on it,
+     * and a road only meets a mouth whose tile it crosses, so Mt. Silver's entrance (and Dark Cave's, Mt. Mortar's...)
+     * opened onto bare hillside next to its route. Each such surface mouth with no road gets a short side road from the
+     * mouth to the nearest point of that route; joinRoutes then joins its free end onto the route. Appended after the
+     * map's routes, so their indices (and saved Center picks) stay put.
+     */
+    void caveSpurs(List<Places.RouteSpec> specs) {
+        for (Tunnel t : host.tunnels) {
+            if (!t.cave || t.toward == null) continue;
+            Road to = null;
+            for (Road r : host.roads) if (r.name.equals(t.toward)) to = r;
+            if (to == null) continue;   // a town, an island, a sea route: nothing to join
+            for (boolean atA : new boolean[]{true, false}) {
+                if (!t.surfaceEnd(atA)) continue;
+                if (host.caveWork.roadAtEnd(t, atA)) continue;
+                double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
+                double bd = Double.MAX_VALUE; double[] near = null;
+                for (int k = 0; k < to.px.length - 1; k++) {
+                    double[] q = project(to.px[k], to.pz[k], to.px[k + 1], to.pz[k + 1], mx, mz);
+                    if (q[0] < bd) { bd = q[0]; near = new double[]{to.px[k] + (to.px[k + 1] - to.px[k]) * q[1], to.pz[k] + (to.pz[k + 1] - to.pz[k]) * q[1]}; }
+                }
+                if (near == null || bd > SPUR_REACH) {
+                    CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} is {} blocks from {}; no side road", t.name, atA ? "A" : "B", (int) bd, to.name);
+                    continue;
+                }
+                List<double[]> nodes = new ArrayList<>(List.of(new double[]{mx, mz}, near));
+                List<Object> anchors = new ArrayList<>(java.util.Arrays.asList(t, null));
+                Places.RouteSpec sp = host.new RouteSpec(t.name + " path", Places.MIN_ROAD_WIDTH / 2 + 1, null, nodes, anchors);
+                host.roads.add(sp.build());
+                specs.add(sp);
+                CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} gets a {}-block side road to {} (C-14)", t.name, atA ? "A" : "B", (int) bd, to.name);
+            }
+        }
+    }
+
+    /** How far a cave mouth may lie from the route it serves and still get a side road to it (caveSpurs). */
+    static final double SPUR_REACH = 200;
 
     static final double SHARED_END = 40, MERGE_OUT = 70, PAD_REACH = 240;
 

@@ -375,12 +375,27 @@ public final class Water {
         for (Lake lk : host.lakes) {
             if (!"water".equals(lk.fluid) || lk.radius > 0 && Math.hypot(x - lk.cx, z - lk.cz) > lk.radius * 1.4 + 200) continue;
             double e = lk.radius > 0 ? roundInside(lk, x, z) : signedInside(lk.member, x, z);
-            if (e >= -lk.bank) bed = Math.min(bed, lakeLevel(lk) + 1 - lk.depth);
+            if (e >= -lk.bank) bed = Math.min(bed, lakeLevel(lk) + 1 - lk.depth * LAKE_BOWL_MAX - 2);   // the bowl's deepest (basinDepth)
         }
         return bed;
     }
 
     /** A lake's water level: fixed, or `below` blocks under the median natural ground around its rim. */
+    /**
+     * How far a lake's bed lies under its water at a point `e` blocks inside its shore: a shelf falling 1 in 3 to the map's
+     * depth, then a bowl sinking LAKE_BOWL per block on towards the middle, at most LAKE_BOWL_MAX times the depth, with a
+     * gentle roll. L-07: past the shelf the bed was one flat floor, and Lake of Rage (239 blocks across, depth 9) was
+     * flat and shallow over nearly all of it.
+     */
+    public static double basinDepth(Lake lk, double e, double x, double z) {
+        double shelf = 3 * (lk.depth - 1), d = Math.min(lk.depth, 1 + e / 3);
+        if (e <= shelf) return d;
+        double bowl = Math.min(lk.depth * (LAKE_BOWL_MAX - 1), (e - shelf) * LAKE_BOWL);
+        return d + bowl + 1.5 * Places.edgeNoise(x, z, 41) * smoothstep(0, 24, e - shelf);
+    }
+
+    static final double LAKE_BOWL = 0.08, LAKE_BOWL_MAX = 3;
+
     double lakeLevel(Lake lk) {
         if (Double.isNaN(lk.below)) return lk.level;
         Double v = lk.rimLevel;

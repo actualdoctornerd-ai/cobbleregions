@@ -301,6 +301,27 @@ public final class CobbleRegionsState {
     /** Every chunk CobbleRegions places something in, with what it places there. */
     public Long2ObjectMap<List<Request>> allRequests() { return it.unimi.dsi.fastutil.longs.Long2ObjectMaps.unmodifiable(forced); }
 
+    /**
+     * T-13: where this mod places a structure, for explorer maps and /locate. Our gyms and landmarks stand where the
+     * map puts them, not on their structure's random-spread grid, so the vanilla search never finds them and reads
+     * chunks from disk out to its whole radius (a gym map froze the game for two minutes). Returns the placed chunk's
+     * middle nearest `from` among the requests naming `id` (as a structure or a building swapped into a town), or null.
+     */
+    public net.minecraft.core.BlockPos placedNear(ResourceLocation id, net.minecraft.core.BlockPos from) {
+        String s = id.toString();
+        long best = Long.MAX_VALUE;
+        net.minecraft.core.BlockPos at = null;
+        for (var e : forced.long2ObjectEntrySet()) for (Request rq : e.getValue()) {
+            boolean named = rq.options().contains(s);
+            for (List<String> ins : rq.inserts()) named |= ins.contains(s);
+            if (!named) continue;
+            ChunkPos cp = new ChunkPos(e.getLongKey());
+            long dx = cp.getMiddleBlockX() - from.getX(), dz = cp.getMiddleBlockZ() - from.getZ(), d = dx * dx + dz * dz;
+            if (d < best) { best = d; at = new net.minecraft.core.BlockPos(cp.getMiddleBlockX(), from.getY(), cp.getMiddleBlockZ()); }
+        }
+        return at;
+    }
+
     public List<Request> forcedAt(ChunkPos pos) {
         List<Request> l = forced.get(pos.toLong());
         return l == null ? List.of() : l;
@@ -536,10 +557,13 @@ public final class CobbleRegionsState {
 
 
     /** Whether a structure's box touches a road or a roadside pad. */
-    public boolean touchesRoad(int minX, int minZ, int maxX, int maxZ) {
+    public boolean touchesRoad(int minX, int minZ, int maxX, int maxZ) { return touchesRoad(minX, minZ, maxX, maxZ, true); }
+
+    /** touchesRoad; `pads`: whether a route Center's pad counts as road (not for the Center standing on it). */
+    public boolean touchesRoad(int minX, int minZ, int maxX, int maxZ, boolean pads) {
         for (Places p : places)
             if (maxX >= p.lm.originX && maxZ >= p.lm.originZ && minX < p.lm.originX + (long) p.lm.cols * p.lm.cell && minZ < p.lm.originZ + (long) p.lm.rows * p.lm.cell
-                    && p.touchesRoad(minX, minZ, maxX, maxZ, 2)) return true;
+                    && p.touchesRoad(minX, minZ, maxX, maxZ, 2, pads)) return true;
         return false;
     }
 

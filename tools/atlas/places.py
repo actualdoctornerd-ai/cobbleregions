@@ -287,6 +287,7 @@ class PlacesMixin:
             self.caverns.append({'name': cs['name'], 'cells': [[r + 1, c + 1] for r, c in cells], 'depth': max(12, min(120, depth)),
                                  'height': height, 'style': self.cave_style(m, cs['name']), 'structure': None, 'region': region,
                                  'kind': cs['kind'], **({'ruin': cs['ruin']} if cs.get('ruin') else {}),
+                                 **({'open': True} if cs.get('open') else {}),   # one open cavern, no trails (C-16)
                                  '_full': [[r + 1, c + 1] for r, c in place(full)]})   # before shrinking (fromCave routes)
 
     @staticmethod

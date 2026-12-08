@@ -343,7 +343,10 @@ public final class TownAssembly {
         String anchor = placement.anchor();
         if (anchor != null && !anchor.equals("pad") && !anchor.equals("ground")) return start;
         List<StructurePiece> pieces = new ArrayList<>(start.getPieces());
-        if (pieces.isEmpty() || roadPieces(s, pieces, 0, 0) == 0) return start;
+        // A route's Center stands on its own pad, which touchesRoad counts as road to keep everything else off it: every
+        // Center was pushed 20-22 blocks off its pad onto the slope beside it (R-10). Centers check the roads only.
+        boolean pads = s.centerOf(rq) == null;
+        if (pieces.isEmpty() || roadPieces(s, pieces, 0, 0, pads) == 0) return start;
         StructurePiece centre = pieces.get(0);
         int[] all = null, first = null;
         for (int d = 2; d <= maxShift && all == null; d += 2)
@@ -351,16 +354,16 @@ public final class TownAssembly {
                 double ang = i * Math.PI / 8;
                 int dx = (int) Math.round(Math.cos(ang) * d), dz = (int) Math.round(Math.sin(ang) * d);
                 if (inLake(s, centre.getBoundingBox(), dx, dz)) continue;
-                if (roadPieces(s, pieces, dx, dz) == 0) all = new int[]{dx, dz};
-                else if (first == null && roadPieces(s, List.of(centre), dx, dz) == 0) first = new int[]{dx, dz};
+                if (roadPieces(s, pieces, dx, dz, pads) == 0) all = new int[]{dx, dz};
+                else if (first == null && roadPieces(s, List.of(centre), dx, dz, pads) == 0) first = new int[]{dx, dz};
             }
-        if (all == null && first == null && roadPieces(s, List.of(centre), 0, 0) == 0) first = new int[]{0, 0};
+        if (all == null && first == null && roadPieces(s, List.of(centre), 0, 0, pads) == 0) first = new int[]{0, 0};
         int[] mv = all != null ? all : first;
         if (mv != null && (mv[0] != 0 || mv[1] != 0)) for (StructurePiece p : pieces) p.move(mv[0], 0, mv[1]);
         int cut = 0;
         if (all == null) {
             List<StructurePiece> victims = new ArrayList<>();
-            for (StructurePiece p : pieces) if (p != centre && roadPieces(s, List.of(p), 0, 0) > 0) victims.add(p);
+            for (StructurePiece p : pieces) if (p != centre && roadPieces(s, List.of(p), 0, 0, pads) > 0) victims.add(p);
             int before = pieces.size();
             removeWithContents(pieces, victims, centre);
             cut = before - pieces.size();
@@ -372,11 +375,11 @@ public final class TownAssembly {
     }
 
     /** How many of these pieces, moved by (dx, dz), touch a road or a roadside pad (CobbleRegionsState.touchesRoad). */
-    private static int roadPieces(CobbleRegionsState s, List<StructurePiece> pieces, int dx, int dz) {
+    private static int roadPieces(CobbleRegionsState s, List<StructurePiece> pieces, int dx, int dz, boolean pads) {
         int n = 0;
         for (StructurePiece p : pieces) {
             BoundingBox b = p.getBoundingBox();
-            if (s.touchesRoad(b.minX() + dx, b.minZ() + dz, b.maxX() + dx, b.maxZ() + dz)) n++;
+            if (s.touchesRoad(b.minX() + dx, b.minZ() + dz, b.maxX() + dx, b.maxZ() + dz, pads)) n++;
         }
         return n;
     }

@@ -100,6 +100,7 @@ public final class PlaceParser {
                     Math.max(6, num(o, "depth", 30)), Math.max(5, num(o, "height", 12)));
             cav.sink = (int) num(o, "sink", 0);
             cav.ruin = str(o, "ruin", null);
+            cav.open = o.has("open") && o.get("open").getAsBoolean();
             cav.pool = Math.max(0, num(o, "pool", 0)); cav.island = Math.max(6, num(o, "island", 18));
             cav.natural = cav.pool <= 0;   // never a lake cavern (Dragon's Den)
             host.caverns.add(cav);
@@ -174,6 +175,7 @@ public final class PlaceParser {
                     nx[0], nz[0], nx[nx.length - 1], nz[nz.length - 1]);
             t.cave = true;
             t.ruin = str(o, "ruin", null);
+            if (!o.has("noRoad")) t.toward = str(o, "toward", null);
             t.endA = host.routeWork.cavernAt(path.get(0));
             t.endB = host.routeWork.cavernAt(path.get(path.size() - 1));
             host.tunnels.add(t);

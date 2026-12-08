@@ -27,6 +27,90 @@ Sinnoh -9760,8160 (cell [row, col] is at x = originX + col*80, z = originZ + row
 
 ---
 
+## 2026-12-08 playtest
+
+World `Cobble Regions 1208`, seed 2845565809 (Kanto–Johto only; cave mouths regenerated with C-13's fix). Times name
+that session's screenshots (`2026-12-08_HH.MM.SS.png`, not in the repo).
+
+### T-13 Gym map NPCs freeze the game
+- **Status:** fixed in code (claude, 2026-12-08), in-game check owed: `ChunkGeneratorMixin` answers the map search with
+  the nearest structure the mod placed (`/locate cobbleverse:brock` 1 ms on a test world). Cause: the NPC runs `/loot` on COBBLEVERSE's `cobbleverse:gym_map` (an `exploration_map`
+  for the `cobbleverse:kanto_brock_gym` tag, `search_radius` 30). Explorer maps skip structures in chunks that already
+  exist, so on a pregenerated world the search walks every candidate out to the radius on the server thread (game log
+  12:24–12:25: one tick of 40+ s, 124 s behind; it then dropped a map named "Pewter City").
+- **Size:** S
+- **Where:** a hook on `ServerLevel.findNearestMapStructure` for gym/town tags, or the map function
+- **Problem:** NPCs in Kanto freeze the player for a long time while giving an item; both seen were maps (the
+  maintainer's guess: they look for a gym or Pewter beyond the generated area). The map must point at our own gym.
+
+### R-10 Roadside Centers off their pad, pads as pillars
+- **Status:** fixed in code (claude, 2026-12-08), in-game check owed. Causes: the Center counted its own pad as road
+  and was pushed 20–22 blocks off it; relief was measured from the quick grade, not the road's profile; a site beside
+  its road's other switchback leg passed. Picks file renamed (`route-pads-v3.json`), so worlds score sites again.
+- **Size:** S
+- **Where:** `CobbleRegionsState.planRoutePads`, `gen/RouteCenters`, pad ground in `world/Places`
+- **Problem:** 12.29.09 (-1667,136,-81, Route 26–27 Center): a tall cylinder of ground pushed up out of the slope, the
+  Center not centred on it. 12.33.42 (-1948,122,-118): a Center beside its flat pad, not on it. Maintainer: if no
+  flat ground can be found, no route Pokémon Center is placed.
+
+### C-14 Mt. Silver's entrance not on a route; the route to it stops short
+- **Status:** fixed in code (claude, 2026-12-08), in-game check owed: a cave whose map names the road it heads
+  `toward` gets a side road from its free mouth to that road (`RouteNetwork.caveSpurs`, up to 200 blocks); Mt. Silver
+  entrance gets 113 blocks to Route 28. Cause: no road anchored to mouth B (-1562,127,-202).
+- **Size:** S
+- **Where:** road anchoring to cave mouths (`world/RouteNetwork`), `world/Caves`
+- **Problem:** 12.30.10 (-1540,155,-199): the entrance is carved into the mountainside (better than before) but no
+  route reaches it. 12.32.11 (-1685,177,-138): under R-10's cylinder a route heads for this entrance and ends
+  suddenly; another route passes over where it seems to be going.
+
+### C-15 Cave mouths flare out in wings
+- **Status:** fixed in code (claude, 2026-12-08), in-game check owed. Cause: a mound's flanks stood full height to
+  its face, ~30 blocks out each side; now they fall `MOUND_NOSE` faster near it. In rocky land (`Caves.mouthRock`:
+  48 blocks round the mouth, the natural ground varies 35-60+ blocks) mounds are bare rock, fall away sooner and are
+  lumpier so the crags show; elsewhere they keep grass (maintainer: grass suits some mounds, not rocky terrain).
+- **Size:** S
+- **Where:** `Caves.mouthApron` (APRON_SIDE), `Caves.mouthMound`
+- **Problem:** 12.36.27 (-1653,104,-1418, Victory Road by the League): the exit flares out, with "wings" cut into
+  the slope either side of the level step. Seen at cave exits in general.
+
+### C-16 Mt. Silver as one large cavern
+- **Status:** fixed in code (claude, 2026-12-08), in-game check owed: Mt. Silver's cavern is `open` in the map (one
+  hall, no rock masses or grotto trails; it drops under a valley instead of splitting). C-10 reopened with it.
+- **Size:** M
+- **Where:** `Caves.cavernHall`, cave routes through caverns, C-10's end caps
+- **Problem:** 12.41.39 (-2326,131,-11): paths inside Mt. Silver are broken (fine: Mt. Silver should have no paths
+  in it); the cavern is split into several pieces, partly by a big valley near it; a big dirt circle where the
+  entrance route ends. Maintainer: the entrance route goes straight into the main cavern, which is one large cavern
+  with no paths through it. The proper cave parts "look great".
+
+### C-17 Rock Tunnel's north mouth high on a peak, ground fanned out under it
+- **Status:** fixed in the map (claude, 2026-12-08), in-game check owed: the north mouth moved three tiles west
+  (map point 5.0, 1.47), to the ridge's foot at about Y 127 (~760,-1240); Route 9 ends there without its switchback.
+  Cause: the Rock Tunnel ridge's summit sat on the mouth (1000,219,-1240).
+- **Size:** S
+- **Where:** `Caves.mouthFloor`, the road pin at a mouth, `Caves.mouthMound`
+- **Problem:** 12.49.52 (987,253,-1310): the entrance comes out very high, then fans the ground out massively under
+  it, unlike the terrain round it.
+
+### C-18 Roofed cave route through a cavern
+- **Status:** fixed in code (claude, 2026-12-08), in-game check owed: a cave route is no longer extended through a natural
+  cavern to its middle (P-11's extension in `CaveTrails`), which left the tube
+- **Size:** S
+- **Where:** cave route vs cavern in `world/Caves` / `gen/Columns`
+- **Problem:** 12.52.29 (-403,12,1223): the route into the big frozen cavern keeps its roof inside it, a worm-like
+  tube through most of the cavern.
+
+### L-07 Lake of Rage too flat and shallow; gashes in the water
+- **Status:** fixed in code (claude, 2026-12-08), in-game check owed: a bowl-shaped bed (`Water.basinDepth`) and
+  the water kept from the carvers (`RoadCarverMixin`), which cut the gashes
+- **Size:** S
+- **Where:** lake beds in `world/Water`
+- **Problem:** 12.46.03 (-3380,109,-1612): the floor is too flat and should be deeper; the water surface has gashes.
+
+G-07 sighting: 12.44.48 (-1758,147,-1592): a frozen river at the League (maintainer: for the biome cleanup pass).
+
+---
+
 ## 2026-12-07 playtest
 
 World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name that session's screenshots
@@ -115,7 +199,8 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
   a lid of earth with it that covers and blocks an overland route.
 
 ### C-10 Mt. Silver's cave route ending
-- **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Cause: past either end of a cave route's centre
+- **Status:** fixed in code again (claude, 2026-12-08), in-game check owed: the circle was the laid floor on the level
+  ground round the passage's end and the cavern's structure; an open cavern keeps its own floor there. Earlier: fixed in code (claude, 2026-12-07), in-game check owed. Cause: past either end of a cave route's centre
   line every column projects onto the end point, so the round end cap got the route's floor as a disc and a whole ring
   of lanterns (`SurfacePaintMixin.finishTunnel`). Fix: inside a cavern the cap is left to the cavern's floor, and no
   lantern stands on a cap. The three "spokes" are the passages coming in; they now end in the cavern's own floor.
@@ -157,8 +242,9 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
   more than `MOUTH_SLACK` (4) under the plate-blended ground runs on underground toward the nearest plate point until
   the ground matches (`Caves.placeMouths`); no mouth sits more than 4 above its natural ground. `tunnelLog` explains
   each mouth's floor. **Check in game:** Cerulean Cave 440,155,-1083; Underground Path 5–6 439,150,-999; Dragon's Den
-  -2837,112,-757; Ice Path -2805,88,-913. **Still open:** Rock Tunnel B (1002,64,-673) has a 10-block natural ridge
-  16–24 blocks out (only the mouth point is checked, not the way out); outside Kanto–Johto, Oreburgh Gate B (16 under),
+  -2837,112,-757; Ice Path -2805,88,-913. Rock Tunnel B (1002,64,-673): the 10-block ridge 16–24 blocks out is gone on a
+  2026-12-08 test world (ground 63–64 for 30 blocks); `placeMouths` also checks the way out (`wayOut`), and C-15's
+  steeper mound front likely removed it. **Still open:** outside Kanto–Johto, Oreburgh Gate B (16 under),
   Unova Victory Road A (46 under, floor grade) and Seaside Cave B (32 under, held by its road).
 - **Size:** M
 - **Where:** `world/Caves` (`mouthFloor`, `placeMouths`), `world/TownShape`, `world/Places.setEstimator`

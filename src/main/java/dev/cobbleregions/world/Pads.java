@@ -111,7 +111,11 @@ public final class Pads {
         // the natural ground at the road point stands in for the road's grade there (the profile of every route, computed at
         // startup for this, took minutes)
         int road = (int) naturalNode(q[0], q[1], Integer.MIN_VALUE);
-        double lv = Math.max(host.seaLevel(), road), worst = Math.abs(Math.max(host.seaLevel(), naturalNode(cx, cz, road)) - lv);
+        // The full look measures from the road's own grade, which is what the pad is levelled to (padLevel): on a
+        // switchback climb the road stands ~30 blocks off the natural ground beside it, and a site scored "1 block of
+        // relief" against the natural ground pushed a 30-block pillar out of the slope (R-10, Route 26-27). The quick
+        // pass keeps the natural ground (no road profile needed for every site).
+        double lv = Math.max(host.seaLevel(), quick ? road : host.roadHeightAt(r, s)), worst = Math.abs(Math.max(host.seaLevel(), naturalNode(cx, cz, road)) - lv);
         for (double rad : quick ? new double[]{PAD_RADIUS} : new double[]{PAD_RADIUS / 2, PAD_RADIUS})
             for (int k = 0; k < 8; k += quick ? 2 : 1) {
                 double a = k * Math.PI / 4;

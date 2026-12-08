@@ -21,6 +21,25 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ChunkGenerator.class)
 public abstract class ChunkGeneratorMixin {
 
+    /** Explorer maps and /locate for a structure this mod places (a town's gym): where we put it (T-13). */
+    @Inject(method = "findNearestMapStructure", at = @At("HEAD"), cancellable = true)
+    private void cobbleregions$placedStructure(net.minecraft.server.level.ServerLevel level,
+                                               net.minecraft.core.HolderSet<net.minecraft.world.level.levelgen.structure.Structure> structures,
+                                               net.minecraft.core.BlockPos pos, int radius, boolean skipKnown,
+                                               org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<com.mojang.datafixers.util.Pair<net.minecraft.core.BlockPos, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.Structure>>> cir) {
+        CobbleRegionsState s = CobbleRegionsState.get();
+        if (s == null || !CobbleRegionsState.isOverworld(this)) return;
+        net.minecraft.core.BlockPos best = null;
+        net.minecraft.core.Holder<net.minecraft.world.level.levelgen.structure.Structure> which = null;
+        for (var h : structures) {
+            var key = h.unwrapKey();
+            if (key.isEmpty()) continue;
+            net.minecraft.core.BlockPos at = s.placedNear(key.get().location(), pos);
+            if (at != null && (best == null || at.distSqr(pos) < best.distSqr(pos))) { best = at; which = h; }
+        }
+        if (best != null) cir.setReturnValue(com.mojang.datafixers.util.Pair.of(best, which));
+    }
+
     /** Roadside bias: see {@link dev.cobbleregions.gen.TownAssembly#roadside}. */
     @Inject(method = "createStructures", at = @At("TAIL"))
     private void cobbleregions$roadside(RegistryAccess access, ChunkGeneratorStructureState state, StructureManager structureManager,

@@ -31,6 +31,8 @@ public abstract class RoadCarverMixin {
     private static final int BELOW = 10, ABOVE = 6;
     /** Blocks under a cavern pool's line kept from the carvers (its deepest bed, CavePaint.POOL_HOLE, and 2). */
     private static final int POOL_GUARD = 18;
+    /** Blocks under a lake's or river's bed kept from the carvers too (so none opens under the bed either). */
+    private static final int WATER_GUARD = 3;
 
     @Inject(method = "applyCarvers", at = @At("HEAD"))
     private void cobbleregions$protectRoads(WorldGenRegion region, long seed, RandomState randomState, BiomeManager biomes, StructureManager structures,
@@ -88,6 +90,15 @@ public abstract class RoadCarverMixin {
             }
             if (!Double.isNaN(pool)) {
                 for (int y = Math.max(minY, (int) pool - POOL_GUARD); y <= Math.min(maxY, (int) pool + 1); y++) {
+                    if (mask == null) mask = proto.getOrCreateCarvingMask(step);
+                    mask.set(x, y, z);
+                }
+            }
+            // a map lake's or river's water (painted before the carvers) and the bed under it: carvers cut winding
+            // troughs 1-5 blocks deep into Lake of Rage's surface, air standing over the water there (L-07)
+            if (c.hasWater()) {
+                int top = (int) Math.floor(c.waterLevel()), bed = (int) Math.floor(Math.min(c.flatH(), c.waterLevel())) - WATER_GUARD;
+                for (int y = Math.max(minY, bed); y <= Math.min(maxY, top + 1); y++) {
                     if (mask == null) mask = proto.getOrCreateCarvingMask(step);
                     mask.set(x, y, z);
                 }

@@ -1412,15 +1412,20 @@
               1.47
             ],
             [
-              5.6321839080459775,
+              5.0,
               1.47
             ]
           ],
-          "mode": "land"
+          "mode": "land",
+          "note": "Ends at Rock Tunnel's north mouth, moved west off the ridge's summit to its foot (C-17, user 2026-12-08)."
         },
         {
           "name": "10 / Rock Tunnel",
           "pts": [
+            [
+              5.0,
+              1.47
+            ],
             [
               5.6321839080459775,
               1.47
@@ -39040,6 +39045,7 @@
           ],
           "note": "Mountain interior; high-level and summit access.",
           "kind": "named-cave",
+          "open": true,
           "floorTargetY": 24,
           "id": "C7",
           "cells": [

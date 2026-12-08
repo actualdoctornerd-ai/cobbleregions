@@ -196,8 +196,8 @@ public final class CaveTrails {
         return List.of("cobblemon:ruins/" + r);
     }
 
-    /** Side caverns off long cave routes, and in each natural cavern: every passage run on to its middle (the
-     *  structure), and two side trails from there out to its farthest tiles. */
+    /** Side caverns off long cave routes, and in each natural cavern that isn't open: two side trails from its middle out to
+     *  grottos at its farthest tiles. */
     void buildTrails() {
         for (Tunnel t : host.tunnels) {
             if (t.cave && t.endA == null && t.endB == null && t.length() >= SIDE_MIN_ROUTE) addSideCavern(t);
@@ -205,14 +205,9 @@ public final class CaveTrails {
         for (Cavern cv : host.caverns) {
             if (!cv.natural) continue;
             int h = cv.name.hashCode();
-            for (Tunnel t : host.tunnels) for (int end = 0; end < 2; end++) {
-                if ((end == 0 ? t.endA : t.endB) != cv) continue;
-                int n = end == 0 ? 0 : t.px.length - 1;
-                if (Math.hypot(t.px[n] - cv.cx, t.pz[n] - cv.cz) < 24) continue;
-                // P-11: the cave route itself runs on to the middle, at its own width, floor and lanterns. A 5-wide
-                // trail of its own floor took over where the route ended at the cavern's edge, a jarring join.
-                t.extendAlong(end == 0, wigglePath(t.px[n], t.pz[n], cv.cx, cv.cz, 8, h + n));
-            }
+            // C-16/C-18: an entrance passage ends where it opens into the cavern. P-11 ran it on to the middle at its own width,
+            // walls and roof, a roofed tube across the open cavern (Seafoam Islands) and broken paths through Mt. Silver.
+            if (cv.open) continue;
             List<double[]> tiles = new ArrayList<>();
             for (int i = 0; i < cv.member.length; i++) if (cv.member[i]) tiles.add(new double[]{host.cx(i % host.lm.cols), host.cz(i / host.lm.cols)});
             List<double[]> picked = new ArrayList<>();

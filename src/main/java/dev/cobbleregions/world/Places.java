@@ -56,6 +56,13 @@ public final class Places {
     public final List<Tunnel> tunnels = new ArrayList<>();
     public final List<Landmark> landmarks = new ArrayList<>();
     public final List<Cavern> caverns = new ArrayList<>();
+
+    /** Whether the named natural cavern is an open one (one hall, no trails: Cavern.open, C-16). */
+    public boolean openCavern(String name) {
+        if (name == null) return false;
+        for (Cavern cv : caverns) if (cv.open && cv.name.equals(name)) return true;
+        return false;
+    }
     public final List<River> rivers = new ArrayList<>();
     public final List<Lake> lakes = new ArrayList<>();
     public final List<Pad> pads = new ArrayList<>();
@@ -127,7 +134,7 @@ public final class Places {
 
 
 
-    public boolean artificialSlope(int x, int z) { return columnWork.artificialSlope(x, z); }
+    public int artificialSlope(int x, int z) { return columnWork.artificialSlope(x, z); }
 
     /** Whether (origin) lies within `side` blocks beside a cave route's corridor and from `below` under its floor to
      *  `above` over it. */
@@ -212,7 +219,9 @@ public final class Places {
 
     public double roadDistance(double x, double z, double max) { return routeWork.roadDistance(x, z, max); }
 
-    public boolean touchesRoad(int minX, int minZ, int maxX, int maxZ, double margin) { return routeWork.touchesRoad(minX, minZ, maxX, maxZ, margin); }
+    public boolean touchesRoad(int minX, int minZ, int maxX, int maxZ, double margin) { return routeWork.touchesRoad(minX, minZ, maxX, maxZ, margin, true); }
+
+    public boolean touchesRoad(int minX, int minZ, int maxX, int maxZ, double margin, boolean pads) { return routeWork.touchesRoad(minX, minZ, maxX, maxZ, margin, pads); }
 
     /** Rock left above a cavern's roof (blocks under the natural ground). */
     public static final double CAVERN_COVER = 8;
@@ -250,6 +259,7 @@ public final class Places {
         parseWork.parseLandmarks(places, placesName);
         routeWork.mouthsToLandPads(specs);
         routeWork.snapToLandPads(specs);
+        routeWork.caveSpurs(specs);
         routeWork.joinRoutes(specs);
         routeWork.buildForks(places);
         parseWork.parsePorts(places, placesName);

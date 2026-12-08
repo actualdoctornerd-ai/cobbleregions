@@ -97,10 +97,10 @@ public final class LakeGuardians {
     /** Open water a pond column needs from the surface down before its floor is deepened (the island's slopes have less). */
     static final int POND_OPEN = 5;
 
-    /** The planned lake's bed block here: as deep as the lake's own basin (Places: 1 + inside/3, at most its depth). */
+    /** The planned lake's bed block here: as deep as the lake's own basin (Water.basinDepth). */
     private static int bedY(Places pl, Lake lk, int x, int z, int top) {
         double e = Math.max(0, pl.lakeInside(x + 0.5, z + 0.5));
-        return top - (int) Math.round(Math.min(lk.depth, 1 + e / 3));
+        return top - (int) Math.round(dev.cobbleregions.world.Water.basinDepth(lk, e, x + 0.5, z + 0.5));
     }
 
     /** A lake-bed block at `bed` if the column is open there (clay, like the lake bed); returns 1 if it placed one. */

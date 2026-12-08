@@ -2718,40 +2718,10 @@
     [
      14,
      90
-    ],
-    [
-     15,
-     90
-    ],
-    [
-     15,
-     91
-    ],
-    [
-     15,
-     92
-    ],
-    [
-     16,
-     92
-    ],
-    [
-     15,
-     93
-    ],
-    [
-     14,
-     93
     ]
    ],
    "width": 12,
-   "bridge": false,
-   "switchbacks": [
-    {
-     "at": 7,
-     "rise": 44
-    }
-   ]
+   "bridge": false
   },
   {
    "name": "Route 11",
@@ -3403,7 +3373,7 @@
    "entrances": [
     [
      14,
-     93
+     90
     ],
     [
      21,
@@ -3411,6 +3381,18 @@
     ]
    ],
    "path": [
+    [
+     14,
+     90
+    ],
+    [
+     14,
+     91
+    ],
+    [
+     14,
+     92
+    ],
     [
      14,
      93
@@ -5048,7 +5030,8 @@
    "structure": [
     "cobblemon:habitats/thermal_crevices"
    ],
-   "kind": "named-cave"
+   "kind": "named-cave",
+   "open": true
   },
   {
    "name": "Whirl Islands",

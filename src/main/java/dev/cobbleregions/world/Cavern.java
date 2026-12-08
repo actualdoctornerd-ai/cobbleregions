@@ -27,6 +27,9 @@ public final class Cavern {
     public double pool, island = 18;
     /** Prototype (C-04): carved as natural chambers (see cavernHall) instead of one flat room. */
     boolean natural;
+    /** One open cavern (places.json "open"): no side trails or grottos, no rock masses splitting it into chambers, and
+     *  its floor dips under a valley instead of the roof pinching it off (C-16, Mt. Silver). */
+    boolean open;
     /** The Cobblemon ruins this cavern's grottos get instead of its style's (places.json "ruin"), or null. */
     public String ruin;
     /** The dry floor's level (cavernFloor), once worked out; NaN before. */

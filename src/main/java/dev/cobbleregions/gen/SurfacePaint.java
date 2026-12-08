@@ -40,7 +40,10 @@ public final class SurfacePaint {
             double lava = pl == null ? Double.NaN : pl.lavaShore(x, z, CRATER_ROCK);
             if (c.hasWater()) fillWater(s, chunk, m, c, x, z, !Double.isNaN(lava));
             if (c.flatW() >= 0.3 && !c.hasWater()) resurface(chunk, m, c, x, z);
-            if (!c.hasWater() && !(c.road() != null && c.roadEdge() <= 4) && pl != null && pl.artificialSlope(x, z)) padRock(chunk, m, x, z, h);
+            if (!c.hasWater() && !(c.road() != null && c.roadEdge() <= 4) && pl != null) {
+                int slope = pl.artificialSlope(x, z);
+                if (slope != 0) padRock(chunk, m, x, z, h, slope == dev.cobbleregions.world.Columns.SLOPE_MOUND);
+            }
             if (!c.hasWater()) volcanicGround(chunk, m, c, x, z);
             // after resurfacing (it laid grass back over the rock); bank columns carry the lake's level too, with their
             // ground above it, so the shore is painted wherever the top is still dry ground
@@ -50,7 +53,7 @@ public final class SurfacePaint {
             if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel())) CavePaint.finishTunnel(chunk, m, c, x, z, h);
             if (c.tunnel2() != null) CavePaint.crossingLip(chunk, m, c, x, z, h);
             if (c.cavern() != null) CavePaint.finishCavern(chunk, m, c, x, z, h);
-            if (c.hallStyle() != null && (c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel()))) CavePaint.finishHall(chunk, m, c, x, z, h);
+            if (c.hallStyle() != null && (c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel()))) CavePaint.finishHall(chunk, m, c, x, z, h, pl == null || !pl.openCavern(c.hallOwner()));
             if (!Double.isNaN(c.poolTop())) CavePaint.fillPool(s, chunk, m, c, x, z, pools);
             if (pl != null) CavePaint.mouthSnow(chunk, m, c, pl, x, z);
         }
@@ -122,9 +125,10 @@ public final class SurfacePaint {
     /**
      * R-07: on a pad's blend ring or a cave mouth's mound flank, the steep parts show rock
      * like a natural hillside instead of grass laid over the whole made slope: a 2+ block step to a neighbour is bare
-     * stone, a 1-block step in broad patches. The slope is read from this chunk's own columns.
+     * stone, a 1-block step in broad patches. The slope is read from this chunk's own columns. A cave mouth's mound in
+     * rocky land (Caves.mouthRock) is rock all over, with a few small patches of grass (maintainer, 2026-12-08).
      */
-    static void padRock(ChunkAccess chunk, BlockPos.MutableBlockPos m, int x, int z, long h) {
+    static void padRock(ChunkAccess chunk, BlockPos.MutableBlockPos m, int x, int z, long h, boolean mound) {
         int lx = x & 15, lz = z & 15;
         var hm = net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG;
         int top = chunk.getHeight(hm, lx, lz);
@@ -135,7 +139,7 @@ public final class SurfacePaint {
             if (nx < 0 || nx > 15 || nz < 0 || nz > 15) continue;
             drop = Math.max(drop, Math.abs(chunk.getHeight(hm, nx, nz) - top));
         }
-        if (drop < 1 || (drop < 2 && Noise.value2(x / 9.0, z / 9.0, 0x2A7) < 0.15)) return;
+        if (mound ? Noise.value2(x / 7.0, z / 7.0, 0x3B1) < -0.55 : drop < 1 || (drop < 2 && Noise.value2(x / 9.0, z / 9.0, 0x2A7) < 0.15)) return;
         BlockState rock = (h >>> 40) % 6 == 0 ? Blocks.ANDESITE.defaultBlockState() : Blocks.STONE.defaultBlockState();
         for (int y = top; y >= top - 2; y--) {
             m.set(x, y, z);

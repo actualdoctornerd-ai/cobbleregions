@@ -26,11 +26,15 @@ public final class Tunnel {
     boolean cave;
     /** Per surface end (lazy): how far the floor ramps from the mouth down to its covered depth (see rampLength). */
     volatile Double rampA, rampB;
+    /** Per surface end (lazy): how rocky the land round the mouth is, 0..1 (see Caves.mouthRock). */
+    volatile Double rockA, rockB;
     /** A cave route's grade-limited floor every ~FLOOR_STEP blocks (lazy, see floorProfile). */
     volatile double[] profile;
     /** Prototype (C-04): natural chambers open round this cave route's middle stretch (see hall). */
     /** The Cobblemon ruins this cave's grottos get instead of its style's (places.json "ruin"), or null. */
     public String ruin;
+    /** The route a cavern's entrance passage surfaces by (places.json "toward"), or null; see RouteNetwork.caveSpurs. */
+    String toward;
     Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {
         this.name = name; this.style = style; this.halfWidth = halfWidth;
         this.px = poly[0]; this.pz = poly[1]; this.ps = poly[2];

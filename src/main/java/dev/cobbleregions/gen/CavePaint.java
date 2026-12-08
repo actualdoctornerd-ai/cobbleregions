@@ -49,9 +49,10 @@ public final class CavePaint {
      * A natural chamber (C-04): in a cave of its own rock (ice, volcanic, dark...) the bare stone round the
      * open space turns into that rock; the floor gets the cave's own stone (a path on side trails and in grottos). No
      * lanterns here: they stand on the cave route itself only (finishTunnel; maintainer: "lets just remove the lanterns
-     * not on the routes themselves").
+     * not on the routes themselves"). In an open cavern (no trails) the level ground where a passage comes in or round its
+     * structure keeps the cavern's own floor: a laid one read as a big dirt circle in Mt. Silver (C-10).
      */
-    static void finishHall(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h) {
+    static void finishHall(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h, boolean laidFloor) {
         int f = (int) Math.floor(c.hallFloor()), top = (int) Math.ceil(c.hallTop());
         BlockState[] wall = Palettes.caveWall(c.hallStyle());
         if (wall != null) {
@@ -72,7 +73,7 @@ public final class CavePaint {
         boolean path = c.hallClear() > 0;
         // Vanilla-shaped caves keep their own floors (stone, gravel, their biome's blocks); only trails, grottos and the
         // level ground round structures get a laid floor.
-        if (!path) return;
+        if (!path || !laidFloor) return;
         for (int y = f; y < f + 4; y++) {
             m.set(x, y, z);
             if (!chunk.getBlockState(m).isAir()) continue;

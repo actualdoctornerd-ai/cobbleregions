@@ -21,41 +21,54 @@ public final class Columns {
 
     Columns(Places host) { this.host = host; }
 
+    /** Air a cavern pool leaves between its line and the chamber's roof; no pool where the roof is lower. */
+    static final double POOL_HEADROOM = 4;
+
     /**
      * Whether (x, z) lies on the made slope of a levelled pad (a route Pokemon Center's or a landmark's blend ring, not its
      * level disc) or on the flank of a cave mouth's mound (not over its passage): ground whose steep parts should show
-     * rock like a natural hillside, not grass laid over the cut (R-07).
+     * rock like a natural hillside, not grass laid over the cut (R-07). 0: neither, SLOPE_PAD: a pad's ring or a mouth's
+     * mound in rolling land, SLOPE_MOUND: a mouth's mound (over its passage too) in rocky land (Caves.mouthRock), bare
+     * rock all over (maintainer, 2026-12-08: grass suits some mounds, not ones in rocky terrain).
      */
-    public boolean artificialSlope(int x, int z) {
+    public int artificialSlope(int x, int z) {
         int c = host.col(x), r = host.row(z);
-        if (r < 0 || c < 0 || r >= host.lm.rows || c >= host.lm.cols) return false;
+        if (r < 0 || c < 0 || r >= host.lm.rows || c >= host.lm.cols) return 0;
+        int kind = 0;
         for (int[] ref : host.index[r * host.lm.cols + c]) {
             switch (ref[0]) {
                 case 6 -> {
                     Pad pd = host.pads.get(ref[1]);
                     double d = Math.hypot(x - pd.x, z - pd.z);
-                    if (d > pd.radius + 1 && d < pd.radius + PAD_BLEND_MAX) return true;
+                    if (d > pd.radius + 1 && d < pd.radius + PAD_BLEND_MAX) kind = SLOPE_PAD;
                 }
                 case 7 -> {
                     LandPad lp = host.landPads.get(ref[1]);
                     double d = Double.MAX_VALUE;
                     for (double[] dc : lp.circles) d = Math.min(d, Math.hypot(x - dc[0], z - dc[1]) - dc[2]);
-                    if (d > 1 && d < lp.blend) return true;
+                    if (d > 1 && d < lp.blend) kind = SLOPE_PAD;
                 }
                 case 8 -> {
                     Tunnel t = host.tunnels.get(ref[1]);
                     int s = ref[2];
                     double[] p = project(t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], x, z);
-                    if (p[0] > t.halfWidth + 3 && p[0] < t.halfWidth + MOUND_SIDE) {
+                    if (p[0] < t.halfWidth + MOUND_SIDE) {
                         double sArc = t.ps[s] + (t.ps[s + 1] - t.ps[s]) * p[1];
-                        if (host.caveWork.mouthMound(t, s, p, sArc, x, z) > host.townShape.naturalNear(x, z) + 1) return true;
+                        if (host.caveWork.mouthMound(t, s, p, sArc, x, z) > host.townShape.naturalNear(x, z) + 1) {
+                            boolean atA = t.endA == null && (t.endB != null || sArc < t.length() / 2);
+                            // bare rock in rocky land; elsewhere grass, rock only on its steep parts (like a pad's ring)
+                            if (host.caveWork.mouthRock(t, atA) >= 0.5) return SLOPE_MOUND;
+                            kind = SLOPE_PAD;
+                        }
                     }
                 }
                 default -> { }
             }
         }
-        return false;
+        return kind;
     }
+
+    public static final int SLOPE_PAD = 1, SLOPE_MOUND = 2;
 
     public Column column(int x, int z) {
         int c = host.col(x), r = host.row(z);
@@ -319,7 +332,7 @@ public final class Columns {
                         double level = host.waterWork.lakeLevel(lk);
                         riverW = w;
                         // Basin deepening away from the shore; low banks just above the water outside it.
-                        riverH = e >= 0 ? level + 1 - Math.min(lk.depth, 1 + e / 3) : level + 2;
+                        riverH = e >= 0 ? level + 1 - Water.basinDepth(lk, e, x, z) : level + 2;
                         if (e >= 0) water = level;
                     }
                 }
@@ -563,7 +576,9 @@ public final class Columns {
             if (bankT != null && host.caveWork.tunnelFloor(bankT, bankS) <= w + 2) near = Math.min(near, bankD - bankT.halfWidth);
             if (near < Caves.POOL_SHORE) hallFloor = Math.max(hallFloor, w + 1 - Math.max(0, near - 3));
             boolean routeLow = tunnel != null && tunnelD < tunnel.halfWidth + Caves.POOL_ROUTE_CLEAR && tunnelFloor <= w + 2;
-            if (natCavern.tiles >= Caves.PILLAR_MIN_TILES && hallFloor <= w - 1 && !routeLow) poolTop = w;
+            // and only under the roof: where an open cavern dips under a valley (Caves.cavernHall) its roof falls below the
+            // line, and the painter filled the air over the ground up to it (an ice sheet 8 deep over Mt. Silver's valley)
+            if (natCavern.tiles >= Caves.PILLAR_MIN_TILES && hallFloor <= w - 1 && w <= hallTop - POOL_HEADROOM && !routeLow) poolTop = w;
         }
         return new Column(flatW, flatH, roadEdge, road, townW > 0 ? town : null, tunnelD, tunnelFloor, tunnelS, tunnel,
                 cavern, cavernFloor, cavernTop, river, water, roadS, deck, bridge, Double.isNaN(deck) ? Double.MAX_VALUE : Math.min(deckEdge, roadEdge),

@@ -39,6 +39,10 @@ public final class RoutePads {
     /** A route gets no Center when its flattest site needs more relief than this: a Center never reshapes the land much. */
     public static final double PAD_RELIEF_MAX = 4;
 
+    /** The saved picks' file; renamed whenever the scoring changes, so a world scores its sites again (R-10: v2 measures
+     *  from the road's grade, v3 keeps pads clear of their road's other switchback legs). */
+    static final String PICKS = "route-pads-v3.json";
+
     /**
      * A levelled pad (for a Pokemon Center) near the middle of each land route of 400+ blocks, on dry land beside it.
      * Called once the terrain is known: the sites within 150 blocks of the middle (every 25 blocks, both sides) are scored
@@ -112,7 +116,7 @@ public final class RoutePads {
     Map<String, double[]> loadRoutePads() {
         Map<String, double[]> m = new HashMap<>();
         if (dataDir == null) return m;
-        java.nio.file.Path f = dataDir.resolve("route-pads.json");
+        java.nio.file.Path f = dataDir.resolve(PICKS);
         if (!java.nio.file.Files.exists(f)) return m;
         try {
             var o = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(f)).getAsJsonObject();
@@ -139,7 +143,7 @@ public final class RoutePads {
         }
         try {
             java.nio.file.Files.createDirectories(dataDir);
-            java.nio.file.Path f = dataDir.resolve("route-pads.json"), tmp = dataDir.resolve("route-pads.json.tmp");
+            java.nio.file.Path f = dataDir.resolve(PICKS), tmp = dataDir.resolve(PICKS + ".tmp");
             java.nio.file.Files.writeString(tmp, o.toString());
             java.nio.file.Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
         } catch (Exception e) {
@@ -201,6 +205,9 @@ public final class RoutePads {
     /** How many of a route's sites, best quick score first, get the full relief look. */
     static final int PAD_FULL = 4;
 
+    /** Along-road distance (blocks) past which a pad's own road beside it is another leg of the road, not the pad's stretch. */
+    static final double SAME_LEG = 50;
+
     boolean padSiteOk(Places p, Road r, double sAt, int side) {
         double[] q = r.at(sAt);
         double off = r.halfWidthAt(sAt) + Places.PAD_OFFSET;
@@ -220,6 +227,8 @@ public final class RoutePads {
             Column c = p.column((int) x, (int) z);
             if (c.hasWater() || c.town() != null || c.tunnel() != null || c.cavern() != null) return false;
             if (c.road() != null && c.road() != r && c.roadEdge() < 4) return false;
+            // another leg of its own road (a switchback): Route 28's Center was pushed off its pad by the leg beside it (R-10)
+            if (c.road() == r && c.roadEdge() < 4 && Math.abs(c.roadS() - sAt) > SAME_LEG) return false;
         }
         return true;
     }
