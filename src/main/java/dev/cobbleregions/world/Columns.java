@@ -551,10 +551,10 @@ public final class Columns {
             double[] pl = host.caveWork.pillarAt(natCavern, x, z);
             if (pl != null) { pillarD = pl[0]; pillarR = pl[1]; }
             // Pools (maintainer 2026-12-07: "the low spots of the big cave floors fill with water"): where the chamber's
-            // rolling floor dips below its level by more than POOL_BELOW, water (lava in a volcanic cave) stands at that
+            // rolling floor dips below its pool line (Caves.poolLine), water (lava in a volcanic cave) stands at that
             // line. The rim is the floor round the dip; a route's floor is banked up beside it (ROUTE_BANK) or crosses on a
             // bridge, so no cave route runs through the water.
-            double w = Math.floor(host.caveWork.cavernFloor(natCavern)) - Caves.POOL_BELOW;
+            double w = host.caveWork.poolLine(natCavern);
             // A side trail or cave route running at or under the line through a dip gets a shore: the floor beside it
             // comes up to just over the water and slopes back down 1 in 1, so the pool lies off the path (no straight
             // walls of rock holding the water back along it).

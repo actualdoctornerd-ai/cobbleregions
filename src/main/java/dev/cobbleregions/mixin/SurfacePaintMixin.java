@@ -67,6 +67,7 @@ public abstract class SurfacePaintMixin {
             if (pl != null) mouthSnow(chunk, m, c, pl, x, z);
         }
         sealPools(s, chunk, m, pools);
+        sealEdges(s, chunk, m);
     }
 
     /**
@@ -143,15 +144,7 @@ public abstract class SurfacePaintMixin {
      * natural cave under the dip), a bed of the cave's rock is laid there.
      */
     private static void fillPool(CobbleRegionsState s, ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, java.util.List<int[]> pools) {
-        int w = (int) Math.floor(c.poolTop());
-        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
-            Column n = s.column(x + d[0], z + d[1]);
-            if (!Double.isNaN(n.poolTop())) continue;
-            double nf = Double.NaN;
-            if (n.tunnel() != null && n.tunnelD() < CobbleRegionsState.tunnelHalfWidth(n.tunnel())) nf = n.tunnelFloor();
-            else if (n.hallStyle() != null && !(n.pillarD() < n.pillarR())) nf = n.hallFloor();
-            if (!Double.isNaN(nf) && nf <= w) w = Math.min(w, (int) Math.floor(nf) - 1);
-        }
+        int w = poolSurface(s, c, x, z);
         BlockState rock = poolRock(c.hallStyle());
         int bottom = w - POOL_HOLE;
         for (int y = w; y > w - POOL_HOLE; y--) {
@@ -170,13 +163,59 @@ public abstract class SurfacePaintMixin {
         if (any) pools.add(new int[]{x, z, bottom + 1, w, "volcanic".equals(c.hallStyle()) ? 1 : 0, rockIndex(c.hallStyle())});
     }
 
+    /** The top of a pool column's fluid: its line, or under the floor of a neighbour open lower down that is no pool
+     *  (from the planned columns only, so the chunk on either side of an edge works it out alike). */
+    private static int poolSurface(CobbleRegionsState s, Column c, int x, int z) {
+        int w = (int) Math.floor(c.poolTop());
+        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+            Column n = s.column(x + d[0], z + d[1]);
+            if (!Double.isNaN(n.poolTop())) continue;
+            double nf = Double.NaN;
+            if (n.tunnel() != null && n.tunnelD() < CobbleRegionsState.tunnelHalfWidth(n.tunnel())) nf = n.tunnelFloor();
+            else if (n.hallStyle() != null && !(n.pillarD() < n.pillarR())) nf = n.hallFloor();
+            if (!Double.isNaN(nf) && nf <= w) w = Math.min(w, (int) Math.floor(nf) - 1);
+        }
+        return w;
+    }
+
+    /**
+     * Across the chunk's edges: a column here beside a pool column in the next chunk gets the pool's rock in its air from
+     * the pool's deepest bed (or, a pool column itself, from its own surface) up to that pool's surface: that chunk can't
+     * seal this one, and faces of lava stood on air at chunk edges in Fiery Path. Never in a route's corridor.
+     */
+    private static void sealEdges(CobbleRegionsState s, ChunkAccess chunk, BlockPos.MutableBlockPos m) {
+        int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
+        for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
+            if (lx != 0 && lx != 15 && lz != 0 && lz != 15) continue;
+            int x = x0 + lx, z = z0 + lz;
+            Column c = null;
+            for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int nx = x + d[0], nz = z + d[1];
+                if (nx >= x0 && nx < x0 + 16 && nz >= z0 && nz < z0 + 16) continue;
+                Column n = s.column(nx, nz);
+                if (Double.isNaN(n.poolTop())) continue;
+                if (c == null) c = s.column(x, z);
+                if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 1) break;
+                int w = poolSurface(s, n, nx, nz);
+                // a pool column here stands lower than the neighbour's where it was lowered under a dry floor beside it
+                // (poolSurface): the step between them is sealed (Fiery Path, -4432,-15,4025)
+                int from = Double.isNaN(c.poolTop()) ? w - POOL_HOLE + 1 : poolSurface(s, c, x, z) + 1;
+                BlockState rock = poolRock(n.hallStyle());
+                for (int y = from; y <= w; y++) {
+                    m.set(x, y, z);
+                    if (chunk.getBlockState(m).isAir()) chunk.setBlockState(m, rock, false);
+                }
+            }
+        }
+    }
+
     /** Blocks under a pool's line within which it finds its bed; deeper, a bed is laid. */
     private static final int POOL_HOLE = 16;
 
     /**
      * After the chunk's pools are poured: air beside the pool's fluid in this chunk (a vanilla cave widened into the rim,
      * a pocket under an overhang) becomes the cave's rock, so no open face of water stands to spill once a block next to
-     * it changes. Across the chunk's edge the planned rim holds it (fillPool).
+     * it changes. Across the chunk's edge, sealEdges.
      */
     private static void sealPools(CobbleRegionsState s, ChunkAccess chunk, BlockPos.MutableBlockPos m, java.util.List<int[]> pools) {
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
@@ -505,6 +544,9 @@ public abstract class SurfacePaintMixin {
         int level = (int) Math.floor(c.waterLevel());
         if (c.flatW() < 0.5 || c.flatH() > level + 1) return; // banks, or a town won here
         int top = topBlock(chunk, m, x, z, level + 8);
+        // a lava lake fills down to the rock: the noise left sea water under Y 63 in Mt. Chimney's crater, and the lava
+        // stood on it (lava over a water layer)
+        if (lava) while (top > chunk.getMinBuildHeight() && chunk.getBlockState(m.set(x, top, z)).is(Blocks.WATER)) top--;
         if (top >= level) return;
         // Water only where the channel holds it: a dry neighbour (no water of its own) whose ground is below the water
         // would let it spill out and pour down whatever is beside it (a city tower's face south of Saffron).
@@ -521,7 +563,8 @@ public abstract class SurfacePaintMixin {
         }
         for (int y = top + 1; y <= level; y++) {
             m.set(x, y, z);
-            if (chunk.getBlockState(m).isAir()) chunk.setBlockState(m, (lava ? Blocks.LAVA : Blocks.WATER).defaultBlockState(), false);
+            BlockState was = chunk.getBlockState(m);
+            if (was.isAir() || lava && was.is(Blocks.WATER)) chunk.setBlockState(m, (lava ? Blocks.LAVA : Blocks.WATER).defaultBlockState(), false);
         }
         if (lava) {   // the crater floor under the lava is volcanic rock too
             m.set(x, top, z);

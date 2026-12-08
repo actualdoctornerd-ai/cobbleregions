@@ -138,6 +138,17 @@ World `Cobble Regions 1206b`, seed 5631482889, built from 9c90ad5. Times name th
 - **Problem:** 09.03.31 (-1651,167,-1422): the cave route exiting by the Pokémon League ends deep under a mountain and
   cuts a huge square hole in it. Looks bad and blocks access to the League.
 
+### C-12 Smaller caverns; no lake guardian caverns
+- **Status:** done in code (claude, 2026-12-07, 9d81628), in-game check owed. Caverns are the atlas cave's shape
+  shrunk about its centre to 70% of its area (`CAVERN_AREA` in `tools/atlas/tables.py`); Lake Verity, Valor and
+  Acuity have no caverns or entrance passages (`CAVERN_DROPPED`). Route 216–217's passage into Mt. Coronet is a tile
+  longer, and the Grand Underground's central and northwest sectors got their own entrance passages. **Check in
+  game:** cave sizes in general; Route 216–217's start in Mt. Coronet; the two new Grand Underground entrances.
+- **Size:** S
+- **Where:** `tools/atlas/places.py` (`place_caverns`, `shrunk`), `tools/atlas/caves.py` (`from_cave_routes`), `regions/atlas`
+- **Problem:** maintainer, 2026-12-07: "the 3 lakes should not have caverns. Those are already built onto the
+  lakes"; the caves "are a bit too large ... tone them all down by about 30%".
+
 ### P-14 Mt. Coronet's north entrance at Spear Pillar
 - **Status:** fixed in code (claude, 2026-12-07), in-game check owed. Causes: (1) the summit's plateau cap (pad + 6)
   cut the mouth's mound flat, so the passage lay roofless as a straight-walled trench for ~50 blocks; (2) in front of a
@@ -172,7 +183,8 @@ L-02 (lake rings) is reopened: 09.36.24 (-8942,83,12784), one Sinnoh lake still 
 slightly conspicuous square under the ice (minor). The ring is fixed in code 2026-12-07 (see L-02); the square is L-06.
 
 ### L-06 Square under a frozen lake's ice
-- **Status:** todo, not reproduced. 09.36.24's spot (-8942,12784) is in Sinnoh's unnamed "Lake at Y 80" (centre
+- **Status:** dropped (maintainer, 2026-12-07: reported once, probably an older version, presumably fixed since).
+  Earlier: not reproduced. 09.36.24's spot (-8942,12784) is in Sinnoh's unnamed "Lake at Y 80" (centre
   about -8925,12721, beside Lake Verity's cavern entrance). On seed 5631482889 (world l06_a, 2026-12-07) that lake is
   open water at Y 62, no ice, and its floor (dirt, gravel, clay, sand) shows no square. Needs the playtest world's seed
   or a screenshot of the square.
@@ -185,7 +197,8 @@ slightly conspicuous square under the ice (minor). The ring is fixed in code 202
 On a fresh world (seed 5631482889 shows the reported spots): H-04 Pallet's Center and Mart, R-08 Viridian's
 streets (-961,-106), R-09 (-1714,-275 and -1698,-333), M-04 (-1313,-153), C-08 (-1646,24 and -1640,-120), C-10
 (-2052,-345), C-11 (-1651,-1422), P-14 (-7240,11230), L-02 (-8966,12680) and P-15 Lavaridge. Cave decor and pools:
-Mt. Silver (-2420,52,230) and Dark Cave (-3380,6,-580); lava pools untested.
+Dark Cave (-3380,16,-580), Mt. Silver (-2420,19,230) and Fiery Path's lava pools (-4425,-15,4070); Mt. Chimney's
+crater lava down to its bed, no water layer under it (-4352,3997). C-12's smaller caverns.
 
 ---
 

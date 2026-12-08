@@ -381,10 +381,40 @@ public final class Caves {
     static final int PILLAR_MIN_TILES = 20;
     /** A natural cavern's pools stand this far under its level, in the dips of its floor (Columns). */
     public static final int POOL_BELOW = 8;
+    /** At least this share of a cavern's chamber floor lies under its pool line (poolLine). */
+    static final double POOL_MIN_SHARE = 0.08;
     /** No pool within this many blocks of a cave route's edge where the route runs down at or under its line. */
     static final double POOL_ROUTE_CLEAR = 10;
     /** How far from a low trail or route its shore reaches (the floor at the line + 1 within 3, then down 1 in 1). */
     static final double POOL_SHORE = 16;
+
+    /**
+     * A natural cavern's pool line: POOL_BELOW under its level, or higher where its floor dips that deep too rarely, so
+     * that at least POOL_MIN_SHARE of its chamber floor lies under it. Pools came from the floor noise's dips alone, and
+     * on some seeds a cavern's floor never dipped that far (Fiery Path rolled from 10 under its level up: no lava). The
+     * floor (cavernHall's, away from the passages) is sampled 4 x 4 per tile.
+     */
+    public double poolLine(Cavern cv) {
+        Double v = cv.poolLine;
+        if (v != null) return v;
+        double cf = Math.floor(cavernFloor(cv)), line = cf - POOL_BELOW;
+        List<Double> floors = new ArrayList<>();
+        for (int i = 0; i < cv.member.length; i++) {
+            if (!cv.member[i]) continue;
+            double x0 = host.lm.originX + (double) (i % host.lm.cols) * host.lm.cell, z0 = host.lm.originZ + (double) (i / host.lm.cols) * host.lm.cell;
+            for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) {
+                double x = x0 + (a + 0.5) * host.lm.cell / 4, z = z0 + (b + 0.5) * host.lm.cell / 4;
+                double[] hv = cavernHall(cv, insideCavern(cv, x, z), x, z, Double.NaN);
+                if (hv != null && hv[3] <= 0) floors.add(hv[0]);
+            }
+        }
+        if (!floors.isEmpty()) {
+            java.util.Collections.sort(floors);
+            line = Math.max(line, Math.floor(floors.get((int) (POOL_MIN_SHARE * (floors.size() - 1)))) + 1);
+        }
+        if (host.estimator != null) cv.poolLine = line;
+        return line;
+    }
 
     double rampLength(Tunnel t, boolean atA) {
         Double v = atA ? t.rampA : t.rampB;
