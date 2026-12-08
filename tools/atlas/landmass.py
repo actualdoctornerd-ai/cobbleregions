@@ -701,7 +701,7 @@ class Landmass(PlacesMixin, CavesMixin, PortsMixin):
                                + grid_lines(elev)) + '\n')
         with open(os.path.join(out, slug + '.features.txt'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(head[:1] + ['# . nothing  T town  R road  C cave route  E cave entrance  W water route  L landmark'] + grid_lines(self.features)) + '\n')
-        strip = lambda d: {k: v for k, v in d.items() if k not in ('region',)}
+        strip = lambda d: {k: v for k, v in d.items() if k not in ('region',) and not k.startswith('_')}
         places = {'towns': [strip(t) for t in self.towns], 'routes': [strip(r) for r in self.routes] + [strip(r) for r in getattr(self, 'sea_routes', [])], 'caves': [strip(c) for c in self.caves],
                   'caverns': [strip(c) for c in self.caverns], 'rivers': [strip(r) for r in self.rivers], 'lakes': getattr(self, 'lakes', []),
                   'landmarks': [strip(l) for l in self.landmarks], 'ports': [strip(p) for p in getattr(self, 'ports', [])], 'forks': getattr(self, 'forks', [])}

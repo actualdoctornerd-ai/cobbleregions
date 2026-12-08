@@ -285,6 +285,12 @@ CAVERN_STRUCTURES = {
     ('Unova', 'Clay Tunnel'): 'cobblemon:ruins/deserted_monument_ruins',       # Underground Ruins
     ('Unova', 'Relic Castle'): 'repurposed_structures:mansion_desert',
 }
+# Caverns left out: the Sinnoh lake guardians' caverns (their sites are already built onto the lakes; maintainer,
+# 2026-12-07: "the 3 lakes should not have caverns"). Matched by region and name prefix.
+CAVERN_DROPPED = {('Sinnoh', 'Lake Verity'), ('Sinnoh', 'Lake Valor'), ('Sinnoh', 'Lake Acuity')}
+# A cavern's footprint is the atlas cave's shape shrunk about its centre to this share of its area (maintainer,
+# 2026-12-07: the caves are "a bit too large ... tone them all down by about 30%").
+CAVERN_AREA = 0.7
 # Caverns replaced by a buried structure at their centre (the cavern itself is dropped).
 CAVERN_REPLACED = {
     ('Sinnoh', 'Solaceon Ruins'): {'id': 'minecraft:stronghold', 'anchor': 'buried', 'depth': 6, 'without': ['minecraft:shpr']},

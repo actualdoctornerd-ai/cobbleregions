@@ -17,11 +17,11 @@
 . . . . . . . . . . Ŗ ĝ ĝ ĝ ĝ ŋ ŋ ū ū t:plains t:plains t:plains . t:plains t:plains t:plains . J t:plains t:plains t:plains . . . . . . .
 . . . . . . . . . . Ŗ ĝ ĝ Ŗ Ŗ ŋ ŋ ŋ ū t:plains t:plains t:plains . t:plains t:plains t:plains . . t:plains t:plains t:plains . I I I . . .
 . . . . . . . Ĥ . . Ŗ ĝ ĝ t:plains t:plains t:plains t:plains ŋ H t:plains t:plains t:plains . . . . . . . . . I I I I . . .
-. . . t:plains t:plains t:plains t:plains . . . Ŗ Ŗ ĝ t:plains t:plains t:plains t:plains ŋ ū ū ū ū ~ ~ . t:plains t:plains t:plains t:plains t:plains t:plains I I I . . . .
+. . . t:plains t:plains t:plains t:plains . . . Ŗ Ŗ ĝ t:plains t:plains t:plains t:plains ŋ ū ū ū ū ~ ~ . t:plains t:plains t:plains t:plains t:plains t:plains ĩ I I . . . .
 . . . t:plains t:plains t:plains t:plains . t:meadow t:meadow t:meadow D Ŗ t:plains t:plains t:plains t:plains ŋ ŋ ū ū ū ē ~ ē t:plains t:plains t:plains t:plains t:plains t:plains ĩ . I . . . .
 . . . t:plains t:plains t:plains t:plains . t:meadow t:meadow t:meadow Ę Ŗ t:plains t:plains t:plains t:plains Ĥ Ĥ ū t:plains t:plains t:plains ē ē t:plains t:plains t:plains t:plains t:plains t:plains . . I . . . .
 . . . t:plains t:plains t:plains t:plains . t:meadow t:meadow t:meadow Ę . ė Ĥ Ĥ Ĥ Ĥ Ĥ ū t:plains t:plains t:plains ē ē t:plains t:plains t:plains t:plains t:plains t:plains . . ~ . . . .
-. . . . . . . . ĩ ġ ġ U ė ė Ŋ Ŋ Ĥ Ĥ Ĥ ē t:plains t:plains t:plains ē ē t:plains t:plains t:plains t:plains t:plains t:plains . . . . . . .
+. . . . . . . . U ġ ġ U ė ė Ŋ Ŋ Ĥ Ĥ Ĥ ē t:plains t:plains t:plains ē ē t:plains t:plains t:plains t:plains t:plains t:plains . . . . . . .
 . . . . . . . . ~ ĩ Ŏ U ĩ ė ė Ŋ ď M M ē ē ē ē ē ē t:plains t:plains t:plains t:plains t:plains t:plains ~ . . . . . .
 . . . . . t:plains t:plains t:plains t:plains t:plains t:plains ĩ ĩ ė ė ė ď M M ē ē ē ē F ē F ź ź ~ . . . . . . . . .
 . . . . . t:plains t:plains t:plains t:plains t:plains t:plains ĩ ĩ ė ė Ł Ł H H t:plains t:plains t:plains t:plains t:plains t:plains ź ź ź . . . . . . . . . .

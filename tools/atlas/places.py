@@ -3,6 +3,8 @@ import argparse, heapq, json, math, os, re, statistics, sys
 from collections import Counter, defaultdict
 from atlas.tables import (
     BIG_CITIES,
+    CAVERN_AREA,
+    CAVERN_DROPPED,
     ENTRANCE_ANCHORED,
     FLAT_TOWN_BIOMES,
     FLOATING_TOWN_CENTER,
@@ -253,6 +255,8 @@ class PlacesMixin:
             key = ' '.join(cs['name'].lower().split(' ')[:2 if cs['name'].lower().split(' ')[0] in ('mt.', 'mt', 'mount') else 1])
             if any(key in tn or tn.split('/ ')[-1].strip() in cs['name'].lower() for tn in tunnel_names):
                 continue
+            if any(rg == region and cs['name'].startswith(pre) for rg, pre in CAVERN_DROPPED):
+                continue
             oid = int(cs['id'][1:])
             # The cave's shape at REF_TPU (its size in blocks), centred on where the cave lies at this scale.
             F = REF_TPU
@@ -267,8 +271,10 @@ class PlacesMixin:
             mr, mc = sum(r for r, _ in full) / len(full), sum(c for _, c in full) / len(full)
             rr0, cc0 = int(round(mr)), int(round(mc))
             nr, nc = int(round(mr * tpu / F)), int(round(mc * tpu / F))
-            cells = sorted({(nr + r - rr0 + self.M, nc + c - cc0 + self.M) for r, c in full
-                            if 0 <= nr + r - rr0 + self.M < self.rows and 0 <= nc + c - cc0 + self.M < self.cols})
+            small = self.shrunk(full, mr, mc)
+            place = lambda shape: sorted({(nr + r - rr0 + self.M, nc + c - cc0 + self.M) for r, c in shape
+                                          if 0 <= nr + r - rr0 + self.M < self.rows and 0 <= nc + c - cc0 + self.M < self.cols})
+            cells = place(small)
             floors, beds = [], []
             for fr, fc in full:
                 ac, ar = int((fc + 0.5) / F * 8) - int(round(xoff * 8)), int((fr + 0.5) / F * 8)
@@ -280,7 +286,22 @@ class PlacesMixin:
             height = int(m['cavePlan'].get('chamberHeightBlocks') or 12)
             self.caverns.append({'name': cs['name'], 'cells': [[r + 1, c + 1] for r, c in cells], 'depth': max(12, min(120, depth)),
                                  'height': height, 'style': self.cave_style(m, cs['name']), 'structure': None, 'region': region,
-                                 'kind': cs['kind'], **({'ruin': cs['ruin']} if cs.get('ruin') else {})})
+                                 'kind': cs['kind'], **({'ruin': cs['ruin']} if cs.get('ruin') else {}),
+                                 '_full': [[r + 1, c + 1] for r, c in place(full)]})   # before shrinking (fromCave routes)
+
+    @staticmethod
+    def shrunk(full, mr, mc):
+        """A cave's tiles shrunk about its centre (mr, mc) to CAVERN_AREA of their count: the shape scaled by
+        sqrt(CAVERN_AREA), each tile scored by how much of it the scaled shape covers (4 x 4 samples), the best kept."""
+        k, inside = math.sqrt(CAVERN_AREA), set(full)
+        want = max(1, int(round(CAVERN_AREA * len(full))))
+        score = {}
+        for fr, fc in full:
+            n = sum((int(round(mr + (fr + (a + 0.5) / 4 - 0.5 - mr) / k)), int(round(mc + (fc + (b + 0.5) / 4 - 0.5 - mc) / k))) in inside
+                    for a in range(4) for b in range(4))
+            if n:
+                score[(fr, fc)] = (-n, math.hypot(fr - mr, fc - mc))
+        return sorted(score, key=score.get)[:want] or full
 
     def place_roads(self, m, region, town_tiles, tpu, xoff):
         """Roads of one region."""

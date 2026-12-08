@@ -209,10 +209,20 @@ class CavesMixin:
                 k = max(k, p0 + need)
                 if k < len(line) and line[k][2] == line[p0][2]:
                     j = next((j for j in range(k - need, p0 - 1, -1) if (line[j][0], line[j][1]) in cells and (line[j][0], line[j][1]) not in towns0), None)
+                    # The cavern was shrunk (CAVERN_AREA) and may no longer reach this stretch of the line: the passage
+                    # then leaves it where the unshrunk cave lay and runs on to the cavern's nearest tile (below).
+                    full = {(r - 1, c - 1) for r, c in cvn.get('_full', [])}
+                    if j is None:
+                        j = next((j for j in range(k - need, p0 - 1, -1) if (line[j][0], line[j][1]) in full and (line[j][0], line[j][1]) not in towns0), None)
             if j is None or not surface_ok(line[k][0], line[k][1]):
                 self.report['warnings'].append(f"{region}: {rname} does not run out of {cname} clear of towns; left as it is (fromCave).")
                 continue
             path = [(r, c) for r, c, _ in line[j:k + 1]]
+            own = {(r - 1, c - 1) for r, c in cvn['cells']}
+            while path[0] not in own:   # on to the shrunk cavern, a tile at a time
+                r0, c0 = path[0]
+                tr, tc = min(own, key=lambda q: math.hypot(q[0] - r0, q[1] - c0))
+                path.insert(0, (r0 + (tr > r0) - (tr < r0), c0 + (tc > c0) - (tc < c0)))
             dropped = {(r, c) for r, c, _ in line[:k]}
             for idx, rt in enumerate(parts):
                 keep = [[r + 1, c + 1] for kk, (r, c, i) in enumerate(line) if i == idx and kk >= k]

@@ -255,9 +255,9 @@
   "ĝ": "minecraft:snowy_taiga",
   "Ĝ": "minecraft:snowy_slopes",
   "K": "terralith:sakura_grove",
-  "ė": "minecraft:old_growth_spruce_taiga",
   "Ŏ": "terralith:blooming_valley",
   "Ę": "minecraft:pale_garden",
+  "ė": "minecraft:old_growth_spruce_taiga",
   "ņ": "terralith:brushland",
   "Ţ": "terralith:blooming_plateau",
   "č": "minecraft:grove",
@@ -314,18 +314,18 @@
   "Ń": "terralith:wintry_lowlands",
   "ŝ": "terralith:moonlight_grove",
   "Ż": "terralith:snowy_shield",
-  "İ": "terralith:ice_marsh",
   "ŗ": "terralith:moonlight_valley",
+  "İ": "terralith:ice_marsh",
   "ų": "terralith:glacial_chasm",
   "ĵ": "terralith:siberian_grove",
   "ş": "terralith:red_oasis",
-  "Ŋ": "terralith:temperate_highlands",
   "ŉ": "terralith:snowy_cherry_grove",
   "E": "minecraft:frozen_peaks",
   "ū": "terralith:siberian_taiga",
   "Ŗ": "terralith:birch_taiga",
   "ŋ": "terralith:snowy_badlands",
   "Ĥ": "minecraft:windswept_gravelly_hills",
+  "Ŋ": "terralith:temperate_highlands",
   "Ł": "terralith:shield",
   "B": "minecraft:beach",
   "Ė": "minecraft:old_growth_pine_taiga",
@@ -385,9 +385,9 @@
   {
    "label": "Mt. Mortar dripstone",
    "biome": "minecraft:dripstone_caves",
-   "x": -3849,
-   "z": -912,
-   "radius": 625,
+   "x": -3846,
+   "z": -922,
+   "radius": 536,
    "minY": -64,
    "maxY": 30
   },
@@ -403,9 +403,9 @@
   {
    "label": "Fiery Path",
    "biome": "minecraft:sulfur_caves",
-   "x": -4235,
-   "z": 4225,
-   "radius": 598,
+   "x": -4240,
+   "z": 4228,
+   "radius": 487,
    "minY": -64,
    "maxY": 30
   },
@@ -423,7 +423,7 @@
    "biome": "minecraft:deep_dark",
    "x": -5680,
    "z": 11760,
-   "radius": 521,
+   "radius": 449,
    "minY": -64,
    "maxY": 0
   },
@@ -476,8 +476,8 @@
  },
  "strongholds": [
   {
-   "x": -1320,
-   "z": -600
+   "x": -1400,
+   "z": -520
   }
  ],
  "biomeFallbacks": {
