@@ -32,7 +32,12 @@
     "StructureTemplateManagerMixin",
     "StructureTemplateAccessor",
     "SinglePoolElementAccessor",
-    "WorldDimensionsMixin"
+    "WorldDimensionsMixin",
+    "ServerMainMixin",
+    "SettingsAccessor"
+  ],
+  "client": [
+    "CreateWorldScreenMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
