@@ -186,7 +186,7 @@
     ]
    ],
    "village": [
-    "bca:village/default_mid",
+    "bca:village/default_large",
     "set:minecraft:villages"
    ],
    "gym": [
@@ -735,7 +735,7 @@
   {
    "name": "Fortree",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 3,
    "require": [
     "pokecenter",
     "pokemart|department_store"
@@ -815,7 +815,8 @@
     "cobbleverse:alice"
    ],
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "treehouses": true
   },
   {
    "name": "Lilycove",

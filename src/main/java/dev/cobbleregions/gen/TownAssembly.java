@@ -196,6 +196,7 @@ public final class TownAssembly {
                 if (town != null) dev.cobbleregions.gen.Waystones.recordCenter(s, rq.label(), town, start, insertedStarts, templates); // the town waystone, at its Pokemon Center
                 if (town != null && !town.onWater) s.recordTownLayout(town, start, insertedStarts); // what it built (trees, piers keep clear)
                 if (town != null || rq.options().stream().anyMatch(o -> o.contains("village")) || !rq.inserts().isEmpty()) s.recordStreets(rq.label(), start, templates);
+                if (town != null) TreeHouses.laidOut(s, townPlaces, town);
                 CobbleRegions.LOG.info("[Cobble Regions] {}: placed {} at chunk {} ({} ms)", rq.label(), structures.getKey(structure), chunk.getPos(), (System.nanoTime() - t0) / 1_000_000);
             } finally {
                 CobbleRegionsState.FORCING.set(false);
@@ -209,8 +210,7 @@ public final class TownAssembly {
      */
     private static StructureStart generateWith(CobbleRegionsState.Request rq, Structure structure, RegistryAccess access, ChunkGenerator gen,
                                                ChunkGeneratorStructureState state, StructureTemplateManager templates, ChunkAccess chunk) {
-        // A town's village also needs MIN_TOWN_BUILDINGS buildings inside the town (Center, mart and gym included: they
-        // take the place of village houses), so small towns aren't a few huts beside their gym.
+        // MIN_TOWN_BUILDINGS, when set, also asks for that many buildings inside the town (Center, mart and gym included).
         CobbleRegionsState ts = CobbleRegionsState.get();
         Object[] tw = ts == null ? null : ts.town(rq.label());
         Town town = tw != null ? (Town) tw[0] : null;
@@ -256,8 +256,8 @@ public final class TownAssembly {
      */
     private static final int MAX_LAYOUTS = 10, STALE_LAYOUTS = 4;
 
-    /** Minimum buildings a town's village should have (-Dcobbleregions.minTownBuildings, default 10). */
-    private static final int MIN_TOWN_BUILDINGS = Integer.getInteger("cobbleregions.minTownBuildings", 10);
+    /** Minimum buildings a town's village should have (-Dcobbleregions.minTownBuildings; none by default). */
+    private static final int MIN_TOWN_BUILDINGS = Integer.getInteger("cobbleregions.minTownBuildings", 0);
 
 
     /**
@@ -343,15 +343,15 @@ public final class TownAssembly {
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
 
-    /** A floating town's own building (Pacifidlog's Center until the village is built): its floor a block over the sea, on a raft deck. */
+    /** A floating town's own building (Pacifidlog's Center until the village is built): its floor a block over the sea, on the middle raft (gen/WaterDecks). */
     private static StructureStart onRaft(StructureStart village, Town town, CobbleRegionsState s, StructureTemplateManager templates,
                                           ChunkGenerator gen, ChunkGeneratorStructureState state, ChunkAccess chunk) {
         List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
         BoundingBox b = BoundingBox.encapsulatingBoxes(pieces.stream().map(StructurePiece::getBoundingBox).toList()).orElse(village.getBoundingBox());
         int floor = gen.getBaseHeight((b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2, Heightmap.Types.WORLD_SURFACE_WG, chunk, state.randomState());
         int dy = floor - StructureReference.floor(pieces, templates).y();
-        for (StructurePiece p : pieces) p.move(0, dy, 0);
-        s.addDeck(town.name, b.minX(), b.minZ(), b.maxX(), b.maxZ(), floor - 1);
+        int dx = (int) town.cx - (b.minX() + b.maxX()) / 2, dz = (int) town.cz - (b.minZ() + b.maxZ()) / 2;   // the middle raft
+        for (StructurePiece p : pieces) p.move(dx, dy, dz);
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
 
@@ -687,7 +687,7 @@ public final class TownAssembly {
             if (p == centre || !dev.cobbleregions.world.PieceKinds.isBuilding(p)) continue;
             if (dev.cobbleregions.world.PieceKinds.isProtected(p)) keep.add(p); else houses.add(p);
         }
-        int room = Math.max(0, Math.max(rq.maxBuildings(), 10) - inserted - keep.size()); // never fewer than 10 buildings in a town
+        int room = Math.max(0, rq.maxBuildings() - inserted - keep.size());
         houses.sort(java.util.Comparator.comparingDouble(dist));
         List<StructurePiece> dropped = houses.size() > room ? new ArrayList<>(houses.subList(room, houses.size())) : List.of();
         if (dropped.isEmpty()) return village;

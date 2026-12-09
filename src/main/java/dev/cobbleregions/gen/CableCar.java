@@ -34,7 +34,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import static dev.cobbleregions.gen.SetPieces.*;
 
 /**
- * Part of {@link SetPieces}: the Mt. Chimney cable car. Base station beside Route 112, summit station on the crater rim
+ * Part of {@link SetPieces}: the Mt. Chimney cable car. Base station at Lavaridge's edge, summit station high by the crater
  * (both on pads added once the terrain is known, {@link #planPads}), lattice pylons where the line would come within
  * {@link #CLEAR} blocks of the ground, two chain cables between the station bays and the pylon tops, and two gondolas.
  */
@@ -44,7 +44,7 @@ final class CableCar {
 
     // ------------------------------------------------------------------------------------ Mt. Chimney cable car
 
-    static final String GROUDON = "Mt. Chimney (Groudon)", ROUTE = "Route 112";
+    static final String GROUDON = "Mt. Chimney (Groudon)", ROUTE = "Route 112", TOWN = "Lavaridge";
     static final int CLEAR = 12;           // the line keeps this far over the ground (a gondola hangs 7 under it)
     static final int PYLON_LINE = 24;      // line height over the pylon's bottom (sheaves at template y 23)
     static final int MAX_SPAN = 130;
@@ -157,18 +157,19 @@ final class CableCar {
     }
 
     /**
-     * Once the terrain is known (Places.setEstimator): the cable car's two station pads. The base station stands beside
-     * Route 112 where it passes closest to Mt. Chimney; the summit station on the same line (north-south or east-west, so
-     * the chains run straight) just past where the crater lake's banks end, on the natural mountain top. Returns true if
+     * Once the terrain is known (Places.setEstimator): the cable car's two station pads. See townCable; if it finds no
+     * line, beside Route 112 as planCable has it. Returns true if
      * pads were added (the caller rebuilds the lookup index).
      */
     public static boolean planPads(Places p) {
         if (CABLES.containsKey(p)) return false;
         Landmark g = p.landmarks.stream().filter(l -> l.name().equals(GROUDON)).findFirst().orElse(null);
         Road r = p.roads.stream().filter(x -> x.name.startsWith(ROUTE)).findFirst().orElse(null);
-        if (g == null || r == null) return false;
+        Town t = p.towns.stream().filter(x -> x.name.equals(TOWN)).findFirst().orElse(null);
+        if (g == null) return false;
         try {
-            Cable c = planCable(p, g, r);
+            Cable c = t == null ? null : townCable(p, g, t);
+            if (c == null && r != null) c = planCable(p, g, r);
             if (c == null) return false;
             CABLES.put(p, c);
             return true;
@@ -176,6 +177,76 @@ final class CableCar {
             CobbleRegions.LOG.warn("[Cobble Regions] Mt. Chimney cable car could not be planned: {}", e.toString());
             return false;
         }
+    }
+
+    /** How far past the town's level ground the base station's middle stands. */
+    private static final int OFF_TOWN = 22;
+    /** The line's length and the steepest it may rise (blocks per block), and the least it must climb. */
+    private static final int MIN_LINE = 110, MAX_LINE = 360, MIN_RISE = 24;
+    private static final double MAX_STEEP = 0.8;
+    /** The summit station keeps this far out from the crater's shore, and at most this far. */
+    private static final int SHORE_MIN = 34, SHORE_MAX = 150;
+
+    /**
+     * P-07: the base station low down at Lavaridge's edge, level with its streets, and the summit station high on the
+     * mountain round the crater. Every spot round the town is tried with every straight line (north-south or east-west)
+     * from it to the crater's surroundings, and the one that climbs the most wins, less for a base cut deep into a hill, a
+     * summit far from the crater and a long line. Null if none will do (Route 112's side of the mountain, as it used to be).
+     */
+    private static Cable townCable(Places p, Landmark g, Town t) {
+        String lake = GROUDON + " crater lake";
+        double[] crater = p.lakeReach(lake, t.cx, t.cz);
+        if (crater == null) return null;
+        double cx = crater[0], cz = crater[1], rad = crater[2], best = -1e9;
+        int town = p.townHeight(t);
+        double[] at = null;
+        for (int deg = 0; deg < 360; deg += 4) {
+            double ca = Math.cos(Math.toRadians(deg)), sa = Math.sin(Math.toRadians(deg)), bx = 0, bz = 0;
+            boolean out = false;
+            for (int d = 0; d < 400 && !out; d += 2) {
+                bx = t.cx + ca * d; bz = t.cz + sa * d;
+                out = p.plateDistance(t, bx, bz) >= OFF_TOWN;
+            }
+            if (!out || blocked(p, g, bx, bz)) continue;
+            double cut = Math.abs(ground(p, lake, bx, bz) - town);
+            for (int[] dir : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) for (int len = MIN_LINE; len <= MAX_LINE; len += 8) {
+                double sx = bx + dir[0] * len, sz = bz + dir[1] * len, fromShore = Math.hypot(sx - cx, sz - cz) - rad;
+                if (fromShore < SHORE_MIN || fromShore > SHORE_MAX) continue;
+                double rise = ground(p, lake, sx, sz) - town;
+                if (rise < MIN_RISE || rise > len * MAX_STEEP) continue;
+                double score = rise - 0.5 * cut - 0.3 * Math.max(0, fromShore - 70) - 0.05 * len;
+                if (score <= best || blocked(p, g, sx, sz)) continue;
+                boolean clear = true;   // never over the town, nor the crater
+                for (int k = 8; k < len && clear; k += 8) {
+                    double x = bx + dir[0] * k, z = bz + dir[1] * k;
+                    clear = p.plateDistance(t, x, z) >= 10 && Math.hypot(x - cx, z - cz) > rad + 10;
+                }
+                if (!clear) continue;
+                best = score;
+                at = new double[]{bx, bz, sx, sz, dir[0]};
+            }
+        }
+        if (at == null) { CobbleRegions.LOG.info("[Cobble Regions] cable car: no line from {} up to the crater", t.name); return null; }
+        return build(p, lake, at[4] != 0, at[0], at[1], at[2], at[3], town, t.name);
+    }
+
+    /** The ground at a station: the middle height of nine points under its pad (the crater's bank included). */
+    private static double ground(Places p, String lake, double x, double z) {
+        double[] hs = new double[9];
+        for (int i = 0; i < 9; i++) {
+            double px = x + (i % 3 - 1) * 10, pz = z + (i / 3 - 1) * 10, b = p.lakeBankHeight(lake, px, pz);
+            hs[i] = Double.isNaN(b) ? p.naturalGround(px, pz) : b;
+        }
+        java.util.Arrays.sort(hs);
+        return hs[4];
+    }
+
+    /** Whether a station can't stand here: on or beside a route, in a town, by another landmark, or in the sea. */
+    private static boolean blocked(Places p, Landmark g, double x, double z) {
+        if (p.roadDistance(x, z, 64) < 24 || p.naturalGround(x, z) < 66) return true;
+        for (Town t : p.towns) if (p.plateDistance(t, x, z) < OFF_TOWN - 1) return true;
+        for (Landmark l : p.landmarks) if (l != g && Math.hypot(l.x() - x, l.z() - z) < 56) return true;
+        return false;
     }
 
     private static Cable planCable(Places p, Landmark g, Road r) {
@@ -195,7 +266,6 @@ final class CableCar {
         double ux = (gx - qx) / best, uz = (gz - qz) / best;
         double off = r.halfWidth() + 22;
         double bx = qx + ux * off, bz = qz + uz * off;
-        Cable c = new Cable();
         double[] reachInfo = p.lakeReach(lake, bx, bz);
         // Just past the crater's bank, on the natural ground it slopes up to (the bank meets the natural ground at its outer
         // edge: a pad partway up it stood as a spire over the lowered slope).
@@ -211,6 +281,12 @@ final class CableCar {
         double along = Math.sqrt(reach * reach - crossOff * crossOff);
         double sx, sz;
         if (alongX) { sx = gx + Math.signum(bx - gx) * along; sz = bz; } else { sx = bx; sz = gz + Math.signum(bz - gz) * along; }
+        return build(p, lake, alongX, bx, bz, sx, sz, null, r.name);
+    }
+
+    /** The stations, pylons and gondolas between a base at (bx, bz) and a summit at (sx, sz); the base at height baseY if given. */
+    private static Cable build(Places p, String lake, boolean alongX, double bx, double bz, double sx, double sz, Integer baseY, String beside) {
+        Cable c = new Cable();
         c.alongX = alongX;
         c.cross = (int) Math.floor(alongX ? bz : bx);
         int dirToSummit = (int) Math.signum(alongX ? sx - bx : sz - bz);   // +1: the summit is at larger x / z
@@ -220,6 +296,7 @@ final class CableCar {
         // pads under the stations (centred on the footprint), then their heights
         double padR = 16, blend = 28;
         var basePad = p.addLandPad("Mt. Chimney Cable Car base", bx, bz, padR, blend);
+        if (baseY != null) p.setLandPadHeight(basePad, baseY);
         var summitPad = p.addLandPad("Mt. Chimney Cable Car summit", sx, sz, padR, blend);
         double bankY = p.lakeBankHeight(lake, sx, sz);
         if (!Double.isNaN(bankY) && bankY < p.naturalGround(sx, sz) - 2) p.setLandPadHeight(summitPad, (int) Math.round(bankY) + 1);
@@ -276,7 +353,7 @@ final class CableCar {
             c.gondolas.add(alongX ? boxAt(GONDOLA, Rotation.CLOCKWISE_90, a - 1, y, cr - 1) : boxAt(GONDOLA, Rotation.NONE, cr - 1, y, a - 1));
         }
         CobbleRegions.LOG.info("[Cobble Regions] Mt. Chimney cable car: base station at {} {} {} (beside {}), summit station at {} {} {}, line along {} at {} {}, {} pylon(s) {}",
-                (int) bx, yb, (int) bz, r.name, (int) sx, ys, (int) sz, alongX ? "x" : "z", alongX ? "z" : "x", c.cross, c.pylons.size(),
+                (int) bx, yb, (int) bz, beside, (int) sx, ys, (int) sz, alongX ? "x" : "z", alongX ? "z" : "x", c.cross, c.pylons.size(),
                 c.pylons.stream().map(b -> (b.minX() + 3) + " " + b.minY() + " " + (b.minZ() + 3)).toList());
         return c;
     }

@@ -102,6 +102,14 @@ final class CityPlanner {
      * Plans every city town of a places file and joins its routes to the city exits. Returns the plans; towns whose city
      * isn't packaged keep their village.
      */
+    /** Whether the island's coast comes to the build, or to the ring round it. */
+    private static boolean nearSea(Places p, Plan pl) {
+        int out = 64;
+        for (int x = pl.minX - out; x <= pl.maxX + out; x += 16) for (int z = pl.minZ - out; z <= pl.maxZ + out; z += 16)
+            if (p.lm.sdfBlocks(p.lm.gu(x), p.lm.gv(z)) < 0) return true;
+        return false;
+    }
+
     public static List<Plan> planAll(Places p) {
         List<Plan> out = new ArrayList<>();
         for (Town t : p.towns) {
@@ -201,6 +209,7 @@ final class CityPlanner {
         p.setTownMask(t, List.of(new int[]{pl.minX, pl.minZ, pl.maxX, pl.maxZ}), true);
         t.buildBox = new int[]{pl.minX, pl.minZ, pl.maxX, pl.maxZ};
         t.harbour = pl::harbourDistance;
+        t.port = m.harbour >= Cities.HARBOUR_MIN && nearSea(p, pl);
         // Gatehouse lots: known before any terrain is shaped, so the ground under them is levelled with the road.
         for (Exit x : pl.exits) {
             Pad gp = SuburbBand.planGate(pl, x);

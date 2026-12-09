@@ -98,6 +98,44 @@ Cerulean Cave, Route 5-6, the Seafoam Islands, Goldenrod (for now), Rusturf, Mt.
 - **Size:** S
 - **Where:** `gen/TownAssembly`
 
+### T-17 Port cities stand at the waterline
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). A city build with a harbour on the coast has its streets 3 blocks over the sea, so its harbour is the sea's water over natural seabed, open to it. Goldenrod, Slateport, Lilycove, Rustboro.
+- **Size:** M
+- **Where:** `world/TownShape` (`townHeight`), `gen/CityPlanner` (`nearSea`), `tools/package_cities.py` (`harbour`)
+- **Problem:** Goldenrod's port: the water above the sea, the harbour boxed in, its ground not natural. Its streets stood ten blocks up.
+
+### T-18 Street trees cut off
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). They stand at the kerb, clear of the buildings that cut off half of each crown.
+- **Size:** S
+- **Where:** `prototypes/skyscrapers/build_cities_dense.py` (`draw_street`), `move_street_trees.py`
+
+### T-19 Pacifidlog's plank bases
+- **Status:** built (claude, 2026-12-09), in-game check owed (new world). Bamboo rafts: one for the Center and eight empty house lots, 17 to 25 blocks across, joined by walkways.
+- **Size:** S
+- **Where:** `gen/WaterDecks`
+
+### T-20 Fortree in the trees
+- **Status:** built (claude, 2026-12-09), in-game check owed (new world). Jungle in and round the town; its village keeps only the Center, Mart and gym; up to 12 platforms between giant jungle trees, 15 to 19 blocks across, with ladders and bridges, empty for houses.
+- **Size:** M
+- **Where:** `gen/TreeHouses`, `treehouses` in `regions/source/region-plans.json`
+
+### T-21 COBBLEVERSE's department store in the largest towns
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Cerulean, Fuchsia, Olivine, Petalburg and Canalave.
+- **Size:** S
+- **Where:** `themedVillage` in `regions/source/region-plans.json`
+
+### T-22 Cities feel empty
+- **Status:** todo, for the town and city pass
+- **Size:** L
+- **Where:** the city builds (`prototypes/skyscrapers`)
+- **Problem:** the cities feel empty of life; the windows are a bit too short; the interiors are a bit boring.
+
+### T-23 Goldenrod's department store is hard to spot
+- **Status:** todo, for the town and city pass
+- **Size:** S
+- **Where:** Goldenrod's special plot S10 (`prototypes/city-layouts`)
+- **Problem:** the department store needs to be clearer.
+
 ---
 
 ## 2026-12-08 playtest
@@ -1274,12 +1312,12 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Problem:** 10.20.18 (or the next shot): Veilstone's gym cuts through another building.
 - **Suggested check:** the overlap audit passes for city plots too.
 
-### T-04 Every town has its minimum buildings, Center and Mart
+### T-04 Every town has its Center and Mart
 - **Status:** todo
 - **Size:** M
 - **Where:** `mixin/ChunkGeneratorMixin`, village caps in `tools/convert_atlas.py`, `command/StructureCheck`
-- **Problem:** some Johto towns are too small and some lacked a Center. Rule: at least 10 buildings counting
-  Center, Mart and gym, exactly one gym where the games have one.
+- **Problem:** some Johto towns are too small and some lacked a Center. Exactly one gym where the games have one.
+  (No minimum of 10 buildings any more: maintainer, 2026-12-09.)
 - **Suggested check:** a town-completeness audit (from generated structures, not the plan) passes for every town.
 
 ### T-05 New Bark smallest in Johto, Cherrygrove just above it
@@ -1435,7 +1473,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** it stands on blended ground with no pit and no snow.
 
 ### P-07 Mt. Chimney cable car that helps
-- **Status:** part done: the car in each station teleports to the other (pressure plate and command block, `gen/CableCar`, claude 2026-12-09, in-game check owed); on a server it needs `enable-command-block=true`. The stations' places are still todo
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). The base station stands at Lavaridge's edge, level with its streets; the summit station is at the spot within 150 blocks of the crater that climbs the most along a straight line from there. The car in each station teleports to the other (pressure plate and command block); on a server that needs `enable-command-block=true`.
 - **Size:** M (with M-02)
 - **Where:** `gen/SetPieces`, `gen/LeagueLink` (teleport pattern)
 - **Problem:** 10.31.14: base -4254,64,4307 and summit -4254,117,4247 are only 60 blocks apart, far below the
@@ -1931,7 +1969,7 @@ Repeat 1.x until a playtest finds only small things.
 
 Not part of completion unless the owner asks.
 
-- **Unova:** points of interest, gyms and League. Unova generates as land only today.
+- **Unova:** the next major task (maintainer, 2026-12-09). Points of interest, gyms and League; it generates as land only today.
 - **Ridged mountains:** a heightmap-based approach for realistic ridges, to be prototyped on Mt. Silver first
   (see M-03).
 - **Hand-made towns and cities.**

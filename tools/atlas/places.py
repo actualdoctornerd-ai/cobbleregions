@@ -142,7 +142,6 @@ class PlacesMixin:
             buildings = [[b] for b in TOWN_BUILDINGS.get(t['name'], [])] + [[b] for b in story]
             used_structures.update(b[0] for b in buildings)
             # Building caps (counting Pokemon Center, store and gym): towns 10-12, cities 12-15, big cities none.
-            # Cobble Regions re-rolls each village until it has at least MIN_TOWN_BUILDINGS (10) inside the town.
             # Story buildings come on top, so they never take the place of the town's ordinary houses.
             hsh = sum(map(ord, t['name']))
             # Towns with their own look (VILLAGE_STYLE) aren't capped either: their streets are laid out for all their
@@ -167,6 +166,7 @@ class PlacesMixin:
                                **({'noMart': True} if t.get('noMart') else {}),
                                **({'noCenter': True} if t.get('noCenter') else {}),
                                **({'treeWood': t['treeWood']} if t.get('treeWood') else {}),
+                               **({'treehouses': True} if t.get('treehouses') else {}),
                                'region': region})
             if city_build(t['name']):
                 self.report['notes'].append(f"{region}: {t['name']} uses the city build {city_build(t['name'])} instead of its village.")

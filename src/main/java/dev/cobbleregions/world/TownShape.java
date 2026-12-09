@@ -103,7 +103,7 @@ public final class TownShape {
         if (t.city == null && w >= 0.999) return h;      // a village's built ground and its margin stay land
         int[] bb = t.buildBox;
         var hb = t.harbour;
-        boolean port = t.city != null && hb != null && townHeight(t) - 1 <= host.seaLevel() + 5;   // Cities.placeCity's coastal
+        boolean port = t.city != null && hb != null && townHeight(t) - 1 <= host.seaLevel() + 5;   // CityBuild.placeCity's coastal
         int ix = (int) Math.floor(x), iz = (int) Math.floor(z);
         // The build's own box (blocks minX..maxX: the old "<= max + 1" raised a 1-wide wall of land along a build's east and
         // south edges, across Lilycove's and Slateport's harbour mouths). Its harbour is the sea's: a seabed like the one
@@ -185,6 +185,9 @@ public final class TownShape {
         return best;
     }
 
+    /** A port city's streets over the sea's surface: quays two to three blocks clear of the water. */
+    static final int PORT_STREETS = 3;
+
     /** A town sits at the median natural height of its centre and footprint, never below sea level. */
     public int townHeight(Town t) {
         Integer h = t.height;
@@ -194,6 +197,9 @@ public final class TownShape {
         for (int[] c : t.cells) hs.add(host.estimate(host.cx(c[1]), host.cz(c[0])));
         hs.sort(Integer::compare);
         int v = Math.max(host.seaLevel() + 2, hs.get(hs.size() / 2));
+        // A port's quays stand just over the water: at the land's height its harbour was a pool walled in above the sea
+        // (Goldenrod's, ten blocks up).
+        if (t.port) v = Math.min(v, host.seaLevel() + PORT_STREETS);
         if (host.estimator != null) t.height = v;   // before the terrain is known the estimate is a placeholder: don't keep it
         return v;
     }

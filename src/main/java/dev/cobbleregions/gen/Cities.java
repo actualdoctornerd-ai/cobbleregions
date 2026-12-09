@@ -80,6 +80,7 @@ public final class Cities {
     public static final class Meta {
         public String city, name, template;
         public int sx, sy, sz, band;
+        public int harbour;   // columns of water joined to the build's edge
         public final List<Entry> entries = new ArrayList<>();
         public int[] gymPlot; public String gymStructure; public int gymRotation;
         public int[] centerPlot;
@@ -147,6 +148,7 @@ public final class Cities {
         int[] size = ints(o.get("size"));
         m.sx = size[0]; m.sy = size[1]; m.sz = size[2];
         m.band = o.has("band") ? o.get("band").getAsInt() : 60;
+        m.harbour = o.has("harbour") ? o.get("harbour").getAsInt() : 0;
         for (JsonElement e : o.getAsJsonArray("entries")) {
             JsonObject q = e.getAsJsonObject();
             m.entries.add(new Entry(q.get("route").getAsString(), q.get("side").getAsString().charAt(0), q.get("from").getAsInt(),

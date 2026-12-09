@@ -62,6 +62,7 @@ converter tables.
   - `maxBuildings`: the building cap (Center, Mart, gym and swapped-in buildings count), instead of the default.
   - `center`: the Pokémon Center structure for a floating town, instead of the default one.
   - `townBiome`: the town's own biome when the games make it part of its character (instead of a flat stand-in).
+  - `treehouses`: its houses stand in the trees: platforms between giant jungle trees (`gen/TreeHouses`, Fortree).
   - `treeWood`: the wood of every tree in the town (e.g. `pale_oak`): its leaves and logs are swapped after
     decoration (`gen/TownWood`); nothing changes if that wood isn't installed.
   - `growth`: extra tiles `[row, col]` from the town's top-left tile, for a story building beside the village.

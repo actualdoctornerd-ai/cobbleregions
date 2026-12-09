@@ -33,23 +33,23 @@ World spawn: Pallet Town, x=-400, z=240.
 | Azalea (Johto) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:raffaello | — |
 | Goldenrod (Johto) | big city, 24 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:chiara | cobbleverse:rocket_radio_tower |
 | Ecruteak (Johto) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/dark_mid, set:minecraft:villages | cobbleverse:angelo | cobbleverse:bell_tower, cobbleverse:burned_tower |
-| Olivine (Johto) | city, 12 tiles | 14 | bca:village/default_mid, set:minecraft:villages | cobbleverse:jasmine | — |
+| Olivine (Johto) | city, 12 tiles | 14 | bca:village/default_large, set:minecraft:villages | cobbleverse:jasmine | — |
 | Cianwood (Johto) | city, 16 tiles | 12 | bca:village/fighting_mid, set:minecraft:villages | cobbleverse:furio | — |
 | Mahogany (Johto) | town, 9 tiles | no cap | repurposed_structures:village_bamboo, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:alfredo | — |
 | Blackthorn (Johto) | city, 16 tiles | no cap | repurposed_structures:village_mountains, bca:village/default_mid, set:minecraft:villages | cobbleverse:sandra | — |
 | Pallet (Kanto) | town, 7 tiles | 11 | bca:village/default_small, set:minecraft:villages | — | cobbleverse:ash |
 | Viridian (Kanto) | city, 16 tiles | 14 | bca:village/default_mid, set:minecraft:villages | cobbleverse:giovanni | — |
 | Pewter (Kanto) | city, 16 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:brock | — |
-| Cerulean (Kanto) | city, 16 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:misty | — |
+| Cerulean (Kanto) | city, 16 tiles | 15 | bca:village/default_large, set:minecraft:villages | cobbleverse:misty | — |
 | Lavender (Kanto) | town, 9 tiles | 11 | bca:village/dark_small, set:minecraft:villages | — | — |
 | Vermilion (Kanto) | city, 16 tiles | 13 | bca:village/default_mid, set:minecraft:villages | cobbleverse:ltsurge | — |
 | Celadon (Kanto) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:erika | — |
 | Saffron (Kanto) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:sabrina | cobbleverse:team_rocket_tower |
-| Fuchsia (Kanto) | city, 16 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:koga | — |
+| Fuchsia (Kanto) | city, 16 tiles | 15 | bca:village/default_large, set:minecraft:villages | cobbleverse:koga | — |
 | Cinnabar (Kanto) | town, 7 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:blaine | — |
 | Littleroot (Hoenn) | town, 9 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Oldale (Hoenn) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Petalburg (Hoenn) | city, 16 tiles | 14 | bca:village/default_mid, set:minecraft:villages | cobbleverse:norman | — |
+| Petalburg (Hoenn) | city, 16 tiles | 14 | bca:village/default_large, set:minecraft:villages | cobbleverse:norman | — |
 | Rustboro (Hoenn) | city, 25 tiles | no cap | repurposed_structures:village_mountains, bca:village/default_mid, set:minecraft:villages | cobbleverse:petra | — |
 | Dewford (Hoenn) | town, 9 tiles | 11 | bca:village/fighting_small, set:minecraft:villages | cobbleverse:rudi | — |
 | Slateport (Hoenn) | big city, 12 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
@@ -57,7 +57,7 @@ World spawn: Pallet Town, x=-400, z=240.
 | Verdanturf (Hoenn) | town, 9 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Lavaridge (Hoenn) | town, 9 tiles | no cap | repurposed_structures:village_badlands, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:fiammetta | — |
 | Fallarbor (Hoenn) | town, 9 tiles | no cap | minecraft:village_desert, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Fortree (Hoenn) | city, 16 tiles | no cap | repurposed_structures:village_jungle, bca:village/default_mid, set:minecraft:villages | cobbleverse:alice | — |
+| Fortree (Hoenn) | city, 16 tiles | 3 | repurposed_structures:village_jungle, bca:village/default_mid, set:minecraft:villages | cobbleverse:alice | — |
 | Lilycove (Hoenn) | big city, 24 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
 | Mossdeep (Hoenn) | city, 16 tiles | 12 | bca:village/default_mid, set:minecraft:villages | cobbleverse:tell_pat | — |
 | Sootopolis (Hoenn) | city, 16 tiles | no cap | terralith:fortified_village, bca:village/default_mid, set:minecraft:villages | cobbleverse:adriano | — |
@@ -75,7 +75,7 @@ World spawn: Pallet Town, x=-400, z=240.
 | Veilstone (Sinnoh) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:marzia | cobbleverse:team_galactic_hq |
 | Pastoria (Sinnoh) | city, 16 tiles | no cap | repurposed_structures:village_swamp, bca:village/default_mid, set:minecraft:villages | cobbleverse:omar | — |
 | Sunyshore (Sinnoh) | city, 16 tiles | 10 | bca:village/default_mid, set:minecraft:villages | cobbleverse:corrado | cobbleregions:kit_shopflat, cobbleregions:kit_cafe, cobbleregions:kit_shopflat_b, cobbleregions:kit_cafe_b |
-| Canalave (Sinnoh) | city, 16 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:ferruccio | — |
+| Canalave (Sinnoh) | city, 16 tiles | 15 | bca:village/default_large, set:minecraft:villages | cobbleverse:ferruccio | — |
 | Snowpoint (Sinnoh) | city, 16 tiles | no cap | minecraft:village_snowy, bca:village/default_mid, set:minecraft:villages | cobbleverse:bianca | — |
 | Fight Area (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Survival Area (Sinnoh) | town, 9 tiles | no cap | repurposed_structures:village_mountains, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
@@ -470,8 +470,8 @@ Patches 131 → 82, median 2 → 3.0 tiles, largest 25 → 25, under the minimum
 | `minecraft:taiga` | 34 | 4 | 42 | 2 |  |
 | `minecraft:forest` | 34 | 13 | 24 | 6 |  |
 | `minecraft:plains` | 23 | 5 | 26 | 6 |  |
-| `minecraft:old_growth_pine_taiga` | 19 | 1 | 19 | 1 |  |
 | `minecraft:birch_forest` | 19 | 9 | 10 | 3 |  |
+| `minecraft:old_growth_pine_taiga` | 19 | 1 | 19 | 1 |  |
 | `terralith:valley_clearing` | 18 | 5 | 11 | 3 |  |
 | `terralith:temperate_highlands` | 17 | 2 | 17 | 2 |  |
 | `minecraft:flower_forest` | 12 | 5 | 14 | 3 |  |
@@ -479,38 +479,38 @@ Patches 131 → 82, median 2 → 3.0 tiles, largest 25 → 25, under the minimum
 | `minecraft:sunflower_plains` | 10 | 8 | 7 | 3 |  |
 | `minecraft:meadow` | 9 | 4 | 14 | 2 |  |
 | `terralith:steppe` | 9 | 3 | 9 | 1 |  |
-| `minecraft:snowy_slopes` | 7 | 2 | 9 | 2 |  |
-| `terralith:lavender_forest` | 7 | 4 | 9 | 2 |  |
 | `minecraft:old_growth_birch_forest` | 7 | 1 | 9 | 1 |  |
+| `terralith:lavender_forest` | 7 | 4 | 9 | 2 |  |
+| `minecraft:snowy_slopes` | 7 | 2 | 9 | 2 |  |
+| `minecraft:windswept_hills` | 6 | 1 | 7 | 1 |  |
 | `terralith:blooming_valley` | 6 | 2 | 8 | 1 |  |
 | `terralith:alpine_grove` | 6 | 1 | 9 | 1 |  |
-| `minecraft:grove` | 6 | 2 | 9 | 2 |  |
 | `minecraft:dark_forest` | 6 | 2 | 9 | 1 |  |
-| `minecraft:windswept_hills` | 6 | 1 | 7 | 1 |  |
+| `minecraft:grove` | 6 | 2 | 9 | 2 |  |
 | `terralith:lush_valley` | 5 | 2 | 6 | 1 |  |
-| `terralith:yosemite_cliffs` | 4 | 1 | 5 | 1 |  |
-| `terralith:cold_shrubland` | 4 | 2 | 15 | 1 |  |
-| `minecraft:mushroom_fields` | 4 | 1 | 9 | 2 |  |
 | `minecraft:stony_peaks` | 4 | 4 | 9 | 4 |  |
+| `terralith:cold_shrubland` | 4 | 2 | 15 | 1 |  |
 | `minecraft:ice_spikes` | 4 | 1 | 4 | 1 |  |
-| `minecraft:cherry_grove` | 4 | 3 | 9 | 1 |  |
+| `terralith:yosemite_cliffs` | 4 | 1 | 5 | 1 |  |
+| `minecraft:mushroom_fields` | 4 | 1 | 9 | 2 |  |
 | `terralith:volcanic_peaks` | 4 | 2 | 4 | 2 |  |
+| `minecraft:cherry_grove` | 4 | 3 | 9 | 1 |  |
 | `minecraft:windswept_forest` | 3 | 1 | 3 | 1 |  |
-| `minecraft:snowy_taiga` | 3 | 2 | 3 | 1 |  |
 | `minecraft:dappled_forest` | 3 | 2 | 3 | 1 |  |
-| `terralith:sakura_valley` | 2 | 1 | 2 | 1 |  |
+| `minecraft:snowy_taiga` | 3 | 2 | 3 | 1 |  |
 | `terralith:white_cliffs` | 2 | 2 | 2 | 2 |  |
+| `minecraft:savanna` | 2 | 1 | 2 | 1 |  |
 | `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
 | `terralith:brushland` | 2 | 1 | 4 | 1 |  |
-| `minecraft:savanna` | 2 | 1 | 2 | 1 |  |
 | `terralith:orchid_swamp` | 2 | 1 | 2 | 1 |  |
+| `terralith:sakura_valley` | 2 | 1 | 2 | 1 |  |
+| `minecraft:pale_garden` | 1 | 1 | 1 | 1 |  |
+| `terralith:birch_taiga` | 1 | 1 | 1 | 1 |  |
 | `terralith:bryce_canyon` | 1 | 1 | 1 | 1 |  |
 | `terralith:blooming_plateau` | 1 | 1 | 1 | 1 |  |
-| `terralith:birch_taiga` | 1 | 1 | 1 | 1 |  |
-| `terralith:sakura_grove` | 1 | 1 | 1 | 1 |  |
-| `minecraft:desert` | 1 | 1 | 1 | 1 |  |
-| `minecraft:pale_garden` | 1 | 1 | 1 | 1 |  |
 | `terralith:lavender_valley` | 1 | 1 | 1 | 1 |  |
+| `minecraft:desert` | 1 | 1 | 1 | 1 |  |
+| `terralith:sakura_grove` | 1 | 1 | 1 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 1 | 1 | 1 | 1 |  |
 
 ### Hoenn
@@ -524,15 +524,15 @@ Patches 31 → 27, median 1 → 2 tiles, largest 10 → 10, under the minimum pa
 | `terralith:ashen_savanna` | 10 | 3 | 10 | 3 |  |
 | `minecraft:dark_forest` | 7 | 1 | 9 | 2 |  |
 | `minecraft:desert` | 7 | 2 | 6 | 2 |  |
-| `minecraft:jungle` | 6 | 5 | 3 | 2 |  |
 | `minecraft:plains` | 6 | 4 | 10 | 3 |  |
+| `minecraft:jungle` | 6 | 5 | 3 | 2 |  |
 | `terralith:cloud_forest` | 5 | 1 | 7 | 2 |  |
 | `minecraft:sparse_jungle` | 3 | 1 | 4 | 1 |  |
+| `minecraft:windswept_savanna` | 2 | 2 | 2 | 2 |  |
 | `terralith:hot_shrubland` | 2 | 1 | 2 | 1 |  |
 | `terralith:rocky_jungle` | 2 | 1 | 4 | 1 |  |
-| `minecraft:windswept_savanna` | 2 | 2 | 2 | 2 |  |
-| `terralith:volcanic_peaks` | 1 | 1 | 1 | 1 |  |
 | `terralith:caldera` | 1 | 1 | 1 | 1 |  |
+| `terralith:volcanic_peaks` | 1 | 1 | 1 | 1 |  |
 
 ### Sinnoh
 
@@ -543,8 +543,8 @@ Patches 110 → 75, median 2.0 → 3 tiles, largest 16 → 14, under the minimum
 | `minecraft:forest` | 46 | 8 | 30 | 6 |  |
 | `terralith:forested_highlands` | 18 | 8 | 12 | 4 |  |
 | `minecraft:taiga` | 17 | 6 | 9 | 1 |  |
-| `terralith:rocky_mountains` | 16 | 7 | 9 | 4 |  |
 | `minecraft:old_growth_birch_forest` | 16 | 4 | 8 | 2 |  |
+| `terralith:rocky_mountains` | 16 | 7 | 9 | 4 |  |
 | `minecraft:old_growth_pine_taiga` | 15 | 5 | 11 | 2 |  |
 | `minecraft:birch_forest` | 14 | 3 | 9 | 1 |  |
 | `minecraft:swamp` | 13 | 2 | 13 | 2 |  |
@@ -553,37 +553,37 @@ Patches 110 → 75, median 2.0 → 3 tiles, largest 16 → 14, under the minimum
 | `minecraft:snowy_slopes` | 10 | 4 | 9 | 2 |  |
 | `minecraft:old_growth_spruce_taiga` | 10 | 2 | 9 | 1 |  |
 | `minecraft:meadow` | 8 | 2 | 9 | 2 |  |
+| `terralith:valley_clearing` | 7 | 2 | 9 | 2 |  |
 | `terralith:red_oasis` | 7 | 2 | 12 | 2 |  |
 | `terralith:birch_taiga` | 7 | 4 | 9 | 3 |  |
-| `terralith:valley_clearing` | 7 | 2 | 9 | 2 |  |
 | `terralith:steppe` | 7 | 1 | 9 | 1 |  |
-| `minecraft:snowy_taiga` | 6 | 3 | 10 | 1 |  |
 | `terralith:shield` | 6 | 3 | 9 | 2 |  |
 | `terralith:shrubland` | 6 | 1 | 12 | 2 |  |
 | `minecraft:beach` | 6 | 2 | 9 | 2 |  |
+| `minecraft:snowy_taiga` | 6 | 3 | 10 | 1 |  |
+| `minecraft:windswept_gravelly_hills` | 4 | 2 | 9 | 2 |  |
+| `terralith:ice_marsh` | 4 | 1 | 9 | 1 |  |
 | `terralith:snowy_badlands` | 4 | 1 | 9 | 1 |  |
 | `terralith:siberian_taiga` | 4 | 1 | 9 | 2 |  |
 | `terralith:temperate_highlands` | 4 | 3 | 9 | 3 |  |
-| `terralith:ice_marsh` | 4 | 1 | 9 | 1 |  |
-| `minecraft:windswept_gravelly_hills` | 4 | 2 | 9 | 2 |  |
-| `terralith:blooming_valley` | 3 | 2 | 3 | 2 |  |
-| `terralith:wintry_lowlands` | 3 | 1 | 6 | 1 |  |
-| `terralith:snowy_cherry_grove` | 3 | 1 | 3 | 1 |  |
-| `minecraft:desert` | 3 | 1 | 3 | 1 |  |
-| `terralith:wintry_forest` | 3 | 2 | 3 | 1 |  |
-| `minecraft:stony_peaks` | 3 | 2 | 3 | 2 |  |
-| `terralith:ashen_savanna` | 3 | 2 | 3 | 2 |  |
-| `terralith:moonlight_valley` | 3 | 1 | 3 | 1 |  |
-| `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
 | `minecraft:flower_forest` | 3 | 3 | 6 | 1 |  |
+| `minecraft:stony_peaks` | 3 | 2 | 3 | 2 |  |
+| `terralith:blooming_valley` | 3 | 2 | 3 | 2 |  |
+| `terralith:snowy_cherry_grove` | 3 | 1 | 3 | 1 |  |
+| `terralith:moonlight_valley` | 3 | 1 | 3 | 1 |  |
+| `terralith:ashen_savanna` | 3 | 2 | 3 | 2 |  |
+| `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
+| `terralith:wintry_lowlands` | 3 | 1 | 6 | 1 |  |
+| `terralith:wintry_forest` | 3 | 2 | 3 | 1 |  |
+| `minecraft:desert` | 3 | 1 | 3 | 1 |  |
+| `minecraft:pale_garden` | 2 | 1 | 2 | 1 |  |
 | `minecraft:frozen_peaks` | 2 | 1 | 2 | 1 |  |
 | `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
-| `minecraft:pale_garden` | 2 | 1 | 2 | 1 |  |
-| `terralith:glacial_chasm` | 2 | 1 | 2 | 1 |  |
 | `terralith:volcanic_peaks` | 2 | 1 | 2 | 1 |  |
-| `minecraft:jungle` | 1 | 1 | 1 | 1 |  |
-| `terralith:snowy_shield` | 1 | 1 | 1 | 1 |  |
+| `terralith:glacial_chasm` | 2 | 1 | 2 | 1 |  |
 | `minecraft:dark_forest` | 1 | 1 | 1 | 1 |  |
+| `terralith:snowy_shield` | 1 | 1 | 1 | 1 |  |
+| `minecraft:jungle` | 1 | 1 | 1 | 1 |  |
 
 ### Unova
 
@@ -595,8 +595,8 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 | `minecraft:birch_forest` | 51 | 11 | 28 | 5 |  |
 | `minecraft:old_growth_birch_forest` | 49 | 7 | 40 | 4 |  |
 | `terralith:valley_clearing` | 35 | 7 | 31 | 2 |  |
-| `minecraft:meadow` | 33 | 8 | 19 | 2 |  |
 | `minecraft:flower_forest` | 33 | 6 | 34 | 2 |  |
+| `minecraft:meadow` | 33 | 8 | 19 | 2 |  |
 | `minecraft:taiga` | 32 | 6 | 35 | 2 |  |
 | `terralith:steppe` | 30 | 3 | 22 | 2 |  |
 | `minecraft:plains` | 29 | 4 | 25 | 2 |  |
@@ -604,24 +604,24 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 | `terralith:shrubland` | 13 | 2 | 9 | 1 |  |
 | `terralith:rocky_mountains` | 10 | 2 | 11 | 1 |  |
 | `terralith:birch_taiga` | 9 | 3 | 10 | 1 |  |
-| `terralith:cold_shrubland` | 8 | 1 | 9 | 1 |  |
 | `minecraft:windswept_hills` | 8 | 2 | 13 | 2 |  |
-| `minecraft:old_growth_pine_taiga` | 7 | 1 | 10 | 1 |  |
+| `terralith:cold_shrubland` | 8 | 1 | 9 | 1 |  |
 | `terralith:lush_valley` | 7 | 4 | 10 | 1 |  |
+| `minecraft:old_growth_pine_taiga` | 7 | 1 | 10 | 1 |  |
 | `minecraft:badlands` | 6 | 1 | 9 | 4 |  |
 | `terralith:amethyst_canyon` | 5 | 1 | 9 | 1 |  |
-| `minecraft:old_growth_spruce_taiga` | 5 | 3 | 10 | 2 |  |
 | `terralith:volcanic_peaks` | 5 | 1 | 5 | 1 |  |
 | `minecraft:desert` | 5 | 3 | 9 | 1 |  |
-| `minecraft:swamp` | 4 | 1 | 9 | 1 |  |
+| `minecraft:old_growth_spruce_taiga` | 5 | 3 | 10 | 2 |  |
 | `terralith:ancient_sands` | 4 | 2 | 9 | 2 |  |
+| `minecraft:swamp` | 4 | 1 | 9 | 1 |  |
 | `terralith:lavender_forest` | 3 | 1 | 4 | 1 |  |
 | `terralith:sandstone_valley` | 3 | 1 | 4 | 1 |  |
+| `terralith:brushland` | 2 | 2 | 2 | 1 |  |
 | `minecraft:sunflower_plains` | 2 | 2 | 3 | 2 |  |
 | `terralith:arid_highlands` | 2 | 1 | 2 | 1 |  |
-| `terralith:brushland` | 2 | 2 | 2 | 1 |  |
-| `minecraft:dark_forest` | 2 | 1 | 2 | 1 |  |
 | `minecraft:wooded_badlands` | 2 | 1 | 2 | 1 |  |
+| `minecraft:dark_forest` | 2 | 1 | 2 | 1 |  |
 | `terralith:desert_oasis` | 1 | 1 | 1 | 1 |  |
 | `terralith:ice_marsh` | 1 | 1 | 1 | 1 |  |
 
@@ -941,6 +941,7 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 - Hoenn: biome fix 'Hoenn Safari Zone': 1 tiles changed of 1 in its area (BIOME_FIXES, late): rocky_jungle → savanna 1.
 - Hoenn: biome fix 'Mt. Pyre rock': 0 tiles changed of 0 in its area (BIOME_FIXES, late).
 - Hoenn: biome fix 'Weather Institute rainforest': 3 tiles changed of 4 in its area (BIOME_FIXES, late): rocky_jungle → amethyst_rainforest 2, beach → amethyst_rainforest 1.
+- Hoenn: biome fix 'Fortree jungle': 3 tiles changed of 4 in its area (BIOME_FIXES, late): desert → jungle 3.
 - Hoenn: biome fix 'Fortree hillside leftovers': 1 tiles changed of 7 in its area (BIOME_FIXES, late): rocky_jungle → jungle 1.
 - Hoenn: biome fix 'Route 116 rocky jungle': 9 tiles changed of 10 in its area (BIOME_FIXES, late): forested_highlands → rocky_jungle 9.
 - Hoenn: biome fix 'Route 119 south foot': 3 tiles changed of 4 in its area (BIOME_FIXES, late): sparse_jungle → jungle 3.

@@ -35,6 +35,8 @@ public final class Town {
     public boolean noCenter;
     /** The wood its trees are made of (places.json "treeWood", e.g. "pale_oak"), or null; see gen/TownWood. */
     public String treeWood;
+    /** Its houses stand in the trees (Fortree): gen/TreeHouses builds the platforms. */
+    public boolean treehouses;
     /** Short narrow roads from each route's end to the nearest village street: {ax, az, bx, bz}, with the route. */
     volatile double[][] connectors;
     volatile Road[] connectorRoads;
@@ -59,6 +61,8 @@ public final class Town {
     public volatile int[] buildBox;
     /** A city build's harbour for the ground shaping: 0 on its water, blocks sideways to its mouth outside (Cities.Plan). */
     public volatile java.util.function.IntBinaryOperator harbour;
+    /** A city build with a harbour on the sea (CityPlanner): its streets stand at the waterline, whatever the land behind does. */
+    public volatile boolean port;
     Town(String name, List<String> village, List<List<String>> inserts, List<String> allow) {
         this.name = name; this.village = village; this.inserts = inserts; this.allow = allow;
     }

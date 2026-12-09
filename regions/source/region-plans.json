@@ -1128,6 +1128,7 @@
           "x": 3.9760536398467434,
           "y": 1.47,
           "kind": "city",
+          "themedVillage": "bca:village/default_large",
           "id": 4,
           "biome": "ē"
         },
@@ -1180,6 +1181,7 @@
           "x": 3.6005747126436782,
           "y": 5.739999999999999,
           "kind": "city",
+          "themedVillage": "bca:village/default_large",
           "id": 9,
           "biome": "S"
         },
@@ -28064,6 +28066,7 @@
           "x": 2.3,
           "y": 3.535,
           "kind": "city",
+          "themedVillage": "bca:village/default_large",
           "id": 7,
           "biome": "P",
           "port": {
@@ -55263,6 +55266,7 @@
           "x": 1.5,
           "y": 4.554016620498615,
           "kind": "city",
+          "themedVillage": "bca:village/default_large",
           "id": 3,
           "biome": "P"
         },
@@ -55357,6 +55361,9 @@
           "kind": "city",
           "id": 11,
           "biome": "Đ",
+          "townBiome": "minecraft:jungle",
+          "treehouses": true,
+          "maxBuildings": 3,
           "villageStyle": [
             "repurposed_structures:village_jungle"
           ]
@@ -94160,6 +94167,24 @@
           "note": "The Weather Institute's hillside and coast, north of the Institute where Route 119 turns east into Route 120 below Fortree: the wettest corner of the rainforest. Amethyst rainforest is a warm, wet biome (climate table: warm, wet, sea to far inland) and Hoenn is the only warm, wet region, so this is its one patch. Moved here from the Institute's south side (coordinator, 2026-12-08) so plain jungle can have Route 119 itself; it takes Fortree's rocky-jungle hillside and the beach below it, and touches the Institute. 'late': one patch of this size, not regrown."
         },
         {
+          "label": "Fortree jungle",
+          "shape": [
+            "ellipse",
+            4.2,
+            2.06,
+            0.75,
+            0.62
+          ],
+          "to": {
+            "minecraft:desert": "minecraft:jungle"
+          },
+          "options": {
+            "small": true,
+            "late": true
+          },
+          "note": "The desert round Fortree, the town in the trees: jungle, like Route 119 (maintainer, 2026-12-09). 'late'."
+        },
+        {
           "label": "Fortree hillside leftovers",
           "shape": [
             "ellipse",
@@ -94776,6 +94801,7 @@
           "x": 0.55,
           "y": 7.326478149100257,
           "kind": "city",
+          "themedVillage": "bca:village/default_large",
           "id": 13,
           "biome": "P",
           "port": {

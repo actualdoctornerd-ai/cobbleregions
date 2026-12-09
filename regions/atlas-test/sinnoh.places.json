@@ -1209,7 +1209,7 @@
     ]
    ],
    "village": [
-    "bca:village/default_mid",
+    "bca:village/default_large",
     "set:minecraft:villages"
    ],
    "gym": [

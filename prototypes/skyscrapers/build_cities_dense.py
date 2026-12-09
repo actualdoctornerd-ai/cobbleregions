@@ -127,9 +127,9 @@ def draw_street(c, rect, ns, kind, roles, rng, greenery, occ):
             x, z = (x0 + o, z0 + t) if ns else (x0 + t, z0 + o)
             if c.inb(x, 4, z) and c.get(x, 1, z) is None:
                 BC.lamp(c, x, z)
-        if greenery and sw == 2 and t % 24 == 18:
-            for o in (0, across - 1):
-                x, z = (x0 + o, z0 + t) if ns else (x0 + t, z0 + o)
+        if greenery and sw == 2 and t % 24 == 18 and t + 6 < length - 1:
+            for o in (1, across - 2):          # at the kerb between two lamps: a building cut off half the crown at the wall
+                x, z = (x0 + o, z0 + t + 6) if ns else (x0 + t + 6, z0 + o)
                 if c.inb(x, 5, z) and c.get(x, 1, z) is None:
                     BC.tree(c, x, z)
 

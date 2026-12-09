@@ -148,7 +148,7 @@ has placed trees and plants, in this order:
 3. `gen/Cities.place`: the big cities, as 16x16 template tiles clipped to the chunk, plus quays. Inside it are
    `gen/SuburbBand.place` (the perimeter lane and gatehouses) and `gen/CityHarbour.place` (wharves, jetties, breakwater).
 4. `gen/RoadDecorator.decorate`, which first calls, in order:
-   `gen/WaterDecks.place` (raft decks in floating towns), `gen/Waystones.place` (town and route Center
+   `gen/WaterDecks.place` (bamboo rafts of floating towns), `gen/TreeHouses.place` (Fortree's platforms), `gen/Waystones.place` (town and route Center
    waystones), `gen/PortDecorator.place` (piers, lighthouses, ferry boats) and `gen/SetPieces.decorate`
    (cable car, Sunyshore walkway). Then it clears the road, adds half steps, bridge rails, signposts, lamps and rest
    stops.
@@ -321,7 +321,7 @@ fresh world.
 | `pregen=x0,z0,x1,z1[;...]` | Pre-generate rectangles, save, stop (`Pregen`). |
 | `checkStructures=...`, `checkOnly`, `checkLandmass`, `checkSpots`, `checkNoMaps` | Run and narrow the structure check at start. |
 | `tunnelLog`, `columnLog=x0,z0,x1,z1,step;...`, `seaRoutesDebug` | Extra diagnostics. |
-| `minTownBuildings=<n>` | Smallest village size kept (default 10). |
+| `minTownBuildings=<n>` | Smallest village size wanted (none by default). |
 | `swapMerchants=true/false` | Force the merchant fix-up on or off. |
 | `straightness`, `junctions`, `roadMaps` | `validateRegions` outputs (set through `-P` flags). |
 

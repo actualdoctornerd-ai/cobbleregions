@@ -281,14 +281,17 @@
   "t:ashen_savanna": {
    "biome": "terralith:ashen_savanna"
   },
+  "t:jungle": {
+   "biome": "minecraft:jungle"
+  },
   "Ū": "terralith:ashen_savanna",
   "Ĵ": "terralith:amethyst_rainforest",
   "Ħ": "minecraft:windswept_savanna",
   "ň": "terralith:hot_shrubland",
   "ũ": "terralith:rocky_jungle",
   "Ě": "minecraft:savanna_plateau",
-  "ű": "terralith:lush_desert",
   "Đ": "minecraft:jungle",
+  "ű": "terralith:lush_desert",
   "ā": "minecraft:bamboo_jungle",
   "į": "terralith:savanna_slopes",
   "ŧ": "terralith:cloud_forest",

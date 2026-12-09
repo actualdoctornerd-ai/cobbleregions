@@ -60,6 +60,7 @@ public final class PlaceParser {
             t.noMart = o.has("noMart") && o.get("noMart").getAsBoolean();
             t.noCenter = o.has("noCenter") && o.get("noCenter").getAsBoolean();
             t.treeWood = str(o, "treeWood", null);
+            t.treehouses = o.has("treehouses") && o.get("treehouses").getAsBoolean();
             double sx = 0, sz = 0;
             for (JsonElement c : arr(o, "cells")) {
                 int[] rc = host.rc(c, placesName + " town " + name);

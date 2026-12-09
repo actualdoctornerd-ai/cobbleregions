@@ -48,6 +48,7 @@ public final class RoadDecorator {
         if (s == null || s.places.isEmpty()) return;
         ChunkPos cp = chunk.getPos();
         WaterDecks.place(s, level, cp); // before the waystones: a Center on the water gets its deck first
+        TreeHouses.place(s, level, cp);
         Waystones.place(s, level, cp);
         CaveSigns.place(s, level, cp);
         PortDecorator.place(s, level, cp);

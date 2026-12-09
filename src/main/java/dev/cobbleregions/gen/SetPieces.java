@@ -38,7 +38,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * spring are ordinary landmarks on levelled pads (cobbleregions:rocket_gantry, cobbleregions:hot_spring); the pieces here
  * need more than one template, one class each:
  * <ul>
- * <li>{@link CableCar}: the Mt. Chimney cable car: base station beside Route 112, summit station on the crater rim (both on
+ * <li>{@link CableCar}: the Mt. Chimney cable car: base station at Lavaridge's edge, summit station high by the crater (both on
  * pads added once the terrain is known, {@link #planPads}), lattice pylons where the line would come within
  * {@link CableCar#CLEAR} blocks of the ground, two chain cables between the station bays and the pylon tops, and two
  * gondolas;</li>

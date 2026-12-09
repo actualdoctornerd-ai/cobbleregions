@@ -15,6 +15,7 @@ The metadata (template coordinates, x east / z south, street level y = 1 over th
   marts       Poke Mart plots (COBBLEVERSE's Mart goes there) and department stores (merchants are in the template)
   reserved    plots Cobble Regions fills itself (the gym): only the base layer of the template is placed there
   specials    every special plot (landmark placeholders stay plots for now)
+  harbour     columns of base-layer water joined to the build's edge (a port: CityPlanner keeps its streets near the sea)
   band        width of the suburb band around the city (30-80 by city size)
 
 Entry spans come from prototypes/city-layouts/<city>.json, mapped through the dense builder's street squeeze
@@ -79,6 +80,15 @@ def analyse(city):
 
     def street(x, z):
         return ground.get((x, z)) == STREET
+
+    # ---- harbour: the base layer's water joined to the build's edge
+    todo = [(x, z) for (x, z), n in ground.items() if n == 'minecraft:water' and (x in (0, X - 1) or z in (0, Z - 1))]
+    sea = set(todo)
+    while todo:
+        x, z = todo.pop()
+        for q in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+            if q not in sea and ground.get(q) == 'minecraft:water':
+                sea.add(q); todo.append(q)
 
     # ---- entries
     entries = []
@@ -181,7 +191,7 @@ def analyse(city):
     return {
         'city': city, 'name': pl.get('city', city.title()), 'template': 'cobbleregions:cities/' + city,
         'size': [X, Y, Z], 'band': band_for([X, Y, Z]), 'entries': entries, 'gym': gym, 'center': center,
-        'marts': marts, 'reserved': reserved, 'specials': specials,
+        'marts': marts, 'reserved': reserved, 'specials': specials, 'harbour': len(sea),
         'entities': len(root.get('entities', [])),
     }
 
