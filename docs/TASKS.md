@@ -322,7 +322,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   north of it, box 80,-800 to 560,-320; Celadon's approach road). Lake water reaching under towns (Twinleaf, Canalave)
   is split out as L-05.
 - **Size:** M
-- **Where:** `mixin/RoadClearanceMixin`, `mixin/RoadAquiferMixin`, `world/Places` (column shaping), `mixin/SurfacePaintMixin`
+- **Where:** `mixin/FeatureStartMixin`, `mixin/RoadAquiferMixin`, `world/Places` (column shaping), `mixin/SurfacePaintMixin`
 - **Problem:** lakes, aquifers, springs and rivers remove road blocks, cut into routes and flood buildings.
   First test case: 09.18.19, north of Saffron. Also 09.23.00 (Celadon approach road) and 09.32.52 (water gap at
   Cinnabar's edge, centre about -1001,1214).
@@ -409,7 +409,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   of Oreburgh (around -7863,12215; 10.10.34); any route on a new seed: the startup log should have no `grade steps`
   lines except the two entrance roads above.
 - **Size:** M
-- **Where:** `world/Places` (road geometry and grade), `mixin/SurfacePaintMixin`, `mixin/RoadCarverMixin`
+- **Where:** `world/Places` (road geometry and grade), `mixin/SurfacePaintMixin`, `mixin/CarverGuardMixin`
 - **Problem:** routes have gaps or shattered surface: 08.54.17 (Route 22 west of Viridian), 09.04.59 (north of
   Viridian), 09.06.19, 10.10.34 (a sudden step just north of Oreburgh). May share a cause with W-01.
 - **Suggested check:** a route-continuity audit (walk each centreline; flag missing surface or steps over 1 block)
@@ -738,7 +738,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   beside every walkway stretch over a drop, none in ordinary enclosed corridors. Still open: single sculk catalysts
   make 2-block bumps on deep-dark floors (Acuity, Turnback), walkable round.
 - **Size:** S
-- **Where:** `mixin/SurfacePaintMixin` (tunnel finishing), `mixin/RoadCarverMixin`
+- **Where:** `mixin/SurfacePaintMixin` (tunnel finishing), `mixin/CarverGuardMixin`
 - **Problem:** 09.11.02: a natural cave cut through the tunnel floor after the route was made. Bridge real voids,
   fill small drops.
 - **Suggested check:** a floor-continuity audit along each tunnel passes on two seeds.
@@ -831,7 +831,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   (`RoadAquiferMixin`): the aquifer had filled vanilla caves beside Mt. Moon's east ramp at sea level. Mouth audit:
   no water within 24 blocks of any generated mouth on the fixed seed (8 mouths)
 - **Size:** S
-- **Where:** `mixin/RoadClearanceMixin`, `mixin/RoadAquiferMixin`
+- **Where:** `mixin/FeatureStartMixin`, `mixin/RoadAquiferMixin`
 - **Problem:** 09.14.41: a floating lake where a cave route should come out (east end of the cave east of
   Pewter).
 - **Suggested check:** no water source lies within a set distance of any cave mouth, checked by the mouth audit.

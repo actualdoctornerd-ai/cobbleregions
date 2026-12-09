@@ -1,5 +1,8 @@
 # Biome audit: do our regions look like the games?
 
+**Status (2026-12-08):** superseded for Kanto–Johto, Hoenn and Sinnoh by the redrawn maps in
+[proposals/biomes-2026-12](../proposals/biomes-2026-12/README.md) (TASKS G-07); the tables below show the maps before that.
+
 Rule: the games are the ground truth (Bulbapedia/Serebii descriptions and maps, the remakes where they exist), translated into
 vanilla 1.21.1 + Terralith biomes that survive COBBLEVERSE's `config/biome_replacer.properties`.
 

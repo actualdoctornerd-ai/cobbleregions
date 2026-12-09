@@ -1,5 +1,9 @@
 # Biome and topography review (November 2026)
 
+**Update (2026-12-08):** Kanto–Johto, Hoenn and Sinnoh's biome fixes were redrawn in
+[proposals/biomes-2026-12](../proposals/biomes-2026-12/README.md) (each proposal says which items below it kept or changed),
+and beach kinds now follow the coast's climate (TASKS L-08).
+
 A proposal only: nothing in `tools/convert_atlas.py`, `regions/` or the pack was changed.
 
 **Status (2026-11-30): implemented** in `tools/convert_atlas.py` (BIOME_FIXES, ELEVATION_FIXES, LAND_EXTENSIONS, CAVE_BIOMES)
@@ -319,7 +323,8 @@ Legend:
     structures; they are not overworld surface biomes.
 - **Not in the matrices by design:**
   - **Oceans:** the 9 vanilla oceans, chosen by `climateOcean`.
-  - **Beaches:** beach, snowy_beach, stony_shore and terralith:gravel_beach stay natural.
+  - **Beaches:** beach, snowy_beach, stony_shore and terralith:gravel_beach stay natural (since 2026-12-08 the kind of
+    beach follows the coast's climate: `StateBiomes.climateShore`, TASKS L-08).
   - **Rivers:** river and frozen_river are forced on Cobble Regions' own channels.
   - **Caves:** dripstone, lush, deep_dark, sulfur (backport) and the 6 surviving Terralith caves stay natural.
   - **Unused by Cobble Regions' own code:** `terralith:deep_warm_ocean` and `terralith:warm_river` (D10).

@@ -33,6 +33,8 @@ the state when written (each has a status line at the top); the code and the gui
 | [biome-audit.md](research/biome-audit.md) | Do the regions' biomes look like the games? Before/after crops. |
 | [biome-review-2026-11.md](research/biome-review-2026-11.md) | Biome and topography review; source of `BIOME_FIXES` and `ELEVATION_FIXES`. |
 | [biome-smoothing.md](research/biome-smoothing.md) | Larger, less broken-up biomes (`SMOOTHING`). |
+| [biome-climate-table.md](research/biome-climate-table.md) | Where each biome sits in Minecraft's climate (temperature, humidity, terrain) and how common it is. |
+| [proposals/biomes-2026-12](proposals/biomes-2026-12/README.md) | The 2026-12-08 biome maps for Kanto–Johto, Hoenn and Sinnoh: proposals, the maintainer's answers, renders. |
 | [lakes-rivers-oceans.md](research/lakes-rivers-oceans.md) | Lake, river and sea fixes from the test-scale playtest. |
 | [scale.md](research/scale.md) | Normal and test scales: what changes size and what doesn't. |
 | [ports-and-coastal-towns.md](research/ports-and-coastal-towns.md) | Port towns, piers, lighthouses and boats (`PORT_TOWNS`). |

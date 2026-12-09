@@ -105,7 +105,7 @@ these two.
 
 | Class | What it does |
 |---|---|
-| `mixin/MultiNoiseBiomeSourceMixin` | Replaces the natural biome with the matrix biome on land cells. Ocean, beach, river and cave biomes stay natural. Goes through `CobbleRegionsState.overrideBiome`. |
+| `mixin/MultiNoiseBiomeSourceMixin` | Replaces the natural biome with the matrix biome on land cells. Ocean, beach, river and cave biomes stay natural, except that oceans and beaches take the kind the coast's climate calls for (`StateBiomes.climateOcean`, `climateShore`: snowy, gravel or sand beach). Goes through `CobbleRegionsState.overrideBiome`. |
 | `world/BiomeFallbacks` | Resolves map biome ids at load time. A missing Terralith or Vanilla Backport biome gets its stand-in from `biomeFallbacks`. |
 | `gen/CityBiome` + `mixin/BiomeSourceCityMixin` | Gives big cities and the inner suburb band the `cobbleregions:city` biome (its own spawn pool, no features), and adds it to the biome source's possible biomes. |
 

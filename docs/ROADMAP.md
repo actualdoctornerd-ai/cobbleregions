@@ -41,6 +41,9 @@ towns only where something is clearly broken (maintainer, 2026-12-06).
    - **New in this round:** no leaves or plants over roads at chunk edges, no holes into cave roofs, grass (not
      stone) in cuts, lakes without clutter, Saffron's edge lane (K-11 steps 3 and 4, W-02); Spear Pillar, Ilex and
      Route 34, the cold north's biomes (P-01, P-08, P-09).
+   - **New 2026-12-08:** the 12-08 playtest fixes (T-13, R-10, C-13 to C-18, L-07); Cobble Regions as a world type
+     on the Create World screen (K-13); beach kinds following the coast's climate (L-08); the redrawn biome maps of
+     Kanto–Johto, Hoenn and Sinnoh (G-07). Needs a new world.
 
    Repeat 1 until a playtest finds only small things.
 
@@ -56,7 +59,8 @@ towns only where something is clearly broken (maintainer, 2026-12-06).
 
 ## 3. Lock the geography
 
-Per region, the maintainer reviews the map beside the games: caves, mountain heights and biomes (G-01 to G-07).
+Per region, the maintainer reviews the map beside the games: caves, mountain heights and biomes (G-01 to G-07;
+the biomes of Kanto–Johto, Hoenn and Sinnoh were redrawn and approved 2026-12-08, G-07).
 Then the map is frozen; changes after that need the maintainer's OK (G-08).
 
 ## 4. Final check and release

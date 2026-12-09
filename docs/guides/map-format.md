@@ -28,7 +28,7 @@ continents' = vanilla·natural + (1 − vanilla)·( land·(target + variation·n
 
 **Sky islands** are added separately: Cobble Regions takes the max of the world's final density and its own island shapes, high above open ocean, and gives each island a land biome so it gets grass, trees and land spawns. This doesn't need Terralith. (Terralith is disabled in COBBLEVERSE worlds by default, and COBBLEVERSE's terrain settings don't include Terralith's sky-island terrain anyway.)
 
-The datapacks are never overridden, so the natural generator still builds the actual terrain on top of the reshaped continentalness. Biomes on land cells are then set to the matrix biome, except where the natural generator chose ocean, beach, river or a cave biome (configurable). That keeps beaches, rivers and caves working.
+The datapacks are never overridden, so the natural generator still builds the actual terrain on top of the reshaped continentalness. Biomes on land cells are then set to the matrix biome, except where the natural generator chose ocean, beach, river or a cave biome (configurable). That keeps beaches, rivers and caves working. In a world with towns or routes, the kind of ocean and beach follows the map's climate along that coast (snowy beach on a snowy coast, gravel on a cool one, sand elsewhere).
 
 ## The matrix
 
