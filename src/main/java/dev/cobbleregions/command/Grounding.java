@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -123,7 +124,7 @@ public final class Grounding {
         }
     }
 
-    static boolean hollow(BlockState st) { return !st.blocksMotion() || st.is(BlockTags.LEAVES); }
+    static boolean hollow(BlockState st) { return Ground.Skip.HOLLOW.test(st); }
 
     /** Measures a structure in its box (chunks must be generated). baseLo..baseHi: where to look for its lowest blocks (default the box's bottom 3 layers). */
     public static Result measure(ServerLevel level, String label, String kind, BoundingBox box, String intent) {
@@ -211,18 +212,15 @@ public final class Grounding {
     }
 
     /** Ground outside a door at sill y (the door's lower block): its top minus the floor (y - 1); 2+ = the door is covered. */
-    private static int doorStep(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z, int y) {
+    static int doorStep(BlockGetter level, BlockPos.MutableBlockPos m, int x, int z, int y) {
         m.set(x, y, z);
         if (Ground.solid(level.getBlockState(m))) {
             int k = 0;
             while (k < 4) { m.set(x, y + k + 1, z); if (!Ground.solid(level.getBlockState(m))) break; k++; }
             return k + 1;
         }
-        for (int yy = y - 1; yy >= y - 16; yy--) {
-            m.set(x, yy, z);
-            if (Ground.solid(level.getBlockState(m))) return yy - (y - 1);
-        }
-        return -16;
+        int g = Ground.scanDown(level, m, x, z, y - 1, y - 16, Ground.Skip.NOT_SOLID);
+        return g == Ground.NONE ? -16 : g - (y - 1);
     }
 
     private static void sampleRing(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z, int floor, List<Integer> ring, List<Integer> land) {
@@ -247,14 +245,9 @@ public final class Grounding {
     }
 
     /** The natural ground (terrain, not a neighbouring building, wall or street) 2 blocks out, minus the floor. */
-    private static int natural(ServerLevel level, BlockPos.MutableBlockPos m, int x, int z, int floor) {
-        for (int y = floor + 12; y >= floor - 16; y--) {
-            m.set(x, y, z);
-            BlockState st = level.getBlockState(m);
-            if (st.is(BlockTags.DIRT) || st.is(BlockTags.SAND) || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(net.minecraft.world.level.block.Blocks.GRAVEL)
-                    || st.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK) || st.is(net.minecraft.world.level.block.Blocks.CLAY)) return y - floor;
-        }
-        return -17;
+    static int natural(BlockGetter level, BlockPos.MutableBlockPos m, int x, int z, int floor) {
+        int y = Ground.scanDown(level, m, x, z, floor + 12, floor - 16, Ground.Skip.NOT_TERRAIN);
+        return y == Ground.NONE ? -17 : y - floor;
     }
 
     private static int median(List<Integer> v) {

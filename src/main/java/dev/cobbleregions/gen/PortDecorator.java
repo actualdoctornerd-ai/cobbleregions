@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -453,9 +454,8 @@ public final class PortDecorator {
         int worst = 0; String at = null;
         for (int l = -HALF + 1; l <= HALF - 1; l++) {
             int x = p.x(p.start() - 1, l), z = p.z(p.start() - 1, l);
-            int g = Integer.MIN_VALUE;
-            for (int y = p.deckY() + 6; y > p.deckY() - 12; y--) { m.set(x, y, z); BlockState st = level.getBlockState(m); if (st.blocksMotion() && !st.is(BlockTags.LEAVES)) { g = y; break; } }
-            int step = g == Integer.MIN_VALUE ? -12 : g - p.deckY();
+            int g = landFoot(level, m, x, z, p.deckY());
+            int step = g == Ground.NONE ? -12 : g - p.deckY();
             if (Math.abs(step) > Math.abs(worst)) { worst = step; at = x + " " + z; }
         }
         int x0 = Math.min(p.x(p.start(), -HALF), p.x(p.start() + 2, HALF)), x1 = Math.max(p.x(p.start(), -HALF), p.x(p.start() + 2, HALF));
@@ -477,18 +477,20 @@ public final class PortDecorator {
 
     // ------------------------------------------------------------------------------------ helpers
 
+    /** The grounding audit's ground where the pier meets the land: what a player stands on from 6 over the deck to 11 under, or NONE. */
+    static int landFoot(BlockGetter level, BlockPos.MutableBlockPos m, int x, int z, int deckY) {
+        return Ground.scanDown(level, m, x, z, deckY + 6, deckY - 11, Ground.Skip.HOLLOW);
+    }
+
     /** Top solid block (water, plants and kelp don't count) at or below from. */
-    private static int groundTop(WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int z, int from) {
+    static int groundTop(WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int z, int from) {
         int min = level.getMinBuildHeight();
-        for (int y = Math.min(from, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z)); y > min; y--) {
-            m.set(x, y, z);
-            if (!soft(level.getBlockState(m))) return y;
-        }
-        return min;
+        int y = Ground.scanDown(level, m, x, z, Math.min(from, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z)), min + 1, Ground.Skip.WATER_AND_PLANTS);
+        return y == Ground.NONE ? min : y;
     }
 
     private static boolean soft(BlockState st) {
-        return st.isAir() || !st.getFluidState().isEmpty() || st.canBeReplaced() || st.is(BlockTags.LEAVES) || Ground.clutter(st);
+        return Ground.Skip.WATER_AND_PLANTS.test(st);
     }
 
     /** Column of block from y down to the first solid block. */

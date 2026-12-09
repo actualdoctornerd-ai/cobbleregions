@@ -4,12 +4,12 @@ import dev.cobbleregions.world.CobbleRegionsState;
 import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.Town;
+import dev.cobbleregions.world.Ground;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * The ground a village's terrain-matching pieces (its streets) follow in a town (R-04, R-08). Vanilla sets each block of
@@ -41,15 +41,15 @@ public final class TownGround {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, lvl - 1, z);
         // the plate: full weight at the town level. The street lies at the level unless the plate has water there.
         if (c.flatW() >= 0.999 && Math.abs(c.flatH() - lvl) < 0.01 && level.getBlockState(m).getFluidState().isEmpty()) return lvl;
-        m.set(x, h - 1, z);
-        for (int k = 0; k < MAX_SCAN && m.getY() > level.getMinBuildHeight(); k++, m.move(0, -1, 0))
-            if (!standsOnGround(level.getBlockState(m))) return m.getY() + 1;
-        return h;
+        return underStanding(level, m, x, z, h);
     }
 
-    /** Something standing on the ground rather than the ground: air, plants, snow layers, leaves, logs. Never water. */
-    private static boolean standsOnGround(BlockState b) {
-        if (!b.getFluidState().isEmpty()) return false;
-        return b.isAir() || b.canBeReplaced() || b.is(BlockTags.LEAVES) || b.is(BlockTags.LOGS);
+    /**
+     * The first free y over the ground under what stands on it (air, plants, snow layers, leaves, logs; never water),
+     * at most MAX_SCAN blocks under the heightmap's h, or h if the scan finds no ground.
+     */
+    static int underStanding(BlockGetter level, BlockPos.MutableBlockPos m, int x, int z, int h) {
+        int y = Ground.scanDown(level, m, x, z, h - 1, Math.max(level.getMinBuildHeight() + 1, h - MAX_SCAN), Ground.Skip.STANDING);
+        return y == Ground.NONE ? h : y + 1;
     }
 }

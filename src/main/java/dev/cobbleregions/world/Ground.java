@@ -15,6 +15,9 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import java.util.function.Predicate;
 
 /** Shared ground facts: what counts as natural ground, solid ground or plants, and the ground under a footprint. */
 public final class Ground {
@@ -73,11 +76,88 @@ public final class Ground {
     }
 
     /** The top block that isn't air at or below from, scanning the chunk itself (the WG heightmaps may not be primed). */
-    public static int topBlock(net.minecraft.world.level.chunk.ChunkAccess chunk, net.minecraft.core.BlockPos.MutableBlockPos m, int x, int z, int from) {
-        for (int y = from; y >= chunk.getMinBuildHeight(); y--) {
+    public static int topBlock(BlockGetter chunk, BlockPos.MutableBlockPos m, int x, int z, int from) {
+        int y = scanDown(chunk, m, x, z, from, chunk.getMinBuildHeight(), Skip.AIR);
+        return y == NONE ? chunk.getMinBuildHeight() - 1 : y;
+    }
+
+    /** {@link #scanDown} found no block it keeps. */
+    public static final int NONE = Integer.MIN_VALUE;
+
+    /**
+     * The one top-ground scan: walks a column down from top to bottom (both inclusive) and returns the first y whose block
+     * skip doesn't skip, or {@link #NONE}. m is left at the last block read. What to skip depends on what the caller
+     * builds on, so each caller names one of the {@link Skip} presets; the window (top, bottom) and what to do on NONE
+     * stay with the caller.
+     */
+    public static int scanDown(BlockGetter level, BlockPos.MutableBlockPos m, int x, int z, int top, int bottom, Predicate<BlockState> skip) {
+        for (int y = top; y >= bottom; y--) {
             m.set(x, y, z);
-            if (!chunk.getBlockState(m).isAir()) return y;
+            if (!skip.test(level.getBlockState(m))) return y;
         }
-        return chunk.getMinBuildHeight() - 1;
+        return NONE;
+    }
+
+    /**
+     * What a {@link #scanDown} skips. They differ on purpose (K-12): each caller looks for a different "ground", and
+     * merging them would move blocks in the world. The scan itself is shared; only these differ.
+     */
+    public static final class Skip {
+        private Skip() {}
+
+        /**
+         * Air only: the top block of any kind (water, plants, leaves count). Surface, road and cave paint
+         * ({@link #topBlock}) run on the raw chunk before decoration, where what sits on top is what they paint over.
+         */
+        public static final Predicate<BlockState> AIR = BlockState::isAir;
+
+        /**
+         * Water, plants and leaves (anything replaceable or {@link Ground#clutter}): the solid ground or seabed a pier stands
+         * on and its land walk is laid on (PortDecorator). Water is skipped because the pier's posts go down to the seabed.
+         */
+        public static final Predicate<BlockState> WATER_AND_PLANTS = st -> st.isAir() || !st.getFluidState().isEmpty()
+                || st.canBeReplaced() || st.is(BlockTags.LEAVES) || clutter(st);
+
+        /**
+         * Plants and road dressing (RoadDecorator.ground): {@link Ground#clutter}, the half steps roads use (slabs, snow of 4+
+         * layers) and the logs, posts, signs, lanterns and fires put beside roads, so the road's own surface is found under
+         * them. Water is kept: a flooded road reads as its water level.
+         */
+        public static final Predicate<BlockState> ROAD_DRESSING = st -> st.isAir() || clutter(st) || roadStep(st) || roadDecor(st);
+
+        /**
+         * What stands on the ground (TownGround): air, replaceable plants and snow layers, leaves and logs (a tree a
+         * neighbouring chunk spilled over), never water, so a village street lies on the ground under them but on a pond's
+         * surface, not its bed.
+         */
+        public static final Predicate<BlockState> STANDING = st -> st.getFluidState().isEmpty()
+                && (st.isAir() || st.canBeReplaced() || st.is(BlockTags.LEAVES) || st.is(BlockTags.LOGS));
+
+        /**
+         * Anything a player falls through, and leaves (Grounding.hollow, the pier audit): the audits measure what a player
+         * would stand on, so logs and built blocks count, unlike {@link #NOT_SOLID}.
+         */
+        public static final Predicate<BlockState> HOLLOW = st -> !st.blocksMotion() || st.is(BlockTags.LEAVES);
+
+        /** Anything not {@link Ground#solid} (Grounding's door step): ground a door opens onto, logs and leaves aren't. */
+        public static final Predicate<BlockState> NOT_SOLID = st -> !solid(st);
+
+        /**
+         * Anything not natural terrain (Grounding.natural): dirt, sand, stone, gravel, snow blocks and clay are kept, so
+         * a neighbouring building, wall or street doesn't count as the ground round a structure.
+         */
+        public static final Predicate<BlockState> NOT_TERRAIN = st -> !(st.is(BlockTags.DIRT) || st.is(BlockTags.SAND)
+                || st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(Blocks.GRAVEL) || st.is(Blocks.SNOW_BLOCK) || st.is(Blocks.CLAY));
+
+        /** Logs and the posts, signs, lanterns and fires CobbleRegions puts beside roads: never "ground". */
+        private static boolean roadDecor(BlockState st) {
+            return st.is(BlockTags.LOGS) || st.is(BlockTags.FENCES) || st.is(BlockTags.WALLS) || st.is(BlockTags.STANDING_SIGNS)
+                    || st.is(Blocks.LANTERN) || st.is(Blocks.CAMPFIRE);
+        }
+
+        /** Half steps CobbleRegions places on roads. */
+        private static boolean roadStep(BlockState st) {
+            return st.is(BlockTags.SLABS) || (st.is(Blocks.SNOW) && st.getValue(SnowLayerBlock.LAYERS) >= 4);
+        }
     }
 }

@@ -16,7 +16,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
@@ -40,7 +39,7 @@ import java.util.Random;
 public final class RoadDecorator {
 
     static final int HEADROOM = 5;
-    public static final int NONE = Integer.MIN_VALUE;
+    public static final int NONE = Ground.NONE;
 
     private RoadDecorator() {}
 
@@ -357,23 +356,6 @@ public final class RoadDecorator {
     public static int ground(WorldGenLevel level, BlockPos.MutableBlockPos m, int x, int z, double hint) {
         int max = level.getMaxBuildHeight() - 1, min = level.getMinBuildHeight();
         int from = Math.max((int) hint + 30, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) + 1);
-        for (int y = Math.min(max, from); y > min; y--) {
-            m.set(x, y, z);
-            BlockState st = level.getBlockState(m);
-            if (st.isAir() || Ground.clutter(st) || isStep(st) || isDecor(st)) continue;
-            return y;
-        }
-        return NONE;
-    }
-
-    /** Logs and the posts, signs, lanterns and fires CobbleRegions puts beside roads: never "ground". */
-    private static boolean isDecor(BlockState st) {
-        return st.is(BlockTags.LOGS) || st.is(BlockTags.FENCES) || st.is(BlockTags.WALLS) || st.is(BlockTags.STANDING_SIGNS)
-                || st.is(Blocks.LANTERN) || st.is(Blocks.CAMPFIRE);
-    }
-
-    /** Half steps CobbleRegions places on roads. */
-    private static boolean isStep(BlockState st) {
-        return st.is(BlockTags.SLABS) || (st.is(Blocks.SNOW) && st.getValue(SnowLayerBlock.LAYERS) >= 4);
+        return Ground.scanDown(level, m, x, z, Math.min(max, from), min + 1, Ground.Skip.ROAD_DRESSING);
     }
 }
