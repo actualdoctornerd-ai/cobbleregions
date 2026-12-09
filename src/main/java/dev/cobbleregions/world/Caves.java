@@ -69,9 +69,10 @@ public final class Caves {
         if (f == null) {
             HeightEstimator e = host.estimator;
             int bottom = e == null ? -54 : e.minY() + 10;
-            // under a lake: below its bed (C-02); under a road: below its grade (C-09, the Underground Path under Route 5–6)
+            // under a lake: below its bed (C-02); under a road: below its grade (C-09, the Underground Path under Route 5–6),
+            // but not a road whose grade rests on this floor (R-11, restingOn)
             double g = Math.min(host.estimate(cv.cx, cv.cz), host.waterWork.lakeBed(cv.cx, cv.cz));
-            if (e != null) g = Math.min(g, roadsOver(0, cv.cx, cv.cz));
+            if (e != null) g = Math.min(g, roadsOver(0, cv.cx, cv.cz, restingOn(cv)));
             f = Math.max(bottom, g - cv.depth);
             if (e != null) cv.floor = f;   // before the terrain is known the estimate is a placeholder: don't keep it
         }
@@ -733,21 +734,88 @@ public final class Caves {
      * The lowest a road crossing near (x, z) holds the ground over a cave `side` blocks wide either side of (x, z) (+inf
      * if none): the road's grade, rising 1 in 2 up its cut past the corridor (see groundAt).
      */
-    double roadsOver(double side, double x, double z) {
+    double roadsOver(double side, double x, double z) { return roadsOver(side, x, z, java.util.Set.of()); }
+
+    /** roadsOver, leaving out the roads in `skip`. */
+    double roadsOver(double side, double x, double z, java.util.Set<Road> skip) {
         double best = Double.POSITIVE_INFINITY;
         for (Road r : host.roads) {
-            double reach = r.halfWidth + SHOULDER + side + ROAD_OVER_SLOPE_REACH;
-            if (!r.near(x, z, x, z, reach)) continue;
-            double bd = Double.MAX_VALUE, bs = 0;
-            for (int k = 0; k < r.px.length - 1; k++) {
-                double[] q = project(r.px[k], r.pz[k], r.px[k + 1], r.pz[k + 1], x, z);
-                if (q[0] < bd) { bd = q[0]; bs = r.ps[k] + (r.ps[k + 1] - r.ps[k]) * q[1]; }
-            }
-            if (bd > reach || r.spanAt(bs) != null || r.boreAt(bs) >= 0 || r.seaGapAt(bs)) continue;
+            if (skip.contains(r)) continue;
+            double[] near = overReach(r, side, x, z);
+            if (near == null) continue;
+            double bd = near[0], bs = near[1];
+            if (r.spanAt(bs) != null || r.boreAt(bs) >= 0 || r.seaGapAt(bs)) continue;
             double out = Math.max(0, bd - r.halfWidthAt(bs) - SHOULDER - side);
             best = Math.min(best, host.profileWork.roadHeightAt(r, bs) + out * 0.5);
         }
         return best;
+    }
+
+    /** {distance, arc length} of road r's nearest centre-line point to (x, z) if its cut reaches there (roadsOver), else null. */
+    private static double[] overReach(Road r, double side, double x, double z) {
+        double reach = r.halfWidth + SHOULDER + side + ROAD_OVER_SLOPE_REACH;
+        if (!r.near(x, z, x, z, reach)) return null;
+        double bd = Double.MAX_VALUE, bs = 0;
+        for (int k = 0; k < r.px.length - 1; k++) {
+            double[] q = project(r.px[k], r.pz[k], r.px[k + 1], r.pz[k + 1], x, z);
+            if (q[0] < bd) { bd = q[0]; bs = r.ps[k] + (r.ps[k + 1] - r.ps[k]) * q[1]; }
+        }
+        return bd > reach ? null : new double[]{bd, bs};
+    }
+
+    /**
+     * R-11: the roads whose grade rests on a cavern's floor, which that floor therefore can't be held under. A road whose
+     * cave route ends in the cavern is pinned to its floor there (RoadProfile.rawNode, via endFloor); so is a road joined
+     * onto such a road, and one pinned to another cavern whose floor reads such a road, and so on. On the test atlas
+     * Route 42 runs over Mt. Mortar, where its own cave route ends: the cavern's floor read Route 42's grade, which read
+     * the cavern's floor (StackOverflowError). The floor is worked out first, from the ground, lakes and the other roads;
+     * these roads then take their grade from it.
+     *
+     * Read off the map, not the profiles: a road counts where its cut could reach the cavern's centre at all, before its
+     * spans, bores and sea gaps are known, so the set never depends on the order things are asked in.
+     */
+    java.util.Set<Road> restingOn(Cavern cv) {
+        Map<Cavern, java.util.Set<Road>> m = resting;
+        if (m == null) m = restingOnAll();
+        return m.getOrDefault(cv, java.util.Set.of());
+    }
+
+    private volatile Map<Cavern, java.util.Set<Road>> resting;
+
+    private synchronized Map<Cavern, java.util.Set<Road>> restingOnAll() {
+        if (resting != null) return resting;
+        // Who reads whose height, kept backwards (from what is read to its readers).
+        Map<Cavern, List<Road>> pinned = new HashMap<>();   // a cavern -> the roads with a node on its floor
+        Map<Road, List<Road>> joined = new HashMap<>();     // a road -> the roads with an end joined onto it
+        Map<Road, List<Cavern>> under = new HashMap<>();    // a road -> the caverns whose floor reads its grade
+        for (Road r : host.roads) for (int i = 0; i < r.nx.length; i++) {
+            Object a = r.nodeAnchor[i];
+            if (a instanceof Junction j) joined.computeIfAbsent(j.road(), k -> new ArrayList<>()).add(r);
+            else if (a instanceof Tunnel tu && tu.cave) {
+                Cavern c = tu.nearerA(r.nx[i], r.nz[i]) ? tu.endA : tu.endB;
+                if (c != null) pinned.computeIfAbsent(c, k -> new ArrayList<>()).add(r);
+            }
+        }
+        for (Cavern cv : host.caverns) for (Road r : host.roads)
+            if (overReach(r, 0, cv.cx, cv.cz) != null) under.computeIfAbsent(r, k -> new ArrayList<>()).add(cv);
+        Map<Cavern, java.util.Set<Road>> out = new HashMap<>();
+        for (Cavern cv : host.caverns) {
+            java.util.Set<Road> roads = new java.util.HashSet<>();
+            java.util.Set<Cavern> seen = new java.util.HashSet<>(List.of(cv));
+            java.util.ArrayDeque<Object> todo = new java.util.ArrayDeque<>(List.of(cv));
+            while (!todo.isEmpty()) {
+                Object o = todo.poll();
+                if (o instanceof Cavern c) {
+                    for (Road r : pinned.getOrDefault(c, List.of())) if (roads.add(r)) todo.add(r);
+                } else if (o instanceof Road r) {
+                    for (Road q : joined.getOrDefault(r, List.of())) if (roads.add(q)) todo.add(q);
+                    for (Cavern c : under.getOrDefault(r, List.of())) if (seen.add(c)) todo.add(c);
+                }
+            }
+            if (!roads.isEmpty()) out.put(cv, roads);
+        }
+        resting = out;
+        return out;
     }
 
     /** How far past the road's shoulder and the passage's side a road's cut still holds the ground down (blocks). */
