@@ -1558,8 +1558,11 @@ Repeat 1.x until a playtest finds only small things.
 - **Size:** L (each step S to L)
 
 ### K-12 Code audit, 2026-12-08
-- **Status:** quick fixes, the paint split, the method and file splits and the mixin renames done (claude,
-  2026-12-08); one item left (the top-ground scans).
+- **Status:** done (claude, 2026-12-08). Last item: one top-ground scan, `Ground.scanDown`, with named skip presets
+  (`Ground.Skip`: AIR, WATER_AND_PLANTS, ROAD_DRESSING, STANDING, HOLLOW, NOT_SOLID, NOT_TERRAIN), used by
+  `Ground.topBlock`, `RoadDecorator.ground`, `PortDecorator.groundTop`/`landFoot`, `TownGround` and `Grounding`.
+  Checked against the old code over 20,000 random columns per caller (`GroundScanTest`, `GroundScanCallersTest`,
+  `GroundingScanTest`). Kept apart on purpose: scans that count, scan upward or write as they go.
 - **Done (second pass, 2026-12-08):** `Columns.column` runs as named steps on a per-column `Scan` (gather,
   settleRoads, keepWaterOutOfCities, shapeGround, holdBridgeEnds, coverCaverns, mound, apron, halls, trails,
   summitCap, shells, pools); `RoadProfile.profile` as steps on a per-road `Plan`. Files over 900 lines split: `Cities`
@@ -1643,7 +1646,12 @@ Repeat 1.x until a playtest finds only small things.
 - **Suggested check:** the folder is gone from the published repo.
 
 ### R-11 Route 42's profile recurses on the test atlas
-- **Status:** todo (found 2026-12-08 by the K-06 tests)
+- **Status:** done (claude, 2026-12-08). Cause: a cavern's floor reads the roads over its centre (`roadsOver`), but a
+  road whose cave route ends in that cavern takes its height from the floor, so each read the other. The new test
+  found a second case on the test atlas, Sinnoh's Route 206 over Wayward Cave. Fix: `Caves.restingOn(cavern)` lists the
+  roads whose height rests on the cavern (worked out once from the map's links) and `cavernFloor` leaves them out: the
+  floor settles first, they follow. Checked: `RoadProfileAtlasTest` profiles every road and cavern of both atlases;
+  the normal atlas is unchanged (all profiles, floors and ~528k columns compared before and after).
 - **Where:** `RoadProfile` and `Caves.endFloor` / `cavernFloor` / `roadsOver`
 - **Problem:** on `regions/atlas-test` kanto_johto, profiling Route 42 never ends (StackOverflowError): profile →
   rawNode → Caves.endFloor → cavernFloor (Mt. Mortar) → roadsOver → profile of Route 42 again. The normal atlas
@@ -1665,8 +1673,16 @@ Repeat 1.x until a playtest finds only small things.
 - **Checked (test server, seed 2845565809):** a Cobble Regions world saved `cobbleregions:regions` with Terralith's
   biomes and got the map, kept both after a restart; a `minecraft:normal` world logged "Not a Cobble Regions world"
   and wrote no `cobbleregions/` folder.
-- **Left:** `PackOrderMixin` still switches on Terralith and COBBLEVERSE's region datapacks for every new world,
-  because the datapack list is settled before the world type is chosen.
+- **Datapacks (done 2026-12-08, claude):** Terralith and COBBLEVERSE's region packs are switched on only for a Cobble
+  Regions world. Server: `ServerMainMixin` reads `level-type` before the packs are set up, and `PackOrderMixin` acts only
+  for a new world of our type. Client: `CreateWorldScreenMixin` adds the packs when World Type becomes Cobble Regions
+  and removes only those when it changes away (through vanilla's data pack reload). Packs unticked by hand stay off;
+  existing worlds keep theirs. Logic tested in `NewWorldPacksTest`. In-game checks owed: Create World on Default (no
+  packs, plain world); switch to Cobble Regions (short reload, packs selected, Terralith last); switch back (packs off).
+  Server checked (test server, 2026-12-08): a new Cobble Regions world logged the switch and has the packs with
+  Terralith last; a new Default world logged "Not a Cobble Regions world" and our code switched nothing on. It still
+  has the packs, because COBBLEVERSE's own Global Packs config (`config/global_packs.toml`, `datapacks/extra/` as
+  optional packs) turns them on for every world, with or without Cobble Regions.
 
 ### K-08 Git, GitHub repo and CI
 - **Status:** done (github.com/actualdoctornerd-ai/cobbleregions; CI green on the first push)
@@ -1682,7 +1698,13 @@ Repeat 1.x until a playtest finds only small things.
 - **Suggested check:** homepage, sources and issues links point at the public repo.
 
 ### K-14 Smoothing respects biome fixes
-- **Status:** todo
+- **Status:** deferred until after the beta (maintainer, 2026-12-08). Built and parked on branch
+  `worktree-agent-ad40f3c512fe6478a` (commit 4b95e41): fix tiles are no longer consolidated or merged away, small
+  fix-placed biomes regrow only inside their fixes, and removed biomes don't regrow in the fix that removed them. It
+  changes 335 tiles of the approved 2026-12-08 maps (Desert Resort shrinks and loses the lush edge by Nimbasa;
+  Bellchime keeps its autumn woods; snow belts tidier) and lets only 2 of 31 `late` flags go. Today's maps work with
+  their `late` flags, so they stay. If taken up: restore the Desert Resort and lush patch, render every changed spot
+  for the maintainer, then regenerate.
 - **Where:** `tools/atlas/biomes.py` (smoothing, patch merge and regrowth)
 - **Problem:** found by all three biome-proposal agents (2026-12-08): smoothing regrows any biome with 8–15 tiles to
   16 at the nearest free tiles (moonlight valley spilled onto the Snowpoint plateau) and folds small fixes into their
