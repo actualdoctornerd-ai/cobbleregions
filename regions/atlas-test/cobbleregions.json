@@ -231,46 +231,48 @@
   "t:yosemite_lowlands": {
    "biome": "terralith:yosemite_lowlands"
   },
-  "F": "minecraft:forest",
-  "T": "minecraft:taiga",
+  "Ė": "minecraft:old_growth_pine_taiga",
   "ĕ": "minecraft:old_growth_birch_forest",
-  "Ŵ": "terralith:yosemite_cliffs",
+  "Ŋ": "terralith:temperate_highlands",
+  "T": "minecraft:taiga",
   "ĭ": "terralith:cold_shrubland",
+  "Ŵ": "terralith:yosemite_cliffs",
+  "A": "terralith:alpine_highlands",
+  "Ĝ": "minecraft:snowy_slopes",
   "H": "terralith:forested_highlands",
-  "Ī": "terralith:sakura_valley",
+  "U": "minecraft:flower_forest",
   "Ő": "terralith:alpine_grove",
-  "ġ": "minecraft:sunflower_plains",
-  "P": "minecraft:plains",
-  "Ř": "terralith:bryce_canyon",
+  "ĝ": "minecraft:snowy_taiga",
+  "F": "minecraft:forest",
+  "ē": "minecraft:meadow",
+  "Ī": "terralith:sakura_valley",
+  "ŵ": "terralith:yosemite_lowlands",
   "Ŧ": "terralith:white_cliffs",
   "M": "terralith:rocky_mountains",
-  "ē": "minecraft:meadow",
-  "ź": "terralith:shrubland",
+  "Ŕ": "terralith:steppe",
   "ğ": "minecraft:stony_peaks",
   "I": "minecraft:birch_forest",
-  "A": "terralith:alpine_highlands",
-  "Ŕ": "terralith:steppe",
-  "L": "terralith:lavender_forest",
+  "Ą": "minecraft:dappled_forest",
+  "ź": "terralith:shrubland",
   "ĩ": "terralith:valley_clearing",
-  "ĝ": "minecraft:snowy_taiga",
-  "Ĝ": "minecraft:snowy_slopes",
-  "D": "minecraft:dark_forest",
-  "Ŏ": "terralith:blooming_valley",
+  "E": "minecraft:frozen_peaks",
+  "Ă": "minecraft:cherry_grove",
+  "P": "minecraft:plains",
   "ģ": "minecraft:windswept_forest",
-  "U": "minecraft:flower_forest",
+  "Ŏ": "terralith:blooming_valley",
   "ė": "minecraft:old_growth_spruce_taiga",
   "č": "minecraft:grove",
+  "ů": "terralith:lavender_valley",
   "Ţ": "terralith:blooming_plateau",
   "ď": "minecraft:jagged_peaks",
-  "ņ": "terralith:brushland",
-  "ī": "terralith:lush_valley",
+  "ġ": "minecraft:sunflower_plains",
   "ę": "minecraft:savanna",
   "X": "minecraft:desert",
   "Ŗ": "terralith:birch_taiga",
-  "Ă": "minecraft:cherry_grove",
   "Q": "terralith:orchid_swamp",
+  "K": "terralith:sakura_grove",
   "ĥ": "minecraft:windswept_hills",
-  "ů": "terralith:lavender_valley",
+  "D": "minecraft:dark_forest",
   "Ĕ": "minecraft:mushroom_fields",
   "V": "terralith:volcanic_peaks",
   "Ď": "minecraft:ice_spikes",
@@ -281,48 +283,50 @@
    "biome": "terralith:ashen_savanna"
   },
   "Ū": "terralith:ashen_savanna",
-  "ũ": "terralith:rocky_jungle",
-  "ň": "terralith:hot_shrubland",
-  "Ħ": "minecraft:windswept_savanna",
   "š": "terralith:desert_canyon",
-  "Ŷ": "terralith:volcanic_peaks",
-  "ű": "terralith:lush_desert",
-  "Ğ": "minecraft:sparse_jungle",
-  "ā": "minecraft:bamboo_jungle",
-  "Đ": "minecraft:jungle",
-  "C": "terralith:caldera",
-  "ŧ": "terralith:cloud_forest",
+  "Ĵ": "terralith:amethyst_rainforest",
+  "Ħ": "minecraft:windswept_savanna",
+  "ň": "terralith:hot_shrubland",
+  "Ř": "terralith:bryce_canyon",
+  "ũ": "terralith:rocky_jungle",
   "Ě": "minecraft:savanna_plateau",
+  "ű": "terralith:lush_desert",
+  "Đ": "minecraft:jungle",
+  "ā": "minecraft:bamboo_jungle",
+  "į": "terralith:savanna_slopes",
+  "ŧ": "terralith:cloud_forest",
+  "C": "terralith:caldera",
+  "Ğ": "minecraft:sparse_jungle",
   "t:swamp": {
    "biome": "minecraft:swamp"
   },
   "t:snowy_plains": {
    "biome": "minecraft:snowy_plains"
   },
+  "ş": "terralith:red_oasis",
   "Ń": "terralith:wintry_lowlands",
-  "Ż": "terralith:snowy_shield",
   "ŗ": "terralith:moonlight_valley",
   "Ĭ": "terralith:wintry_forest",
-  "N": "minecraft:snowy_plains",
+  "Ż": "terralith:snowy_shield",
   "İ": "terralith:ice_marsh",
+  "N": "minecraft:snowy_plains",
   "ų": "terralith:glacial_chasm",
-  "Ė": "minecraft:old_growth_pine_taiga",
-  "ĵ": "terralith:siberian_grove",
-  "ş": "terralith:red_oasis",
+  "ě": "minecraft:snowy_beach",
   "ŉ": "terralith:snowy_cherry_grove",
-  "E": "minecraft:frozen_peaks",
   "ū": "terralith:siberian_taiga",
   "ŋ": "terralith:snowy_badlands",
   "J": "minecraft:jungle",
   "Ĥ": "minecraft:windswept_gravelly_hills",
   "Ę": "minecraft:pale_garden",
-  "Ŋ": "terralith:temperate_highlands",
   "Ł": "terralith:shield",
-  "S": "minecraft:swamp",
   "B": "minecraft:beach",
+  "S": "minecraft:swamp",
   "Ÿ": "terralith:ancient_sands",
   "ħ": "minecraft:wooded_badlands",
   "Ť": "terralith:amethyst_canyon",
+  "L": "terralith:lavender_forest",
+  "ī": "terralith:lush_valley",
+  "ņ": "terralith:brushland",
   "Ā": "minecraft:badlands",
   "Z": "terralith:arid_highlands",
   "ś": "terralith:desert_oasis",
@@ -471,6 +475,9 @@
   }
  ],
  "biomeFallbacks": {
+  "minecraft:dappled_forest": [
+   "minecraft:forest"
+  ],
   "minecraft:pale_garden": [
    "minecraft:dark_forest"
   ],
@@ -485,6 +492,9 @@
   ],
   "terralith:amethyst_canyon": [
    "minecraft:stony_peaks"
+  ],
+  "terralith:amethyst_rainforest": [
+   "minecraft:jungle"
   ],
   "terralith:ancient_sands": [
    "minecraft:desert"
@@ -564,20 +574,23 @@
   "terralith:rocky_mountains": [
    "minecraft:stony_peaks"
   ],
+  "terralith:sakura_grove": [
+   "minecraft:cherry_grove"
+  ],
   "terralith:sakura_valley": [
    "minecraft:cherry_grove"
   ],
   "terralith:sandstone_valley": [
    "minecraft:desert"
   ],
+  "terralith:savanna_slopes": [
+   "minecraft:savanna_plateau"
+  ],
   "terralith:shield": [
    "minecraft:taiga"
   ],
   "terralith:shrubland": [
    "minecraft:plains"
-  ],
-  "terralith:siberian_grove": [
-   "minecraft:taiga"
   ],
   "terralith:siberian_taiga": [
    "minecraft:taiga"

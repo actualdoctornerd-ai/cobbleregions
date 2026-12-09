@@ -1,0 +1,1050 @@
+{
+ "Hoenn": {
+  "biomeFixes": [
+   {
+    "label": "Hoenn temperate specks",
+    "shape": [
+     "poly",
+     [
+      [
+       0,
+       0
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       0,
+       8
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:birch_forest": "minecraft:forest",
+     "minecraft:flower_forest": "minecraft:forest",
+     "minecraft:sunflower_plains": "minecraft:forest",
+     "terralith:blooming_valley": "minecraft:forest",
+     "minecraft:meadow": "terralith:hot_shrubland",
+     "terralith:shrubland": "terralith:hot_shrubland",
+     "minecraft:mushroom_fields": "minecraft:dark_forest",
+     "minecraft:savanna": "minecraft:plains",
+     "minecraft:savanna_plateau": "minecraft:plains"
+    },
+    "options": {},
+    "note": "Whole region, first: the atlas's scattered cells of temperate and stray biomes become Hoenn's own (birch, flower forest and sunflower cells to forest; meadow and shrubland to the warm hot shrubland; savanna cells to plains). Smoothing regrows every biome present after the fixes to at least 16 tiles, so stray cells otherwise come back as patches in odd places (the Route 118 mangroves regrew on Route 101, mirage isles on Dewford). Named places below put flowers, savanna and so on back where the games have them."
+   },
+   {
+    "label": "Hoenn mesa specks",
+    "shape": [
+     "poly",
+     [
+      [
+       0,
+       0
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       0,
+       8
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:badlands": "minecraft:desert",
+     "minecraft:wooded_badlands": "minecraft:desert",
+     "minecraft:eroded_badlands": "minecraft:desert",
+     "terralith:bryce_canyon": "minecraft:desert",
+     "terralith:white_cliffs": "minecraft:desert",
+     "terralith:red_oasis": "minecraft:desert",
+     "terralith:brushland": "minecraft:desert",
+     "terralith:desert_canyon": "minecraft:desert"
+    },
+    "options": {},
+    "note": "Whole region: the mesa, red oasis and canyon cells the atlas scattered round Route 111 become desert (the desert fix below then shapes it)."
+   },
+   {
+    "label": "Hoenn rainforest specks",
+    "shape": [
+     "poly",
+     [
+      [
+       0,
+       0
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       0,
+       8
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:cloud_forest": "minecraft:jungle",
+     "minecraft:bamboo_jungle": "minecraft:jungle",
+     "terralith:orchid_swamp": "minecraft:jungle",
+     "terralith:amethyst_rainforest": "minecraft:jungle",
+     "terralith:savanna_slopes": "minecraft:sparse_jungle"
+    },
+    "options": {},
+    "note": "Whole region: cloud forest outside Mt. Pyre, bamboo, orchid swamp, amethyst rainforest and savanna slopes cells in the north-east become plain jungle or sparse jungle."
+   },
+   {
+    "label": "Hoenn rock specks",
+    "shape": [
+     "poly",
+     [
+      [
+       0,
+       0
+      ],
+      [
+       12,
+       0
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       0,
+       8
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:volcanic_crater": "terralith:forested_highlands",
+     "terralith:rocky_mountains": "minecraft:windswept_savanna"
+    },
+    "options": {},
+    "note": "Whole region: volcanic crater cells east of Rustboro (far from Mt. Chimney) become forested highlands; the low rocky-mountain cells at Meteor Falls (the altitude rule removes them anyway) become the windswept savanna of the Route 114 hills."
+   },
+   {
+    "label": "Petalburg Woods",
+    "shape": [
+     "poly",
+     [
+      [
+       0.55,
+       3.35
+      ],
+      [
+       0.95,
+       3.22
+      ],
+      [
+       1.45,
+       3.25
+      ],
+      [
+       1.85,
+       3.5
+      ],
+      [
+       1.65,
+       3.8
+      ],
+      [
+       1.35,
+       4.05
+      ],
+      [
+       0.95,
+       4.15
+      ],
+      [
+       0.6,
+       4.0
+      ]
+     ]
+    ],
+    "to": "minecraft:dark_forest",
+    "options": {},
+    "note": "Petalburg Woods: dense, dim woods on Route 104 between Petalburg and Rustboro (atlas: mushroom fields, rocky jungle)."
+   },
+   {
+    "label": "Routes 101-103 grass",
+    "shape": [
+     "poly",
+     [
+      [
+       1.55,
+       4.38
+      ],
+      [
+       2.15,
+       4.3
+      ],
+      [
+       2.2,
+       3.95
+      ],
+      [
+       3.3,
+       3.9
+      ],
+      [
+       3.3,
+       4.3
+      ],
+      [
+       2.7,
+       4.38
+      ],
+      [
+       2.7,
+       5.35
+      ],
+      [
+       2.08,
+       5.35
+      ],
+      [
+       2.08,
+       4.78
+      ],
+      [
+       1.55,
+       4.78
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:dark_forest": null,
+     "*": "minecraft:plains"
+    },
+    "options": {},
+    "note": "Routes 101-103 (Littleroot, Oldale, Route 102 to Petalburg, Route 103's grass by the sea): open tall grass with trees along the edges in every game. Plains, as the maintainer chose (2026-12-08), matching the town tiles; the woods between the routes stay forest (Bulbapedia: Hoenn Route 101, 102, 103)."
+   },
+   {
+    "label": "Route 110 grass",
+    "shape": [
+     "poly",
+     [
+      [
+       2.95,
+       3.75
+      ],
+      [
+       3.95,
+       3.75
+      ],
+      [
+       4.05,
+       5.0
+      ],
+      [
+       3.4,
+       5.2
+      ],
+      [
+       2.95,
+       4.6
+      ]
+     ]
+    ],
+    "to": {
+     "*": "minecraft:plains"
+    },
+    "options": {},
+    "note": "Route 110 between Mauville and Slateport: grass, ponds and the Seaside Cycling Road; green, not dry savanna (Bulbapedia: Hoenn Route 110). Plains (maintainer, 2026-12-08). Replaces the savanna plateau patch."
+   },
+   {
+    "label": "Route 117 flower gardens",
+    "shape": [
+     "ellipse",
+     3.0,
+     3.4,
+     0.42,
+     0.24
+    ],
+    "to": {
+     "*": "minecraft:flower_forest"
+    },
+    "options": {
+     "small": true,
+     "late": true
+    },
+    "note": "Route 117 between Verdanturf and Mauville: flower beds and ponds round the Day Care (Bulbapedia: Hoenn Route 117; the region guide's RG2). 'late': flower forest is a small biome; added after smoothing it stays this size instead of spreading up Route 112's slopes."
+   },
+   {
+    "label": "Route 116 hills",
+    "shape": [
+     "poly",
+     [
+      [
+       0.35,
+       2.3
+      ],
+      [
+       2.3,
+       2.3
+      ],
+      [
+       2.3,
+       3.15
+      ],
+      [
+       0.35,
+       3.15
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:volcanic_peaks": "terralith:forested_highlands",
+     "terralith:volcanic_crater": "terralith:forested_highlands",
+     "minecraft:windswept_hills": "terralith:forested_highlands"
+    },
+    "options": {},
+    "note": "Route 116 and the ridge Rusturf Tunnel runs through, east of Rustboro: wooded hills in the games, not Mt. Chimney's volcano (Bulbapedia: Hoenn Route 116, Rusturf Tunnel). Replaces 'Rusturf ridge' (windswept hills, a 4-tile speck of a cold rock biome at levels 2-3)."
+   },
+   {
+    "label": "Route 111 desert",
+    "shape": [
+     "ellipse",
+     4.05,
+     2.4,
+     1.0,
+     0.74
+    ],
+    "to": "minecraft:desert",
+    "options": {
+     "max_level": 6
+    },
+    "note": "Hoenn Route 111: a sand desert with a constant sandstorm, the Desert Ruins and Mirage Tower, between the route's grassy south and rocky north (Bulbapedia: Hoenn Route 111; Serebii). Small in the games, a moderate desert here (maintainer, 2026-12-08): from Mt. Chimney's ash flank in the west to Route 119's rainforest in the east, Route 113's ash in the north to the green edge by Mauville. In the games it lies between the Route 112 and Route 113 turnings; here it also spreads east to Route 119's woods and south past the Route 112 turning. One target, so smoothing can't trade it away; Mt. Chimney from level 7 up is left alone."
+   },
+   {
+    "label": "Route 113 and Fallarbor ash",
+    "shape": [
+     "poly",
+     [
+      [
+       1.6,
+       1.15
+      ],
+      [
+       3.85,
+       1.15
+      ],
+      [
+       3.85,
+       1.9
+      ],
+      [
+       3.2,
+       1.95
+      ],
+      [
+       2.5,
+       1.92
+      ],
+      [
+       2.3,
+       2.0
+      ],
+      [
+       1.65,
+       2.0
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:volcanic_peaks": null,
+     "terralith:volcanic_crater": null,
+     "minecraft:desert": null,
+     "*": "terralith:ashen_savanna"
+    },
+    "options": {},
+    "note": "Route 113 and Fallarbor: volcanic ash from Mt. Chimney falls on the grass all year (Bulbapedia: Hoenn Route 113). Now also the hills between Route 113 and the north coast, which turned to hot shrubland specks."
+   },
+   {
+    "label": "Lavaridge ash",
+    "shape": [
+     "ellipse",
+     2.62,
+     2.5,
+     0.38,
+     0.32
+    ],
+    "to": {
+     "terralith:volcanic_crater": null,
+     "*": "terralith:ashen_savanna"
+    },
+    "options": {
+     "max_level": 6,
+     "small": true
+    },
+    "note": "Lavaridge at the foot of Mt. Chimney, where Jagged Pass's ash comes down (playtest 2026-12-07: \"Lavaridge should be in/surrounded by ashen savanna\"). Mt. Chimney's slopes from level 7 up stay volcanic peaks."
+   },
+   {
+    "label": "Mt. Chimney east flank",
+    "shape": [
+     "poly",
+     [
+      [
+       2.9,
+       1.8
+      ],
+      [
+       3.6,
+       1.8
+      ],
+      [
+       3.6,
+       2.8
+      ],
+      [
+       2.9,
+       2.8
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:desert": "terralith:ashen_savanna"
+    },
+    "options": {
+     "min_level": 6
+    },
+    "note": "Mt. Chimney's east flank: ash down the slope from Route 112 and Jagged Pass, not Route 111's desert (A3). From level 6 now (was 5): the foot of the slope is desert, as Route 111's sand runs up to Mt. Chimney's cliffs in the games, and the desert gets room to be a moderate size."
+   },
+   {
+    "label": "Mt. Chimney crater",
+    "shape": [
+     "ellipse",
+     2.95,
+     2.0,
+     0.5,
+     0.45
+    ],
+    "to": {
+     "terralith:volcanic_peaks": "terralith:volcanic_crater"
+    },
+    "options": {
+     "min_level": 7
+    },
+    "note": "Mt. Chimney's summit: the crater round Groudon's volcano (the volcanic crater biome's home since the Rusturf fix)."
+   },
+   {
+    "label": "Route 114 grass",
+    "shape": [
+     "poly",
+     [
+      [
+       0.3,
+       1.3
+      ],
+      [
+       1.55,
+       1.3
+      ],
+      [
+       1.55,
+       2.05
+      ],
+      [
+       2.2,
+       2.1
+      ],
+      [
+       2.2,
+       3.1
+      ],
+      [
+       0.3,
+       3.1
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:ashen_savanna": "terralith:hot_shrubland",
+     "terralith:volcanic_crater": "terralith:hot_shrubland"
+    },
+    "options": {},
+    "note": "Routes 114-115: grassy, rocky routes with a river; smoothing had spilled Route 113's ash over them (A4, B2), with rocky windswept savanna on the hills by Fallarbor."
+   },
+   {
+    "label": "Route 114 rocky hills",
+    "shape": [
+     "ellipse",
+     1.95,
+     2.25,
+     0.4,
+     0.35
+    ],
+    "to": {
+     "terralith:hot_shrubland": "minecraft:windswept_savanna",
+     "terralith:ashen_savanna": "minecraft:windswept_savanna",
+     "terralith:shrubland": "minecraft:windswept_savanna"
+    },
+    "options": {
+     "min_level": 4
+    }
+   },
+   {
+    "label": "Route 123 and Route 118 east",
+    "shape": [
+     "poly",
+     [
+      [
+       4.85,
+       3.3
+      ],
+      [
+       6.6,
+       3.3
+      ],
+      [
+       6.6,
+       3.95
+      ],
+      [
+       4.85,
+       3.95
+      ]
+     ]
+    ],
+    "to": {
+     "*": "minecraft:sparse_jungle"
+    },
+    "options": {},
+    "note": "Routes 118 (east of the river) and 123: tall grass, berry trees and ledges down to the sea, between Route 119's rainforest and the coast (Bulbapedia: Hoenn Route 118, 123). Sparse jungle: the rainforest's open edge. Replaces the savanna slopes, bamboo and cloud forest there."
+   },
+   {
+    "label": "Route 119 rainforest",
+    "shape": [
+     "poly",
+     [
+      [
+       4.2,
+       2.35
+      ],
+      [
+       5.45,
+       2.35
+      ],
+      [
+       5.45,
+       3.3
+      ],
+      [
+       4.2,
+       3.3
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:desert": null,
+     "terralith:lush_desert": null,
+     "minecraft:mangrove_swamp": null,
+     "minecraft:savanna": null,
+     "terralith:rocky_jungle": null,
+     "*": "minecraft:jungle"
+    },
+    "options": {},
+    "note": "Route 119: tropical rainforest with extra-tall grass, frequent rain and the river up to Fortree (Bulbapedia: Hoenn Route 119; the region guide's RG3). Plain jungle, the game-like member of the group, replaces the amethyst rainforest and bamboo patches along the route."
+   },
+   {
+    "label": "Fortree rocky jungle",
+    "shape": [
+     "ellipse",
+     5.0,
+     2.1,
+     0.42,
+     0.38
+    ],
+    "to": {
+     "minecraft:desert": null,
+     "*": "terralith:rocky_jungle"
+    },
+    "options": {
+     "max_level": 6,
+     "small": true
+    },
+    "note": "Fortree and Route 120: the rocky rainforest the atlas has there (kept against the bamboo and mangrove fixes)."
+   },
+   {
+    "label": "Hoenn Safari Zone",
+    "shape": [
+     "ellipse",
+     5.85,
+     2.05,
+     0.55,
+     0.42
+    ],
+    "to": "minecraft:savanna",
+    "options": {
+     "small": true,
+     "late": true
+    },
+    "note": "Safari Zone north of Route 121, west of Lilycove: grassland of Girafarig, Doduo, Phanpy and Rhyhorn (Bulbapedia: Hoenn Safari Zone); not in the atlas. 'late', so smoothing can't regrow it down Route 119."
+   },
+   {
+    "label": "Mt. Pyre woods",
+    "shape": [
+     "ellipse",
+     4.67,
+     4.5,
+     0.65,
+     0.65
+    ],
+    "to": {
+     "*": "terralith:cloud_forest"
+    },
+    "options": {
+     "max_level": 4,
+     "beach": true,
+     "small": true
+    },
+    "note": "Mt. Pyre: a tall misty mountain on its island (C2; raised by LAND_EXTENSIONS 'Mt. Pyre'): rock up high, woods below."
+   },
+   {
+    "label": "Mt. Pyre rock",
+    "shape": [
+     "ellipse",
+     4.67,
+     4.5,
+     0.65,
+     0.65
+    ],
+    "to": {
+     "*": "minecraft:stony_peaks"
+    },
+    "options": {
+     "min_level": 5,
+     "beach": true,
+     "small": true,
+     "allow_low": true,
+     "late": true
+    }
+   },
+   {
+    "label": "Mirage Island",
+    "shape": [
+     "ellipse",
+     5.7,
+     6.1,
+     0.3,
+     0.27
+    ],
+    "to": {
+     "*": "terralith:mirage_isles"
+    },
+    "options": {
+     "beach": true,
+     "min_tpu": 6,
+     "small": true
+    },
+    "note": "Mirage Island (Route 130, west of Pacifidlog; LAND_EXTENSIONS): the mirage isles' own islet, shrunk with it to about 9 land tiles (maintainer, 2026-12-08); 'small' because it is meant to be tiny."
+   },
+   {
+    "label": "Dewford island",
+    "shape": [
+     "ellipse",
+     1.4,
+     6.88,
+     0.95,
+     0.38
+    ],
+    "to": {
+     "*": "minecraft:sparse_jungle"
+    },
+    "options": {
+     "small": true,
+     "beach": false
+    },
+    "note": "Dewford Town's island: palm trees on sand and Granite Cave's rocky hill (Bulbapedia: Dewford Town, Granite Cave). The atlas had mirage isles here, which belong only to Mirage Island."
+   },
+   {
+    "label": "Route 118 mangroves",
+    "shape": [
+     "ellipse",
+     4.78,
+     3.6,
+     0.46,
+     0.44
+    ],
+    "to": "minecraft:mangrove_swamp",
+    "options": {
+     "max_level": 1,
+     "small": true
+    },
+    "note": "Route 118's west shore, where Route 119's river reaches the sea: a tropical river mouth (B6). A single target now: the old fix also allowed the jungle group there, so smoothing ate the mangroves and regrew them on Route 101."
+   },
+   {
+    "label": "Weather Institute rainforest",
+    "shape": [
+     "poly",
+     [
+      [
+       4.75,
+       1.6
+      ],
+      [
+       5.9,
+       1.6
+      ],
+      [
+       5.9,
+       2.35
+      ],
+      [
+       4.75,
+       2.35
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:jungle": "terralith:amethyst_rainforest",
+     "terralith:rocky_jungle": "terralith:amethyst_rainforest",
+     "beach": "terralith:amethyst_rainforest"
+    },
+    "options": {
+     "small": true,
+     "late": true,
+     "beach": true,
+     "max_level": 4
+    },
+    "note": "The Weather Institute's hillside and coast, north of the Institute where Route 119 turns east into Route 120 below Fortree: the wettest corner of the rainforest. Amethyst rainforest is a warm, wet biome (climate table: warm, wet, sea to far inland) and Hoenn is the only warm, wet region, so this is its one patch. Moved here from the Institute's south side (coordinator, 2026-12-08) so plain jungle can have Route 119 itself; it takes Fortree's rocky-jungle hillside and the beach below it, and touches the Institute. 'late': one patch of this size, not regrown."
+   },
+   {
+    "label": "Fortree hillside leftovers",
+    "shape": [
+     "ellipse",
+     5.0,
+     2.35,
+     0.6,
+     0.55
+    ],
+    "to": {
+     "terralith:rocky_jungle": "minecraft:jungle"
+    },
+    "options": {
+     "small": true,
+     "late": true
+    },
+    "note": "The few Fortree rocky-jungle tiles the rainforest above doesn't take join Route 119's jungle instead of staying as specks; rocky jungle moved to Route 116's hills. 'late'."
+   },
+   {
+    "label": "Route 116 rocky jungle",
+    "shape": [
+     "poly",
+     [
+      [
+       0.35,
+       2.3
+      ],
+      [
+       2.45,
+       2.3
+      ],
+      [
+       2.45,
+       3.2
+      ],
+      [
+       0.35,
+       3.2
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:forested_highlands": "terralith:rocky_jungle"
+    },
+    "options": {
+     "late": true
+    },
+    "note": "Route 116 and the Rusturf ridge, east of Rustboro: wooded, rocky hills (levels 1-6). Rocky jungle (climate table: warm, humid to wet, peaks to rolling) moves here from Fortree's hillside, which the amethyst rainforest now covers (coordinator, 2026-12-08). Forested highlands is common in the other regions, so the world keeps it. 'late': one patch."
+   },
+   {
+    "label": "Route 119 south foot",
+    "shape": [
+     "ellipse",
+     5.75,
+     3.58,
+     0.75,
+     0.42
+    ],
+    "to": {
+     "minecraft:sparse_jungle": "minecraft:jungle"
+    },
+    "options": {
+     "small": true,
+     "late": true,
+     "max_level": 3
+    },
+    "note": "Route 119's south end, where the route leaves Route 118 for the rainforest: the jungle runs down to the river mouth (was the bamboo patch; the bamboo moved into the jungle as a grove, maintainer 2026-12-08). 'late'."
+   },
+   {
+    "label": "Jagged Pass west slopes",
+    "shape": [
+     "ellipse",
+     2.05,
+     2.72,
+     0.42,
+     0.36
+    ],
+    "to": "minecraft:savanna_plateau",
+    "options": {
+     "small": true,
+     "late": true,
+     "min_level": 2,
+     "max_level": 6
+    },
+    "note": "The hills west of Lavaridge and Jagged Pass, between Route 116's woods and the ash: dry, warm upland below Mt. Chimney (climate table: savanna plateau is warm, peaks to hills). 'late': one patch."
+   },
+   {
+    "label": "Route 112 slopes",
+    "shape": [
+     "ellipse",
+     2.85,
+     2.95,
+     0.62,
+     0.36
+    ],
+    "to": {
+     "minecraft:forest": "terralith:savanna_slopes",
+     "terralith:hot_shrubland": "terralith:savanna_slopes",
+     "terralith:forested_highlands": "terralith:savanna_slopes",
+     "terralith:volcanic_peaks": "terralith:savanna_slopes",
+     "terralith:ashen_savanna": "terralith:savanna_slopes"
+    },
+    "options": {
+     "small": true,
+     "late": true,
+     "min_level": 3
+    },
+    "note": "Route 112's south side under Mt. Chimney (the cable car slope), below the ash: warm mountain slopes (climate table: savanna slopes is warm, peaks to mountains). 'late': one patch."
+   },
+   {
+    "label": "Route 111 north rocks",
+    "shape": [
+     "ellipse",
+     3.6,
+     1.62,
+     0.8,
+     0.46
+    ],
+    "to": {
+     "minecraft:desert": "terralith:desert_canyon",
+     "terralith:ashen_savanna": "terralith:desert_canyon"
+    },
+    "options": {
+     "small": true,
+     "late": true,
+     "min_level": 5
+    },
+    "note": "Route 111 north of the desert: rocky ledges and boulders by the rest house where Route 113 branches off (Bulbapedia: Hoenn Route 111). Desert canyon, the desert's rocky rim (climate table: hot). 'late': one patch."
+   },
+   {
+    "label": "Mt. Chimney east cliffs",
+    "shape": [
+     "ellipse",
+     3.32,
+     2.35,
+     0.35,
+     0.62
+    ],
+    "to": {
+     "terralith:ashen_savanna": "terralith:bryce_canyon",
+     "minecraft:desert": "terralith:bryce_canyon"
+    },
+    "options": {
+     "small": true,
+     "late": true,
+     "min_level": 4
+    },
+    "note": "The Route 111 desert's west edge, where the sand meets Mt. Chimney's lower east flank: eroded rock cliffs between the desert and the ash (bryce canyon: hot, peaks to hills in the climate table, so a desert's broken, hilly rim). Takes the lower part of A3's ash flank; the ash stays above it. 'late': one patch."
+   },
+   {
+    "label": "Route 111 east lush edge",
+    "shape": [
+     "poly",
+     [
+      [
+       4.667,
+       2.417
+      ],
+      [
+       5.0,
+       2.417
+      ],
+      [
+       5.0,
+       2.75
+      ],
+      [
+       5.083,
+       2.75
+      ],
+      [
+       5.083,
+       3.167
+      ],
+      [
+       4.583,
+       3.167
+      ],
+      [
+       4.583,
+       2.75
+      ],
+      [
+       4.667,
+       2.75
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:desert": "terralith:lush_desert",
+     "minecraft:jungle": "terralith:lush_desert",
+     "terralith:rocky_jungle": "terralith:lush_desert",
+     "terralith:amethyst_rainforest": "terralith:lush_desert"
+    },
+    "options": {
+     "small": true,
+     "late": true
+    },
+    "note": "Where the Route 111 desert meets Route 119's rainforest: the sand turns green at the jungle's edge (maintainer, 2026-12-08: lush desert back, at the desert-to-jungle edge). Lush desert is the climate table's hot, wetter desert. Takes the desert's outer east column and the jungle's first column, so plain desert stays the main biome. 'late': one patch."
+   },
+   {
+    "label": "Route 119 bamboo grove",
+    "shape": [
+     "poly",
+     [
+      [
+       5.333,
+       2.5
+      ],
+      [
+       6.0,
+       2.5
+      ],
+      [
+       6.0,
+       2.833
+      ],
+      [
+       5.667,
+       2.833
+      ],
+      [
+       5.667,
+       3.5
+      ],
+      [
+       5.5,
+       3.5
+      ],
+      [
+       5.5,
+       3.25
+      ],
+      [
+       5.333,
+       3.25
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:jungle": "minecraft:bamboo_jungle"
+    },
+    "options": {
+     "small": true,
+     "late": true
+    },
+    "note": "A bamboo grove inside Route 119's jungle, south of the Weather Institute, with plain jungle west, north and south of it and the coast to the east (maintainer, 2026-12-08: 'There should be bamboo in the Hoenn Jungle'). Bamboo jungle is warm and wet in the climate table. 'late': one patch."
+   }
+  ],
+  "elevationFixes": [
+   {
+    "label": "Route 118 river mouth",
+    "shape": [
+     "ellipse",
+     4.78,
+     3.6,
+     0.4,
+     0.4
+    ],
+    "options": {
+     "level": 0,
+     "ring": 2,
+     "pools": [
+      3,
+      10,
+      22
+     ]
+    },
+    "note": "Route 118's west shore where Route 119's river meets the sea: down to sea level with a few pools, so the mangroves stand in water (as the Great Marsh does in Sinnoh)."
+   }
+  ],
+  "landExtensions": [
+   {
+    "label": "Mt. Pyre",
+    "shape": [
+     "ellipse",
+     4.67,
+     4.5,
+     0.6,
+     0.6
+    ],
+    "biome": "minecraft:forest",
+    "options": {
+     "level": 7,
+     "step": 3
+    },
+    "note": "Mt. Pyre: a tall misty mountain on its island (C2), peaking at about Y 180 within three tiles of the shore. (Mt. Pyre and the Ever Grande cliffs are fitted to the islands of Hoenn's coast redraw, K-10 2026-12-06.)"
+   },
+   {
+    "label": "Ever Grande cliffs",
+    "shape": [
+     "ellipse",
+     11.37,
+     5.52,
+     0.24,
+     0.2
+    ],
+    "biome": "terralith:lush_valley",
+    "options": {
+     "level": 4,
+     "step": 2,
+     "min_tpu": 6
+    },
+    "note": "Ever Grande: the island's east half rises in cliffs (D7), away from the town and the League."
+   },
+   {
+    "label": "Mirage Island",
+    "shape": [
+     "ellipse",
+     5.7,
+     6.1,
+     0.27,
+     0.24
+    ],
+    "biome": "terralith:mirage_isles",
+    "options": {
+     "level": 2,
+     "min_tpu": 6
+    },
+    "note": "Mirage Island on Route 130, west of Pacifidlog: a low islet for the mirage isles biome. Shrunk to about 9 land tiles (maintainer, 2026-12-08): a tiny islet in the games."
+   }
+  ]
+ }
+}

@@ -6,9 +6,9 @@
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . C C . . . . . . . T T T T . . . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . C . . C . . . . . E T T T T . L . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . L . . . . . . . . . C T T T T C . . . C . T T T T R R . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . R . . . . . . . . C L T T T T C . . . C L T T T T R R . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . R . . . . . C . C . . T T T T C . . . . C R R R . . R R L L L . . . . .
-. . . . . . . . . . . . . T T T T . . . R . . . . . . C C . . T T T T R R E C C E R R R . . . E C . . . . . . .
+. . . . . . . . . . . . . . . . . . . . R . . . . . . . . C L T T T T C . . . C . T T T T . L . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . R . . . . . C . C . . T T T T C . . . . C R R R W W . . L L L . . . . .
+. . . . . . . . . . . . . T T T T . . . R . . . . . . C C . . T T T T R R E C C E R R R . R E C C . . . . . . .
 . . . . L . . . . . . . . T T T T . . T T T . . T T T T C . . E . . E E T T T T T T R . T T T T T T . . . . . .
 . . . . . L . . . . R R R T T T T E R T T T E E T T T T C . R E . . . C T T T T T T R . T T T T T T C C . . . .
 . . . . . . . . . R E . L T T T T L . T T T . . T T T T . C R T T T T . T T T T T T R R T T T T T T . C E . . .

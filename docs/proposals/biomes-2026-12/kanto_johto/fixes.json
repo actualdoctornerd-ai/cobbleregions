@@ -1,0 +1,1287 @@
+{
+ "Kanto": {
+  "biomeFixes": [
+   {
+    "label": "Viridian Forest",
+    "shape": [
+     "ellipse",
+     1.39,
+     2.75,
+     0.45,
+     0.62
+    ],
+    "to": {
+     "minecraft:windswept_forest": "minecraft:forest",
+     "terralith:shrubland": "minecraft:forest"
+    },
+    "options": {},
+    "note": "--- Kanto"
+   },
+   {
+    "label": "Route 1",
+    "shape": [
+     "poly",
+     [
+      [
+       1.0,
+       3.9
+      ],
+      [
+       1.8,
+       3.9
+      ],
+      [
+       1.82,
+       5.05
+      ],
+      [
+       0.98,
+       5.05
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:birch_forest": "minecraft:plains"
+    },
+    "options": {}
+   },
+   {
+    "label": "Mt. Ember",
+    "shape": [
+     "ellipse",
+     0.9,
+     7.55,
+     0.42,
+     0.42
+    ],
+    "to": "terralith:volcanic_peaks",
+    "options": {
+     "beach": true
+    },
+    "note": "Mt. Ember (Moltres, LEGENDARY_MOVES): a volcanic island in the southern sea."
+   },
+   {
+    "label": "Indigo Plateau",
+    "shape": [
+     "ellipse",
+     0.0,
+     0.95,
+     0.5,
+     0.4
+    ],
+    "to": "minecraft:meadow",
+    "options": {},
+    "note": "Indigo Plateau: one grassy plateau under both Leagues (it straddled a snow/grass border)."
+   },
+   {
+    "label": "Seafoam Islands west",
+    "shape": [
+     "ellipse",
+     2.4,
+     6.58,
+     0.42,
+     0.37
+    ],
+    "to": {
+     "*": "minecraft:ice_spikes"
+    },
+    "options": {
+     "beach": true,
+     "small": true
+    },
+    "note": "Seafoam Islands: twin icy islets on Route 20 over the Seafoam cavern (A1; raised by LAND_EXTENSIONS). A named exception to \"cold only up high\": ice spikes are allowed low (not a HIGH_BIOMES biome)."
+   },
+   {
+    "label": "Seafoam Islands east",
+    "shape": [
+     "ellipse",
+     3.12,
+     6.64,
+     0.42,
+     0.37
+    ],
+    "to": {
+     "*": "minecraft:ice_spikes"
+    },
+    "options": {
+     "beach": true,
+     "small": true
+    }
+   },
+   {
+    "label": "Mushroom isle",
+    "shape": [
+     "ellipse",
+     2.4,
+     7.95,
+     0.45,
+     0.4
+    ],
+    "to": {
+     "*": "minecraft:mushroom_fields"
+    },
+    "options": {
+     "beach": true
+    },
+    "note": "A Sevii-style outlying islet in Kanto's southern sea (no game location; Three Isle's Berry Forest as the theme): the only home of the mushroom fields (B11), clear of Mt. Ember and Birth Island."
+   },
+   {
+    "label": "Lavender pale garden",
+    "shape": [
+     "ellipse",
+     5.75,
+     3.0,
+     0.75,
+     0.6
+    ],
+    "to": {
+     "*": "minecraft:pale_garden"
+    },
+    "options": {
+     "max_level": 4
+    },
+    "note": "Lavender Town and Pokémon Tower (user, 2026-11-30): a spooky pale garden round the town, not the lavender fields (D1). Pale garden is in Cobblemon's spooky tag, so ghost types spawn there. The valley floor only; Rock Tunnel's rock above stays (max_level)."
+   },
+   {
+    "label": "Kanto rock summits",
+    "shape": [
+     "poly",
+     [
+      [
+       -0.05,
+       -1.0
+      ],
+      [
+       11.0,
+       -1.0
+      ],
+      [
+       11.0,
+       9.0
+      ],
+      [
+       -0.05,
+       9.0
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:rocky_mountains": "minecraft:stony_peaks",
+     "minecraft:snowy_slopes": "minecraft:stony_peaks",
+     "minecraft:jagged_peaks": "minecraft:stony_peaks",
+     "minecraft:frozen_peaks": "minecraft:stony_peaks",
+     "minecraft:grove": "terralith:forested_highlands",
+     "minecraft:windswept_gravelly_hills": "minecraft:stony_peaks"
+    },
+    "options": {
+     "min_level": 5,
+     "late": true
+    },
+    "note": "Kanto's mountains are rock, not snow, in the games (Mt. Moon, Rock Tunnel, Victory Road; D3, user): bare stony peaks instead of Terralith's rocky mountains (snow layers from about Y 80 up) and gravelly hills (snow above ~Y 120), at every mountain level. 'late': after smoothing and the altitude rule, which would put rocky mountains back."
+   },
+   {
+    "label": "Central Kanto routes",
+    "shape": [
+     "poly",
+     [
+      [
+       1.5,
+       1.0
+      ],
+      [
+       5.5,
+       1.0
+      ],
+      [
+       5.5,
+       3.6
+      ],
+      [
+       1.5,
+       3.6
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:amethyst_canyon": "minecraft:plains",
+     "terralith:moonlight_valley": "terralith:shrubland",
+     "terralith:moonlight_grove": "minecraft:forest"
+    },
+    "options": {},
+    "note": "Routes 4-9 around Celadon, Saffron and Cerulean are ordinary grass and woods; no crystal canyons or moonlit groves."
+   },
+   {
+    "label": "Route 25 sea cape",
+    "shape": [
+     "ellipse",
+     4.95,
+     0.42,
+     0.32,
+     0.32
+    ],
+    "to": {
+     "terralith:forested_highlands": "terralith:white_cliffs"
+    },
+    "options": {
+     "min_level": 3,
+     "small": true
+    },
+    "note": "The cape at the end of Route 25 (Bill's Sea Cottage): a cold northern sea cliff. White cliffs belong on sea coasts (they stood inland north of Blackthorn). Small by design. Source: https://bulbapedia.bulbagarden.net/wiki/Kanto_Route_25"
+   },
+   {
+    "label": "Route 24-25 flowers",
+    "shape": [
+     "ellipse",
+     4.45,
+     0.48,
+     0.6,
+     0.32
+    ],
+    "to": {
+     "terralith:forested_highlands": "minecraft:flower_forest"
+    },
+    "options": {
+     "max_level": 5
+    },
+    "note": "Nugget Bridge and Route 25 north of Cerulean (FRLG, LGPE): grassy, flowery routes to Bill's house; Cerulean's blooming flowers (regional guide). Flower forest moves here from Route 11-12. Source: https://bulbapedia.bulbagarden.net/wiki/Kanto_Route_24"
+   },
+   {
+    "label": "Kanto north conifers",
+    "shape": [
+     "poly",
+     [
+      [
+       0.45,
+       -0.6
+      ],
+      [
+       3.2,
+       -0.6
+      ],
+      [
+       3.2,
+       0.95
+      ],
+      [
+       0.45,
+       0.95
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:forested_highlands": "minecraft:taiga"
+    },
+    "options": {
+     "max_level": 4
+    },
+    "note": "The land north of Pewter and Mt. Moon (beyond the games' frame): the region's cold north, as taiga (conifers, no snow), instead of one forested-highland belt."
+   },
+   {
+    "label": "Cerulean north birch taiga",
+    "shape": [
+     "poly",
+     [
+      [
+       3.2,
+       -0.6
+      ],
+      [
+       5.6,
+       -0.6
+      ],
+      [
+       5.6,
+       0.95
+      ],
+      [
+       3.2,
+       0.95
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:forested_highlands": "terralith:birch_taiga"
+    },
+    "options": {
+     "max_level": 5
+    },
+    "note": "North of Cerulean round Routes 24-25 (beyond the frame): cold birch-and-spruce woods."
+   },
+   {
+    "label": "Route 9 grass",
+    "shape": [
+     "poly",
+     [
+      [
+       4.1,
+       0.95
+      ],
+      [
+       5.4,
+       0.95
+      ],
+      [
+       5.4,
+       1.6
+      ],
+      [
+       4.1,
+       1.6
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:sunflower_plains": "minecraft:plains"
+    },
+    "options": {
+     "late": true,
+     "small": true
+    },
+    "note": "Route 9 (FRLG): rocky grass with ledges east of Cerulean. Plains; sunflower plains (a small biome) stays on Route 10 only. Source: https://bulbapedia.bulbagarden.net/wiki/Kanto_Route_9"
+   },
+   {
+    "label": "Kanto Safari Zone",
+    "shape": [
+     "poly",
+     [
+      [
+       3.5,
+       4.55
+      ],
+      [
+       4.8,
+       4.55
+      ],
+      [
+       4.8,
+       5.45
+      ],
+      [
+       3.5,
+       5.45
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:swamp": null,
+     "*": "minecraft:savanna"
+    },
+    "options": {
+     "late": true
+    },
+    "note": "Kanto Safari Zone (RBY/FRLG): a large reserve north of Fuchsia and west of Route 14, grassland with ponds (Tauros, Rhyhorn, Kangaskhan, Doduo, Exeggcute); its four areas are bigger than Fuchsia. Grown from 11 to the whole block between Fuchsia and Route 14; the swamp stays as the ponds. Late, so smoothing cannot turn it into valley clearing again (it did: 0 savanna tiles were left). Source: https://bulbapedia.bulbagarden.net/wiki/Kanto_Safari_Zone"
+   },
+   {
+    "label": "Routes 11-14 grassland",
+    "shape": [
+     "poly",
+     [
+      [
+       4.1,
+       2.9
+      ],
+      [
+       6.6,
+       2.9
+      ],
+      [
+       6.6,
+       5.5
+      ],
+      [
+       4.8,
+       5.5
+      ],
+      [
+       4.8,
+       4.55
+      ],
+      [
+       4.1,
+       4.55
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:valley_clearing": "minecraft:plains",
+     "minecraft:flower_forest": "minecraft:plains",
+     "terralith:lavender_valley": "minecraft:plains",
+     "terralith:lush_valley": "minecraft:plains",
+     "terralith:cold_shrubland": "minecraft:plains",
+     "terralith:brushland": "minecraft:plains"
+    },
+    "options": {
+     "late": true
+    },
+    "note": "Routes 11-14 (FRLG): grass, fences and ledges along the east coast (Route 12's Silence Bridge, Route 13's fence maze). Plains instead of 105 tiles of valley clearing (a small biome) and flower forest. Source: https://bulbapedia.bulbagarden.net/wiki/Kanto_Route_13"
+   },
+   {
+    "label": "Route 15 woods",
+    "shape": [
+     "poly",
+     [
+      [
+       2.3,
+       5.45
+      ],
+      [
+       6.6,
+       5.45
+      ],
+      [
+       6.6,
+       6.4
+      ],
+      [
+       2.3,
+       6.4
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:valley_clearing": "minecraft:forest"
+    },
+    "options": {
+     "late": true
+    },
+    "note": "Routes 14-15 (FRLG): tall grass among trees between Route 13 and Fuchsia. Forest. Source: https://bulbapedia.bulbagarden.net/wiki/Kanto_Route_15"
+   },
+   {
+    "label": "Kanto leftover specks",
+    "shape": [
+     "poly",
+     [
+      [
+       -0.05,
+       -1.0
+      ],
+      [
+       11.0,
+       -1.0
+      ],
+      [
+       11.0,
+       9.0
+      ],
+      [
+       -0.05,
+       9.0
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:lavender_forest": "minecraft:forest",
+     "terralith:lavender_valley": "minecraft:plains",
+     "terralith:brushland": "minecraft:plains",
+     "terralith:cold_shrubland": "minecraft:plains"
+    },
+    "options": {
+     "max_level": 5,
+     "late": true
+    },
+    "note": "Atlas leftovers the earlier fixes did not reach: lavender forest on Route 3 and Route 6, a lavender-valley speck on Route 12, warm brushland and cold shrubland between Celadon and Saffron. Kanto's routes are ordinary grass and woods; Lavender Town keeps its pale garden."
+   },
+   {
+    "label": "Kanto leftover specks (hills)",
+    "shape": [
+     "poly",
+     [
+      [
+       -0.05,
+       -1.0
+      ],
+      [
+       11.0,
+       -1.0
+      ],
+      [
+       11.0,
+       9.0
+      ],
+      [
+       -0.05,
+       9.0
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:lavender_forest": "terralith:forested_highlands"
+    },
+    "options": {
+     "min_level": 6,
+     "late": true
+    }
+   },
+   {
+    "label": "Route 8 lavender fields",
+    "shape": [
+     "poly",
+     [
+      [
+       4.1,
+       2.1
+      ],
+      [
+       4.95,
+       2.1
+      ],
+      [
+       4.95,
+       3.7
+      ],
+      [
+       4.1,
+       3.7
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:sunflower_plains": "terralith:lavender_valley",
+     "minecraft:plains": "terralith:lavender_valley",
+     "minecraft:forest": "terralith:lavender_valley",
+     "minecraft:flower_forest": "terralith:lavender_valley",
+     "minecraft:pale_garden": "terralith:lavender_valley"
+    },
+    "options": {
+     "max_level": 5,
+     "late": true
+    },
+    "note": "Route 8, the road from Saffron to Lavender Town: lavender fields on the approach, west of the town. The town itself keeps the pale garden (user, 2026-11-30), which gives up its westernmost tiles on Route 8; this is the only lavender valley in the world."
+   }
+  ],
+  "elevationFixes": []
+ },
+ "Johto": {
+  "biomeFixes": [
+   {
+    "label": "Mt. Silver upper slopes",
+    "shape": [
+     "poly",
+     [
+      [
+       7.3,
+       2.95
+      ],
+      [
+       8.0,
+       2.9
+      ],
+      [
+       8.8,
+       3.0
+      ],
+      [
+       8.8,
+       4.5
+      ],
+      [
+       7.3,
+       4.5
+      ]
+     ]
+    ],
+    "to": "minecraft:snowy_slopes",
+    "options": {
+     "min_level": 8
+    },
+    "note": "--- Johto Mt. Silver: snow from the upper slopes to the summit where Red waits. The area is generous so the snow line follows the elevation contours (levels 8-9), not the shape; it ends across the ridge north of the massif."
+   },
+   {
+    "label": "Mt. Silver summit",
+    "shape": [
+     "poly",
+     [
+      [
+       7.3,
+       2.95
+      ],
+      [
+       8.0,
+       2.9
+      ],
+      [
+       8.8,
+       3.0
+      ],
+      [
+       8.8,
+       4.5
+      ],
+      [
+       7.3,
+       4.5
+      ]
+     ]
+    ],
+    "to": "minecraft:jagged_peaks",
+    "options": {
+     "min_level": 9
+    }
+   },
+   {
+    "label": "Ice Path range snow",
+    "shape": [
+     "poly",
+     [
+      [
+       5.75,
+       -0.3
+      ],
+      [
+       6.95,
+       -0.3
+      ],
+      [
+       6.95,
+       1.7
+      ],
+      [
+       6.8,
+       2.5
+      ],
+      [
+       6.0,
+       2.55
+      ],
+      [
+       5.75,
+       1.7
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:rocky_mountains": "minecraft:snowy_slopes",
+     "terralith:alpine_highlands": "minecraft:snowy_slopes",
+     "terralith:cold_shrubland": "minecraft:snowy_slopes",
+     "terralith:white_cliffs": "minecraft:snowy_slopes",
+     "terralith:forested_highlands": "minecraft:snowy_taiga"
+    },
+    "options": {
+     "min_level": 8
+    },
+    "note": "Ice Path (HGSS): the frozen pass between Route 44 and Blackthorn. Its crest gets snow, and so does the rest of the same ridge north of it (levels 8-9), since Johto's north is cold. Replaces 'Ice Path crest' (same targets, the shape now covers the whole ridge). Source: https://bulbapedia.bulbagarden.net/wiki/Ice_Path"
+   },
+   {
+    "label": "Ice Path summit ice",
+    "shape": [
+     "poly",
+     [
+      [
+       5.75,
+       -0.3
+      ],
+      [
+       6.95,
+       -0.3
+      ],
+      [
+       6.95,
+       1.7
+      ],
+      [
+       6.8,
+       2.5
+      ],
+      [
+       6.0,
+       2.55
+      ],
+      [
+       5.75,
+       1.7
+      ]
+     ]
+    ],
+    "to": {
+     "*": "minecraft:frozen_peaks"
+    },
+    "options": {
+     "min_level": 9,
+     "late": true,
+     "small": true
+    },
+    "note": "The ridge's level-9 tops over the Ice Path: packed ice and ice (frozen peaks), a nod to the cave's ice floors. Johto's only frozen peaks. Late, because smoothing otherwise spreads them over the whole ridge."
+   },
+   {
+    "label": "Lake of Rage shores",
+    "shape": [
+     "poly",
+     [
+      [
+       3.75,
+       0.15
+      ],
+      [
+       6.0,
+       0.15
+      ],
+      [
+       6.0,
+       1.6
+      ],
+      [
+       3.75,
+       1.6
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:sakura_grove": "minecraft:taiga",
+     "minecraft:forest": "minecraft:taiga",
+     "terralith:forested_highlands": "minecraft:taiga",
+     "minecraft:birch_forest": "minecraft:taiga"
+    },
+    "options": {
+     "max_level": 7
+    },
+    "note": "Lake of Rage and Route 43 (HGSS): a big lake in wooded hills north of Mahogany. Johto's north is cold, so the woods are taiga (conifers, no snow), as the landmark itself says (\"taiga shore\"). Was sakura -> forest (kept: no sakura); the target is now taiga and the area takes all of Route 43. Source: https://bulbapedia.bulbagarden.net/wiki/Lake_of_Rage, https://bulbapedia.bulbagarden.net/wiki/Johto_Route_43"
+   },
+   {
+    "label": "Lake of Rage north woods",
+    "shape": [
+     "poly",
+     [
+      [
+       3.6,
+       -0.85
+      ],
+      [
+       6.3,
+       -0.85
+      ],
+      [
+       6.3,
+       0.15
+      ],
+      [
+       3.6,
+       0.15
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:forest": "minecraft:old_growth_pine_taiga",
+     "terralith:forested_highlands": "minecraft:old_growth_pine_taiga",
+     "minecraft:taiga": "minecraft:old_growth_pine_taiga",
+     "terralith:sakura_grove": "minecraft:old_growth_pine_taiga"
+    },
+    "options": {},
+    "note": "The added land north of the lake (landExtensions, not a game place): old-growth pine taiga, the coldest woods of Johto's north coast."
+   },
+   {
+    "label": "Johto Safari Zone savannah",
+    "shape": [
+     "poly",
+     [
+      [
+       -0.25,
+       3.8
+      ],
+      [
+       0.3,
+       3.8
+      ],
+      [
+       0.3,
+       4.33
+      ],
+      [
+       -0.25,
+       4.33
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:orchid_swamp": "minecraft:savanna"
+    },
+    "options": {
+     "small": true
+    },
+    "note": "Johto Safari Zone (HGSS): areas of different habitats; add a savannah and a desert beside the atlas swamp. (A2: the northern half savannah, a small desert corner, the orchid swamp keeps the south.)"
+   },
+   {
+    "label": "Johto Safari Zone marsh",
+    "shape": [
+     "poly",
+     [
+      [
+       -0.25,
+       4.33
+      ],
+      [
+       0.35,
+       4.33
+      ],
+      [
+       0.35,
+       4.55
+      ],
+      [
+       -0.25,
+       4.55
+      ]
+     ]
+    ],
+    "to": {
+     "*": "terralith:orchid_swamp"
+    },
+    "options": {
+     "max_level": 3,
+     "small": true
+    }
+   },
+   {
+    "label": "Johto Safari Zone desert",
+    "shape": [
+     "ellipse",
+     0.5,
+     4.1,
+     0.2,
+     0.18
+    ],
+    "to": "minecraft:desert",
+    "options": {
+     "small": true
+    }
+   },
+   {
+    "label": "Routes 47-48 cliffs",
+    "shape": [
+     "poly",
+     [
+      [
+       -0.6,
+       4.45
+      ],
+      [
+       1.4,
+       4.45
+      ],
+      [
+       1.4,
+       5.45
+      ],
+      [
+       -0.6,
+       5.45
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:sakura_grove": "minecraft:windswept_hills"
+    },
+    "options": {},
+    "note": "Routes 47-48 and Cianwood: sea cliffs and grassy hills, not cherry groves."
+   },
+   {
+    "label": "Mt. Silver groves",
+    "shape": [
+     "poly",
+     [
+      [
+       6.9,
+       2.95
+      ],
+      [
+       8.0,
+       2.9
+      ],
+      [
+       8.8,
+       3.0
+      ],
+      [
+       8.8,
+       4.6
+      ],
+      [
+       6.9,
+       4.6
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:forested_highlands": "minecraft:grove",
+     "terralith:rocky_mountains": "minecraft:grove"
+    },
+    "options": {
+     "min_level": 6,
+     "max_level": 7,
+     "off_places": true
+    },
+    "note": "Mt. Silver: snowy conifers on the slopes just under the snow line (B1), off the summit route and Articuno's pad."
+   },
+   {
+    "label": "Mt. Mortar rock",
+    "shape": [
+     "ellipse",
+     4.6,
+     2.15,
+     0.6,
+     0.55
+    ],
+    "to": {
+     "terralith:forested_highlands": "minecraft:stony_peaks",
+     "terralith:rocky_mountains": "minecraft:stony_peaks"
+    },
+    "options": {
+     "min_level": 6
+    },
+    "note": "Mt. Mortar: a big rock mountain between Ecruteak and Mahogany (D5): rock up high, alpine meadows below."
+   },
+   {
+    "label": "Mt. Mortar slopes",
+    "shape": [
+     "ellipse",
+     4.6,
+     2.15,
+     0.65,
+     0.6
+    ],
+    "to": {
+     "terralith:forested_highlands": "minecraft:windswept_forest",
+     "minecraft:forest": "minecraft:windswept_forest"
+    },
+    "options": {
+     "min_level": 3,
+     "max_level": 5,
+     "small": true
+    },
+    "note": "its lower slopes: wind-bent woods (the only home of windswept forest)"
+   },
+   {
+    "label": "Ice Path alpine meadows",
+    "shape": [
+     "ellipse",
+     6.15,
+     1.45,
+     0.45,
+     0.32
+    ],
+    "to": {
+     "terralith:forested_highlands": "terralith:alpine_highlands"
+    },
+    "options": {
+     "min_level": 7,
+     "small": true
+    },
+    "note": "The Ice Path ridge's west shoulder: alpine meadows above the woods."
+   },
+   {
+    "label": "Route 39 alpine grove",
+    "shape": [
+     "ellipse",
+     1.5,
+     1.45,
+     0.5,
+     0.45
+    ],
+    "to": {
+     "terralith:forested_highlands": "terralith:alpine_grove",
+     "minecraft:taiga": "terralith:alpine_grove",
+     "minecraft:old_growth_spruce_taiga": "terralith:alpine_grove"
+    },
+    "options": {
+     "min_level": 5
+    },
+    "note": "The highland north of Olivine: an alpine grove patch."
+   },
+   {
+    "label": "Bellchime Trail autumn woods",
+    "shape": [
+     "ellipse",
+     4.05,
+     1.35,
+     0.6,
+     0.45
+    ],
+    "to": {
+     "terralith:sakura_grove": null,
+     "minecraft:windswept_forest": null,
+     "minecraft:stony_peaks": null,
+     "*": "minecraft:dappled_forest"
+    },
+    "options": {
+     "max_level": 5
+    },
+    "note": "Bellchime Trail (HGSS): the path from Ecruteak to the Bell Tower, with autumn-coloured trees all year. Dappled forest (golden woods), north of Ecruteak. Was a 1-tile speck. Source: https://bulbapedia.bulbagarden.net/wiki/Bellchime_Trail"
+   },
+   {
+    "label": "Johto north-west uplands",
+    "shape": [
+     "poly",
+     [
+      [
+       0.2,
+       -0.3
+      ],
+      [
+       3.75,
+       -0.3
+      ],
+      [
+       3.75,
+       1.7
+      ],
+      [
+       0.2,
+       1.7
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:forested_highlands": "terralith:temperate_highlands",
+     "terralith:bryce_canyon": "terralith:temperate_highlands"
+    },
+    "options": {
+     "min_level": 3
+    },
+    "note": "North of Routes 38-39 and Ecruteak (no game place): rolling grassy uplands with scattered trees instead of one forested-highland blanket. Removes bryce canyon (a hot badlands biome) from Johto's cold north."
+   },
+   {
+    "label": "Cherrygrove flower gardens",
+    "shape": [
+     "ellipse",
+     5.95,
+     4.72,
+     0.6,
+     0.4
+    ],
+    "to": {
+     "minecraft:cherry_grove": "minecraft:flower_forest",
+     "minecraft:forest": "minecraft:flower_forest"
+    },
+    "options": {},
+    "note": "Cherrygrove, \"the city of cute, fragrant flowers\", on the coast with Route 30 north of it: flower forest round the town. Its name is not a cherry orchard (the regional guide says so too); cherry grove stays at Azalea. Source: https://bulbapedia.bulbagarden.net/wiki/Cherrygrove_City"
+   },
+   {
+    "label": "Route 38-39 farmland",
+    "shape": [
+     "ellipse",
+     2.2,
+     2.8,
+     0.7,
+     0.7
+    ],
+    "to": {
+     "minecraft:forest": "minecraft:plains",
+     "minecraft:birch_forest": "minecraft:plains",
+     "terralith:forested_highlands": "minecraft:plains"
+    },
+    "options": {
+     "max_level": 4
+    },
+    "note": "Routes 38-39 and Moomoo Farm (HGSS): fenced pasture with Miltank and Tauros, little tall grass. Plains (cows, horses) beside the existing meadow. Source: https://bulbapedia.bulbagarden.net/wiki/Johto_Route_39, https://bulbapedia.bulbagarden.net/wiki/Moomoo_Farm"
+   },
+   {
+    "label": "Ilex Forest",
+    "shape": [
+     "ellipse",
+     3.15,
+     6.0,
+     0.5,
+     0.6
+    ],
+    "to": {
+     "minecraft:cherry_grove": null,
+     "*": "minecraft:dark_forest"
+    },
+    "options": {
+     "max_level": 3
+    },
+    "note": "Ilex Forest (HGSS): a big, dark, dense forest between Azalea and Route 34, as large as a town map in the games. Was 16 tiles of dark forest; now it fills the strip from the south edge of Goldenrod to Azalea. Source: https://bulbapedia.bulbagarden.net/wiki/Ilex_Forest"
+   },
+   {
+    "label": "Johto lowland woods",
+    "shape": [
+     "poly",
+     [
+      [
+       -1.0,
+       -1.0
+      ],
+      [
+       8.95,
+       -1.0
+      ],
+      [
+       8.95,
+       8.0
+      ],
+      [
+       -1.0,
+       8.0
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:forested_highlands": "minecraft:forest"
+    },
+    "options": {
+     "max_level": 2
+    },
+    "note": "Forested highlands on level 1-2 lowland (Routes 31, 45-46 foot, west of Route 39): ordinary forest. Highland woods stay on the hills."
+   },
+   {
+    "label": "Mt. Silver south foot",
+    "shape": [
+     "poly",
+     [
+      [
+       6.5,
+       3.9
+      ],
+      [
+       8.95,
+       3.9
+      ],
+      [
+       8.95,
+       5.4
+      ],
+      [
+       6.5,
+       5.4
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:snowy_taiga": "minecraft:taiga",
+     "minecraft:grove": "minecraft:taiga"
+    },
+    "options": {
+     "max_level": 4,
+     "late": true
+    },
+    "note": "Routes 26-28 and New Bark (HGSS): green routes at Mt. Silver's foot by the warm south coast. Snowy taiga had spread down to level 1 beside New Bark and Tohjo Falls; cold taiga without snow there. Snow stays above (groves, slopes, summit). Source: https://bulbapedia.bulbagarden.net/wiki/Johto_Route_28, https://bulbapedia.bulbagarden.net/wiki/New_Bark_Town"
+   },
+   {
+    "label": "Johto bryce leftovers",
+    "shape": [
+     "poly",
+     [
+      [
+       0.2,
+       -0.3
+      ],
+      [
+       4.6,
+       -0.3
+      ],
+      [
+       4.6,
+       1.9
+      ],
+      [
+       0.2,
+       1.9
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:bryce_canyon": "terralith:temperate_highlands"
+    },
+    "options": {
+     "late": true
+    },
+    "note": "Bryce canyon (hot badlands) that smoothing regrew in the cold north: temperate highlands."
+   },
+   {
+    "label": "Route 37-38 valley floor",
+    "shape": [
+     "ellipse",
+     2.85,
+     1.5,
+     0.9,
+     0.4
+    ],
+    "to": {
+     "minecraft:forest": "terralith:yosemite_lowlands",
+     "terralith:temperate_highlands": "terralith:yosemite_lowlands",
+     "minecraft:birch_forest": "terralith:yosemite_lowlands"
+    },
+    "options": {
+     "min_level": 3,
+     "max_level": 5,
+     "late": true
+    },
+    "note": "The valley floor under the yosemite cliffs north of Route 38 (not a game place): yosemite lowlands, the valley biome that goes with the cliffs. Late, because smoothing folds it into the surrounding grass and woods (it is in the grass group)."
+   },
+   {
+    "label": "Ice Path west shoulder",
+    "shape": [
+     "ellipse",
+     5.85,
+     0.9,
+     0.45,
+     1.0
+    ],
+    "to": {
+     "minecraft:taiga": "terralith:alpine_highlands",
+     "terralith:forested_highlands": "terralith:alpine_highlands",
+     "terralith:cold_shrubland": "terralith:alpine_highlands",
+     "minecraft:snowy_taiga": "terralith:alpine_highlands"
+    },
+    "options": {
+     "min_level": 5,
+     "max_level": 7,
+     "late": true
+    },
+    "note": "The west shoulder of the Ice Path ridge above the Lake of Rage valley: alpine meadows under the snow line (was a 2-tile speck)."
+   },
+   {
+    "label": "Mt. Silver alpine speck",
+    "shape": [
+     "poly",
+     [
+      [
+       7.3,
+       2.9
+      ],
+      [
+       8.95,
+       2.9
+      ],
+      [
+       8.95,
+       4.6
+      ],
+      [
+       7.3,
+       4.6
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:alpine_highlands": "minecraft:grove"
+    },
+    "options": {
+     "late": true
+    },
+    "note": "A stray alpine-highland tile among the Mt. Silver groves."
+   },
+   {
+    "label": "Mt. Mortar windswept slopes",
+    "shape": [
+     "ellipse",
+     4.65,
+     2.3,
+     0.75,
+     0.6
+    ],
+    "to": {
+     "minecraft:forest": "minecraft:windswept_forest",
+     "minecraft:taiga": "minecraft:windswept_forest",
+     "terralith:forested_highlands": "minecraft:windswept_forest"
+    },
+    "options": {
+     "min_level": 3,
+     "max_level": 5,
+     "late": true
+    },
+    "note": "The lower slopes of Mt. Mortar along Route 42: wind-bent woods (was 7 tiles; smoothing folded the earlier fix into the forests)."
+   }
+  ],
+  "elevationFixes": []
+ }
+}

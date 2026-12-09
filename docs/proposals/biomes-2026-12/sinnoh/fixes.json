@@ -1,0 +1,1451 @@
+{
+ "Sinnoh": {
+  "biomeFixes": [
+   {
+    "label": "Great Marsh",
+    "shape": [
+     "poly",
+     [
+      [
+       5.3,
+       7.55
+      ],
+      [
+       5.8,
+       7.4
+      ],
+      [
+       6.4,
+       7.42
+      ],
+      [
+       6.95,
+       7.6
+      ],
+      [
+       7.0,
+       8.0
+      ],
+      [
+       6.85,
+       8.35
+      ],
+      [
+       6.55,
+       8.42
+      ],
+      [
+       6.2,
+       8.5
+      ],
+      [
+       5.7,
+       8.45
+      ],
+      [
+       5.35,
+       8.15
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:orchid_swamp": null,
+     "*": "minecraft:swamp"
+    },
+    "options": {
+     "max_level": 2
+    },
+    "note": "--- Sinnoh Great Marsh: the Safari Zone of mud and reeds directly north of Pastoria; the atlas had patchy swamp among meadow, forest and valley clearing. Proposal 2026-12: marsh only at levels 0-2, so it reads as lowland (maintainer rule: the marsh is lowlands)."
+   },
+   {
+    "label": "Pastoria south marsh",
+    "shape": [
+     "poly",
+     [
+      [
+       5.3,
+       8.3
+      ],
+      [
+       6.0,
+       8.5
+      ],
+      [
+       6.9,
+       8.5
+      ],
+      [
+       7.15,
+       8.75
+      ],
+      [
+       7.1,
+       9.2
+      ],
+      [
+       6.4,
+       9.3
+      ],
+      [
+       5.6,
+       9.3
+      ],
+      [
+       5.3,
+       9.1
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:orchid_swamp": null,
+     "*": "minecraft:swamp"
+    },
+    "options": {
+     "max_level": 2
+    },
+    "note": "The lowland the atlas has south of Pastoria joins the Great Marsh (levels 0-2). Route 212 south of Hearthome is wooded slope, not marsh (maintainer, 2026-12-08: \"Shrink Route 212 part\")."
+   },
+   {
+    "label": "Great Marsh lowland",
+    "shape": [
+     "poly",
+     [
+      [
+       5.3,
+       7.45
+      ],
+      [
+       7.0,
+       7.45
+      ],
+      [
+       7.1,
+       8.6
+      ],
+      [
+       7.75,
+       8.85
+      ],
+      [
+       7.8,
+       9.5
+      ],
+      [
+       5.3,
+       9.65
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:orchid_swamp": null,
+     "*": "minecraft:swamp"
+    },
+    "options": {
+     "max_level": 0
+    },
+    "note": "The rest of the sea-level wetland (ELEVATION_FIXES 'Great Marsh wetland') draining east to the coast by Route 213."
+   },
+   {
+    "label": "Route 212 woods",
+    "shape": [
+     "poly",
+     [
+      [
+       4.3,
+       7.4
+      ],
+      [
+       5.3,
+       7.4
+      ],
+      [
+       5.3,
+       9.35
+      ],
+      [
+       4.3,
+       9.35
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:swamp": "minecraft:old_growth_spruce_taiga",
+     "terralith:orchid_swamp": "minecraft:old_growth_spruce_taiga"
+    },
+    "options": {},
+    "note": "Route 212 south: rainy wooded slope from Hearthome down to the Great Marsh (maintainer, 2026-12-08); any swamp the atlas left there becomes the old-growth spruce it had round it."
+   },
+   {
+    "label": "Northern snowfield (Routes 216-217, Acuity, Snowpoint)",
+    "shape": [
+     "poly",
+     [
+      [
+       1.8,
+       -0.5
+      ],
+      [
+       5.3,
+       -0.5
+      ],
+      [
+       5.3,
+       2.2
+      ],
+      [
+       5.0,
+       2.9
+      ],
+      [
+       4.6,
+       3.05
+      ],
+      [
+       3.9,
+       3.0
+      ],
+      [
+       3.3,
+       3.05
+      ],
+      [
+       2.6,
+       2.95
+      ],
+      [
+       1.8,
+       2.8
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:rocky_mountains": "minecraft:snowy_slopes",
+     "terralith:forested_highlands": "minecraft:snowy_taiga",
+     "terralith:cold_shrubland": "minecraft:snowy_plains",
+     "minecraft:taiga": "minecraft:snowy_taiga",
+     "minecraft:forest": "minecraft:snowy_taiga",
+     "terralith:birch_taiga": "minecraft:snowy_taiga",
+     "minecraft:plains": "minecraft:snowy_plains",
+     "minecraft:old_growth_spruce_taiga": "minecraft:snowy_taiga"
+    },
+    "options": {},
+    "note": "Snowpoint, Lake Acuity and Routes 216-217: all deep snow in the games; the atlas left bare rock, forested highlands and shrubland between the snow biomes."
+   },
+   {
+    "label": "Snow belt: marsh off the slopes",
+    "shape": [
+     "poly",
+     [
+      [
+       1.8,
+       -0.5
+      ],
+      [
+       5.3,
+       -0.5
+      ],
+      [
+       5.3,
+       2.2
+      ],
+      [
+       5.0,
+       2.9
+      ],
+      [
+       4.6,
+       3.05
+      ],
+      [
+       3.9,
+       3.0
+      ],
+      [
+       3.3,
+       3.05
+      ],
+      [
+       2.6,
+       2.95
+      ],
+      [
+       1.8,
+       2.8
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:ice_marsh": "minecraft:snowy_taiga",
+     "terralith:moonlight_valley": "terralith:wintry_lowlands"
+    },
+    "options": {
+     "min_level": 3
+    },
+    "note": "Proposal 2026-12: the frozen marsh sat on the Route 216 slopes at levels 4-7; marshes are lowland (maintainer rule), so it moves to the shore below. The moonlight-valley patch on the plateau west of Snowpoint (Newmoon's biome leaking onto the mainland) joins the wintry lowland round it."
+   },
+   {
+    "label": "Route 216 west shore ice marsh",
+    "shape": [
+     "poly",
+     [
+      [
+       2.45,
+       1.95
+      ],
+      [
+       2.95,
+       1.95
+      ],
+      [
+       2.95,
+       3.1
+      ],
+      [
+       2.45,
+       3.1
+      ]
+     ]
+    ],
+    "to": {
+     "*": "terralith:ice_marsh"
+    },
+    "options": {
+     "max_level": 3
+    },
+    "note": "Proposal 2026-12: the frozen marsh on the low, flat west shore of Route 216 (levels 0-3, behind the snowy shore), where Minecraft puts ice marsh (flat, wet, frozen)."
+   },
+   {
+    "label": "Mt. Coronet high ground",
+    "shape": [
+     "poly",
+     [
+      [
+       3.7,
+       3.0
+      ],
+      [
+       5.3,
+       3.0
+      ],
+      [
+       5.4,
+       5.0
+      ],
+      [
+       5.2,
+       7.3
+      ],
+      [
+       3.8,
+       7.3
+      ],
+      [
+       3.6,
+       5.0
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:birch_forest": "terralith:rocky_mountains",
+     "minecraft:forest": "terralith:rocky_mountains",
+     "minecraft:plains": "terralith:rocky_mountains",
+     "minecraft:taiga": "terralith:rocky_mountains",
+     "minecraft:old_growth_birch_forest": "terralith:rocky_mountains",
+     "terralith:valley_clearing": "terralith:rocky_mountains",
+     "terralith:forested_highlands": "terralith:rocky_mountains",
+     "terralith:temperate_highlands": "terralith:rocky_mountains",
+     "minecraft:old_growth_spruce_taiga": "terralith:rocky_mountains",
+     "terralith:snowy_badlands": "minecraft:jagged_peaks",
+     "terralith:wintry_forest": "minecraft:snowy_slopes"
+    },
+    "options": {
+     "min_level": 8
+    },
+    "note": "Mt. Coronet: bare rock up high with a snowy summit (Spear Pillar); the atlas had snowy badlands at the summit and birch/plain forest on the upper slopes."
+   },
+   {
+    "label": "Route 227 ash fall",
+    "shape": [
+     "poly",
+     [
+      [
+       7.35,
+       1.5
+      ],
+      [
+       8.25,
+       1.45
+      ],
+      [
+       8.3,
+       2.05
+      ],
+      [
+       7.75,
+       2.1
+      ],
+      [
+       7.4,
+       2.0
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:volcanic_peaks": null,
+     "*": "terralith:ashen_savanna"
+    },
+    "options": {
+     "small": true
+    },
+    "note": "Battle Zone (Platinum): Route 227 under Stark Mountain's ash fall, Route 228 a sandstorm desert, Route 229 forest."
+   },
+   {
+    "label": "Route 228 desert",
+    "shape": [
+     "poly",
+     [
+      [
+       7.25,
+       2.1
+      ],
+      [
+       8.4,
+       2.1
+      ],
+      [
+       8.4,
+       3.05
+      ],
+      [
+       7.3,
+       3.05
+      ]
+     ]
+    ],
+    "to": "minecraft:desert",
+    "options": {
+     "small": true
+    },
+    "note": "Route 228: a sandstorm desert \"with oasis pools and small patches of grass\" (Bulbapedia, Sinnoh Route 228), one of the longest routes in Platinum, widened west to the foot of Survival Area. Plain desert (maintainer, 2026-12-08: \"Plain desert\")."
+   },
+   {
+    "label": "Route 229 forest",
+    "shape": [
+     "poly",
+     [
+      [
+       7.0,
+       2.95
+      ],
+      [
+       8.4,
+       2.95
+      ],
+      [
+       8.45,
+       3.5
+      ],
+      [
+       7.0,
+       3.5
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:mangrove_swamp": "minecraft:forest",
+     "minecraft:jungle": "minecraft:forest"
+    },
+    "options": {
+     "small": true
+    },
+    "note": "small since Sinnoh's coast redraw (K-10): Route 229 is a strip of land"
+   },
+   {
+    "label": "Route 225 woods",
+    "shape": [
+     "poly",
+     [
+      [
+       6.1,
+       1.8
+      ],
+      [
+       7.2,
+       1.8
+      ],
+      [
+       7.2,
+       2.95
+      ],
+      [
+       6.1,
+       2.95
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:jungle": "minecraft:forest",
+     "minecraft:sparse_jungle": "minecraft:old_growth_pine_taiga",
+     "terralith:lush_valley": "terralith:valley_clearing"
+    },
+    "options": {},
+    "note": "Route 225, Survival Area and Fight Area: a rugged, wooded mountain path in the cold north-east, not jungle (A9)."
+   },
+   {
+    "label": "Iron Island rock",
+    "shape": [
+     "ellipse",
+     1.17,
+     4.1,
+     0.4,
+     0.35
+    ],
+    "to": {
+     "*": "minecraft:windswept_gravelly_hills"
+    },
+    "options": {
+     "beach": true,
+     "small": true
+    },
+    "note": "Iron Island: a rocky mine island (A5; raised by LAND_EXTENSIONS 'Iron Island'). Gravelly hills are allowed low."
+   },
+   {
+    "label": "Eterna Forest",
+    "shape": [
+     "ellipse",
+     2.2,
+     5.27,
+     0.55,
+     0.45
+    ],
+    "to": {
+     "minecraft:forest": "minecraft:dark_forest",
+     "minecraft:old_growth_spruce_taiga": "minecraft:dark_forest",
+     "minecraft:birch_forest": "minecraft:dark_forest"
+    },
+    "options": {
+     "max_level": 5
+    },
+    "note": "Eterna Forest: dense and dark in the games (A6), with pale wood round the Old Chateau, the haunted mansion (B5)."
+   },
+   {
+    "label": "Old Chateau grounds",
+    "shape": [
+     "ellipse",
+     2.45,
+     5.42,
+     0.33,
+     0.28
+    ],
+    "to": "minecraft:pale_garden",
+    "options": {
+     "max_level": 5,
+     "small": true
+    },
+    "note": "The Old Chateau corner of Eterna Forest: pale wood round the haunted mansion only (B5 asked for about 12 tiles; it had grown to 21). Proposal 2026-12."
+   },
+   {
+    "label": "Floaroma meadow",
+    "shape": [
+     "ellipse",
+     2.05,
+     6.1,
+     0.5,
+     0.4
+    ],
+    "to": {
+     "minecraft:taiga": "minecraft:flower_forest",
+     "terralith:valley_clearing": "minecraft:flower_forest",
+     "minecraft:old_growth_spruce_taiga": "minecraft:flower_forest",
+     "minecraft:sunflower_plains": "minecraft:flower_forest"
+    },
+    "options": {
+     "small": true
+    },
+    "note": "Floaroma: flower fields round the town, not taiga (A7)."
+   },
+   {
+    "label": "Oreburgh rim rock",
+    "shape": [
+     "poly",
+     [
+      [
+       3.4,
+       7.6
+      ],
+      [
+       4.2,
+       7.6
+      ],
+      [
+       4.2,
+       8.5
+      ],
+      [
+       3.4,
+       8.5
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:siberian_grove": "minecraft:stony_peaks",
+     "terralith:alpine_highlands": "minecraft:stony_peaks"
+    },
+    "options": {
+     "min_level": 5,
+     "allow_low": true
+    },
+    "note": "Oreburgh's rim: Route 207 and the mine country are bare rock in the warm south, not a snowy grove (A8). Stony peaks, not Terralith's rocky mountains, which carry snow from about Y 80 up (seen on Mt. Moon); allowed at level 5 here (G2 'allow_low')."
+   },
+   {
+    "label": "Oreburgh rim shield",
+    "shape": [
+     "poly",
+     [
+      [
+       3.4,
+       7.6
+      ],
+      [
+       4.2,
+       7.6
+      ],
+      [
+       4.2,
+       8.5
+      ],
+      [
+       3.4,
+       8.5
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:siberian_grove": "terralith:shield"
+    },
+    "options": {
+     "max_level": 4,
+     "small": true
+    }
+   },
+   {
+    "label": "North of Eterna lowland",
+    "shape": [
+     "poly",
+     [
+      [
+       2.6,
+       3.4
+      ],
+      [
+       3.6,
+       3.4
+      ],
+      [
+       3.6,
+       4.2
+      ],
+      [
+       2.6,
+       4.2
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:wintry_lowlands": "terralith:birch_taiga"
+    },
+    "options": {
+     "max_level": 4
+    },
+    "note": "North of Eterna: no snow below level 5 (D2); the snowy-badlands speck by Eterna joins the rock of Mt. Coronet."
+   },
+   {
+    "label": "Eterna snowy-badlands speck",
+    "shape": [
+     "ellipse",
+     3.75,
+     4.75,
+     0.25,
+     0.25
+    ],
+    "to": {
+     "terralith:snowy_badlands": "terralith:rocky_mountains"
+    },
+    "options": {
+     "small": true
+    }
+   },
+   {
+    "label": "Coronet north summit",
+    "shape": [
+     "ellipse",
+     3.85,
+     3.05,
+     0.5,
+     0.45
+    ],
+    "to": {
+     "terralith:rocky_mountains": "minecraft:frozen_peaks",
+     "minecraft:snowy_slopes": "minecraft:frozen_peaks",
+     "minecraft:jagged_peaks": "minecraft:frozen_peaks"
+    },
+    "options": {
+     "min_level": 7
+    },
+    "note": "Mt. Coronet's snowy north face above Route 216 (D1): frozen peaks on the summit ridge, snowy badlands below them."
+   },
+   {
+    "label": "Coronet ice-spikes speck",
+    "shape": [
+     "ellipse",
+     3.95,
+     1.8,
+     0.3,
+     0.3
+    ],
+    "to": {
+     "minecraft:ice_spikes": "terralith:glacial_chasm"
+    },
+    "options": {
+     "small": true
+    },
+    "note": "Proposal 2026-12: a 3-tile ice-spikes speck on the summit (no game source) joins the glacial chasm round it."
+   },
+   {
+    "label": "Coronet north face",
+    "shape": [
+     "poly",
+     [
+      [
+       3.45,
+       3.5
+      ],
+      [
+       4.25,
+       3.5
+      ],
+      [
+       4.25,
+       4.15
+      ],
+      [
+       3.45,
+       4.15
+      ]
+     ]
+    ],
+    "to": {
+     "*": "terralith:snowy_badlands"
+    },
+    "options": {
+     "min_level": 6
+    }
+   },
+   {
+    "label": "Coronet Siberian taiga",
+    "shape": [
+     "ellipse",
+     4.6,
+     3.35,
+     0.3,
+     0.32
+    ],
+    "to": {
+     "*": "terralith:siberian_taiga"
+    },
+    "options": {
+     "small": true
+    }
+   },
+   {
+    "label": "Route 216 glacial chasm",
+    "shape": [
+     "ellipse",
+     3.62,
+     2.4,
+     0.32,
+     0.38
+    ],
+    "to": {
+     "*": "terralith:glacial_chasm"
+    },
+    "options": {
+     "min_level": 6,
+     "small": true
+    },
+    "note": "Snowpoint's surroundings, deep snow in the games: a glacial chasm in the Route 216 mountains, Siberian groves on the east slopes above Lake Acuity, wintry lowland round the bay west of Snowpoint."
+   },
+   {
+    "label": "Acuity Siberian grove",
+    "shape": [
+     "ellipse",
+     4.42,
+     2.1,
+     0.22,
+     0.3
+    ],
+    "to": {
+     "*": "terralith:siberian_grove"
+    },
+    "options": {
+     "min_level": 5,
+     "small": true
+    },
+    "note": "Siberian grove is one of the rarest biomes (share 0.05%): kept as a small patch on the slopes above Lake Acuity, shrunk from 18 tiles (proposal 2026-12)."
+   },
+   {
+    "label": "Route 216 snowy cherry grove",
+    "shape": [
+     "ellipse",
+     2.95,
+     2.75,
+     0.25,
+     0.22
+    ],
+    "to": {
+     "*": "terralith:snowy_cherry_grove"
+    },
+    "options": {
+     "small": true
+    },
+    "note": "A small pink-snow grove on Route 216 (snowy cherry grove is a small biome, share 0.20%): shrunk from 22 tiles (proposal 2026-12)."
+   },
+   {
+    "label": "Snowpoint wintry lowland",
+    "shape": [
+     "ellipse",
+     2.5,
+     0.45,
+     0.42,
+     0.38
+    ],
+    "to": {
+     "*": "terralith:wintry_lowlands"
+    },
+    "options": {
+     "max_level": 6
+    }
+   },
+   {
+    "label": "Route 217 snowy shield",
+    "shape": [
+     "ellipse",
+     3.3,
+     1.1,
+     0.3,
+     0.28
+    ],
+    "to": {
+     "minecraft:snowy_plains": "terralith:snowy_shield",
+     "minecraft:snowy_taiga": "terralith:snowy_shield"
+    },
+    "options": {
+     "min_level": 5,
+     "small": true
+    },
+    "note": "Snowpoint's rocky snow (snowy shield, a small biome, share 0.10%) on the hills west of Route 217; shrunk (proposal 2026-12)."
+   },
+   {
+    "label": "Fullmoon Island",
+    "shape": [
+     "ellipse",
+     1.1,
+     0.3,
+     0.4,
+     0.35
+    ],
+    "to": {
+     "*": "terralith:moonlight_grove"
+    },
+    "options": {
+     "beach": true,
+     "small": true,
+     "min_tpu": 6
+    },
+    "note": "Fullmoon and Newmoon Islands off Canalave (B8, B9): the moonlit forest islet (LAND_EXTENSIONS) and Darkrai's clearing."
+   },
+   {
+    "label": "Newmoon Island",
+    "shape": [
+     "ellipse",
+     0.8,
+     1.3,
+     0.4,
+     0.5
+    ],
+    "to": {
+     "*": "terralith:moonlight_valley"
+    },
+    "options": {
+     "beach": true,
+     "small": true
+    }
+   },
+   {
+    "label": "Route 213 beach",
+    "shape": [
+     "poly",
+     [
+      [
+       6.95,
+       7.7
+      ],
+      [
+       8.1,
+       7.7
+      ],
+      [
+       8.1,
+       9.0
+      ],
+      [
+       6.95,
+       9.0
+      ]
+     ]
+    ],
+    "to": {
+     "*": "minecraft:beach"
+    },
+    "options": {
+     "max_level": 1,
+     "coast_within": 2,
+     "small": true
+    },
+    "note": "Route 213: a sandy beach east of Pastoria (D8)."
+   },
+   {
+    "label": "Route 222 and Sunyshore beach",
+    "shape": [
+     "poly",
+     [
+      [
+       7.6,
+       7.25
+      ],
+      [
+       9.45,
+       7.25
+      ],
+      [
+       9.45,
+       8.75
+      ],
+      [
+       7.6,
+       8.75
+      ]
+     ]
+    ],
+    "to": {
+     "*": "minecraft:beach"
+    },
+    "options": {
+     "max_level": 1,
+     "coast_within": 2,
+     "small": true
+    },
+    "note": "Proposal 2026-12: Route 222 runs along a sandy beach to Sunyshore, the seaside city (Bulbapedia, Sinnoh Route 222, Sunyshore City); joins the Route 213 beach."
+   },
+   {
+    "label": "Route 210 north highlands",
+    "shape": [
+     "poly",
+     [
+      [
+       4.7,
+       3.2
+      ],
+      [
+       6.4,
+       3.2
+      ],
+      [
+       6.4,
+       5.05
+      ],
+      [
+       4.7,
+       5.05
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:valley_clearing": "terralith:temperate_highlands"
+    },
+    "options": {
+     "min_level": 3
+    },
+    "note": "Proposal 2026-12: Route 210 north and Route 211 east of Celestic are a foggy, grassy mountain path (Bulbapedia, Sinnoh Route 210). Valley clearing (a small biome, share 0.21%) covered ~50 tiles here; temperate highlands on the slopes, meadow below."
+   },
+   {
+    "label": "Route 210 north foot",
+    "shape": [
+     "poly",
+     [
+      [
+       4.7,
+       3.2
+      ],
+      [
+       6.4,
+       3.2
+      ],
+      [
+       6.4,
+       5.05
+      ],
+      [
+       4.7,
+       5.05
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:valley_clearing": "minecraft:meadow"
+    },
+    "options": {
+     "max_level": 2,
+     "small": true
+    }
+   },
+   {
+    "label": "Victory Road foot",
+    "shape": [
+     "poly",
+     [
+      [
+       8.15,
+       4.5
+      ],
+      [
+       9.0,
+       4.5
+      ],
+      [
+       9.0,
+       6.3
+      ],
+      [
+       8.15,
+       6.3
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:valley_clearing": "minecraft:plains"
+    },
+    "options": {},
+    "note": "Proposal 2026-12: the grass round the Pokémon League and Victory Road: plains instead of a valley-clearing strip (small biome)."
+   },
+   {
+    "label": "Route 224",
+    "shape": [
+     "poly",
+     [
+      [
+       8.8,
+       3.55
+      ],
+      [
+       10.3,
+       3.55
+      ],
+      [
+       10.3,
+       5.6
+      ],
+      [
+       8.8,
+       5.6
+      ]
+     ]
+    ],
+    "to": {
+     "minecraft:birch_forest": "minecraft:forest"
+    },
+    "options": {},
+    "note": "Proposal 2026-12: Route 224, north-east of the League: grass and trees by the sea (Bulbapedia, Sinnoh Route 224). Birch forest (a small biome, share 0.30%) covered all 58 tiles; plain forest instead."
+   },
+   {
+    "label": "Route 224 Gracidea meadow",
+    "shape": [
+     "ellipse",
+     9.55,
+     3.9,
+     0.45,
+     0.3
+    ],
+    "to": {
+     "*": "terralith:blooming_valley"
+    },
+    "options": {
+     "small": true
+    },
+    "note": "Proposal 2026-12: the flowery tip of Route 224 by the Seabreak Path to Flower Paradise, Shaymin's Gracidea field (the cobbleverse:flower_paradise site is just off it)."
+   },
+   {
+    "label": "Veilstone rock",
+    "shape": [
+     "poly",
+     [
+      [
+       5.9,
+       4.6
+      ],
+      [
+       7.9,
+       4.6
+      ],
+      [
+       7.9,
+       5.95
+      ],
+      [
+       5.9,
+       5.95
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:steppe": "terralith:shield"
+    },
+    "options": {},
+    "note": "Proposal 2026-12: Veilstone is carved out of rock and ringed by cliffs, and Route 215 is a rocky path into it (Bulbapedia, Veilstone City, Sinnoh Route 215): shield (bare stone among grass and spruce) instead of dry steppe."
+   },
+   {
+    "label": "Veilstone rim rock",
+    "shape": [
+     "poly",
+     [
+      [
+       6.35,
+       4.78
+      ],
+      [
+       7.85,
+       4.78
+      ],
+      [
+       7.85,
+       5.1
+      ],
+      [
+       6.78,
+       5.1
+      ],
+      [
+       6.78,
+       5.15
+      ],
+      [
+       6.35,
+       5.15
+      ]
+     ]
+    ],
+    "to": {
+     "*": "minecraft:stony_peaks"
+    },
+    "options": {
+     "min_level": 3,
+     "allow_low": true,
+     "small": true
+    },
+    "note": "Bare grey rock on the Veilstone rim (levels 3-4): stony peaks, which carry no snow, allowed below its usual band like the Oreburgh rim."
+   },
+   {
+    "label": "Stark Mountain cone",
+    "shape": [
+     "ellipse",
+     7.55,
+     1.15,
+     0.5,
+     0.5
+    ],
+    "to": {
+     "terralith:cold_shrubland": "terralith:volcanic_peaks",
+     "minecraft:taiga": "terralith:volcanic_peaks"
+    },
+    "options": {
+     "min_level": 5,
+     "small": true
+    },
+    "note": "Proposal 2026-12: Stark Mountain is a volcano (Bulbapedia, Stark Mountain): its upper slopes were cold shrubland and taiga; volcanic peaks from level 5 up."
+   },
+   {
+    "label": "Stark Mountain red dust",
+    "shape": [
+     "poly",
+     [
+      [
+       6.5,
+       -0.1
+      ],
+      [
+       8.1,
+       -0.1
+      ],
+      [
+       8.1,
+       0.95
+      ],
+      [
+       6.5,
+       0.95
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:volcanic_peaks": null,
+     "*": "terralith:red_oasis"
+    },
+    "options": {
+     "max_level": 4
+    },
+    "note": "Stark Mountain's north foot: red volcanic dust and scree (levels 0-4) below the volcanic peaks, the far side from Route 227's grey ash. Keeps red oasis in the world after Route 228 became plain desert (maintainer, 2026-12-08: every biome somewhere)."
+   },
+   {
+    "label": "Battle Zone lush specks",
+    "shape": [
+     "poly",
+     [
+      [
+       6.0,
+       0.0
+      ],
+      [
+       8.6,
+       0.0
+      ],
+      [
+       8.6,
+       3.6
+      ],
+      [
+       6.0,
+       3.6
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:lush_valley": "minecraft:taiga"
+    },
+    "options": {},
+    "note": "Proposal 2026-12: 4 tiles of lush valley left near Survival Area (a speck of a small biome) join the taiga round them."
+   },
+   {
+    "label": "Snowpoint snowy shore",
+    "shape": [
+     "poly",
+     [
+      [
+       1.8,
+       -0.5
+      ],
+      [
+       5.3,
+       -0.5
+      ],
+      [
+       5.3,
+       3.0
+      ],
+      [
+       1.8,
+       3.0
+      ]
+     ]
+    ],
+    "to": {
+     "*": "minecraft:snowy_beach"
+    },
+    "options": {
+     "max_level": 1,
+     "coast_within": 1,
+     "small": true,
+     "late": true
+    },
+    "note": "Proposal 2026-12: the snow-covered shore of Snowpoint and Route 216's coast (Bulbapedia, Snowpoint City). No region used snowy beach. 'late' so smoothing doesn't regrow it up the slopes."
+   },
+   {
+    "label": "Snow belt regrowth cleanup",
+    "shape": [
+     "poly",
+     [
+      [
+       1.8,
+       -0.5
+      ],
+      [
+       5.3,
+       -0.5
+      ],
+      [
+       5.3,
+       3.1
+      ],
+      [
+       1.8,
+       3.1
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:moonlight_valley": "terralith:wintry_lowlands",
+     "minecraft:ice_spikes": "terralith:glacial_chasm"
+    },
+    "options": {
+     "late": true,
+     "small": true
+    },
+    "note": "Proposal 2026-12: smoothing regrows Newmoon's moonlight valley (9 tiles, under its 16-tile share) on the snowy plateau west of Snowpoint, and keeps a 3-tile ice-spikes speck on the Coronet summit; neither has a game source. After smoothing, they join the wintry lowland and glacial chasm round them."
+   },
+   {
+    "label": "Route 205-206 slopes",
+    "shape": [
+     "poly",
+     [
+      [
+       2.95,
+       5.8
+      ],
+      [
+       3.7,
+       5.8
+      ],
+      [
+       3.7,
+       7.1
+      ],
+      [
+       2.95,
+       7.1
+      ]
+     ]
+    ],
+    "to": {
+     "terralith:valley_clearing": "terralith:forested_highlands"
+    },
+    "options": {
+     "min_level": 3
+    },
+    "note": "Proposal 2026-12: valley clearing (a small biome, share 0.21%) stays on the Valley Windworks valley floor (Route 205, Bulbapedia: Valley Windworks); the slopes east of it up to Mt. Coronet (Route 206-207) are wooded highland."
+   }
+  ],
+  "elevationFixes": [
+   {
+    "label": "Great Marsh wetland",
+    "shape": [
+     "poly",
+     [
+      [
+       5.35,
+       7.6
+      ],
+      [
+       5.8,
+       7.45
+      ],
+      [
+       6.35,
+       7.48
+      ],
+      [
+       6.65,
+       7.65
+      ],
+      [
+       6.75,
+       8.0
+      ],
+      [
+       6.95,
+       8.35
+      ],
+      [
+       7.3,
+       8.8
+      ],
+      [
+       7.65,
+       8.95
+      ],
+      [
+       7.7,
+       9.4
+      ],
+      [
+       7.05,
+       9.5
+      ],
+      [
+       6.4,
+       9.6
+      ],
+      [
+       5.7,
+       9.5
+      ],
+      [
+       5.4,
+       8.9
+      ],
+      [
+       5.3,
+       8.3
+      ]
+     ]
+    ],
+    "options": {
+     "level": 0,
+     "ring": 4,
+     "pools": [
+      9,
+      28,
+      56
+     ]
+    },
+    "note": "Great Marsh: north of Pastoria and the lowland the atlas has south of it, draining to the sea; Lake Valor (Y 94) keeps its height. Route 212 west of it stays on the plateau and ramps down."
+   },
+   {
+    "label": "Veilstone rock rim",
+    "shape": [
+     "poly",
+     [
+      [
+       6.35,
+       4.78
+      ],
+      [
+       7.85,
+       4.78
+      ],
+      [
+       7.85,
+       5.1
+      ],
+      [
+       6.78,
+       5.1
+      ],
+      [
+       6.78,
+       5.15
+      ],
+      [
+       6.35,
+       5.15
+      ]
+     ]
+    ],
+    "options": {
+     "raise": true,
+     "level": 4,
+     "ring": 1
+    },
+    "note": "Veilstone is carved out of rock and ringed by cliffs (Bulbapedia, Veilstone City): a ridge at level 4 (about Y 100-115) along its north side and north-west corner, a one-tile ring at level 3. The town footprint keeps level 0. It stops above Route 215, which enters from the west at the town's middle row (a ridge there put the road at level 3-4 against the level-0 town); Solaceon leaves no room south of the road. Maintainer, 2026-12-08: \"Add rock rim\"."
+   }
+  ]
+ }
+}

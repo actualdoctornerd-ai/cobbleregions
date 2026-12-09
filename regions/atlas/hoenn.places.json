@@ -3748,6 +3748,28 @@
    "bank": 64,
    "depth": 24,
    "fluid": "lava"
+  },
+  {
+   "name": "Route 118 river mouth pool 1",
+   "circle": [
+    28.04,
+    34.19,
+    11
+   ],
+   "below": 2,
+   "bank": 10,
+   "depth": 3
+  },
+  {
+   "name": "Route 118 river mouth pool 2",
+   "circle": [
+    24.93,
+    34.83,
+    19
+   ],
+   "below": 2,
+   "bank": 10,
+   "depth": 3
   }
  ],
  "landmarks": [
@@ -3755,8 +3777,8 @@
    "name": "Sky Pillar",
    "cells": [
     [
-     23,
-     50
+     48,
+     44
     ]
    ],
    "structure": [
