@@ -48,5 +48,3 @@ the state when written (each has a status line at the top); the code and the gui
 ## Other
 
 - [examples/example_island/](examples/example_island/): a small hand-written map.
-- [agent-notes/](agent-notes/): working notes from the 2026-12-01 playtest, kept until those fixes land
-  (task K-07). Their content is in [TASKS.md](TASKS.md).

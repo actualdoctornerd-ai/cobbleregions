@@ -50,8 +50,8 @@ Anything a missing mod would have placed is skipped (or replaced with a vanilla 
 ## Install
 
 1. Put `cobbleregions-<version>.jar` in your instance's `mods/` folder (for a server, the server's `mods/` folder).
-2. **Create a new world.** Any seed works. Cobble Regions never changes worlds that already exist.
-3. That's it. For a new world, Cobble Regions switches on Terralith (if installed) and COBBLEVERSE's Johto, Hoenn and Sinnoh datapacks by itself.
+2. **Create a new world and set World Type to "Cobble Regions"** (under More World Options). Any seed works. Worlds of any other type stay as they are, and Cobble Regions never changes worlds that already exist. On a server, set `level-type=cobbleregions\:cobble_regions` in `server.properties` before the world is first made.
+3. That's it. When a new world is made, Cobble Regions switches on Terralith (if installed) and COBBLEVERSE's Johto, Hoenn and Sinnoh datapacks by itself. The datapack list is settled before the world type is, so this happens for new worlds of any type.
 
 New areas load a little slower than in a plain world because towns and cities are big. Pre-generating with a chunk pre-generator is optional.
 

@@ -64,10 +64,19 @@ public final class ConfigLoader {
 
     public static Path worldDir(MinecraftServer server) { return server.getWorldPath(LevelResource.ROOT).resolve("cobbleregions"); }
 
-    public static Loaded load(MinecraftServer server) throws IOException {
+    /**
+     * The world's map, or null where the mod leaves the world alone. regionsType: the world was made with the Cobble Regions
+     * world type. A world of another type gets no map unless it already has a cobbleregions/ folder (made before the world
+     * type existed, 2026-12-08).
+     */
+    public static Loaded load(MinecraftServer server, boolean regionsType) throws IOException {
         Path worldDir = worldDir(server);
         Path worldFile = worldDir.resolve(FILE);
         boolean newWorld = false;
+        if (!Files.exists(worldFile) && !regionsType) {
+            CobbleRegions.LOG.info("[Cobble Regions] Not a Cobble Regions world (pick the \"Cobble Regions\" world type when making one); leaving its generation alone.");
+            return null;
+        }
         if (!Files.exists(worldFile)) {
             if (hasTerrain(server)) {
                 CobbleRegions.LOG.info("[Cobble Regions] This world already has terrain and no cobbleregions/ folder; leaving its generation alone.");

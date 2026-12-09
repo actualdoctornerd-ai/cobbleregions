@@ -1,8 +1,8 @@
 # Roadmap to a finished release
 
 The whole plan on one page. Each line names its tasks in [TASKS.md](TASKS.md), where the details, files and checks
-are. Playtests feed this plan: 2026-12-01 ([notes](agent-notes/playtest-2026-12-01.md)) and 2026-12-06
-([notes](agent-notes/playtest-2026-12-06.md), items P1-P12).
+are. Playtests feed this plan: 2026-12-01, 2026-12-06 (items P1-P12), 2026-12-07 and
+2026-12-08; their items are in TASKS.md.
 
 **Where we are:** phase 1 of 4, getting the generator to build everything right. Routes and terrain come first;
 towns only where something is clearly broken (maintainer, 2026-12-06).

@@ -19,13 +19,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Keeps ravines and caves (carvers run after the terrain is shaped and painted) from cutting through a route:
+ * Keeps ravines and caves (carvers run after the terrain is shaped and painted) out of what the map built: roads, cave
+ * routes and their shells, caverns, cave pools, lakes and rivers. For a road:
  * before the carvers run, the blocks of the road corridor near its surface are marked as already carved in the
  * chunk's carving mask, and carvers skip marked blocks. Cave routes (tunnels) are left alone, but the rock shell over a
  * cave route's arch or a natural chamber's roof is marked too (a carver opened a skylight into Mt. Moon).
  */
 @Mixin(NoiseBasedChunkGenerator.class)
-public abstract class RoadCarverMixin {
+public abstract class CarverGuardMixin {
 
     private static final double CORRIDOR = 3;   // blocks beyond the road edge
     private static final int BELOW = 10, ABOVE = 6;

@@ -64,6 +64,9 @@ java -Xms2G -Xmx6G "-Dcobbleregions.pregen=-1400,200,-500,1300" -Dcobbleregions.
 - The report and a map per site are written to `<world>/cobbleregions/structure-check/`.
 
 Rules for test worlds:
+- **The world type.** Only worlds of the "Cobble Regions" type get the map: the server needs
+  `level-type=cobbleregions\:cobble_regions` in `server.properties` (so does `run-preview/server.properties`;
+  `tools/snapshot.py` writes it itself). A world made with `minecraft:normal` stays plain.
 - **Always a new world name.** A world keeps the map it was created with, so an old world won't show your change.
 - **Test on random seeds**, at least two, and on the fixed seed `20261127` when comparing before/after.
   The map has to work on any seed.

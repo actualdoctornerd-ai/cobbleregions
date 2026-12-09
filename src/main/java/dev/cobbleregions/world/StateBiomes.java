@@ -81,8 +81,8 @@ public final class StateBiomes {
      * two nearest regions by distance). Temperatures are averaged over a wide radius so one cold tile can't flip a patch,
      * and change gradually: warm, lukewarm, ocean, cold; frozen only where most of the land nearby is snowy.
      */
-    Holder<Biome> climateOcean(WorldMask.Sample s, int x, int z, Holder<Biome> natural) {
-        if (host.oceans.isEmpty() || host.places.isEmpty() || !natural.is(net.minecraft.tags.BiomeTags.IS_OCEAN)) return null;
+    /** {temperature, share of snowy land} of the coast at (x, z), smooth (seaClimate on a 64-block grid), or null far out. */
+    double[] coastClimate(int x, int z) {
         // Smooth: the sea climate on a 64-block grid, bilinear between grid points, read at a position moved by the same
         // warp and dither as land biome borders, so the borders between sea temperatures are natural curves.
         double[] w = host.mask.borderWarp(x, z);
@@ -98,7 +98,14 @@ public final class StateBiomes {
             t += wt * tf[0]; snowy += wt * tf[1]; wsum += wt;
         }
         if (wsum <= 0) return null;
-        t /= wsum; snowy /= wsum;
+        return new double[]{t / wsum, snowy / wsum};
+    }
+
+    Holder<Biome> climateOcean(WorldMask.Sample s, int x, int z, Holder<Biome> natural) {
+        if (host.oceans.isEmpty() || host.places.isEmpty() || !natural.is(net.minecraft.tags.BiomeTags.IS_OCEAN)) return null;
+        double[] cl = coastClimate(x, z);
+        if (cl == null) return null;
+        double t = cl[0], snowy = cl[1];
         boolean deep = natural.unwrapKey().map(kk -> kk.location().getPath().startsWith("deep_")).orElse(false);
         String id = t >= 0.95 ? (deep ? (host.oceans.containsKey("deep_warm_ocean") ? "deep_warm_ocean" : "deep_lukewarm_ocean") : "warm_ocean")
                 : t >= 0.7 ? (deep ? "deep_lukewarm_ocean" : "lukewarm_ocean")
@@ -106,6 +113,21 @@ public final class StateBiomes {
                 : t >= 0.12 || snowy < 0.8 ? (deep ? "deep_cold_ocean" : "cold_ocean")
                 : (deep ? "deep_frozen_ocean" : "frozen_ocean");
         return host.oceans.get(id);
+    }
+
+    /**
+     * A natural beach takes its kind from the coast's climate, like the sea beside it (climateOcean): snowy beach on a
+     * snowy coast, Terralith's gravel beach on a cool one (taiga, cold shrubland), sand elsewhere. Minecraft still decides
+     * where the beach strip runs, and its stony shores on steep coasts stay; only the kind follows the map, since
+     * Minecraft's own temperature noise doesn't know a region's north is cold (snowy beaches stood by warm forest).
+     */
+    Holder<Biome> climateShore(int x, int z, Holder<Biome> natural) {
+        if (!natural.is(net.minecraft.tags.BiomeTags.IS_BEACH) || host.places.isEmpty()) return natural;
+        double[] cl = coastClimate(x, z);
+        if (cl == null) return natural;
+        String id = cl[0] < 0.3 && cl[1] >= 0.6 ? "snowy_beach" : cl[0] < 0.45 && host.oceans.containsKey("gravel_beach") ? "gravel_beach" : "beach";
+        Holder<Biome> h = host.oceans.get(id);
+        return h != null ? h : natural;
     }
 
     /** {temperature, share of snowy land} of the sea at (x, z): every region's coastal land, weighted by distance. */
@@ -205,7 +227,8 @@ public final class StateBiomes {
 
     /** The natural biome, except a natural sea takes its coast's climate (no stray cold or frozen ocean by the shore). */
     Holder<Biome> seaOr(WorldMask.Sample s, int x, int z, Holder<Biome> natural) {
-        if (!natural.is(net.minecraft.tags.BiomeTags.IS_OCEAN) || s.vanilla() >= 0.5) return natural;
+        if (s.vanilla() >= 0.5) return natural;
+        if (!natural.is(net.minecraft.tags.BiomeTags.IS_OCEAN)) return climateShore(x, z, natural);
         Holder<Biome> sea = climateOcean(s, x, z, natural);
         return sea != null ? sea : natural;
     }
@@ -263,7 +286,7 @@ public final class StateBiomes {
                 if (k.test(natural) && (!natural.is(CAVE) || deepCave)) {
                     // natural sea along the shore takes the coast's climate too (no stray cold or frozen ocean)
                     if (natural.is(net.minecraft.tags.BiomeTags.IS_OCEAN)) { Holder<Biome> sea = climateOcean(s, blockX, blockZ, natural); if (sea != null) return sea; }
-                    return natural;
+                    return climateShore(blockX, blockZ, natural);
                 }
         }
         Holder<Biome> h = host.biomes.get(s.cell().base().biome());

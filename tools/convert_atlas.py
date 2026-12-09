@@ -6,7 +6,7 @@ Convert the Pokemon region atlas (region-plans.json) into a Cobble Regions confi
 
 Scales (blocks per atlas unit): normal 480 (the default; regions/atlas), test 240 for quick test worlds (regions/atlas-test),
 original 960. Only the wilderness changes with the scale: towns, ports, roads, rivers, lakes, caverns and heights keep their
-size in blocks (REF_TPU, docs/scale.md).
+size in blocks (REF_TPU, docs/research/scale.md).
 
 Output (copy the whole folder's contents into config/cobbleregions/ before creating a new world):
     cobbleregions.json                       Cobble Regions config with all landmasses, legend and settings
@@ -301,7 +301,7 @@ def write_report(a, cfg, gaps, kj, landmasses, names, report, spawn, tpu):
         for l in lm.landmarks:
             L.append(f"- {l['region']}: {l['name']} → `{l['structure'][0]}` at tile {l['cells'][0]}")
     L += ['', '## Ruins, cave dressing and other landmarks', '',
-          'Stand-ins from the pack (docs/ruins-and-landmarks-proposal.md). Not banned unless legendary: their random copies still spawn, and one structure may stand in for several sites.', '',
+          'Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not banned unless legendary: their random copies still spawn, and one structure may stand in for several sites.', '',
           '| Region | Site | Structure | Tile | How |', '|---|---|---|---|---|']
     for _, lm in landmasses:
         for region, site, sid, tile, how in getattr(lm, 'ruins', []):

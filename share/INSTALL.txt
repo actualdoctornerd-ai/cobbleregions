@@ -8,7 +8,9 @@ What it does
 How to install (COBBLEVERSE, Minecraft 1.21.1 / Fabric)
   1. Put cobbleregions-0.1.0.jar into your COBBLEVERSE instance's "mods" folder.
      (Multiplayer: put it in the server's mods folder; players can add it to their own too.)
-  2. Create a NEW world. Any seed works. Cobble Regions does not change worlds that already exist.
+  2. Create a NEW world, and under "More World Options" set World Type to "Cobble Regions". Any seed works.
+     Worlds of other types, and worlds that already exist, are left alone.
+     (Server: put level-type=cobbleregions\:cobble_regions in server.properties before the world is first made.)
   3. That's it. Cobble Regions switches on COBBLEVERSE's Johto, Hoenn and Sinnoh datapacks and Terralith by itself
      for the new world.
 

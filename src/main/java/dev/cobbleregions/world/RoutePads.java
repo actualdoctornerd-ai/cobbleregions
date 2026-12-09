@@ -78,7 +78,7 @@ public final class RoutePads {
         for (Object[] j : jobs) {
             Places p = (Places) j[0];
             Road r = (Road) j[1];
-            double[] pick = (double[]) j[2];   // s, side, relief, the old rule's site relief
+            double[] pick = (double[]) j[2];   // s, side, relief, unused (NaN)
             if (!(Boolean) j[4]) fresh++;
             if (pick == null) { out.put((String) j[3], new double[]{Double.NaN, 0, 0, 0, r.length()}); continue; }
             out.put((String) j[3], new double[]{pick[0], pick[1], pick[2], pick[3], r.length()});
@@ -103,8 +103,8 @@ public final class RoutePads {
             double rel = pick[2];
             n++;
             worst = Math.max(worst, rel);
-            CobbleRegions.LOG.info("[Cobble Regions] {}: Pokemon Center pad at {} {} (s {} of {}; {} blocks of relief, the old rule's site {})", r.name,
-                    (int) pad.x, (int) pad.z, (int) pick[0], (int) L, String.format("%.0f", rel), Double.isNaN(pick[3]) ? "not reached" : String.format("%.0f", pick[3]));
+            CobbleRegions.LOG.info("[Cobble Regions] {}: Pokemon Center pad at {} {} (s {} of {}; {} blocks of relief)", r.name,
+                    (int) pad.x, (int) pad.z, (int) pick[0], (int) L, String.format("%.0f", rel));
         }
         epoch++;
         if (fresh > 0) saveRoutePads(out);
@@ -152,16 +152,15 @@ public final class RoutePads {
     }
 
     /**
-     * The flattest valid pad site on route r (see planRoutePads): {s, side, relief, relief at the old rule's site}, or null.
-     * Sites go from the middle outwards. Each gets a quick look (centre and four rim points); one that looks flat gets the
-     * full look at once and, if it is flat, wins (most routes stop at the first site or two). Otherwise the PAD_FULL best
-     * quick scores get the full look and the flattest wins.
+     * The flattest valid pad site on route r (see planRoutePads): {s, side, relief, NaN}, or null. Sites run from the
+     * middle outwards, both sides. Each gets the cheap tests (land, map token), then the full check (planned surface
+     * columns: water, towns, caves, other roads) and a quick look (centre and four rim points); a site that looks flat
+     * gets the full look, and a flat one wins at once. Otherwise the PAD_FULL best-looking of the rest get the full look.
      */
     double[] pickPadSite(Places p, Road r) {
         double L = r.length();
         int first = (r.name.hashCode() & 1) == 0 ? 1 : -1;
         List<double[]> sites = new ArrayList<>();   // {s, side, quick score, ds}
-        double midS = Double.NaN; int midSide = 0;
         double bestS = Double.NaN, best = Double.MAX_VALUE;
         int bestSide = 0;
         java.util.Set<Integer> fullDone = new java.util.HashSet<>();
@@ -170,14 +169,13 @@ public final class RoutePads {
             double sAt = L / 2 + ds;
             for (int side : new int[]{first, -first}) {
                 long t1 = System.nanoTime();
-                boolean okSite = padSiteOk(p, r, sAt, side);
+                boolean okSite = padSiteCheap(p, r, sAt, side) && padSiteOk(p, r, sAt, side);
                 host.padCheckNs.addAndGet(System.nanoTime() - t1);
                 if (!okSite) continue;
-                if (Double.isNaN(midS) && ds % 50 == 0) { midS = sAt; midSide = side; }   // the site the old rule took
                 t1 = System.nanoTime();
                 double q = p.padRelief(r, sAt, side, true);
                 host.padScoreNs.addAndGet(System.nanoTime() - t1);
-                if (Double.isNaN(q)) return new double[]{sAt, side, 0, Double.NaN};   // terrain unknown: the first good site, as before
+                if (Double.isNaN(q)) return new double[]{sAt, side, 0, Double.NaN};   // terrain unknown: the first good site
                 sites.add(new double[]{sAt, side, q + Math.abs(ds) / 100, ds});
                 if (q <= PAD_FLAT) {
                     fullDone.add(sites.size() - 1);
@@ -198,8 +196,7 @@ public final class RoutePads {
                 if (score < best) { best = score; bestS = v[0]; bestSide = (int) v[1]; }
             }
         }
-        double mid = Double.isNaN(midS) ? Double.NaN : p.padRelief(r, midS, midSide, false);
-        return new double[]{bestS, bestSide, best - Math.abs(bestS - L / 2) / 100, mid};
+        return new double[]{bestS, bestSide, best - Math.abs(bestS - L / 2) / 100, Double.NaN};
     }
 
     /** How many of a route's sites, best quick score first, get the full relief look. */
@@ -208,23 +205,31 @@ public final class RoutePads {
     /** Along-road distance (blocks) past which a pad's own road beside it is another leg of the road, not the pad's stretch. */
     static final double SAME_LEG = 50;
 
-    boolean padSiteOk(Places p, Road r, double sAt, int side) {
+    /** The cheap tests of a pad site (land mask, map token at its centre and rim): no planned columns. */
+    boolean padSiteCheap(Places p, Road r, double sAt, int side) {
         double[] q = r.at(sAt);
         double off = r.halfWidthAt(sAt) + Places.PAD_OFFSET;
         double cx = q[0] - q[3] * side * off, cz = q[1] + q[2] * side * off;
-        // the cheap tests (land mask, map token) for every point first: a full planned column costs milliseconds
         for (int k = -1; k < 8; k++) {
             double a = k * Math.PI / 4, rad = k < 0 ? 0 : Places.PAD_RADIUS + 4;
             double x = cx + Math.cos(a) * rad, z = cz + Math.sin(a) * rad;
             if (!host.mask.sample(x, z).isLand()) return false;
             if (!".".equals(p.token(x, z)) && !"R".equals(p.token(x, z))) return false;
         }
-        Column mid = p.column((int) q[0], (int) q[1]);
+        return true;
+    }
+
+    /** The full test of a site that passed padSiteCheap: planned columns (a column costs milliseconds). */
+    boolean padSiteOk(Places p, Road r, double sAt, int side) {
+        double[] q = r.at(sAt);
+        double off = r.halfWidthAt(sAt) + Places.PAD_OFFSET;
+        double cx = q[0] - q[3] * side * off, cz = q[1] + q[2] * side * off;
+        Column mid = p.surfaceColumn((int) q[0], (int) q[1]);
         if (mid.tunnel() != null || mid.hasWater()) return false;
         for (int k = -1; k < 8; k++) {
             double a = k * Math.PI / 4, rad = k < 0 ? 0 : Places.PAD_RADIUS + 4;
             double x = cx + Math.cos(a) * rad, z = cz + Math.sin(a) * rad;
-            Column c = p.column((int) x, (int) z);
+                Column c = p.surfaceColumn((int) x, (int) z);
             if (c.hasWater() || c.town() != null || c.tunnel() != null || c.cavern() != null) return false;
             if (c.road() != null && c.road() != r && c.roadEdge() < 4) return false;
             // another leg of its own road (a switchback): Route 28's Center was pushed off its pad by the leg beside it (R-10)

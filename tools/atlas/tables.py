@@ -68,7 +68,7 @@ GYMS = {  # town -> COBBLEVERSE gym structure (Johto/Hoenn/Sinnoh need their opt
 TOWN_BUILDINGS = {  # special buildings that stand inside a town in the games
     'Pallet': ['cobbleverse:ash'],   # Ash's house (with Ash and Delia), main COBBLEVERSE datapack
     'Ecruteak': ['cobbleverse:bell_tower', 'cobbleverse:burned_tower'],
-    # Single Cobblemon Cities & Structures buildings wrapped as cobbleregions:* (docs/poi-audit-2026-11.md, M2; Kanto-only NPCs
+    # Single Cobblemon Cities & Structures buildings wrapped as cobbleregions:* (docs/research/poi-audit-2026-11.md, M2; Kanto-only NPCs
     # such as Professor Oak and Team Rocket are left out outside Kanto, gen/NpcFilter). In a city build each goes on the
     # special plot naming it (tools/package_cities.py PLOT_STRUCTURES), else beside the city (gen/Cities.planBuildings).
     'Pewter': ['cobbleregions:museum'],           # Pewter Museum of Science (CCS only allows it in its pool; now forced)
@@ -238,7 +238,7 @@ SEA_STRUCTURES = {'cobbleverse:legendary/kyogre': 5, 'cobbleverse:sky_pillar': 4
 SEA_ROUTE_CLEAR = 2
 
 # ------------------------------------------------------------------------------------------------ ruins and landmarks
-# Non-legendary stand-ins from the pack for ruins, caves and other sites (docs/ruins-and-landmarks-proposal.md).
+# Non-legendary stand-ins from the pack for ruins, caves and other sites (docs/research/ruins-and-landmarks-proposal.md).
 # They may repeat and are never banned (not in LEGENDARY_PATTERNS), so their random copies still spawn.
 # A structure is a string or a dict {'id', 'anchor', 'depth', 'without'}: anchor 'ground'/'seabed' sets the bottom on the
 # ground (or seabed) at its centre, `depth` blocks down; 'buried' sets its top `depth` blocks below the ground;
@@ -347,7 +347,7 @@ LANDMARK_PADS = {
     # Manaphy's Sea Temple (13x15x14, floor at template y 1): on a seabed pad hollowed to PAD_Y, so the whole temple is
     # under water (its own placement left it sticking out of the shallow shelf; sunk into the bed, its rooms filled with stone).
     'cobbleverse:mythical/manaphy': (20, 20, 2),
-    # Points of interest (docs/poi-audit-2026-11.md): CCS buildings wrapped by Cobble Regions (ground layer at template y 0) and
+    # Points of interest (docs/research/poi-audit-2026-11.md): CCS buildings wrapped by Cobble Regions (ground layer at template y 0) and
     # other pack buildings set beside towns.
     'cobbleregions:day_care': (22, 22, 1), 'cobbleregions:pokemon_tower': (22, 22, 1), 'terralith:valley_lodge': (29, 19, 1),
     # Cobble Regions set pieces (prototypes/setpieces, M5): the rocket's apron is template y 1 (y 0 a stone footing), the hot
@@ -378,13 +378,13 @@ LEGENDARY_PATTERNS += sorted(set(GYMS.values()))
 # Elite Four / leagues: placed on the map, so their random copies (Kanto's and Johto's spawn in the End) are banned everywhere.
 LEGENDARY_PATTERNS += ['cobbleverse:kanto_league', 'cobbleverse:johto_league', 'cobbleverse:hoenn_league', 'cobbleverse:sinnoh_league']
 
-# ------------------------------------------------------------------------------------------------ ports (docs/ports-and-coastal-towns.md)
+# ------------------------------------------------------------------------------------------------ ports (docs/research/ports-and-coastal-towns.md)
 # Coast corrections to the atlas, so the port towns sit on the sea the way they do in the games (see
-# docs/ports-and-coastal-towns.md for the game layouts). Each is (region, polygon in atlas tiles (x = column, y = row,
+# docs/research/ports-and-coastal-towns.md for the game layouts). Each is (region, polygon in atlas tiles (x = column, y = row,
 # the atlas grid is 8 tiles per unit); atlas cells inside become sea (minecraft:ocean, seabed Y 48). Edges are jittered
 # by smooth noise so the new shores are natural; a town's own footprint is never turned to sea.
 # Entries: maps[].coastFixes in regions/source/region-plans.json (atlas.tables.ATLAS_COAST_FIXES).
-# Biome corrections so places a player knows by their environment look the way the games have them (docs/biome-audit.md).
+# Biome corrections so places a player knows by their environment look the way the games have them (docs/research/biome-audit.md).
 # Each: (region, label, shape, to, options). shape: ('ellipse', cx, cy, rx, ry) or ('poly', [(x, y), ...]) in the
 # region's atlas units (towns and landmarks use the same units). to: a biome for every land tile inside, or a dict
 # {old biome: new biome, '*': default}; old biomes not listed (and no '*') stay, None keeps a biome under '*'.

@@ -1,0 +1,4 @@
+accessWidener v2 named
+
+# The Cobble Regions world type's overworld generator (world/RegionsChunkGenerator) is vanilla's noise generator under its own type.
+extendable class net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator

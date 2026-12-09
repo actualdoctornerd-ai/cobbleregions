@@ -29,7 +29,7 @@ public final class ShapeFunctions {
 
     /** Rock kept over a cave route's arch: never broken by a vanilla cave from above (a skylight in Mt. Moon where the
      *  route ran 2-7 blocks under a valley and a cave opened through that), and over a natural chamber's or a cavern's
-     *  roof. None near a surface mouth (its open cut). Carvers skip it (RoadCarverMixin) and features can't hollow it
+     *  roof. None near a surface mouth (its open cut). Carvers skip it (CarverGuardMixin) and features can't hollow it
      *  (FeatureGuard), so no later pass has to plug holes into our caves. */
     public static final int ROOF_SHELL = 4;
     public static boolean roofShell(Column c, int y) {

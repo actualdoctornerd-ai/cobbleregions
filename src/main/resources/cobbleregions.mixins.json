@@ -20,9 +20,9 @@
     "RandomStateMixin",
     "PackOrderMixin",
     "SurfacePaintMixin",
-    "RoadCarverMixin",
+    "CarverGuardMixin",
     "RoadAquiferMixin",
-    "RoadClearanceMixin",
+    "FeatureStartMixin",
     "FeatureGuardMixin",
     "FeatureWriteMixin",
     "WildWaystoneMixin",
@@ -31,7 +31,8 @@
     "BiomeSourceCityMixin",
     "StructureTemplateManagerMixin",
     "StructureTemplateAccessor",
-    "SinglePoolElementAccessor"
+    "SinglePoolElementAccessor",
+    "WorldDimensionsMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

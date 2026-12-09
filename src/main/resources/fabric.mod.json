@@ -16,6 +16,7 @@
     "main": ["dev.cobbleregions.CobbleRegions"]
   },
   "mixins": ["cobbleregions.mixins.json"],
+  "accessWidener": "cobbleregions.accesswidener",
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",

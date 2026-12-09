@@ -360,6 +360,9 @@ public final class Places {
 
     public Column column(int x, int z) { return columnWork.column(x, z); }
 
+    /** The column without its underground chambers (Columns.column): for site checks that read only the surface. */
+    public Column surfaceColumn(int x, int z) { return columnWork.column(x, z, true); }
+
     public int landPadHeight(LandPad lp) { return padWork.landPadHeight(lp); }
 
     /** Signed distance (blocks, + inside) to the shore of a round lake, whose radius wobbles smoothly with the angle. */

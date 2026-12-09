@@ -46,6 +46,7 @@ public final class CobbleRegions implements ModInitializer {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "cave_bias"), dev.cobbleregions.gen.ShapeFunctions.Bias.MAP_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "masked_erosion"), dev.cobbleregions.gen.MaskedErosion.MAP_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "masked_ridges"), dev.cobbleregions.gen.MaskedRidges.MAP_CODEC);
+        Registry.register(BuiltInRegistries.CHUNK_GENERATOR, ResourceLocation.fromNamespaceAndPath(MOD_ID, "regions"), dev.cobbleregions.world.RegionsChunkGenerator.CODEC);
         dev.cobbleregions.gen.CityBiome.registerFeatureCleanup();
         ServerLifecycleEvents.SERVER_STARTING.register(dev.cobbleregions.gen.CityBiome::init);
         ServerLifecycleEvents.SERVER_STARTING.register(dev.cobbleregions.gen.CaveBiomes::init);
@@ -63,10 +64,14 @@ public final class CobbleRegions implements ModInitializer {
     private static void setup(MinecraftServer server) {
         CobbleRegionsState.set(null);
         dev.cobbleregions.gen.Cities.server = server;
+        // Only a Cobble Regions world (its world type, RegionsChunkGenerator) or one made before the world type existed,
+        // which already has its cobbleregions/ folder, gets the map. Any other world stays plain.
+        LevelStem stem = server.registryAccess().registryOrThrow(Registries.LEVEL_STEM).get(LevelStem.OVERWORLD);
+        boolean regionsType = stem != null && stem.generator() instanceof dev.cobbleregions.world.RegionsChunkGenerator;
         ConfigLoader.Loaded loaded;
         List<Landmass> landmasses = new ArrayList<>();
         try {
-            loaded = ConfigLoader.load(server);
+            loaded = ConfigLoader.load(server, regionsType);
             if (loaded == null) return;
             for (CobbleRegionsConfig.LandmassDef def : loaded.config().landmasses) {
                 Landmass lm = Landmass.parse(def, ConfigLoader.readMatrix(loaded.dir(), def.matrix()), loaded.config(),

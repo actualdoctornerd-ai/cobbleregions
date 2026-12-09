@@ -4,7 +4,7 @@ Goal: make the code last, and make it easy to change.
 
 Inputs:
 - [the code audit](code-audit-2026-12-06.md). "T1 row 3" means table 1, row 3 of that report.
-- [the Kanto + Johto playtest](../agent-notes/playtest-2026-12-06.md). "P3" means its item 3.
+- the Kanto + Johto playtest of 2026-12-06. "P3" means its item 3.
 
 Order: the biggest sources of bugs come first. Shared helpers are built inside the step that first needs them, not
 as a step of their own. A step deletes the old code it replaces.

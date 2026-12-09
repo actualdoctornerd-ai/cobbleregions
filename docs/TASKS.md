@@ -1084,6 +1084,19 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 
 ## 1.3 Cities and towns
 
+
+### L-08 Shore kinds follow the coast's climate
+- **Status:** done in code (claude, 2026-12-08), in-game check owed.
+- **Asked by:** the maintainer, 2026-12-08: "fill in the missing shore types".
+- **Cause:** coast tiles keep Minecraft's own beach (`keepNaturalBiomes`), whose kind comes from Minecraft's temperature
+  noise, which doesn't know a region's climate: snowy beaches stood on Kanto's warm south coast, sand on cold ones. The
+  map had no shore kinds of its own, so the audit counted snowy beach, stony shore and gravel beach as missing.
+- **Fix:** `StateBiomes.climateShore`: where Minecraft lays a beach, its kind follows the coast's climate (the same
+  smooth sample as the sea beside it, `coastClimate`): snowy beach on a snowy coast, Terralith's gravel beach on a cool
+  one, sand elsewhere. Minecraft's stony shores on steep coasts stay.
+- **Checked (test boxes, seed 2845565809, against 1208b):** the south coast at (-500, 1900): 101 snowy-beach chunks
+  became sand; under Mt. Silver (-2200, 500): sand became snowy beach (58), gravel beach (11) and stony shore (17) kept;
+  Johto's north coast (-3200, -2150), mapped as forest, went from snowy to sand.
 ### T-01 Service buildings face the town centre
 - **Status:** done in code, to check in game (K-11 step 1): a swapped-in building turns its exterior door to the town centre
 - **Size:** S
@@ -1397,7 +1410,11 @@ Repeat 1.x until a playtest finds only small things.
 - **Suggested check:** the owner approves oblique renders of each range.
 
 ### G-07 Biome tuning with the owner's feedback
-- **Status:** todo
+- **Status:** maps for Kanto–Johto, Hoenn and Sinnoh redrawn and applied (claude, 2026-12-08, the owner's OK); in-game look owed. Unova unchanged.
+- **2026-12-08 round:** the owner's rules (small biomes uncommon; the games are ground truth, height included; every
+  biome somewhere, placed where Minecraft would; under-sized game biomes like Hoenn's desert expanded). Proposals,
+  open questions and renders: [docs/proposals/biomes-2026-12](proposals/biomes-2026-12/README.md); all 89 usable land
+  biomes are now on the map. Applied to `maps[].biomeFixes` / `elevationFixes`; atlas and atlas-test regenerated.
 - **Size:** M per region
 - **Where:** `BIOME_FIXES` in `tools/convert_atlas.py` (each change with the owner's reason)
 - **Problem:** some biomes look wrong in game though right on paper. Render a biome map and in-game screenshots
@@ -1512,8 +1529,7 @@ Repeat 1.x until a playtest finds only small things.
   route-chamber code, `ccsNpcs`, `oceanStats`, `skyStats`) and unused members; one `util/Noise`,
   `CobbleRegionsState.boxInLake` and `noTreeZone`, `world/Reach`. Not done: biome names to tags (audit T1 row 9),
   which would change ground in Terralith biomes without a check of their tags; left for step 5's file splits.
-- The 2026-12-06 playtest items are folded into steps 1, 2 and 6
-  ([playtest-2026-12-06.md](agent-notes/playtest-2026-12-06.md)).
+- The 2026-12-06 playtest items (P1-P12) are folded into steps 1, 2 and 6.
 - **Step 0 done (2026-12-06):** baseline committed (42ef37d); `python tools/snapshot.py` records and compares a
   snapshot ([testing guide](guides/testing.md#before-and-after-snapshot)).
 - **Step 1 done in code (claude, 2026-12-06), to check in game:** [design](proposals/k11-step1-towns-design.md).
@@ -1542,7 +1558,16 @@ Repeat 1.x until a playtest finds only small things.
 - **Size:** L (each step S to L)
 
 ### K-12 Code audit, 2026-12-08
-- **Status:** quick fixes and the paint split done (claude, 2026-12-08); the rest todo.
+- **Status:** quick fixes, the paint split, the method and file splits and the mixin renames done (claude,
+  2026-12-08); one item left (the top-ground scans).
+- **Done (second pass, 2026-12-08):** `Columns.column` runs as named steps on a per-column `Scan` (gather,
+  settleRoads, keepWaterOutOfCities, shapeGround, holdBridgeEnds, coverCaverns, mound, apron, halls, trails,
+  summitCap, shells, pools); `RoadProfile.profile` as steps on a per-road `Plan`. Files over 900 lines split: `Cities`
+  into `CityPlanner` (planning) and `CityBuild` (tiles, harbour, placement); `SeaRoutes` into `SeaRoutePlanner`
+  (route geometry, landing audit); `StructureCheck` into `RoadCheck` and `CheckMaps`; `SetPieces` into `CableCar`,
+  `SolarWalkway` and `GlitterLighthouse`. Outside callers keep the old names (thin delegates). Checked:
+  `tools/snapshot.py --no-preview` identical (89 files); old and new `Columns`/`RoadProfile` compared on all four
+  regions over a synthetic terrain: 89 road profiles and about 5.4M columns (with and without surfaceOnly) identical.
 - **Done:** the crater lake test uses `Lake.crater`, not the name; one smoothstep (`Noise.smoothstep`); the solid,
   plant and vegetation checks are in `world/Ground` (`solid`, `clutter`, `vegetation`, `topBlock`);
   `SurfacePaintMixin` is a thin hook into `gen/SurfacePaint` (ground and water), `gen/RoadPaint` and `gen/CavePaint`.
@@ -1551,14 +1576,15 @@ Repeat 1.x until a playtest finds only small things.
   - `Columns.column` (515 lines): one pass for roads, bridges, towns, water, caves and shells. Split it into steps,
     checked by comparing many sample columns before and after.
   - `RoadProfile.profile` (362 lines), the same.
-  - `RoadCarverMixin` and `RoadClearanceMixin` mostly guard caves now: rename them, and keep the feature rules in one
-    place with `FeatureGuard`.
+  - Done 2026-12-08 (claude): `RoadCarverMixin` is `CarverGuardMixin`; `RoadClearanceMixin` is `FeatureStartMixin`, a
+    thin hook whose rules are `FeatureGuard.denyStart`, beside the write rules. Code moved unchanged.
   - Files over 900 lines: `Cities`, `SeaRoutes`, `StructureCheck`, `SetPieces` (one class per set piece).
   - The four top-ground scans (`RoadDecorator.ground`, `PortDecorator.groundTop`, `Ground.topBlock`, `TownGround`)
     skip different blocks on purpose; merge only with a check that nothing moves.
 
 ### K-01 Fix stale doc paths after the docs move
-- **Status:** todo (wait until codex's batch lands)
+- **Status:** done (claude, 2026-12-08): the converter and atlas scripts point at `docs/research/`; SetPieces' comment
+  with the K-12 split.
 - **Size:** S
 - **Where:** `gen/SetPieces.java:31` and `mixin/ChunkGeneratorMixin.java:376` (mention `docs/poi-audit-2026-11.md`);
   `tools/convert_atlas.py` (mentions `docs/{scale,city-styles-proposal,ruins-and-landmarks-proposal,
@@ -1595,7 +1621,11 @@ Repeat 1.x until a playtest finds only small things.
 - **Suggested check:** a package of modules; converting the atlas gives byte-identical output.
 
 ### K-06 Unit tests
-- **Status:** todo
+- **Status:** done (claude, 2026-12-08): 39 JUnit 5 tests in `src/test` (`ConfigParsingTest`, `MatrixParsingTest`,
+  `StructureRulesTest`, `RouteGeometryTest`, `LandmassSamplingTest`, which parses both shipped atlases and pins the
+  normal atlas sizes from validateRegions). `./gradlew test` runs them, and so do `build` and CI.
+- **Found while writing them (not fixed):** a compact matrix row with `&` (a structure code) fails with an
+  ArrayIndexOutOfBoundsException instead of a clear message; structure codes only work in the whitespace form.
 - **Size:** M
 - **Where:** `src/test` (only holds the `ValidateRegions` tool today)
 - **Problem:** add JUnit tests for the pure parts: config parsing, matrix parsing, structure rules matching,
@@ -1605,11 +1635,38 @@ Repeat 1.x until a playtest finds only small things.
   ready-made expected values.
 
 ### K-07 Archive the agent notes
-- **Status:** todo (after the 2026-12-01 fixes land)
+- **Status:** done (claude, 2026-12-08): the notes moved out of the repo (the maintainer keeps them beside it, in
+  `tidemark-notes-archive/`); the links to them in README, ROADMAP, TASKS and the proposals are gone.
 - **Size:** S
 - **Where:** `docs/agent-notes/`
 - **Problem:** session handoffs with local paths; their content now lives in this file.
 - **Suggested check:** the folder is gone from the published repo.
+
+### R-11 Route 42's profile recurses on the test atlas
+- **Status:** todo (found 2026-12-08 by the K-06 tests)
+- **Where:** `RoadProfile` and `Caves.endFloor` / `cavernFloor` / `roadsOver`
+- **Problem:** on `regions/atlas-test` kanto_johto, profiling Route 42 never ends (StackOverflowError): profile →
+  rawNode → Caves.endFloor → cavernFloor (Mt. Mortar) → roadsOver → profile of Route 42 again. The normal atlas
+  doesn't hit it, but any map where a road passes over the cavern its own cave route ends in can.
+- **Suggested check:** a unit test that profiles every road on both atlases.
+
+### K-13 Cobble Regions as a world type
+- **Status:** done in code (claude, 2026-12-08), in-game check owed: in the client's Create World screen, World Type
+  should offer "Cobble Regions"; a world of that type gets the map, a Default world stays plain.
+- **Asked by:** the maintainer, 2026-12-08: "a world generation type that can be selected when making the world,
+  rather than always on if installed".
+- **How:** the world preset `cobbleregions:cobble_regions` (in `#minecraft:normal`, so it is listed) gives the overworld
+  `world/RegionsChunkGenerator`: vanilla's noise generator under its own type `cobbleregions:regions` (made extendable
+  by `cobbleregions.accesswidener`), which marks the world in level.dat. `CobbleRegions.setup` builds the state only for
+  that generator, or for a world that already has its `cobbleregions/` folder (worlds made before this). Terralith's
+  datapack ships its own `dimension/overworld.json`, which wins over a world type's overworld when Minecraft bakes
+  them, so `WorldDimensionsMixin` puts its biomes and noise settings back on our generator type. Servers:
+  `level-type=cobbleregions\:cobble_regions`.
+- **Checked (test server, seed 2845565809):** a Cobble Regions world saved `cobbleregions:regions` with Terralith's
+  biomes and got the map, kept both after a restart; a `minecraft:normal` world logged "Not a Cobble Regions world"
+  and wrote no `cobbleregions/` folder.
+- **Left:** `PackOrderMixin` still switches on Terralith and COBBLEVERSE's region datapacks for every new world,
+  because the datapack list is settled before the world type is chosen.
 
 ### K-08 Git, GitHub repo and CI
 - **Status:** done (github.com/actualdoctornerd-ai/cobbleregions; CI green on the first push)
@@ -1623,6 +1680,15 @@ Repeat 1.x until a playtest finds only small things.
 - **Size:** S
 - **Where:** `src/main/resources/fabric.mod.json`
 - **Suggested check:** homepage, sources and issues links point at the public repo.
+
+### K-14 Smoothing respects biome fixes
+- **Status:** todo
+- **Where:** `tools/atlas/biomes.py` (smoothing, patch merge and regrowth)
+- **Problem:** found by all three biome-proposal agents (2026-12-08): smoothing regrows any biome with 8–15 tiles to
+  16 at the nearest free tiles (moonlight valley spilled onto the Snowpoint plateau) and folds small fixes into their
+  neighbours, so the proposals mark many fixes `late`. Cause-level fix: regrowth stays inside the fix's own area, and
+  a fix's tiles are not merged away.
+- **Suggested check:** the 2026-12-08 fixes give the same map with fewer `late` flags.
 
 ### K-10 Move region facts into the region maps
 - **Status:** done 2026-12-06 (K-11 step 6) as per-region data: towns (`towns[]` fields), `RUINS` (`maps[].sites`),

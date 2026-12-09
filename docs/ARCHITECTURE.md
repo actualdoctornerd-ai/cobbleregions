@@ -75,7 +75,9 @@ The stages follow Minecraft's chunk status order. "Hook" is where Cobble Regions
 | Class | Hook | What it does |
 |---|---|---|
 | `mixin/PackOrderMixin` | `MinecraftServer.configurePackRepository` | New worlds only: switches Terralith on if installed and loads it last, so it beats COBBLEVERSE's trimmed copy. |
-| `CobbleRegions.setup` | `SERVER_STARTING` | Builds the state and wraps the density functions (above). |
+| `world/RegionsChunkGenerator` | world preset `cobbleregions:cobble_regions` | The "Cobble Regions" world type: its overworld generator is vanilla's noise generator under its own type (`cobbleregions:regions`, made extendable by `cobbleregions.accesswidener`), which marks the world in level.dat. |
+| `mixin/WorldDimensionsMixin` | `WorldDimensions.bake` RETURN | A datapack's `dimension/overworld.json` (Terralith ships one) wins over the world type's overworld when they are merged, at creation and on every load. For a Cobble Regions world this puts the datapack's biomes and noise settings back on our generator type. |
+| `CobbleRegions.setup` | `SERVER_STARTING` | Only for a world of that type, or one that already has its `cobbleregions/` folder (made before the world type): builds the state and wraps the density functions (above). Any other world gets no state, and every hook checks for it. |
 | `gen/CityBiome.init` | `SERVER_STARTING` | Finds the `cobbleregions:city` biome holder for the big cities. |
 | `gen/Waystones.init` | `SERVER_STARTING` | Subscribes to Waystones' naming event by reflection. |
 | `mixin/MinecraftServerMixin` | `setInitialSpawn` | New worlds spawn on the landmass marked `"spawn": true` (Pallet Town). |
@@ -117,7 +119,7 @@ these two.
 
 | Class | Hook | What it does |
 |---|---|---|
-| `mixin/RoadCarverMixin` | `applyCarvers` HEAD | Marks the road corridor as already carved, so caves and ravines skip it. |
+| `mixin/CarverGuardMixin` | `applyCarvers` HEAD | Marks the road corridor as already carved, so caves and ravines skip it. |
 | `mixin/RoadAquiferMixin` | `NoiseBasedAquifer.computeSubstance` HEAD (priority 1500, above C2ME) | Keeps the air in road, town and pad cuts dry when it lies below the local water table. |
 
 ### 5. Structures
@@ -154,7 +156,7 @@ These run in other hooks at the same stage:
 |---|---|---|
 | `mixin/GuardianLakeMixin` | `applyBiomeDecoration` TAIL | Opens lake guardians' shores; freezes the top of frozen guardian lakes. |
 | `mixin/GravityProcessorMixin` | `GravityProcessor.processBlock` heightmap read | Village street blocks in a town go at the town plate's level, or on the real ground under plants and leaves (`gen/TownGround`). |
-| `mixin/RoadClearanceMixin` | `ConfiguredFeature.place` HEAD | Stops trees, mushrooms, boulders and bamboo from starting in the no-tree zone (`CobbleRegionsState.noTreeZone`). |
+| `mixin/FeatureStartMixin` / `FeatureGuard.denyStart` | `ConfiguredFeature.place` HEAD | Stops trees, mushrooms, boulders and bamboo from starting in the no-tree zone (`CobbleRegionsState.noTreeZone`). |
 | `mixin/FeatureGuardMixin`, `mixin/FeatureWriteMixin` | `ConfiguredFeature.place` wrap, `WorldGenRegion.setBlock` HEAD | While any feature places, refuse its blocks in a road's headroom and holes in the rock shell over our caves (`gen/FeatureGuard`), whichever chunk it started in. |
 | `mixin/WildWaystoneMixin` | `ConfiguredFeature.place` HEAD | Stops Waystones' random wild waystones. |
 
@@ -281,7 +283,7 @@ shaping) to find natural ground. That's how a town level or a road grade is know
 
 **Optional mods.** Only Fabric API is required. Other mods are reached by:
 - reflection (`TownSpawns`, `Waystones`);
-- class-name matching (`RoadClearanceMixin`, `WildWaystoneMixin`);
+- class-name matching (`FeatureStartMixin` / `FeatureGuard.denyStart`, `WildWaystoneMixin`);
 - `@Pseudo` mixins applied only when the mod is present (`CobbleRegionsMixinPlugin`);
 - ids looked up in registries (`Availability`).
 
@@ -327,7 +329,7 @@ fresh world.
 | Mountain too low or flat ground too rough | `<region>.elevation.txt`, `elevationLevels`, `gen/MaskedErosion`; converter `ELEVATION_FIXES` |
 | Wrong biome in an area | converter `BIOME_FIXES` / `SMOOTHING` (`tools/convert_atlas.py`), then `MultiNoiseBiomeSourceMixin` |
 | Biome missing without Terralith | `biomeFallbacks` (converter `BIOME_FALLBACKS`), `world/BiomeFallbacks` |
-| Road gap, jump or steep stretch | `Places` road routing and grade (`Road`, `RouteSpec`), `ShapeFunctions`, `gen/RoadPaint`, `RoadCarverMixin` |
+| Road gap, jump or steep stretch | `Places` road routing and grade (`Road`, `RouteSpec`), `ShapeFunctions`, `gen/RoadPaint`, `CarverGuardMixin` |
 | Road flooded or cut by water | `RoadAquiferMixin`, `Places` rivers and lakes (lake water also goes in there) |
 | Bridge not joined or in the wrong place | `Places` bridge spans, `gen/Bridges`, `RoadDecorator` (rails) |
 | Cave route mouth, floor or lanterns | `Places.Tunnel` and `Cavern`, `ShapeFunctions.Carve`, `gen/CavePaint` |

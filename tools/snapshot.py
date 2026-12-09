@@ -74,7 +74,7 @@ def preview(snap, log):
         shutil.copy(src, eula)
     for d in ('world', 'config/cobbleregions'): shutil.rmtree(RUN / d, ignore_errors=True)
     shutil.copytree(snap / 'normal' / 'atlas', RUN / 'config' / 'cobbleregions', ignore=shutil.ignore_patterns('*.png'))
-    (RUN / 'server.properties').write_text(f'level-seed={SEED}\nlevel-name=world\nserver-port=25591\nonline-mode=false\n')
+    (RUN / 'server.properties').write_text(f'level-seed={SEED}\nlevel-type=cobbleregions\\:cobble_regions\nlevel-name=world\nserver-port=25591\nonline-mode=false\n')
     (RUN / 'commands.txt').write_text(''.join(
         f'execute positioned {x} 64 {z} run cobbleregions preview terrain {r} {s}\n' for _, x, z, r, s in AREAS))
     stop = threading.Event()

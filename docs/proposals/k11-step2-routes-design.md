@@ -1,7 +1,7 @@
 # K-11 step 2: routes, roads and caves, design
 
 One page for the maintainer's OK before any code. Part of the [refactor plan](refactor-plan-2026-12-06.md). Playtest
-items are from [playtest-2026-12-06.md](../agent-notes/playtest-2026-12-06.md) ("P5" = item 5).
+items are from the 2026-12-06 playtest ("P5" = item 5).
 
 ## What happens now
 

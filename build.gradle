@@ -17,6 +17,11 @@ dependencies {
     // Optional: drop jars from your modpack into libs-test/ to test compatibility (e.g. C2ME, Lithium).
     // -PnoLibsTest leaves them out (tools/snapshot.py runs vanilla + Fabric API only).
     if (!project.hasProperty('noLibsTest')) fileTree('libs-test').matching { include '*.jar' }.each { modLocalRuntime files(it) }
+
+    // Unit tests (src/test/java, ./gradlew test): the pure parts, no Minecraft world.
+    testImplementation platform('org.junit:junit-bom:5.10.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 // The built-in map: the Pokemon regions in regions/atlas, packed into the jar at build time (cobbleregions_defaults/) with an
@@ -57,6 +62,7 @@ java {
 }
 
 loom {
+    accessWidenerPath = file('src/main/resources/cobbleregions.accesswidener')
     runs {
         // Headless test: generates a preview map of a fresh world, then exits.
         previewServer {
@@ -104,5 +110,9 @@ tasks.register('packageCities', Exec) {
     commandLine(['python', 'tools/package_cities.py'] + only)
 }
 
-// src/test only holds the ValidateRegions tool, not unit tests.
-tasks.named('test') { failOnNoDiscoveredTests = false }
+// src/test holds the JUnit unit tests (config and matrix parsing, structure rules, route geometry, landmass sampling;
+// they read regions/atlas and regions/atlas-test) and the ValidateRegions tool that the validateRegions task runs.
+tasks.named('test') {
+    useJUnitPlatform()
+    maxHeapSize = '512m'
+}

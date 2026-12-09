@@ -112,13 +112,13 @@ public final class CobbleRegionsState {
             if (h != null) biomes.put(e.biome(), h); // otherwise cells using it keep their natural biome
         }
         for (String id : new String[]{"warm_ocean", "lukewarm_ocean", "deep_lukewarm_ocean", "ocean", "deep_ocean",
-                "cold_ocean", "deep_cold_ocean", "frozen_ocean", "deep_frozen_ocean", "river", "frozen_river"}) {
+                "cold_ocean", "deep_cold_ocean", "frozen_ocean", "deep_frozen_ocean", "river", "frozen_river", "beach", "snowy_beach"}) {
             var holder = biomeReg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(id)));
             if (holder.isPresent() && possible.contains(holder.get())) oceans.put(id, holder.get());
         }
-        // Terralith's deep warm sea and warm river (Hoenn's tropical water), when the world has them; otherwise the
+        // Terralith's deep warm sea, warm river (Hoenn's tropical water) and gravel beach (cool coasts), when the world has them; otherwise the
         // vanilla water biome is used (no fallback entry needed: the vanilla one is picked where these are missing).
-        for (String id : new String[]{"deep_warm_ocean", "warm_river"}) {
+        for (String id : new String[]{"deep_warm_ocean", "warm_river", "gravel_beach"}) {
             var holder = biomeReg.getHolder(ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("terralith", id)));
             if (holder.isPresent() && possible.contains(holder.get())) oceans.put(id, holder.get());
             else bf.note("terralith:" + id, "vanilla water");
@@ -366,7 +366,7 @@ public final class CobbleRegionsState {
     public void addTreeFree(int minX, int minZ, int maxX, int maxZ) { treeFree.add(new int[]{minX, minZ, maxX, maxZ}); }
 
     /**
-     * Where no tree, huge mushroom, boulder or bamboo may start (RoadClearanceMixin): on or right beside a road; in a
+     * Where no tree, huge mushroom, boulder or bamboo may start (FeatureGuard.denyStart): on or right beside a road; in a
      * city or its lane; under or beside a building swapped into a town; in a village's streets, plots or houses (a pale
      * oak with its creaking heart round Lavender, a cherry in Eterna) plus 3 blocks; on a landmark's level pad and inner
      * blend ring (the Mossdeep rocket's, the Lavaridge hot spring's); in or before a cave mouth (a canopy reaches ~4

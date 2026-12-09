@@ -101,7 +101,7 @@ def apply_biome_fixes(lm, late=False):
     if not late:
         add_wetland_pools(lm)
 
-# Biome smoothing (docs/biome-smoothing.md): large, simple biome areas instead of the atlas's tile mosaic. Runs after
+# Biome smoothing (docs/research/biome-smoothing.md): large, simple biome areas instead of the atlas's tile mosaic. Runs after
 # BIOME_FIXES and never changes a tile a fix decided, towns, landmarks, caves, volcanoes, water or coast (those still vote,
 # so a protected place can absorb fragments around it, e.g. the Great Marsh grows into one swamp).
 #   1. elevation bands: lowland woods and grass at levels 6-7 become highland, at 8-9 rock (snow among snowy neighbours);
@@ -117,7 +117,7 @@ SMOOTHING = {
     'min_patch': 64,
     'keep_area': 64,
     'tiny': 16,   # a biome with fewer tiles than this in the whole region is a deliberate speck: kept, not grown to 8x8
-    # 'protect' (maps[].smoothingProtect, atlas.tables.SMOOTHING_PROTECT): places checked right in docs/biome-audit.md
+    # 'protect' (maps[].smoothingProtect, atlas.tables.SMOOTHING_PROTECT): places checked right in docs/research/biome-audit.md
     # (no BIOME_FIXES entry): their tiles may only change within their own biome group (Eterna Forest may become one
     # forest, but not plains). (region, label, shape) as in BIOME_FIXES.
     'mode_passes': [3, 3, 2, 2],   # window radius per pass (3 = 7x7, 2 = 5x5)

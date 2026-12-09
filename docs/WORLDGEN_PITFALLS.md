@@ -24,7 +24,7 @@ Each chunk goes through these statuses. Different chunks are at different status
 | `biomes` | Biomes are sampled (one per 4x4x4). | `MultiNoiseBiomeSourceMixin`, `CityBiome`, cave biomes. |
 | `noise` | The final density fills the chunk with stone, air, water and lava. Aquifers decide the fluid. The Beardifier adds or removes ground round nearby structure pieces. | `MaskedContinents/Erosion/Ridges` and `ShapeFunctions` (Keep, Target, Carve, Bias) live here. `RoadAquiferMixin` keeps cuts dry. |
 | `surface` | Surface rules paint grass, dirt, sand and so on, by depth below the surface. | `SurfacePaintMixin` paints roads, decks and tunnel floors at its TAIL (`gen/SurfacePaint`). |
-| `carvers` | Old-style caves and ravines are cut, and they're flooded below the fluid level. | They run after our painting. `RoadCarverMixin` marks the road corridor in the carving mask so carvers skip it. |
+| `carvers` | Old-style caves and ravines are cut, and they're flooded below the fluid level. | They run after our painting. `CarverGuardMixin` marks the road corridor in the carving mask so carvers skip it. |
 | `features` | Structure pieces and features are placed, step by step (see below). The worldgen heightmaps are replaced by the final ones. | Foundations, aprons, cuts, cities, road finishing (`ChunkGeneratorMixin` at `applyBiomeDecoration` TAIL) run here. |
 | `initialize_light`, `light`, `spawn`, `full` | Light, initial mobs, conversion to a normal chunk. | Rarely matters, except that blocks placed with the wrong update flags can leave lighting or fluid glitches. |
 
@@ -36,7 +36,7 @@ structure references and the 3x3 region for features are certain; the rest were 
 - **Noise and surface** see only their own column and the noise. They can't read blocks from other chunks.
 - **Features** run in a `WorldGenRegion` of 3x3 chunks. A feature that starts in this chunk may write into its 8
   neighbours. So **a neighbour's tree, lake or boulder can write into a chunk after that chunk's own
-  end-of-features hook has run.** This is why `RoadClearanceMixin` stops features from *starting* near roads, and
+  end-of-features hook has run.** This is why `FeatureStartMixin` / `FeatureGuard.denyStart` stops features from *starting* near roads, and
   `FeatureGuard` refuses a feature's writes into a road's headroom or a cave's rock roof, instead of cleaning up afterwards.
 - **Structure pieces** are placed one chunk at a time. Each chunk builds only the part of each piece inside its own
   box. Nothing in a structure can react to blocks placed later by the next chunk.
