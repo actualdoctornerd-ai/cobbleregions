@@ -19,7 +19,12 @@ public final class Cavern {
     public final String name, style;
     public final List<String> structure; // optional, placed on the floor
     final boolean[] member;
-    public final double cx, cz, depth, height;
+    public double cx, cz;   // final once the caves are parsed (PlaceParser.placeRound)
+    public final double depth, height;
+    /** C-24: a round cave of this radius (blocks): a squashed sphere, its lake bowl below and its dome above; 0 for none. */
+    public double round;
+    /** A round cave's passage in (its end in the cave), where the shore is; NaN for none. */
+    double inX = Double.NaN, inZ;
     /** The structure's bottom sits this many blocks below the floor (e.g. tunnels at its foot open onto the floor). */
     public int sink;
     /** An underground lake: the floor drops `pool` blocks and fills with water, except a dry island of radius `island`

@@ -266,11 +266,13 @@ public final class Places {
         parseWork.parseLakes(places, placesName);
 
         parseWork.parseCaves(places, placesName);
+        parseWork.placeRound();
 
         List<RouteSpec> specs = parseWork.parseRoutes(places, placesName);
         parseWork.parseLandmarks(places, placesName);
         routeWork.mouthsToLandPads(specs);
         routeWork.snapToLandPads(specs);
+        routeWork.mouthLeads(specs);
         routeWork.caveSpurs(specs);
         routeWork.joinRoutes(specs);
         routeWork.buildForks(places);

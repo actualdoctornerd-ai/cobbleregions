@@ -55206,6 +55206,24 @@
             0.3
           ]
         }
+      ],
+      "elevationFixes": [
+        {
+          "label": "Stony peaks by Victory Road",
+          "shape": [
+            "ellipse",
+            9.42,
+            3.2,
+            0.16,
+            0.36
+          ],
+          "options": {
+            "raise": true,
+            "level": 8,
+            "ring": 2
+          },
+          "note": "The stony peaks between Route 28 and Victory Road stood too low and flat (playtest 2026-12-09): raised to summits north of the route, a level less per tile towards it."
+        }
       ]
     },
     {
@@ -94388,6 +94406,26 @@
             "late": true
           },
           "note": "A bamboo grove inside Route 119's jungle, south of the Weather Institute, with plain jungle west, north and south of it and the coast to the east (maintainer, 2026-12-08: 'There should be bamboo in the Hoenn Jungle'). Bamboo jungle is warm and wet in the climate table. 'late': one patch."
+        },
+        {
+          "label": "Mt. Chimney ash ring",
+          "shape": [
+            "ellipse",
+            3.02,
+            1.95,
+            0.74,
+            0.78
+          ],
+          "to": {
+            "terralith:desert_canyon": "terralith:ashen_savanna",
+            "minecraft:desert": "terralith:ashen_savanna",
+            "terralith:bryce_canyon": "terralith:ashen_savanna"
+          },
+          "options": {
+            "small": true,
+            "late": true
+          },
+          "note": "Maintainer, 2026-12-09: \"the desert canyon should not be directly next to [the crater], there should be at least a bit of a buffer biome between volcano and sand\". The ash savanna of Mt. Chimney's flanks, two to three tiles wide. Last, so it wins over the desert's rim."
         }
       ],
       "landExtensions": [
@@ -139380,6 +139418,22 @@
             "ring": 1
           },
           "note": "Veilstone is carved out of rock and ringed by cliffs (Bulbapedia, Veilstone City): a ridge at level 4 (about Y 100-115) along its north side and north-west corner, a one-tile ring at level 3. The town footprint keeps level 0. It stops above Route 215, which enters from the west at the town's middle row (a ridge there put the road at level 3-4 against the level-0 town); Solaceon leaves no room south of the road. Maintainer, 2026-12-08: \"Add rock rim\"."
+        },
+        {
+          "label": "Oreburgh Gate ridge",
+          "shape": [
+            "ellipse",
+            2.66,
+            7.75,
+            0.26,
+            0.42
+          ],
+          "options": {
+            "raise": true,
+            "level": 4,
+            "ring": 1
+          },
+          "note": "Route 203 runs through Oreburgh Gate, a tunnel in the ridge between Jubilife and Oreburgh. The land there was level 1 and came out under water round the tunnel (playtest 2026-12-09)."
         }
       ],
       "landExtensions": [

@@ -553,11 +553,10 @@ class PlacesMixin:
                 l.update({'anchor': 'entrance', 'depth': 0})
             if sid in SUMMIT_SITES:
                 r = max(r, SUMMIT_SITES[sid]['pad'])
-                # its summit cave route's top entrance (a tile centre) lies on the flat top, so the route opens onto it
-                top = l.pop('summit_cave_top', None)
-                if top:
-                    r = max(r, round(math.hypot(top[0], top[1]) * TILE + 12))
-                l['pad'] = {'radius': r, 'blend': 32}
+                # its summit cave route comes out on the plateau just past the flat top (reaching out to its mouth made the
+                # top 30% bigger than it should be, playtest 2026-12-09)
+                l.pop('summit_cave_top', None)
+                l['pad'] = {'radius': r, 'blend': SUMMIT_SITES[sid].get('blend', 32)}
             if sid in PAD_Y:
                 l['pad']['y'] = PAD_Y[sid]
             self.ruins.append((l['region'], l['name'], sid, l['cells'][0], f'levelled pad r={r}, blend {l["pad"]["blend"]}, sunk {sink}'))

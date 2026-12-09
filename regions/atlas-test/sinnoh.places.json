@@ -5775,7 +5775,7 @@
    "allow": [],
    "pad": {
     "radius": 64,
-    "blend": 32
+    "blend": 24
    },
    "anchor": "pad",
    "depth": 1,

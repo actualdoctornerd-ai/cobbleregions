@@ -138,6 +138,12 @@ public abstract class StructureMixin {
                 return;
             }
         }
+        // G-11: nothing random on ground too steep for it
+        if (self.step() == net.minecraft.world.level.levelgen.GenerationStep.Decoration.SURFACE_STRUCTURES
+                && dev.cobbleregions.gen.SteepGround.tooSteep(start, generator, randomState, height)) {
+            cir.setReturnValue(net.minecraft.world.level.levelgen.structure.StructureStart.INVALID_START);
+            return;
+        }
         boolean nearRoad = s.touchesRoad(b.minX(), b.minZ(), b.maxX(), b.maxZ());
         boolean nearTunnel = s.touchesTunnel(b.minX(), b.minY(), b.minZ(), b.maxX(), b.maxY(), b.maxZ(), margin);
         if (!nearRoad && !nearTunnel) return;

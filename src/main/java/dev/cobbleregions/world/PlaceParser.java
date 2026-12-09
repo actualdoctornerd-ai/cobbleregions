@@ -103,7 +103,8 @@ public final class PlaceParser {
             cav.ruin = str(o, "ruin", null);
             cav.open = o.has("open") && o.get("open").getAsBoolean();
             cav.pool = Math.max(0, num(o, "pool", 0)); cav.island = Math.max(6, num(o, "island", 18));
-            cav.natural = cav.pool <= 0;   // never a lake cavern (Dragon's Den)
+            cav.round = num(o, "round", 0);
+            cav.natural = cav.pool <= 0 && cav.round <= 0;   // never a lake cavern (Dragon's Den)
             host.caverns.add(cav);
         }
     }
@@ -176,11 +177,40 @@ public final class PlaceParser {
                     nx[0], nz[0], nx[nx.length - 1], nz[nz.length - 1]);
             t.cave = true;
             t.ruin = str(o, "ruin", null);
+            t.lone = o.has("noRoad");
             if (!o.has("noRoad")) t.toward = str(o, "toward", null);
             t.endA = host.routeWork.cavernAt(path.get(0));
             t.endB = host.routeWork.cavernAt(path.get(path.size() - 1));
             host.tunnels.add(t);
             for (int[] rc : path) host.owner[rc[0] * host.lm.cols + rc[1]] = host.owner[rc[0] * host.lm.cols + rc[1]] == null ? t : host.owner[rc[0] * host.lm.cols + rc[1]];
+        }
+    }
+
+    /**
+     * C-24: a round cave's circle replaces its map tiles: round the middle of them, or as near to it as still has the
+     * passage in come out on its shore.
+     */
+    void placeRound() {
+        for (Cavern cv : host.caverns) {
+            if (cv.round <= 0) continue;
+            for (Tunnel t : host.tunnels) {
+                int k = t.endA == cv ? 0 : t.endB == cv ? t.px.length - 1 : -1;
+                if (k < 0) continue;
+                cv.inX = t.px[k]; cv.inZ = t.pz[k];
+                double dx = cv.cx - cv.inX, dz = cv.cz - cv.inZ, d = Math.hypot(dx, dz);
+                if (d < 1) { dx = t.px[k] - t.px[k == 0 ? 1 : k - 1]; dz = t.pz[k] - t.pz[k == 0 ? 1 : k - 1]; d = Math.max(1e-6, Math.hypot(dx, dz)); }
+                double in = cv.round - Caves.ROUND_SHORE;
+                cv.cx = cv.inX + dx / d * in; cv.cz = cv.inZ + dz / d * in;
+                break;
+            }
+            cv.tiles = 0;
+            for (int r = 0; r < host.lm.rows; r++) for (int c = 0; c < host.lm.cols; c++) {
+                double x0 = host.lm.originX + (double) c * host.lm.cell, z0 = host.lm.originZ + (double) r * host.lm.cell;
+                double dx = Math.max(Math.max(x0 - cv.cx, 0), cv.cx - (x0 + host.lm.cell)), dz = Math.max(Math.max(z0 - cv.cz, 0), cv.cz - (z0 + host.lm.cell));
+                boolean in = Math.hypot(dx, dz) < cv.round * 1.1;
+                cv.member[r * host.lm.cols + c] = in;
+                if (in) cv.tiles++;
+            }
         }
     }
 

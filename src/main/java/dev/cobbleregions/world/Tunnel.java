@@ -35,6 +35,8 @@ public final class Tunnel {
     public String ruin;
     /** The route a cavern's entrance passage surfaces by (places.json "toward"), or null; see RouteNetwork.caveSpurs. */
     String toward;
+    /** No road leads to this cave's mouths (places.json "noRoad": a summit's pad, an island). */
+    boolean lone;
     Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {
         this.name = name; this.style = style; this.halfWidth = halfWidth;
         this.px = poly[0]; this.pz = poly[1]; this.ps = poly[2];

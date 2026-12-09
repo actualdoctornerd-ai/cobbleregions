@@ -2980,7 +2980,15 @@
      "rise": 28
     },
     {
-     "at": 10,
+     "at": 6,
+     "rise": 28
+    },
+    {
+     "at": 8,
+     "rise": 28
+    },
+    {
+     "at": 12,
      "rise": 24
     },
     {
@@ -4731,8 +4739,8 @@
      49
     ]
    ],
-   "depth": 120,
-   "height": 19,
+   "depth": 123,
+   "height": 36,
    "style": "stone",
    "structure": [
     "cobblemon:ruins/ancient_dais_ruins",
@@ -4740,8 +4748,9 @@
     "cobblemon:ruins/temperate_gimmi_tower"
    ],
    "kind": "named-cave",
-   "pool": 6,
-   "island": 20
+   "pool": 22,
+   "island": 18,
+   "round": 120
   },
   {
    "name": "Mt. Silver",

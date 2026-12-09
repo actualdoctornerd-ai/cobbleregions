@@ -39,11 +39,20 @@ public final class ShapeFunctions {
         // over a cavern's roof (always CAVERN_COVER under the ground, so the shell stays under it)
         if (c.cavern() != null && y >= Math.ceil(c.cavernTop()) && y < c.cavernTop() + ROOF_SHELL) return true;
         if (c.tunnel() == null || !c.tunnel().isCave()) return false;
+        // in a chamber the chamber's roof is the roof: the route's own stood there as a tube (Mt. Silver, C-23)
+        if (inChamber(c)) return false;
         double hw = CobbleRegionsState.tunnelHalfWidth(c.tunnel());
         if (c.tunnelD() >= hw + 2 || c.tunnel().nearSurfaceEnd(c.tunnelS(), 48)) return false;
         double r = Math.min(1, c.tunnelD() / hw);
         double top = Math.floor(c.tunnelFloor()) + 6 + 8 * Math.sqrt(1 - r * r);
         return y >= Math.ceil(top) && y < top + ROOF_SHELL;
+    }
+
+    /** Whether the cave route here runs through a chamber's room: the chamber reaches from near its floor to over its arch. */
+    static boolean inChamber(Column c) {
+        if (c.hallStyle() == null || c.tunnel() == null || !c.tunnel().isCave()) return false;
+        double f = Math.floor(c.tunnelFloor());
+        return c.hallFloor() <= f + 6 && c.hallTop() >= f + 8;
     }
 
     /**
@@ -148,6 +157,9 @@ public final class ShapeFunctions {
     public record Bias() implements DensityFunction.SimpleFunction {
         public static final MapCodec<Bias> MAP_CODEC = MapCodec.unit(Bias::new);
         static final double STRENGTH = 0.3, PILLAR = 2;
+        /** Where a cave route runs through a chamber, the rock beside and over it opens this strongly, out to ROUTE_OPEN
+         *  blocks past the passage's side: the route crosses the room instead of keeping walls and a roof of its own (C-23). */
+        static final double ROUTE_STRENGTH = 3, ROUTE_OPEN = 14;
         @Override public double compute(DensityFunction.FunctionContext ctx) {
             Column c = col(ctx);
             if (c.hallStyle() == null) return 0;
@@ -161,9 +173,14 @@ public final class ShapeFunctions {
                 if (c.pillarD() < c.pillarR() * flare) return PILLAR;
             }
             double taper = Math.min(1, Math.min((y - f + 1) / 5.0, (top - y) / 8.0));
-            return -STRENGTH * Math.min(1, c.hallOpen() * 2.5) * taper;
+            double strength = STRENGTH * Math.min(1, c.hallOpen() * 2.5);
+            if (inChamber(c)) {
+                double out = c.tunnelD() - CobbleRegionsState.tunnelHalfWidth(c.tunnel());
+                strength = Math.max(strength, ROUTE_STRENGTH * (1 - dev.cobbleregions.util.Noise.smoothstep(ROUTE_OPEN * 0.5, ROUTE_OPEN, out)));
+            }
+            return -strength * taper;
         }
-        @Override public double minValue() { return -STRENGTH; }
+        @Override public double minValue() { return -ROUTE_STRENGTH; }
         @Override public double maxValue() { return PILLAR; }
         @Override public KeyDispatchDataCodec<? extends DensityFunction> codec() { return KeyDispatchDataCodec.of(MAP_CODEC); }
     }
@@ -177,7 +194,8 @@ public final class ShapeFunctions {
             int yy = ctx.blockY();
             // a cave route entering or crossing a cavern keeps its deck (Carve.underDeck) through the cavern's room
             if (c.cavern() != null && yy >= Math.floor(c.cavernFloor()) && yy < c.cavernTop() && !underDeck(c, yy)
-                    && !(c.road() != null && c.roadEdge() <= 4 && yy >= c.flatH() - 8)) return -1; // a cavern never opens under a road
+                    && !(c.road() != null && c.roadEdge() <= 4 && yy >= c.flatH() - 8))   // a cavern never opens under a road
+                return c.cavern().round > 0 ? -16 : -1;   // far enough under 0 that no aquifer wall stands in its lake (C-24)
             if (c.hallStyle() != null && !(c.road() != null && c.roadEdge() <= 4 && yy >= c.flatH() - 8) && !underDeck(c, yy)
                     && yy >= Math.floor(c.hallFloor()) && yy < Math.min(c.hallTop(), c.hallFloor() + c.hallClear())) return -1;   // a natural chamber: its trails, grottos and level ground
 

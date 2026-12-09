@@ -2001,7 +2001,7 @@
    "switchbacks": [
     {
      "at": -1,
-     "rise": 15,
+     "rise": 27,
      "town": true
     }
    ]
@@ -2024,7 +2024,7 @@
    "switchbacks": [
     {
      "at": -1,
-     "rise": 16,
+     "rise": 36,
      "town": true
     },
     {
@@ -2359,7 +2359,7 @@
    "switchbacks": [
     {
      "at": -1,
-     "rise": 16,
+     "rise": 36,
      "town": true
     }
    ]
@@ -3942,8 +3942,8 @@
      27
     ]
    ],
-   "depth": 138,
-   "height": 19,
+   "depth": 155,
+   "height": 36,
    "style": "stone",
    "structure": [
     "cobblemon:ruins/ancient_dais_ruins",
@@ -3951,8 +3951,9 @@
     "cobblemon:ruins/temperate_gimmi_tower"
    ],
    "kind": "named-cave",
-   "pool": 6,
-   "island": 20
+   "pool": 22,
+   "island": 18,
+   "round": 120
   },
   {
    "name": "Mt. Silver",

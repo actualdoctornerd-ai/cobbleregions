@@ -431,7 +431,23 @@ public final class RoadProfile {
                 boolean bore = blen >= (rockTop >= SHORT_TUNNEL_ROCK ? SHORT_ROAD_TUNNEL : MIN_ROAD_TUNNEL) && blen <= MAX_ROAD_TUNNEL && !r.bridgeRoute && k > 1 && k1 < n - 2 && townAt(r, k * ds) == null && townAt(r, k1 * ds) == null;
                 for (int j = k; j <= k1 && bore; j++) bore = g[j] - a[j] >= MAX_CUT + 6; // enough rock over the arch all the way
                 if (bore) bores.add(new double[]{Math.max(0, (k - 0.5) * ds), Math.min(L, (k1 + 0.5) * ds)});
-                else {
+                else if (liftBreaksPins(ridge, k, k1)) {
+                    // R-15: over the top is too high for a pinned end close by (a town at the foot of the hill): lifted, the road
+                    // was cut back down to the pin again and climbed a near wall beside it (Route 45-46 up out of Blackthorn
+                    // went up 38 blocks, down 18 and up again within 60). It climbs only as fast as it can be walked from the
+                    // pin, and goes through what then stands over it.
+                    for (int j = k; j <= k1; j++) a[j] = Math.max(a[j], Math.min(ridge[j] - MAX_CUT, pinCone(j)));
+                    lifted = true;
+                    for (int j = k; j <= k1; j++) {
+                        int e = j;
+                        double rock = 0;
+                        while (e <= k1 && ridge[e] - a[e] >= MAX_CUT + 6 && townAt(r, e * ds) == null) { rock = Math.max(rock, ridge[e] - a[e]); e++; }
+                        double len = (e - j) * ds;
+                        if (e > j && len >= (rock >= SHORT_TUNNEL_ROCK ? SHORT_ROAD_TUNNEL : MIN_ROAD_TUNNEL / 2) && len <= MAX_ROAD_TUNNEL && j > 1 && e < n - 1)
+                            bores.add(new double[]{(j - 0.5) * ds, (e - 0.5) * ds});
+                        j = Math.max(j, e);
+                    }
+                } else {
                     double[] part = partLift(a, ridge, k, k1, ds, n, r);   // R-06: climb part-way, tunnel the rest
                     for (int j = k; j <= k1; j++) {
                         double top = ridge[j] - MAX_CUT;
@@ -448,6 +464,20 @@ public final class RoadProfile {
                 }
                 k = k1;
             }
+        }
+
+        /** The highest the road can be at sample j and still come down to every pinned height at MAX_GRADE. */
+        private double pinCone(int j) {
+            double c = Double.POSITIVE_INFINITY;
+            for (int q = 0; q < n; q++) if (pin[q] != null) c = Math.min(c, pin[q] + step * Math.abs(j - q));
+            return c;
+        }
+
+        /** Whether lifting the stretch [k, k1] over its ridge would take it too high to come down to a pin (downToPins). */
+        private boolean liftBreaksPins(double[] ridge, int k, int k1) {
+            if (r.bridgeRoute) return false;
+            for (int j = k; j <= k1; j++) if (ridge[j] - MAX_CUT > pinCone(j) + 6) return true;
+            return false;
         }
 
         /** After any lift, nothing falls more than MAX_GRADE from a neighbour (lower samples are raised). */

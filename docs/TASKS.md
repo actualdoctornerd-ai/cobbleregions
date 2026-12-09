@@ -27,6 +27,79 @@ Sinnoh -9760,8160 (cell [row, col] is at x = originX + col*80, z = originZ + row
 
 ---
 
+## 2026-12-09 playtest
+
+Fresh world `Test World 1` (jar of `3387ac4`), not pregenerated. Confirmed good: Pallet, Viridian, gym map, Route 22-23's ground, Cerulean's gym,
+Cerulean Cave, Route 5-6, the Seafoam Islands, Goldenrod (for now), Rusturf, Mt. Chimney's crater, Spear Pillar, Ice Path, start-up time.
+
+### C-23 Cave mouths on hilltops, with a ridge of rock behind them
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). A mouth whose passage would stand out of the ground opens further along it, and its road runs on to there; the mound over a mouth reaches only as far as the arch shows, and is grass where the ground is. Roads meet a mouth from in front and at its height. Inside a cavern the route has no walls or roof of its own.
+- **Size:** M
+- **Where:** `world/Caves` (`slideMouth`, `rampLength`), `world/RouteNetwork` (`mouthLeads`), `world/Columns` (`weighSays`), `gen/ShapeFunctions` (`inChamber`)
+- **Problem:** Victory Road (-1640, -920), Rock Tunnel (760, -1240), Spear Pillar path (-7004, 11552); Mt. Silver entrance (-1960, -120) and inside (-2181, 22, -242); 2-block steps at mouths and at Route 2's tunnel (-998, -958).
+
+### C-24 Dragon's Den
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). A round cave of radius 120 (about half as wide), domed, a lake 22 deep, an island with the ruins in the middle and nine small ones.
+- **Size:** M
+- **Where:** `world/Caves` (`roundCave`), `tools/atlas/tables.py`
+- **Problem:** Too large; gashes and rock formations in its lake.
+
+### C-25 Signs at cave entrances
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). A wall sign just inside each mouth; no more cave waystones.
+- **Size:** S
+- **Where:** `gen/CaveSigns`
+- **Problem:** Too many waystones.
+
+### R-13 Routes 22-23, 26-27 and 28 don't meet; grass strips in stony peaks
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). A free end joins a route that runs past sooner than another end. Rocky biomes keep bare rock beside a road. The stony peaks are raised.
+- **Size:** S
+- **Where:** `world/RouteNetwork` (`passingRoute`), `gen/SurfacePaint` (`rocky`), `regions/source/region-plans.json`
+- **Problem:** (-1371, 101, -248).
+
+### R-14 Cave mouths beside a town with no road
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). A short road to the town's edge; the ridge at Oreburgh Gate is raised out of the water.
+- **Size:** S
+- **Where:** `world/RouteNetwork` (`townSpurs`), `regions/source/region-plans.json`
+- **Problem:** Oreburgh Gate.
+
+### R-15 Route 45-46 up, down and up again
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). A hill too high to climb from a town close by is bored through, not climbed and cut back down.
+- **Size:** S
+- **Where:** `world/RoadProfile` (`liftBreaksPins`)
+- **Problem:** (-2736, 147, -779).
+
+### G-11 Random structures on jagged slopes
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). They are not placed where the ground under a third or more of their pieces is too steep.
+- **Size:** S
+- **Where:** `gen/SteepGround`
+
+### G-12 Sand right beside Mt. Chimney's crater
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Two to three tiles of ash savanna between them.
+- **Size:** S
+- **Where:** `regions/source/region-plans.json`
+
+### L-09 Drops at the Lake of Rage's edge
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Where the land falls away below the water, the bank stays level 18 blocks out before it slopes down.
+- **Size:** S
+- **Where:** `world/Columns` (`lake`)
+
+### M-05 Spear Pillar's flat area 30% too large
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Radius 64, was 92.
+- **Size:** S
+- **Where:** `tools/atlas/places.py`
+
+### P-19 Dragon's Den and Lake of Rage spawns
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Den: Dratini common and uncommon, Dragonite uncommon at 50-70, other dragons rare and ultra-rare, with Dreepy and Bagon. Lake: only Magikarp (60) and Gyarados (40) common.
+- **Size:** S
+- **Where:** `tools/gen_cave_biomes.py` (`EXACT`), `tools/gen_lake_biomes.py`
+
+### T-16 Freezes entering a town
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). At most 10 village layouts are tried, was 48 (Lavaridge took 89 s).
+- **Size:** S
+- **Where:** `gen/TownAssembly`
+
+---
+
 ## 2026-12-08 playtest
 
 World `Cobble Regions 1208`, seed 2845565809 (Kanto–Johto only; cave mouths regenerated with C-13's fix). Times name
@@ -112,12 +185,12 @@ that session's screenshots (`2026-12-08_HH.MM.SS.png`, not in the repo).
 - **Problem:** (-1770, -1559).
 
 ### H-05 Cerulean's gym floats over the town
-- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. COBBLEVERSE's gym template is a whole round island with no door; it was set down by its bottom. A template with no entrance now uses the depth in its own structure file.
+- **Status:** fixed in code (claude, 2026-12-09), confirmed in game (maintainer, 2026-12-09). COBBLEVERSE's gym template is a whole round island with no door; it was set down by its bottom. A template with no entrance now uses the depth in its own structure file.
 - **Size:** S
 - **Where:** `world/StructureReference`, `gen/TownAssembly`
 
 ### P-17 Articuno's tower on the Seafoam Islands
-- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. New maps only: on the eastern islet, about (-200, 1400).
+- **Status:** fixed in code (claude, 2026-12-09), confirmed in game (maintainer, 2026-12-09). New maps only: on the eastern islet, about (-200, 1400).
 - **Size:** S
 - **Where:** `regions/source/region-plans.json`
 
@@ -854,7 +927,7 @@ These two causes are behind many sightings in later steps. Finish them first.
   `-Dcobbleregions.naturalCaves=off` or a name list limits them; chambers along a route's own middle stay replaced by
   side caverns (`-Dcobbleregions.routeChambers`, the maintainer's 2026-12-04 call). Walkways over chambers now get rock
   rails (C-02 deck edges). Needs an in-game look. Earlier: before/after renders for review 2026-12-04,
-  `Pictures/Cobble Regions/views/caves`. Square roof drops of about 20 blocks in Dark Cave's chambers (`Places.coverGround` took the plain lowest 8-block grid estimate) fixed 2026-12-04: a low reading now fades with distance, making a rounded bulge. Cave waystones: one just inside each surface mouth of a cave route (`Waystones.placeCaves`). Surface entrances done (2026-12-03): every cavern is reached by a cave route or an entrance
+  `Pictures/Cobble Regions/views/caves`. Square roof drops of about 20 blocks in Dark Cave's chambers (`Places.coverGround` took the plain lowest 8-block grid estimate) fixed 2026-12-04: a low reading now fades with distance, making a rounded bulge. Cave waystones (replaced by signs, C-25). Surface entrances done (2026-12-03): every cavern is reached by a cave route or an entrance
   passage (converter `cave_connectors`). The maintainer's ask for the rest: "really large natural caves, with
   lanterns in them and more structures", like the huge caves found in the wild; the cave route goes through, "with
   bridges/cave floor", with "some forks in the route going through the cave"; special ones get block replacement; not
@@ -1362,7 +1435,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** it stands on blended ground with no pit and no snow.
 
 ### P-07 Mt. Chimney cable car that helps
-- **Status:** todo
+- **Status:** part done: the car in each station teleports to the other (pressure plate and command block, `gen/CableCar`, claude 2026-12-09, in-game check owed); on a server it needs `enable-command-block=true`. The stations' places are still todo
 - **Size:** M (with M-02)
 - **Where:** `gen/SetPieces`, `gen/LeagueLink` (teleport pattern)
 - **Problem:** 10.31.14: base -4254,64,4307 and summit -4254,117,4247 are only 60 blocks apart, far below the

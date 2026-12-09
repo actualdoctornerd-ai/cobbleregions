@@ -346,7 +346,8 @@ public final class CavePaint {
             lid = y;
             if (!roofed && y >= roof + 6 && st.getFluidState().isEmpty()) break; // open air over the cavern: no roof
         }
-        if (!roofed || Ground.topBlock(chunk, m, x, z, chunk.getMaxBuildHeight() - 1) < roof) return;
+        if (c.cavern().round > 0) lid = roof;   // deep under the ground all over (C-24): nothing left half drained or unflooded
+        else if (!roofed || Ground.topBlock(chunk, m, x, z, chunk.getMaxBuildHeight() - 1) < roof) return;
         for (int y = floor; y < Math.max(c.cavernTop(), lid); y++) {
             m.set(x, y, z);
             if (!chunk.getBlockState(m).getFluidState().isEmpty()) chunk.setBlockState(m, Blocks.CAVE_AIR.defaultBlockState(), false);

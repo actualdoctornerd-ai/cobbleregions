@@ -282,11 +282,9 @@
    "biome": "terralith:ashen_savanna"
   },
   "Ū": "terralith:ashen_savanna",
-  "š": "terralith:desert_canyon",
   "Ĵ": "terralith:amethyst_rainforest",
   "Ħ": "minecraft:windswept_savanna",
   "ň": "terralith:hot_shrubland",
-  "Ř": "terralith:bryce_canyon",
   "ũ": "terralith:rocky_jungle",
   "Ě": "minecraft:savanna_plateau",
   "ű": "terralith:lush_desert",
@@ -508,9 +506,6 @@
   "terralith:brushland": [
    "minecraft:savanna"
   ],
-  "terralith:bryce_canyon": [
-   "minecraft:eroded_badlands"
-  ],
   "terralith:caldera": [
    "minecraft:stony_peaks"
   ],
@@ -519,9 +514,6 @@
   ],
   "terralith:cold_shrubland": [
    "minecraft:snowy_plains"
-  ],
-  "terralith:desert_canyon": [
-   "minecraft:badlands"
   ],
   "terralith:desert_oasis": [
    "minecraft:desert"

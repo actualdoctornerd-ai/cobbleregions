@@ -71,6 +71,13 @@ public final class Columns {
     /** How far past a bridge's end the road's fill slopes down to the ground under the deck (deckRoad). */
     static final double ABUTMENT = 12;
 
+    /** Blocks along a road within which its segments compete for a column's height, and how fast a farther one's say falls
+     *  (slower the further the column lies to the side: inside a bend every segment is about as far). */
+    static final double SAY_REACH = 30, SAY_SPREAD = 4;
+
+    /** How far out a round lake's bank stays level where the land beyond falls away (L-09). */
+    static final double LAKE_BROW = 18;
+
     /** Weight of a ridge tunnel's grade in the height of the open road at its mouth: a road segment's own there. */
     static final double BORE_WEIGHT = 1 + 1e-4;
 
@@ -158,6 +165,8 @@ public final class Columns {
         double abutW = 0, abutCore = 0, abutAccW = 0, abutAccH = 0, abutGradeH = 0; // the fill's end slope at a bridge's ends
         double deckIn = 0, deckLen = 0;            // how far inside the deck road's span this column is, and the span's length
         double boreAccW = 0, boreAccH = 0;         // the road's grade in a ridge tunnel, for the open road at its mouth
+        // each road segment's say in this column's road height (settleRoads): {road, arc length, distance, weight, height, grade, held}
+        final List<double[]> says = new ArrayList<>();
         double boreD = Double.MAX_VALUE, otherD = Double.MAX_VALUE; // distance to a ridge tunnel's line / to the open road
         int bridge = 0;
         Road road = null; Town town = null; Tunnel tunnel = null; Cavern cavern = null; River river = null;
@@ -261,7 +270,7 @@ public final class Columns {
                 if (p[0] < bt.halfWidth + MAX_MARGIN) boreD = Math.min(boreD, p[0]); // the corridor width over the passage
                 // The open road just outside takes its height from the segments round it: with the ones in here left out it
                 // was the mean of the uphill (or downhill) side only, a 2-3 block step at the mouth of a sloping tunnel.
-                if (edge <= SHOULDER) { boreAccW += BORE_WEIGHT; boreAccH += BORE_WEIGHT * h; }
+                if (edge <= SHOULDER) says.add(new double[]{ref[1], sArc, p[0], BORE_WEIGHT, h, h, 2});
                 return;
             }
             otherD = Math.min(otherD, p[0]);
@@ -291,11 +300,11 @@ public final class Columns {
                 // Corridor height, blended over every road segment near here, weighted towards the one whose core is
                 // nearest (two routes meeting at different grades slope into each other instead of meeting in a wall).
                 double k4 = cor[0] * (Math.pow(cor[1], 4) + 1e-4);
-                roadAccW += k4; roadAccH += k4 * cor[2]; roadGradeH += k4 * h;
+                says.add(new double[]{ref[1], sArc, p[0], k4, cor[2], h, 0});
                 roadW = Math.max(roadW, cor[0]); roadCore = Math.max(roadCore, cor[1]);
             } else {
                 double k4 = cor[0] * (Math.pow(cor[1], 4) + 1e-4);
-                heldAccW += k4; heldAccH += k4 * cor[2]; heldGradeH += k4 * h;
+                says.add(new double[]{ref[1], sArc, p[0], k4, cor[2], h, 1});
                 heldW = Math.max(heldW, cor[0]); heldCore = Math.max(heldCore, cor[1]);
                 // the fill's end slope beside and under the deck's first blocks (the abutment)
                 double run = Math.min(ABUTMENT, deckLen / 3), keep = 1 - smoothstep(0, run, deckIn);
@@ -368,6 +377,14 @@ public final class Columns {
             double e = host.caveWork.insideCavern(cv, x, z);
             if (e > 0 && cv.natural) { if (e > natE) { natE = e; natCavern = cv; } return; }
             if (e > 0) {
+                if (cv.round > 0) {
+                    double[] rc = host.caveWork.roundCave(cv, x, z);
+                    if (rc == null) return;
+                    double top = Math.min(rc[1], host.townShape.naturalNear(x, z) - CAVERN_COVER);
+                    if (top < rc[0] + 3) return;
+                    cavern = cv; cavernFloor = rc[0]; cavernTop = top;
+                    return;
+                }
                 double cf = host.caveWork.cavernFloor(cv);
                 // Rock cover: the cavern's one floor level comes from the ground at its centre, so cells reaching under
                 // lower ground would open to the sky (a stone sheet with lanterns over the land north of Saffron).
@@ -425,10 +442,14 @@ public final class Columns {
                 // meets it at the bank's outer edge instead of leaving a wall at the fade (seed 1: 130 high).
                 double level = host.waterWork.lakeLevel(lk), d = -e, nat = host.townShape.naturalNear(x, z);
                 double bankW = Math.max(lk.bank, Math.min(LAKE_BANK_MAX, Math.abs(nat - level - 1) * LAKE_SLOPE));
+                // L-09: where the land falls away below the water (a gully, a valley head by the shore) the bank stays level a
+                // way out before it goes down, wide enough to walk round the lake and never a drop at the water's edge.
+                boolean falls = nat < level;
+                if (falls) bankW = Math.min(LAKE_BANK_MAX, Math.max(LAKE_BROW * 3, LAKE_BROW + (level - nat) * LAKE_SLOPE));
                 double w = d <= bankW ? 1 : 1 - smoothstep(bankW, bankW + LAKE_FADE, d);
                 if (w > 0 && w >= riverW) {
                     riverW = w;
-                    riverH = level + 1 + (nat - level - 1) * smoothstep(0, bankW, d);
+                    riverH = level + 1 + (nat - level - 1) * smoothstep(falls ? LAKE_BROW * Math.min(1, (level - nat) / 8) : 0, bankW, d);
                     if (d < 4) riverH = Math.max(riverH, level + 1);   // a low lip holds the water where the ground falls away
                 }
                 return;
@@ -473,8 +494,27 @@ public final class Columns {
             }
         }
 
+        /**
+         * The road heights here, each segment counting the less the further along the road it lies from this column's
+         * nearest point on it (within SAY_REACH; the other leg of a bend keeps its full say, so no wall rises between two
+         * legs). Counted alike, the segments within ~9 blocks gave the road's mean height there; at an end, where the road
+         * has only one side, that mean lay 2-3 blocks under (or over) the end: a 2-block jump into every cave mouth and ridge
+         * tunnel (C-20, C-23).
+         */
+        private void weighSays() {
+            for (double[] a : says) {
+                double near = a[2];
+                for (double[] b : says) if (b[0] == a[0] && Math.abs(b[1] - a[1]) < SAY_REACH && b[2] < near) near = b[2];
+                double w = a[3] * Math.exp(-Math.min(30, (a[2] * a[2] - near * near) / (SAY_SPREAD + near * near / 8)));
+                if (a[6] == 2) { boreAccW += w; boreAccH += w * a[4]; }
+                else if (a[6] == 1) { heldAccW += w; heldAccH += w * a[4]; heldGradeH += w * a[5]; }
+                else { roadAccW += w; roadAccH += w * a[4]; roadGradeH += w * a[5]; }
+            }
+        }
+
         /** The road corridor's blended height and grade, and which of a pad, a deck or a water crossing holds the road. */
         void settleRoads() {
+            weighSays();
             // A roadside Pokemon Center pad is flat at the road's grade by the pad; on the road itself the road's own grade wins.
             // Over a ridge tunnel the hill stays: no other segment of the road may shape the ground above the passage.
             // The deck road's held-back corridor still shapes a column on its road that gets no deck after all (another road

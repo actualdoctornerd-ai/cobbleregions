@@ -49,6 +49,7 @@ public final class Caves {
     double insideCavern(Cavern cv, double x, double z) {
         int c0 = host.col(x), r0 = host.row(z);
         if (r0 < 0 || c0 < 0 || r0 >= host.lm.rows || c0 >= host.lm.cols || !cv.member[r0 * host.lm.cols + c0]) return 0;
+        if (cv.round > 0) return Math.max(0, roundRadius(cv, x, z) - Math.hypot(x - cv.cx, z - cv.cz));
         double best = 3.0 * host.lm.cell;
         for (int dr = -2; dr <= 2; dr++) for (int dc = -2; dc <= 2; dc++) {
             int r = r0 + dr, c = c0 + dc;
@@ -61,6 +62,48 @@ public final class Caves {
         }
         return best;
     }
+
+    /** A round cave's radius in the direction of (x, z): its wall wanders a few blocks. */
+    static double roundRadius(Cavern cv, double x, double z) {
+        double a = Math.atan2(z - cv.cz, x - cv.cx);
+        int h = cv.name.hashCode();
+        return cv.round * (1 + 0.05 * Math.sin(3 * a + (h & 7)) + 0.03 * Math.sin(7 * a + ((h >> 3) & 7)));
+    }
+
+    /** How far inside a round cave's edge its passage comes out (C-24), and the radius of the dry shore there. */
+    static final double ROUND_SHORE = 20, ROUND_LANDING = 22;
+    /** The small islands round the middle one: how many, and their radii. */
+    static final int ROUND_ISLANDS = 9;
+    static final double ROUND_ISLE_MIN = 4, ROUND_ISLE_MAX = 9;
+
+    /**
+     * C-24: a round cave's {floor, roof} at (x, z), or null outside it: a squashed sphere, the dome `height` blocks high
+     * over the dry level and the lake's bowl `pool` blocks deep under it. Dry: the middle island (`island` blocks in radius),
+     * small islands scattered round it, and the shore where the passage comes in.
+     */
+    double[] roundCave(Cavern cv, double x, double z) {
+        double d = Math.hypot(x - cv.cx, z - cv.cz), u = d / roundRadius(cv, x, z);
+        if (u >= 1) return null;
+        double base = Math.floor(cavernFloor(cv)), dome = Math.sqrt(1 - u * u);
+        double roof = base + 2 + cv.height * dome + 1.5 * edgeNoise(x, z, 43) * smoothstep(0, 0.3, 1 - u);
+        double up = Math.max(island(d, cv.island), 0);
+        if (!Double.isNaN(cv.inX)) up = Math.max(up, island(Math.hypot(x - cv.inX, z - cv.inZ), ROUND_LANDING));
+        int h = cv.name.hashCode();
+        for (int i = 0; i < ROUND_ISLANDS; i++) {
+            long k = (h * 31L + i) * 0x9E3779B97F4A7C15L;
+            k ^= k >>> 31; k *= 0xBF58476D1CE4E5B9L; k ^= k >>> 29;
+            double u1 = (k & 0xffff) / 65536.0, u2 = (k >>> 16 & 0xffff) / 65536.0, u3 = (k >>> 32 & 0xffff) / 65536.0;
+            double a = (i + 0.2 + 0.6 * u1) * Math.PI * 2 / ROUND_ISLANDS, r = cv.round * (0.36 + 0.42 * u2);
+            double ix = cv.cx + Math.cos(a) * r, iz = cv.cz + Math.sin(a) * r;
+            up = Math.max(up, island(Math.hypot(x - ix, z - iz) + 2 * edgeNoise(x, z, 9), ROUND_ISLE_MIN + (ROUND_ISLE_MAX - ROUND_ISLE_MIN) * u3));
+        }
+        double bowl = cv.pool * Math.min(1, dome * 1.1);
+        double floor = Math.round(base - bowl * (1 - up) );
+        return new double[]{Math.max(floor, host.estimator == null ? -54 : host.estimator.minY() + 8), roof};
+    }
+
+    /** 1 on an island of radius r, sloping to 0 over the water beside it. */
+    private static double island(double d, double r) { return 1 - smoothstep(r, r + 10 + r * 0.4, d); }
 
     /** Cavern floor: `depth` below the natural ground at its centre (never into the bottom 10 blocks of the world). */
 
@@ -235,7 +278,7 @@ public final class Caves {
         // TUNNEL_COVER blocks of ground over the arch, ramping down from each surface entrance.
         double ground = tunnelGround(t, s);
         double ramp = t.cave
-                ? Math.min(t.endA != null ? 1 : rampShape(s, rampLength(t, true)), t.endB != null ? 1 : rampShape(t.length() - s, rampLength(t, false)))
+                ? Math.min(t.endA != null ? 1 : smoothstep(0, MOUTH_DIVE, s), t.endB != null ? 1 : smoothstep(0, MOUTH_DIVE, t.length() - s))
                 : smoothstep(0, 40, Math.min(t.endA != null ? 1e9 : s, t.endB != null ? 1e9 : t.length() - s));
         return base * (1 - ramp) + Math.min(base, ground - TUNNEL_COVER) * ramp;
     }
@@ -348,8 +391,92 @@ public final class Caves {
                         t.name, atA ? "A" : "B", (int) buried, (int) hit[2], (int) hit[0], (int) hit[1]);
             }
         }
-        return moved;
+        boolean slid = false;
+        for (Tunnel t : host.tunnels) if (t.cave) for (boolean atA : new boolean[]{true, false}) if (slideMouth(t, atA)) slid = true;
+        // a cavern's floor reads the roads over it: grades worked out on the way, before the last mouth moved, are dropped
+        if (slid) for (Road r : host.roads) { r.profile = null; r.nodeHeight = new Double[r.nx.length]; }
+        return moved || slid;
     }
+
+    /**
+     * C-23: a surface mouth whose passage would stand out of the ground behind it opens further along the passage instead,
+     * where the ground does cover it; the road that meets it runs on over land to there. The map can only say on which tile
+     * a mouth lies: where that tile came out as a hilltop, the passage fell away behind the mouth slower than the land did,
+     * and a ridge of rock up to 200 blocks long followed it down over the country (Victory Road's south mouth, Rock Tunnel,
+     * Spear Pillar's path). Returns whether the mouth moved.
+     */
+    boolean slideMouth(Tunnel t, boolean atA) {
+        if (!t.surfaceEnd(atA)) return false;
+        double L = t.length(), far = Math.min(Math.min(L * SLIDE_SHARE, SLIDE_MAX), L - SLIDE_KEEP);
+        Road road = null; boolean start = false;
+        for (Road r : host.roads) for (int i = 0; i < r.nx.length; i++) {
+            if (r.nodeAnchor[i] != t || t.nearerA(r.nx[i], r.nz[i]) != atA) continue;
+            if (road != null || i != 0 && i != r.nx.length - 1) return false;   // a road that runs past it, or two roads: it stays
+            road = r; start = i == 0;
+        }
+        for (Trail tr : host.trails) if (tr.tunnel == t) far = Math.min(far, (atA ? tr.s : L - tr.s) - 40);
+        if (far < 16) return false;
+        double here = exposure(t, atA, 0);
+        if (here < SLIDE_FROM) return false;
+        double best = here, at = 0;
+        for (double d = 16; d <= far; d += 8) {
+            double[] q = t.pointAt(atA ? d : L - d);
+            double g = host.estimate(q[0], q[1]);
+            if (g <= host.seaLevel() + 1 || !Double.isNaN(host.waterWork.waterTop(q[0], q[1]))) continue;
+            double e = exposure(t, atA, d);
+            if (e + d * 0.15 < best) { best = e + d * 0.15; at = d; }
+        }
+        if (at == 0 || exposure(t, atA, at) > here * 0.6) {
+            CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} stands out of the ground behind it ({}); no better spot along the passage",
+                    t.name, atA ? "A" : "B", (int) here);
+            return false;
+        }
+        List<double[]> path = new ArrayList<>();
+        int k = (int) Math.ceil(at / 8);
+        for (int i = 1; i <= k; i++) { double d = at * i / k; path.add(t.pointAt(atA ? d : L - d)); }
+        if (road != null) {
+            double added = road.extendEnd(start, path);
+            if (start) for (Road r : host.roads) for (int i = 0; i < r.nodeAnchor.length; i++)
+                if (r.nodeAnchor[i] instanceof Junction j && j.road() == road) r.nodeAnchor[i] = new Junction(road, j.s() + added);
+        }
+        if (atA) for (Trail tr : host.trails) if (tr.tunnel == t) tr.s -= at;
+        CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} at {} {} stood out of the ground behind it; it opens {} blocks further in, at {} {}{} (C-23)",
+                t.name, atA ? "A" : "B", (int) (atA ? t.ax : t.bx), (int) (atA ? t.az : t.bz), (int) at,
+                (int) path.get(k - 1)[0], (int) path.get(k - 1)[1], road == null ? "" : ", and " + road.name + " runs on to it");
+        t.trimEnd(atA, atA ? at : L - at);
+        host.tunnelBounds.remove(t);
+        return true;
+    }
+
+    /**
+     * How much of the passage would stand out of the ground behind a mouth opened `d` blocks in from the end: the height of
+     * its arch over the land, past what a mouth's own short mound hides, summed along the passage (blocks x blocks) until
+     * the land has covered it for a good stretch. The floor falls at most CLIMB_GRADE from the mouth.
+     */
+    double exposure(Tunnel t, boolean atA, double d) {
+        double L = t.length();
+        double[] m = t.pointAt(atA ? d : L - d);
+        double f = mouthFloorAt(t, atA, m[0], m[1], null), sum = 0;
+        Cavern to = atA ? t.endB : t.endA;
+        double other = to != null ? cavernFloor(to) : mouthFloor(atA ? t.bx : t.ax, atA ? t.bz : t.az);
+        int covered = 0;
+        for (double e = 16; e <= Math.min(SLIDE_LOOK, L - d - 24) && covered < 8; e += 8) {
+            double[] q = t.pointAt(atA ? d + e : L - d - e);
+            double hw = t.halfWidth, g = host.estimate(q[0], q[1]);
+            g = Math.min(g, Math.min(host.estimate(q[0] - q[3] * hw, q[1] + q[2] * hw), host.estimate(q[0] + q[3] * hw, q[1] - q[2] * hw)));
+            double low = Math.max(f - CLIMB_GRADE * e, other - CLIMB_GRADE * (L - d - e));
+            double out = low + TUNNEL_ARCH + 3 - g - Math.max(0, MOUND_HIDES - CLIMB_GRADE * e);
+            if (out > 2) { sum += out * 8; covered = 0; } else covered++;
+        }
+        return sum;
+    }
+
+    /** A mouth is moved only if at least this much of its passage stands out of the ground (exposure). */
+    static final double SLIDE_FROM = 240;
+    /** How far along the passage a mouth may move: a share of it, in blocks, and the passage that must be left. */
+    static final double SLIDE_SHARE = 0.6, SLIDE_MAX = 400, SLIDE_KEEP = 80;
+    /** How far behind a mouth exposure looks, and the arch height a mouth's own mound accounts for at its face. */
+    static final double SLIDE_LOOK = 260, MOUND_HIDES = Caves.TUNNEL_ARCH + 3;
 
     /**
      * A cavern's passage up to a surface mouth no road runs to, that can't help coming out of the ground on its way (its
@@ -595,21 +722,25 @@ public final class Caves {
     double rampLength(Tunnel t, boolean atA) {
         Double v = atA ? t.rampA : t.rampB;
         if (v != null) return v;
-        double floor = atA ? (t.floorA != null ? t.floorA : mouthFloor(t, true)) : (t.floorB != null ? t.floorB : mouthFloor(t, false));
-        double low = Double.MAX_VALUE, L = t.length();
-        for (double d = 0; d <= Math.min(L, MAX_RAMP); d += 16) low = Math.min(low, tunnelGround(t, atA ? d : L - d) - TUNNEL_COVER);
-        double drop = Math.max(0, floor - low);
-        v = Math.max(TUNNEL_RAMP, Math.min(Math.min(MAX_RAMP, L * MAX_RAMP_SHARE), drop * 1.2 / RAMP_GRADE));
+        // C-23: the passage goes under as soon as a walkable floor can (floorProfile's CLIMB_GRADE); the mound over it reaches
+        // only as far as its arch stands out of the ground. It used to come down over 130-400 blocks, whatever the land did.
+        double L = t.length(), end = Math.min(MAX_RAMP, L * MAX_RAMP_SHARE);
+        v = MOUND_MIN;
+        while (v < end) {
+            double s = atA ? v : L - v;
+            double[] q = t.pointAt(s);
+            double hw = t.halfWidth, g = host.estimate(q[0], q[1]);
+            g = Math.min(g, Math.min(host.estimate(q[0] - q[3] * hw, q[1] + q[2] * hw), host.estimate(q[0] + q[3] * hw, q[1] - q[2] * hw)));
+            if (tunnelFloor(t, s) + TUNNEL_ARCH + 3 <= g) break;
+            v += 4;
+        }
         if (host.estimator != null) { if (atA) t.rampA = v; else t.rampB = v; }
         return v;
     }
 
-    /** A mouth ramp's progress at distance d from the mouth: an S-curve for the usual ramp; for a stretched one, mostly
-     *  straight (its steepest part only ~1.2x its average grade instead of 1.5x). */
-    static double rampShape(double d, double len) {
-        double u = Math.max(0, Math.min(1, d / len));
-        return len <= TUNNEL_RAMP ? smoothstep(0, len, d) : (smoothstep(0, 1, u) + 2 * u) / 3;
-    }
+    /** Over this many blocks from a mouth the floor asked for goes from the mouth's to its covered depth (as fast as it may:
+     *  floorProfile holds it to CLIMB_GRADE), and the least a mouth's mound reaches behind its face. */
+    static final double MOUTH_DIVE = 30, MOUND_MIN = 24;
 
     /**
      * The level approach in front of a surface mouth: {weight, height} at (x, z), or null. Out along the mouth's outward
@@ -636,10 +767,13 @@ public final class Caves {
      */
     double apronLength(Tunnel t, boolean atA) { return MAX_APRON; }
 
-    /** How fast a mouth's mound falls in front of its face (blocks per block out). */
-    static final double MOUND_AHEAD = 2.5;
+    /** How fast a mouth's mound falls in front of its face (blocks per block out): at once. At 2.5 the corners of the face
+     *  came down either side of the way in as a row of stepped pillars (Victory Road's League mouth, C-23). */
+    static final double MOUND_AHEAD = 9;
+    /** Blocks over which a mound's far end sinks into the land. */
+    static final double MOUND_TAIL = 16;
     /** Extra fall of a mouth mound's flanks at its face (blocks per block), fading out over MOUND_NOSE_LEN blocks behind it. */
-    static final double MOUND_NOSE = 1.6, MOUND_NOSE_LEN = 24;
+    static final double MOUND_NOSE = 1.6, MOUND_NOSE_LEN = 40;
 
     /** Rock over a cave route's floor under open land: the arch (TUNNEL_ARCH) plus 7. */
     static final double TUNNEL_COVER = 7 + 14;
@@ -675,7 +809,7 @@ public final class Caves {
     double mouthMound(Tunnel t, int seg, double[] p, double sArc, double x, double z) {
         double fromA = t.endA == null ? sArc : Double.MAX_VALUE, fromB = t.endB == null ? t.length() - sArc : Double.MAX_VALUE;
         double e = Math.min(fromA, fromB);
-        double reach = rampLength(t, fromA <= fromB) + 10;
+        double reach = rampLength(t, fromA <= fromB) + MOUND_TAIL;
         if (e > reach) return Double.NEGATIVE_INFINITY;
         double top = tunnelFloor(t, sArc) + TUNNEL_ARCH + MOUND_COVER;
         double lat = p[0], ahead = 0;
@@ -696,18 +830,18 @@ public final class Caves {
             // R-07: a ragged flank instead of an even ridge: the side falls off sooner in places (never later, so
             // the mound stays inside its indexed reach) and carries lumps that grow away from the passage (none over it)
             side *= 1.15 + 0.15 * edgeNoise(x, z, 8);
-            lump = MOUND_LUMP * edgeNoise(x, z, 9) * smoothstep(2, 14, side);
+            lump = ahead > 0 ? 0 : MOUND_LUMP * edgeNoise(x, z, 9) * smoothstep(2, 14, side);
         }
         // a rocky mouth: the flanks fall away sooner into the crags round it, in bigger lumps (no smooth hump)
         double rock = mouthRock(t, atA);
-        if (rock > 0 && side > 0) lump += rock * ROCK_LUMP * edgeNoise(x * 1.7, z * 1.7, 10) * smoothstep(1, 8, side);
+        if (rock > 0 && side > 0 && ahead <= 0) lump += rock * ROCK_LUMP * edgeNoise(x * 1.7, z * 1.7, 10) * smoothstep(1, 8, side);
         // C-15: near the face the flanks fall MOUND_NOSE more per block, so the mound ends in a rounded nose; at MOUND_SLOPE
         // alone its full-height face ran ~30 blocks out either side of the level step, as wedges ("wings") on the flat
         // ground there (Victory Road's League mouth). In front of the mouth it falls MOUND_AHEAD per block.
         double nose = MOUND_NOSE * (1 - smoothstep(0, MOUND_NOSE_LEN, -ahead));
         double h = top - side * (MOUND_SLOPE + nose + rock * ROCK_SLOPE) - Math.max(0, ahead) * MOUND_AHEAD + lump;
         // Past the ramp the passage is deep enough on its own: the mound sinks back into the land.
-        double fade = 1 - smoothstep(reach - 30, reach, e);
+        double fade = 1 - smoothstep(reach - MOUND_TAIL, reach, e);
         return h - (1 - fade) * 40;
     }
 

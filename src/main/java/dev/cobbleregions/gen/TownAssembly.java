@@ -219,7 +219,8 @@ public final class TownAssembly {
         List<String> require = dev.cobbleregions.world.Availability.satisfiable(rq.require());
         StructureStart best = null;
         int bestScore = -1, bestCount = -1, tries = 0;
-        for (int attempt = 0; attempt < 48; attempt++) {
+        int stale = 0;
+        for (int attempt = 0; attempt < MAX_LAYOUTS && stale < STALE_LAYOUTS; attempt++, stale++) {
             long seed = state.getLevelSeed() + attempt * 0x9E3779B97F4A7C15L;
             StructureStart st = forcedGenerate(structure, access, gen, state, templates, seed, chunk);
             tries++;
@@ -231,7 +232,7 @@ public final class TownAssembly {
                 for (String alt : req.toLowerCase(Locale.ROOT).split("\\|")) if (names.indexOf(alt) >= 0) { score++; break; }
             }
             int count = town == null ? MIN_TOWN_BUILDINGS : Math.min(MIN_TOWN_BUILDINGS, townBuildings(st, town, townPlaces));
-            if (score > bestScore || (score == bestScore && count > bestCount)) { best = st; bestScore = score; bestCount = count; }
+            if (score > bestScore || (score == bestScore && count > bestCount)) { best = st; bestScore = score; bestCount = count; stale = -1; }
             if (score == require.size() && count >= MIN_TOWN_BUILDINGS) break;
             if (attempt >= 3 && bestScore == 0 && bestCount >= MIN_TOWN_BUILDINGS) break; // this style has none of them; CobbleRegions adds them
         }
@@ -247,6 +248,13 @@ public final class TownAssembly {
         }
         return best;
     }
+
+    /**
+     * T-16: layouts tried for a town, and how many in a row without a better one before it makes do. A layout takes a second
+     * or two, and a village style that can't have one of the buildings asked for was laid out 48 times for it (Lavaridge 89
+     * seconds, Oreburgh 56: the freezes on the way into a town); what is missing is added beside the village anyway.
+     */
+    private static final int MAX_LAYOUTS = 10, STALE_LAYOUTS = 4;
 
     /** Minimum buildings a town's village should have (-Dcobbleregions.minTownBuildings, default 10). */
     private static final int MIN_TOWN_BUILDINGS = Integer.getInteger("cobbleregions.minTownBuildings", 10);

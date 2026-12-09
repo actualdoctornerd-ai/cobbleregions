@@ -19,10 +19,10 @@ public final class Road {
     public final String name;
     final double halfWidth;
     public final String surface;
-    final double[] nx, nz;      // control nodes
-    final Object[] nodeAnchor;  // Town (height = town level), Tunnel (entrance), or null
-    final double[] px, pz, pt;  // smoothed polyline, pt = position along nodes (fractional index)
-    final Double[] nodeHeight;
+    double[] nx, nz;            // control nodes (these and the line are final once the mouths are placed; see extendEnd)
+    Object[] nodeAnchor;  // Town (height = town level), Tunnel (entrance), or null
+    double[] px, pz, pt;  // smoothed polyline, pt = position along nodes (fractional index)
+    Double[] nodeHeight;
     Road(String name, double halfWidth, String surface, double[] nx, double[] nz, Object[] anchor, double[][] poly) {
         this.name = name; this.halfWidth = halfWidth; this.surface = surface;
         this.nx = nx; this.nz = nz; this.nodeAnchor = anchor;
@@ -36,7 +36,7 @@ public final class Road {
         }
         this.minX = minX; this.minZ = minZ; this.maxX = maxX; this.maxZ = maxZ;
     }
-    final double[] ps;                          // arc length at each polyline point
+    double[] ps;                          // arc length at each polyline point
     public volatile double padS = Double.NaN;   // arc length of the route's Pokemon Center pad, if any
     /** Road grade every {@link #profileStep} blocks along the route (smoothed, grade-limited), once estimated. */
     volatile double[] profile;
@@ -64,7 +64,41 @@ public final class Road {
     volatile double[][] bores = new double[0][];
     volatile Tunnel[] boreTunnels = new Tunnel[0];
     int boreAt(double s) { double[][] b = bores; for (int i = 0; i < b.length; i++) if (s >= b[i][0] && s <= b[i][1]) return i; return -1; }
-    final double minX, minZ, maxX, maxZ;        // bounding box of the centre line
+    double minX, minZ, maxX, maxZ;        // bounding box of the centre line
+
+    /**
+     * Run the road on from one end along `path` ({x, z} points, the nearest first) and end it there, the end's anchor with
+     * it. Only before anything has used its profile (Caves.slideMouths). Returns the blocks added; with atStart every arc
+     * length on the road grows by that much.
+     */
+    double extendEnd(boolean atStart, List<double[]> path) {
+        int n = px.length, k = path.size(), m = nx.length;
+        double[] x = new double[n + k], z = new double[n + k], t = new double[n + k];
+        for (int i = 0; i < n; i++) { int j = atStart ? i + k : i; x[j] = px[i]; z[j] = pz[i]; t[j] = pt[i] + (atStart ? 1 : 0); }
+        for (int i = 0; i < k; i++) {
+            int j = atStart ? k - 1 - i : n + i;
+            double f = (i + 1.0) / k;
+            x[j] = path.get(i)[0]; z[j] = path.get(i)[1]; t[j] = atStart ? 1 - f : m - 1 + f;
+        }
+        double[] ax = new double[m + 1], az = new double[m + 1];
+        Object[] an = new Object[m + 1];
+        System.arraycopy(nx, 0, ax, atStart ? 1 : 0, m);
+        System.arraycopy(nz, 0, az, atStart ? 1 : 0, m);
+        System.arraycopy(nodeAnchor, 0, an, atStart ? 1 : 0, m);
+        int end = atStart ? 0 : m, was = atStart ? 1 : m - 1;
+        ax[end] = path.get(k - 1)[0]; az[end] = path.get(k - 1)[1];
+        an[end] = an[was]; an[was] = null;
+        px = x; pz = z; pt = t; nx = ax; nz = az; nodeAnchor = an;
+        nodeHeight = new Double[m + 1];
+        double before = length();
+        ps = new double[n + k];
+        for (int i = 0; i < n + k; i++) {
+            if (i > 0) ps[i] = ps[i - 1] + Math.hypot(x[i] - x[i - 1], z[i] - z[i - 1]);
+            minX = Math.min(minX, x[i]); maxX = Math.max(maxX, x[i]); minZ = Math.min(minZ, z[i]); maxZ = Math.max(maxZ, z[i]);
+        }
+        turnS = null; profile = null;
+        return length() - before;
+    }
 
     public double halfWidth() { return halfWidth; }
     /** What each end is anchored to (Town, Tunnel, LandPad, Junction or none), for audits. */

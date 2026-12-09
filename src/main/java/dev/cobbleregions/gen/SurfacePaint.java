@@ -79,6 +79,7 @@ public final class SurfacePaint {
         BlockState surface, under;
         if (id.contains("badlands") || id.contains("mesa") || id.contains("bryce")) { surface = Blocks.RED_SAND.defaultBlockState(); under = Blocks.RED_SANDSTONE.defaultBlockState(); }
         else if (id.contains("desert") || id.contains("beach") || id.contains("dune") || id.contains("sand")) { surface = Blocks.SAND.defaultBlockState(); under = Blocks.SANDSTONE.defaultBlockState(); }
+        else if (rocky(id)) return;   // bare rock is this biome's ground (stony peaks: grass strips beside every route, R-13)
         else if (biome.value().coldEnoughToSnow(m)) { surface = Blocks.SNOW_BLOCK.defaultBlockState(); under = Blocks.DIRT.defaultBlockState(); }
         else { surface = Blocks.GRASS_BLOCK.defaultBlockState(); under = Blocks.DIRT.defaultBlockState(); }
         chunk.setBlockState(m, surface, false);
@@ -86,6 +87,12 @@ public final class SurfacePaint {
             m.set(x, y, z);
             if (chunk.getBlockState(m).is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)) chunk.setBlockState(m, under, false);
         }
+    }
+
+    /** Whether a biome's own ground is bare rock. */
+    static boolean rocky(String biome) {
+        for (String k : new String[]{"stony", "rocky", "gravelly", "granite", "cliffs", "spires", "jagged", "volcanic", "caldera"}) if (biome.contains(k)) return true;
+        return false;
     }
 
     /**
@@ -134,6 +141,9 @@ public final class SurfacePaint {
         var hm = net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG;
         int top = chunk.getHeight(hm, lx, lz);
         if (top < chunk.getMinBuildHeight()) return;
+        // bare rock all over only where the ground round it is rock too: on a grassy height it stood out grey (C-23)
+        if (mound) mound = rocky(chunk.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(top), QuartPos.fromBlock(z)).unwrapKey()
+                .map(k -> k.location().getPath()).orElse(""));
         int drop = 0;
         for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
             int nx = lx + d[0], nz = lz + d[1];

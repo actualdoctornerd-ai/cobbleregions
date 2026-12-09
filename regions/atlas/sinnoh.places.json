@@ -6790,8 +6790,8 @@
    "placement": "map",
    "allow": [],
    "pad": {
-    "radius": 92,
-    "blend": 32
+    "radius": 64,
+    "blend": 24
    },
    "anchor": "pad",
    "depth": 1,

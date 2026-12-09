@@ -49,7 +49,7 @@ public final class RoadDecorator {
         ChunkPos cp = chunk.getPos();
         WaterDecks.place(s, level, cp); // before the waystones: a Center on the water gets its deck first
         Waystones.place(s, level, cp);
-        Waystones.placeCaves(s, level, cp);
+        CaveSigns.place(s, level, cp);
         PortDecorator.place(s, level, cp);
         SetPieces.decorate(s, level, cp);   // cable car, solar walkway (the Glitter Lighthouse is built with Olivine's pier)
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();

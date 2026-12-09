@@ -125,6 +125,7 @@ Newer-generation additions: Roggenrola (rocky, dazzling), Cryogonal (icy), Toeds
 
 ### Dragon's Den
 - **Cave floor:**
+  - (superseded 2026-12-09: the maintainer's own table, `EXACT` in tools/gen_cave_biomes.py)
   - common: Bagon+ 5, Jangmo-o+ 5
   - rare: Goomy+ 5, Dreepy+ 5, Axew+ 5
   - ultra-rare: Sliggoo+↑ 2, Haxorus+↑ 2, Goodra+↑ 2, Fraxure+↑ 2, Drakloak+↑ 2, Dragapult+↑ 2

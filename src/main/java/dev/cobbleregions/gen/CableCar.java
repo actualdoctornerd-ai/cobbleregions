@@ -83,6 +83,7 @@ final class CableCar {
                         fillDown(level, m, x, b.minY() - 1, z, Blocks.STONE.defaultBlockState(), 24);
                     }
                 place(level, b == baseBox ? BASE : SUMMIT, rot, b, cb);
+                lift(level, b, cb);
             }
             Rotation pr = alongX ? Rotation.NONE : Rotation.CLOCKWISE_90;
             for (BoundingBox b : pylons) {
@@ -115,6 +116,29 @@ final class CableCar {
                 }
             }
             for (BoundingBox g : gondolas) if (g.intersects(cb)) place(level, GONDOLA, alongX ? Rotation.CLOCKWISE_90 : Rotation.NONE, g, cb);
+        }
+
+        /**
+         * P-07: the car standing in each station rides to the other one: a pressure plate on the car's floor, a command
+         * block under it, which teleports whoever stands there to the platform in front of the other station's car (not
+         * onto its plate, or they would ride back at once).
+         */
+        private void lift(WorldGenLevel level, BoundingBox b, BoundingBox cb) {
+            boolean base = b == baseBox;
+            BlockPos car = spot(b, base ? 3 : 15, 3, 13);
+            if (!cb.isInside(car)) return;
+            BlockPos to = spot(base ? summitBox : baseBox, base ? 15 : 3, 4, 10);
+            level.setBlock(car, Blocks.COMMAND_BLOCK.defaultBlockState(), 2);
+            if (level.getBlockEntity(car) instanceof net.minecraft.world.level.block.entity.CommandBlockEntity be)
+                be.getCommandBlock().setCommand("tp @p[distance=..3] " + to.getX() + ".5 " + to.getY() + " " + to.getZ() + ".5");
+            level.setBlock(car.above(), Blocks.STONE_PRESSURE_PLATE.defaultBlockState(), 2);
+        }
+
+        /** A station template's block (x, y, z) in the world. */
+        private BlockPos spot(BoundingBox b, int x, int y, int z) {
+            BlockPos far = StructureTemplate.transform(new BlockPos(18, 0, 19), Mirror.NONE, rot, BlockPos.ZERO);
+            BlockPos o = StructureTemplate.transform(new BlockPos(x, 0, z), Mirror.NONE, rot, BlockPos.ZERO);
+            return new BlockPos(b.minX() + o.getX() - Math.min(0, far.getX()), b.minY() + y, b.minZ() + o.getZ() - Math.min(0, far.getZ()));
         }
 
         boolean inside(int a, int c) {

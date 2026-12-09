@@ -218,6 +218,7 @@ class PortsMixin:
                 cv['sink'] = opts['sink']
             if opts.get('pool'):   # an underground lake round an island (the structure) in the middle, dry ledges at the walls
                 cv['pool'] = opts['pool']; cv['island'] = opts.get('island', 18)
+                if opts.get('round'): cv['round'] = opts['round']   # a round cave this many blocks in radius
             h = opts.get('roof') or max(cv['height'], STRUCTURE_HEIGHT.get(sid, 8) + 4)
             cv['height'] = h
             # Keep the roof (or the structure, where it rises above the roof) under the ground over every cavern cell.

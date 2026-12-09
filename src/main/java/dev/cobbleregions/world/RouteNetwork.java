@@ -535,8 +535,15 @@ public final class RouteNetwork {
                     continue;
                 }
                 if (anchor != null) continue;
-                int bj = nearestRoute(e[0], e[1], i, JOIN_REACH);
-                if (bj < 0 || links.contains((long) bj << 32 | i)) continue; // no cycles: the other route may not join this one
+                // R-13: onto a route that passes by, sooner than end to end onto one that also stops here: Routes 28 and 26-27
+                // both end by Route 22-23, each found the other first, and neither met the route they both lead to.
+                int bj = passingRoute(e[0], e[1], i, PASSING_REACH, links);
+                if (bj < 0) {
+                    java.util.Set<Integer> not = new java.util.HashSet<>();
+                    // no cycles: not a route that already joins this one
+                    while ((bj = nearestRoute(e[0], e[1], i, JOIN_REACH, not)) >= 0 && links.contains((long) bj << 32 | i)) not.add(bj);
+                }
+                if (bj < 0) continue;
                 links.add((long) i << 32 | bj);
                 target[i][end] = bj;
             }
@@ -561,7 +568,8 @@ public final class RouteNetwork {
      */
     void caveSpurs(List<Places.RouteSpec> specs) {
         for (Tunnel t : host.tunnels) {
-            if (!t.cave || t.toward == null) continue;
+            if (!t.cave) continue;
+            if (t.toward == null) { townSpurs(t, specs); continue; }
             Road to = null;
             for (Road r : host.roads) if (r.name.equals(t.toward)) to = r;
             if (to == null) continue;   // a town, an island, a sea route: nothing to join
@@ -586,6 +594,85 @@ public final class RouteNetwork {
                 CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} gets a {}-block side road to {} (C-14)", t.name, atA ? "A" : "B", (int) bd, to.name);
             }
         }
+    }
+
+    /**
+     * R-14: a surface mouth right beside a town, with no road to it, gets a short road to the town's edge, where the town's
+     * streets join it. Where the games put a cave on the route between two towns the map has only the cave's tiles there:
+     * Oreburgh Gate fills all of Route 203, so both its mouths stood alone between Jubilife and Oreburgh.
+     */
+    private void townSpurs(Tunnel t, List<Places.RouteSpec> specs) {
+        for (boolean atA : new boolean[]{true, false}) {
+            if (!t.surfaceEnd(atA) || t.lone || host.caveWork.roadAtEnd(t, atA)) continue;
+            double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
+            int[] rc = {host.row(mz), host.col(mx)};
+            Town tn = adjacentTown(rc);
+            if (tn == null || tn.onWater) continue;
+            double[] e = edgePoint(rc, tn);
+            List<double[]> nodes = new ArrayList<>(List.of(new double[]{mx, mz}, e));
+            List<Object> anchors = new ArrayList<>(java.util.Arrays.asList(t, tn));
+            Places.RouteSpec sp = host.new RouteSpec(t.name + " path", Places.MIN_ROAD_WIDTH / 2 + 1, null, nodes, anchors);
+            host.roads.add(sp.build());
+            specs.add(sp);
+            CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} gets a {}-block road to {} (R-14)", t.name, atA ? "A" : "B", (int) Math.hypot(e[0] - mx, e[1] - mz), tn.name);
+        }
+    }
+
+    /** How far straight out of a mouth its road runs before it turns (mouthLeads). */
+    static final double MOUTH_LEAD = 40;
+
+    /**
+     * C-23: a road meets a cave mouth from in front. The map joins a route to the mouth's tile from whichever side it comes,
+     * so a route that came over the hill the mouth is in ended on top of the mouth (Route 28 at Mt. Silver). The road gets a
+     * point MOUTH_LEAD blocks straight out from the mouth and, if it comes from behind, one out to that side of it first.
+     */
+    void mouthLeads(List<Places.RouteSpec> specs) {
+        for (int i = 0; i < specs.size(); i++) {
+            Places.RouteSpec sp = specs.get(i);
+            boolean changed = false;
+            for (boolean first : new boolean[]{true, false}) {
+                int n = sp.nodes.size(), k = first ? 0 : n - 1;
+                if (n < 2 || !(sp.anchors.get(k) instanceof Tunnel t) || !t.cave) continue;
+                double[] m0 = sp.nodes.get(k);
+                boolean atA = t.nearerA(m0[0], m0[1]);
+                if (!t.surfaceEnd(atA)) continue;
+                double[] m = Places.mouthDir(t, atA), lead = {m[0] + m[2] * MOUTH_LEAD, m[1] + m[3] * MOUTH_LEAD};
+                if (!dryLand(lead)) continue;
+                // tile centres right by the mouth give way to the lead
+                while (sp.nodes.size() > 2) {
+                    int j = first ? 1 : sp.nodes.size() - 2;
+                    double[] nd = sp.nodes.get(j);
+                    if (sp.anchors.get(j) != null || Math.hypot(nd[0] - m[0], nd[1] - m[1]) > MOUTH_LEAD * 1.4) break;
+                    sp.nodes.remove(j); sp.anchors.remove(j);
+                }
+                double[] next = sp.nodes.get(first ? 1 : sp.nodes.size() - 2);
+                double nx = next[0] - m[0], nz = next[1] - m[1], nl = Math.max(1e-6, Math.hypot(nx, nz)), ahead = (nx * m[2] + nz * m[3]) / nl;
+                if (ahead > 0.9 || nl < MOUTH_LEAD * 1.2 && ahead > 0.4) continue;
+                List<double[]> add = new ArrayList<>(List.of(lead));
+                if (ahead < -0.2) {
+                    double side = nx * -m[3] + nz * m[2] >= 0 ? 1 : -1, out = MOUTH_LEAD * 1.5;
+                    double[] round = {m[0] + m[2] * 10 - m[3] * side * out, m[1] + m[3] * 10 + m[2] * side * out};
+                    if (dryLand(round)) add.add(round);
+                }
+                for (double[] q : add) {
+                    int at = first ? 1 + add.indexOf(q) : sp.nodes.size() - 1 - add.indexOf(q);
+                    sp.nodes.add(at, q); sp.anchors.add(at, "mouth");
+                }
+                changed = true;
+            }
+            if (changed) {
+                Road old = host.roads.get(i), nr = sp.build();
+                host.roads.set(i, nr);
+                for (int k = 0; k < host.owner.length; k++) if (host.owner[k] == old) host.owner[k] = nr;
+            }
+        }
+    }
+
+    /** Well inside the land, out of the map's lakes and off town tiles. */
+    private boolean dryLand(double[] q) {
+        int c = host.col(q[0]), r = host.row(q[1]);
+        if (r < 0 || c < 0 || r >= host.lm.rows || c >= host.lm.cols || host.owner[r * host.lm.cols + c] instanceof Town) return false;
+        return host.lm.sdfBlocks(host.lm.gu(q[0]), host.lm.gv(q[1])) > 24 && host.waterWork.lakeInside(q[0], q[1]) < -LAKE_BANK;
     }
 
     /** How far a cave mouth may lie from the route it serves and still get a side road to it (caveSpurs). */
@@ -836,11 +923,33 @@ public final class RouteNetwork {
         }
     }
 
-    int nearestRoute(double x, double z, int except, double reach) {
+    int nearestRoute(double x, double z, int except, double reach) { return nearestRoute(x, z, except, reach, java.util.Set.of()); }
+
+    /** The nearest route that runs past (x, z) rather than ending by it (its nearest point is PASSING or more from both its
+     *  ends), or -1; not one that `links` says already joins route `except`. */
+    int passingRoute(double x, double z, int except, double reach, java.util.Set<Long> links) {
         int bj = -1; double bd = reach;
         for (int j = 0; j < host.roads.size(); j++) {
             Road o = host.roads.get(j);
-            if (j == except || !o.near(x, z, x, z, reach)) continue;
+            if (j == except || links.contains((long) j << 32 | except) || !o.near(x, z, x, z, reach)) continue;
+            double d = Double.MAX_VALUE, s = 0;
+            for (int k = 0; k < o.px.length - 1; k++) {
+                double[] q = project(o.px[k], o.pz[k], o.px[k + 1], o.pz[k + 1], x, z);
+                if (q[0] < d) { d = q[0]; s = o.ps[k] + (o.ps[k + 1] - o.ps[k]) * q[1]; }
+            }
+            if (d < bd && s >= PASSING && s <= o.length() - PASSING) { bd = d; bj = j; }
+        }
+        return bj;
+    }
+
+    /** See passingRoute. */
+    static final double PASSING = 100, PASSING_REACH = 80;
+
+    int nearestRoute(double x, double z, int except, double reach, java.util.Set<Integer> not) {
+        int bj = -1; double bd = reach;
+        for (int j = 0; j < host.roads.size(); j++) {
+            Road o = host.roads.get(j);
+            if (j == except || not.contains(j) || !o.near(x, z, x, z, reach)) continue;
             for (int k = 0; k < o.px.length - 1; k++) {
                 double[] q = project(o.px[k], o.pz[k], o.px[k + 1], o.pz[k + 1], x, z);
                 if (q[0] < bd) { bd = q[0]; bj = j; }

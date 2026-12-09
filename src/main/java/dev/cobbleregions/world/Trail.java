@@ -23,7 +23,7 @@ public final class Trail {
     public final String label, style;
     public final List<String> ruin;
     final double[] px, pz, ps;
-    final Tunnel tunnel; final double s;   // starts on this route's centre line at arc length s, or
+    final Tunnel tunnel; double s;   // starts on this route's centre line at arc length s, or
     final Cavern cavern;                   // at this cavern's floor level
     final double drop;                     // the end's floor sits this far above (+) or below (-) the start's
     public final double gx, gz;

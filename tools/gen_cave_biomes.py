@@ -223,6 +223,17 @@ def rarer(bucket, steps=1):
 
 COMMON_LINES = 5
 
+# Caves with a table of their own, as the maintainer set it (no lines widened or filled in): (bucket, species, weight,
+# levels or None for the usual ones). Dragon's Den (P-19, 2026-12-09): "common and uncommon for dratini, rare+very rare for
+# the rest of the dragons ... Dreepy and bagon should be able to spawn there. Dragonites ... in the uncommon bucket, at level
+# 50-70". Dratini comes ashore too, or the islands' common bucket would be empty.
+_YOUNG = [('rare', k, 5.0, None) for k in ('bagon', 'dreepy', 'axew', 'goomy', 'jangmoo')]
+_GROWN = [('ultra-rare', k, 2.0, None) for k in ('shelgon', 'drakloak', 'fraxure', 'sliggoo', 'hakamoo')] +          [('ultra-rare', k, 1.0, None) for k in ('salamence', 'dragapult', 'haxorus', 'goodra', 'kommoo')]
+_DRATINI = [('common', 'dratini', 100.0, None), ('uncommon', 'dratini', 60.0, None), ('uncommon', 'dragonite', 20.0, '50-70'),
+            ('rare', 'dragonair', 10.0, None)]
+EXACT = {'dragons_den': {'land': _DRATINI + _YOUNG + _GROWN,
+                         'water': _DRATINI + [('common', 'magikarp', 20.0, None), ('rare', 'gyarados', 10.0, None)]}}
+
 
 def widen_common(rows, root):
     """P-11 (maintainer 2026-12-07): Cobblemon picks the bucket first and common is ~90% of it, so a cave with one to
@@ -322,7 +333,14 @@ def main(vanilla, jar):
         spawns = []
         biome = f'cobbleregions:cave/{slug}'
         added = []
-        for hab in ('land', 'water'):
+        for hab in ('land', 'water') if slug in EXACT else ():
+            kinds = (('grounded', 'land'),) if hab == 'land' else (('submerged', 'water'), ('surface', 'surface'), ('fishing', 'rod'))
+            for bucket, k, w, lvl in EXACT[slug][hab]:
+                for kind, tag in kinds:
+                    cond = {'biomes': [biome]} if kind == 'fishing' else {'biomes': [biome], 'canSeeSky': False}
+                    spawns.append({'id': f'{slug}-{k}-{bucket}-{tag}', 'type': 'pokemon', 'pokemon': k, 'bucket': bucket,
+                                   'level': lvl or levels(k, lv), 'weight': w, 'condition': cond, 'spawnablePositionType': kind})
+        for hab in ('land', 'water') if slug not in EXACT else ():
             rows = []
             for bucket, name, w, marks in t[hab]:
                 k = key(name)

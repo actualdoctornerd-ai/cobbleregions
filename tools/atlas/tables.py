@@ -247,7 +247,7 @@ CAVERN_STRUCTURES = {
     ('Kanto', 'Cerulean Cave'): {'id': 'cobblemon:ruins/mossy_oubliette_ruins', 'sink': 24},   # crumbling_arch_ruins has an empty pool in Cobblemon 1.8.4
     ('Johto', 'Ruins of Alph'): 'mega_showdown:archaeological_site',
     ('Johto', 'Mt. Silver'): 'cobblemon:habitats/thermal_crevices',
-    ('Johto', 'Dragon'): {'id': 'cobblemon:ruins/ancient_dais_ruins', 'pool': 6, 'island': 20},   # Dragon's Den: shrine on an island in an underground lake
+    ('Johto', 'Dragon'): {'id': 'cobblemon:ruins/ancient_dais_ruins', 'round': 120, 'pool': 22, 'island': 18, 'roof': 36},   # Dragon's Den: a round, low-domed cave over a deep lake, its shrine on an island in the middle (C-24)
     ('Hoenn', 'Granite Cave'): 'mega_showdown:mega_site',
     ('Hoenn', 'Meteor Falls'): 'mega_showdown:megaroid',
     ('Hoenn', 'New Mauville'): 'terralith:underground/old_refinery',
@@ -296,7 +296,7 @@ CAVERN_REPLACED = {
 # the given side (N/S/E/W), keeps heading that way (stepping aside onto the lowest free tile), and comes out at the
 # first tile that is next to a town or route, or at or below elevation `exit_level`, at most `max_len` tiles long (playtest 2026-12-01: "There should be a cave
 # route that leads to this specific legendary location"; the maintainer: "coming in from the south").
-SUMMIT_SITES = {'cobbleverse:spear_pillar': {'search': 10, 'radius': 2, 'level': 9, 'town_clear': 4, 'pad': 64,
+SUMMIT_SITES = {'cobbleverse:spear_pillar': {'search': 10, 'radius': 2, 'level': 9, 'town_clear': 4, 'pad': 64, 'blend': 24,
                                              'cave': {'name': 'Mt. Coronet / Spear Pillar path', 'side': 'S',
                                                       'exit_level': 6, 'max_len': 16}}}
 

@@ -104,8 +104,8 @@ World spawn: Pallet Town, x=-400, z=240.
 
 - Johto: `cobbleverse:rocket_radio_tower` → Goldenrod, on its city plot (or beside the city if too big)
 - Kanto: `cobbleverse:team_rocket_tower` → Saffron, on its city plot (or beside the city if too big)
-- Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
 - Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
+- Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
 - Sinnoh: `cobbleverse:wind_plant` → Floaroma, landmark at tile [20, 13], 2 tile(s) from the town edge
 
 Random copies of these are banned (structures.legendaryPatterns). The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.
@@ -261,7 +261,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 
 | Region | Site | Structure | Tile | How |
 |---|---|---|---|---|
-| Johto | Dragon’s Den | `cobblemon:ruins/ancient_dais_ruins` | [10, 25] | cavern floor, roof 19, depth 138 |
+| Johto | Dragon’s Den | `cobblemon:ruins/ancient_dais_ruins` | [10, 25] | cavern floor, roof 36, depth 155 |
 | Johto | Mt. Silver | `cobblemon:habitats/thermal_crevices` | [15, 28] | cavern floor, roof 12, depth 253 |
 | Johto | Ruins of Alph · chambers | `mega_showdown:archaeological_site` | [17, 17] | cavern floor, roof 15, depth 64 |
 | Johto | Ruins of Alph | `minecraft:trail_ruins` | [17, 17] | at its atlas spot |
@@ -389,7 +389,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Sinnoh | Pokémon Mansion | `repurposed_structures:mansion_oak` | [28, 19] | at its atlas spot, 2 tile(s) from the atlas spot |
 | Sinnoh | Pokémon Mansion (2) | `cobblemon:habitats/flowerbed_clearing` | [27, 18] | cluster within 100 blocks of Pokémon Mansion |
 | Sinnoh | Great Marsh observatory | `mega_showdown:observatory` | [26, 27] | beside Pastoria |
-| Sinnoh | Spear Pillar | `cobbleverse:spear_pillar` | [12, 16] | levelled pad r=64, blend 32, sunk 1 |
+| Sinnoh | Spear Pillar | `cobbleverse:spear_pillar` | [12, 16] | levelled pad r=64, blend 24, sunk 1 |
 | Sinnoh | Snowpoint Temple | `cobbleverse:snowpoint_temple` | [8, 13] | levelled pad r=29, blend 24, sunk 2 |
 | Sinnoh | Pokémon League | `cobbleverse:sinnoh_league` | [19, 32] | levelled pad r=52, blend 32, sunk 1 |
 | Sinnoh | Valley Windworks | `cobbleverse:wind_plant` | [20, 13] | levelled pad r=40, blend 24, sunk 2 |
@@ -465,13 +465,13 @@ Patches 131 → 82, median 2 → 3.0 tiles, largest 25 → 25, under the minimum
 
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
-| `terralith:forested_highlands` | 58 | 10 | 34 | 3 |  |
+| `terralith:forested_highlands` | 58 | 10 | 35 | 3 |  |
 | `terralith:rocky_mountains` | 46 | 8 | 28 | 4 |  |
-| `minecraft:forest` | 34 | 13 | 25 | 6 |  |
 | `minecraft:taiga` | 34 | 4 | 42 | 2 |  |
+| `minecraft:forest` | 34 | 13 | 24 | 6 |  |
 | `minecraft:plains` | 23 | 5 | 26 | 6 |  |
-| `minecraft:birch_forest` | 19 | 9 | 10 | 3 |  |
 | `minecraft:old_growth_pine_taiga` | 19 | 1 | 19 | 1 |  |
+| `minecraft:birch_forest` | 19 | 9 | 10 | 3 |  |
 | `terralith:valley_clearing` | 18 | 5 | 11 | 3 |  |
 | `terralith:temperate_highlands` | 17 | 2 | 17 | 2 |  |
 | `minecraft:flower_forest` | 12 | 5 | 14 | 3 |  |
@@ -480,38 +480,38 @@ Patches 131 → 82, median 2 → 3.0 tiles, largest 25 → 25, under the minimum
 | `minecraft:meadow` | 9 | 4 | 14 | 2 |  |
 | `terralith:steppe` | 9 | 3 | 9 | 1 |  |
 | `minecraft:snowy_slopes` | 7 | 2 | 9 | 2 |  |
-| `minecraft:old_growth_birch_forest` | 7 | 1 | 9 | 1 |  |
 | `terralith:lavender_forest` | 7 | 4 | 9 | 2 |  |
-| `minecraft:dark_forest` | 6 | 2 | 9 | 1 |  |
-| `terralith:alpine_grove` | 6 | 1 | 9 | 1 |  |
-| `minecraft:windswept_hills` | 6 | 1 | 7 | 1 |  |
+| `minecraft:old_growth_birch_forest` | 7 | 1 | 9 | 1 |  |
 | `terralith:blooming_valley` | 6 | 2 | 8 | 1 |  |
+| `terralith:alpine_grove` | 6 | 1 | 9 | 1 |  |
 | `minecraft:grove` | 6 | 2 | 9 | 2 |  |
+| `minecraft:dark_forest` | 6 | 2 | 9 | 1 |  |
+| `minecraft:windswept_hills` | 6 | 1 | 7 | 1 |  |
 | `terralith:lush_valley` | 5 | 2 | 6 | 1 |  |
-| `minecraft:stony_peaks` | 4 | 4 | 9 | 4 |  |
-| `terralith:volcanic_peaks` | 4 | 2 | 4 | 2 |  |
-| `minecraft:cherry_grove` | 4 | 3 | 9 | 1 |  |
-| `minecraft:mushroom_fields` | 4 | 1 | 9 | 2 |  |
-| `minecraft:ice_spikes` | 4 | 1 | 4 | 1 |  |
 | `terralith:yosemite_cliffs` | 4 | 1 | 5 | 1 |  |
 | `terralith:cold_shrubland` | 4 | 2 | 15 | 1 |  |
-| `minecraft:snowy_taiga` | 3 | 2 | 3 | 1 |  |
+| `minecraft:mushroom_fields` | 4 | 1 | 9 | 2 |  |
+| `minecraft:stony_peaks` | 4 | 4 | 9 | 4 |  |
+| `minecraft:ice_spikes` | 4 | 1 | 4 | 1 |  |
+| `minecraft:cherry_grove` | 4 | 3 | 9 | 1 |  |
+| `terralith:volcanic_peaks` | 4 | 2 | 4 | 2 |  |
 | `minecraft:windswept_forest` | 3 | 1 | 3 | 1 |  |
+| `minecraft:snowy_taiga` | 3 | 2 | 3 | 1 |  |
 | `minecraft:dappled_forest` | 3 | 2 | 3 | 1 |  |
 | `terralith:sakura_valley` | 2 | 1 | 2 | 1 |  |
-| `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
 | `terralith:white_cliffs` | 2 | 2 | 2 | 2 |  |
-| `minecraft:savanna` | 2 | 1 | 2 | 1 |  |
+| `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
 | `terralith:brushland` | 2 | 1 | 4 | 1 |  |
+| `minecraft:savanna` | 2 | 1 | 2 | 1 |  |
 | `terralith:orchid_swamp` | 2 | 1 | 2 | 1 |  |
-| `minecraft:pale_garden` | 1 | 1 | 1 | 1 |  |
-| `minecraft:old_growth_spruce_taiga` | 1 | 1 | 1 | 1 |  |
-| `terralith:birch_taiga` | 1 | 1 | 1 | 1 |  |
-| `terralith:blooming_plateau` | 1 | 1 | 1 | 1 |  |
-| `terralith:sakura_grove` | 1 | 1 | 1 | 1 |  |
-| `terralith:lavender_valley` | 1 | 1 | 1 | 1 |  |
-| `minecraft:desert` | 1 | 1 | 1 | 1 |  |
 | `terralith:bryce_canyon` | 1 | 1 | 1 | 1 |  |
+| `terralith:blooming_plateau` | 1 | 1 | 1 | 1 |  |
+| `terralith:birch_taiga` | 1 | 1 | 1 | 1 |  |
+| `terralith:sakura_grove` | 1 | 1 | 1 | 1 |  |
+| `minecraft:desert` | 1 | 1 | 1 | 1 |  |
+| `minecraft:pale_garden` | 1 | 1 | 1 | 1 |  |
+| `terralith:lavender_valley` | 1 | 1 | 1 | 1 |  |
+| `minecraft:old_growth_spruce_taiga` | 1 | 1 | 1 | 1 |  |
 
 ### Hoenn
 
@@ -520,17 +520,17 @@ Patches 31 → 27, median 1 → 2 tiles, largest 10 → 10, under the minimum pa
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
 | `minecraft:forest` | 14 | 7 | 7 | 5 |  |
-| `terralith:ashen_savanna` | 10 | 3 | 10 | 3 |  |
 | `terralith:forested_highlands` | 10 | 1 | 10 | 1 |  |
-| `minecraft:desert` | 7 | 2 | 6 | 2 |  |
+| `terralith:ashen_savanna` | 10 | 3 | 10 | 3 |  |
 | `minecraft:dark_forest` | 7 | 1 | 9 | 2 |  |
+| `minecraft:desert` | 7 | 2 | 6 | 2 |  |
 | `minecraft:jungle` | 6 | 5 | 3 | 2 |  |
 | `minecraft:plains` | 6 | 4 | 10 | 3 |  |
 | `terralith:cloud_forest` | 5 | 1 | 7 | 2 |  |
 | `minecraft:sparse_jungle` | 3 | 1 | 4 | 1 |  |
+| `terralith:hot_shrubland` | 2 | 1 | 2 | 1 |  |
 | `terralith:rocky_jungle` | 2 | 1 | 4 | 1 |  |
 | `minecraft:windswept_savanna` | 2 | 2 | 2 | 2 |  |
-| `terralith:hot_shrubland` | 2 | 1 | 2 | 1 |  |
 | `terralith:volcanic_peaks` | 1 | 1 | 1 | 1 |  |
 | `terralith:caldera` | 1 | 1 | 1 | 1 |  |
 
@@ -543,8 +543,8 @@ Patches 110 → 75, median 2.0 → 3 tiles, largest 16 → 14, under the minimum
 | `minecraft:forest` | 46 | 8 | 30 | 6 |  |
 | `terralith:forested_highlands` | 18 | 8 | 12 | 4 |  |
 | `minecraft:taiga` | 17 | 6 | 9 | 1 |  |
-| `minecraft:old_growth_birch_forest` | 16 | 4 | 8 | 2 |  |
 | `terralith:rocky_mountains` | 16 | 7 | 9 | 4 |  |
+| `minecraft:old_growth_birch_forest` | 16 | 4 | 8 | 2 |  |
 | `minecraft:old_growth_pine_taiga` | 15 | 5 | 11 | 2 |  |
 | `minecraft:birch_forest` | 14 | 3 | 9 | 1 |  |
 | `minecraft:swamp` | 13 | 2 | 13 | 2 |  |
@@ -553,36 +553,36 @@ Patches 110 → 75, median 2.0 → 3 tiles, largest 16 → 14, under the minimum
 | `minecraft:snowy_slopes` | 10 | 4 | 9 | 2 |  |
 | `minecraft:old_growth_spruce_taiga` | 10 | 2 | 9 | 1 |  |
 | `minecraft:meadow` | 8 | 2 | 9 | 2 |  |
-| `terralith:birch_taiga` | 7 | 4 | 9 | 3 |  |
-| `terralith:steppe` | 7 | 1 | 9 | 1 |  |
 | `terralith:red_oasis` | 7 | 2 | 12 | 2 |  |
+| `terralith:birch_taiga` | 7 | 4 | 9 | 3 |  |
 | `terralith:valley_clearing` | 7 | 2 | 9 | 2 |  |
-| `terralith:shrubland` | 6 | 1 | 12 | 2 |  |
+| `terralith:steppe` | 7 | 1 | 9 | 1 |  |
 | `minecraft:snowy_taiga` | 6 | 3 | 10 | 1 |  |
 | `terralith:shield` | 6 | 3 | 9 | 2 |  |
+| `terralith:shrubland` | 6 | 1 | 12 | 2 |  |
 | `minecraft:beach` | 6 | 2 | 9 | 2 |  |
-| `terralith:temperate_highlands` | 4 | 3 | 9 | 3 |  |
-| `minecraft:windswept_gravelly_hills` | 4 | 2 | 9 | 2 |  |
 | `terralith:snowy_badlands` | 4 | 1 | 9 | 1 |  |
-| `terralith:ice_marsh` | 4 | 1 | 9 | 1 |  |
 | `terralith:siberian_taiga` | 4 | 1 | 9 | 2 |  |
-| `minecraft:flower_forest` | 3 | 3 | 6 | 1 |  |
-| `minecraft:stony_peaks` | 3 | 2 | 3 | 2 |  |
-| `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
-| `terralith:wintry_forest` | 3 | 2 | 3 | 1 |  |
-| `terralith:ashen_savanna` | 3 | 2 | 3 | 2 |  |
+| `terralith:temperate_highlands` | 4 | 3 | 9 | 3 |  |
+| `terralith:ice_marsh` | 4 | 1 | 9 | 1 |  |
+| `minecraft:windswept_gravelly_hills` | 4 | 2 | 9 | 2 |  |
+| `terralith:blooming_valley` | 3 | 2 | 3 | 2 |  |
 | `terralith:wintry_lowlands` | 3 | 1 | 6 | 1 |  |
 | `terralith:snowy_cherry_grove` | 3 | 1 | 3 | 1 |  |
-| `terralith:blooming_valley` | 3 | 2 | 3 | 2 |  |
 | `minecraft:desert` | 3 | 1 | 3 | 1 |  |
+| `terralith:wintry_forest` | 3 | 2 | 3 | 1 |  |
+| `minecraft:stony_peaks` | 3 | 2 | 3 | 2 |  |
+| `terralith:ashen_savanna` | 3 | 2 | 3 | 2 |  |
 | `terralith:moonlight_valley` | 3 | 1 | 3 | 1 |  |
-| `minecraft:pale_garden` | 2 | 1 | 2 | 1 |  |
-| `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
-| `terralith:volcanic_peaks` | 2 | 1 | 2 | 1 |  |
+| `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
+| `minecraft:flower_forest` | 3 | 3 | 6 | 1 |  |
 | `minecraft:frozen_peaks` | 2 | 1 | 2 | 1 |  |
+| `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
+| `minecraft:pale_garden` | 2 | 1 | 2 | 1 |  |
 | `terralith:glacial_chasm` | 2 | 1 | 2 | 1 |  |
-| `terralith:snowy_shield` | 1 | 1 | 1 | 1 |  |
+| `terralith:volcanic_peaks` | 2 | 1 | 2 | 1 |  |
 | `minecraft:jungle` | 1 | 1 | 1 | 1 |  |
+| `terralith:snowy_shield` | 1 | 1 | 1 | 1 |  |
 | `minecraft:dark_forest` | 1 | 1 | 1 | 1 |  |
 
 ### Unova
@@ -595,8 +595,8 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 | `minecraft:birch_forest` | 51 | 11 | 28 | 5 |  |
 | `minecraft:old_growth_birch_forest` | 49 | 7 | 40 | 4 |  |
 | `terralith:valley_clearing` | 35 | 7 | 31 | 2 |  |
-| `minecraft:flower_forest` | 33 | 6 | 34 | 2 |  |
 | `minecraft:meadow` | 33 | 8 | 19 | 2 |  |
+| `minecraft:flower_forest` | 33 | 6 | 34 | 2 |  |
 | `minecraft:taiga` | 32 | 6 | 35 | 2 |  |
 | `terralith:steppe` | 30 | 3 | 22 | 2 |  |
 | `minecraft:plains` | 29 | 4 | 25 | 2 |  |
@@ -604,26 +604,26 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 | `terralith:shrubland` | 13 | 2 | 9 | 1 |  |
 | `terralith:rocky_mountains` | 10 | 2 | 11 | 1 |  |
 | `terralith:birch_taiga` | 9 | 3 | 10 | 1 |  |
-| `minecraft:windswept_hills` | 8 | 2 | 13 | 2 |  |
 | `terralith:cold_shrubland` | 8 | 1 | 9 | 1 |  |
-| `terralith:lush_valley` | 7 | 4 | 10 | 1 |  |
+| `minecraft:windswept_hills` | 8 | 2 | 13 | 2 |  |
 | `minecraft:old_growth_pine_taiga` | 7 | 1 | 10 | 1 |  |
+| `terralith:lush_valley` | 7 | 4 | 10 | 1 |  |
 | `minecraft:badlands` | 6 | 1 | 9 | 4 |  |
-| `terralith:volcanic_peaks` | 5 | 1 | 5 | 1 |  |
-| `minecraft:old_growth_spruce_taiga` | 5 | 3 | 10 | 2 |  |
 | `terralith:amethyst_canyon` | 5 | 1 | 9 | 1 |  |
+| `minecraft:old_growth_spruce_taiga` | 5 | 3 | 10 | 2 |  |
+| `terralith:volcanic_peaks` | 5 | 1 | 5 | 1 |  |
 | `minecraft:desert` | 5 | 3 | 9 | 1 |  |
 | `minecraft:swamp` | 4 | 1 | 9 | 1 |  |
 | `terralith:ancient_sands` | 4 | 2 | 9 | 2 |  |
 | `terralith:lavender_forest` | 3 | 1 | 4 | 1 |  |
 | `terralith:sandstone_valley` | 3 | 1 | 4 | 1 |  |
-| `minecraft:wooded_badlands` | 2 | 1 | 2 | 1 |  |
-| `terralith:brushland` | 2 | 2 | 2 | 1 |  |
-| `terralith:arid_highlands` | 2 | 1 | 2 | 1 |  |
 | `minecraft:sunflower_plains` | 2 | 2 | 3 | 2 |  |
+| `terralith:arid_highlands` | 2 | 1 | 2 | 1 |  |
+| `terralith:brushland` | 2 | 2 | 2 | 1 |  |
 | `minecraft:dark_forest` | 2 | 1 | 2 | 1 |  |
-| `terralith:ice_marsh` | 1 | 1 | 1 | 1 |  |
+| `minecraft:wooded_badlands` | 2 | 1 | 2 | 1 |  |
 | `terralith:desert_oasis` | 1 | 1 | 1 | 1 |  |
+| `terralith:ice_marsh` | 1 | 1 | 1 | 1 |  |
 
 ## Biome substitutions (COBBLEVERSE replaces these Terralith biomes)
 
@@ -741,6 +741,7 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 - Kanto: land extension Seafoam Islands east: 2 tiles of minecraft:ice_spikes added (LAND_EXTENSIONS).
 - Kanto: land extension Mushroom isle: 0 tiles raised to meet it.
 - Kanto: land extension Mushroom isle: 4 tiles of minecraft:mushroom_fields added (LAND_EXTENSIONS).
+- Johto: ridge 'Stony peaks by Victory Road': 11 tiles raised (to level 8 inside, one level less per tile around it) (ELEVATION_FIXES).
 - Johto: Goldenrod uses the city build goldenrod instead of its village.
 - Johto: the Union Cave stretch of route 32–33 is a cave route (throughCave).
 - Johto: tunnel '32–33 / Union Cave' mostly runs under low ground (0/4 tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.
@@ -750,7 +751,7 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 - Johto: Route 27 / Kanto crosses 4 tiles of open sea; no road there.
 - Johto: Whirl Islands inner chamber (cobbleverse:whirl_island) placed on open water (a sea structure, 5 tiles from the nearest sea route), 7 tile(s) from its atlas spot.
 - Johto: Ilex Forest shrine moved 1 tile(s) off a town/road/water tile.
-- Johto: Dragon’s Den cavern deepened from 120 to 138 blocks for its 19-block roof.
+- Johto: Dragon’s Den cavern deepened from 120 to 155 blocks for its 36-block roof.
 - Johto: Mt. Silver cavern deepened from 120 to 253 blocks for its 12-block roof.
 - Kanto: Pallet grows by 3 tiles for its story building (TOWN_GROWTH).
 - Kanto: Celadon uses the city build celadon instead of its village.
@@ -799,8 +800,8 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 - Kanto: Underground Path · Routes 7–8: entrance passage surfaces by =Route 7–8 (access).
 - Kanto: Underground Path · Routes 7–8: entrance passage surfaces by =Route 7–8 (2) (access).
 - Kanto + Johto: 15 cavern entrance passage(s) (cave_connectors).
-- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 1 3, Route 2 2, Route 28 / Mt. Silver 6, Route 29 2, Route 35–37 1, Route 3–4 5, Route 3–4 (2) 3, Route 43 14, Route 45–46 21, Route 5–6 4
-- Kanto + Johto: Surf routes kept open: 8 tiles turned to water beside 20 W tiles, 31 shore tiles lowered (ensure_surf_water).
+- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 2 3, Route 28 / Mt. Silver 6, Route 29 2, Route 35–37 1, Route 3–4 5, Route 3–4 (2) 3, Route 43 14, Route 45–46 21, Route 5–6 4
+- Kanto + Johto: Surf routes kept open: 8 tiles turned to water beside 20 W tiles, 36 shore tiles lowered (ensure_surf_water).
 - Switchbacks (SWITCHBACK_GRADE): Route 35–37 (2), Route 38–39 (2), Route 42 (1), Route 43 (1), Route 45–46 (2), Route 1 (1), Route 2 (2), Route 3–4 (2), Route 22–23 (1)
 - Johto: biome fix 'Mt. Silver upper slopes': 5 tiles changed of 5 in its area (BIOME_FIXES): rocky_mountains → snowy_slopes 5.
 - Johto: biome fix 'Mt. Silver summit': 2 tiles changed of 2 in its area (BIOME_FIXES): snowy_slopes → jagged_peaks 2.
@@ -835,7 +836,7 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 - Kanto: biome fix 'Route 24-25 flowers': 0 tiles changed of 1 in its area (BIOME_FIXES).
 - Kanto: biome fix 'Kanto north conifers': 14 tiles changed of 14 in its area (BIOME_FIXES): forested_highlands → taiga 14.
 - Kanto: biome fix 'Cerulean north birch taiga': 0 tiles changed of 2 in its area (BIOME_FIXES).
-- Kanto + Johto: biome smoothing (SMOOTHING): elevation band 2 tiles, near-duplicates consolidated 56 tiles, majority filter 50 tiles, small patches merged 118 tiles, slivers 11 tiles, regrown to keep every biome 88 tiles. Before: 131 patches, median 2 tiles, largest 25, 119 under the 9-tile minimum patch; after: 82 patches, median 3.0 tiles, largest 25, 64 under the 9-tile minimum patch.
+- Kanto + Johto: biome smoothing (SMOOTHING): elevation band 4 tiles, near-duplicates consolidated 55 tiles, majority filter 50 tiles, small patches merged 114 tiles, slivers 11 tiles, regrown to keep every biome 88 tiles. Before: 131 patches, median 2 tiles, largest 25, 119 under the 9-tile minimum patch; after: 82 patches, median 3.0 tiles, largest 25, 64 under the 9-tile minimum patch.
 - Kanto + Johto: altitude rule (HIGH_BIOMES): 27 tiles of cold/high-mountain biome below its band changed: grove → plains 6, rocky_mountains → shrubland 4, rocky_mountains → forest 4, rocky_mountains → forested_highlands 3, stony_peaks → taiga 2, rocky_mountains → sunflower_plains 2, rocky_mountains → white_cliffs 2, alpine_grove → temperate_highlands 1, stony_peaks → temperate_highlands 1, rocky_mountains → plains 1, grove → flower_forest 1.
 - Johto: biome fix 'Ice Path summit ice': 2 tiles changed of 2 in its area (BIOME_FIXES, late): snowy_slopes → frozen_peaks 2.
 - Johto: biome fix 'Mt. Silver south foot': 0 tiles changed of 16 in its area (BIOME_FIXES, late).
@@ -844,13 +845,13 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 - Johto: biome fix 'Ice Path west shoulder': 5 tiles changed of 8 in its area (BIOME_FIXES, late): taiga → alpine_highlands 5.
 - Johto: biome fix 'Mt. Silver alpine speck': 0 tiles changed of 22 in its area (BIOME_FIXES, late).
 - Johto: biome fix 'Mt. Mortar windswept slopes': 2 tiles changed of 5 in its area (BIOME_FIXES, late): forest → windswept_forest 2.
-- Kanto: biome fix 'Kanto rock summits': 12 tiles changed of 35 in its area (BIOME_FIXES, late): rocky_mountains → stony_peaks 12.
+- Kanto: biome fix 'Kanto rock summits': 12 tiles changed of 40 in its area (BIOME_FIXES, late): rocky_mountains → stony_peaks 12.
 - Kanto: biome fix 'Route 9 grass': 0 tiles changed of 3 in its area (BIOME_FIXES, late).
 - Kanto: biome fix 'Kanto Safari Zone': 0 tiles changed of 0 in its area (BIOME_FIXES, late).
 - Kanto: biome fix 'Routes 11-14 grassland': 12 tiles changed of 14 in its area (BIOME_FIXES, late): lush_valley → plains 6, valley_clearing → plains 5, lavender_valley → plains 1.
 - Kanto: biome fix 'Route 15 woods': 4 tiles changed of 12 in its area (BIOME_FIXES, late): valley_clearing → forest 4.
-- Kanto: biome fix 'Kanto leftover specks': 12 tiles changed of 116 in its area (BIOME_FIXES, late): lavender_forest → forest 8, brushland → plains 4.
-- Kanto: biome fix 'Kanto leftover specks (hills)': 1 tiles changed of 19 in its area (BIOME_FIXES, late): lavender_forest → forested_highlands 1.
+- Kanto: biome fix 'Kanto leftover specks': 12 tiles changed of 110 in its area (BIOME_FIXES, late): lavender_forest → forest 8, brushland → plains 4.
+- Kanto: biome fix 'Kanto leftover specks (hills)': 1 tiles changed of 25 in its area (BIOME_FIXES, late): lavender_forest → forested_highlands 1.
 - Kanto: biome fix 'Route 8 lavender fields': 0 tiles changed of 0 in its area (BIOME_FIXES, late).
 - Kanto + Johto: 9 river points lowered to their ground (at most 29 blocks).
 - Kanto + Johto: 6 river points out at sea past a mouth dropped.
@@ -949,6 +950,7 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 - Hoenn: biome fix 'Mt. Chimney east cliffs': 4 tiles changed of 7 in its area (BIOME_FIXES, late): ashen_savanna → bryce_canyon 3, desert → bryce_canyon 1.
 - Hoenn: biome fix 'Route 111 east lush edge': 1 tiles changed of 1 in its area (BIOME_FIXES, late): jungle → lush_desert 1.
 - Hoenn: biome fix 'Route 119 bamboo grove': 1 tiles changed of 3 in its area (BIOME_FIXES, late): jungle → bamboo_jungle 1.
+- Hoenn: biome fix 'Mt. Chimney ash ring': 6 tiles changed of 10 in its area (BIOME_FIXES, late): bryce_canyon → ashen_savanna 4, desert_canyon → ashen_savanna 2.
 - Hoenn: 5 river points lowered to their ground (at most 24 blocks).
 - Sinnoh: narrow (1-2 tile) water line of 12 atlas tiles (atlas rows 39-45, cols 65-68) converted to a river.
 - Sinnoh: narrow (1-2 tile) water line of 20 atlas tiles (atlas rows 38-46, cols 12-25) converted to a river.
@@ -973,6 +975,7 @@ Patches 105 → 60, median 3 → 9.0 tiles, largest 42 → 49, under the minimum
 - Sinnoh: Resort Area nudged -1 rows, +1 columns (tiles) along with the crowded towns spread around it at this scale.
 - Sinnoh: wetland 'Great Marsh wetland': 22 tiles in the area, 15 tiles lowered (to level 0 inside, stepping up one level per tile around it) (ELEVATION_FIXES).
 - Sinnoh: ridge 'Veilstone rock rim': 7 tiles raised (to level 4 inside, one level less per tile around it) (ELEVATION_FIXES).
+- Sinnoh: ridge 'Oreburgh Gate ridge': 6 tiles raised (to level 4 inside, one level less per tile around it) (ELEVATION_FIXES).
 - Sinnoh: Jubilife uses the city build jubilife instead of its village.
 - Sinnoh: Hearthome uses the city build hearthome instead of its village.
 - Sinnoh: Veilstone uses the city build veilstone instead of its village.

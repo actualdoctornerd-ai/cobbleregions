@@ -1,11 +1,9 @@
 package dev.cobbleregions.gen;
 
 import dev.cobbleregions.world.Ground;
-import dev.cobbleregions.world.Column;
 import dev.cobbleregions.world.Pad;
 import dev.cobbleregions.world.Road;
 import dev.cobbleregions.world.Town;
-import dev.cobbleregions.world.Tunnel;
 import dev.cobbleregions.CobbleRegions;
 import dev.cobbleregions.world.Places;
 import dev.cobbleregions.world.CobbleRegionsState;
@@ -141,8 +139,6 @@ public final class Waystones {
     public static String nameFor(BlockPos p) {
         CobbleRegionsState s = CobbleRegionsState.get();
         if (s == null) return null;
-        String cave = CAVE_NAMES.get(p.asLong());
-        if (cave != null) return cave;
         Places pl = s.placesAt(p.getX(), p.getZ());
         if (pl == null) return null;
         for (Pad pad : pl.pads)
@@ -272,81 +268,6 @@ public final class Waystones {
             }
         }
         return false;
-    }
-
-    // ------------------------------------------------------------------------------------------- cave entrances
-
-    /** Names of the cave-entrance waystones placed this run, by the lower block's position (read by nameFor). */
-    private static final Map<Long, String> CAVE_NAMES = new ConcurrentHashMap<>();
-    /** How far in from a cave mouth its waystone stands, and how far off the route's centreline. */
-    private static final double CAVE_IN = 8, CAVE_SIDE = 2;
-
-    /**
-     * A waystone just inside each surface mouth of a cave route, beside the path: a route straight through a cave gets
-     * one at each entrance, a cave with one entrance one (owner's ask, 2026-12-04). Named after the cave; with two
-     * entrances, "<cave> North/South/East/West Entrance" by which side of the cave the mouth is on.
-     */
-    public static void placeCaves(CobbleRegionsState s, WorldGenLevel level, ChunkPos cp) {
-        Block block = BuiltInRegistries.BLOCK.getOptional(BLOCK).orElse(null);
-        if (block == null) return;
-        for (Places pl : s.places) for (Tunnel t : pl.tunnels) {
-            if (!t.isCave() || t.length() < 3 * CAVE_IN) continue;
-            boolean both = t.surfaceEnd(true) && t.surfaceEnd(false);
-            for (boolean a : new boolean[]{true, false}) {
-                if (!t.surfaceEnd(a)) continue;
-                double[] in = t.pointAt(a ? CAVE_IN : t.length() - CAVE_IN);
-                double dx = a ? in[2] : -in[2], dz = a ? in[3] : -in[3];   // into the cave
-                double side = Math.min(CAVE_SIDE, Math.max(0, t.halfWidth() - 1.5));
-                int x = (int) Math.floor(in[0] - dz * side), z = (int) Math.floor(in[1] + dx * side);
-                if ((x >> 4) != cp.x || (z >> 4) != cp.z) continue;
-                String key = "cave:" + t.name + (a ? ":a" : ":b");
-                if (s.hasWaystone(key)) continue;
-                Column c = s.column(x, z);
-                if (c.tunnel() != t) continue;
-                String cave = caveName(t.name);
-                String name = both ? cave + " " + compass(-dx, -dz) + " Entrance" : cave;
-                // facing the path: towards the centreline
-                String facing = Math.abs(dz) > Math.abs(dx) ? (dz > 0 ? "west" : "east") : (dx > 0 ? "north" : "south");
-                if (side == 0) facing = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? "west" : "east") : (dz > 0 ? "north" : "south");
-                placeOnFloor(s, level, block, x, z, (int) Math.floor(c.tunnelFloor()), facing, key, name);
-            }
-        }
-    }
-
-    /** "3–4 / Mt. Moon" → "Mt. Moon": the label's first part that isn't route numbers ("Route 207/208 Cave" if none). */
-    static String caveName(String label) {
-        String n = label.endsWith(" entrance") ? label.substring(0, label.length() - " entrance".length()) : label;
-        for (String part : n.split(" / ")) if (part.chars().anyMatch(Character::isLetter)) return part.trim();
-        return "Route " + n.trim() + " Cave";
-    }
-
-    private static String compass(double dx, double dz) {
-        return Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? "East" : "West") : (dz > 0 ? "South" : "North");
-    }
-
-    /** On the route's floor near y: the first solid dry block from y+2 down to y-3 with two clear blocks above. */
-    private static void placeOnFloor(CobbleRegionsState s, WorldGenLevel level, Block block, int x, int z, int y,
-                                     String facing, String key, String name) {
-        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int g = y + 2; g >= y - 3; g--) {
-            m.set(x, g, z);
-            BlockState ground = level.getBlockState(m);
-            if (ground.isAir() || Ground.clutter(ground)) continue;
-            if (!ground.getFluidState().isEmpty() || ground.getCollisionShape(level, m).isEmpty()) break;
-            boolean free = true;
-            for (int k = 1; k <= 2; k++) {
-                m.set(x, g + k, z);
-                BlockState st = level.getBlockState(m);
-                if (!(st.isAir() || Ground.clutter(st))) { free = false; break; }
-            }
-            if (!free) break;
-            if (!s.claimWaystone(key)) return;
-            CAVE_NAMES.put(BlockPos.asLong(x, g + 1, z), name);
-            put(level, block, x, g, z, facing);
-            CobbleRegions.LOG.info("[Cobble Regions] {}: waystone at {} {} {} ({})", key, x, g + 1, z, name);
-            return;
-        }
-        CobbleRegions.LOG.warn("[Cobble Regions] {}: no floor for the cave waystone at {} ~{} {}", key, x, y, z);
     }
 
     private static void put(WorldGenLevel level, Block block, int x, int g, int z, String facing) {

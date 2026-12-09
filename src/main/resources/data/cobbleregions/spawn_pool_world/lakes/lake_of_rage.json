@@ -9,7 +9,7 @@
    "pokemon": "magikarp",
    "bucket": "common",
    "level": "15-30",
-   "weight": 70.0,
+   "weight": 60.0,
    "spawnablePositionType": "submerged",
    "condition": {
     "biomes": [
@@ -23,7 +23,7 @@
    "pokemon": "magikarp",
    "bucket": "common",
    "level": "15-30",
-   "weight": 70.0,
+   "weight": 60.0,
    "spawnablePositionType": "surface",
    "condition": {
     "biomes": [
@@ -37,7 +37,91 @@
    "pokemon": "magikarp",
    "bucket": "common",
    "level": "15-30",
-   "weight": 70.0,
+   "weight": 60.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "40-55",
+   "weight": 40.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-surface",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "40-55",
+   "weight": 40.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "40-55",
+   "weight": 40.0,
+   "spawnablePositionType": "fishing",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-uncommon-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "uncommon",
+   "level": "40-55",
+   "weight": 60.0,
+   "spawnablePositionType": "submerged",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-uncommon-surface",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "uncommon",
+   "level": "40-55",
+   "weight": 60.0,
+   "spawnablePositionType": "surface",
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   }
+  },
+  {
+   "id": "lake_of_rage-gyarados-uncommon-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "uncommon",
+   "level": "40-55",
+   "weight": 60.0,
    "spawnablePositionType": "fishing",
    "condition": {
     "biomes": [
@@ -49,7 +133,7 @@
    "id": "lake_of_rage-goldeen-water",
    "type": "pokemon",
    "pokemon": "goldeen",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 10.0,
    "spawnablePositionType": "submerged",
@@ -63,7 +147,7 @@
    "id": "lake_of_rage-goldeen-surface",
    "type": "pokemon",
    "pokemon": "goldeen",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 10.0,
    "spawnablePositionType": "surface",
@@ -77,7 +161,7 @@
    "id": "lake_of_rage-goldeen-rod",
    "type": "pokemon",
    "pokemon": "goldeen",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 10.0,
    "spawnablePositionType": "fishing",
@@ -91,7 +175,7 @@
    "id": "lake_of_rage-psyduck-water",
    "type": "pokemon",
    "pokemon": "psyduck",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 8.0,
    "spawnablePositionType": "submerged",
@@ -105,7 +189,7 @@
    "id": "lake_of_rage-psyduck-surface",
    "type": "pokemon",
    "pokemon": "psyduck",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 8.0,
    "spawnablePositionType": "surface",
@@ -119,7 +203,7 @@
    "id": "lake_of_rage-psyduck-rod",
    "type": "pokemon",
    "pokemon": "psyduck",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 8.0,
    "spawnablePositionType": "fishing",
@@ -133,7 +217,7 @@
    "id": "lake_of_rage-poliwag-water",
    "type": "pokemon",
    "pokemon": "poliwag",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 6.0,
    "spawnablePositionType": "submerged",
@@ -147,7 +231,7 @@
    "id": "lake_of_rage-poliwag-surface",
    "type": "pokemon",
    "pokemon": "poliwag",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 6.0,
    "spawnablePositionType": "surface",
@@ -161,7 +245,7 @@
    "id": "lake_of_rage-poliwag-rod",
    "type": "pokemon",
    "pokemon": "poliwag",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 6.0,
    "spawnablePositionType": "fishing",
@@ -175,7 +259,7 @@
    "id": "lake_of_rage-wooper-water",
    "type": "pokemon",
    "pokemon": "wooper",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 6.0,
    "spawnablePositionType": "submerged",
@@ -189,7 +273,7 @@
    "id": "lake_of_rage-wooper-surface",
    "type": "pokemon",
    "pokemon": "wooper",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 6.0,
    "spawnablePositionType": "surface",
@@ -203,51 +287,9 @@
    "id": "lake_of_rage-wooper-rod",
    "type": "pokemon",
    "pokemon": "wooper",
-   "bucket": "common",
+   "bucket": "uncommon",
    "level": "20-30",
    "weight": 6.0,
-   "spawnablePositionType": "fishing",
-   "condition": {
-    "biomes": [
-     "cobbleregions:lake/lake_of_rage"
-    ]
-   }
-  },
-  {
-   "id": "lake_of_rage-gyarados-water",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "uncommon",
-   "level": "40-55",
-   "weight": 60.0,
-   "spawnablePositionType": "submerged",
-   "condition": {
-    "biomes": [
-     "cobbleregions:lake/lake_of_rage"
-    ]
-   }
-  },
-  {
-   "id": "lake_of_rage-gyarados-surface",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "uncommon",
-   "level": "40-55",
-   "weight": 60.0,
-   "spawnablePositionType": "surface",
-   "condition": {
-    "biomes": [
-     "cobbleregions:lake/lake_of_rage"
-    ]
-   }
-  },
-  {
-   "id": "lake_of_rage-gyarados-rod",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "uncommon",
-   "level": "40-55",
-   "weight": 60.0,
    "spawnablePositionType": "fishing",
    "condition": {
     "biomes": [

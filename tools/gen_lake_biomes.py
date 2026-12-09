@@ -6,8 +6,8 @@ Writes, under src/main/resources:
   data/cobbleregions/lake_biomes.json                     lake name (normalised) -> biome slug
   data/cobblemon/tags/worldgen/biome/is_volcanic.json     the lava lakes, so Cobblemon's own lava spawns apply too
 
-Lake of Rage (P-12, maintainer 2026-12-07): Magikarp the common spawn and Gyarados the uncommon one, the two taking
-most of their buckets; the rest ordinary lake spawns. Gyarados at 40-55 (ROADMAP). Mt. Chimney's crater: Slugma and
+Lake of Rage (P-12, maintainer 2026-12-07; more Gyarados 2026-12-09): only Magikarp and Gyarados common, Gyarados most
+of the uncommon bucket too; the rest ordinary lake spawns. Gyarados at 40-55 (ROADMAP). Mt. Chimney's crater: Slugma and
 the like on the lava (maintainer 2026-12-07)."""
 import json, os, re, unicodedata
 
@@ -17,9 +17,9 @@ RES = os.path.join(ROOT, 'src', 'main', 'resources')
 # slug, lake names, fluid, biome climate, {bucket: [(species, weight, levels)]}
 LAKES = [
     ('lake_of_rage', ['Lake of Rage'], 'water', {'temperature': 0.6, 'downfall': 0.7, 'has_precipitation': True}, {
-        'common': [('magikarp', 70, '15-30'), ('goldeen', 10, '20-30'), ('psyduck', 8, '20-30'), ('poliwag', 6, '20-30'),
-                   ('wooper', 6, '20-30')],
-        'uncommon': [('gyarados', 60, '40-55'), ('seaking', 12, '33-45'), ('golduck', 10, '33-45'), ('poliwhirl', 10, '25-40'),
+        'common': [('magikarp', 60, '15-30'), ('gyarados', 40, '40-55')],
+        'uncommon': [('gyarados', 60, '40-55'), ('goldeen', 10, '20-30'), ('psyduck', 8, '20-30'), ('poliwag', 6, '20-30'),
+                     ('wooper', 6, '20-30'), ('seaking', 12, '33-45'), ('golduck', 10, '33-45'), ('poliwhirl', 10, '25-40'),
                      ('quagsire', 8, '25-40')],
         'rare': [('marill', 4, '20-30'), ('azumarill', 2, '30-45'), ('poliwrath', 3, '40-50'), ('politoed', 3, '40-50')],
     }),
@@ -52,14 +52,15 @@ def spawns(slug, fluid, table):
     out = []
     for bucket, rows in table.items():
         for k, w, lv in rows:
+            tag = '' if not any(s['pokemon'] == k for s in out) else f'-{bucket}'   # a species in two buckets: ids of their own
             e = {'type': 'pokemon', 'pokemon': k, 'bucket': bucket, 'level': lv, 'weight': float(w)}
             if fluid == 'lava':   # on the lava, as Cobblemon's own Slugma (preset "lava": a lava surface)
                 out.append({'id': f'{slug}-{k}', **e, 'presets': ['lava'], 'spawnablePositionType': 'surface',
                             'condition': {'biomes': [b]}})
             else:
-                out.append({'id': f'{slug}-{k}-water', **e, 'spawnablePositionType': 'submerged', 'condition': {'biomes': [b]}})
-                out.append({'id': f'{slug}-{k}-surface', **e, 'spawnablePositionType': 'surface', 'condition': {'biomes': [b]}})
-                out.append({'id': f'{slug}-{k}-rod', **e, 'spawnablePositionType': 'fishing', 'condition': {'biomes': [b]}})
+                out.append({'id': f'{slug}-{k}{tag}-water', **e, 'spawnablePositionType': 'submerged', 'condition': {'biomes': [b]}})
+                out.append({'id': f'{slug}-{k}{tag}-surface', **e, 'spawnablePositionType': 'surface', 'condition': {'biomes': [b]}})
+                out.append({'id': f'{slug}-{k}{tag}-rod', **e, 'spawnablePositionType': 'fishing', 'condition': {'biomes': [b]}})
     return {'enabled': True, 'neededInstalledMods': [], 'neededUninstalledMods': [], 'spawns': out}
 
 
