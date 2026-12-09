@@ -7,9 +7,9 @@ Each landmass has a 5-tile margin; where the atlas land runs off its frame it co
 
 | Landmass | Tiles | Blocks | North-west corner | Towns | Roads | Cave tunnels | Caverns | Rivers | Lakes | Placed structures |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanto + Johto | 106 × 58 | 8,480 × 4,640 | -6400, -2320 | 20 | 28 | 22 | 12 | 5 | 2 | 41 |
-| Hoenn | 82 × 58 | 6,560 × 4,640 | -6080, 2720 | 16 | 15 | 10 | 8 | 9 | 3 | 35 |
-| Sinnoh | 70 × 70 | 5,600 × 5,600 | -9760, 8160 | 17 | 19 | 18 | 13 | 7 | 12 | 40 |
+| Kanto + Johto | 106 × 58 | 8,480 × 4,640 | -6400, -2320 | 20 | 28 | 22 | 12 | 5 | 2 | 38 |
+| Hoenn | 82 × 58 | 6,560 × 4,640 | -6080, 2720 | 16 | 15 | 10 | 8 | 9 | 3 | 34 |
+| Sinnoh | 70 × 70 | 5,600 × 5,600 | -9760, 8160 | 17 | 19 | 18 | 13 | 7 | 12 | 39 |
 | Unova | 76 × 70 | 6,080 × 5,600 | 5120, 0 | 19 | 18 | 13 | 8 | 10 | 7 | 17 |
 
 ## Ocean between landmasses (closest coasts)
@@ -27,78 +27,78 @@ World spawn: Pallet Town, x=-960, z=560.
 
 | Town | Size | Max buildings | Village (first that exists) | Gym | Buildings swapped in |
 |---|---|---|---|---|---|
-| New Bark (Johto) | town, 9 tiles | 10 | bca:village/default_small, set:minecraft:villages | — | cobbleregions:lab |
+| New Bark (Johto) | town, 9 tiles | 10 | bca:village/default_small, set:minecraft:villages | — | — |
 | Cherrygrove (Johto) | city, 9 tiles | 12 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Violet (Johto) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, set:minecraft:villages | cobbleverse:valerio | — |
 | Azalea (Johto) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:raffaello | — |
-| Goldenrod (Johto) | big city, 24 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:chiara | cobbleregions:game_corner, cobbleverse:rocket_radio_tower |
+| Goldenrod (Johto) | big city, 24 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:chiara | cobbleverse:rocket_radio_tower |
 | Ecruteak (Johto) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/dark_mid, set:minecraft:villages | cobbleverse:angelo | cobbleverse:bell_tower, cobbleverse:burned_tower |
-| Olivine (Johto) | city, 12 tiles | no cap | ctov:large/village_beach, bca:village/default_mid, set:minecraft:villages | cobbleverse:jasmine | — |
-| Cianwood (Johto) | city, 16 tiles | no cap | ctov:large/village_beach, bca:village/fighting_mid, set:minecraft:villages | cobbleverse:furio | — |
+| Olivine (Johto) | city, 12 tiles | 14 | bca:village/default_mid, set:minecraft:villages | cobbleverse:jasmine | — |
+| Cianwood (Johto) | city, 16 tiles | 12 | bca:village/fighting_mid, set:minecraft:villages | cobbleverse:furio | — |
 | Mahogany (Johto) | town, 9 tiles | no cap | repurposed_structures:village_bamboo, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:alfredo | — |
 | Blackthorn (Johto) | city, 16 tiles | no cap | repurposed_structures:village_mountains, bca:village/default_mid, set:minecraft:villages | cobbleverse:sandra | — |
-| Pallet (Kanto) | town, 7 tiles | no cap | ccs:pallet, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | cobbleverse:ash |
-| Viridian (Kanto) | city, 16 tiles | no cap | ccs:viridian, bca:village/default_mid, set:minecraft:villages | cobbleverse:giovanni | — |
-| Pewter (Kanto) | city, 16 tiles | no cap | ccs:pewter, bca:village/default_mid, set:minecraft:villages | cobbleverse:brock | cobbleregions:museum |
-| Cerulean (Kanto) | city, 16 tiles | no cap | ccs:cerulean, bca:village/default_mid, set:minecraft:villages | cobbleverse:misty | — |
-| Lavender (Kanto) | town, 4 tiles | no cap | ccs:lavender, bca:village/dark_small, set:minecraft:villages | — | — |
-| Vermilion (Kanto) | city, 16 tiles | no cap | ccs:vermilion, bca:village/default_mid, set:minecraft:villages | cobbleverse:ltsurge | cobbleregions:fan_club |
-| Celadon (Kanto) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:erika | cobbleregions:game_corner |
-| Saffron (Kanto) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:sabrina | cobbleregions:dojo, cobbleverse:team_rocket_tower |
-| Fuchsia (Kanto) | city, 16 tiles | no cap | ccs:fuchsia, bca:village/default_mid, set:minecraft:villages | cobbleverse:koga | — |
-| Cinnabar (Kanto) | town, 7 tiles | no cap | ccs:cinnabar, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:blaine | — |
-| Littleroot (Hoenn) | town, 9 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | cobbleregions:lab |
+| Pallet (Kanto) | town, 7 tiles | 11 | bca:village/default_small, set:minecraft:villages | — | cobbleverse:ash |
+| Viridian (Kanto) | city, 16 tiles | 14 | bca:village/default_mid, set:minecraft:villages | cobbleverse:giovanni | — |
+| Pewter (Kanto) | city, 16 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:brock | — |
+| Cerulean (Kanto) | city, 16 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:misty | — |
+| Lavender (Kanto) | town, 9 tiles | 11 | bca:village/dark_small, set:minecraft:villages | — | — |
+| Vermilion (Kanto) | city, 16 tiles | 13 | bca:village/default_mid, set:minecraft:villages | cobbleverse:ltsurge | — |
+| Celadon (Kanto) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:erika | — |
+| Saffron (Kanto) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:sabrina | cobbleverse:team_rocket_tower |
+| Fuchsia (Kanto) | city, 16 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:koga | — |
+| Cinnabar (Kanto) | town, 7 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:blaine | — |
+| Littleroot (Hoenn) | town, 9 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Oldale (Hoenn) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Petalburg (Hoenn) | city, 16 tiles | 14 | bca:village/default_mid, set:minecraft:villages | cobbleverse:norman | — |
 | Rustboro (Hoenn) | city, 25 tiles | no cap | repurposed_structures:village_mountains, bca:village/default_mid, set:minecraft:villages | cobbleverse:petra | — |
-| Dewford (Hoenn) | town, 9 tiles | no cap | ctov:large/village_beach, bca:village/fighting_small, set:minecraft:villages | cobbleverse:rudi | — |
-| Slateport (Hoenn) | big city, 12 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | cobbleregions:museum, cobbleregions:containers |
-| Mauville (Hoenn) | city, 25 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:walter | cobbleregions:game_corner |
+| Dewford (Hoenn) | town, 9 tiles | 11 | bca:village/fighting_small, set:minecraft:villages | cobbleverse:rudi | — |
+| Slateport (Hoenn) | big city, 12 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
+| Mauville (Hoenn) | city, 25 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:walter | — |
 | Verdanturf (Hoenn) | town, 9 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Lavaridge (Hoenn) | town, 9 tiles | no cap | ctov:large/village_mesa, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:fiammetta | — |
-| Fallarbor (Hoenn) | town, 9 tiles | no cap | ctov:small/village_desert, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Fortree (Hoenn) | city, 16 tiles | no cap | ctov:large/village_jungle_tree, bca:village/default_mid, set:minecraft:villages | cobbleverse:alice | — |
-| Lilycove (Hoenn) | big city, 24 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | cobbleregions:museum |
-| Mossdeep (Hoenn) | city, 16 tiles | no cap | ctov:large/village_beach, bca:village/default_mid, set:minecraft:villages | cobbleverse:tell_pat | — |
+| Lavaridge (Hoenn) | town, 9 tiles | no cap | repurposed_structures:village_badlands, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:fiammetta | — |
+| Fallarbor (Hoenn) | town, 9 tiles | no cap | minecraft:village_desert, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
+| Fortree (Hoenn) | city, 16 tiles | no cap | repurposed_structures:village_jungle, bca:village/default_mid, set:minecraft:villages | cobbleverse:alice | — |
+| Lilycove (Hoenn) | big city, 24 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
+| Mossdeep (Hoenn) | city, 16 tiles | 12 | bca:village/default_mid, set:minecraft:villages | cobbleverse:tell_pat | — |
 | Sootopolis (Hoenn) | city, 16 tiles | no cap | terralith:fortified_village, bca:village/default_mid, set:minecraft:villages | cobbleverse:adriano | — |
-| Pacifidlog (Hoenn) | water town, 4 tiles | no cap | joshie:village_ocean | — | cobbleregions:pokecenter_wooden |
+| Pacifidlog (Hoenn) | water town, 4 tiles | no cap | cobbleregions:pokecenter_wooden | — | — |
 | Ever Grande (Hoenn) | city, 9 tiles | 15 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Twinleaf (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Sandgem (Sinnoh) | town, 9 tiles | no cap | ctov:small/village_beach, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | cobbleregions:lab |
+| Sandgem (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Jubilife (Sinnoh) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
-| Oreburgh (Sinnoh) | city, 16 tiles | no cap | ctov:large/village_mountain, bca:village/default_mid, set:minecraft:villages | cobbleverse:pedro | cobbleregions:museum |
+| Oreburgh (Sinnoh) | city, 16 tiles | no cap | repurposed_structures:village_mountains, bca:village/default_mid, set:minecraft:villages | cobbleverse:pedro | — |
 | Floaroma (Sinnoh) | town, 9 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Eterna (Sinnoh) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, set:minecraft:villages | cobbleverse:gardenia | cobbleverse:eterna_building |
 | Hearthome (Sinnoh) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:fannie | — |
-| Solaceon (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | cobbleregions:day_care |
+| Solaceon (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Celestic (Sinnoh) | town, 9 tiles | no cap | terralith:fortified_village, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Veilstone (Sinnoh) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:marzia | cobbleregions:game_corner, cobbleregions:containers, cobbleverse:team_galactic_hq |
-| Pastoria (Sinnoh) | city, 16 tiles | no cap | ctov:large/village_swamp, bca:village/default_mid, set:minecraft:villages | cobbleverse:omar | — |
+| Veilstone (Sinnoh) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:marzia | cobbleverse:team_galactic_hq |
+| Pastoria (Sinnoh) | city, 16 tiles | no cap | repurposed_structures:village_swamp, bca:village/default_mid, set:minecraft:villages | cobbleverse:omar | — |
 | Sunyshore (Sinnoh) | city, 16 tiles | 10 | bca:village/default_mid, set:minecraft:villages | cobbleverse:corrado | cobbleregions:kit_shopflat, cobbleregions:kit_cafe, cobbleregions:kit_shopflat_b, cobbleregions:kit_cafe_b |
-| Canalave (Sinnoh) | city, 16 tiles | no cap | ctov:large/village_beach, bca:village/default_mid, set:minecraft:villages | cobbleverse:ferruccio | cobbleregions:museum |
-| Snowpoint (Sinnoh) | city, 16 tiles | no cap | ctov:large/village_mountain_alpine, bca:village/default_mid, set:minecraft:villages | cobbleverse:bianca | — |
-| Fight Area (Sinnoh) | town, 9 tiles | no cap | ctov:small/village_beach, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
+| Canalave (Sinnoh) | city, 16 tiles | 15 | bca:village/default_mid, set:minecraft:villages | cobbleverse:ferruccio | — |
+| Snowpoint (Sinnoh) | city, 16 tiles | no cap | minecraft:village_snowy, bca:village/default_mid, set:minecraft:villages | cobbleverse:bianca | — |
+| Fight Area (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Survival Area (Sinnoh) | town, 9 tiles | no cap | repurposed_structures:village_mountains, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Resort Area (Sinnoh) | town, 9 tiles | no cap | ctov:small/village_beach, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | terralith:valley_lodge |
+| Resort Area (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | terralith:valley_lodge |
 | Nuvema (Unova) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Accumula (Unova) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Striaton (Unova) | city, 9 tiles | 12 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Nacrene (Unova) | city, 9 tiles | 12 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Castelia (Unova) | big city, 16 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
 | Nimbasa (Unova) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
-| Driftveil (Unova) | city, 9 tiles | no cap | ctov:large/village_beach, bca:village/default_mid, set:minecraft:villages | — | — |
+| Driftveil (Unova) | city, 9 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Mistralton (Unova) | city, 9 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
-| Icirrus (Unova) | city, 9 tiles | no cap | ctov:large/village_swamp, bca:village/default_mid, set:minecraft:villages | — | — |
+| Icirrus (Unova) | city, 9 tiles | no cap | repurposed_structures:village_swamp, bca:village/default_mid, set:minecraft:villages | — | — |
 | Opelucid (Unova) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
 | Lacunosa (Unova) | town, 9 tiles | no cap | terralith:fortified_village, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Undella (Unova) | town, 9 tiles | no cap | ctov:small/village_beach, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
+| Undella (Unova) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Black City / White Forest (Unova) | version site, 9 tiles | 13 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Anville (Unova) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Aspertia (Unova) | city, 9 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Floccesy (Unova) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Virbank (Unova) | city, 9 tiles | no cap | ctov:large/village_beach, bca:village/default_mid, set:minecraft:villages | — | — |
-| Lentimas (Unova) | town, 9 tiles | no cap | ctov:small/village_desert_oasis, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Humilau (Unova) | city, 9 tiles | no cap | ctov:large/village_swamp, bca:village/default_mid, set:minecraft:villages | — | — |
+| Virbank (Unova) | city, 9 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
+| Lentimas (Unova) | town, 9 tiles | no cap | minecraft:village_desert, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
+| Humilau (Unova) | city, 9 tiles | no cap | repurposed_structures:village_swamp, bca:village/default_mid, set:minecraft:villages | — | — |
 
 ## Story locations (villain-team bases)
 
@@ -118,7 +118,7 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 |---|---|---|---|---|---|---|---|---|
 | Olivine (Johto) | S | yes | yes | 0 | — | [27, 20] | moored boat (Cobble Regions) | on the shore, W end |
 | Cianwood (Johto) | E | no | yes | 5 | — | [35, 14] | — | — |
-| Vermilion (Kanto) | S | yes | yes | 0 | — | [31, 84] | ccs:ss_anne at [34, 85] | — |
+| Vermilion (Kanto) | S | yes | yes | 0 | — | [31, 84] | — | — |
 | Cinnabar (Kanto) | S | yes | yes | 0 | — | [45, 69] | moored boat (Cobble Regions) | — |
 | Dewford (Hoenn) | S | yes | yes | 0 | — | [48, 15] | moored boat (Cobble Regions) | — |
 | Slateport (Hoenn) | E | yes | yes | 0 | — | [38, 29] | moored boat (Cobble Regions) | — |
@@ -154,14 +154,11 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Johto: National Park (2) → `cobblemon:habitats/pinkflowerbed_clearing` at tile [24, 24]
 - Johto: National Park (3) → `cobblemon:habitats/sunflowerbed_clearing` at tile [24, 26]
 - Johto: National Park (4) → `cobblemon:habitats/freshwater_pond` at tile [26, 24]
-- Johto: Mt. Silver summit (Articuno) → `cobbleverse:legendary/articuno` at tile [27, 53]
 - Johto: Lake of Rage lookout → `mega_showdown:observatory` at tile [9, 38]
 - Johto: Safari Zone gate → `cobblemon:ruins/old_garden_ruins` at tile [30, 6]
 - Johto: Mr. Pokémon's house → `terralith:valley_lodge` at tile [33, 37]
-- Johto: Day Care (Route 34) → `cobbleregions:day_care` at tile [39, 24]
 - Johto: Moomoo Farm → `terralith:valley_lodge` at tile [24, 16]
 - Johto: Moomoo Farm (2) → `cobblemon:habitats/berry_patch` at tile [23, 15]
-- Kanto: S.S. Anne → `ccs:ss_anne` at tile [34, 85]
 - Kanto: Power Plant → `cobbleverse:legendary/zapdos` at tile [17, 95]
 - Kanto: Mt. Ember → `cobbleverse:legendary/moltres` at tile [51, 61]
 - Kanto: Indigo Plateau → `cobbleverse:kanto_league` at tile [11, 59]
@@ -170,13 +167,13 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Kanto: Safari Zone (3) → `cobblemon:habitats/lush_peat_bog` at tile [38, 83]
 - Kanto: Safari Zone (4) → `minecraft:abandoned_camp_swamp` at tile [35, 81]
 - Kanto: Pokémon Mansion → `cobblemon:ruins/deserted_town_center_ruins` at tile [43, 66]
-- Kanto: Pokémon Tower → `cobbleverse:crown_cemetery` at tile [20, 91]
-- Kanto: Pokémon Tower (2) → `cobblemon:ruins/temperate_gimmi_tower` at tile [19, 90]
+- Kanto: Pokémon Tower → `cobbleverse:crown_cemetery` at tile [19, 90]
+- Kanto: Pokémon Tower (2) → `cobblemon:ruins/temperate_gimmi_tower` at tile [18, 89]
 - Kanto: Birth Island (Deoxys) → `cobbleverse:mythical/deoxys` at tile [52, 55]
 - Kanto: Bill's Sea Cottage → `terralith:witch_hut` at tile [7, 90]
-- Kanto: Day Care (Route 5) → `cobbleregions:day_care` at tile [18, 80]
-- Johto: Tohjo Falls shrine → `cobblemon:ruins/ancient_dais_ruins` at tile [30, 60]
-- Johto: Route 26 lookout → `mega_showdown:observatory` at tile [30, 62]
+- Kanto: Seafoam Islands (Articuno) → `cobbleverse:legendary/articuno` at tile [47, 78]
+- Johto: Tohjo Falls shrine → `cobblemon:ruins/ancient_dais_ruins` at tile [30, 59]
+- Johto: Route 26 lookout → `mega_showdown:observatory` at tile [30, 61]
 - Hoenn: Sky Pillar → `cobbleverse:sky_pillar` at tile [48, 44]
 - Hoenn: Desert Ruins Route 111 → `cobbleverse:legendary/regirock` at tile [21, 29]
 - Hoenn: Island Cave → `cobbleverse:legendary/regice` at tile [40, 7]
@@ -204,7 +201,6 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Hoenn: Mossdeep Space Center → `cobbleregions:rocket_gantry` at tile [21, 62]
 - Hoenn: Mossdeep Space Center (2) → `mega_showdown:observatory` at tile [20, 61]
 - Hoenn: Battle Frontier → `cobblemon:ruins/meteor_battleground_ruins` at tile [43, 58]
-- Hoenn: Day Care (Route 117) → `cobbleregions:day_care` at tile [23, 17]
 - Hoenn: Magma Hideout (1) → `cobblemon:ruins/hidden_bunker_ruins` at tile [17, 25]
 - Hoenn: Team Aqua Hideout → `cobblemon:ruins/hidden_bunker_ruins` at tile [17, 40]
 - Hoenn: Safari Zone → `cobblemon:habitats/freshwater_pond` at tile [18, 40]
@@ -248,7 +244,6 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Sinnoh: Floaroma Meadow (2) → `cobblemon:habitats/sunflowerbed_clearing` at tile [38, 15]
 - Sinnoh: Floaroma Meadow (3) → `cobblemon:habitats/flowerbed_clearing` at tile [40, 15]
 - Sinnoh: Fuego Ironworks → `terralith:underground/old_refinery` at tile [45, 20]
-- Sinnoh: Lost Tower → `cobbleregions:pokemon_tower` at tile [43, 39]
 - Sinnoh: Pokémon Mansion → `repurposed_structures:mansion_oak` at tile [53, 38]
 - Sinnoh: Pokémon Mansion (2) → `cobblemon:habitats/flowerbed_clearing` at tile [52, 37]
 - Sinnoh: Great Marsh observatory → `mega_showdown:observatory` at tile [61, 42]
@@ -295,11 +290,9 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Johto | National Park (2) | `cobblemon:habitats/pinkflowerbed_clearing` | [24, 24] | cluster within 80 blocks of National Park |
 | Johto | National Park (3) | `cobblemon:habitats/sunflowerbed_clearing` | [24, 26] | cluster within 80 blocks of National Park |
 | Johto | National Park (4) | `cobblemon:habitats/freshwater_pond` | [26, 24] | cluster within 80 blocks of National Park |
-| Johto | Mt. Silver summit (Articuno) | `cobbleverse:legendary/articuno` | [27, 53] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Johto | Lake of Rage lookout | `mega_showdown:observatory` | [9, 38] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Johto | Safari Zone gate | `cobblemon:ruins/old_garden_ruins` | [30, 6] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Johto | Mr. Pokémon's house | `terralith:valley_lodge` | [33, 37] | beside Cherrygrove |
-| Johto | Day Care (Route 34) | `cobbleregions:day_care` | [39, 24] | beside Goldenrod |
 | Johto | Moomoo Farm | `terralith:valley_lodge` | [24, 16] | beside Olivine |
 | Johto | Moomoo Farm (2) | `cobblemon:habitats/berry_patch` | [23, 15] | cluster within 60 blocks of Moomoo Farm |
 | Kanto | Cerulean Cave | `cobblemon:ruins/mossy_oubliette_ruins` | [12, 80] | cavern floor, roof 33, depth 120, sunk 24 |
@@ -309,33 +302,31 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Kanto | Safari Zone (3) | `cobblemon:habitats/lush_peat_bog` | [38, 83] | cluster within 160 blocks of Safari Zone |
 | Kanto | Safari Zone (4) | `minecraft:abandoned_camp_swamp` | [35, 81] | cluster within 160 blocks of Safari Zone |
 | Kanto | Pokémon Mansion | `cobblemon:ruins/deserted_town_center_ruins` | [43, 66] | beside Cinnabar |
-| Kanto | Pokémon Tower | `cobbleverse:crown_cemetery` | [20, 91] | beside Lavender |
-| Kanto | Pokémon Tower (2) | `cobblemon:ruins/temperate_gimmi_tower` | [19, 90] | cluster within 80 blocks of Pokémon Tower |
+| Kanto | Pokémon Tower | `cobbleverse:crown_cemetery` | [19, 90] | beside Lavender |
+| Kanto | Pokémon Tower (2) | `cobblemon:ruins/temperate_gimmi_tower` | [18, 89] | cluster within 80 blocks of Pokémon Tower |
 | Kanto | Birth Island (Deoxys) | `cobbleverse:mythical/deoxys` | [52, 55] | on an island, 5 tile(s) from the atlas spot |
 | Kanto | Bill's Sea Cottage | `terralith:witch_hut` | [7, 90] | at its atlas spot, 1 tile(s) from the atlas spot |
-| Kanto | Day Care (Route 5) | `cobbleregions:day_care` | [18, 80] | beside Cerulean |
-| Johto | Tohjo Falls shrine | `cobblemon:ruins/ancient_dais_ruins` | [30, 60] | at its atlas spot, 1 tile(s) from the atlas spot |
-| Johto | Route 26 lookout | `mega_showdown:observatory` | [30, 62] | at its atlas spot, 1 tile(s) from the atlas spot |
+| Kanto | Seafoam Islands (Articuno) | `cobbleverse:legendary/articuno` | [47, 78] | at its atlas spot |
+| Johto | Tohjo Falls shrine | `cobblemon:ruins/ancient_dais_ruins` | [30, 59] | at its atlas spot, 1 tile(s) from the atlas spot |
+| Johto | Route 26 lookout | `mega_showdown:observatory` | [30, 61] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Kanto | Indigo Plateau | `cobbleverse:kanto_league` | [11, 59] | Indigo Plateau complex: facing S (clockwise_90), west/north of the shared plaza, one pad height |
 | Johto | Ilex Forest shrine | `cobbleverse:celebi_shrine` | [41, 24] | levelled pad r=20, blend 24, sunk 1 |
 | Johto | Ruins of Alph (5) | `cobblemon:ruins/toppled_pillars_ruins` | [32, 31] | levelled pad r=19, blend 24, sunk 1 |
 | Johto | Sprout Tower | `terralith:mage_tower_autumn` | [23, 31] | levelled pad r=19, blend 24, sunk 1 |
 | Johto | Embedded Tower | `terralith:mage_tower_winter` | [35, 8] | levelled pad r=19, blend 24, sunk 1 |
-| Johto | Mt. Silver summit (Articuno) | `cobbleverse:legendary/articuno` | [27, 53] | levelled pad r=17, blend 24, sunk 2 |
 | Johto | Lake of Rage lookout | `mega_showdown:observatory` | [9, 38] | levelled pad r=13, blend 24, sunk 1 |
 | Johto | Safari Zone gate | `cobblemon:ruins/old_garden_ruins` | [30, 6] | levelled pad r=17, blend 24, sunk 1 |
 | Johto | Mr. Pokémon's house | `terralith:valley_lodge` | [33, 37] | levelled pad r=19, blend 24, sunk 1 |
-| Johto | Day Care (Route 34) | `cobbleregions:day_care` | [39, 24] | levelled pad r=18, blend 24, sunk 1 |
 | Johto | Moomoo Farm | `terralith:valley_lodge` | [24, 16] | levelled pad r=19, blend 24, sunk 1 |
 | Kanto | Power Plant | `cobbleverse:legendary/zapdos` | [17, 95] | levelled pad r=23, blend 24, sunk 1 |
 | Kanto | Mt. Ember | `cobbleverse:legendary/moltres` | [51, 61] | levelled pad r=25, blend 24, sunk 1 |
 | Kanto | Pokémon Mansion | `cobblemon:ruins/deserted_town_center_ruins` | [43, 66] | levelled pad r=21, blend 24, sunk 1 |
-| Kanto | Pokémon Tower | `cobbleverse:crown_cemetery` | [20, 91] | levelled pad r=35, blend 24, sunk 1 |
+| Kanto | Pokémon Tower | `cobbleverse:crown_cemetery` | [19, 90] | levelled pad r=35, blend 24, sunk 1 |
 | Kanto | Birth Island (Deoxys) | `cobbleverse:mythical/deoxys` | [52, 55] | levelled pad r=41, blend 32, sunk 3 |
 | Kanto | Bill's Sea Cottage | `terralith:witch_hut` | [7, 90] | levelled pad r=11, blend 24, sunk 1 |
-| Kanto | Day Care (Route 5) | `cobbleregions:day_care` | [18, 80] | levelled pad r=18, blend 24, sunk 1 |
-| Johto | Tohjo Falls shrine | `cobblemon:ruins/ancient_dais_ruins` | [30, 60] | levelled pad r=17, blend 24, sunk 1 |
-| Johto | Route 26 lookout | `mega_showdown:observatory` | [30, 62] | levelled pad r=13, blend 24, sunk 1 |
+| Kanto | Seafoam Islands (Articuno) | `cobbleverse:legendary/articuno` | [47, 78] | levelled pad r=17, blend 24, sunk 2 |
+| Johto | Tohjo Falls shrine | `cobblemon:ruins/ancient_dais_ruins` | [30, 59] | levelled pad r=17, blend 24, sunk 1 |
+| Johto | Route 26 lookout | `mega_showdown:observatory` | [30, 61] | levelled pad r=13, blend 24, sunk 1 |
 | Hoenn | Granite Cave | `mega_showdown:mega_site` | [46, 12] | cavern floor, roof 18, depth 50 |
 | Hoenn | Meteor Falls | `mega_showdown:megaroid` | [17, 13] | cavern floor, roof 18, depth 169 |
 | Hoenn | Shoal Cave | `cobblemon:habitats/snowy_grotto` | [20, 61] | cavern floor, roof 20, depth 62 |
@@ -362,7 +353,6 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Hoenn | Mossdeep Space Center | `cobbleregions:rocket_gantry` | [21, 62] | beside Mossdeep |
 | Hoenn | Mossdeep Space Center (2) | `mega_showdown:observatory` | [20, 61] | cluster within 60 blocks of Mossdeep Space Center |
 | Hoenn | Battle Frontier | `cobblemon:ruins/meteor_battleground_ruins` | [43, 58] | on an island, 1 tile(s) from the atlas spot |
-| Hoenn | Day Care (Route 117) | `cobbleregions:day_care` | [23, 17] | beside Verdanturf |
 | Hoenn | Magma Hideout (1) | `cobblemon:ruins/hidden_bunker_ruins` | [17, 25] | cluster within 200 blocks of Magma Hideout |
 | Hoenn | Team Aqua Hideout | `cobblemon:ruins/hidden_bunker_ruins` | [17, 40] | beside Lilycove |
 | Hoenn | Safari Zone | `cobblemon:habitats/freshwater_pond` | [18, 40] | beside Lilycove |
@@ -387,7 +377,6 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Hoenn | Mossdeep Space Center | `cobbleregions:rocket_gantry` | [21, 62] | levelled pad r=27, blend 24, sunk 2 |
 | Hoenn | Mossdeep Space Center (2) | `mega_showdown:observatory` | [20, 61] | levelled pad r=13, blend 24, sunk 1 |
 | Hoenn | Battle Frontier | `cobblemon:ruins/meteor_battleground_ruins` | [43, 58] | levelled pad r=26, blend 24, sunk 1 |
-| Hoenn | Day Care (Route 117) | `cobbleregions:day_care` | [23, 17] | levelled pad r=18, blend 24, sunk 1 |
 | Sinnoh | Solaceon Ruins | `minecraft:stronghold` | [44, 44] | replaces the Solaceon Ruins cavern (anchor buried, depth 6, without ['minecraft:shpr']) |
 | Sinnoh | Stark Mountain | `legendarymonuments:stark_mountain` | [13, 51] | cavern floor, roof 14, depth 213, sunk 4 |
 | Sinnoh | Iron Island | `cobblemon:ruins/hidden_bunker_ruins` | [30, 13] | cavern floor, roof 23, depth 31 |
@@ -419,7 +408,6 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Sinnoh | Floaroma Meadow (2) | `cobblemon:habitats/sunflowerbed_clearing` | [38, 15] | cluster within 60 blocks of Floaroma Meadow |
 | Sinnoh | Floaroma Meadow (3) | `cobblemon:habitats/flowerbed_clearing` | [40, 15] | cluster within 60 blocks of Floaroma Meadow |
 | Sinnoh | Fuego Ironworks | `terralith:underground/old_refinery` | [45, 20] | beside Floaroma (anchor ground, depth 1) |
-| Sinnoh | Lost Tower | `cobbleregions:pokemon_tower` | [43, 39] | beside Hearthome |
 | Sinnoh | Pokémon Mansion | `repurposed_structures:mansion_oak` | [53, 38] | at its atlas spot |
 | Sinnoh | Pokémon Mansion (2) | `cobblemon:habitats/flowerbed_clearing` | [52, 37] | cluster within 100 blocks of Pokémon Mansion |
 | Sinnoh | Great Marsh observatory | `mega_showdown:observatory` | [61, 42] | beside Pastoria |
@@ -444,7 +432,6 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Sinnoh | Oreburgh Mine | `terralith:underground/mining_outpost` | [56, 21] | levelled pad r=10, blend 24, sunk 1 |
 | Sinnoh | Battle Frontier | `cobblemon:ruins/meteor_battleground_ruins` | [29, 45] | levelled pad r=26, blend 24, sunk 1 |
 | Sinnoh | Fuego Ironworks | `terralith:underground/old_refinery` | [45, 20] | levelled pad r=15, blend 24, sunk 2 |
-| Sinnoh | Lost Tower | `cobbleregions:pokemon_tower` | [43, 39] | levelled pad r=18, blend 24, sunk 1 |
 | Sinnoh | Pokémon Mansion | `repurposed_structures:mansion_oak` | [53, 38] | levelled pad r=47, blend 32, sunk 1 |
 | Sinnoh | Great Marsh observatory | `mega_showdown:observatory` | [61, 42] | levelled pad r=13, blend 24, sunk 1 |
 | Unova | Mistralton Cave | `cobblemon:ruins/unstable_cave_ruins` | [32, 24] | cavern floor, roof 18, depth 67 |
@@ -497,52 +484,52 @@ Approximate ground Y (the middle of each tile elevation level) of land below the
 
 ### Kanto + Johto
 
-Patches 237 → 105, median 4 → 14 tiles, largest 99 → 133, under the minimum patch 194 → 56.
+Patches 235 → 103, median 4 → 14 tiles, largest 99 → 133, under the minimum patch 192 → 54.
 
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
 | `minecraft:forest` | 264 | 24 | 327 | 5 |  |
-| `terralith:rocky_mountains` | 257 | 8 | 225 | 5 |  |
-| `terralith:forested_highlands` | 237 | 14 | 184 | 6 |  |
-| `minecraft:birch_forest` | 158 | 18 | 80 | 3 |  |
+| `terralith:rocky_mountains` | 257 | 8 | 231 | 5 |  |
+| `terralith:forested_highlands` | 235 | 12 | 187 | 6 |  |
+| `minecraft:birch_forest` | 158 | 18 | 80 | 2 |  |
 | `minecraft:taiga` | 131 | 3 | 188 | 2 |  |
 | `minecraft:plains` | 104 | 8 | 150 | 3 |  |
 | `minecraft:meadow` | 101 | 18 | 48 | 7 | shrank by more than half |
-| `terralith:valley_clearing` | 97 | 9 | 99 | 4 |  |
+| `terralith:valley_clearing` | 97 | 9 | 104 | 5 |  |
 | `terralith:temperate_highlands` | 91 | 1 | 107 | 1 |  |
 | `terralith:shrubland` | 84 | 6 | 58 | 1 |  |
 | `minecraft:flower_forest` | 81 | 13 | 71 | 4 |  |
-| `minecraft:snowy_slopes` | 61 | 7 | 83 | 5 |  |
 | `minecraft:old_growth_pine_taiga` | 61 | 2 | 68 | 1 |  |
-| `minecraft:sunflower_plains` | 52 | 15 | 38 | 1 |  |
-| `terralith:blooming_valley` | 50 | 4 | 29 | 1 |  |
+| `minecraft:snowy_slopes` | 61 | 7 | 82 | 5 |  |
+| `minecraft:sunflower_plains` | 51 | 16 | 38 | 1 |  |
+| `terralith:blooming_valley` | 50 | 4 | 28 | 1 |  |
 | `minecraft:old_growth_birch_forest` | 40 | 4 | 46 | 1 |  |
-| `terralith:steppe` | 36 | 5 | 51 | 1 |  |
+| `terralith:steppe` | 36 | 5 | 47 | 1 |  |
 | `minecraft:dark_forest` | 33 | 5 | 22 | 1 |  |
+| `minecraft:jagged_peaks` | 30 | 2 | 30 | 2 |  |
+| `minecraft:grove` | 29 | 5 | 37 | 2 |  |
 | `minecraft:windswept_hills` | 29 | 1 | 38 | 1 |  |
-| `minecraft:jagged_peaks` | 29 | 1 | 29 | 1 |  |
-| `minecraft:grove` | 28 | 6 | 49 | 4 |  |
-| `minecraft:cherry_grove` | 27 | 5 | 17 | 2 |  |
 | `terralith:alpine_grove` | 27 | 2 | 21 | 2 |  |
+| `minecraft:cherry_grove` | 27 | 5 | 17 | 2 |  |
 | `terralith:birch_taiga` | 25 | 1 | 26 | 1 |  |
 | `minecraft:snowy_taiga` | 24 | 3 | 17 | 1 |  |
 | `terralith:lush_valley` | 23 | 2 | 23 | 2 |  |
 | `minecraft:dappled_forest` | 22 | 1 | 16 | 2 |  |
 | `terralith:sakura_grove` | 22 | 6 | 16 | 3 |  |
-| `minecraft:pale_garden` | 22 | 2 | 28 | 1 |  |
-| `terralith:lavender_forest` | 21 | 6 | 16 | 3 |  |
+| `terralith:lavender_forest` | 20 | 5 | 16 | 2 |  |
 | `minecraft:ice_spikes` | 20 | 1 | 20 | 1 |  |
 | `minecraft:mushroom_fields` | 20 | 1 | 20 | 1 |  |
+| `minecraft:pale_garden` | 19 | 2 | 25 | 1 |  |
 | `minecraft:stony_peaks` | 18 | 3 | 17 | 2 |  |
 | `terralith:cold_shrubland` | 14 | 3 | 16 | 2 |  |
+| `minecraft:old_growth_spruce_taiga` | 10 | 2 | 17 | 1 |  |
 | `terralith:blooming_plateau` | 10 | 1 | 18 | 1 |  |
-| `minecraft:old_growth_spruce_taiga` | 10 | 2 | 16 | 1 |  |
 | `terralith:yosemite_cliffs` | 8 | 1 | 11 | 1 |  |
-| `terralith:brushland` | 8 | 1 | 35 | 1 |  |
 | `terralith:sakura_valley` | 8 | 1 | 16 | 1 |  |
+| `terralith:brushland` | 8 | 1 | 35 | 1 |  |
 | `minecraft:windswept_forest` | 7 | 4 | 7 | 4 |  |
-| `minecraft:savanna` | 7 | 1 | 8 | 2 |  |
 | `minecraft:swamp` | 7 | 4 | 10 | 1 |  |
+| `minecraft:savanna` | 7 | 1 | 8 | 2 |  |
 | `terralith:lavender_valley` | 6 | 1 | 6 | 1 |  |
 | `terralith:orchid_swamp` | 6 | 3 | 7 | 1 |  |
 | `terralith:white_cliffs` | 6 | 1 | 13 | 1 |  |
@@ -572,8 +559,8 @@ Patches 62 → 41, median 3.0 → 4 tiles, largest 60 → 60, under the minimum 
 | `minecraft:mangrove_swamp` | 16 | 1 | 16 | 1 |  |
 | `terralith:volcanic_crater` | 16 | 1 | 16 | 1 |  |
 | `terralith:rocky_jungle` | 14 | 3 | 16 | 1 |  |
-| `terralith:lush_valley` | 9 | 5 | 9 | 5 |  |
 | `terralith:mirage_isles` | 9 | 1 | 16 | 2 |  |
+| `terralith:lush_valley` | 9 | 5 | 9 | 5 |  |
 | `terralith:volcanic_peaks` | 8 | 3 | 8 | 3 |  |
 | `terralith:caldera` | 6 | 2 | 6 | 2 |  |
 
@@ -591,48 +578,48 @@ Patches 198 → 89, median 4.0 → 16 tiles, largest 92 → 129, under the minim
 | `minecraft:old_growth_pine_taiga` | 66 | 6 | 61 | 3 |  |
 | `minecraft:meadow` | 60 | 5 | 69 | 2 |  |
 | `minecraft:snowy_taiga` | 59 | 9 | 30 | 2 |  |
-| `minecraft:old_growth_birch_forest` | 53 | 7 | 43 | 2 |  |
 | `minecraft:birch_forest` | 53 | 5 | 27 | 1 |  |
+| `minecraft:old_growth_birch_forest` | 53 | 7 | 43 | 2 |  |
 | `minecraft:snowy_plains` | 51 | 8 | 30 | 1 |  |
 | `minecraft:plains` | 48 | 4 | 57 | 4 |  |
-| `terralith:steppe` | 46 | 4 | 49 | 1 |  |
 | `terralith:valley_clearing` | 46 | 5 | 24 | 1 |  |
+| `terralith:steppe` | 46 | 4 | 49 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 44 | 3 | 32 | 2 |  |
 | `terralith:shield` | 40 | 4 | 27 | 2 |  |
 | `minecraft:stony_peaks` | 37 | 5 | 20 | 2 |  |
 | `minecraft:beach` | 35 | 2 | 38 | 2 |  |
-| `terralith:temperate_highlands` | 29 | 3 | 31 | 2 |  |
 | `terralith:shrubland` | 29 | 1 | 31 | 1 |  |
+| `terralith:temperate_highlands` | 29 | 3 | 31 | 2 |  |
 | `terralith:birch_taiga` | 28 | 6 | 33 | 3 |  |
 | `minecraft:snowy_slopes` | 27 | 5 | 17 | 1 |  |
 | `minecraft:frozen_peaks` | 26 | 6 | 21 | 1 |  |
 | `terralith:glacial_chasm` | 24 | 1 | 38 | 1 |  |
 | `minecraft:dark_forest` | 22 | 2 | 36 | 3 |  |
-| `terralith:volcanic_peaks` | 20 | 1 | 20 | 1 |  |
 | `terralith:red_oasis` | 20 | 2 | 27 | 2 |  |
+| `terralith:volcanic_peaks` | 20 | 1 | 20 | 1 |  |
 | `terralith:snowy_badlands` | 19 | 1 | 29 | 1 |  |
-| `minecraft:windswept_gravelly_hills` | 18 | 2 | 16 | 2 |  |
 | `terralith:wintry_lowlands` | 18 | 2 | 30 | 1 |  |
 | `terralith:cold_shrubland` | 18 | 5 | 16 | 2 |  |
+| `minecraft:windswept_gravelly_hills` | 18 | 2 | 16 | 2 |  |
 | `minecraft:flower_forest` | 16 | 4 | 14 | 2 |  |
-| `terralith:ice_marsh` | 15 | 1 | 19 | 1 |  |
-| `terralith:orchid_swamp` | 15 | 3 | 16 | 1 |  |
 | `minecraft:jagged_peaks` | 15 | 2 | 16 | 1 |  |
-| `terralith:wintry_forest` | 14 | 7 | 16 | 1 |  |
+| `terralith:orchid_swamp` | 15 | 3 | 16 | 1 |  |
+| `terralith:ice_marsh` | 15 | 1 | 19 | 1 |  |
 | `terralith:snowy_shield` | 14 | 1 | 19 | 1 |  |
 | `terralith:siberian_taiga` | 14 | 1 | 17 | 1 |  |
+| `terralith:wintry_forest` | 14 | 7 | 16 | 1 |  |
 | `terralith:snowy_cherry_grove` | 11 | 1 | 16 | 1 |  |
 | `minecraft:desert` | 11 | 1 | 15 | 1 |  |
 | `terralith:blooming_valley` | 10 | 1 | 18 | 2 |  |
-| `terralith:moonlight_valley` | 9 | 1 | 16 | 2 |  |
 | `minecraft:pale_garden` | 9 | 1 | 16 | 1 |  |
+| `terralith:moonlight_valley` | 9 | 1 | 16 | 2 |  |
+| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
 | `terralith:siberian_grove` | 7 | 3 | 7 | 2 |  |
 | `minecraft:sparse_jungle` | 7 | 4 | 4 | 1 |  |
-| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
 | `terralith:moonlight_grove` | 4 | 1 | 4 | 1 |  |
 | `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
-| `terralith:lush_valley` | 1 | 1 | 1 | 1 |  |
 | `minecraft:sunflower_plains` | 1 | 1 | 1 | 1 |  |
+| `terralith:lush_valley` | 1 | 1 | 1 | 1 |  |
 
 ### Unova
 
@@ -658,13 +645,13 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 | `terralith:cold_shrubland` | 42 | 3 | 39 | 1 |  |
 | `terralith:lush_valley` | 41 | 5 | 26 | 1 |  |
 | `minecraft:desert` | 27 | 2 | 28 | 1 |  |
-| `minecraft:swamp` | 25 | 3 | 23 | 1 |  |
 | `minecraft:dark_forest` | 25 | 2 | 39 | 2 |  |
+| `minecraft:swamp` | 25 | 3 | 23 | 1 |  |
 | `minecraft:badlands` | 24 | 1 | 33 | 1 |  |
 | `terralith:lavender_forest` | 23 | 3 | 18 | 1 |  |
-| `terralith:volcanic_peaks` | 18 | 1 | 18 | 1 |  |
 | `terralith:ancient_sands` | 18 | 2 | 16 | 2 |  |
 | `minecraft:windswept_hills` | 18 | 4 | 38 | 4 |  |
+| `terralith:volcanic_peaks` | 18 | 1 | 18 | 1 |  |
 | `terralith:amethyst_canyon` | 17 | 1 | 21 | 1 |  |
 | `terralith:ice_marsh` | 15 | 1 | 17 | 1 |  |
 | `terralith:brushland` | 14 | 3 | 16 | 1 |  |
@@ -674,8 +661,8 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 | `minecraft:wooded_badlands` | 10 | 1 | 18 | 1 |  |
 | `terralith:sandstone_valley` | 9 | 1 | 22 | 1 |  |
 | `minecraft:eroded_badlands` | 7 | 1 | 7 | 1 |  |
-| `minecraft:sunflower_plains` | 4 | 3 | 4 | 1 |  |
 | `minecraft:snowy_plains` | 4 | 2 | 4 | 2 |  |
+| `minecraft:sunflower_plains` | 4 | 3 | 4 | 1 |  |
 | `minecraft:beach` | 2 | 2 | 2 | 2 |  |
 
 ## Biome substitutions (COBBLEVERSE replaces these Terralith biomes)
@@ -740,7 +727,6 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Johto: Route 45–46 bent through lower ground (up to 120 blocks, VALLEY_SEEK).
 - Johto: Route 27 / Kanto bent through lower ground (up to 72 blocks, VALLEY_SEEK).
 - Johto: Route 27 / Kanto crosses 4 tiles of open sea; no road there.
-- Johto: Route 28 / Mt. Silver bent through lower ground (up to 64 blocks, VALLEY_SEEK).
 - Johto: Whirl Islands inner chamber (cobbleverse:whirl_island) placed on open water (a sea structure, 2 tiles from the nearest sea route), 6 tile(s) from its atlas spot.
 - Johto: Ilex Forest shrine moved 1 tile(s) off a town/road/water tile.
 - Johto: Mt. Silver cavern deepened from 120 to 122 blocks for its 12-block roof.
@@ -756,7 +742,6 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Kanto: Route 7–8 bent through lower ground (up to 50 blocks, VALLEY_SEEK).
 - Kanto: Route 9 bent through lower ground (up to 83 blocks, VALLEY_SEEK).
 - Kanto: Route 22–23 bent through lower ground (up to 120 blocks, VALLEY_SEEK).
-- Kanto: Route 26–27 / Johto bent through lower ground (up to 98 blocks, VALLEY_SEEK).
 - Kanto: Route 26–27 / Johto crosses 6 tiles of open sea; no road there.
 - Kanto: raised a small island for Mt. Ember.
 - Kanto: Victory Road legendary chamber (cobbleverse:legendary/moltres) moved to Mt. Ember (LEGENDARY_MOVES).
@@ -783,11 +768,11 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Kanto: Underground Path · Routes 7–8: entrance passage surfaces by =Route 7–8 (access).
 - Kanto: Underground Path · Routes 7–8: entrance passage surfaces by =Route 7–8 (2) (access).
 - Kanto + Johto: 16 cavern entrance passage(s) (cave_connectors).
-- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 22–23 22, Route 27 / Kanto 7, Route 28 / Mt. Silver 2, Route 3–4 (2) 2, Route 43 5, Route 45–46 13, Route 7–8 (2) 4, Route 9 8
-- Kanto + Johto: Surf routes kept open: 16 tiles turned to water beside 42 W tiles, 53 shore tiles lowered (ensure_surf_water).
-- Switchbacks (SWITCHBACK_GRADE): Route 35–37 (1), Route 42 (2), Route 43 (1), Route 45–46 (4), Route 27 / Kanto (1), Route 28 / Mt. Silver (3), Route 3–4 (2), Route 3–4 (2) (1), Route 22–23 (6), Route 26–27 / Johto (2)
-- Johto: biome fix 'Mt. Silver upper slopes': 55 tiles changed of 55 in its area (BIOME_FIXES): rocky_mountains → snowy_slopes 51, forested_highlands → snowy_slopes 4.
-- Johto: biome fix 'Mt. Silver summit': 29 tiles changed of 29 in its area (BIOME_FIXES): snowy_slopes → jagged_peaks 29.
+- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 22–23 22, Route 27 / Kanto 7, Route 28 / Mt. Silver 3, Route 3–4 (2) 2, Route 43 5, Route 45–46 13, Route 7–8 (2) 1, Route 9 8
+- Kanto + Johto: Surf routes kept open: 15 tiles turned to water beside 42 W tiles, 52 shore tiles lowered (ensure_surf_water).
+- Switchbacks (SWITCHBACK_GRADE): Route 35–37 (1), Route 42 (2), Route 43 (1), Route 45–46 (4), Route 27 / Kanto (1), Route 3–4 (2), Route 3–4 (2) (1), Route 7–8 (2) (1), Route 22–23 (6)
+- Johto: biome fix 'Mt. Silver upper slopes': 56 tiles changed of 56 in its area (BIOME_FIXES): rocky_mountains → snowy_slopes 52, forested_highlands → snowy_slopes 4.
+- Johto: biome fix 'Mt. Silver summit': 30 tiles changed of 30 in its area (BIOME_FIXES): snowy_slopes → jagged_peaks 30.
 - Johto: biome fix 'Ice Path range snow': 59 tiles changed of 62 in its area (BIOME_FIXES): forested_highlands → snowy_taiga 24, alpine_highlands → snowy_slopes 16, white_cliffs → snowy_slopes 9, cold_shrubland → snowy_slopes 5, rocky_mountains → snowy_slopes 5.
 - Johto: biome fix 'Lake of Rage shores': 85 tiles changed of 109 in its area (BIOME_FIXES): forested_highlands → taiga 63, sakura_grove → taiga 22.
 - Johto: biome fix 'Lake of Rage north woods': 61 tiles changed of 66 in its area (BIOME_FIXES): forest → old_growth_pine_taiga 56, sakura_grove → old_growth_pine_taiga 4, taiga → old_growth_pine_taiga 1.
@@ -795,7 +780,7 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Johto: biome fix 'Johto Safari Zone marsh': 2 tiles changed of 3 in its area (BIOME_FIXES): flower_forest → orchid_swamp 2.
 - Johto: biome fix 'Johto Safari Zone desert': 3 tiles changed of 3 in its area (BIOME_FIXES): orchid_swamp → desert 2, savanna → desert 1.
 - Johto: biome fix 'Routes 47-48 cliffs': 29 tiles changed of 35 in its area (BIOME_FIXES): sakura_grove → windswept_hills 29.
-- Johto: biome fix 'Mt. Silver groves': 22 tiles changed of 25 in its area (BIOME_FIXES): forested_highlands → grove 19, rocky_mountains → grove 3.
+- Johto: biome fix 'Mt. Silver groves': 23 tiles changed of 27 in its area (BIOME_FIXES): forested_highlands → grove 21, rocky_mountains → grove 2.
 - Johto: biome fix 'Mt. Mortar rock': 12 tiles changed of 16 in its area (BIOME_FIXES): forested_highlands → stony_peaks 12.
 - Johto: biome fix 'Mt. Mortar slopes': 7 tiles changed of 15 in its area (BIOME_FIXES): forested_highlands → windswept_forest 6, forest → windswept_forest 1.
 - Johto: biome fix 'Ice Path alpine meadows': 1 tiles changed of 14 in its area (BIOME_FIXES): forested_highlands → alpine_highlands 1.
@@ -805,7 +790,7 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Johto: biome fix 'Cherrygrove flower gardens': 15 tiles changed of 20 in its area (BIOME_FIXES): forest → flower_forest 8, cherry_grove → flower_forest 7.
 - Johto: biome fix 'Route 38-39 farmland': 36 tiles changed of 57 in its area (BIOME_FIXES): forested_highlands → plains 21, forest → plains 11, birch_forest → plains 4.
 - Johto: biome fix 'Ilex Forest': 5 tiles changed of 19 in its area (BIOME_FIXES): plains → dark_forest 5.
-- Johto: biome fix 'Johto lowland woods': 46 tiles changed of 709 in its area (BIOME_FIXES): forested_highlands → forest 46.
+- Johto: biome fix 'Johto lowland woods': 46 tiles changed of 708 in its area (BIOME_FIXES): forested_highlands → forest 46.
 - Kanto: biome fix 'Viridian Forest': 13 tiles changed of 34 in its area (BIOME_FIXES): windswept_forest → forest 10, shrubland → forest 3.
 - Kanto: biome fix 'Route 1': 9 tiles changed of 18 in its area (BIOME_FIXES): birch_forest → plains 9.
 - Kanto: biome fix 'Mt. Ember': 3 tiles changed of 3 in its area (BIOME_FIXES): beach → volcanic_peaks 3.
@@ -813,28 +798,28 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Kanto: biome fix 'Seafoam Islands west': 0 tiles changed of 9 in its area (BIOME_FIXES).
 - Kanto: biome fix 'Seafoam Islands east': 0 tiles changed of 11 in its area (BIOME_FIXES).
 - Kanto: biome fix 'Mushroom isle': 0 tiles changed of 20 in its area (BIOME_FIXES).
-- Kanto: biome fix 'Lavender pale garden': 21 tiles changed of 21 in its area (BIOME_FIXES): lavender_forest → pale_garden 12, sunflower_plains → pale_garden 6, birch_forest → pale_garden 3.
-- Kanto: biome fix 'Central Kanto routes': 18 tiles changed of 253 in its area (BIOME_FIXES): moonlight_grove → forest 6, amethyst_canyon → plains 6, moonlight_valley → shrubland 6.
+- Kanto: biome fix 'Lavender pale garden': 18 tiles changed of 18 in its area (BIOME_FIXES): lavender_forest → pale_garden 9, sunflower_plains → pale_garden 6, birch_forest → pale_garden 3.
+- Kanto: biome fix 'Central Kanto routes': 18 tiles changed of 250 in its area (BIOME_FIXES): moonlight_grove → forest 6, amethyst_canyon → plains 6, moonlight_valley → shrubland 6.
 - Kanto: biome fix 'Route 25 sea cape': 6 tiles changed of 10 in its area (BIOME_FIXES): forested_highlands → white_cliffs 6.
 - Kanto: biome fix 'Route 24-25 flowers': 17 tiles changed of 20 in its area (BIOME_FIXES): forested_highlands → flower_forest 17.
 - Kanto: biome fix 'Kanto north conifers': 55 tiles changed of 66 in its area (BIOME_FIXES): forested_highlands → taiga 55.
 - Kanto: biome fix 'Cerulean north birch taiga': 25 tiles changed of 52 in its area (BIOME_FIXES): forested_highlands → birch_taiga 25.
-- Kanto + Johto: biome smoothing (SMOOTHING): elevation band 24 tiles, near-duplicates consolidated 250 tiles, majority filter 431 tiles, small patches merged 138 tiles, slivers 14 tiles, regrown to keep every biome 153 tiles. Before: 237 patches, median 4 tiles, largest 99, 194 under the 16-tile minimum patch; after: 105 patches, median 14 tiles, largest 133, 56 under the 16-tile minimum patch.
-- Kanto + Johto: altitude rule (HIGH_BIOMES): 56 tiles of cold/high-mountain biome below its band changed: rocky_mountains → forest 15, grove → snowy_taiga 15, rocky_mountains → old_growth_birch_forest 6, grove → forested_highlands 5, rocky_mountains → plains 4, rocky_mountains → snowy_taiga 3, rocky_mountains → sunflower_plains 2, rocky_mountains → forested_highlands 2, snowy_slopes → taiga 1, rocky_mountains → valley_clearing 1, stony_peaks → dappled_forest 1, alpine_grove → plains 1.
+- Kanto + Johto: biome smoothing (SMOOTHING): elevation band 25 tiles, near-duplicates consolidated 255 tiles, majority filter 428 tiles, small patches merged 124 tiles, slivers 15 tiles, regrown to keep every biome 157 tiles. Before: 235 patches, median 4 tiles, largest 99, 192 under the 16-tile minimum patch; after: 103 patches, median 14 tiles, largest 133, 54 under the 16-tile minimum patch.
+- Kanto + Johto: altitude rule (HIGH_BIOMES): 50 tiles of cold/high-mountain biome below its band changed: rocky_mountains → forest 15, rocky_mountains → valley_clearing 9, rocky_mountains → old_growth_birch_forest 6, grove → forested_highlands 5, rocky_mountains → snowy_taiga 3, rocky_mountains → plains 3, rocky_mountains → sunflower_plains 2, rocky_mountains → forested_highlands 2, grove → snowy_taiga 2, snowy_slopes → taiga 1, stony_peaks → dappled_forest 1, alpine_grove → plains 1.
 - Johto: biome fix 'Ice Path summit ice': 13 tiles changed of 13 in its area (BIOME_FIXES, late): snowy_slopes → frozen_peaks 13.
-- Johto: biome fix 'Mt. Silver south foot': 15 tiles changed of 46 in its area (BIOME_FIXES, late): snowy_taiga → taiga 15.
+- Johto: biome fix 'Mt. Silver south foot': 2 tiles changed of 45 in its area (BIOME_FIXES, late): snowy_taiga → taiga 2.
 - Johto: biome fix 'Johto bryce leftovers': 4 tiles changed of 278 in its area (BIOME_FIXES, late): bryce_canyon → temperate_highlands 4.
 - Johto: biome fix 'Route 37-38 valley floor': 27 tiles changed of 41 in its area (BIOME_FIXES, late): temperate_highlands → yosemite_lowlands 15, forest → yosemite_lowlands 12.
 - Johto: biome fix 'Ice Path west shoulder': 15 tiles changed of 20 in its area (BIOME_FIXES, late): taiga → alpine_highlands 11, forested_highlands → alpine_highlands 4.
-- Johto: biome fix 'Mt. Silver alpine speck': 1 tiles changed of 100 in its area (BIOME_FIXES, late): alpine_highlands → grove 1.
+- Johto: biome fix 'Mt. Silver alpine speck': 0 tiles changed of 100 in its area (BIOME_FIXES, late).
 - Johto: biome fix 'Mt. Mortar windswept slopes': 10 tiles changed of 19 in its area (BIOME_FIXES, late): forest → windswept_forest 7, forested_highlands → windswept_forest 3.
-- Kanto: biome fix 'Kanto rock summits': 144 tiles changed of 275 in its area (BIOME_FIXES, late): rocky_mountains → stony_peaks 142, windswept_gravelly_hills → stony_peaks 2.
+- Kanto: biome fix 'Kanto rock summits': 138 tiles changed of 273 in its area (BIOME_FIXES, late): rocky_mountains → stony_peaks 136, windswept_gravelly_hills → stony_peaks 2.
 - Kanto: biome fix 'Route 9 grass': 8 tiles changed of 12 in its area (BIOME_FIXES, late): sunflower_plains → plains 8.
 - Kanto: biome fix 'Kanto Safari Zone': 11 tiles changed of 19 in its area (BIOME_FIXES, late): valley_clearing → savanna 10, meadow → savanna 1.
 - Kanto: biome fix 'Routes 11-14 grassland': 66 tiles changed of 86 in its area (BIOME_FIXES, late): flower_forest → plains 33, valley_clearing → plains 20, lush_valley → plains 7, lavender_valley → plains 6.
 - Kanto: biome fix 'Route 15 woods': 50 tiles changed of 56 in its area (BIOME_FIXES, late): valley_clearing → forest 50.
-- Kanto: biome fix 'Kanto leftover specks': 47 tiles changed of 681 in its area (BIOME_FIXES, late): brushland → plains 35, lavender_forest → forest 8, cold_shrubland → plains 4.
-- Kanto: biome fix 'Kanto leftover specks (hills)': 8 tiles changed of 210 in its area (BIOME_FIXES, late): lavender_forest → forested_highlands 8.
+- Kanto: biome fix 'Kanto leftover specks': 47 tiles changed of 677 in its area (BIOME_FIXES, late): brushland → plains 35, lavender_forest → forest 8, cold_shrubland → plains 4.
+- Kanto: biome fix 'Kanto leftover specks (hills)': 8 tiles changed of 209 in its area (BIOME_FIXES, late): lavender_forest → forested_highlands 8.
 - Kanto: biome fix 'Route 8 lavender fields': 28 tiles changed of 28 in its area (BIOME_FIXES, late): sunflower_plains → lavender_valley 11, plains → lavender_valley 11, pale_garden → lavender_valley 4, forest → lavender_valley 2.
 - Kanto + Johto: 25 river points lowered to their ground (at most 6 blocks).
 - Kanto + Johto: 10 river points out at sea past a mouth dropped.
@@ -859,7 +844,7 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Hoenn: Slateport uses the city build slateport instead of its village.
 - Hoenn: Mauville uses the city build mauville instead of its village.
 - Hoenn: Lilycove uses the city build lilycove instead of its village.
-- Hoenn: Pacifidlog is a floating town on 4 sea tiles (joshie:village_ocean); no land raised.
+- Hoenn: Pacifidlog is a floating town on 4 sea tiles (cobbleregions:pokecenter_wooden); no land raised.
 - Hoenn: tunnel '116 / Rusturf' mostly runs under low ground (0/4 tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.
 - Hoenn: tunnel 'Victory Road' mostly runs under low ground (1/2 tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.
 - Hoenn: Route 103 west bent through lower ground (up to 52 blocks, VALLEY_SEEK).

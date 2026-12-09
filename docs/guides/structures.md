@@ -9,8 +9,8 @@ Cobble Regions ships three kinds of its own structure templates, all generated b
 | Kit pieces (houses, shops, cafés, barns, gatehouses…) | `prototypes/skyscrapers/gen_skyscrapers.py`, `build_suburb.py` | `data/cobbleregions/structure/kits/<piece>.nbt` | `gen/SuburbBand`; towns via `worldgen/structure/kit_*.json` |
 | Set pieces (cable car, Sunyshore walkway, hot spring, rocket gantry, Glitter Lighthouse) | `prototypes/setpieces/gen_setpieces.py` | `data/cobbleregions/structure/setpieces/<name>.nbt` | `gen/SetPieces`, landmarks |
 
-Everything here is MIT-licensed Cobble Regions work, with one exception: the city builds contain the Cobblemon
-Cities & Structures Pokémon Center and Poké Mart (MIT, credited in [CREDITS.md](../../CREDITS.md)).
+Everything here is MIT-licensed Cobble Regions work. The buildings still to be made are listed in
+[BUILDINGS.md](../BUILDINGS.md).
 
 The pipeline diagram is in [ARCHITECTURE.md](../ARCHITECTURE.md#prototypes-where-our-own-builds-are-designed).
 
@@ -25,7 +25,7 @@ The pipeline diagram is in [ARCHITECTURE.md](../ARCHITECTURE.md#prototypes-where
 $env:COBBLEVERSE_SERVER = "D:\path\to\cobbleverse-test-server"
 ```
 
-They only read from it (sizes, block lists, the CCS jar for the two MIT builds). Never copy anything out of it into
+They only read from it (sizes, block lists). Never copy anything out of it into
 the repo.
 
 ## Changing a city
@@ -37,7 +37,7 @@ the repo.
    [docs/research/city-style-check.md](../research/city-style-check.md) (palette, height cap, walkability).
 3. Render and look at it: `python prototypes/skyscrapers/render_cities.py`.
 4. Package: `./gradlew packageCities -Pcities=<city>` (runs `tools/package_cities.py`). This splits the build into
-   16 × 16 tiles and writes the placement metadata: route exits, gym plot, Center door, Mart merchant spots.
+   16 × 16 tiles and writes the placement metadata: route exits, gym, Center and Mart plots.
 5. Build the mod and check the city in a fresh test world.
 
 ## Changing a kit piece or set piece

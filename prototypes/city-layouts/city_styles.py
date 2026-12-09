@@ -126,7 +126,7 @@ STYLE = {
         'kit': {'scheme': 'cool',
                 'apartments': {'glass': ['clear'], 'cladding': ['white', 'cream'], 'accent': ['blue', 'grey'], 'roofs': ['default', 'roof_garden']},
                 'office': {'glass': ['clear'], 'cladding': ['white'], 'accent': ['blue'], 'roofs': ['default']}},
-        'missing': ['low-rise house set (use ctov beach village houses)', 'market stall street piece', 'shipyard', 'museum', 'harbour terminal + pier'],
+        'missing': ['low-rise house set', 'market stall street piece', 'shipyard', 'museum', 'harbour terminal + pier'],
     },
     'Lilycove': {
         'mood': 'Elegant seaside resort at the end of the land: art museum, the biggest store in Hoenn, the Contest Hall, a beach, the open sea. Bright, airy, leisurely.',

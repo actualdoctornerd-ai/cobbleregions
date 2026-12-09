@@ -11,9 +11,8 @@ The metadata (template coordinates, x east / z south, street level y = 1 over th
   entries     route exits: side, across span [from, to) on that edge, depth (blocks from the edge to the first
               through street; Cobble Regions paves the corridor in between), gate (a gatehouse in the games)
   gym         the gym plot [x, z, w, d], its COBBLEVERSE structure and layout rotation (or null)
-  center      the Pokemon Center plot, its door {x, y, z, side} and a Nurse Joy spot
-  marts       Poke Mart plots with merchant spots (the template has no shopkeepers there), and department stores
-              (their COBBLEVERSE merchants are in the template)
+  center      the Pokemon Center plot (gen/CityPlanner puts COBBLEVERSE's Center there)
+  marts       Poke Mart plots (COBBLEVERSE's Mart goes there) and department stores (merchants are in the template)
   reserved    plots Cobble Regions fills itself (the gym): only the base layer of the template is placed there
   specials    every special plot (landmark placeholders stay plots for now)
   band        width of the suburb band around the city (30-80 by city size)
@@ -41,21 +40,11 @@ import nbt_io  # noqa: E402  (the prototypes' own reader; consumed, not edited)
 STREET = 'minecraft:gray_concrete'
 
 # Buildings Cobble Regions places on landmark plots the layouts leave as placeholders ('custom'): (city, special id) ->
-# structure. The town's TOWN_BUILDINGS / STORY_BUILDINGS (tools/convert_atlas.py) go on the plot naming them
-# (gen/Cities.planBuildings); cobbleregions:* are single Cobblemon Cities & Structures buildings (docs/research/poi-audit-2026-11.md, M2).
+# structure. The town's TOWN_BUILDINGS / STORY_BUILDINGS (tools/atlas/tables.py) go on the plot naming them
+# (gen/CityPlanner.planBuildings). Plots waiting for a building of our own: docs/BUILDINGS.md.
 PLOT_STRUCTURES = {
     ('saffron', 'S1'): 'cobbleverse:team_rocket_tower',   # Silph Co. (Rocket-occupied)
-    ('saffron', 'S3'): 'cobbleregions:dojo',                   # Fighting Dojo
-    ('celadon', 'S4'): 'cobbleregions:game_corner',
-    ('goldenrod', 'S8'): 'cobbleregions:game_corner',
-    ('veilstone', 'S2'): 'cobbleregions:containers',           # Galactic Warehouse
-    ('veilstone', 'S6'): 'cobbleregions:game_corner',
-    ('slateport', 'S7'): 'cobbleregions:museum',               # Oceanic Museum
-    ('slateport', 'S8'): 'cobbleregions:containers',           # Stern's Shipyard (dockside stand-in)
-    ('lilycove', 'S1'): 'cobbleregions:museum',                # Lilycove Museum
-    ('mauville', 'S1'): 'cobbleregions:game_corner',           # in the Mauville City complex park
 }
-COUNTER = ('cabinetry', 'counter', 'display_case', 'shelf', 'register', 'monitor', 'cash', 'drawer')
 
 
 def squeezer(lay):
@@ -86,27 +75,7 @@ def analyse(city):
     root = nbt_io.read_file(os.path.join(CITIES, city + '.nbt'))
     X, Y, Z = root['size']
     pal = [p['Name'] for p in root['palette']]
-    props = [p.get('Properties', {}) for p in root['palette']]
-    ground = {}
-    plots = [s['plot'] for s in pl['specials']]
-    vox = {}  # blocks inside special plots
-    for b in root['blocks']:
-        x, y, z = b['pos']
-        if y == 0:
-            ground[(x, z)] = pal[b['state']]
-        for (px, pz, pw, pd) in plots:
-            if px <= x < px + pw and pz <= z < pz + pd:
-                vox[(x, y, z)] = b['state']
-                break
-
-    def name(p):
-        s = vox.get(p)
-        return 'minecraft:air' if s is None else pal[s]
-
-    def solid(p):
-        n = name(p)
-        return n not in ('minecraft:air', 'minecraft:cave_air') and 'carpet' not in n and 'button' not in n \
-            and 'pressure_plate' not in n and 'torch' not in n and 'flower' not in n and 'sign' not in n
+    ground = {(b['pos'][0], b['pos'][2]): pal[b['state']] for b in root['blocks'] if b['pos'][1] == 0}
 
     def street(x, z):
         return ground.get((x, z)) == STREET
@@ -205,107 +174,16 @@ def analyse(city):
                         rot = int(ls.get('rotation', 0)) % 360
             gym = {'plot': [px, pz, pw, pd], 'structure': st, 'rotation': rot}
             reserved.append([px, pz, pw, pd])
-        elif 'pokecenter' in (s.get('as') or '') or 'pokemon center' in lname:
-            door = find_door(vox, pal, props, px, pz, pw, pd)
-            nurse = find_spot(vox, pal, px, pz, pw, pd, near=('healing_machine',), avoid=door)
-            center = {'plot': [px, pz, pw, pd], 'door': door, 'nurse': nurse}
-        elif 'pokemart' in (s.get('as') or ''):
-            door = find_door(vox, pal, props, px, pz, pw, pd)
-            spot = find_spot(vox, pal, px, pz, pw, pd, near=COUNTER, avoid=door)
-            marts.append({'kind': 'pokemart', 'name': s['name'], 'plot': [px, pz, pw, pd], 'merchants': [spot] if spot else []})
-        elif 'dept_mart' in (s.get('as') or ''):
-            marts.append({'kind': 'dept_mart', 'name': s['name'], 'plot': [px, pz, pw, pd], 'merchants': []})
+        elif st == 'cobbleregions:pokecenter':
+            center = {'plot': [px, pz, pw, pd]}
+        elif st == 'cobbleregions:pokemart' or 'dept_mart' in (s.get('as') or ''):
+            marts.append({'kind': 'pokemart' if st == 'cobbleregions:pokemart' else 'dept_mart', 'name': s['name'], 'plot': [px, pz, pw, pd]})
     return {
         'city': city, 'name': pl.get('city', city.title()), 'template': 'cobbleregions:cities/' + city,
         'size': [X, Y, Z], 'band': band_for([X, Y, Z]), 'entries': entries, 'gym': gym, 'center': center,
         'marts': marts, 'reserved': reserved, 'specials': specials,
         'entities': len(root.get('entities', [])),
     }
-
-
-def find_door(vox, pal, props, px, pz, pw, pd):
-    """Lowest door in the plot nearest its edge: {x, y, z, side} (side = the plot edge it opens onto)."""
-    best = None
-    for (x, y, z), s in vox.items():
-        if not pal[s].endswith('_door') or not (px <= x < px + pw and pz <= z < pz + pd):
-            continue
-        if props[s].get('half', 'lower') != 'lower':
-            continue
-        d = {'N': z - pz, 'S': pz + pd - 1 - z, 'W': x - px, 'E': px + pw - 1 - x}
-        side = min(d, key=d.get)
-        score = y * 4 + d[side]
-        if best is None or score < best[0]:
-            best = (score, {'x': x, 'y': y, 'z': z, 'side': side})
-    return best[1] if best else find_opening(vox, pal, px, pz, pw, pd)
-
-
-def find_opening(vox, pal, px, pz, pw, pd):
-    """No door (CCS buildings have open entrances): a two-high gap in the building's outer wall, nearest the
-    middle of its side."""
-    def solid(p):
-        s = vox.get(p)
-        if s is None:
-            return False
-        n = pal[s]
-        return n not in ('minecraft:air', 'minecraft:cave_air') and not any(w in n for w in ('flower', 'poppy', 'tulip', 'fern', 'grass', 'daisy', 'dandelion', 'allium', 'orchid', 'bluet', 'cornflower', 'lily', 'bush'))
-    cells = [(x, z) for (x, y, z) in vox if y in (1, 2, 3) and px <= x < px + pw and pz <= z < pz + pd and solid((x, y, z))]
-    if not cells:
-        return None
-    x0, x1 = min(c[0] for c in cells), max(c[0] for c in cells)
-    z0, z1 = min(c[1] for c in cells), max(c[1] for c in cells)
-    best = None
-    for side in 'NSWE':
-        line = [(x, z0) for x in range(x0, x1 + 1)] if side == 'N' else [(x, z1) for x in range(x0, x1 + 1)] if side == 'S' \
-            else [(x0, z) for z in range(z0, z1 + 1)] if side == 'W' else [(x1, z) for z in range(z0, z1 + 1)]
-        inward = {'N': (0, 1), 'S': (0, -1), 'W': (1, 0), 'E': (-1, 0)}[side]
-        mid = len(line) / 2
-        for i, (x, z) in enumerate(line):
-            # the wall may be set back: walk inward to the first wall block of this row/column
-            for k in range(0, 6):
-                wx, wz = x + inward[0] * k, z + inward[1] * k
-                if solid((wx, 1, wz)) or solid((wx + inward[1], 1, wz + inward[0])) or solid((wx - inward[1], 1, wz - inward[0])):
-                    break
-            else:
-                continue
-            if solid((wx, 1, wz)) or solid((wx, 2, wz)) or not any(solid((wx, yy, wz)) for yy in range(3, 10)):
-                continue
-            if not (solid((wx + inward[1], 1, wz + inward[0])) or solid((wx - inward[1], 1, wz - inward[0]))):
-                continue  # a gap in a real wall has wall beside it
-            score = abs(i - mid)
-            if best is None or score < best[0]:
-                best = (score, {'x': wx, 'y': 1, 'z': wz, 'side': side})
-    return best[1] if best else None
-
-
-def find_spot(vox, pal, px, pz, pw, pd, near=(), avoid=None):
-    """An indoor standing spot {x, y, z} (feet at y) in the plot: two free blocks over a solid floor, under a roof,
-    preferably next to one of the `near` blocks and away from the door."""
-    def n(p):
-        s = vox.get(p)
-        return 'minecraft:air' if s is None else pal[s]
-
-    def free(p):
-        nm = n(p)
-        return nm in ('minecraft:air', 'minecraft:cave_air') or 'carpet' in nm
-
-    best = None
-    for x in range(px + 1, px + pw - 1):
-        for z in range(pz + 1, pz + pd - 1):
-            for y in range(1, 5):
-                if not (free((x, y, z)) and free((x, y + 1, z))) or free((x, y - 1, z)):
-                    continue
-                if not any(not free((x, yy, z)) for yy in range(y + 2, y + 12)):
-                    continue  # no roof: outdoors
-                score = abs(x - (px + pw / 2)) + abs(z - (pz + pd / 2)) + y * 3
-                if near and any(any(w in n((x + dx, y + dy, z + dz)) for w in near)
-                                for dx in (-1, 0, 1) for dz in (-1, 0, 1) for dy in (0, 1) if dx or dz):
-                    score -= 40
-                if avoid and abs(x - avoid['x']) + abs(z - avoid['z']) < 5:
-                    score += 30
-                if best is None or score < best[0]:
-                    best = (score, {'x': x, 'y': y, 'z': z})
-                break
-    return best[1] if best else None
 
 
 def split_tiles(city):
@@ -377,11 +255,10 @@ def main(argv):
         with open(os.path.join(RES, 'cities', city + '.json'), 'w', encoding='utf-8') as fh:
             json.dump(meta, fh, indent=1)
         index.append(city)
-        print('%-10s %s band %d entries %s gym %s center door %s marts %s' % (
+        print('%-10s %s band %d entries %s gym %s' % (
             city, meta['size'], meta['band'],
             ['%s %s %d-%d d%d%s' % (e['route'], e['side'], e['from'], e['to'], e['depth'], ' gate' if e['gate'] else '') for e in meta['entries']],
-            meta['gym']['structure'] if meta['gym'] else None,
-            (meta['center'] or {}).get('door'), [(m['kind'], len(m['merchants'])) for m in meta['marts']]))
+            meta['gym']['structure'] if meta['gym'] else None))
     # keep the index of every packaged city (not only the ones refreshed now)
     allc = sorted(f[:-5] for f in os.listdir(os.path.join(RES, 'cities')) if f.endswith('.json') and f != 'index.json')
     with open(os.path.join(RES, 'cities', 'index.json'), 'w', encoding='utf-8') as fh:

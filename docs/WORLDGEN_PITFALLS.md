@@ -212,7 +212,7 @@ Answer these in your task notes first:
    passes and the audit use?
 5. **Every case:** over water, over deep ocean, in a lake, beside a river, on a cliff, at a cave mouth, over a
    tunnel or cavern, in a town core, a blend ring, a city band, at a town link, on a bridge, on a sky island.
-6. **Modded content:** COBBLEVERSE, Terralith, Legendary Monuments, CTOV, BCA, CCS. Do their structures and
+6. **Modded content:** COBBLEVERSE, Terralith, Legendary Monuments, BCA. Do their structures and
    features obey your rule? Do they come in through sets or tags you didn't list?
 7. **Every seed:** is every value computed from the map, the seed and the noise? No hard-coded Y. No constant tuned
    on one spot.

@@ -70,6 +70,21 @@ public final class StructureReference {
     }
 
     /**
+     * floor(pieces), and where no door or connector in the templates shows it, the depth the structure's own file sinks it
+     * under the ground. Cerulean's gym (COBBLEVERSE) is a template with 21 layers of round earth under it and no door;
+     * set down by its bottom it stood over the town like a floating island.
+     */
+    public static Floor floor(List<? extends StructurePiece> pieces, StructureTemplateManager templates, net.minecraft.world.level.levelgen.structure.Structure structure) {
+        Floor f = floor(pieces, templates);
+        if (!f.source().equals("box bottom") || !(structure instanceof net.minecraft.world.level.levelgen.structure.structures.JigsawStructure js)) return f;
+        var own = (dev.cobbleregions.mixin.JigsawStructureAccessor) (Object) js;
+        if (own.cobbleregions$projectStartToHeightmap().isEmpty()
+                || !(own.cobbleregions$startHeight() instanceof net.minecraft.world.level.levelgen.heightproviders.ConstantHeight ch)
+                || !(ch.getValue() instanceof net.minecraft.world.level.levelgen.VerticalAnchor.Absolute a) || a.y() >= 0) return f;
+        return new Floor(pieces.get(0).getBoundingBox().minY() - a.y() - 1, "sunk " + -a.y() + " blocks by its own file");
+    }
+
+    /**
      * The world side the entrance door of a placed structure faces (from its biggest piece with an exterior door, turned
      * with that piece), or null when no template shows one.
      */

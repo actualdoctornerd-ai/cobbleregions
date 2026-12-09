@@ -57,6 +57,18 @@ public final class Places {
     public final List<Landmark> landmarks = new ArrayList<>();
     public final List<Cavern> caverns = new ArrayList<>();
 
+    /** The natural cavern this column lies in, chamber or rock, or null. */
+    public Cavern naturalCavern(int x, int z) {
+        for (Cavern cv : caverns) if (cv.natural && caveWork.insideCavern(cv, x, z) > 0) return cv;
+        return null;
+    }
+
+    /** The {lowest, highest} Y the walls of a natural cavern's chamber can stand at round (x, z) (Caves.cavernHall). */
+    public int[] cavernWall(Cavern cv, int x, int z) {
+        double f = caveWork.cavernFloor(cv);
+        return new int[]{(int) Math.floor(f) - 30, (int) Math.ceil(Math.min(f + 30 + Math.max(16, cv.height) + 44, coverGround(x, z) - CAVERN_COVER))};
+    }
+
     /** Whether the named natural cavern is an open one (one hall, no trails: Cavern.open, C-16). */
     public boolean openCavern(String name) {
         if (name == null) return false;

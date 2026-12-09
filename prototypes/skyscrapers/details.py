@@ -3,7 +3,7 @@ roof access housing, roof clutter, and furniture.
 
 Every function works on a gen_skyscrapers.Build `b` in template coordinates
 (front = north, z = 0 is the street).  Furniture states and their facing
-conventions were taken from COBBLEVERSE / CCS templates:
+conventions were taken from COBBLEVERSE templates:
   * cobblefurnies sofas/cabinetry/fridges/sinks/plaques, handcrafted benches:
     `facing` = the side the front (seat, doors) looks at;
   * multi-piece sofas and benches run left -> right towards CCW(facing);

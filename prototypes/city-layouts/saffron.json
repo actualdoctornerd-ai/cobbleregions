@@ -341,7 +341,6 @@
    "d": 64,
    "rotation": 180,
    "faces": "south",
-   "template": "ccs:houses/saffron/3x2/silph_co (33x22x44, fallback)",
    "height_hint": 80,
    "notes": "Tallest building in Kanto. Today cobbleverse:team_rocket_tower is swapped in; kit B (galactic) in grey/tan is the nearest kit stand-in."
   },
@@ -369,8 +368,7 @@
    "w": 24,
    "d": 24,
    "rotation": 180,
-   "faces": "south",
-   "template": "ccs:houses/saffron/2x2/dojo (22x22)"
+   "faces": "south"
   },
   {
    "id": "S4",

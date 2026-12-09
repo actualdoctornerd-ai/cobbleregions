@@ -21,16 +21,12 @@ public final class PieceKinds {
     private static final String[] SMALL = {"flower", "_npc", "npc/", "light", "sign", "fence", "wall"};
     /** Pieces never replaced or cut: centres, Pokemon Centers, marts, stores and other landmarks. */
     private static final String[] PROTECTED = {"pokecenter", "poke_center", "pokemart", "poke_mart", "mart", "store", "shop", "market",
-            "department", "battle", "academy", "lodge", "church", "tavern", "center", "centre", "meeting", "gym", "temple", "library",
-            "/lab", "museum", "game_center", "/tower", "graveyard", "/cave", "day_care", "fan_club", "dojo", "silph"};
-    /** CCS landmarks kept whole when they reach past the town edge (Lavender's tower, the Cerulean Cave mouth...). */
-    private static final String[] KEEP_WHOLE = {"/tower", "graveyard", "/cave", "day_care", "fan_club", "dojo", "silph"};
+            "department", "battle", "academy", "lodge", "church", "tavern", "center", "centre", "meeting", "gym", "temple", "library"};
     private static final String[] CENTER = {"pokecenter", "poke_center", "pokemon_center"};
-    private static final String[] GYM = {"/gym", "_gym"};
+    private static final String[] MART = {"pokemart", "poke_mart", "department_store"};
     private static final String[] FARM = {"farm", "/wheat", "/potato", "/carrot", "/sugarcane", "/beetroot", "/crop", "/field"};
 
-    /** The piece's name; a style's own name ("jungle_tree": CTOV's tree-house village) is no reason to skip its houses. */
-    public static String name(StructurePiece p) { return PieceNames.of(p).replace("jungle_tree", "jungle-th"); }
+    public static String name(StructurePiece p) { return PieceNames.of(p); }
 
     private static boolean has(String n, String[] words) {
         for (String w : words) if (n.contains(w)) return true;
@@ -52,12 +48,10 @@ public final class PieceKinds {
 
     public static boolean isProtected(StructurePiece p) { return p instanceof PoolElementStructurePiece && has(name(p), PROTECTED); }
 
-    public static boolean keepWhole(StructurePiece p) { String n = name(p); return n.contains("ccs:") && has(n, KEEP_WHOLE); }
+    /** A Poke Mart or department store, by its template name. */
+    public static boolean isMart(StructurePiece p) { return p instanceof PoolElementStructurePiece && has(name(p), MART); }
 
     public static boolean isCenter(String n) { return has(n, CENTER); }
-
-    /** The village's own gym building (a CCS gym): replaced by the town's COBBLEVERSE gym. */
-    public static boolean isGym(StructurePiece p) { return p instanceof PoolElementStructurePiece && has(name(p), GYM); }
 
     /** A fenced crop plot. */
     public static boolean isFarm(StructurePiece p) { return p instanceof PoolElementStructurePiece && has(name(p), FARM); }

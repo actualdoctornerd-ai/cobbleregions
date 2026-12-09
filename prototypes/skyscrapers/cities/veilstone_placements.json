@@ -1679,7 +1679,7 @@
    "id": "S5",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "x": 224,
    "z": 104,
    "w": 21,

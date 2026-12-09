@@ -176,7 +176,7 @@ class PortsMixin:
                     wet = lambda t: sum(1 for a in range(-2, 3) for b in range(-2, 3) if inside((t[0] + a, t[1] + b)) and self.codes[t[0] + a][t[1] + b] == '.')
                     ship_tile = max(cands, key=lambda t: (min(wet(t), 20), -math.hypot(t[0] - pf[0], t[1] - pf[1])))
                     sid = spec['ship']
-                    label = 'S.S. Anne' if sid == 'ccs:ss_anne' else sid.split(':')[1].replace('_', ' ').title()
+                    label = sid.split(':')[1].replace('_', ' ').title()
                     self.features[ship_tile[0]][ship_tile[1]] = 'L'
                     self.landmarks.append({'name': label, 'cells': [[ship_tile[0] + 1, ship_tile[1] + 1]], 'structure': [sid], 'placement': 'map',
                                            'allow': [], 'region': region, 'centre': True})

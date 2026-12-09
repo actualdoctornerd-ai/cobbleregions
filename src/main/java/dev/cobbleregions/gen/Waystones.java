@@ -43,7 +43,7 @@ import java.util.function.Consumer;
  * Waystones (Blay09's mod, part of COBBLEVERSE) in every town, named after the town.
  * <ul>
  *   <li>Placement: one waystone per town, at its Pokemon Center. COBBLEVERSE's (BCA) Center has a waystone of its
- *       own, and that one is the town's; a Center without one (Cobblemon, CTOV, Cities &amp; Structures) gets a
+ *       own, and that one is the town's; a Center without one (Cobblemon's) gets a
  *       CobbleRegions waystone right beside its entrance, at the end of the features stage. A town without a Center gets
  *       one beside the street nearest its centre. Other waystones villages bring are dropped (filterTemplate).</li>
  *   <li>Naming: listens to Waystones' GenerateWaystoneNameEvent. A waystone inside a town takes the town's
@@ -446,13 +446,13 @@ public final class Waystones {
             }
         }
         if (cands.isEmpty()) {
-            // expected with vanilla villages (no Cobblemon / COBBLEVERSE / CCS): only worth a warning when Centers exist
+            // expected with vanilla villages (no Cobblemon / COBBLEVERSE): only worth a warning when Centers exist
             if (dev.cobbleregions.world.Availability.basicsPossible()) CobbleRegions.LOG.warn("[Cobble Regions] {}: no Pokemon Center found; the waystone goes beside a street", label);
             else CobbleRegions.LOG.debug("[Cobble Regions] {}: no Pokemon Center (vanilla village); the waystone goes beside a street", label);
             return;
         }
         cands.sort(java.util.Comparator.comparingDouble(c -> Math.hypot(c.box().getCenter().getX() - town.cx, c.box().getCenter().getZ() - town.cz)));
-        // Waystone pieces of the village (a CCS Center's ccs:waystone, a Waystones / CTOV pedestal, ...).
+        // Waystone pieces of the village (a Waystones pedestal, ...).
         List<PoolElementStructurePiece> stonePieces = new ArrayList<>();
         for (StructurePiece p : village.getPieces())
             if (p instanceof PoolElementStructurePiece pe && hasWaystone(dev.cobbleregions.world.StructureReference.templateId(pe), templates)) stonePieces.add(pe);

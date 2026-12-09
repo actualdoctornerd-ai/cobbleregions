@@ -34,9 +34,10 @@ public final class SurfacePaint {
         for (int lx = 0; lx < 16; lx++) for (int lz = 0; lz < 16; lz++) {
             int x = cp.getMinBlockX() + lx, z = cp.getMinBlockZ() + lz;
             Column c = s.column(x, z);
+            Places pl = s.placesAt(x, z);
+            if (pl != null && c.hallStyle() == null && c.tunnel() == null) CavePaint.rockMass(chunk, m, pl, x, z);
             if (c == Column.NONE) continue;
             long h = Noise.hash(x, z, 0);
-            Places pl = s.placesAt(x, z);
             double lava = pl == null ? Double.NaN : pl.lavaShore(x, z, CRATER_ROCK);
             if (c.hasWater()) fillWater(s, chunk, m, c, x, z, !Double.isNaN(lava));
             if (c.flatW() >= 0.3 && !c.hasWater()) resurface(chunk, m, c, x, z);

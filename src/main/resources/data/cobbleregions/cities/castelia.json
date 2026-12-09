@@ -33,18 +33,7 @@
    26,
    22,
    23
-  ],
-  "door": {
-   "x": 228,
-   "y": 1,
-   "z": 43,
-   "side": "S"
-  },
-  "nurse": {
-   "x": 229,
-   "y": 1,
-   "z": 32
-  }
+  ]
  },
  "marts": [],
  "reserved": [],
@@ -66,7 +55,7 @@
    "id": "S2",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "plot": [
     218,
     26,

@@ -39,8 +39,13 @@ public abstract class RandomStateMixin {
             // vanilla's cheese-cave noise, for the natural chambers of the caves (C-04)
             dev.cobbleregions.world.Places.cheese = ((RandomState) (Object) this).getOrCreateNoise(net.minecraft.world.level.levelgen.Noises.CAVE_CHEESE);
             var estimator = new HeightEstimator(r.finalDensity(), settings.seaLevel(), minY, minY + settings.noiseSettings().height());
-            for (var p : s.places) p.setEstimator(estimator);
+            if (CobbleRegionsState.dataDir != null) estimator.keepIn(new dev.cobbleregions.gen.HeightStore(
+                    CobbleRegionsState.dataDir.resolve(dev.cobbleregions.gen.HeightStore.FILE), dev.cobbleregions.gen.HeightStore.fingerprint(seed, CobbleRegionsState.dataDir)));
+            long t0 = System.nanoTime();
+            s.places.parallelStream().forEach(p -> p.setEstimator(estimator));   // each region plans its own
             s.planRoutePads();   // R-05: needs the terrain, to pick the flattest site
+            dev.cobbleregions.CobbleRegions.LOG.info("[Cobble Regions] Regions planned in {} ms", (System.nanoTime() - t0) / 1_000_000);
+            s.profileRoadsAhead(estimator);
             if (Boolean.getBoolean("cobbleregions.logBridges")) for (var p : s.places) p.profileAllRoads();
             // debugging: -Dcobbleregions.dumpRoads=file writes every road's centre line and planned height (R-01 audit)
             String dump = System.getProperty("cobbleregions.dumpRoads", "");

@@ -97,6 +97,7 @@ The stages follow Minecraft's chunk status order. "Hook" is where Cobble Regions
 | `gen/ShapeFunctions` | `final' = min(final * Keep + Target, Carve)`: flattens towns, pads and road beds to their planned level, and carves cave routes and caverns. Kept as vanilla nodes so C2ME's compiler still works. |
 | `gen/SkyIslandDensity` | `max(final, islands)` for the floating islands (`world/SkyIslands`). |
 | `gen/HeightEstimator` | Finds the natural ground of a column from the final density without generating chunks. It's used to pick town levels, road grades and pad heights. |
+| `gen/HeightStore` | Keeps those heights in the world folder (`cobbleregions/ground-heights.bin`) for the next start; thrown away when the seed, the jar or the maps change. |
 
 `world/WorldMask` answers "how much ocean, map land or vanilla is this column?" from the landmasses
 (`world/Landmass`), the islets (`world/Islets`) and the exclusion zones. `world/Places` answers "is this column in a
@@ -129,11 +130,12 @@ these two.
 | Class | Hook | What it does |
 |---|---|---|
 | `mixin/StructureMixin` | `Structure.findValidGenerationPoint` HEAD, `generate` RETURN | Every structure start asks here first. Deny rules (`world/StructureRules`), bans on town, road and landmark cells, and the "one copy per legendary" rule apply to world generation and `/locate` alike. |
+| `mixin/MapItemMixin` | `renderBiomePreviewMap`, its `getBiome` call | An explorer map's coastline comes from the region map. Its target comes from `ChunkGeneratorMixin` (`findNearestMapStructure`, `CobbleRegionsState.placedNear`). |
 | `mixin/ChunkGeneratorMixin` | `createStructures` TAIL (three injections; (a) and (c) run in `gen/TownAssembly`) | (a) roadside: extra rolls of random structures beside routes; (b) underground points of interest near routes (`gen/UndergroundPois`); (c) forced placements, meaning the map's towns, gyms, buildings and landmarks. For a town, it generates the village, then swaps the gym and `buildings` in for the village's largest houses, removes overlapped houses, caps the building count (`-Dcobbleregions.minTownBuildings`), and records streets, masks and the Center waystone. |
 | `world/Availability` | | Which structures, pools and templates the installed mods provide. Missing placements are skipped with one summary line. |
 | `world/Anchoring` | | Applies a landmark's `Placement`: drops pieces (`without`), centres the start, and sets its height (`ground`, `seabed`, `buried`, `pad`). |
 | `world/StructureReference` | | Finds where a building meets the ground: its entrance floor, not its box bottom (Centers and Game Corners have basements). The floor is the block under the building's street connector (jigsaw), as the pack's own villages place it; doors only when it has none. |
-| `world/PieceNames` | | Readable names for jigsaw pieces, including Lithostitched wrappers, for logs and audits. |
+| `world/PieceNames` | | Readable names for jigsaw pieces, for logs and audits. |
 
 ### 6. Features (end of the decoration stage)
 
@@ -167,7 +169,7 @@ These run in other hooks at the same stage:
 | Class | Hook | What it does |
 |---|---|---|
 | `mixin/StructureTemplateManagerMixin` | `tryLoad`, `readStructure` | Before a `cobbleregions:*` template is read, `gen/TemplateCompat` swaps blocks from missing furniture mods for vanilla look-alikes. |
-| `mixin/StructureTemplateMixin` | `placeEntities`, `placeInWorld` | `gen/PackWorkers` turns marker placeholders into the installed COBBLEVERSE merchant, `gen/CcsNpcs` drops CCS townsfolk and swaps Nurse Joy and clerks, `gen/MerchantSwap` makes CCS shopkeepers work on old CobbleDollars, `gen/NpcFilter` keeps Oak and Team Rocket in their Kanto towns, and `Waystones.filterTemplate` keeps one waystone per town. |
+| `mixin/StructureTemplateMixin` | `placeEntities`, `placeInWorld` | `gen/PackWorkers` turns marker placeholders into the installed COBBLEVERSE merchant and `Waystones.filterTemplate` keeps one waystone per town. |
 
 ### 8. Runtime (after generation)
 
@@ -232,7 +234,7 @@ are still long: `Columns.column` (~490 lines) and `RoadProfile.profile` (~350).
 | `SetPieces` (909) | Multi-template set pieces: cable car, solar walkway, Glitter Lighthouse. |
 | `Waystones` (541) | One named waystone per town. |
 | `UndergroundPois` | Route-side underground extras. |
-| `TemplateCompat`, `PackWorkers`, `CcsNpcs`, `MerchantSwap`, `NpcFilter` | Template fix-ups (section 2.7). |
+| `TemplateCompat`, `PackWorkers` | Template fix-ups (section 2.7). |
 | `TownSpawns`, `LeagueLink` | Runtime spawn rates, League teleport link. |
 
 ### `mixin`: hooks into Minecraft and other mods
@@ -260,7 +262,7 @@ Every other mixin is listed in section 2 at its stage.
   - `structure/kits/`: suburb kit pieces.
   - `structure/setpieces/`: set-piece templates.
   - `cities/<city>.json`: city metadata.
-  - `worldgen/structure` and `worldgen/template_pool`: wrapper structures for single CCS and kit buildings.
+  - `worldgen/structure` and `worldgen/template_pool`: wrapper structures for single COBBLEVERSE and kit buildings.
   - `worldgen/biome/city.json` and `spawn_pool_world/city.json`.
   - tags.
 
@@ -295,8 +297,8 @@ error per chunk.
 **No shipped COBBLEVERSE content.** The COBBLEVERSE datapacks are all rights reserved. Cobble Regions refers to their
 structures by id and copies merchants out of the *installed* pack at runtime (`PackWorkers`). Templates hold
 `minecraft:marker` placeholders instead (`tools/strip_pack_entities.py` makes them). Don't commit anything extracted
-from COBBLEVERSE: no templates, no renders of its builds, no copied JSON. CCS's Pokémon Center and Mart are in the city
-builds under CCS's MIT licence (see `CREDITS.md`).
+from COBBLEVERSE: no templates, no renders of its builds, no copied JSON. A city's Center and Mart are
+placed on its plots by id (`gen/CityPlanner.planBuildings`).
 
 **Coordinates.**
 - In the matrix, row 1 is north (-Z) and column 1 is west (-X).
@@ -343,7 +345,7 @@ fresh world.
 | Sea route path | `gen/SeaRoutes`, the `W` tiles in `<region>.features.txt` |
 | Landmark position or height | `<region>.places.json` landmark (`anchor`, `pad`, `offset`), region-plans `maps[].sites` / converter `LANDMARK_PADS`, `world/Anchoring` |
 | A structure appears where it shouldn't | `structureRules` in `cobbleregions.json`, `world/StructureRules`, `mixin/StructureMixin` |
-| NPCs or merchants wrong | `gen/PackWorkers`, `gen/CcsNpcs`, `gen/MerchantSwap`, `gen/NpcFilter` |
+| NPCs or merchants wrong | `gen/PackWorkers` |
 | Missing-mod blocks in our builds | `gen/TemplateCompat` (`FALLBACKS`) |
 | Waystones | `gen/Waystones`, `mixin/WildWaystoneMixin` |
 | Spawn rates in towns | `gen/TownSpawns`, `gen/CityBiome`, `mixin/RctSpawnRateMixin` |
@@ -360,7 +362,6 @@ fresh world.
 | `render_biome_audit.py` | Biome crops of known places, for biome reviews. |
 | `package_cities.py` | Copies the prototype city builds and kits into `src/main/resources` as tiles and writes the city metadata (`./gradlew packageCities`). |
 | `strip_pack_entities.py` | Replaces COBBLEVERSE merchants in templates with marker placeholders (licence cleanup). |
-| `patch_ccs_npcs.py` | Offline fix for CCS NPCs in a world generated before `CcsNpcs` existed. |
 | `make_site_maps_pdf.py`, `make_test_maps_pdf.py` | Collect structure-check maps and test-world maps into PDFs (local review only). |
 
 ### `prototypes/`: where our own builds are designed

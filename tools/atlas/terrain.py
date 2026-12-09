@@ -3,7 +3,6 @@ import argparse, heapq, json, math, os, re, statistics, sys
 from collections import Counter, defaultdict
 from atlas.tables import (
     BIG_CITIES,
-    CCS_TOWNS,
     ELEVATION_FIXES,
     GYMS,
     LEVEL_Y,
@@ -109,7 +108,7 @@ SWITCHBACK_GRADE = 0.25
 def add_switchbacks(lm):
     got = []
     for rt in lm.routes:
-        if rt.get('bridge'):
+        if rt.get('bridge') or rt.get('straight'):
             continue
         sb = []
         path = rt['path']
@@ -251,8 +250,7 @@ def add_wetland_pools(lm):
 def town_size(t):
     """Tiles across a town's square. A place with a city build (the big cities, Mauville, Rustboro, Slateport) is sized
     from its build and band (build_tiles: 5 or 6). Otherwise 4 for big cities, 3 for cities and pack-village towns, 2 for
-    the hand-made CCS towns; one more for a town or city with a gym
-    or a big story/landmark building (Ecruteak's towers, Eterna's Galactic building), so at least 10 houses fit beside
+    water towns; one more for a town or city with a gym or a big story/landmark building (Ecruteak's towers, Eterna's Galactic building), so at least 10 houses fit beside
     it. Floating towns and towns grown by TOWN_GROWTH keep their size."""
     if t['kind'] != 'water town' and build_tiles(t['name']):
         return build_tiles(t['name'])
@@ -260,9 +258,8 @@ def town_size(t):
     if t['kind'] != 'water town' and t['name'] not in BIG_CITIES and t['name'] not in TOWN_GROWTH and (
             t['name'] in GYMS or has_big_building(t['name']) or t['name'] in STORY_BUILDINGS):
         n += 1
-    # Small towns on a pack village (BCA, CTOV, Repurposed Structures) need 3 tiles for 10 houses; the hand-made CCS
-    # towns are laid out for their own size.
-    if t['kind'] == 'town' and t['name'] not in CCS_TOWNS and t['name'] not in TOWN_GROWTH:
+    # Small towns on a pack village (BCA, Repurposed Structures) need 3 tiles for 10 houses.
+    if t['kind'] == 'town' and t['name'] not in TOWN_GROWTH:
         n = max(n, 3)
     return n
 

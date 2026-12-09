@@ -1088,10 +1088,6 @@
           "kind": "town",
           "id": 1,
           "biome": "B",
-          "handMade": true,
-          "villageStyle": [
-            "ccs:pallet"
-          ],
           "growth": [
             [
               -1,
@@ -1107,9 +1103,8 @@
             ]
           ],
           "why": "growth: Ash's house (the player's house) stands north-west of the village.",
-          "npcs": [
-            "oak"
-          ]
+          "noMart": true,
+          "smallVillage": true
         },
         {
           "name": "Viridian",
@@ -1117,11 +1112,7 @@
           "y": 3.6750000000000003,
           "kind": "city",
           "id": 2,
-          "biome": "P",
-          "handMade": true,
-          "villageStyle": [
-            "ccs:viridian"
-          ]
+          "biome": "P"
         },
         {
           "name": "Pewter",
@@ -1129,11 +1120,7 @@
           "y": 1.47,
           "kind": "city",
           "id": 3,
-          "biome": "H",
-          "handMade": true,
-          "villageStyle": [
-            "ccs:pewter"
-          ]
+          "biome": "H"
         },
         {
           "name": "Cerulean",
@@ -1141,11 +1128,7 @@
           "y": 1.47,
           "kind": "city",
           "id": 4,
-          "biome": "ē",
-          "handMade": true,
-          "villageStyle": [
-            "ccs:cerulean"
-          ]
+          "biome": "ē"
         },
         {
           "name": "Lavender",
@@ -1154,10 +1137,6 @@
           "kind": "town",
           "id": 5,
           "biome": "L",
-          "handMade": true,
-          "villageStyle": [
-            "ccs:lavender"
-          ],
           "themedVillage": "bca:village/dark_small",
           "townBiome": "minecraft:pale_garden",
           "treeWood": "pale_oak",
@@ -1170,14 +1149,9 @@
           "kind": "city",
           "id": 6,
           "biome": "Ŕ",
-          "handMade": true,
-          "villageStyle": [
-            "ccs:vermilion"
-          ],
           "port": {
             "side": "S",
             "pier": true,
-            "ship": "ccs:ss_anne",
             "what": "Vermilion Harbor, S.S. Anne (and S.S. Aqua in Gen 2)"
           }
         },
@@ -1206,11 +1180,7 @@
           "y": 5.739999999999999,
           "kind": "city",
           "id": 9,
-          "biome": "S",
-          "handMade": true,
-          "villageStyle": [
-            "ccs:fuchsia"
-          ]
+          "biome": "S"
         },
         {
           "name": "Cinnabar",
@@ -1219,10 +1189,6 @@
           "kind": "town",
           "id": 10,
           "biome": "V",
-          "handMade": true,
-          "villageStyle": [
-            "ccs:cinnabar"
-          ],
           "growth": [
             [
               -1,
@@ -1610,7 +1576,8 @@
               3.6750000000000003
             ]
           ],
-          "mode": "land"
+          "mode": "land",
+          "straight": true
         },
         {
           "name": "Diglett’s Cave",
@@ -13770,6 +13737,20 @@
           "access": [
             "Route 26–27 / Johto",
             "Route 27 / Kanto"
+          ],
+          "entrance": [
+            [
+              -0.08329999999999949,
+              4.9167
+            ],
+            [
+              -0.25,
+              4.75
+            ],
+            [
+              -0.25,
+              4.25
+            ]
           ]
         },
         {
@@ -27356,21 +27337,16 @@
           "note": "Route 25 ends at Bill's"
         },
         {
-          "name": "Day Care (Route 5)",
+          "name": "Seafoam Islands (Articuno)",
           "at": [
-            "town",
-            "Cerulean",
-            [
-              0,
-              1
-            ]
+            "point",
+            3.0833,
+            6.9167
           ],
-          "structure": "cobbleregions:day_care",
-          "note": "---- Points of interest (docs/poi-audit-2026-11.md; Unova and the custom set pieces, M5, left for later)"
+          "legendary": true,
+          "structure": "cobbleverse:legendary/articuno",
+          "note": "Articuno's tower on the bigger, eastern islet of the Seafoam Islands, where it is in the games (maintainer, 2026-12-09; it stood on Mt. Silver's summit)."
         }
-      ],
-      "npcs": [
-        "rocket"
       ],
       "biomeFixes": [
         {
@@ -28087,9 +28063,6 @@
           "kind": "city",
           "id": 7,
           "biome": "P",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "port": {
             "side": "S",
             "pier": true,
@@ -28106,9 +28079,6 @@
           "kind": "city",
           "id": 8,
           "biome": "P",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "themedVillage": "bca:village/fighting_mid",
           "port": {
             "side": "E",
@@ -28476,15 +28446,16 @@
           "name": "28 / Mt. Silver",
           "pts": [
             [
-              7.933333333333334,
-              3.6750000000000003
+              8.4167,
+              3.675
             ],
             [
               9,
-              3.6750000000000003
+              3.675
             ]
           ],
-          "mode": "land"
+          "mode": "land",
+          "straight": true
         }
       ],
       "rivers": [
@@ -39522,6 +39493,24 @@
           "floorMaxY": 24,
           "access": [
             "Route 28 / Mt. Silver"
+          ],
+          "entrance": [
+            [
+              7.9167,
+              3.4167
+            ],
+            [
+              8.0833,
+              3.4167
+            ],
+            [
+              8.25,
+              3.5833
+            ],
+            [
+              8.4167,
+              3.75
+            ]
           ]
         },
         {
@@ -54304,17 +54293,6 @@
           ]
         },
         {
-          "name": "Mt. Silver summit (Articuno)",
-          "at": [
-            "route_end",
-            "Route 28 / Mt. Silver",
-            0
-          ],
-          "legendary": true,
-          "structure": "cobbleverse:legendary/articuno",
-          "note": "---- Dead ends (user, 2026-11-29): every land route ends at a town, cave, league, another route or a destination. ('route_end', route label, 0 | -1): beside that end of the route (its first / last path tile); the route runs on to the destination's levelled pad (Places.snapToLandPads). Game sites where the games have one. Mt. Silver: the route climbs the frozen mountain to Articuno's tower on the summit (Red's summit in the games)."
-        },
-        {
           "name": "Tohjo Falls shrine",
           "at": [
             "route_end",
@@ -54363,18 +54341,6 @@
           ],
           "structure": "terralith:valley_lodge",
           "note": "Route 30"
-        },
-        {
-          "name": "Day Care (Route 34)",
-          "at": [
-            "town",
-            "Goldenrod",
-            [
-              0,
-              1
-            ]
-          ],
-          "structure": "cobbleregions:day_care"
         },
         {
           "name": "Moomoo Farm",
@@ -54753,7 +54719,7 @@
             "max_level": 7,
             "off_places": true
           },
-          "note": "Mt. Silver: snowy conifers on the slopes just under the snow line (B1), off the summit route and Articuno's pad."
+          "note": "Mt. Silver: snowy conifers on the slopes just under the snow line (B1), off the summit."
         },
         {
           "label": "Mt. Mortar rock",
@@ -55293,9 +55259,6 @@
           "kind": "town",
           "id": 5,
           "biome": "G",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "themedVillage": "bca:village/fighting_small",
           "port": {
             "side": "S",
@@ -55347,7 +55310,7 @@
           "biome": "Ū",
           "why": "playtest 2026-12-07: \"Lavaridge should be in/surrounded by ashen savanna\"",
           "villageStyle": [
-            "ctov:{S}/village_mesa"
+            "repurposed_structures:village_badlands"
           ]
         },
         {
@@ -55358,7 +55321,7 @@
           "id": 10,
           "biome": "Ŭ",
           "villageStyle": [
-            "ctov:{S}/village_desert"
+            "minecraft:village_desert"
           ]
         },
         {
@@ -55369,7 +55332,7 @@
           "id": 11,
           "biome": "Đ",
           "villageStyle": [
-            "ctov:{S}/village_jungle_tree"
+            "repurposed_structures:village_jungle"
           ]
         },
         {
@@ -55394,9 +55357,6 @@
           "kind": "city",
           "id": 13,
           "biome": "P",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "port": {
             "side": "S",
             "pier": true,
@@ -55421,9 +55381,6 @@
           "kind": "water town",
           "id": 15,
           "biome": "O",
-          "villageStyle": [
-            "joshie:village_ocean"
-          ],
           "center": "cobbleregions:pokecenter_wooden",
           "why": "center: playtest 2026-12-01, \"use one of the other village centers, a very wooden one\" (Cobblemon's jungle-village Center, placed by id)."
         },
@@ -93390,18 +93347,6 @@
           "note": "off Routes 129-131, by ferry"
         },
         {
-          "name": "Day Care (Route 117)",
-          "at": [
-            "town",
-            "Verdanturf",
-            [
-              -1,
-              0
-            ]
-          ],
-          "structure": "cobbleregions:day_care"
-        },
-        {
           "name": "Magma Hideout",
           "at": [
             "structure",
@@ -94666,10 +94611,7 @@
           "y": 8.766066838046273,
           "kind": "town",
           "id": 2,
-          "biome": "P",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ]
+          "biome": "P"
         },
         {
           "name": "Jubilife",
@@ -94688,7 +94630,7 @@
           "id": 4,
           "biome": "ř",
           "villageStyle": [
-            "ctov:{S}/village_mountain"
+            "repurposed_structures:village_mountains"
           ]
         },
         {
@@ -94759,7 +94701,7 @@
           "id": 11,
           "biome": "Q",
           "villageStyle": [
-            "ctov:{S}/village_swamp"
+            "repurposed_structures:village_swamp"
           ],
           "townBiome": "minecraft:swamp",
           "why": "townBiome: Pastoria sits in the Great Marsh (playtest 2026-12-01: \"should be in the same biome as the surrounding marsh\")."
@@ -94787,9 +94729,6 @@
           "kind": "city",
           "id": 13,
           "biome": "P",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "port": {
             "side": "W",
             "pier": true,
@@ -94805,7 +94744,7 @@
           "id": 14,
           "biome": "E",
           "villageStyle": [
-            "ctov:{S}/village_mountain_alpine"
+            "minecraft:village_snowy"
           ],
           "port": {
             "side": "E",
@@ -94821,9 +94760,6 @@
           "kind": "town",
           "id": 15,
           "biome": "Ğ",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "port": {
             "side": "W",
             "pier": true,
@@ -94848,10 +94784,7 @@
           "y": 3.7275064267352187,
           "kind": "town",
           "id": 17,
-          "biome": "Ğ",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ]
+          "biome": "Ğ"
         }
       ],
       "landmarks": [
@@ -137963,19 +137896,6 @@
           }
         },
         {
-          "name": "Lost Tower",
-          "at": [
-            "town",
-            "Hearthome",
-            [
-              1,
-              0
-            ]
-          ],
-          "structure": "cobbleregions:pokemon_tower",
-          "note": "Route 209"
-        },
-        {
           "name": "Pokémon Mansion",
           "at": [
             "route",
@@ -139654,9 +139574,6 @@
           "kind": "city",
           "id": 7,
           "biome": "P",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "port": {
             "side": "E",
             "pier": true,
@@ -139679,7 +139596,7 @@
           "id": 9,
           "biome": "S",
           "villageStyle": [
-            "ctov:{S}/village_swamp"
+            "repurposed_structures:village_swamp"
           ]
         },
         {
@@ -139709,9 +139626,6 @@
           "kind": "town",
           "id": 12,
           "biome": "F",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "port": {
             "side": "E",
             "pier": false,
@@ -139757,9 +139671,6 @@
           "kind": "city",
           "id": 17,
           "biome": "P",
-          "villageStyle": [
-            "ctov:{S}/village_beach"
-          ],
           "port": {
             "side": "E",
             "pier": true,
@@ -139775,7 +139686,7 @@
           "id": 18,
           "biome": "P",
           "villageStyle": [
-            "ctov:{S}/village_desert_oasis"
+            "minecraft:village_desert"
           ]
         },
         {
@@ -139786,7 +139697,7 @@
           "id": 19,
           "biome": "P",
           "villageStyle": [
-            "ctov:{S}/village_swamp"
+            "repurposed_structures:village_swamp"
           ],
           "port": {
             "side": "S",

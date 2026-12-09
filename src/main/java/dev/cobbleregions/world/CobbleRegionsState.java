@@ -187,6 +187,7 @@ public final class CobbleRegionsState {
                         for (dev.cobbleregions.gen.Cities.Building b : cp.buildings) {
                             Request rq = new Request(b.label, b.options, List.of());
                             placements.put(rq, new Placement("entrance", 0, List.of(), true, b.x, b.z, b.rotation, cp::streetY));
+                            cityOf.put(rq, t);
                             addRequest(rq, b.x, b.z, cfg, structReg, setReg);
                         }
                         continue;
@@ -298,6 +299,10 @@ public final class CobbleRegionsState {
         }
     }
 
+    /** A city building's request -> its city. */
+    private final Map<Request, Town> cityOf = new HashMap<>();
+    public Town cityOf(Request rq) { return cityOf.get(rq); }
+
     /** Every chunk CobbleRegions places something in, with what it places there. */
     public Long2ObjectMap<List<Request>> allRequests() { return it.unimi.dsi.fastutil.longs.Long2ObjectMaps.unmodifiable(forced); }
 
@@ -306,9 +311,13 @@ public final class CobbleRegionsState {
      * map puts them, not on their structure's random-spread grid, so the vanilla search never finds them and reads
      * chunks from disk out to its whole radius (a gym map froze the game for two minutes). Returns the placed chunk's
      * middle nearest `from` among the requests naming `id` (as a structure or a building swapped into a town), or null.
+     * The league on the league link's sky island is found at the league its teleporter stands in.
      */
     public net.minecraft.core.BlockPos placedNear(ResourceLocation id, net.minecraft.core.BlockPos from) {
         String s = id.toString();
+        var link = mask.cfg.leagueLink;
+        if (link != null && link.has("remote") && link.has("local") && s.equals(link.getAsJsonObject("remote").get("template").getAsString()))
+            s = link.getAsJsonObject("local").get("structure").getAsString();
         long best = Long.MAX_VALUE;
         net.minecraft.core.BlockPos at = null;
         for (var e : forced.long2ObjectEntrySet()) for (Request rq : e.getValue()) {
@@ -514,8 +523,8 @@ public final class CobbleRegionsState {
      * Pokemon Center, so each town has one waystone, at its Center.
      */
     /**
-     * Town waystones that came in a structure template (e.g. CCS's ccs:waystone pedestal at a Center): the template carries a
-     * fixed waystone UUID, the same in every CCS town, so Waystones saw them all as one waystone and most towns had none of
+     * Town waystones that came in a structure template (e.g. a Center's own): the template carries a
+     * fixed waystone UUID, the same in every copy, so Waystones saw them all as one waystone and most towns had none of
      * their own. Their UUID is stripped as they are placed and each is registered as a new waystone at the end of its
      * chunk's features (Waystones.place).
      */
@@ -536,7 +545,7 @@ public final class CobbleRegionsState {
         for (Town t : p.towns) {
             if (Math.hypot(x - t.cx, z - t.cz) > t.radius + 48) continue; // the reach Waystones.nameFor gives a town
             int[] k = centerKeep.get(t.name);
-            // Only x, z: a terrain-matching waystone piece (e.g. CCS's ccs:waystone) is placed at the ground under it, not at its
+            // Only x, z: a terrain-matching waystone piece is placed at the ground under it, not at its
             // box's y, so a y test dropped the town's own waystone (Viridian had none).
             return k == null || x < k[0] - 2 || z < k[2] - 2 || x > k[3] + 2 || z > k[5] + 2;
         }
@@ -548,6 +557,40 @@ public final class CobbleRegionsState {
     boolean routePadsPlanned;
 
     public synchronized void planRoutePads() { routePadWork.planRoutePads(); }
+
+    private volatile dev.cobbleregions.gen.HeightEstimator heights;
+
+    /** Every road's heights, worked out in the background from the start: a chunk that needed one first waited for it (the
+     *  server fell 36 and 68 seconds behind after the spawn, 2026-12-09). Roads nearest the origin first. */
+    public void profileRoadsAhead(dev.cobbleregions.gen.HeightEstimator estimator) {
+        heights = estimator;
+        record Job(Places places, Road road, double far) {}
+        List<Job> jobs = new ArrayList<>();
+        for (Places p : places) for (Road r : p.roads) jobs.add(new Job(p, r, Math.hypot((r.minX + r.maxX) / 2, (r.minZ + r.maxZ) / 2)));
+        jobs.sort(java.util.Comparator.comparingDouble(Job::far));
+        var next = new java.util.concurrent.atomic.AtomicInteger();
+        int n = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() / 3));
+        var left = new java.util.concurrent.atomic.AtomicInteger(n);
+        long t0 = System.nanoTime();
+        for (int i = 0; i < n; i++) {
+            Thread t = new Thread(() -> {
+                for (int k; (k = next.getAndIncrement()) < jobs.size() && current == this; ) {
+                    Job j = jobs.get(k);
+                    try { j.places().profileWork.profile(j.road()); }
+                    catch (RuntimeException e) { CobbleRegions.LOG.warn("[Cobble Regions] {}: not planned ahead", j.road().name, e); }
+                }
+                if (left.decrementAndGet() > 0) return;
+                estimator.save();
+                CobbleRegions.LOG.info("[Cobble Regions] {} roads planned in the background in {} ms", jobs.size(), (System.nanoTime() - t0) / 1_000_000);
+            }, "Cobble Regions roads " + i);
+            t.setDaemon(true);
+            t.setPriority(Thread.MIN_PRIORITY);
+            t.start();
+        }
+    }
+
+    /** Keeps the ground heights worked out so far with the world. */
+    public void saveHeights() { dev.cobbleregions.gen.HeightEstimator e = heights; if (e != null) e.save(); }
 
 
 

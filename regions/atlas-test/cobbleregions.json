@@ -235,41 +235,40 @@
   "ĕ": "minecraft:old_growth_birch_forest",
   "Ŋ": "terralith:temperate_highlands",
   "T": "minecraft:taiga",
+  "ĩ": "terralith:valley_clearing",
   "ĭ": "terralith:cold_shrubland",
   "Ŵ": "terralith:yosemite_cliffs",
   "A": "terralith:alpine_highlands",
-  "Ĝ": "minecraft:snowy_slopes",
-  "H": "terralith:forested_highlands",
-  "U": "minecraft:flower_forest",
-  "Ő": "terralith:alpine_grove",
   "ĝ": "minecraft:snowy_taiga",
+  "Ŧ": "terralith:white_cliffs",
+  "Ő": "terralith:alpine_grove",
   "F": "minecraft:forest",
-  "ē": "minecraft:meadow",
+  "H": "terralith:forested_highlands",
   "Ī": "terralith:sakura_valley",
   "ŵ": "terralith:yosemite_lowlands",
-  "Ŧ": "terralith:white_cliffs",
-  "M": "terralith:rocky_mountains",
-  "Ŕ": "terralith:steppe",
   "ğ": "minecraft:stony_peaks",
+  "Ĝ": "minecraft:snowy_slopes",
+  "Ŕ": "terralith:steppe",
+  "ē": "minecraft:meadow",
+  "ġ": "minecraft:sunflower_plains",
   "I": "minecraft:birch_forest",
   "Ą": "minecraft:dappled_forest",
-  "ź": "terralith:shrubland",
-  "ĩ": "terralith:valley_clearing",
+  "Ŏ": "terralith:blooming_valley",
   "E": "minecraft:frozen_peaks",
   "Ă": "minecraft:cherry_grove",
   "P": "minecraft:plains",
   "ģ": "minecraft:windswept_forest",
-  "Ŏ": "terralith:blooming_valley",
   "ė": "minecraft:old_growth_spruce_taiga",
+  "Ę": "minecraft:pale_garden",
   "č": "minecraft:grove",
-  "ů": "terralith:lavender_valley",
   "Ţ": "terralith:blooming_plateau",
+  "ź": "terralith:shrubland",
   "ď": "minecraft:jagged_peaks",
-  "ġ": "minecraft:sunflower_plains",
   "ę": "minecraft:savanna",
   "X": "minecraft:desert",
   "Ŗ": "terralith:birch_taiga",
   "Q": "terralith:orchid_swamp",
+  "U": "minecraft:flower_forest",
   "K": "terralith:sakura_grove",
   "ĥ": "minecraft:windswept_hills",
   "D": "minecraft:dark_forest",
@@ -317,7 +316,7 @@
   "ŋ": "terralith:snowy_badlands",
   "J": "minecraft:jungle",
   "Ĥ": "minecraft:windswept_gravelly_hills",
-  "Ę": "minecraft:pale_garden",
+  "M": "terralith:rocky_mountains",
   "Ł": "terralith:shield",
   "B": "minecraft:beach",
   "S": "minecraft:swamp",
@@ -337,10 +336,6 @@
   {
    "area": "everywhere",
    "deny": [
-    "ccs:*",
-    "joshie:*",
-    "#ctov:village",
-    "#ccs:cities",
     "repurposed_structures:village_*",
     "bca:village/*"
    ]
@@ -349,8 +344,6 @@
    "area": "land",
    "deny": [
     "minecraft:pillager_outpost",
-    "#ctov:pillager_outpost",
-    "ctov:pillager_outpost_*",
     "repurposed_structures:outpost_*",
     "terralith:desert_outpost"
    ]
@@ -359,8 +352,6 @@
    "area": "ocean",
    "deny": [
     "minecraft:pillager_outpost",
-    "#ctov:pillager_outpost",
-    "ctov:pillager_outpost_*",
     "repurposed_structures:outpost_*",
     "terralith:desert_outpost"
    ]
@@ -446,8 +437,8 @@
    ],
    "label": "Johto League",
    "at": [
-    -840,
-    -760
+    -920,
+    -840
    ]
   },
   "remote": {
@@ -549,9 +540,6 @@
   ],
   "terralith:lavender_forest": [
    "minecraft:flower_forest"
-  ],
-  "terralith:lavender_valley": [
-   "minecraft:meadow"
   ],
   "terralith:lush_desert": [
    "minecraft:desert"

@@ -243,7 +243,7 @@
    "d": 66,
    "rotation": 180,
    "faces": "south",
-   "template": "ccs:houses/celadon/3x2/department_store (33x22x33); kit E (department_store) is the nearest kit piece",
+   "template": "kit E (department_store) is the nearest kit piece",
    "height_hint": 56,
    "notes": "Largest shop in Kanto, 6 floors + rooftop garden. Two entrances on the south face."
   },
@@ -287,7 +287,6 @@
    "d": 40,
    "rotation": 180,
    "faces": "south",
-   "template": "ccs:houses/celadon/2x2/game_center (22x22x25)",
    "notes": "Hideout: 4 basement floors under it."
   },
   {

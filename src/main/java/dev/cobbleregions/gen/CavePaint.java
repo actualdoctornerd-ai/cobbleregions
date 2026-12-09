@@ -45,16 +45,9 @@ public final class CavePaint {
         }
     }
 
-    /**
-     * A natural chamber (C-04): in a cave of its own rock (ice, volcanic, dark...) the bare stone round the
-     * open space turns into that rock; the floor gets the cave's own stone (a path on side trails and in grottos). No
-     * lanterns here: they stand on the cave route itself only (finishTunnel; maintainer: "lets just remove the lanterns
-     * not on the routes themselves"). In an open cavern (no trails) the level ground where a passage comes in or round its
-     * structure keeps the cavern's own floor: a laid one read as a big dirt circle in Mt. Silver (C-10).
-     */
-    static void finishHall(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h, boolean laidFloor) {
-        int f = (int) Math.floor(c.hallFloor()), top = (int) Math.ceil(c.hallTop());
-        BlockState[] wall = Palettes.caveWall(c.hallStyle());
+    /** The bare stone open to air in this column, from just under y f to just over y top, becomes the cave's own rock. */
+    private static void paintWalls(ChunkAccess chunk, BlockPos.MutableBlockPos m, String style, int x, int z, int f, int top) {
+        BlockState[] wall = Palettes.caveWall(style);
         if (wall != null) {
             int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
             for (int y = f - 1; y <= top + 2; y++) {
@@ -70,6 +63,29 @@ public final class CavePaint {
                 if (exposed) { m.set(x, y, z); chunk.setBlockState(m, wall[(int) Long.remainderUnsigned(Noise.hash(x, y * 31 + z, 0), wall.length)], false); }
             }
         }
+    }
+
+    /**
+     * A column in a natural cavern that is no part of its chamber: one of the rock masses it runs round, or its outer wall.
+     * Their faces are the chamber's walls, so they take its rock too (a block of plain stone stood in the Seafoam ice cavern).
+     */
+    static void rockMass(ChunkAccess chunk, BlockPos.MutableBlockPos m, Places pl, int x, int z) {
+        dev.cobbleregions.world.Cavern cv = pl.naturalCavern(x, z);
+        if (cv == null || Palettes.caveWall(cv.style) == null) return;
+        int[] y = pl.cavernWall(cv, x, z);
+        paintWalls(chunk, m, cv.style, x, z, y[0], Math.min(y[1], chunk.getMaxBuildHeight() - 4));
+    }
+
+    /**
+     * A natural chamber (C-04): in a cave of its own rock (ice, volcanic, dark...) the bare stone round the
+     * open space turns into that rock; the floor gets the cave's own stone (a path on side trails and in grottos). No
+     * lanterns here: they stand on the cave route itself only (finishTunnel; maintainer: "lets just remove the lanterns
+     * not on the routes themselves"). In an open cavern (no trails) the level ground where a passage comes in or round its
+     * structure keeps the cavern's own floor: a laid one read as a big dirt circle in Mt. Silver (C-10).
+     */
+    static void finishHall(ChunkAccess chunk, BlockPos.MutableBlockPos m, Column c, int x, int z, long h, boolean laidFloor) {
+        int f = (int) Math.floor(c.hallFloor()), top = (int) Math.ceil(c.hallTop());
+        paintWalls(chunk, m, c.hallStyle(), x, z, f, top);
         boolean path = c.hallClear() > 0;
         // Vanilla-shaped caves keep their own floors (stone, gravel, their biome's blocks); only trails, grottos and the
         // level ground round structures get a laid floor.
@@ -206,6 +222,8 @@ public final class CavePaint {
         // Only where the tunnel really is underground (rock within a few blocks above the arch).
         boolean roofed = false;
         for (int y = top; y < top + 4 && !roofed; y++) { m.set(x, y, z); roofed = chunk.getBlockState(m).isSolid(); }
+        // under the open sky (a passage that surfaces on its way) the rail would stand alone in the air over the land
+        if (lip && chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, x & 15, z & 15) <= floor) lip = false;
         if (!roofed && c.hallStyle() == null && !lip) return;   // (in a natural chamber the roof is far above)
         for (int y = floor; y < top; y++) {
             m.set(x, y, z);

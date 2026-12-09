@@ -286,6 +286,12 @@ public final class StateBiomes {
                 if (k.test(natural) && (!natural.is(CAVE) || deepCave)) {
                     // natural sea along the shore takes the coast's climate too (no stray cold or frozen ocean)
                     if (natural.is(net.minecraft.tags.BiomeTags.IS_OCEAN)) { Holder<Biome> sea = climateOcean(s, blockX, blockZ, natural); if (sea != null) return sea; }
+                    // Minecraft's own river is frozen where its temperature noise is cold, which knows nothing of the map
+                    // (a strip of ice and snow in the meadows below the Pokemon League): frozen only through snowy land
+                    if (natural.is(net.minecraft.world.level.biome.Biomes.FROZEN_RIVER)) {
+                        Holder<Biome> land = host.biomes.get(s.cell().base().biome()), river = host.oceans.get("river");
+                        if (river != null && land != null && land.value().getBaseTemperature() > 0.15f) return river;
+                    }
                     return climateShore(blockX, blockZ, natural);
                 }
         }

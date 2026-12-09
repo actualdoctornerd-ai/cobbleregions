@@ -50,18 +50,7 @@
    92,
    22,
    23
-  ],
-  "door": {
-   "x": 34,
-   "y": 1,
-   "z": 109,
-   "side": "S"
-  },
-  "nurse": {
-   "x": 35,
-   "y": 1,
-   "z": 98
-  }
+  ]
  },
  "marts": [
   {
@@ -72,13 +61,6 @@
     142,
     23,
     22
-   ],
-   "merchants": [
-    {
-     "x": 124,
-     "y": 1,
-     "z": 153
-    }
    ]
   }
  ],
@@ -121,7 +103,7 @@
    "id": "S3",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "plot": [
     24,
     92,
@@ -173,7 +155,7 @@
    "id": "S7",
    "name": "Poke Mart",
    "structure": "cobbleregions:pokemart",
-   "as": "ccs:pokemart",
+   "as": "lot",
    "plot": [
     116,
     142,

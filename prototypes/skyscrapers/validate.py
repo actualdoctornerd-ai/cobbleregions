@@ -122,9 +122,6 @@ def main():
             check_city_layout(path, allowed)
         return
     for path in sorted(glob.glob(os.path.join(HERE, '*.nbt'))):
-        if os.path.basename(path).startswith('city'):
-            check_city(path, allowed)
-            continue
         r = read_file(path)
         sx, sy, sz = r['size']
         pal = r['palette']
@@ -147,48 +144,6 @@ def main():
         print('  jigsaw', jinfo)
         print('  non-vanilla ids: %d (%s); unknown ids: %s' % (len(modded), ', '.join(sorted({m.split(':')[0] for m in modded})), bad or 'none'))
         print('  walkable from street: %d cells, highest standing y=%d (stairs only: y=%d)' % (len(reach), ys[-1], stairs_top))
-
-def check_city(path, allowed):
-    import json
-    r = read_file(path)
-    sx, sy, sz = r['size']
-    pal = r['palette']
-    names = [p['Name'] for p in pal]
-    errs = []
-    if r['DataVersion'] != 3955: errs.append('DataVersion')
-    base = {}
-    for b in r['blocks']:
-        x, y, z = b['pos']
-        if not (0 <= x < sx and 0 <= y < sy and 0 <= z < sz): errs.append('oob %r' % b['pos'])
-        if y == 0:
-            base[(x, z)] = names[b['state']]
-    holes = sx * sz - sum(1 for n in base.values() if n not in ('minecraft:air',))
-    jig = sum(1 for b in r['blocks'] if names[b['state']] == 'minecraft:jigsaw')
-    modded = sorted({n for n in names if not n.startswith('minecraft:')})
-    bad = sorted({n for n in names if not id_ok(n, *allowed)})
-    lay = json.load(open(os.path.join(HERE, 'city_demo_layout.json')))
-    pl = lay['plaza']
-    start = (pl['x'] + pl['w'] // 2, 1, pl['z'] + pl['d'] - 6)
-    reach = walk(r, start=start)
-    top = {}
-    for (x, y, z) in reach:
-        top[(x, z)] = max(top.get((x, z), 0), y)
-    print(os.path.basename(path))
-    print('  size', r['size'], 'blocks', len(r['blocks']), 'palette', len(pal), 'errors', errs[:3] or 'none')
-    print('  base layer y=0: %d/%d cells filled, holes=%d; jigsaw blocks left: %d; max y=%d'
-          % (len(base), sx * sz, holes, jig, sy - 1))
-    print('  non-vanilla ids: %d (%s); unknown ids: %s' % (len(modded), ', '.join(sorted({m.split(':')[0] for m in modded})), bad or 'none'))
-    ok = 0
-    for b in lay['buildings']:
-        x0, z0, (w, h, d) = b['x'], b['z'], b['size']
-        best = max([top.get((x, z), 0) for x in range(x0, x0 + w) for z in range(z0, z0 + d)] or [0])
-        good = best >= b['roof_y'] + 1
-        ok += good
-        if not good:
-            print('  UNREACHED roof', b['id'], b['base'], 'best y', best, 'roof', b['roof_y'])
-    print('  walking from the plaza: %d/%d buildings entered and climbed to the roof (%d cells)'
-          % (ok, len(lay['buildings']), len(reach)))
-
 
 def check_city_layout(path, allowed):
     """Check one cities/<city>.nbt against its placements file: format, ids, base layer,
@@ -384,12 +339,7 @@ def detail_report(paths, out):
         pl = path[:-4] + '_placements.json'
         if os.path.exists(pl):
             rep = json.load(open(pl))
-            skip = [(s['x'], s['z'], s['w'], s['d']) for s in rep.get('specials', []) if s.get('as', '').startswith('ccs:')]
-        if os.path.basename(path).startswith('city_demo'):
-            lay = json.load(open(os.path.join(HERE, 'city_demo_layout.json')))
-            pc = lay['plaza']
-            skip = [(pc['pokemon_center']['x'], pc['pokemon_center']['z'], pc['pokemon_center']['w'], pc['pokemon_center']['d']),
-                    (pc['poke_mart']['x'], pc['poke_mart']['z'], pc['poke_mart']['w'], pc['poke_mart']['d'])]
+            skip = [(s['x'], s['z'], s['w'], s['d']) for s in rep.get('specials', []) if s.get('as') == 'lot']
         iss, ex = detail_checks(r, skip)
         total[os.path.basename(path)] = {'issues': dict(iss), 'examples': {k: list(v) for k, v in ex.items()}}
         print('%-34s %s' % (os.path.basename(path), dict(iss) or 'clean'))

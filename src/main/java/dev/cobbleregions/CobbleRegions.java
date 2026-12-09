@@ -54,7 +54,7 @@ public final class CobbleRegions implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(dev.cobbleregions.gen.CaveBiomes::init);
         ServerLifecycleEvents.SERVER_STARTING.register(CobbleRegions::setup);
         ServerLifecycleEvents.SERVER_STARTED.register(CobbleRegionsCommand::onServerStarted);
-        ServerLifecycleEvents.SERVER_STOPPED.register(s -> CobbleRegionsState.set(null));
+        ServerLifecycleEvents.SERVER_STOPPED.register(s -> { CobbleRegionsState st = CobbleRegionsState.get(); CobbleRegionsState.set(null); if (st != null) st.saveHeights(); });
         ServerLifecycleEvents.SERVER_STOPPED.register(s -> dev.cobbleregions.gen.CityBiome.clear());
         ServerLifecycleEvents.SERVER_STOPPED.register(s -> dev.cobbleregions.gen.CaveBiomes.clear());
         ServerLifecycleEvents.SERVER_STARTING.register(s -> dev.cobbleregions.gen.Waystones.init(s)); // after Balm is up

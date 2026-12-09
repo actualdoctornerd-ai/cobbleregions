@@ -68,6 +68,12 @@ public final class Columns {
         return kind;
     }
 
+    /** How far past a bridge's end the road's fill slopes down to the ground under the deck (deckRoad). */
+    static final double ABUTMENT = 12;
+
+    /** Weight of a ridge tunnel's grade in the height of the open road at its mouth: a road segment's own there. */
+    static final double BORE_WEIGHT = 1 + 1e-4;
+
     public static final int SLOPE_PAD = 1, SLOPE_MOUND = 2;
 
     public Column column(int x, int z) { return column(x, z, false); }
@@ -87,7 +93,7 @@ public final class Columns {
         List<int[]> refs = host.index[r * host.lm.cols + c];
         if (refs.isEmpty()) return Column.NONE;
         Scan s = new Scan(x, z, surfaceOnly, host.lm.sdfBlocks(host.lm.gu(x), host.lm.gv(z)) < -6);
-        s.deckRoad = deckRoad(refs, x, z);
+        deckRoad(s, refs, x, z);
         for (int[] ref : refs) s.gather(ref);
         s.settleRoads();
         s.keepWaterOutOfCities();
@@ -109,12 +115,15 @@ public final class Columns {
      * B-02: under a bridge deck the ground stays natural. The road nearest this column, if its nearest point is on one
      * of its bridge spans, gives no corridor from its other segments here: their shaping (round each segment's end)
      * reached under short decks and filled the planned gap, so a quarter of all bridges stood 1-3 blocks over solid
-     * ground. Past a deck's end the road's fill stops in a face across the road (the bridge's abutment).
+     * ground. Past a deck's end the road's fill slopes down within ABUTMENT blocks (the bridge's abutment): it used to stop
+     * in one face across the road, as wide as the fill, and on a deep valley that was a straight wall up to 20 blocks high
+     * and 60 long either side of the bridge (playtest 2026-12-09, Route 5 south of Cerulean).
      */
-    private Road deckRoad(List<int[]> refs, int x, int z) {
+    private void deckRoad(Scan scan, List<int[]> refs, int x, int z) {
         Road deckRoad = null;
         double nearest = SHOULDER + MAX_BLEND + OUTER_FADE;
-        boolean onSpan = false;
+        double[] span = null;
+        double at = 0;
         for (int[] ref : refs) {
             if (ref[0] != 1) continue;
             Road rd = host.roads.get(ref[1]);
@@ -123,9 +132,12 @@ public final class Columns {
             if (p[0] >= nearest) continue;
             double sArc = rd.ps[s] + (rd.ps[s + 1] - rd.ps[s]) * p[1];
             host.profileWork.profile(rd);
-            nearest = p[0]; deckRoad = rd; onSpan = rd.spanAt(sArc) != null;
+            nearest = p[0]; deckRoad = rd; span = rd.spanAt(sArc); at = sArc;
         }
-        return onSpan ? deckRoad : null;
+        if (span == null) return;
+        scan.deckRoad = deckRoad;
+        scan.deckIn = Math.min(at - span[0], span[1] - at);
+        scan.deckLen = span[1] - span[0];
     }
 
     /** One column's work in progress: what each place near it gives, then the ground those settle on. */
@@ -143,6 +155,9 @@ public final class Columns {
         double cavernFloor = 0, cavernTop = 0, roadS = 0, deck = Double.NaN, deckEdge = Double.MAX_VALUE, edgeH = Double.NaN, padW = 0, padH = 0, padCore = 0, landW = 0, landH = 0, landRaw = 0;
         double roadCore = 0, roadAccW = 0, roadAccH = 0, roadGradeH = 0; // road corridors: strongest core weight, height blended over nearby roads; grade (same weights)
         double heldW = 0, heldCore = 0, heldAccW = 0, heldAccH = 0, heldGradeH = 0; // the deck road's own corridor, held back (settleRoads)
+        double abutW = 0, abutCore = 0, abutAccW = 0, abutAccH = 0, abutGradeH = 0; // the fill's end slope at a bridge's ends
+        double deckIn = 0, deckLen = 0;            // how far inside the deck road's span this column is, and the span's length
+        double boreAccW = 0, boreAccH = 0;         // the road's grade in a ridge tunnel, for the open road at its mouth
         double boreD = Double.MAX_VALUE, otherD = Double.MAX_VALUE; // distance to a ridge tunnel's line / to the open road
         int bridge = 0;
         Road road = null; Town town = null; Tunnel tunnel = null; Cavern cavern = null; River river = null;
@@ -244,6 +259,9 @@ public final class Columns {
                 if (edge < roadEdge) { roadEdge = edge; road = rd; roadS = sArc; edgeH = h; }
                 if (p[0] < tunnelD) { tunnelD = p[0]; tunnel = bt; tunnelS = sArc - rd.bores[bi][0]; tunnelFloor = surfaceY(h) + 1; }
                 if (p[0] < bt.halfWidth + MAX_MARGIN) boreD = Math.min(boreD, p[0]); // the corridor width over the passage
+                // The open road just outside takes its height from the segments round it: with the ones in here left out it
+                // was the mean of the uphill (or downhill) side only, a 2-3 block step at the mouth of a sloping tunnel.
+                if (edge <= SHOULDER) { boreAccW += BORE_WEIGHT; boreAccH += BORE_WEIGHT * h; }
                 return;
             }
             otherD = Math.min(otherD, p[0]);
@@ -279,6 +297,15 @@ public final class Columns {
                 double k4 = cor[0] * (Math.pow(cor[1], 4) + 1e-4);
                 heldAccW += k4; heldAccH += k4 * cor[2]; heldGradeH += k4 * h;
                 heldW = Math.max(heldW, cor[0]); heldCore = Math.max(heldCore, cor[1]);
+                // the fill's end slope beside and under the deck's first blocks (the abutment)
+                double run = Math.min(ABUTMENT, deckLen / 3), keep = 1 - smoothstep(0, run, deckIn);
+                if (keep > 0 && !offshore && !surfaceOnly) {
+                    double nat = host.estimate(x, z);
+                    if (cor[2] > nat) {
+                        abutAccW += k4; abutAccH += k4 * (nat + (cor[2] - nat) * keep); abutGradeH += k4 * h;
+                        abutW = Math.max(abutW, cor[0]); abutCore = Math.max(abutCore, cor[1]);
+                    }
+                }
             }
         }
 
@@ -457,8 +484,14 @@ public final class Columns {
                 if (deckGone || (Double.isNaN(deck) && roadEdge <= 2)) {
                     roadAccW += heldAccW; roadAccH += heldAccH; roadGradeH += heldGradeH;
                     roadW = Math.max(roadW, heldW); roadCore = Math.max(roadCore, heldCore);
+                    abutAccW = 0;
                 }
             }
+            if (abutAccW > 0) {
+                roadAccW += abutAccW; roadAccH += abutAccH; roadGradeH += abutGradeH;
+                roadW = Math.max(roadW, abutW); roadCore = Math.max(roadCore, abutCore);
+            }
+            if (boreAccW > 0 && roadAccW > 0 && boreD >= otherD) { roadAccW += boreAccW; roadAccH += boreAccH; roadGradeH += boreAccH; }
             if (boreD < otherD) { roadW = 0; roadCore = 0; roadAccW = 0; } // nearer the passage than any open stretch
             roadH = roadAccW > 0 ? roadAccH / roadAccW : 0;
             roadGrade = roadAccW > 0 ? roadGradeH / roadAccW : 0;

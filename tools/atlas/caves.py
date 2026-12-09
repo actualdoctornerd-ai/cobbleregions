@@ -307,7 +307,27 @@ class CavesMixin:
                 return best
             snap, start0 = (dict(dist), dict(parent)), start
             best = search(tgt)
-            if tgt and (best is None or best[0][0] > 2):
+            cs = cave_spec.get((cvn.get('region'), cvn['name']), {})
+            fixed = cs.get('entrance') if spec == (cs.get('access') or [None])[0] else None   # caveSystems[].entrance: below
+            if fixed:
+                # the passage's own line, atlas points from a tile inside the cavern to the mouth (Mt. Silver: the search
+                # ran it 1 km under another route to a mouth on the far side, 2026-12-09)
+                xoff = next(x for m, x in self.regions if m['name'] == cvn['region'])
+                line = []
+                for x, y in fixed:
+                    q = self.tile_of(x + xoff, y)
+                    while line and max(abs(q[0] - line[-1][0]), abs(q[1] - line[-1][1])) > 1:   # a tile at a time
+                        r0, c0 = line[-1]
+                        line.append((r0 + (q[0] > r0) - (q[0] < r0), c0 + (q[1] > c0) - (q[1] < c0)))
+                    if not line or q != line[-1]:
+                        line.append(q)
+                last = max((k for k, q in enumerate(line) if q in cells), default=None)
+                if last is None or len(line) < 2 or not surface_ok(*line[-1]) or line[-1] in cells:
+                    self.report['warnings'].append(f"{cvn['region']}: {cvn['name']}: its entrance line doesn't run from the cavern to open land; mouth searched for instead.")
+                    fixed = None
+                else:
+                    best = ((0,), line[-1])
+            if not fixed and tgt and (best is None or best[0][0] > 2):
                 # The cavern may lie under the target itself (Granite Cave under Dewford's island): the passage climbs
                 # through the cavern's own edge by the target instead.
                 tdist = {q: min(max(abs(q[0] - a), abs(q[1] - b)) for a, b in tgt) for q in cells}
@@ -349,9 +369,11 @@ class CavesMixin:
                                             f"the passage loops out under the sea ({len(path)} tiles) and back to a mouth there.")
             else:
                 q, path = best[1], []
-                while q not in cells:
+                path = list(reversed(line)) if fixed else path
+                while not fixed and q not in cells:
                     path.append(q); q = parent[q]
-                path.append(q)
+                if not fixed:
+                    path.append(q)
                 path.reverse()   # cavern tile first: the passage starts in the cavern and climbs to its mouth
             for k, (r, c) in enumerate(path[1:], 1):
                 if k == len(path) - 1:

@@ -9,7 +9,7 @@ templates with the kit, run the style check, and write:
 Rules
   * buildings: kit_mapping.json for the lots the layouts flagged `needs`, the
     layout's own variant otherwise; every building uses the city's style palette
-  * special lots: Pokemon Centers / Marts use the pack's CCS templates, the four
+  * special lots: Pokemon Centers / Marts are empty lots (the mod fills them), the four
     game department stores (Celadon, Goldenrod, Lilycove, Veilstone) use the mart
     variant, generic `lowrise` specials get a fitting kit design; every other
     landmark is a fenced placeholder plot with a plaque and a name sign
@@ -27,19 +27,16 @@ import os
 import random
 import re
 import sys
-import zipfile
 
 import details as D
 import gen_skyscrapers as g
 from gen_skyscrapers import Build, M, slab, stair
-from nbt_io import read_bytes
 COBBLEVERSE_SERVER = os.environ.get('COBBLEVERSE_SERVER', '')  # a COBBLEVERSE server folder (mods/, datapacks/, versions/); see docs/guides/structures.md
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAYOUTS = os.path.join(os.path.dirname(HERE), 'city-layouts')
 OUTDIR = os.path.join(HERE, 'cities')
 DOC = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'docs', 'research', 'city-style-check.md')
-CCS_JAR = os.path.join(COBBLEVERSE_SERVER, 'mods', 'Cobblemon Cities & Structures-1.0.19.jar')
 MART_CITIES = {'celadon', 'goldenrod', 'lilycove', 'veilstone'}
 DOWNSIZE = {'office': 'small_office', 'galactic': 'small_office', 'broadcast': 'small_office',
             'apartments': 'shopflat', 'dept': 'shopflat', 'hotel': 'shopflat', 'small_office': 'shopflat'}
@@ -187,22 +184,6 @@ def guide_limits(style):
 
 
 # ------------------------------------------------------------------ placement helpers
-def ccs(member):
-    with zipfile.ZipFile(CCS_JAR) as z:
-        root = read_bytes(z.read(member))
-    pal = root['palette'] if 'palette' in root else root['palettes'][0]
-    b = Build(*root['size'])
-    for blk in root['blocks']:
-        p = pal[blk['state']]
-        n, pr, nbt = p['Name'], dict(p.get('Properties', {})), blk.get('nbt')
-        if n == 'minecraft:jigsaw':
-            n, pr, nbt = nbt['final_state'].split('[')[0], {}, None
-        if n == 'minecraft:structure_void':
-            continue
-        b.b[tuple(blk['pos'])] = (n, pr, nbt)
-    return b
-
-
 def place(c, b, rect, rotation_deg, faces=None):
     """Put template b into rect (x, z, w, d) rotated by rotation_deg (front = north at 0),
     front flush with the street side, centred otherwise.  Returns (x, z, w, d)."""
@@ -498,12 +479,8 @@ def build_city(city, mapping):
         name = s['name']
         kind = 'placeholder'
         try:
-            if s['structure'] == 'cobbleregions:pokecenter':
-                place(c, ccs('data/ccs/structure/pokecenter.nbt'), rect, s.get('rotation', 0), s.get('faces'))
-                kind = 'ccs:pokecenter'
-            elif s['structure'] == 'cobbleregions:pokemart':
-                place(c, ccs('data/ccs/structure/houses/2x2/pokemart.nbt'), rect, s.get('rotation', 0), s.get('faces'))
-                kind = 'ccs:pokemart'
+            if s['structure'] in ('cobbleregions:pokecenter', 'cobbleregions:pokemart'):
+                kind = 'lot'   # the mod puts COBBLEVERSE's Center or Mart here
             elif 'Department Store' in name and city in MART_CITIES:
                 floors = max(6, min(10, ((s.get('height_hint') or 56) - 9) // 6))
                 v = g.Variant('dept_mart', seed=s['x'] * 1000 + s['z'], floors=floors, palette='city:' + city)
@@ -586,7 +563,7 @@ def write_doc(reports=None):
          '- **Bright accents:** bright blocks (saturated concrete, wool, gold, glazed) are at most 10 % of the facade.',
          '- **Heights:** the roof of an ordinary building is at or below the highest height the guide gives for '
          'ordinary buildings (landmark heights excluded). Taller buildings lose floors until they fit.',
-         '- **Specials:** Pokemon Centers and Marts use the pack\'s CCS templates, the game department stores use the '
+         '- **Specials:** Pokemon Centers and Marts are empty lots (the mod fills them), the game department stores use the '
          'mart variant, generic `lowrise` specials get a fitting kit design, every other landmark is a fenced, '
          'signed placeholder plot.', '',
          '## Summary', '',

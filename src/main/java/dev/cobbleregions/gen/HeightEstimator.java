@@ -17,11 +17,27 @@ public final class HeightEstimator {
         this.maxY = maxY;
     }
 
+    private volatile HeightStore store;
+
+    /** Keeps the heights with the world (HeightStore); without it every one is worked out. */
+    public void keepIn(HeightStore s) { s.load(this); store = s; }
+
+    public void save() { HeightStore s = store; if (s != null) s.save(); }
+
     public int seaLevel() { return seaLevel; }
     public int minY() { return minY; }
 
     /** First air block above the highest solid block, scanning down from y=256 (or the world top). */
     public int surface(int x, int z) {
+        HeightStore s = store;
+        long key = s == null ? -1 : HeightStore.key(x, z, 0);
+        if (key < 0) return scan(x, z);
+        int h = s.get(key);
+        if (h == Integer.MIN_VALUE) s.put(key, h = scan(x, z));
+        return h;
+    }
+
+    int scan(int x, int z) {
         int top = Math.min(maxY - 1, 256);
         int y = top;
         for (; y > minY; y -= 4) if (solid(x, y, z)) break;
@@ -36,6 +52,15 @@ public final class HeightEstimator {
      * full scan if that is already solid). For walking along a road, where the ground changes gradually.
      */
     public int surface(int x, int z, int hint) {
+        HeightStore s = store;
+        long key = s == null ? -1 : HeightStore.key(x, z, hint + 128);
+        if (key < 0) return scan(x, z, hint);
+        int h = s.get(key);
+        if (h == Integer.MIN_VALUE) s.put(key, h = scan(x, z, hint));
+        return h;
+    }
+
+    private int scan(int x, int z, int hint) {
         int top = Math.min(maxY - 1, 256), from = Math.min(top, hint + 40);
         if (from >= top || solid(x, from, z)) return surface(x, z);
         int y = from;

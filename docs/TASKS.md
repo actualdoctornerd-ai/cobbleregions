@@ -38,10 +38,86 @@ that session's screenshots (`2026-12-08_HH.MM.SS.png`, not in the repo).
   for the `cobbleverse:kanto_brock_gym` tag, `search_radius` 30). Explorer maps skip structures in chunks that already
   exist, so on a pregenerated world the search walks every candidate out to the radius on the server thread (game log
   12:24–12:25: one tick of 40+ s, 124 s behind; it then dropped a map named "Pewter City").
+- **2026-12-09:** froze again in the playtest; cause not proven. That session's log shows no long server tick, but
+  Windows ran out of memory (C: full, so the page file couldn't grow). Fixed in code (claude), in-game check owed:
+  maps to the Johto League now find ours; a map's
+  coastline comes from the region map instead of 16,384 biome lookups (`MapItemMixin`); every map search is logged.
 - **Size:** S
 - **Where:** a hook on `ServerLevel.findNearestMapStructure` for gym/town tags, or the map function
 - **Problem:** NPCs in Kanto freeze the player for a long time while giving an item; both seen were maps (the
   maintainer's guess: they look for a gym or Pewter beyond the generated area). The map must point at our own gym.
+
+### T-14 No Poké Mart in Pallet Town
+- **Status:** fixed in code (claude, 2026-12-09), shows in new worlds: `"noMart": true` on Pallet in the region maps.
+  Pallet's village has no mart of its own, so the mod added one (which also stood 1 block too high).
+  A mart the village itself rolls is taken out too (`Town.noMart`).
+- **Size:** S
+- **Where:** `tools/atlas/places.py`, `regions/source/region-plans.json`
+
+### K-16 Only COBBLEVERSE's assets
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. Three add-on mods' buildings, village styles and NPC
+  code are gone. Their Centers and Marts in the 13 city builds are out, and COBBLEVERSE's stand on those plots.
+  Styled towns use COBBLEVERSE's villages. Dated notes in `docs/research` and `docs/proposals` still mention the old mods.
+- **Size:** M
+- **Where:** `gen/CityPlanner`, `gen/TownAssembly`, `tools/package_cities.py`, `regions/source/region-plans.json`
+
+### P-18 Buildings to build by hand
+- **Status:** todo. The list: [BUILDINGS.md](BUILDINGS.md).
+- **Size:** L
+
+### B-05 Bridge over a sea inlet left a gap
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. A road's gap over open sea was always left to Surf; one of 96 blocks or less with the road's own land at both ends is now bridged.
+- **Size:** S
+- **Where:** `world/RoadProfile` (`crossSea`)
+- **Problem:** Route 27 outside Tohjo Falls, (-2052, 492) to (-2007, 474).
+
+### C-19 Mt. Silver entrance: no way in, mounds, tangled routes
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. New maps only. The passage ran 1 km under Route 22–23. `caveSystems[].entrance` now sets a passage's own line: Mt. Silver's is short and opens at (-1960, -120), where Route 28 ends. Routes 28 and 26–27 are marked `straight` (no valley seeking, no switchbacks) and meet at a gentle grade; no bridges (offline road probe). Tohjo Falls' entrance moved to match.
+- **Size:** M
+- **Where:** `tools/atlas/caves.py`, `places.py`, `terrain.py`, `regions/source/region-plans.json`, `world/RouteNetwork` (`wobble`: routes of 3–4 points kinked)
+
+### C-20 Step at a sloping tunnel mouth
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. The tunnel's floor now counts in the road's height at its mouth.
+- **Size:** S
+- **Where:** `world/Columns` (`settleRoads`)
+
+### C-21 Cerulean Cave's rails over Route 9
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. A cavern's passage that can't help surfacing on its way opens there instead (`Caves.openFirst`); no rail on a walkway under the open sky. The mouth is now at (450, -1262), beside Route 9.
+- **Size:** S
+- **Where:** `world/Caves`, `gen/CavePaint`
+
+### C-22 Plain stone block in the Seafoam ice cavern
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. The rock masses in a natural cavern are painted as its walls.
+- **Size:** S
+- **Where:** `gen/CavePaint` (`rockMass`)
+- **Problem:** about (-495, 1245).
+
+### R-12 Straight walls beside a bridge
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. The road's fill past a bridge end slopes out over 12 blocks.
+- **Size:** S
+- **Where:** `world/Columns` (`deckRoad`)
+- **Problem:** Route 5–6 south of Cerulean, (203, -880).
+
+### G-10 Snow and ice in a meadow by the League
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. Minecraft's own frozen river is now a plain river where the map's land isn't snowy.
+- **Size:** S
+- **Where:** `world/StateBiomes`
+- **Problem:** (-1770, -1559).
+
+### H-05 Cerulean's gym floats over the town
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. COBBLEVERSE's gym template is a whole round island with no door; it was set down by its bottom. A template with no entrance now uses the depth in its own structure file.
+- **Size:** S
+- **Where:** `world/StructureReference`, `gen/TownAssembly`
+
+### P-17 Articuno's tower on the Seafoam Islands
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. New maps only: on the eastern islet, about (-200, 1400).
+- **Size:** S
+- **Where:** `regions/source/region-plans.json`
+
+### K-15 World start-up time
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed. Measured before: 104 s of planning, then 36 s and 68 s stalls after the spawn. Now the regions are planned at once, ground heights are kept in the world folder (`ground-heights.bin`) and roads are planned in the background. The new times aren't measured yet; the log prints them ("Regions planned in").
+- **Size:** M
+- **Where:** `gen/HeightStore`, `gen/HeightEstimator`, `mixin/RandomStateMixin`, `world/CobbleRegionsState`
 
 ### R-10 Roadside Centers off their pad, pads as pillars
 - **Status:** fixed in code (claude, 2026-12-08), in-game check owed. Causes: the Center counted its own pad as road
@@ -374,7 +450,7 @@ These two causes are behind many sightings in later steps. Finish them first.
 - **Size:** S
 - **Where:** `tools/convert_atlas.py` (Pacifidlog's buildings), `gen/WaterDecks`
 - **Problem:** 10.24.07: Pacifidlog's Center is raised, with a stub foundation hanging above the raft. Use the
-  most wooden village Center (CTOV or BCA beach style) to match the log rafts, set on the deck (y 62) with posts
+  most wooden village Center to match the log rafts, set on the deck (y 62) with posts
   reaching the deck or sea floor.
 - **Suggested check:** Pacifidlog's Center sits on the raft deck, grounded, in a wooden style.
 
@@ -454,25 +530,25 @@ These two causes are behind many sightings in later steps. Finish them first.
 ### R-04 Smooth ground in village towns
 - **Maintainer (2026-12-05):** towns and cities get a big overhaul later; for now only their kinks are fixed, and
   jagged paths and roads in towns are one of them (not acceptable).
-- **Status:** **Sorted 2026-12-06:** superseded by K-11 step 1: `TownGround`, `levelStrays` and `levelCcs` are deleted, and each town gets a fixed plate before layout. Check in game that Viridian, Pewter and Azalea streets are flat. Earlier: street spikes fixed (2026-12-05). Cause: terrain-matching street pieces sit on the
+- **Status:** **Sorted 2026-12-06:** superseded by K-11 step 1: `TownGround`, and `levelStrays` are deleted, and each town gets a fixed plate before layout. Check in game that Viridian, Pewter and Azalea streets are flat. Earlier: street spikes fixed (2026-12-05). Cause: terrain-matching street pieces sit on the
   WORLD_SURFACE_WG heightmap, which counts grass, flowers and leaves a neighbouring chunk's decoration spilled over the
   border first, so street blocks landed 1-2 up in bands along chunk borders. Fix: `gen/TownGround` +
   `mixin/GravityProcessorMixin` set them on the real ground, at the town level on its levelled ground; the structure
   check reports street spikes and pits. Test worlds (Viridian, Pewter, Fuchsia, two seeds): spikes 19/7/22 and 34/9/22
-  before, 0 after. Open: rigid CCS pieces laid out off the final level (Azalea's +1/+3 terraces) and small lake/carver
+  before, 0 after. Open: rigid pieces laid out off the final level (Azalea's +1/+3 terraces) and small lake/carver
   holes in town ground (Pewter, 2 deep); visible change, needs the maintainer's look before a full regeneration.
   Light patch (claude agent, 2026-12-06, the maintainer's chosen approach; offline checks only, needs an in-game check):
-  rigid pieces of hand-made (CCS) towns (houses, foundations, plazas, flower beds, rigid street pieces) were set on the
+  rigid pieces of hand-made towns (houses, foundations, plazas, flower beds, rigid street pieces) were set on the
   ground the jigsaw found before the town was levelled: Azalea's +1/+3 terraces and raised grass rows, and street pieces
   laid below the level cut pits 5-7 deep with their own air (Viridian; Oreburgh's Route 206 end, slabs over pits).
-  `ChunkGeneratorMixin.levelStrays` no longer skips CCS towns: `levelCcs` moves every rigid piece whose entrance floor
+  `ChunkGeneratorMixin.levelStrays` no longer skips hand-made towns: it moves every rigid piece whose entrance floor
   or street-facing connector is 1-10 off the town level onto it (a piece with neither moves with the piece it touches;
   further off, landmarks kept whole such as Pokemon Tower, and towns whose buildings stand more than 4 off the level
   by their median are left alone). Street pits: `CobbleRegionsState.fillStreetPits` (end of each chunk's features)
   fills holes up to 8 deep under the street layer on a town's levelled ground with dirt, an open street layer taking
   the block at the bottom of the pit; never over water or a cave route, only open to the sky. Town levelling
   (`Places.townWeight`) unchanged. Check in game (seed 20261127): Azalea (about -4120, 1080), Viridian streets at
-  -957, -90 and -969, -109, Oreburgh's Route 206 end -7861, 12235 to -7864, 12246; also a few other CCS towns (Pewter,
+  -957, -90 and -969, -109, Oreburgh's Route 206 end -7861, 12235 to -7864, 12246; also a few other towns (Pewter,
   Fuchsia, Cinnabar) for pieces now standing on the level instead of on their old ground.
 - **Size:** M
 - **Where:** town levelling in `world/Places` and `gen/ShapeFunctions`; village street pieces
@@ -1526,7 +1602,7 @@ Repeat 1.x until a playtest finds only small things.
   before, in three test areas (Mahogany, Viridian, Celestic), so `resurface` stays for the rest.
 - **Step 4 done in code (2026-12-06):** suburbs deleted (homes, shops, fields and the `suburbs` switch; the lane and
   gatehouses stay); old switches gone (`padBlend`, `caveShape`, `caveBias`, `naturalCaves`, `routeChambers` with the
-  route-chamber code, `ccsNpcs`, `oceanStats`, `skyStats`) and unused members; one `util/Noise`,
+  route-chamber code, `oceanStats`, `skyStats`) and unused members; one `util/Noise`,
   `CobbleRegionsState.boxInLake` and `noTreeZone`, `world/Reach`. Not done: biome names to tags (audit T1 row 9),
   which would change ground in Terralith biomes without a check of their tags; left for step 5's file splits.
 - The 2026-12-06 playtest items (P1-P12) are folded into steps 1, 2 and 6.
@@ -1551,7 +1627,7 @@ Repeat 1.x until a playtest finds only small things.
   long: `Columns.column` (~490 lines) and `RoadProfile.profile` (~350). Their 40-50 shared locals need a per-call
   state object, which is not a move. Seven methods are 151-176 lines.
 - **Step 6 done (claude, 2026-12-06):** K-10's tables are in the maps (see K-10). Pallet's Oak, Kanto's Rocket NPCs
-  (`npcs`), the Mt. Chimney crater lake (`crater`) and the Mt. Moon henge (`caveSystems[].ruin`) are map fields the mod
+  the Mt. Chimney crater lake (`crater`) and the Mt. Moon henge (`caveSystems[].ruin`) are map fields the mod
   reads; the region list and `WORLD_MAP` are the maps' `world` section. Lavender's town tiles are pale garden, and
   `gen/TownWood` turns every leaf and log in its columns into pale oak (P6; planks stay). Converter output is
   byte-identical except those new keys and Lavender's tiles.

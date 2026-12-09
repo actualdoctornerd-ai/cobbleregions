@@ -174,7 +174,6 @@ final class CityBuild {
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ(), x1 = x0 + 15, z1 = z0 + 15;
         for (Plan p : s.cities) {
             if (x1 < p.minX - p.band - 16 || x0 > p.maxX + p.band + 16 || z1 < p.minZ - p.band - 16 || z0 > p.maxZ + p.band + 16) continue;
-            fillCenterSpots(p);
             try {
                 if (x1 >= p.minX && x0 <= p.maxX && z1 >= p.minZ && z0 <= p.maxZ) placeCity(s, level, cp, p, standing(chunk, structures));
             } catch (Exception e) {
@@ -207,7 +206,7 @@ final class CityBuild {
 
     /**
      * Edge and corner tiles of the build left out where a smooth noise says "outside", so the city's outline isn't a
-     * square: never a tile holding the Pokemon Center, a Mart, the gym plot, a reserved plot, a merchant, or a route exit
+     * square: never a tile holding the Pokemon Center, a Mart, the gym plot, a reserved plot, or a route exit
      * corridor. Worked out once per city (deterministic) and logged.
      */
     /**
@@ -253,7 +252,6 @@ final class CityBuild {
             if (hit.test(e.corridor)) return true;
             if (e.mouthX >= b[0] - 16 && e.mouthX <= b[2] + 16 && e.mouthZ >= b[1] - 16 && e.mouthZ <= b[3] + 16) return true;
         }
-        for (int[] mc : p.merchants) if (mc[0] >= b[0] - 2 && mc[0] <= b[2] + 2 && mc[1] >= b[1] - 2 && mc[1] <= b[3] + 2) return true;
         return false;
     }
 
@@ -392,22 +390,5 @@ final class CityBuild {
                 for (int y = S; y <= S + 10; y++) { m.set(x, y, z); if (!level.getBlockState(m).isAir()) level.setBlock(m, air, 2); }
             }
         }
-        // 4. Shopkeepers: a COBBLEVERSE merchant in each Poke Mart (the build has the counter, not the NPC), Nurse Joy.
-        for (int[] mc : p.merchants) {
-            if (mc[0] < x0 || mc[0] > x1 || mc[1] < z0 || mc[1] > z1) continue;
-            String worker = mc[3] == 0 ? "pokemart_shopkeeper" : "nurse_joy";
-            StructureTemplate t = level.getServer().getStructureManager().get(ResourceLocation.fromNamespaceAndPath("bca", "stores/store_workers/" + worker)).orElse(null);
-            if (t == null) { // COBBLEVERSE isn't installed: the counter stays unstaffed (said once)
-                if (!noWorkersSaid) { noWorkersSaid = true; CobbleRegions.LOG.info("[Cobble Regions] COBBLEVERSE store workers (bca:stores/store_workers) aren't installed: city Marts and Centers stay unstaffed"); }
-                continue;
-            }
-            BlockPos at = new BlockPos(mc[0], base + mc[2] - 1, mc[1]);
-            StructurePlaceSettings ws = new StructurePlaceSettings().setBoundingBox(chunkBox)
-                    .addProcessor(new BlockIgnoreProcessor(List.of(Blocks.JIGSAW, Blocks.AIR, Blocks.STRUCTURE_VOID)));
-            t.placeInWorld(level, at, at, ws, RandomSource.create(at.asLong()), 2);
-            CobbleRegions.LOG.info("[Cobble Regions] {}: {} at {} {} {}", p.town.name, worker, mc[0], base + mc[2], mc[1]);
-        }
     }
-
-    private static volatile boolean noWorkersSaid;
 }

@@ -565,7 +565,7 @@ public final class StructureCheck {
                     if (b.getXSpan() * b.getZSpan() < 36) continue;
                     String n = pc instanceof PoolElementStructurePiece pe ? pieceName(pe) : pc.getClass().getSimpleName();
                     boolean street = dev.cobbleregions.world.PieceKinds.isGroundDetail(n);
-                    if (street || n.contains("foundations/")) continue; // CCS foundation pieces lie under the ground by design
+                    if (street) continue;
                     String pieceIntent = intent;
                     if (pieceIntent == null && n.contains("/swamp/")) pieceIntent = "swamp stilt house";
                     if (pc instanceof PoolElementStructurePiece pe && pe.getElement().getProjection() == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING) continue;

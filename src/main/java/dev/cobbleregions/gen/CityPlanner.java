@@ -216,18 +216,6 @@ final class CityPlanner {
             pl.gymRotation = Rotation.values()[((m.gymRotation % 360 + 360) % 360) / 90].getRotated(best);
         }
         if (m.centerPlot != null) pl.centerBox = pl.box(m.centerPlot[0], m.centerPlot[1], m.centerPlot[2], m.centerPlot[3]);
-        if (m.door != null) {
-            Direction out = best.rotate(sideDir(m.doorSide));
-            Direction along = out.getClockWise();
-            int[] dw = pl.block(m.door[0], m.door[2]);
-            List<int[]> spots = new ArrayList<>();
-            for (int o : new int[]{1, 2, 3}) for (int sd : new int[]{2, -2, 3, -3, 4, -4}) {
-                int x = dw[0] + out.getStepX() * o + along.getStepX() * sd, z = dw[1] + out.getStepZ() * o + along.getStepZ() * sd;
-                spots.add(new int[]{x, z, out.get2DDataValue() == 2 ? 0 : out == Direction.EAST ? 1 : out == Direction.SOUTH ? 2 : 3, m.door[1]});
-            }
-            pl.centerSpots = spots.toArray(new int[0][]);
-            t.centerSpots = null; // set per world (the street level is needed): see centerSpots()
-        }
         // No gym plot / no Mart in the build: they stand in the suburb band beside the first route exit, either side of the road.
         Exit first = null;
         for (Exit x : pl.exits) if (x.road != null) { first = x; break; }
@@ -254,8 +242,6 @@ final class CityPlanner {
             p.setTownMask(t, mk, true);
         }
         for (int[] mp : m.martPlots) { int[] bx = pl.box(mp[0], mp[1], mp[2], mp[3]); pl.martBoxes.add(new int[]{bx[0], bx[1], bx[2], bx[3], mp[4]}); }
-        for (int[] s : m.merchants) { int[] wpos = pl.block(s[0], s[2]); pl.merchants.add(new int[]{wpos[0], wpos[1], s[1], 0}); }
-        if (m.nurse != null) { int[] wpos = pl.block(m.nurse[0], m.nurse[2]); pl.merchants.add(new int[]{wpos[0], wpos[1], m.nurse[1], 1}); }
         // The flattening follows the city's outline: the tiles left out (droppedTiles) blend back into the land.
         {
             boolean[][] dr = CityBuild.droppedTiles(pl);
@@ -286,12 +272,24 @@ final class CityPlanner {
 
     /**
      * The town's buildings other than its gym (its story buildings and TOWN_BUILDINGS): each goes on the special plot whose
-     * structure names it, turned with the plot's layout turn and the city (the CCS buildings face north unturned, like
-     * the layout's own pieces). One too big for its plot, or with no plot of its own, stands in the suburb band beside a
+     * structure names it, turned with the plot's layout turn and the city (buildings are taken to face north unturned,
+     * like the layout's own pieces). One too big for its plot, or with no plot of its own, stands in the suburb band beside a
      * route exit, on ground levelled with the city.
      */
     private static void planBuildings(Plan pl, Town t, Meta m, Rotation cityRot, Exit firstExit) {
         java.util.Set<Special> taken = new java.util.HashSet<>();
+        // The Pokemon Center and Poke Mart on their plots: COBBLEVERSE's, until ours are built (docs/BUILDINGS.md). Their
+        // templates' entrances face west and east, so they take a quarter turn to face the plot's front.
+        for (Special s : m.specials) {
+            boolean center = s.structure().equals("cobbleregions:pokecenter");
+            if (!center && !s.structure().equals("cobbleregions:pokemart")) continue;
+            taken.add(s);
+            int[] g = s.plot();
+            double[] c = pl.point(g[0] + g[2] / 2.0, g[1] + g[3] / 2.0);
+            Rotation rot = Rotation.values()[(((s.rotation() % 360 + 360) % 360) / 90 + (center ? 1 : 3)) % 4].getRotated(cityRot);
+            pl.buildings.add(new Building(List.of(s.structure()), t.name + ": " + s.name(), (int) Math.floor(c[0]), (int) Math.floor(c[1]),
+                    rot.ordinal(), true, pl.box(g[0], g[1], g[2], g[3])));
+        }
         int outside = 0;
         for (int idx = t.hasGym ? 1 : 0; idx < t.inserts.size(); idx++) {
             List<String> options = t.inserts.get(idx);
@@ -355,14 +353,5 @@ final class CityPlanner {
             }
         }
         return fallback != null ? fallback : new int[]{pl.maxX + 40 + half, (pl.minZ + pl.maxZ) / 2};
-    }
-
-    /** Waystone spots beside the Pokemon Center: {x, z, facing, door y in world}, once the street level is known. */
-    public static void fillCenterSpots(Plan pl) {
-        if (pl.centerSpots == null || pl.town.centerSpots != null) return;
-        int y = pl.streetY() - 1;
-        int[][] s = new int[pl.centerSpots.length][];
-        for (int i = 0; i < s.length; i++) { int[] c = pl.centerSpots[i]; s[i] = new int[]{c[0], c[1], c[2], y + c[3]}; }
-        pl.town.centerSpots = s;
     }
 }

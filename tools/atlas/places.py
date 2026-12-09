@@ -29,7 +29,6 @@ from atlas.tables import (
     TOWN_MAX_BUILDINGS,
     VILLAGE_STYLE,
     city_build,
-    has_big_building,
 )
 from atlas.terrain import ROUTE_CAVE_REACH, ROUTE_CAVE_STUB, components, level_mid_y, meander, seek_valley, value_noise
 
@@ -98,15 +97,15 @@ class PlacesMixin:
                 for r, c in cells:
                     self.features[r][c] = 'T'
                     town_tiles[(r, c)] = t['name']
-                village = [v.replace('{S}', 'small') for v in VILLAGE_STYLE.get(t['name'], ['joshie:village_ocean'])]
+                village = VILLAGE_STYLE.get(t['name']) or [FLOATING_TOWN_CENTER.get(t['name'], 'cobbleregions:pokecenter_wooden')]
                 self.town_cells[t['name']] = cells
-                # No gym (Pacifidlog has none in the games); Cobble Regions adds a Pokemon Center and mart if the village has none.
-                own_center = FLOATING_TOWN_CENTER.get(t['name'])
+                # No floating village ships with COBBLEVERSE: until Pacifidlog is built by hand (docs/BUILDINGS.md) it is its
+                # Pokemon Center alone on the water, with no mart.
                 self.towns.append({'name': t['name'], 'kind': t['kind'], 'onWater': True, 'maxBuildings': 0,
-                                   'require': (['pokemart|department_store'] if own_center else ['pokecenter|nurse_joy', 'pokemart|department_store']),
+                                   'require': [],
                                    'cells': [[r + 1, c + 1] for r, c in cells], 'village': village,
                                    'gym': [GYMS[t['name']]] if t['name'] in GYMS else None,
-                                   'buildings': [[own_center]] if own_center else [], 'allow': [], 'region': region})
+                                   'buildings': [], 'allow': [], 'region': region})
                 self.report['notes'].append(f"{region}: {t['name']} is a floating town on {len(cells)} sea tiles ({', '.join(village)}); no land raised.")
                 continue
             ground_key = t.get('biome') or self.codes[cr][cc]
@@ -126,9 +125,7 @@ class PlacesMixin:
             # Mega Mart by city size: every big city gets the department-store village; themes only below that.
             village = []
             if t['name'] not in BIG_CITIES:   # the town's own look first (see VILLAGE_STYLE); BCA below as the fallback
-                # CTOV's large villages for cities and for towns with a gym or big buildings (10+ houses beside them).
-                size = 'large' if t['kind'] in ('city', 'version site') or t['name'] in GYMS or has_big_building(t['name']) or t['name'] in STORY_BUILDINGS else 'small'
-                village += [v.replace('{S}', size) for v in VILLAGE_STYLE.get(t['name'], [])]
+                village += VILLAGE_STYLE.get(t['name'], [])
             if t['name'] in BIG_CITIES:
                 village.append('bca:village/default_large')
             elif t['name'] in THEMED_VILLAGE:
@@ -158,14 +155,15 @@ class PlacesMixin:
                 cap += len(story)
                 self.report['notes'].append(f"{region}: {t['name']} building cap raised by {len(story)} for its story building(s) ({', '.join(story)}).")
             self.town_cells[t['name']] = cells
-            # Every town must have a Pokemon Center and a mart; big cities the department store (Mega Mart).
-            require = ['pokecenter|nurse_joy', 'pokemart|department_store'] + (['department_store'] if t['name'] in BIG_CITIES else [])
+            # Every town has a Pokemon Center and a mart; big cities the department store (Mega Mart).
+            # A town with "noMart" in the region maps (Pallet, as in the games) gets no mart.
+            require = ['pokecenter|nurse_joy'] + ([] if t.get('noMart') else ['pokemart|department_store']) + (['department_store'] if t['name'] in BIG_CITIES else [])
             self.towns.append({'name': t['name'], 'kind': 'big city' if t['name'] in BIG_CITIES else t['kind'], 'maxBuildings': cap, 'require': require,
                                **({'centre': [r0 + n / 2 + 1, c0 + n / 2 + 1]} if grown else {}),
                                'cells': [[r + 1, c + 1] for r, c in cells], 'village': village,
                                'gym': [gym] if gym else None, 'buildings': buildings, 'allow': [],
                                **({'city': city_build(t['name'])} if city_build(t['name']) else {}),
-                               **({'npcs': npcs} if (npcs := sorted(set(m.get('npcs', []) + t.get('npcs', [])))) else {}),
+                               **({'noMart': True} if t.get('noMart') else {}),
                                **({'treeWood': t['treeWood']} if t.get('treeWood') else {}),
                                'region': region})
             if city_build(t['name']):
@@ -336,7 +334,7 @@ class PlacesMixin:
             smooth = []
             for k, piece in enumerate(pieces):
                 curve = meander(piece, 0, amplitude=0)   # resampling only, for seek_valley
-                if rt['mode'] == 'land':
+                if rt['mode'] == 'land' and not rt.get('straight'):   # straight: the line as drawn, no valley seeking, no switchbacks
                     curve, moved = seek_valley(curve, lambda x, y: self.bed_at(x, y), keep)
                     if moved * tpu * TILE >= 40:
                         self.report['notes'].append(f"{region}: Route {rt['name']} bent through lower ground (up to {moved * tpu * TILE:.0f} blocks, VALLEY_SEEK).")
@@ -353,7 +351,7 @@ class PlacesMixin:
                     if self.features[r][c] == '.':
                         self.features[r][c] = 'R'
                 self.routes.append({'name': label, 'kind': 'road', 'path': [[r + 1, c + 1] for r, c in seg],
-                                    'width': 12, 'bridge': rt['mode'] == 'bridge', 'region': region})
+                                    'width': 12, 'bridge': rt['mode'] == 'bridge', 'region': region, **({'straight': True} if rt.get('straight') else {})})
                 return part
             # No roads on the open sea: a land route that crosses 2+ ocean tiles in a row is cut there
             # (the crossing is a Surf stretch). Single ocean tiles are coastline jags and stay bridged.

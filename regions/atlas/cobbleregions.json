@@ -260,11 +260,11 @@
   "ģ": "minecraft:windswept_forest",
   "ġ": "minecraft:sunflower_plains",
   "Ī": "terralith:sakura_valley",
+  "ė": "minecraft:old_growth_spruce_taiga",
   "ů": "terralith:lavender_valley",
   "Ŏ": "terralith:blooming_valley",
   "Ę": "minecraft:pale_garden",
   "Ţ": "terralith:blooming_plateau",
-  "ė": "minecraft:old_growth_spruce_taiga",
   "č": "minecraft:grove",
   "ď": "minecraft:jagged_peaks",
   "ź": "terralith:shrubland",
@@ -342,10 +342,6 @@
   {
    "area": "everywhere",
    "deny": [
-    "ccs:*",
-    "joshie:*",
-    "#ctov:village",
-    "#ccs:cities",
     "repurposed_structures:village_*",
     "bca:village/*"
    ]
@@ -354,8 +350,6 @@
    "area": "land",
    "deny": [
     "minecraft:pillager_outpost",
-    "#ctov:pillager_outpost",
-    "ctov:pillager_outpost_*",
     "repurposed_structures:outpost_*",
     "terralith:desert_outpost"
    ]
@@ -364,8 +358,6 @@
    "area": "ocean",
    "deny": [
     "minecraft:pillager_outpost",
-    "#ctov:pillager_outpost",
-    "ctov:pillager_outpost_*",
     "repurposed_structures:outpost_*",
     "terralith:desert_outpost"
    ]

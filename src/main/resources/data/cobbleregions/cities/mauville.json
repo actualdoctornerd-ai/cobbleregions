@@ -58,18 +58,7 @@
    50,
    21,
    23
-  ],
-  "door": {
-   "x": 106,
-   "y": 1,
-   "z": 67,
-   "side": "S"
-  },
-  "nurse": {
-   "x": 107,
-   "y": 1,
-   "z": 56
-  }
+  ]
  },
  "marts": [
   {
@@ -80,13 +69,6 @@
     50,
     23,
     22
-   ],
-   "merchants": [
-    {
-     "x": 131,
-     "y": 1,
-     "z": 61
-    }
    ]
   }
  ],
@@ -102,7 +84,7 @@
   {
    "id": "S1",
    "name": "Mauville City complex",
-   "structure": "cobbleregions:game_corner",
+   "structure": "custom",
    "as": "placeholder: park: maze_small+dogrun",
    "plot": [
     48,
@@ -129,7 +111,7 @@
    "id": "S3",
    "name": "Pokemon Center (in complex)",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "plot": [
     96,
     50,
@@ -142,7 +124,7 @@
    "id": "S4",
    "name": "Poke Mart (in complex)",
    "structure": "cobbleregions:pokemart",
-   "as": "ccs:pokemart",
+   "as": "lot",
    "plot": [
     118,
     50,

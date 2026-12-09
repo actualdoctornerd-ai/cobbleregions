@@ -2,22 +2,19 @@ package dev.cobbleregions.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.cobbleregions.gen.MerchantSwap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 
-/** Structure templates: COBBLEVERSE shopkeeper placeholders (PackWorkers); CCS townsfolk and staff (CcsNpcs); CCS shopkeepers become CobbleDollars merchants (MerchantSwap); one waystone per town (Waystones). */
+/** Structure templates: COBBLEVERSE shopkeeper placeholders (PackWorkers); one waystone per town (Waystones). */
 @Mixin(StructureTemplate.class)
 public abstract class StructureTemplateMixin {
     @WrapOperation(method = "placeEntities", at = @At(value = "INVOKE",
@@ -27,18 +24,8 @@ public abstract class StructureTemplateMixin {
             CompoundTag w = dev.cobbleregions.gen.PackWorkers.resolve(level, tag);
             return w == null ? Optional.empty() : original.call(level, w);
         }
-        CompoundTag t = dev.cobbleregions.gen.CcsNpcs.rewrite(level, tag); // CCS townsfolk out, nurses and clerks -> COBBLEVERSE staff
-        if (t == null) return Optional.empty();
-        t = MerchantSwap.rewrite(level, t);
-        if (dev.cobbleregions.gen.NpcFilter.drop(t)) return Optional.empty(); // a Kanto story NPC in a CCS building reused elsewhere
-        return original.call(level, t);
+        return original.call(level, tag);
     }
-
-    @Inject(method = "placeEntities", at = @At("HEAD"))
-    private void cobbleregions$ccsBegin(CallbackInfo ci) { dev.cobbleregions.gen.CcsNpcs.begin(); }
-
-    @Inject(method = "placeEntities", at = @At("RETURN"))
-    private void cobbleregions$ccsEnd(CallbackInfo ci) { dev.cobbleregions.gen.CcsNpcs.end((StructureTemplate) (Object) this); }
 
     /** Waystones a template would place in a town but outside its Pokemon Center are left out (see Waystones.filterTemplate). */
     @WrapOperation(method = "placeInWorld", at = @At(value = "INVOKE",

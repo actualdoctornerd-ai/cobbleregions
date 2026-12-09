@@ -1599,7 +1599,7 @@
    "id": "S9",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "x": 142,
    "z": 195,
    "w": 20,

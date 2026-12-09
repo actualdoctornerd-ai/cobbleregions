@@ -68,24 +68,6 @@ GYMS = {  # town -> COBBLEVERSE gym structure (Johto/Hoenn/Sinnoh need their opt
 TOWN_BUILDINGS = {  # special buildings that stand inside a town in the games
     'Pallet': ['cobbleverse:ash'],   # Ash's house (with Ash and Delia), main COBBLEVERSE datapack
     'Ecruteak': ['cobbleverse:bell_tower', 'cobbleverse:burned_tower'],
-    # Single Cobblemon Cities & Structures buildings wrapped as cobbleregions:* (docs/research/poi-audit-2026-11.md, M2; Kanto-only NPCs
-    # such as Professor Oak and Team Rocket are left out outside Kanto, gen/NpcFilter). In a city build each goes on the
-    # special plot naming it (tools/package_cities.py PLOT_STRUCTURES), else beside the city (gen/Cities.planBuildings).
-    'Pewter': ['cobbleregions:museum'],           # Pewter Museum of Science (CCS only allows it in its pool; now forced)
-    'Vermilion': ['cobbleregions:fan_club'],      # Pokemon Fan Club
-    'Celadon': ['cobbleregions:game_corner'],     # Game Corner (city plot S4)
-    'Saffron': ['cobbleregions:dojo'],            # Fighting Dojo (city plot S3)
-    'New Bark': ['cobbleregions:lab'],            # Professor Elm's lab
-    'Goldenrod': ['cobbleregions:game_corner'],   # Game Corner (city plot S8)
-    'Littleroot': ['cobbleregions:lab'],          # Professor Birch's lab
-    'Slateport': ['cobbleregions:museum', 'cobbleregions:containers'],   # Oceanic Museum (S7), Stern's Shipyard stand-in (S8)
-    'Mauville': ['cobbleregions:game_corner'],    # Game Corner (in the Mauville City complex plot, S1)
-    'Lilycove': ['cobbleregions:museum'],         # Lilycove Museum (S1)
-    'Sandgem': ['cobbleregions:lab'],             # Professor Rowan's lab
-    'Oreburgh': ['cobbleregions:museum'],         # Oreburgh Mining Museum
-    'Solaceon': ['cobbleregions:day_care'],       # Sinnoh Day Care
-    'Veilstone': ['cobbleregions:game_corner', 'cobbleregions:containers'],   # Game Corner (S6), Galactic Warehouse stand-in (S2)
-    'Canalave': ['cobbleregions:museum'],         # Canalave Library
     'Resort Area': ['terralith:valley_lodge'],   # the Villa
     # Sunyshore (user, 2026-12-01): modern buildings to match its solar walkways, Center, Mart and gym, in place of the
     # village's cottages: flat-roofed shops and cafes from Cobble Regions' city-build kits (structure/kits, wrapped as
@@ -186,17 +168,16 @@ def build_tiles(name):
 
 # Random copies of the new packs' towns, gyms, Pokemon Centers and floating villages are banned everywhere: Cobble Regions
 # places the ones it wants itself (its own placements bypass structure rules).
-PACK_BANS = ['ccs:*', 'joshie:*', '#ctov:village', '#ccs:cities',
-             'repurposed_structures:village_*', 'bca:village/*']   # random villages from other packs (towns place their own)
-# Pillager outposts are off on the map (user, 2026-12-01: one generated with floating buildings): vanilla, CTOV's and
+PACK_BANS = ['repurposed_structures:village_*', 'bca:village/*']   # random villages from other packs (towns place their own)
+# Pillager outposts are off on the map (user, 2026-12-01: one generated with floating buildings): vanilla and
 # Repurposed Structures' biome variants and Terralith's desert outpost (it spawns pillagers). Other illager structures stay.
 # (terralith:underground/mining_outpost is a mine, not an outpost: Oreburgh Mine uses it.)
-OUTPOST_BANS = ['minecraft:pillager_outpost', '#ctov:pillager_outpost', 'ctov:pillager_outpost_*',
+OUTPOST_BANS = ['minecraft:pillager_outpost',
                 'repurposed_structures:outpost_*', 'terralith:desert_outpost']
 
 # Legendary sites moved away from their atlas spot: (region, code) -> (x, y in the region's atlas units, new name). The
-# structure stands on a small island raised there. (Articuno is no longer here: it stands at the end of the Mt. Silver
-# route, see RUINS / LEGENDARY.)
+# structure stands on a small island raised there. (Articuno is no longer here: a site in region-plans.json puts it on the
+# Seafoam Islands.)
 LEGENDARY_MOVES = {
     # Island Cave (Regice): mid-Route 105, between Petalburg and Dewford; the atlas spot is open sea, so the island search
     # had grabbed Dewford's own shore.
@@ -207,7 +188,7 @@ LEGENDARY_MOVES = {
 }
 # (region, atlas legendary code) -> COBBLEVERSE / Legendary Monuments structure. Each structure is placed once.
 LEGENDARY = {
-    # K1 Articuno: placed at the summit end of Johto's Mt. Silver route instead (RUINS, user 2026-11-29).
+    # K1 Articuno: placed on the Seafoam Islands by a site in region-plans.json (Kanto, 2026-12-09).
     ('Kanto', 'K2'): 'cobbleverse:legendary/zapdos',
     ('Kanto', 'K3'): 'cobbleverse:legendary/moltres',
     ('Johto', 'J3'): 'cobbleverse:whirl_island', ('Johto', 'J4'): 'cobbleverse:celebi_shrine',
@@ -321,7 +302,7 @@ SUMMIT_SITES = {'cobbleverse:spear_pillar': {'search': 10, 'radius': 2, 'level':
 
 # Padded landmarks whose template has a basement or a raised floor: set by the floor at their front door
 # (`anchor: entrance`, found from the installed template by world/StructureReference), not by the template bottom.
-ENTRANCE_ANCHORED = {'cobbleregions:day_care'}
+ENTRANCE_ANCHORED = set()
 
 LANDMARK_PADS = {
     'cobbleverse:kanto_league': (111, 120, 1), 'cobbleverse:johto_league': (113, 121, 1), 'cobbleverse:hoenn_league': (115, 111, 1),
@@ -347,9 +328,8 @@ LANDMARK_PADS = {
     # Manaphy's Sea Temple (13x15x14, floor at template y 1): on a seabed pad hollowed to PAD_Y, so the whole temple is
     # under water (its own placement left it sticking out of the shallow shelf; sunk into the bed, its rooms filled with stone).
     'cobbleverse:mythical/manaphy': (20, 20, 2),
-    # Points of interest (docs/research/poi-audit-2026-11.md): CCS buildings wrapped by Cobble Regions (ground layer at template y 0) and
-    # other pack buildings set beside towns.
-    'cobbleregions:day_care': (22, 22, 1), 'cobbleregions:pokemon_tower': (22, 22, 1), 'terralith:valley_lodge': (29, 19, 1),
+    # Points of interest (docs/research/poi-audit-2026-11.md): pack buildings set beside towns.
+    'terralith:valley_lodge': (29, 19, 1),
     # Cobble Regions set pieces (prototypes/setpieces, M5): the rocket's apron is template y 1 (y 0 a stone footing), the hot
     # spring's ground top is template y 2 (its pools sink into the two layers under it).
     'cobbleregions:rocket_gantry': (35, 35, 2), 'cobbleregions:hot_spring': (30, 27, 3),
@@ -401,7 +381,7 @@ LEGENDARY_PATTERNS += ['cobbleverse:kanto_league', 'cobbleverse:johto_league', '
 # ------------------------------------------------------------------------------------------------ facts from the maps
 # Per-town facts and the surface sites live in the region maps (regions/source/region-plans.json: towns[] fields and
 # maps[].sites; docs/guides/region-plans.md). load_region_facts fills these lookups before any landmass is built.
-BIG_CITIES, CCS_TOWNS, SMALL_VILLAGE = set(), set(), set()
+BIG_CITIES, SMALL_VILLAGE = set(), set()
 TOWN_BIOME, THEMED_VILLAGE, VILLAGE_STYLE, TOWN_MAX_BUILDINGS, FLOATING_TOWN_CENTER, PORT_TOWNS, TOWN_GROWTH = ({} for _ in range(7))
 RUINS = []   # the surface sites: maps[].sites with their region
 
@@ -411,7 +391,7 @@ def load_region_facts(atlas):
     for m in atlas['maps']:
         for t in m['towns']:
             n = t['name']
-            for flag, s in (('bigCity', BIG_CITIES), ('handMade', CCS_TOWNS), ('smallVillage', SMALL_VILLAGE)):
+            for flag, s in (('bigCity', BIG_CITIES), ('smallVillage', SMALL_VILLAGE)):
                 if t.get(flag):
                     s.add(n)
             for key, table in (('townBiome', TOWN_BIOME), ('themedVillage', THEMED_VILLAGE), ('villageStyle', VILLAGE_STYLE),

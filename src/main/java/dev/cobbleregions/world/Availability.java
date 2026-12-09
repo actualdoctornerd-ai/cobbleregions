@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * What the installed mods and datapacks provide. CobbleRegions's map names structures from many optional sources
- * (COBBLEVERSE, CCS, Legendary Monuments, village packs...). A placement whose structures are all missing is skipped,
+ * (COBBLEVERSE, Legendary Monuments, village packs...). A placement whose structures are all missing is skipped,
  * and so is a CobbleRegions wrapper structure (cobbleregions:pokecenter...) whose templates come from a pack that isn't installed.
  * Skips are collected and logged as one summary line per world load.
  */
@@ -82,25 +82,23 @@ public final class Availability {
     }
 
     /**
-     * Whether towns can get a Pokemon Center and a mart at all: Cobblemon's own village pieces, Cobblemon Cities &amp;
-     * Structures, or COBBLEVERSE's (BCA) buildings. With vanilla villages only, towns don't wait for them.
+     * Whether towns can get a Pokemon Center and a mart at all: Cobblemon's own village pieces, or
+     * COBBLEVERSE's (BCA) buildings. With vanilla villages only, towns don't wait for them.
      */
     public static boolean basicsPossible() {
         var fl = net.fabricmc.loader.api.FabricLoader.getInstance();
-        return fl.isModLoaded("cobblemon") || fl.isModLoaded("cobblemon_cities_structures")
-                || structure("cobbleregions:pokecenter") || structure("cobbleregions:pokemart");
+        return fl.isModLoaded("cobblemon") || structure("cobbleregions:pokecenter") || structure("cobbleregions:pokemart");
     }
 
     /**
      * A town's required piece patterns ("pokecenter|nurse_joy", "pokemart|department_store") without the ones no installed
-     * source can provide: Cobblemon's villages have Centers but no marts; COBBLEVERSE (BCA) and CCS have both.
+     * source can provide: Cobblemon's villages have Centers but no marts; COBBLEVERSE (BCA) has both.
      */
     public static List<String> satisfiable(List<String> require) {
         if (require.isEmpty()) return require;
         var fl = net.fabricmc.loader.api.FabricLoader.getInstance();
-        boolean ccs = fl.isModLoaded("cobblemon_cities_structures");
-        boolean center = ccs || fl.isModLoaded("cobblemon") || structure("cobbleregions:pokecenter");
-        boolean mart = ccs || structure("cobbleregions:pokemart");
+        boolean center = fl.isModLoaded("cobblemon") || structure("cobbleregions:pokecenter");
+        boolean mart = structure("cobbleregions:pokemart");
         List<String> out = new java.util.ArrayList<>();
         for (String r : require) {
             if (r.contains("pokemart") && !mart) continue;

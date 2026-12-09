@@ -469,7 +469,7 @@
   {
    "name": "Driftveil",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 13,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -513,7 +513,6 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -622,7 +621,7 @@
     ]
    ],
    "village": [
-    "ctov:large/village_swamp",
+    "repurposed_structures:village_swamp",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -853,7 +852,7 @@
   {
    "name": "Undella",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 11,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -897,7 +896,6 @@
     ]
    ],
    "village": [
-    "ctov:small/village_beach",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
@@ -1128,7 +1126,7 @@
   {
    "name": "Virbank",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 13,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1172,7 +1170,6 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -1227,7 +1224,7 @@
     ]
    ],
    "village": [
-    "ctov:small/village_desert_oasis",
+    "minecraft:village_desert",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
@@ -1283,7 +1280,7 @@
     ]
    ],
    "village": [
-    "ctov:large/village_swamp",
+    "repurposed_structures:village_swamp",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],

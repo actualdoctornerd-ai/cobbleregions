@@ -52,10 +52,10 @@ checked by regenerating and comparing against the output from before the move:
 | `ISLAND_BOATS` | Caves | **moved:** `caveSystems[].boatFrom` (the converter still finds the sea path) |
 | `CAVERN_ACCESS` | Caves | **moved:** `caveSystems[].access` (`CAVERN_ACCESS_REACH` stays: a generic search distance) |
 | `CAVE_BIOMES` | Caves | **moved:** `caveBiomes` (baking into `cavesGrid` is optional, checked with renders) |
-| `PORT_TOWNS`, `TOWN_GROWTH`, `TOWN_BIOME`, `TOWN_MAX_BUILDINGS`, `SMALL_VILLAGE`, `VILLAGE_STYLE`, `THEMED_VILLAGE`, `CCS_TOWNS`, `BIG_CITIES`, `FLOATING_TOWN_CENTER` | Routes + cities + POI | **moved:** fields on `towns[]` (`port`, `growth`, `townBiome`, `maxBuildings`, `smallVillage`, `villageStyle`, `themedVillage`, `handMade`, `bigCity`, `center`) |
+| `PORT_TOWNS`, `TOWN_GROWTH`, `TOWN_BIOME`, `TOWN_MAX_BUILDINGS`, `SMALL_VILLAGE`, `VILLAGE_STYLE`, `THEMED_VILLAGE`, `BIG_CITIES`, `FLOATING_TOWN_CENTER` | Routes + cities + POI | **moved:** fields on `towns[]` (`port`, `growth`, `townBiome`, `maxBuildings`, `smallVillage`, `villageStyle`, `themedVillage`, `bigCity`, `center`) |
 | `RUINS` | Routes + cities + POI | **moved:** `sites[]` (beside `landmarks[]`, which the games' atlas fills) |
 | The landmass list, `WORLD_MAP`, `SMOOTHING['regions']`, the spawn town | — | **moved:** `world` (landmasses, world-map boxes, placement order, `spawnTown`); every region is smoothed |
-| NpcFilter's Kanto towns and Pallet; crater lakes by name; Mt. Moon's henge by name (mod code) | Routes + cities + POI, Caves | **moved:** `npcs` on maps and towns; `"crater": true` on the lake; `caveSystems[].ruin` |
+| Crater lakes by name; Mt. Moon's henge by name (mod code) | Routes + cities + POI, Caves | **moved:** `"crater": true` on the lake; `caveSystems[].ruin` |
 | `ATLAS_COAST_FIXES`, `LAND_EXTENSIONS` | Biome + elevation | **moved:** `coastFixes` (Unova; the other regions' coasts are baked), `landExtensions` (some reach past the frame) |
 | `BIOME_FIXES`, `SMOOTHING['protect']` | Biome | **moved:** `biomeFixes`, `smoothingProtect` (some fixes depend on elevation or run after smoothing, so they stay rules) |
 | `ELEVATION_FIXES`, `LAKE_TWEAKS` | Elevation | **moved:** `elevationFixes`, `lakeTweaks` |

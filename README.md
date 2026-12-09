@@ -43,7 +43,7 @@ Cobble Regions works in layers. Each layer adds to the one before; only the firs
 2. **+ [Terralith](https://modrinth.com/datapack/terralith)** (mod or datapack): the full biome set and richer terrain. Without it, the map's Terralith biomes use vanilla stand-ins.
 3. **+ [Cobblemon](https://modrinth.com/mod/cobblemon)**: Pokémon spawns, the city spawn pool, and fewer wild Pokémon in towns.
 4. **+ [COBBLEVERSE](https://modrinth.com/modpack/cobbleverse)** (the intended experience): gyms, the Pokémon League at Indigo Plateau, Ash's house, story buildings, Pokémon Centers, Marts and shopkeepers. Cobble Regions ships none of COBBLEVERSE's content: it uses the copy you have installed.
-5. **+ other optional mods**, each adding its content where the map asks for it: Cobblemon Cities & Structures, Radical Cobblemon Trainers, ChoiceTheorem's Overhauled Village, Repurposed Structures, Legendary Monuments, Mega Showdown, Handcrafted, Cobble Furnies, Vanilla Backport, Waystones, Tidal Towns.
+5. **+ other optional mods**, each adding its content where the map asks for it: Radical Cobblemon Trainers, Repurposed Structures, Legendary Monuments, Mega Showdown, Handcrafted, Cobble Furnies, Vanilla Backport, Waystones.
 
 Anything a missing mod would have placed is skipped (or replaced with a vanilla stand-in), and the log gets one summary line instead of an error per spot. [CREDITS.md](CREDITS.md) lists every project Cobble Regions uses.
 

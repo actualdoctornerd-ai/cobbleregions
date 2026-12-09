@@ -3,7 +3,7 @@
 Each city below is written by hand from the game maps (version named per city) and scaled to its
 Cobble Regions footprint (80-block tiles, regions/atlas/*.places.json). This script turns the specs into:
 
-  <city>.json        layout in the style of prototypes/skyscrapers/city_demo_layout.json, plus
+  <city>.json        layout (blocks, streets, special plots), plus
                      streets, entries, water, parks/plazas and "special" buildings
   <city>_plan.png    top-down plan (needs Pillow)
   schematics.txt     ASCII plans (one character = 8 x 16 blocks)
@@ -118,11 +118,9 @@ CITIES.append({
     'blocks': [blk(x, z, w, d) for z, d in ((25, 72), (108, 104), (223, 72)) for x, w in ((25, 72), (108, 104), (223, 72))],
     'specials': [
         sp('S1', 'Silph Co.', 'Silph Co. Head Office', 'custom', 128, 128, 64, 64, 'south', height=80,
-           template='ccs:houses/saffron/3x2/silph_co (33x22x44, fallback)',
            notes='Tallest building in Kanto. Today cobbleverse:team_rocket_tower is swapped in; kit B (galactic) in grey/tan is the nearest kit stand-in.'),
         sp('S2', 'Saffron Gym', "Sabrina's Gym", 'cobbleverse:sabrina', 258, 40, 27, 24, 'south'),
-        sp('S3', 'Fighting Dojo', 'Fighting Dojo', 'custom', 228, 40, 24, 24, 'south',
-           template='ccs:houses/saffron/2x2/dojo (22x22)'),
+        sp('S3', 'Fighting Dojo', 'Fighting Dojo', 'custom', 228, 40, 24, 24, 'south'),
         sp('S4', 'Magnet Train Station', 'Magnet Train station (HGSS)', 'custom', 29, 30, 64, 34, 'south',
            notes='Platform runs E-W; a short elevated stub can leave toward the coast (Goldenrod line).'),
         sp('S5', "Copycat's house", "Copycat's house", 'lowrise', 34, 70, 22, 22, 'south'),
@@ -165,13 +163,12 @@ CITIES.append({
     ],
     'specials': [
         sp('S1', 'Celadon Department Store', 'Celadon Department Store', 'custom', 20, 20, 48, 66, 'south', height=56,
-           template='ccs:houses/celadon/3x2/department_store (33x22x33); kit E (department_store) is the nearest kit piece',
+           template='kit E (department_store) is the nearest kit piece',
            notes='Largest shop in Kanto, 6 floors + rooftop garden. Two entrances on the south face.'),
         sp('S2', 'Celadon Condominiums', 'Celadon Mansion / Condominiums', 'custom', 104, 26, 48, 60, 'south', height=40,
            notes='Kit D (apartments) at 8-9 floors with a roof garden works; back entrance on the north side in the games.'),
         sp('S3', 'Pokemon Center', 'Pokemon Center', PC, 278, 62, 22, 23, 'south'),
-        sp('S4', 'Game Corner', 'Rocket Game Corner (Team Rocket Hideout below)', 'custom', 150, 110, 52, 40, 'south',
-           template='ccs:houses/celadon/2x2/game_center (22x22x25)', notes='Hideout: 4 basement floors under it.'),
+        sp('S4', 'Game Corner', 'Rocket Game Corner (Team Rocket Hideout below)', 'custom', 150, 110, 52, 40, 'south', notes='Hideout: 4 basement floors under it.'),
         sp('S5', 'Prize Exchange', 'Game Corner prize exchange', 'lowrise', 206, 116, 22, 22, 'south'),
         sp('S6', 'Celadon Gym', "Erika's Gym", 'cobbleverse:erika', 36, 170, 27, 23, 'north',
            notes='In the games the door is on the south side, into a flower garden; here it faces the Route 16 road.'),
@@ -1091,7 +1088,7 @@ def write_doc(items):
              '`prototypes/city-layouts/gen_city_layouts.py` (layout specs) and `city_styles.py` (style guides); '
              'edit those and re-run `python gen_city_layouts.py`.\n')
     L.append('For each big city this gives the game layout, translated to its Cobble Regions footprint, as a JSON in the style of '
-             '`prototypes/skyscrapers/city_demo_layout.json` (`prototypes/city-layouts/<city>.json`), a plan PNG, an ASCII plan, '
+             '`prototypes/city-layouts/<city>.json`, a plan PNG, an ASCII plan, '
              'and a style guide. The kit designs are the five in `docs/research/skyscrapers-proposal.md`.\n')
     L.append('## Conventions\n')
     L.append('- **Coordinates:** x east, z south, in blocks from the north-west corner of the footprint (the corner of tile '
@@ -1102,7 +1099,7 @@ def write_doc(items):
              'the variant knobs drawn from the city\'s style (`variant`), floors clamped to the kit range, rotation and facing. '
              '`needs` marks lots that want something the kit cannot do yet (short buildings, village houses).\n'
              '- **special[]:** `structure` is a pack structure id when one exists (`cobbleverse:*`, `cobbleregions:pokecenter`, `cobbleregions:pokemart`), '
-             '`lowrise` for a small house from the town pool, or `custom`. `template` names a CCS template that can stand in. '
+             '`lowrise` for a small house from the town pool, or `custom`. '
              '`offsite: true` marks piers and ships that reach past the footprint.\n'
              '- **style:** the palette and kit mapping, machine-readable (see each guide below).\n'
              '- **ASCII plans:** one character = 8 blocks across x 16 blocks down. `=` street, `~` water or off-footprint, '
@@ -1189,7 +1186,7 @@ EXTRA_DOC = """## Game layout vs Cobble Regions footprint
 
 ## Special buildings that need custom structures
 
-Pack structures exist for: all Kanto/Johto/Hoenn/Sinnoh gyms used here (`cobbleverse:sabrina`, `erika`, `chiara`, `walter`, `fannie`, `marzia`, `petra`), the Radio Tower (`cobbleverse:rocket_radio_tower`), Team Galactic HQ (`cobbleverse:team_galactic_hq`), Pokemon Center and Mart (`cobbleregions:pokecenter`, `cobbleregions:pokemart`). Cobblemon Cities & Structures has usable templates (not structure ids): `ccs:houses/saffron/3x2/silph_co`, `ccs:houses/saffron/2x2/dojo`, `ccs:houses/celadon/3x2/department_store`, `ccs:houses/celadon/2x2/game_center`, and whole `ccs:saffron` / `ccs:celadon` towns (22-block grid, low-rise).
+Pack structures exist for: all Kanto/Johto/Hoenn/Sinnoh gyms used here (`cobbleverse:sabrina`, `erika`, `chiara`, `walter`, `fannie`, `marzia`, `petra`), the Radio Tower (`cobbleverse:rocket_radio_tower`), Team Galactic HQ (`cobbleverse:team_galactic_hq`), Pokemon Center and Mart (`cobbleregions:pokecenter`, `cobbleregions:pokemart`).
 
 Custom, by priority:
 

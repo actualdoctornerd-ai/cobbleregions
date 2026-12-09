@@ -6,7 +6,7 @@ Same inputs and checks as build_cities.py, with a densifying pass:
     city, so blocks, parks, water and landmarks keep their order and relative position
   * every block is packed with kit buildings in rows along its street fronts
     (back to back where the block is deep, terraces and shop rows sharing party walls)
-  * landmark placeholders shrink to the landmark's real footprint (CCS / COBBLEVERSE
+  * landmark placeholders shrink to the landmark's real footprint (COBBLEVERSE
     template sizes, the layout's template hint, or 3/4 of the plot for custom ones)
   * every cell left over becomes a designed pocket (paving, planters, trees, benches,
     lamps); no bare grass
@@ -550,10 +550,8 @@ def build_city(city, mapping):
         face = s.get('faces') or ['north', 'east', 'south', 'west'][(s.get('rotation', 0) // 90) % 4]
         try:
             built = None
-            if s['structure'] == 'cobbleregions:pokecenter':
-                built, kind = BC.ccs('data/ccs/structure/pokecenter.nbt'), 'ccs:pokecenter'
-            elif s['structure'] == 'cobbleregions:pokemart':
-                built, kind = BC.ccs('data/ccs/structure/houses/2x2/pokemart.nbt'), 'ccs:pokemart'
+            if s['structure'] in ('cobbleregions:pokecenter', 'cobbleregions:pokemart'):
+                kind = 'lot'   # the mod puts COBBLEVERSE's Center or Mart here
             elif 'Department Store' in name and city in BC.MART_CITIES:
                 floors = max(6, min(10, ((s.get('height_hint') or 56) - 9) // 6))
                 v = g.Variant('dept_mart', seed=s['x'] * 1000 + s['z'], floors=floors, palette='city:' + city)
@@ -588,8 +586,10 @@ def build_city(city, mapping):
                 ox, oz, bw_, bd_ = BC.place(c, built, (x0, z0, w, d), s.get('rotation', 0), s.get('faces'))
                 mark(occ, max(0, ox - 1), max(0, oz - 1), min(bw_ + 2, X - max(0, ox - 1)), min(bd_ + 2, Z - max(0, oz - 1)), 'special')
                 fp = (ox, oz, bw_, bd_)
-            elif kind == 'designed park':
+            elif kind in ('designed park', 'lot'):
                 fp = (x0, z0, w, d)
+                if kind == 'lot':
+                    mark(occ, x0, z0, min(w, X - x0), min(d, Z - z0), 'special')
         except Exception as e:
             kind = 'placeholder (error: %s)' % e
         if kind.startswith('placeholder'):

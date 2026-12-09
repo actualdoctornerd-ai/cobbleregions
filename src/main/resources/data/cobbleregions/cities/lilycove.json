@@ -33,18 +33,7 @@
    134,
    22,
    23
-  ],
-  "door": {
-   "x": 100,
-   "y": 1,
-   "z": 151,
-   "side": "S"
-  },
-  "nurse": {
-   "x": 101,
-   "y": 1,
-   "z": 140
-  }
+  ]
  },
  "marts": [
   {
@@ -55,8 +44,7 @@
     4,
     48,
     52
-   ],
-   "merchants": []
+   ]
   }
  ],
  "reserved": [],
@@ -64,7 +52,7 @@
   {
    "id": "S1",
    "name": "Lilycove Museum",
-   "structure": "cobbleregions:museum",
+   "structure": "custom",
    "as": "placeholder: meadow",
    "plot": [
     16,
@@ -104,7 +92,7 @@
    "id": "S4",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "plot": [
     90,
     134,

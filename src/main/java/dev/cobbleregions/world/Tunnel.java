@@ -80,6 +80,22 @@ public final class Tunnel {
         px = nx; pz = nz; ps = ns;
         if (atA) { ax = path[0][k]; az = path[1][k]; } else { bx = path[0][k]; bz = path[1][k]; }
     }
+    /** Cut the route's end off at arc length s and make that its entrance (Caves.placeMouths), before its floor is worked out. */
+    void trimEnd(boolean atA, double s) {
+        double[] q = pointAt(s);
+        List<double[]> keep = new ArrayList<>();
+        if (atA) keep.add(q);
+        for (int i = 0; i < px.length; i++) if (atA ? ps[i] > s + 0.5 : ps[i] < s - 0.5) keep.add(new double[]{px[i], pz[i]});
+        if (!atA) keep.add(q);
+        int n = keep.size();
+        px = new double[n]; pz = new double[n]; ps = new double[n];
+        for (int i = 0; i < n; i++) {
+            px[i] = keep.get(i)[0]; pz[i] = keep.get(i)[1];
+            ps[i] = i == 0 ? 0 : ps[i - 1] + Math.hypot(px[i] - px[i - 1], pz[i] - pz[i - 1]);
+        }
+        if (atA) { ax = q[0]; az = q[1]; } else { bx = q[0]; bz = q[1]; }
+        ground = null; profile = null; floorA = floorB = rampA = rampB = rockA = rockB = null;
+    }
     /** Whether (x, z), a road node anchored to this route, belongs to mouth A (the nearer end) rather than B. */
     boolean nearerA(double x, double z) { return Math.hypot(x - ax, z - az) <= Math.hypot(x - bx, z - bz); }
 

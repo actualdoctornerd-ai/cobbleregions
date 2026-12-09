@@ -49,18 +49,7 @@
    188,
    22,
    23
-  ],
-  "door": {
-   "x": 61,
-   "y": 1,
-   "z": 199,
-   "side": "W"
-  },
-  "nurse": {
-   "x": 72,
-   "y": 1,
-   "z": 200
-  }
+  ]
  },
  "marts": [],
  "reserved": [],
@@ -121,7 +110,7 @@
    "id": "S5",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "plot": [
     56,
     188,

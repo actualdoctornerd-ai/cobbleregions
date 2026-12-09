@@ -37,7 +37,7 @@ Anything visual or design-heavy (a new set piece, a reshaped mountain, a town re
 
 **Licensing.**
 - Never commit COBBLEVERSE files or data. Its datapacks are all rights reserved. Refer to its structures, blocks and entities by id, and load them from the installed pack at runtime. To change one of its buildings (say, swap blocks), do it with a processor at placement time, never by copying the file. COBBLEVERSE merchants in our builds are placeholders, filled in from the installed pack (`gen/PackWorkers`, `tools/strip_pack_entities.py`).
-- Other mods' files may only be included when their licence allows it, with credit and licence text in [CREDITS.md](CREDITS.md). Today that's only the two Cobblemon Cities & Structures builds (MIT).
+- Other mods' files may only be included when their licence allows it, with credit and licence text in [CREDITS.md](CREDITS.md). Today there are none.
 - Don't commit third-party jars (`libs-test/` and `libs-pack/` stay local) or renders of other packs' builds.
 
 **Design** (the maintainer's standing decisions):

@@ -390,7 +390,10 @@ public final class RouteNetwork {
             for (int i = 1; i < n - 1; i++) {
                 if (pinned[i]) continue;
                 double sx = 0, sz = 0; int k = 0;
-                for (int j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) { sx += ax[j]; sz += az[j]; k++; }
+                // (a short route's nodes all average to one point in the full window, and its middle kinked back on itself:
+                // Route 26-27 below Mt. Silver; there the window is the same either side)
+                int w = n <= 4 ? Math.min(i, n - 1 - i) : 2;
+                for (int j = Math.max(0, i - w); j <= Math.min(n - 1, i + w); j++) { sx += ax[j]; sz += az[j]; k++; }
                 nx[i] = sx / k; nz[i] = sz / k;
             }
         }

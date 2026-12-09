@@ -218,8 +218,6 @@ def main():
     ours = []
     for path in sorted(glob.glob(os.path.join(HERE, '*.nbt'))):
         key = os.path.splitext(os.path.basename(path))[0]
-        if key.startswith('city'):
-            continue                                  # see render_city.py
         size, vox = load_vox(path)
         sub = '%d x %d footprint, %d tall (blocks)' % (size[0], size[2], size[1])
         label(iso(size, vox), TITLES.get(key, key), sub).save(os.path.join(HERE, key + '_iso.png'))

@@ -26,7 +26,6 @@ public abstract class StructureTemplateManagerMixin {
     @Inject(method = "tryLoad", at = @At("RETURN"))
     private void cobbleregions$end(ResourceLocation id, CallbackInfoReturnable<Optional<StructureTemplate>> cir) {
         cobbleregions$loading.remove();
-        cir.getReturnValue().ifPresent(t -> dev.cobbleregions.gen.CcsNpcs.remember(t, id)); // names the template in CcsNpcs' log
     }
 
     @Inject(method = "readStructure(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;", at = @At("HEAD"))

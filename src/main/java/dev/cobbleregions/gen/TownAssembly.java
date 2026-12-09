@@ -159,6 +159,10 @@ public final class TownAssembly {
                 var placement = s.placementOf(rq); // landmark anchor (ground / seabed / buried), dropped pieces, centring
                 if (placement != null) start = dev.cobbleregions.world.Anchoring.apply(rq.label(), start, structure, placement, self, state.randomState(), chunk, templates);
                 if (placement != null && rq.floorY() == null && s.town(rq.label()) == null) start = offRoads(rq, start, placement, s);
+                if ("cobbleregions:pokecenter".equals(keyOf(structures, structure))) { // a city's Center, on its plot: its waystone is the city's
+                    Town city = s.cityOf(rq);
+                    if (city != null) dev.cobbleregions.gen.Waystones.recordCenter(s, city.name, city, start, List.of(), templates);
+                }
                 CobbleRegionsState.CenterRequest cr = center ? s.centerOf(rq) : null;
                 if (cr != null) { // a route's Center: vanilla's beard to its entrance floor, no trees on it, its waystone at the door
                     BoundingBox cb = BoundingBox.encapsulatingBoxes(start.getPieces().stream().map(StructurePiece::getBoundingBox).toList()).orElseThrow();
@@ -174,6 +178,8 @@ public final class TownAssembly {
                 List<List<String>> inserts = new ArrayList<>(rq.inserts());
                 if (town != null) {
                     start = clipToTown(start, rq, town, townPlaces, s);
+                    if (town.onWater) start = onRaft(start, town, s, templates, self, state, chunk);
+                    if (town.noMart) start = withoutMart(start, rq);
                     inserts.addAll(missingBasics(start, rq));
                 }
                 int inserted = 0;
@@ -318,13 +324,36 @@ public final class TownAssembly {
         for (StructurePiece p : pieces) {
             if (p == centre) continue;
             BoundingBox b = p.getBoundingBox();
-            if ((places.boxOutsideTown(town, b.minX(), b.minZ(), b.maxX(), b.maxZ()) > TOWN_EDGE_MARGIN && !dev.cobbleregions.world.PieceKinds.keepWhole(p))
+            if ((places.boxOutsideTown(town, b.minX(), b.minZ(), b.maxX(), b.maxZ()) > TOWN_EDGE_MARGIN)
                     || (dev.cobbleregions.world.PieceKinds.isBuilding(p) && s.touchesRoad(b.minX(), b.minZ(), b.maxX(), b.maxZ()))) victims.add(p);
         }
         if (victims.isEmpty()) return village;
         int before = pieces.size();
         removeWithContents(pieces, victims, centre);
         CobbleRegions.LOG.info("[Cobble Regions] {}: {} village pieces cut at the town edge", rq.label(), before - pieces.size());
+        return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
+    }
+
+    /** A floating town's own building (Pacifidlog's Center until the village is built): its floor a block over the sea, on a raft deck. */
+    private static StructureStart onRaft(StructureStart village, Town town, CobbleRegionsState s, StructureTemplateManager templates,
+                                          ChunkGenerator gen, ChunkGeneratorStructureState state, ChunkAccess chunk) {
+        List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
+        BoundingBox b = BoundingBox.encapsulatingBoxes(pieces.stream().map(StructurePiece::getBoundingBox).toList()).orElse(village.getBoundingBox());
+        int floor = gen.getBaseHeight((b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2, Heightmap.Types.WORLD_SURFACE_WG, chunk, state.randomState());
+        int dy = floor - StructureReference.floor(pieces, templates).y();
+        for (StructurePiece p : pieces) p.move(0, dy, 0);
+        s.addDeck(town.name, b.minX(), b.minZ(), b.maxX(), b.maxZ(), floor - 1);
+        return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
+    }
+
+    /** A town the games give no Poke Mart (Town.noMart): the one its village rolled is left out. */
+    private static StructureStart withoutMart(StructureStart village, CobbleRegionsState.Request rq) {
+        List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
+        StructurePiece centre = pieces.get(0);
+        List<StructurePiece> marts = new ArrayList<>(pieces.stream().filter(p -> p != centre && dev.cobbleregions.world.PieceKinds.isMart(p)).toList());
+        if (marts.isEmpty()) return village;
+        removeWithContents(pieces, marts, centre);
+        CobbleRegions.LOG.info("[Cobble Regions] {}: left out {} Poke Mart(s) its village rolled", rq.label(), marts.size());
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
 
@@ -439,47 +468,27 @@ public final class TownAssembly {
         Set<StructurePiece> taken = new HashSet<>();
         List<BoundingBox> placedFootprints = new ArrayList<>();
         var structures = access.registryOrThrow(Registries.STRUCTURE);
-        // One gym per town: the village's own gym pieces go; the COBBLEVERSE gym takes the first one's lot if it fits there.
-        List<StructurePiece> villageGyms = new ArrayList<>();
-        for (StructurePiece p : pieces) if (p != centre && dev.cobbleregions.world.PieceKinds.isGym(p)) villageGyms.add(p);
         boolean water = town != null && town.onWater;
         for (int idx = 0; idx < inserts.size(); idx++) {
             List<String> options = inserts.get(idx);
-            boolean isGym = idx == 0 && town != null && town.hasGym;
             Structure b = resolve(options, access, gen, state, chunk, random);
             if (b == null) { CobbleRegions.LOG.debug("[Cobble Regions] {}: none of {} is installed; skipping that building", rq.label(), options); continue; }
             boolean isCenter = dev.cobbleregions.gen.Centers.STRUCTURE.equals(structures.getKey(b));
             Holder<Biome> biome = isCenter ? biomeAt(gen, state, chunk, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ()) : null;
             StructureStart bs = isCenter ? centerOrInvalid(b, chunk, biome, null, templates) : generate(b, access, gen, state, templates, chunk);
             if (!bs.isValid()) { CobbleRegions.LOG.warn("[Cobble Regions] {}: {} could not be generated here; skipping it", rq.label(), structures.getKey(b)); continue; }
-            // A wrapped CCS building (cobbleregions:museum in Pewter...) the hand-made village already rolled: keep the village's own.
-            String firstName = dev.cobbleregions.world.PieceNames.of(bs.getPieces().get(0));
-            if (!isGym && firstName.contains("ccs:") && pieces.stream().anyMatch(p -> p != centre && dev.cobbleregions.world.PieceNames.of(p).equals(firstName))) {
-                CobbleRegions.LOG.info("[Cobble Regions] {}: the village already has {}; {} not added", rq.label(), firstName, structures.getKey(b));
-                continue;
-            }
             // the pieces themselves: a start's own box grows 12 blocks each way for terrain adaptation (beard), which floated gyms by 11
             BoundingBox bb = BoundingBox.encapsulatingBoxes(bs.getPieces().stream().map(StructurePiece::getBoundingBox).toList()).orElse(bs.getBoundingBox());
             BoundingBox vb = new PiecesContainer(pieces).calculateBoundingBox();
             // Things the new building must not overlap: protected village pieces and buildings already inserted.
             List<BoundingBox> blocked = new ArrayList<>(placedFootprints);
-            for (StructurePiece p : pieces) if (p == centre || (dev.cobbleregions.world.PieceKinds.isProtected(p) && !villageGyms.contains(p))) blocked.add(p.getBoundingBox());
+            for (StructurePiece p : pieces) if (p == centre || dev.cobbleregions.world.PieceKinds.isProtected(p)) blocked.add(p.getBoundingBox());
 
             StructurePiece host = null;
             int tx = 0, tz = 0, ty = 0;
             double overhang = 0;
             boolean tooBig = bb.getXSpan() > vb.getXSpan() * 0.8 && bb.getZSpan() > vb.getZSpan() * 0.8;
-            boolean handMade = isGym && !villageGyms.isEmpty(); // a hand-made town with its own gym lot
-            if (handMade && !tooBig) {
-                for (StructurePiece cand : villageGyms) {
-                    BoundingBox hb = cand.getBoundingBox();
-                    if (bb.getXSpan() > hb.getXSpan() + 8 || bb.getZSpan() > hb.getZSpan() + 8) continue; // doesn't fit the lot
-                    int cx = (hb.minX() + hb.maxX()) / 2, cz = (hb.minZ() + hb.maxZ()) / 2;
-                    BoundingBox f = at(bb, cx, hb.minY(), cz);
-                    if (blocked.stream().noneMatch(x -> x.intersects(f.inflatedBy(1)))) { host = cand; tx = cx; tz = cz; ty = hb.minY(); break; }
-                }
-            }
-            if (!tooBig && !handMade) { // a hand-made town keeps its houses: a gym too big for the gym lot stands beside it
+            if (!tooBig) {
                 for (StructurePiece cand : hostCandidates(pieces, centre, taken, bb)) {
                     BoundingBox hb = cand.getBoundingBox();
                     int cx = (hb.minX() + hb.maxX()) / 2, cz = (hb.minZ() + hb.maxZ()) / 2;
@@ -554,7 +563,7 @@ public final class TownAssembly {
             }
             // `ty` is the conventional template's solid ground-floor layer. A basement makes bb.minY() unrelated to the
             // street, so align the installed template's entrance floor instead while preserving ordinary buildings.
-            StructureReference.Floor reference = StructureReference.floor(bs.getPieces(), templates);
+            StructureReference.Floor reference = StructureReference.floor(bs.getPieces(), templates, b);
             int targetFloor = ty;
             int dx = tx - (bb.minX() + bb.maxX()) / 2, dz = tz - (bb.minZ() + bb.maxZ()) / 2,
                     dy = targetFloor - reference.y();
@@ -565,7 +574,7 @@ public final class TownAssembly {
             BoundingBox clear = footprint.inflatedBy(2);
             final StructurePiece h = host;
             // Remove the replaced house and any unprotected house, street or decoration under the new building.
-            pieces.removeIf(p -> p != centre && (!dev.cobbleregions.world.PieceKinds.isProtected(p) || villageGyms.contains(p)) && (p == h || p.getBoundingBox().intersects(clear)));
+            pieces.removeIf(p -> p != centre && !dev.cobbleregions.world.PieceKinds.isProtected(p) && (p == h || p.getBoundingBox().intersects(clear)));
             placedFootprints.add(footprint);
             StructureStart placed = new StructureStart(b, chunk.getPos(), 0, new PiecesContainer(new ArrayList<>(bs.getPieces())));
             if (!water && town != null && CobbleRegionsState.get() != null) { // vanilla's beard: the ground meets its entrance floor
@@ -578,11 +587,6 @@ public final class TownAssembly {
                     host != null ? "in place of a village house" : tooBig ? "beside the village (bigger than the village)" : "beside the village (no house fits)",
                     bb.getXSpan(), bb.getZSpan(), host != null ? "" : String.format(" at %d %d, %.0f blocks past the town edge", tx, tz, overhang),
                     reference.y(), targetFloor, reference.source());
-        }
-        villageGyms.retainAll(pieces);
-        if (!villageGyms.isEmpty()) {
-            removeWithContents(pieces, villageGyms, centre);
-            CobbleRegions.LOG.info("[Cobble Regions] {}: removed {} gym building(s) of the village itself (one COBBLEVERSE gym per town)", rq.label(), villageGyms.size());
         }
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
@@ -675,7 +679,7 @@ public final class TownAssembly {
     }
 
 
-    /** Crop plots a town keeps at most (Viridian's CCS layout rolled up to 8 fenced fields). */
+    /** Crop plots a town keeps at most (a layout can roll up to 8 fenced fields). */
     private static final int MAX_FARMS = 2;
 
 

@@ -146,6 +146,8 @@ public final class RoadProfile {
 
     static final double MAX_DRY_SPAN = 48;     // longest bridge over dry ground (a ravine); longer ones follow the valley
 
+    static final double MAX_INLET_BRIDGE = 96; // widest sea inlet an ordinary route bridges; a wider one is crossed by Surf
+
     static final double MAX_CUT = 14;
 
     static final double MAX_ROAD_TUNNEL = 240;   // longest ridge tunnel on an ordinary route
@@ -391,6 +393,18 @@ public final class RoadProfile {
                     double s0 = Math.max(0, (k - 0.5) * ds), s1 = Math.min(L, (k + 0.5) * ds);
                     if (!gaps.isEmpty() && s0 - gaps.get(gaps.size() - 1)[1] < 1) gaps.get(gaps.size() - 1)[1] = s1;
                     else gaps.add(new double[]{s0, s1});
+                }
+                // A narrow inlet with the road's own land on both sides is bridged, not left to Surf: Route 27 stopped at a
+                // 45-block inlet by Tohjo Falls, one half of it in the air at Y 110 (playtest 2026-12-09).
+                for (java.util.Iterator<double[]> it = gaps.iterator(); it.hasNext(); ) {
+                    double[] gap = it.next();
+                    if (gap[1] - gap[0] > MAX_INLET_BRIDGE || gap[0] <= 0 || gap[1] >= L) continue;
+                    for (int k = 0; k < n; k++) {
+                        if (!seaK[k] || k * ds < gap[0] || k * ds > gap[1]) continue;
+                        if (pin[k] == null && a[k] < sea + 3) { a[k] = sea + 3; lifted = true; }
+                        g[k] = Math.min(g[k], a[k] - BRIDGE_DROP - 1);
+                    }
+                    it.remove();
                 }
             }
         }

@@ -58,23 +58,6 @@ public final class PackWorkers {
         return m;
     }
 
-    /**
-     * The installed pack's worker `name` exactly as COBBLEVERSE places it (no NoAI added), standing where `at` stands
-     * and facing its way, or null when the pack (or its worker) isn't installed. Used for CCS staff (CcsNpcs).
-     */
-    public static CompoundTag copyAt(ServerLevelAccessor level, String name, CompoundTag at) {
-        MinecraftServer server = level.getLevel().getServer();
-        if (cachedFor != server) { CACHE.clear(); cachedFor = server; }
-        CompoundTag w = CACHE.computeIfAbsent(name, n -> find(server, n)).orElse(null);
-        if (w == null) return null;
-        CompoundTag m = w.copy();
-        m.remove("UUID");
-        m.remove("AABB");
-        if (at.contains("Pos")) m.put("Pos", at.get("Pos").copy());
-        if (at.contains("Rotation")) m.put("Rotation", at.get("Rotation").copy());
-        return m;
-    }
-
     /** The worker entity of bca:stores/store_workers/<name>: a CobbleDollars merchant, or Nurse Joy (a villager). */
     private static Optional<CompoundTag> find(MinecraftServer server, String name) {
         if (!FabricLoader.getInstance().isModLoaded("cobbledollars")) return Optional.empty();

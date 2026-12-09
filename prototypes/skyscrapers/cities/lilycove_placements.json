@@ -2446,7 +2446,7 @@
    "id": "S4",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "x": 90,
    "z": 137,
    "w": 21,

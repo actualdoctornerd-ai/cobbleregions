@@ -52,11 +52,7 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [
-    [
-     "cobbleregions:lab"
-    ]
-   ],
+   "buildings": [],
    "allow": []
   },
   {
@@ -323,7 +319,7 @@
   {
    "name": "Dewford",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 11,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -367,7 +363,6 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/fighting_small",
     "set:minecraft:villages"
    ],
@@ -441,14 +436,7 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [
-    [
-     "cobbleregions:museum"
-    ],
-    [
-     "cobbleregions:containers"
-    ]
-   ],
+   "buildings": [],
    "allow": [],
    "city": "slateport"
   },
@@ -569,11 +557,7 @@
    "gym": [
     "cobbleverse:walter"
    ],
-   "buildings": [
-    [
-     "cobbleregions:game_corner"
-    ]
-   ],
+   "buildings": [],
    "allow": [],
    "city": "mauville"
   },
@@ -680,7 +664,7 @@
     ]
    ],
    "village": [
-    "ctov:large/village_mesa",
+    "repurposed_structures:village_badlands",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
@@ -738,7 +722,7 @@
     ]
    ],
    "village": [
-    "ctov:small/village_desert",
+    "minecraft:village_desert",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
@@ -822,7 +806,7 @@
     ]
    ],
    "village": [
-    "ctov:large/village_jungle_tree",
+    "repurposed_structures:village_jungle",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -944,18 +928,14 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [
-    [
-     "cobbleregions:museum"
-    ]
-   ],
+   "buildings": [],
    "allow": [],
    "city": "lilycove"
   },
   {
    "name": "Mossdeep",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 12,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1027,7 +1007,6 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -1127,9 +1106,7 @@
    "kind": "water town",
    "onWater": true,
    "maxBuildings": 0,
-   "require": [
-    "pokemart|department_store"
-   ],
+   "require": [],
    "cells": [
     [
      21,
@@ -1149,14 +1126,10 @@
     ]
    ],
    "village": [
-    "joshie:village_ocean"
+    "cobbleregions:pokecenter_wooden"
    ],
    "gym": null,
-   "buildings": [
-    [
-     "cobbleregions:pokecenter_wooden"
-    ]
-   ],
+   "buildings": [],
    "allow": []
   },
   {
@@ -1998,7 +1971,7 @@
      9
     ],
     [
-     8,
+     21,
      12
     ]
    ],
@@ -2008,31 +1981,31 @@
      9
     ],
     [
-     13,
+     15,
      8
     ],
     [
-     12,
+     16,
      8
     ],
     [
-     11,
-     8
-    ],
-    [
-     10,
+     17,
      9
     ],
     [
-     9,
+     18,
      10
     ],
     [
-     8,
+     19,
+     10
+    ],
+    [
+     20,
      11
     ],
     [
-     8,
+     21,
      12
     ]
    ],
@@ -3747,27 +3720,6 @@
    },
    "anchor": "pad",
    "depth": 1,
-   "centre": true
-  },
-  {
-   "name": "Day Care (Route 117)",
-   "cells": [
-    [
-     11,
-     9
-    ]
-   ],
-   "structure": [
-    "cobbleregions:day_care"
-   ],
-   "placement": "map",
-   "allow": [],
-   "pad": {
-    "radius": 18,
-    "blend": 24
-   },
-   "anchor": "entrance",
-   "depth": 0,
    "centre": true
   },
   {

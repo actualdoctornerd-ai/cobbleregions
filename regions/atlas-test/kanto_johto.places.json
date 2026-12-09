@@ -51,11 +51,7 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [
-    [
-     "cobbleregions:lab"
-    ]
-   ],
+   "buildings": [],
    "allow": []
   },
   {
@@ -370,9 +366,6 @@
    ],
    "buildings": [
     [
-     "cobbleregions:game_corner"
-    ],
-    [
      "cobbleverse:rocket_radio_tower"
     ]
    ],
@@ -474,7 +467,7 @@
   {
    "name": "Olivine",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 14,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -530,7 +523,6 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -543,7 +535,7 @@
   {
    "name": "Cianwood",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 12,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -615,7 +607,6 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/fighting_mid",
     "set:minecraft:villages"
    ],
@@ -771,10 +762,9 @@
   {
    "name": "Pallet",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter|nurse_joy"
    ],
    "centre": [
     20.0,
@@ -811,8 +801,6 @@
     ]
    ],
    "village": [
-    "ccs:pallet",
-    "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
    ],
@@ -823,15 +811,12 @@
     ]
    ],
    "allow": [],
-   "npcs": [
-    "oak",
-    "rocket"
-   ]
+   "noMart": true
   },
   {
    "name": "Viridian",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 14,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -839,6 +824,10 @@
    "cells": [
     [
      12,
+     31
+    ],
+    [
+     12,
      32
     ],
     [
@@ -850,8 +839,8 @@
      34
     ],
     [
-     12,
-     35
+     13,
+     31
     ],
     [
      13,
@@ -866,8 +855,8 @@
      34
     ],
     [
-     13,
-     35
+     14,
+     31
     ],
     [
      14,
@@ -882,8 +871,8 @@
      34
     ],
     [
-     14,
-     35
+     15,
+     31
     ],
     [
      15,
@@ -896,14 +885,9 @@
     [
      15,
      34
-    ],
-    [
-     15,
-     35
     ]
    ],
    "village": [
-    "ccs:viridian",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -911,15 +895,12 @@
     "cobbleverse:giovanni"
    ],
    "buildings": [],
-   "allow": [],
-   "npcs": [
-    "rocket"
-   ]
+   "allow": []
   },
   {
    "name": "Pewter",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 15,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -927,6 +908,10 @@
    "cells": [
     [
      6,
+     31
+    ],
+    [
+     6,
      32
     ],
     [
@@ -938,8 +923,8 @@
      34
     ],
     [
-     6,
-     35
+     7,
+     31
     ],
     [
      7,
@@ -954,8 +939,8 @@
      34
     ],
     [
-     7,
-     35
+     8,
+     31
     ],
     [
      8,
@@ -970,8 +955,8 @@
      34
     ],
     [
-     8,
-     35
+     9,
+     31
     ],
     [
      9,
@@ -984,34 +969,22 @@
     [
      9,
      34
-    ],
-    [
-     9,
-     35
     ]
    ],
    "village": [
-    "ccs:pewter",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
    "gym": [
     "cobbleverse:brock"
    ],
-   "buildings": [
-    [
-     "cobbleregions:museum"
-    ]
-   ],
-   "allow": [],
-   "npcs": [
-    "rocket"
-   ]
+   "buildings": [],
+   "allow": []
   },
   {
    "name": "Cerulean",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 15,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1083,7 +1056,6 @@
     ]
    ],
    "village": [
-    "ccs:cerulean",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -1091,20 +1063,33 @@
     "cobbleverse:misty"
    ],
    "buildings": [],
-   "allow": [],
-   "npcs": [
-    "rocket"
-   ]
+   "allow": []
   },
   {
    "name": "Lavender",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 11,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
    ],
    "cells": [
+    [
+     12,
+     52
+    ],
+    [
+     12,
+     53
+    ],
+    [
+     12,
+     54
+    ],
+    [
+     13,
+     52
+    ],
     [
      13,
      53
@@ -1112,6 +1097,10 @@
     [
      13,
      54
+    ],
+    [
+     14,
+     52
     ],
     [
      14,
@@ -1123,22 +1112,18 @@
     ]
    ],
    "village": [
-    "ccs:lavender",
     "bca:village/dark_small",
     "set:minecraft:villages"
    ],
    "gym": null,
    "buildings": [],
    "allow": [],
-   "npcs": [
-    "rocket"
-   ],
    "treeWood": "pale_oak"
   },
   {
    "name": "Vermilion",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 13,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1210,22 +1195,14 @@
     ]
    ],
    "village": [
-    "ccs:vermilion",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
    "gym": [
     "cobbleverse:ltsurge"
    ],
-   "buildings": [
-    [
-     "cobbleregions:fan_club"
-    ]
-   ],
-   "allow": [],
-   "npcs": [
-    "rocket"
-   ]
+   "buildings": [],
+   "allow": []
   },
   {
    "name": "Celadon",
@@ -1239,6 +1216,10 @@
    "cells": [
     [
      10,
+     36
+    ],
+    [
+     10,
      37
     ],
     [
@@ -1258,8 +1239,8 @@
      41
     ],
     [
-     10,
-     42
+     11,
+     36
     ],
     [
      11,
@@ -1282,8 +1263,8 @@
      41
     ],
     [
-     11,
-     42
+     12,
+     36
     ],
     [
      12,
@@ -1306,8 +1287,8 @@
      41
     ],
     [
-     12,
-     42
+     13,
+     36
     ],
     [
      13,
@@ -1330,8 +1311,8 @@
      41
     ],
     [
-     13,
-     42
+     14,
+     36
     ],
     [
      14,
@@ -1354,8 +1335,8 @@
      41
     ],
     [
-     14,
-     42
+     15,
+     36
     ],
     [
      15,
@@ -1376,10 +1357,6 @@
     [
      15,
      41
-    ],
-    [
-     15,
-     42
     ]
    ],
    "village": [
@@ -1389,16 +1366,9 @@
    "gym": [
     "cobbleverse:erika"
    ],
-   "buildings": [
-    [
-     "cobbleregions:game_corner"
-    ]
-   ],
+   "buildings": [],
    "allow": [],
-   "city": "celadon",
-   "npcs": [
-    "rocket"
-   ]
+   "city": "celadon"
   },
   {
    "name": "Saffron",
@@ -1412,6 +1382,10 @@
    "cells": [
     [
      10,
+     44
+    ],
+    [
+     10,
      45
     ],
     [
@@ -1431,8 +1405,8 @@
      49
     ],
     [
-     10,
-     50
+     11,
+     44
     ],
     [
      11,
@@ -1455,8 +1429,8 @@
      49
     ],
     [
-     11,
-     50
+     12,
+     44
     ],
     [
      12,
@@ -1479,8 +1453,8 @@
      49
     ],
     [
-     12,
-     50
+     13,
+     44
     ],
     [
      13,
@@ -1503,8 +1477,8 @@
      49
     ],
     [
-     13,
-     50
+     14,
+     44
     ],
     [
      14,
@@ -1527,8 +1501,8 @@
      49
     ],
     [
-     14,
-     50
+     15,
+     44
     ],
     [
      15,
@@ -1549,10 +1523,6 @@
     [
      15,
      49
-    ],
-    [
-     15,
-     50
     ]
    ],
    "village": [
@@ -1564,22 +1534,16 @@
    ],
    "buildings": [
     [
-     "cobbleregions:dojo"
-    ],
-    [
      "cobbleverse:team_rocket_tower"
     ]
    ],
    "allow": [],
-   "city": "saffron",
-   "npcs": [
-    "rocket"
-   ]
+   "city": "saffron"
   },
   {
    "name": "Fuchsia",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 15,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1651,7 +1615,6 @@
     ]
    ],
    "village": [
-    "ccs:fuchsia",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -1659,15 +1622,12 @@
     "cobbleverse:koga"
    ],
    "buildings": [],
-   "allow": [],
-   "npcs": [
-    "rocket"
-   ]
+   "allow": []
   },
   {
    "name": "Cinnabar",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 10,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1707,7 +1667,6 @@
     ]
    ],
    "village": [
-    "ccs:cinnabar",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
@@ -1716,10 +1675,7 @@
     "cobbleverse:blaine"
    ],
    "buildings": [],
-   "allow": [],
-   "npcs": [
-    "rocket"
-   ]
+   "allow": []
   }
  ],
  "routes": [
@@ -2006,23 +1962,7 @@
    "path": [
     [
      16,
-     28
-    ],
-    [
-     16,
-     29
-    ],
-    [
-     16,
      30
-    ],
-    [
-     15,
-     30
-    ],
-    [
-     15,
-     31
     ],
     [
      16,
@@ -2035,24 +1975,7 @@
    ],
    "width": 12,
    "bridge": false,
-   "switchbacks": [
-    {
-     "at": 0,
-     "rise": 164
-    },
-    {
-     "at": 1,
-     "rise": 21
-    },
-    {
-     "at": 2,
-     "rise": 21
-    },
-    {
-     "at": 4,
-     "rise": 21
-    }
-   ]
+   "straight": true
   },
   {
    "name": "Route 1",
@@ -2063,8 +1986,12 @@
      35
     ],
     [
+     17,
+     34
+    ],
+    [
      16,
-     35
+     34
     ]
    ],
    "width": 12,
@@ -2083,20 +2010,40 @@
    "path": [
     [
      11,
-     32
+     31
     ],
     [
      10,
-     32
+     31
     ]
    ],
    "width": 12,
-   "bridge": false
+   "bridge": false,
+   "switchbacks": [
+    {
+     "at": -1,
+     "rise": 16,
+     "town": true
+    },
+    {
+     "at": 1,
+     "rise": 16,
+     "town": true
+    }
+   ]
   },
   {
    "name": "Route 3–4",
    "kind": "road",
    "path": [
+    [
+     8,
+     35
+    ],
+    [
+     9,
+     35
+    ],
     [
      9,
      36
@@ -2114,7 +2061,7 @@
    "bridge": false,
    "switchbacks": [
     {
-     "at": 0,
+     "at": 2,
      "rise": 24
     },
     {
@@ -2222,11 +2169,27 @@
    "path": [
     [
      12,
-     43
+     42
     ],
     [
      12,
-     44
+     43
+    ]
+   ],
+   "width": 12,
+   "bridge": false
+  },
+  {
+   "name": "Route 7–8 (2)",
+   "kind": "road",
+   "path": [
+    [
+     13,
+     50
+    ],
+    [
+     13,
+     51
     ]
    ],
    "width": 12,
@@ -2381,22 +2344,6 @@
    "kind": "road",
    "path": [
     [
-     15,
-     31
-    ],
-    [
-     14,
-     31
-    ],
-    [
-     13,
-     31
-    ],
-    [
-     12,
-     31
-    ],
-    [
      11,
      31
     ],
@@ -2410,7 +2357,7 @@
    "switchbacks": [
     {
      "at": -1,
-     "rise": 12,
+     "rise": 16,
      "town": true
     }
    ]
@@ -2420,16 +2367,13 @@
    "kind": "road",
    "path": [
     [
-     17,
-     33
-    ],
-    [
      16,
      32
     ]
    ],
    "width": 12,
-   "bridge": false
+   "bridge": false,
+   "straight": true
   },
   {
    "name": "Route 40–41",
@@ -2484,28 +2428,6 @@
     [
      19.5,
      31.5
-    ]
-   ]
-  },
-  {
-   "name": "Route 7–8 (Surf)",
-   "kind": "sea",
-   "pts": [
-    [
-     12.5,
-     49.5
-    ],
-    [
-     12.5,
-     50.5
-    ],
-    [
-     12.5,
-     51.5
-    ],
-    [
-     12.5,
-     52.5
     ]
    ]
   },
@@ -2588,8 +2510,8 @@
      31.5
     ],
     [
-     16.5,
-     32.5
+     15.5,
+     31.5
     ]
    ]
   }
@@ -2699,8 +2621,8 @@
      47
     ],
     [
-     12,
-     53
+     11,
+     52
     ]
    ],
    "path": [
@@ -2735,14 +2657,6 @@
     [
      11,
      52
-    ],
-    [
-     12,
-     52
-    ],
-    [
-     12,
-     53
     ]
    ],
    "width": 9,
@@ -2777,8 +2691,8 @@
    "name": "Diglett’s Cave",
    "entrances": [
     [
-     10,
-     36
+     14,
+     42
     ],
     [
      16,
@@ -2786,42 +2700,6 @@
     ]
    ],
    "path": [
-    [
-     10,
-     36
-    ],
-    [
-     11,
-     36
-    ],
-    [
-     11,
-     37
-    ],
-    [
-     12,
-     37
-    ],
-    [
-     12,
-     38
-    ],
-    [
-     12,
-     39
-    ],
-    [
-     13,
-     39
-    ],
-    [
-     13,
-     40
-    ],
-    [
-     14,
-     41
-    ],
     [
      14,
      42
@@ -3011,45 +2889,45 @@
    "entrances": [
     [
      7,
-     26
+     25
     ],
     [
-     14,
-     31
+     4,
+     18
     ]
    ],
    "path": [
     [
      7,
-     26
+     25
     ],
     [
-     8,
-     27
+     6,
+     24
     ],
     [
-     9,
-     28
+     5,
+     23
     ],
     [
-     10,
-     29
+     4,
+     22
     ],
     [
-     11,
-     29
+     3,
+     21
     ],
     [
-     12,
-     30
+     2,
+     20
     ],
     [
-     13,
-     31
+     3,
+     19
     ],
     [
-     14,
-     31
+     4,
+     18
     ]
    ],
    "width": 9,
@@ -3065,8 +2943,8 @@
      28
     ],
     [
-     10,
-     35
+     17,
+     37
     ]
    ],
    "path": [
@@ -3075,56 +2953,52 @@
      28
     ],
     [
-     9,
+     11,
      29
     ],
     [
-     8,
+     12,
      29
     ],
     [
-     7,
+     13,
+     29
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     15,
      30
     ],
     [
-     6,
+     16,
      31
     ],
     [
-     5,
+     16,
      32
     ],
     [
-     4,
+     17,
      33
     ],
     [
-     4,
+     16,
      34
     ],
     [
-     5,
+     15,
      35
     ],
     [
-     6,
+     16,
      36
     ],
     [
-     7,
-     36
-    ],
-    [
-     8,
-     36
-    ],
-    [
-     9,
-     36
-    ],
-    [
-     10,
-     35
+     17,
+     37
     ]
    ],
    "width": 9,
@@ -3193,11 +3067,11 @@
     ],
     [
      11,
-     43
+     42
     ],
     [
      10,
-     43
+     42
     ],
     [
      9,
@@ -3352,30 +3226,30 @@
    "name": "Underground Path · Routes 5–6 entrance",
    "entrances": [
     [
-     18,
-     42
+     9,
+     44
     ],
     [
-     16,
-     39
+     8,
+     47
     ]
    ],
    "path": [
     [
-     18,
-     42
+     9,
+     44
     ],
     [
-     17,
-     41
+     8,
+     45
     ],
     [
-     16,
-     40
+     7,
+     46
     ],
     [
-     16,
-     39
+     8,
+     47
     ]
    ],
    "width": 9,
@@ -3443,7 +3317,7 @@
     ],
     [
      17,
-     36
+     38
     ],
     [
      18,
@@ -3460,41 +3334,43 @@
    "entrances": [
     [
      15,
-     50
+     47
     ],
     [
-     19,
-     47
+     13,
+     50
     ]
    ],
    "path": [
     [
      15,
-     50
+     47
+    ],
+    [
+     16,
+     48
     ],
     [
      16,
      49
     ],
     [
-     17,
-     48
+     15,
+     50
     ],
     [
-     18,
-     47
+     14,
+     50
     ],
     [
-     19,
-     47
+     13,
+     50
     ]
    ],
    "width": 9,
    "style": "stone",
    "access": "Underground Path · Routes 7–8",
-   "noRoad": [
-    -1
-   ]
+   "toward": "=Route 7–8 (2)"
   }
  ],
  "caverns": [
@@ -4885,14 +4761,6 @@
     ],
     [
      13,
-     39
-    ],
-    [
-     13,
-     40
-    ],
-    [
-     13,
      41
     ],
     [
@@ -4950,14 +4818,6 @@
     [
      14,
      40
-    ],
-    [
-     14,
-     41
-    ],
-    [
-     14,
-     42
     ],
     [
      14,
@@ -5139,25 +4999,20 @@
     [
      9,
      49,
-     83
+     164
     ],
     [
      10,
      50,
-     65
+     115
     ],
     [
      12,
      50,
-     65
+     115
     ],
     [
      14,
-     50,
-     64
-    ],
-    [
-     16,
      50,
      61
     ]
@@ -5463,27 +5318,6 @@
    "allow": []
   },
   {
-   "name": "Mt. Silver summit (Articuno)",
-   "cells": [
-    [
-     15,
-     28
-    ]
-   ],
-   "structure": [
-    "cobbleverse:legendary/articuno"
-   ],
-   "placement": "map",
-   "allow": [],
-   "pad": {
-    "radius": 17,
-    "blend": 24
-   },
-   "anchor": "pad",
-   "depth": 2,
-   "centre": true
-  },
-  {
    "name": "Lake of Rage lookout",
    "cells": [
     [
@@ -5547,27 +5381,6 @@
    "centre": true
   },
   {
-   "name": "Day Care (Route 34)",
-   "cells": [
-    [
-     22,
-     16
-    ]
-   ],
-   "structure": [
-    "cobbleregions:day_care"
-   ],
-   "placement": "map",
-   "allow": [],
-   "pad": {
-    "radius": 18,
-    "blend": 24
-   },
-   "anchor": "entrance",
-   "depth": 0,
-   "centre": true
-  },
-  {
    "name": "Moomoo Farm",
    "cells": [
     [
@@ -5601,21 +5414,6 @@
    ],
    "placement": "map",
    "allow": []
-  },
-  {
-   "name": "S.S. Anne",
-   "cells": [
-    [
-     24,
-     47
-    ]
-   ],
-   "structure": [
-    "ccs:ss_anne"
-   ],
-   "placement": "map",
-   "allow": [],
-   "centre": true
   },
   {
    "name": "Power Plant",
@@ -5663,8 +5461,8 @@
    "name": "Indigo Plateau",
    "cells": [
     [
-     7,
-     31
+     6,
+     30
     ]
    ],
    "structure": [
@@ -5764,7 +5562,7 @@
    "name": "Pokémon Tower",
    "cells": [
     [
-     8,
+     10,
      51
     ]
    ],
@@ -5785,8 +5583,8 @@
    "name": "Pokémon Tower (2)",
    "cells": [
     [
-     8,
-     49
+     9,
+     51
     ]
    ],
    "structure": [
@@ -5838,24 +5636,24 @@
    "centre": true
   },
   {
-   "name": "Day Care (Route 5)",
+   "name": "Seafoam Islands (Articuno)",
    "cells": [
     [
-     7,
-     47
+     25,
+     40
     ]
    ],
    "structure": [
-    "cobbleregions:day_care"
+    "cobbleverse:legendary/articuno"
    ],
    "placement": "map",
    "allow": [],
    "pad": {
-    "radius": 18,
+    "radius": 17,
     "blend": 24
    },
-   "anchor": "entrance",
-   "depth": 0,
+   "anchor": "pad",
+   "depth": 2,
    "centre": true
   },
   {
@@ -5885,8 +5683,8 @@
    "name": "Route 26 lookout",
    "cells": [
     [
-     18,
-     33
+     17,
+     31
     ]
    ],
    "structure": [

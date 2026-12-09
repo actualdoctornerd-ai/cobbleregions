@@ -42,18 +42,7 @@
    194,
    22,
    23
-  ],
-  "door": {
-   "x": 156,
-   "y": 1,
-   "z": 205,
-   "side": "E"
-  },
-  "nurse": {
-   "x": 145,
-   "y": 1,
-   "z": 206
-  }
+  ]
  },
  "marts": [
   {
@@ -64,8 +53,7 @@
     152,
     40,
     44
-   ],
-   "merchants": []
+   ]
   }
  ],
  "reserved": [
@@ -171,7 +159,7 @@
   {
    "id": "S8",
    "name": "Game Corner",
-   "structure": "cobbleregions:game_corner",
+   "structure": "custom",
    "as": "placeholder: pond",
    "plot": [
     124,
@@ -185,7 +173,7 @@
    "id": "S9",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "plot": [
     140,
     194,

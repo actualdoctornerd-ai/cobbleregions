@@ -317,6 +317,7 @@ public final class Caves {
      */
     boolean placeMouths() {
         boolean moved = false;
+        for (Tunnel t : host.tunnels) if (t.cave) for (boolean atA : new boolean[]{true, false}) for (int k = 0; k < 4 && openFirst(t, atA); k++) moved = true;
         for (Tunnel t : host.tunnels) {
             if (!t.cave) continue;
             for (boolean atA : new boolean[]{true, false}) {
@@ -349,6 +350,42 @@ public final class Caves {
         }
         return moved;
     }
+
+    /**
+     * A cavern's passage up to a surface mouth no road runs to, that can't help coming out of the ground on its way (its
+     * floor falls at most CLIMB_GRADE from the mouth, and a valley lies lower): it opens at that first side of the valley
+     * instead. Cerulean Cave's, up to a mouth 157 high, came out over Route 9's valley and left its rails in the air there.
+     * Returns whether the mouth moved.
+     */
+    boolean openFirst(Tunnel t, boolean atA) {
+        if (!t.surfaceEnd(atA) || t.surfaceEnd(!atA) || roadAtEnd(t, atA)) return false;
+        double L = t.length(), f = mouthFloor(t, atA);
+        boolean covered = false, out = false;
+        for (double d = 0; d <= L - OPEN_MIN; d += FLOOR_STEP) {   // d: blocks from the mouth, inwards
+            double s = atA ? d : L - d;
+            double[] q = t.pointAt(s);
+            double lowest = f - CLIMB_GRADE * d, g = host.estimate(q[0], q[1]);
+            if (!covered) { covered = g >= lowest + TUNNEL_ARCH + 3; continue; }
+            if (g < lowest + TUNNEL_ARCH - MOUTH_SLACK) { out = true; continue; }
+            if (!out || d < OPEN_FAR || g < lowest + TUNNEL_ARCH) continue;
+            // back under cover: the valley's near side, if it is dry
+            if (!Double.isNaN(host.waterWork.waterTop(q[0], q[1])) || g <= host.seaLevel() + 1) { out = false; continue; }
+            double floor = cavernFloor(atA ? t.endB : t.endA);
+            s = atA ? d - FLOOR_STEP : L - d + FLOOR_STEP;
+            q = t.pointAt(s);
+            if (Math.abs(mouthFloor(q[0], q[1]) - floor) > CLIMB_GRADE * (L - d)) { out = false; continue; }
+            CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} at {} {} drawn back {} blocks to {} {}, where the passage first comes out of the ground",
+                    t.name, atA ? "A" : "B", (int) (atA ? t.ax : t.bx), (int) (atA ? t.az : t.bz), (int) d, (int) q[0], (int) q[1]);
+            t.trimEnd(atA, s);
+            return true;
+        }
+        return false;
+    }
+
+    /** The least a cavern's passage is drawn back to (openFirst). */
+    static final double OPEN_MIN = 80;
+    /** A dip nearer the mouth than this is its own hillside, not a valley on the way (openFirst). */
+    static final double OPEN_FAR = 60;
 
     /** The nearest edge point {x, z} of the town or landmark pad within MOUTH_PLACE_REACH that holds a mouth at (x, z)
      *  lowest (mouthFloorAt: its height + 2 + TOWN_GRADE per block), or null. */

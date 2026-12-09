@@ -42,18 +42,7 @@
    104,
    22,
    23
-  ],
-  "door": {
-   "x": 234,
-   "y": 1,
-   "z": 109,
-   "side": "N"
-  },
-  "nurse": {
-   "x": 235,
-   "y": 1,
-   "z": 120
-  }
+  ]
  },
  "marts": [
   {
@@ -64,8 +53,7 @@
     104,
     37,
     40
-   ],
-   "merchants": []
+   ]
   }
  ],
  "reserved": [
@@ -93,7 +81,7 @@
   {
    "id": "S2",
    "name": "Galactic Warehouse",
-   "structure": "cobbleregions:containers",
+   "structure": "custom",
    "as": "placeholder: park: zen",
    "plot": [
     16,
@@ -133,7 +121,7 @@
    "id": "S5",
    "name": "Pokemon Center",
    "structure": "cobbleregions:pokecenter",
-   "as": "ccs:pokecenter",
+   "as": "lot",
    "plot": [
     224,
     104,
@@ -145,7 +133,7 @@
   {
    "id": "S6",
    "name": "Game Corner",
-   "structure": "cobbleregions:game_corner",
+   "structure": "custom",
    "as": "placeholder: lawn",
    "plot": [
     134,

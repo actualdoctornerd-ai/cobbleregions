@@ -264,10 +264,6 @@ public final class Grounding {
      */
     static Integer designedGround(String label) {
         String s = label.toLowerCase(Locale.ROOT);
-        if (s.contains("ccs:houses/1x1/lake")) return 2;
-        if (s.contains("/2x2/pool")) return 3;
-        if (s.contains("fuchsia/2x2/park") || s.contains("cinnabar/2x2/park")) return 6;
-        if (s.contains("cerulean/3x2/cave")) return 27;
         if (s.contains("habitats/freshwater_pond")) return 5;
         if (s.contains("habitats/lush_peat_bog")) return 3;
         return null;

@@ -38,6 +38,9 @@ public abstract class ChunkGeneratorMixin {
             if (at != null && (best == null || at.distSqr(pos) < best.distSqr(pos))) { best = at; which = h; }
         }
         if (best != null) cir.setReturnValue(com.mojang.datafixers.util.Pair.of(best, which));
+        // a search Minecraft does itself can hold the server up for minutes: say which one, so a freeze can be traced
+        CobbleRegions.LOG.info("[Cobble Regions] Map search for {}: {}", structures.unwrapKey().map(k -> k.location().toString()).orElse(structures.size() + " structure(s)"),
+                best != null ? "ours at " + best.getX() + " " + best.getZ() : "not one of ours; Minecraft searches " + radius + " chunks out");
     }
 
     /** Roadside bias: see {@link dev.cobbleregions.gen.TownAssembly#roadside}. */

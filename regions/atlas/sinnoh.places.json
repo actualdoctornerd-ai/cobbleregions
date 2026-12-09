@@ -58,7 +58,7 @@
   {
    "name": "Sandgem",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 11,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -102,17 +102,12 @@
     ]
    ],
    "village": [
-    "ctov:small/village_beach",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [
-    [
-     "cobbleregions:lab"
-    ]
-   ],
+   "buildings": [],
    "allow": []
   },
   {
@@ -354,18 +349,14 @@
     ]
    ],
    "village": [
-    "ctov:large/village_mountain",
+    "repurposed_structures:village_mountains",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
    "gym": [
     "cobbleverse:pedro"
    ],
-   "buildings": [
-    [
-     "cobbleregions:museum"
-    ]
-   ],
+   "buildings": [],
    "allow": []
   },
   {
@@ -731,11 +722,7 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [
-    [
-     "cobbleregions:day_care"
-    ]
-   ],
+   "buildings": [],
    "allow": []
   },
   {
@@ -958,12 +945,6 @@
    ],
    "buildings": [
     [
-     "cobbleregions:game_corner"
-    ],
-    [
-     "cobbleregions:containers"
-    ],
-    [
      "cobbleverse:team_galactic_hq"
     ]
    ],
@@ -1045,7 +1026,7 @@
     ]
    ],
    "village": [
-    "ctov:large/village_swamp",
+    "repurposed_structures:village_swamp",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -1155,7 +1136,7 @@
   {
    "name": "Canalave",
    "kind": "city",
-   "maxBuildings": 0,
+   "maxBuildings": 15,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1227,18 +1208,13 @@
     ]
    ],
    "village": [
-    "ctov:large/village_beach",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
    "gym": [
     "cobbleverse:ferruccio"
    ],
-   "buildings": [
-    [
-     "cobbleregions:museum"
-    ]
-   ],
+   "buildings": [],
    "allow": []
   },
   {
@@ -1316,7 +1292,7 @@
     ]
    ],
    "village": [
-    "ctov:large/village_mountain_alpine",
+    "minecraft:village_snowy",
     "bca:village/default_mid",
     "set:minecraft:villages"
    ],
@@ -1329,7 +1305,7 @@
   {
    "name": "Fight Area",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 11,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1373,7 +1349,6 @@
     ]
    ],
    "village": [
-    "ctov:small/village_beach",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
@@ -1441,7 +1416,7 @@
   {
    "name": "Resort Area",
    "kind": "town",
-   "maxBuildings": 0,
+   "maxBuildings": 11,
    "require": [
     "pokecenter|nurse_joy",
     "pokemart|department_store"
@@ -1485,7 +1460,6 @@
     ]
    ],
    "village": [
-    "ctov:small/village_beach",
     "bca:village/default_mid",
     "bca:village/default_small",
     "set:minecraft:villages"
@@ -7462,27 +7436,6 @@
     "radius": 15,
     "blend": 24
    },
-   "centre": true
-  },
-  {
-   "name": "Lost Tower",
-   "cells": [
-    [
-     43,
-     39
-    ]
-   ],
-   "structure": [
-    "cobbleregions:pokemon_tower"
-   ],
-   "placement": "map",
-   "allow": [],
-   "pad": {
-    "radius": 18,
-    "blend": 24
-   },
-   "anchor": "pad",
-   "depth": 1,
    "centre": true
   },
   {

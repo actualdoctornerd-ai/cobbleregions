@@ -57,7 +57,7 @@ public final class PlaceParser {
             t.city = str(o, "city", null);
             t.hasGym = o.has("gym") && !o.get("gym").isJsonNull();
             t.onWater = o.has("onWater") && o.get("onWater").getAsBoolean();
-            t.npcs = strings(o, "npcs");
+            t.noMart = o.has("noMart") && o.get("noMart").getAsBoolean();
             t.treeWood = str(o, "treeWood", null);
             double sx = 0, sz = 0;
             for (JsonElement c : arr(o, "cells")) {

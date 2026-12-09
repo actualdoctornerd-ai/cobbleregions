@@ -53,11 +53,11 @@ converter tables.
 - `towns`: `name`, `x`, `y`, `kind` (`town`, `city`, `water town`), `biome`. Optional, for the town's look and
   layout:
   - `bigCity`: a big city (a bigger footprint and a department store; a packaged city build if there is one).
-  - `villageStyle`: village ids tried before the BCA village; the first that exists and places wins. `{S}` is
-    ChoiceTheorem's Overhauled Village size (`small` for towns, `large` for cities). Missing packs fall back to BCA.
+  - `villageStyle`: village ids tried before the BCA village; the first that exists and places wins. Missing
+    packs fall back to BCA.
   - `themedVillage`: the BCA village used as the fallback instead of the default one (e.g. `bca:village/dark_small`).
-  - `handMade`: a hand-made town build (Cobblemon Cities & Structures); keeps its size.
   - `smallVillage`: BCA's small village (no big building in the middle).
+  - `noMart`: the games give the town no Poké Mart.
   - `maxBuildings`: the building cap (Center, Mart, gym and swapped-in buildings count), instead of the default.
   - `center`: the Pokémon Center structure for a floating town, instead of the default one.
   - `townBiome`: the town's own biome when the games make it part of its character (instead of a flat stand-in).
@@ -67,8 +67,6 @@ converter tables.
   - `port`: a port or shore town. `side` (N/S/E/W) faces the sea, which the converter opens up as a harbour basin.
     `pier` (false: only on the shore), `ship` (a structure moored beside the pier), `boat` (a small ferry boat),
     `lighthouse` (true: at the pier head; N/S/E/W: on the shore at that end), `what` (the games' harbour).
-  - `npcs`: Cobblemon Cities & Structures NPC groups that belong in this town (`oak`: Professor Oak). A region map's
-    own `npcs` (Kanto: `rocket`) count for all its towns. Elsewhere those NPCs are left out of reused CCS buildings.
   - `why`: the reason for any of these (a playtest note or a decision).
 - `sites`: surface stand-ins from the pack for ruins, caves and other non-legendary sites
   ([ruins-and-landmarks-proposal.md](../research/ruins-and-landmarks-proposal.md)). They may repeat and are never
