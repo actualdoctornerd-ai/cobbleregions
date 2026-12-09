@@ -26,7 +26,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 
 public final class CobbleRegions implements ModInitializer {
 
@@ -134,5 +136,78 @@ public final class CobbleRegions implements ModInitializer {
         LOG.info("[Cobble Regions] Active: {} landmass(es), {} exclusion zone(s), {} forced structure(s), sky islands {}, wrapped {} continents function(s)",
                 landmasses.size(), loaded.config().exclusions.size(), CobbleRegionsState.get().forcedCount(),
                 CobbleRegionsState.get().sky != null ? "on" : "off", wrapped);
+    }
+
+    /**
+     * The datapacks a new Cobble Regions world switches on (K-13): the config's {@code enableDatapacks} (COBBLEVERSE's
+     * Johto, Hoenn and Sinnoh packs) and Terralith, which loads after every other pack so its terrain beats COBBLEVERSE's
+     * trimmed copy. Only worlds of that type get them: a dedicated server reads {@code level-type} before it picks the
+     * packs (mixin/ServerMainMixin, mixin/PackOrderMixin), and the client's Create World screen switches them when World
+     * Type changes to or from Cobble Regions (mixin/CreateWorldScreenMixin). Existing worlds keep the packs in level.dat.
+     * The list logic is pure and unit-tested.
+     */
+    public static final class NewWorldPacks {
+        /** The world preset of the "Cobble Regions" world type. */
+        public static final String PRESET = MOD_ID + ":cobble_regions";
+
+        /** Set by ServerMainMixin for a new dedicated-server world of our type; read once by PackOrderMixin. */
+        private static volatile boolean serverRegionsWorld;
+
+        private NewWorldPacks() {}
+
+        public static void setServerRegionsWorld(boolean regions) { serverRegionsWorld = regions; }
+
+        /** Whether the dedicated server is making a new Cobble Regions world; clears the mark. */
+        public static boolean takeServerRegionsWorld() {
+            boolean v = serverRegionsWorld;
+            serverRegionsWorld = false;
+            return v;
+        }
+
+        /** server.properties' {@code level-type} (lower-cased like vanilla does) names our world type. */
+        public static boolean isRegionsLevelType(String levelType) {
+            return levelType != null && levelType.trim().toLowerCase(Locale.ROOT).equals(PRESET);
+        }
+
+        /** The ids among {@code ids} that this mod switches on: names containing one of {@code words}, then Terralith. */
+        public static List<String> ours(Collection<String> ids, List<String> words, boolean requireTerralith) {
+            List<String> out = new ArrayList<>(extras(ids, words));
+            for (String id : terralith(ids, requireTerralith)) if (!out.contains(id)) out.add(id);
+            return out;
+        }
+
+        static List<String> extras(Collection<String> ids, List<String> words) {
+            return ids.stream().filter(id -> words.stream().anyMatch(w -> !w.isBlank()
+                    && id.toLowerCase(Locale.ROOT).contains(w.toLowerCase(Locale.ROOT)))).toList();
+        }
+
+        static List<String> terralith(Collection<String> ids, boolean requireTerralith) {
+            return !requireTerralith ? List.of() : ids.stream().filter(id -> id.toLowerCase(Locale.ROOT).contains("terralith")).toList();
+        }
+
+        /**
+         * The pack selection of a Cobble Regions world: {@code selected}, plus the {@code available} packs that
+         * {@code words} name, with every available Terralith pack moved to the end (switched on if it was off).
+         */
+        public static List<String> withRegions(List<String> selected, Collection<String> available, List<String> words, boolean requireTerralith) {
+            List<String> terralith = terralith(available, requireTerralith);
+            List<String> order = new ArrayList<>(selected);
+            for (String id : extras(available, words)) if (!order.contains(id)) order.add(id);
+            order.removeAll(terralith);
+            order.addAll(terralith);
+            return order;
+        }
+
+        /** The selection again without the packs {@code added} for a Cobble Regions world (when the world type changes back). */
+        public static List<String> withoutRegions(List<String> selected, Collection<String> added) {
+            List<String> out = new ArrayList<>(selected);
+            out.removeAll(added);
+            return out;
+        }
+
+        /** The ids in {@code after} that are not in {@code before}. */
+        public static List<String> added(List<String> before, List<String> after) {
+            return after.stream().filter(id -> !before.contains(id)).toList();
+        }
     }
 }

@@ -1,6 +1,7 @@
 package dev.cobbleregions.mixin;
 
 import dev.cobbleregions.CobbleRegions;
+import dev.cobbleregions.CobbleRegions.NewWorldPacks;
 import dev.cobbleregions.config.ConfigLoader;
 import dev.cobbleregions.config.CobbleRegionsConfig;
 import net.minecraft.server.MinecraftServer;
@@ -14,38 +15,32 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
- * When a NEW world is created: switch Terralith on if it is installed (mod or datapack), and load it after
- * every other datapack so its terrain wins. COBBLEVERSE's main datapack carries a trimmed copy of Terralith's
- * terrain files that would otherwise replace Terralith's. Existing worlds keep their saved pack order.
+ * When a dedicated server makes a NEW Cobble Regions world (level-type cobbleregions:cobble_regions, seen by
+ * ServerMainMixin before the packs are picked): switch on the config's datapacks (COBBLEVERSE's region packs) and
+ * Terralith if installed, and load Terralith after every other datapack so its terrain wins. COBBLEVERSE's main
+ * datapack carries a trimmed copy of Terralith's terrain files that would otherwise replace Terralith's. Worlds of any
+ * other type, and existing worlds (their packs are in level.dat), are left alone. The client's Create World screen
+ * does the same in CreateWorldScreenMixin, where the world type is chosen.
  */
 @Mixin(MinecraftServer.class)
 public abstract class PackOrderMixin {
     @Inject(method = "configurePackRepository", at = @At("RETURN"), cancellable = true)
     private static void cobbleregions$terralithLast(PackRepository repo, WorldDataConfiguration in, boolean initMode, boolean safeMode,
                                                CallbackInfoReturnable<WorldDataConfiguration> cir) {
-        if (!initMode || safeMode) return;
+        boolean regionsWorld = NewWorldPacks.takeServerRegionsWorld();
+        if (!regionsWorld || !initMode || safeMode) return;
         CobbleRegionsConfig t = ConfigLoader.template();
         if (!t.enabled) return;
-        // Datapacks the config asks for (e.g. COBBLEVERSE's optional region packs), matched by name.
-        List<String> extra = repo.getAvailableIds().stream().filter(id -> t.enableDatapacks.stream()
-                .anyMatch(w -> id.toLowerCase(Locale.ROOT).contains(w.toLowerCase(Locale.ROOT)))).toList();
-        List<String> terralith = !t.requireTerralith ? List.of()
-                : repo.getAvailableIds().stream().filter(id -> id.toLowerCase(Locale.ROOT).contains("terralith")).toList();
-        if (extra.isEmpty() && terralith.isEmpty()) return; // a missing Terralith is reported when the world starts
-        List<String> order = new ArrayList<>(repo.getSelectedIds());
-        for (String id : extra) if (!order.contains(id)) order.add(id);
-        order.removeAll(terralith);
-        order.addAll(terralith);
+        List<String> before = List.copyOf(repo.getSelectedIds());
+        List<String> order = NewWorldPacks.withRegions(before, repo.getAvailableIds(), t.enableDatapacks, t.requireTerralith);
+        if (order.equals(before)) return; // a missing Terralith is reported when the world starts
         repo.setSelected(order);
         WorldDataConfiguration out = cir.getReturnValue();
         List<String> disabled = new ArrayList<>(out.dataPacks().getDisabled());
-        disabled.removeAll(terralith);
-        disabled.removeAll(extra);
+        disabled.removeAll(order);
         cir.setReturnValue(new WorldDataConfiguration(new DataPackConfig(new ArrayList<>(repo.getSelectedIds()), disabled), out.enabledFeatures()));
-        if (!extra.isEmpty()) CobbleRegions.LOG.info("[Cobble Regions] New world: enabled datapacks {}", extra);
-        if (!terralith.isEmpty()) CobbleRegions.LOG.info("[Cobble Regions] New world: Terralith pack(s) {} enabled and loaded last", terralith);
+        CobbleRegions.LOG.info("[Cobble Regions] New Cobble Regions world: datapacks {} (Terralith loaded last)", repo.getSelectedIds());
     }
 }
