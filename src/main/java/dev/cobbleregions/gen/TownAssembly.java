@@ -180,7 +180,7 @@ public final class TownAssembly {
                     start = clipToTown(start, rq, town, townPlaces, s);
                     if (town.onWater) start = onRaft(start, town, s, templates, self, state, chunk);
                     if (town.noMart) start = withoutMart(start, rq);
-                    inserts.addAll(missingBasics(start, rq));
+                    inserts.addAll(missingBasics(start, rq, town));
                 }
                 int inserted = 0;
                 List<StructureStart> insertedStarts = new ArrayList<>();
@@ -189,6 +189,7 @@ public final class TownAssembly {
                     start = insertBuildings(start, rq, inserts, town, townPlaces, access, self, state, structureManager, templates, chunk, random, insertedStarts);
                     inserted = countStarts(chunk) - before;
                 }
+                if (town != null) start = withoutWrongCenter(start, rq, town, insertedStarts);
                 if (rq.maxBuildings() > 0) start = trimVillage(start, rq, inserted);
                 if (town != null) start = limitFarms(start, rq);
                 structureManager.setStartForStructure(SectionPos.bottomOf(chunk), structure, start, chunk);
@@ -357,6 +358,33 @@ public final class TownAssembly {
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
 
+    /** The Pokemon Centers a village rolled that aren't the kind its town has (Town.noCenter): insertBuildings puts the right one there. */
+    private static List<StructurePiece> wrongCenters(List<StructurePiece> pieces, Town town) {
+        if (town == null || town.onWater) return List.of();
+        return pieces.stream().filter(p -> p != pieces.get(0) && dev.cobbleregions.world.PieceKinds.isBuilding(p)
+                && dev.cobbleregions.world.PieceKinds.isCenter(dev.cobbleregions.world.PieceNames.of(p))
+                && dev.cobbleregions.world.PieceKinds.isRedCenter(dev.cobbleregions.world.PieceNames.of(p)) == town.noCenter).toList();
+    }
+
+    /** Takes out the Centers of the wrong kind, and everything inside them, once the town has its right one. */
+    private static StructureStart withoutWrongCenter(StructureStart village, CobbleRegionsState.Request rq, Town town, List<StructureStart> inserted) {
+        List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
+        List<StructurePiece> wrong = wrongCenters(pieces, town);
+        if (wrong.isEmpty()) return village;
+        java.util.stream.Stream<StructurePiece> all = java.util.stream.Stream.concat(pieces.stream(), inserted.stream().flatMap(st -> st.getPieces().stream()));
+        if (all.noneMatch(p -> !wrong.contains(p) && dev.cobbleregions.world.PieceKinds.isCenter(dev.cobbleregions.world.PieceNames.of(p)))) return village; // the right one isn't installed
+        StructurePiece centre = pieces.get(0);
+        List<StructurePiece> victims = new ArrayList<>(wrong);
+        for (StructurePiece p : pieces) { // its rooms and furniture pieces
+            BoundingBox b = p.getBoundingBox();
+            if (!wrong.contains(p) && wrong.stream().anyMatch(w -> w.getBoundingBox().minX() <= b.minX() && w.getBoundingBox().maxX() >= b.maxX()
+                    && w.getBoundingBox().minZ() <= b.minZ() && w.getBoundingBox().maxZ() >= b.maxZ())) victims.add(p);
+        }
+        removeWithContents(pieces, victims, centre);
+        CobbleRegions.LOG.info("[Cobble Regions] {}: left out {} Pokemon Center(s) of the other kind its village rolled", rq.label(), wrong.size());
+        return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
+    }
+
     /**
      * B-04: a map landmark (ruins, an observatory, a berry patch...) never stands on a road or a bridge. A route ends at
      * a landmark pad's rim (Places.snapToLandPads), so this is only a guard for a structure wider than its pad (logged:
@@ -432,16 +460,19 @@ public final class TownAssembly {
     }
 
     /**
-     * What a town's village lacks of its required pieces (rq.require, "a|b" = either): a Pokemon Center comes from the
-     * shared placer (gen/Centers, whichever Center template is installed), a mart from COBBLEVERSE's Poke Mart.
+     * What a town's village lacks of its required pieces (rq.require, "a|b" = either): a Pokemon Center of its town's kind
+     * (the red one, or its village style's from gen/Centers: Town.noCenter), a mart from COBBLEVERSE's Poke Mart.
      */
-    private static List<List<String>> missingBasics(StructureStart village, CobbleRegionsState.Request rq) {
+    private static List<List<String>> missingBasics(StructureStart village, CobbleRegionsState.Request rq, Town town) {
         StringBuilder names = new StringBuilder();
         for (StructurePiece p : village.getPieces()) if (p instanceof PoolElementStructurePiece pe) names.append(dev.cobbleregions.world.PieceNames.of(pe.getElement())).append(' ');
         List<List<String>> out = new ArrayList<>();
         for (String req : rq.require()) {
             boolean has = false;
-            for (String alt : req.toLowerCase(Locale.ROOT).split("\\|")) if (names.indexOf(alt) >= 0) { has = true; break; }
+            if (dev.cobbleregions.world.PieceKinds.isCenter(req)) // of the town's kind
+                has = village.getPieces().stream().map(dev.cobbleregions.world.PieceNames::of).anyMatch(n -> dev.cobbleregions.world.PieceKinds.isCenter(n)
+                        && dev.cobbleregions.world.PieceKinds.isRedCenter(n) != town.noCenter);
+            else for (String alt : req.toLowerCase(Locale.ROOT).split("\\|")) if (names.indexOf(alt) >= 0) { has = true; break; }
             if (has) continue;
             if (dev.cobbleregions.world.PieceKinds.isCenter(req)) out.add(List.of(dev.cobbleregions.gen.Centers.STRUCTURE.toString()));
             else if (req.contains("pokemart") && dev.cobbleregions.world.Availability.structure("cobbleregions:pokemart")) out.add(List.of("cobbleregions:pokemart"));
@@ -473,7 +504,9 @@ public final class TownAssembly {
             List<String> options = inserts.get(idx);
             Structure b = resolve(options, access, gen, state, chunk, random);
             if (b == null) { CobbleRegions.LOG.debug("[Cobble Regions] {}: none of {} is installed; skipping that building", rq.label(), options); continue; }
-            boolean isCenter = dev.cobbleregions.gen.Centers.STRUCTURE.equals(structures.getKey(b));
+            boolean anyCenter = dev.cobbleregions.gen.Centers.STRUCTURE.equals(structures.getKey(b));
+            boolean isCenter = anyCenter && (town == null || town.noCenter); // its village style's Center; otherwise the red one, the structure itself
+            List<StructurePiece> swapped = anyCenter ? wrongCenters(pieces, town) : List.of(); // the Center it takes the place of
             Holder<Biome> biome = isCenter ? biomeAt(gen, state, chunk, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ()) : null;
             StructureStart bs = isCenter ? centerOrInvalid(b, chunk, biome, null, templates) : generate(b, access, gen, state, templates, chunk);
             if (!bs.isValid()) { CobbleRegions.LOG.warn("[Cobble Regions] {}: {} could not be generated here; skipping it", rq.label(), structures.getKey(b)); continue; }
@@ -482,14 +515,16 @@ public final class TownAssembly {
             BoundingBox vb = new PiecesContainer(pieces).calculateBoundingBox();
             // Things the new building must not overlap: protected village pieces and buildings already inserted.
             List<BoundingBox> blocked = new ArrayList<>(placedFootprints);
-            for (StructurePiece p : pieces) if (p == centre || dev.cobbleregions.world.PieceKinds.isProtected(p)) blocked.add(p.getBoundingBox());
+            for (StructurePiece p : pieces) if ((p == centre || dev.cobbleregions.world.PieceKinds.isProtected(p)) && !swapped.contains(p)) blocked.add(p.getBoundingBox());
 
             StructurePiece host = null;
             int tx = 0, tz = 0, ty = 0;
             double overhang = 0;
             boolean tooBig = bb.getXSpan() > vb.getXSpan() * 0.8 && bb.getZSpan() > vb.getZSpan() * 0.8;
             if (!tooBig) {
-                for (StructurePiece cand : hostCandidates(pieces, centre, taken, bb)) {
+                List<StructurePiece> cands = new ArrayList<>(swapped);
+                cands.addAll(hostCandidates(pieces, centre, taken, bb));
+                for (StructurePiece cand : cands) {
                     BoundingBox hb = cand.getBoundingBox();
                     int cx = (hb.minX() + hb.maxX()) / 2, cz = (hb.minZ() + hb.maxZ()) / 2;
                     BoundingBox f = at(bb, cx, hb.minY(), cz);

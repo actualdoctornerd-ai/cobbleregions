@@ -91,7 +91,7 @@ public final class Availability {
     }
 
     /**
-     * A town's required piece patterns ("pokecenter|nurse_joy", "pokemart|department_store") without the ones no installed
+     * A town's required piece patterns ("pokecenter", "pokemart|department_store") without the ones no installed
      * source can provide: Cobblemon's villages have Centers but no marts; COBBLEVERSE (BCA) has both.
      */
     public static List<String> satisfiable(List<String> require) {

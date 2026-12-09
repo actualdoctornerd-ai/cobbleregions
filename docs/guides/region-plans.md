@@ -57,7 +57,8 @@ converter tables.
     packs fall back to BCA.
   - `themedVillage`: the BCA village used as the fallback instead of the default one (e.g. `bca:village/dark_small`).
   - `smallVillage`: BCA's small village (no big building in the middle).
-  - `noMart`: the games give the town no Poké Mart.
+  - `noMart`: the games give the town no Poké Mart, so it has none.
+  - `noCenter`: the games give the town no Pokémon Center, so it has its village style's Center instead of the red one.
   - `maxBuildings`: the building cap (Center, Mart, gym and swapped-in buildings count), instead of the default.
   - `center`: the Pokémon Center structure for a floating town, instead of the default one.
   - `townBiome`: the town's own biome when the games make it part of its character (instead of a flat stand-in).

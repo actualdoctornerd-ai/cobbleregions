@@ -1083,6 +1083,7 @@
       "towns": [
         {
           "name": "Pallet",
+          "noCenter": true,
           "x": 1.3879310344827587,
           "y": 5.145,
           "kind": "town",
@@ -27998,6 +27999,8 @@
       "towns": [
         {
           "name": "New Bark",
+          "noMart": true,
+          "noCenter": true,
           "x": 7.133333333333334,
           "y": 5.04,
           "kind": "town",
@@ -28074,6 +28077,7 @@
         },
         {
           "name": "Cianwood",
+          "noMart": true,
           "x": 1.1533333333333333,
           "y": 4.795,
           "kind": "city",
@@ -28088,6 +28092,7 @@
         },
         {
           "name": "Mahogany",
+          "noMart": true,
           "x": 5.3,
           "y": 2.135,
           "kind": "town",
@@ -55219,6 +55224,8 @@
       "towns": [
         {
           "name": "Littleroot",
+          "noMart": true,
+          "noCenter": true,
           "x": 2.3760000000000003,
           "y": 5.429362880886426,
           "kind": "town",
@@ -55254,6 +55261,7 @@
         },
         {
           "name": "Dewford",
+          "noMart": true,
           "x": 1.6560000000000001,
           "y": 6.836565096952908,
           "kind": "town",
@@ -55376,16 +55384,16 @@
         },
         {
           "name": "Pacifidlog",
+          "noMart": true,
           "x": 6.8999999999999995,
           "y": 5.429362880886426,
           "kind": "water town",
           "id": 15,
-          "biome": "O",
-          "center": "cobbleregions:pokecenter_wooden",
-          "why": "center: playtest 2026-12-01, \"use one of the other village centers, a very wooden one\" (Cobblemon's jungle-village Center, placed by id)."
+          "biome": "O"
         },
         {
           "name": "Ever Grande",
+          "noMart": true,
           "x": 10.692,
           "y": 4.875346260387811,
           "kind": "city",
@@ -94599,6 +94607,8 @@
       "towns": [
         {
           "name": "Twinleaf",
+          "noMart": true,
+          "noCenter": true,
           "x": 1.2,
           "y": 9.16452442159383,
           "kind": "town",
@@ -94674,6 +94684,7 @@
         },
         {
           "name": "Celestic",
+          "noMart": true,
           "x": 4.8,
           "y": 4.627249357326479,
           "kind": "town",
@@ -94780,6 +94791,7 @@
         },
         {
           "name": "Resort Area",
+          "noMart": true,
           "x": 8.299999999999999,
           "y": 3.7275064267352187,
           "kind": "town",
@@ -139513,6 +139525,8 @@
       "towns": [
         {
           "name": "Nuvema",
+          "noMart": true,
+          "noCenter": true,
           "x": 9.96875,
           "y": 9.464285714285714,
           "kind": "town",
@@ -139642,6 +139656,8 @@
         },
         {
           "name": "Anville",
+          "noMart": true,
+          "noCenter": true,
           "x": 0.30078125,
           "y": 1.7261904761904763,
           "kind": "town",

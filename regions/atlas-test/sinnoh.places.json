@@ -5,8 +5,7 @@
    "kind": "town",
    "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -53,14 +52,16 @@
    ],
    "gym": null,
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "noMart": true,
+   "noCenter": true
   },
   {
    "name": "Sandgem",
    "kind": "town",
    "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -115,7 +116,7 @@
    "kind": "big city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store",
     "department_store"
    ],
@@ -279,7 +280,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -364,7 +365,7 @@
    "kind": "town",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -420,7 +421,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -509,7 +510,7 @@
    "kind": "big city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store",
     "department_store"
    ],
@@ -675,7 +676,7 @@
    "kind": "town",
    "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -730,8 +731,7 @@
    "kind": "town",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -779,14 +779,15 @@
    ],
    "gym": null,
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "noMart": true
   },
   {
    "name": "Veilstone",
    "kind": "big city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store",
     "department_store"
    ],
@@ -956,7 +957,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1041,7 +1042,7 @@
    "kind": "city",
    "maxBuildings": 10,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1138,7 +1139,7 @@
    "kind": "city",
    "maxBuildings": 15,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1222,7 +1223,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1307,7 +1308,7 @@
    "kind": "town",
    "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1362,7 +1363,7 @@
    "kind": "town",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1418,8 +1419,7 @@
    "kind": "town",
    "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -1470,7 +1470,8 @@
      "terralith:valley_lodge"
     ]
    ],
-   "allow": []
+   "allow": [],
+   "noMart": true
   }
  ],
  "routes": [

@@ -97,7 +97,7 @@ class PlacesMixin:
                 for r, c in cells:
                     self.features[r][c] = 'T'
                     town_tiles[(r, c)] = t['name']
-                village = VILLAGE_STYLE.get(t['name']) or [FLOATING_TOWN_CENTER.get(t['name'], 'cobbleregions:pokecenter_wooden')]
+                village = VILLAGE_STYLE.get(t['name']) or [FLOATING_TOWN_CENTER.get(t['name'], 'cobbleregions:pokecenter')]
                 self.town_cells[t['name']] = cells
                 # No floating village ships with COBBLEVERSE: until Pacifidlog is built by hand (docs/BUILDINGS.md) it is its
                 # Pokemon Center alone on the water, with no mart.
@@ -155,15 +155,17 @@ class PlacesMixin:
                 cap += len(story)
                 self.report['notes'].append(f"{region}: {t['name']} building cap raised by {len(story)} for its story building(s) ({', '.join(story)}).")
             self.town_cells[t['name']] = cells
-            # Every town has a Pokemon Center and a mart; big cities the department store (Mega Mart).
-            # A town with "noMart" in the region maps (Pallet, as in the games) gets no mart.
-            require = ['pokecenter|nurse_joy'] + ([] if t.get('noMart') else ['pokemart|department_store']) + (['department_store'] if t['name'] in BIG_CITIES else [])
+            # Every town has a Pokemon Center: the red one (BCA's), or its village style's where the games have none
+            # ("noCenter" in the region maps). A mart only where the games have one (no "noMart"); big cities the
+            # department store (Mega Mart).
+            require = ['pokecenter'] + ([] if t.get('noMart') else ['pokemart|department_store']) + (['department_store'] if t['name'] in BIG_CITIES else [])
             self.towns.append({'name': t['name'], 'kind': 'big city' if t['name'] in BIG_CITIES else t['kind'], 'maxBuildings': cap, 'require': require,
                                **({'centre': [r0 + n / 2 + 1, c0 + n / 2 + 1]} if grown else {}),
                                'cells': [[r + 1, c + 1] for r, c in cells], 'village': village,
                                'gym': [gym] if gym else None, 'buildings': buildings, 'allow': [],
                                **({'city': city_build(t['name'])} if city_build(t['name']) else {}),
                                **({'noMart': True} if t.get('noMart') else {}),
+                               **({'noCenter': True} if t.get('noCenter') else {}),
                                **({'treeWood': t['treeWood']} if t.get('treeWood') else {}),
                                'region': region})
             if city_build(t['name']):

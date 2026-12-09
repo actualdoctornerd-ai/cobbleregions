@@ -222,7 +222,7 @@ final class CityPlanner {
         if (first == null && !pl.exits.isEmpty()) first = pl.exits.get(0);
         for (int k = 0; k < 2; k++) {
             boolean gym = k == 0;
-            if (gym ? m.gymPlot != null || !t.hasGym : !m.martPlots.isEmpty()) continue;
+            if (gym ? m.gymPlot != null || !t.hasGym : t.noMart || !m.martPlots.isEmpty()) continue;
             int side = gym ? 1 : -1, half = gym ? 28 : 14;
             int gx, gz;
             if (first != null) {

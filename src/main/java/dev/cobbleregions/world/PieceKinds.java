@@ -53,6 +53,9 @@ public final class PieceKinds {
 
     public static boolean isCenter(String n) { return has(n, CENTER); }
 
+    /** The red Pokemon Center (BCA's), not a village style's own. */
+    public static boolean isRedCenter(String n) { return isCenter(n) && n.contains("bca:"); }
+
     /** A fenced crop plot. */
     public static boolean isFarm(StructurePiece p) { return p instanceof PoolElementStructurePiece && has(name(p), FARM); }
 }

@@ -54,6 +54,13 @@ that session's screenshots (`2026-12-08_HH.MM.SS.png`, not in the repo).
 - **Size:** S
 - **Where:** `tools/atlas/places.py`, `regions/source/region-plans.json`
 
+### T-15 Centers and Marts as in the games
+- **Status:** fixed in code (claude, 2026-12-09), shows in new worlds, in-game check owed. A town has a Mart only where the
+  games have one (`noMart`). It has the red Center (BCA's), or its village style's Center where the games have none
+  (`noCenter`). Every town has a Center and a waystone. Unova is on hold.
+- **Size:** S
+- **Where:** `regions/source/region-plans.json`, `tools/atlas/places.py`, `gen/TownAssembly`
+
 ### K-16 Only COBBLEVERSE's assets
 - **Status:** fixed in code (claude, 2026-12-09), in-game check owed. Three add-on mods' buildings, village styles and NPC
   code are gone. Their Centers and Marts in the 13 city builds are out, and COBBLEVERSE's stand on those plots.

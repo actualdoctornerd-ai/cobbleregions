@@ -5,8 +5,7 @@
    "kind": "town",
    "maxBuildings": 10,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -52,14 +51,16 @@
    ],
    "gym": null,
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "noMart": true,
+   "noCenter": true
   },
   {
    "name": "Cherrygrove",
    "kind": "city",
    "maxBuildings": 12,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -113,7 +114,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -198,7 +199,7 @@
    "kind": "town",
    "maxBuildings": 12,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -255,7 +256,7 @@
    "kind": "big city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store",
     "department_store"
    ],
@@ -377,7 +378,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -469,7 +470,7 @@
    "kind": "city",
    "maxBuildings": 14,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -537,8 +538,7 @@
    "kind": "city",
    "maxBuildings": 12,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -614,15 +614,15 @@
     "cobbleverse:furio"
    ],
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "noMart": true
   },
   {
    "name": "Mahogany",
    "kind": "town",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -672,14 +672,15 @@
     "cobbleverse:alfredo"
    ],
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "noMart": true
   },
   {
    "name": "Blackthorn",
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -764,7 +765,7 @@
    "kind": "town",
    "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy"
+    "pokecenter"
    ],
    "centre": [
     37.0,
@@ -811,14 +812,15 @@
     ]
    ],
    "allow": [],
-   "noMart": true
+   "noMart": true,
+   "noCenter": true
   },
   {
    "name": "Viridian",
    "kind": "city",
    "maxBuildings": 14,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -902,7 +904,7 @@
    "kind": "city",
    "maxBuildings": 15,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -986,7 +988,7 @@
    "kind": "city",
    "maxBuildings": 15,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1070,7 +1072,7 @@
    "kind": "town",
    "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1125,7 +1127,7 @@
    "kind": "city",
    "maxBuildings": 13,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1209,7 +1211,7 @@
    "kind": "big city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store",
     "department_store"
    ],
@@ -1375,7 +1377,7 @@
    "kind": "big city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store",
     "department_store"
    ],
@@ -1545,7 +1547,7 @@
    "kind": "city",
    "maxBuildings": 15,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1629,7 +1631,7 @@
    "kind": "town",
    "maxBuildings": 10,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "centre": [

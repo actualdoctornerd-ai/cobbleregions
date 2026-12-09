@@ -31,6 +31,8 @@ public final class Town {
     public boolean onWater;
     /** The games give it no Poke Mart (Pallet): one its village rolls is left out. */
     public boolean noMart;
+    /** The games give it no Pokemon Center (Pallet): it has its village style's Center instead of the red one (BCA's). */
+    public boolean noCenter;
     /** The wood its trees are made of (places.json "treeWood", e.g. "pale_oak"), or null; see gen/TownWood. */
     public String treeWood;
     /** Short narrow roads from each route's end to the nearest village street: {ax, az, bx, bz}, with the route. */

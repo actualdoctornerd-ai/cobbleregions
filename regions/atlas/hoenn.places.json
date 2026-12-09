@@ -5,8 +5,7 @@
    "kind": "town",
    "maxBuildings": 10,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -53,14 +52,16 @@
    ],
    "gym": null,
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "noMart": true,
+   "noCenter": true
   },
   {
    "name": "Oldale",
    "kind": "town",
    "maxBuildings": 12,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -115,7 +116,7 @@
    "kind": "city",
    "maxBuildings": 14,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -199,7 +200,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -321,8 +322,7 @@
    "kind": "town",
    "maxBuildings": 11,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -370,14 +370,15 @@
     "cobbleverse:rudi"
    ],
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "noMart": true
   },
   {
    "name": "Slateport",
    "kind": "big city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store",
     "department_store"
    ],
@@ -445,7 +446,7 @@
    "kind": "city",
    "maxBuildings": 15,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -566,7 +567,7 @@
    "kind": "town",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -622,7 +623,7 @@
    "kind": "town",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -680,7 +681,7 @@
    "kind": "town",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -736,7 +737,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -821,7 +822,7 @@
    "kind": "big city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store",
     "department_store"
    ],
@@ -937,7 +938,7 @@
    "kind": "city",
    "maxBuildings": 12,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1021,7 +1022,7 @@
    "kind": "city",
    "maxBuildings": 0,
    "require": [
-    "pokecenter|nurse_joy",
+    "pokecenter",
     "pokemart|department_store"
    ],
    "cells": [
@@ -1126,7 +1127,7 @@
     ]
    ],
    "village": [
-    "cobbleregions:pokecenter_wooden"
+    "cobbleregions:pokecenter"
    ],
    "gym": null,
    "buildings": [],
@@ -1137,8 +1138,7 @@
    "kind": "city",
    "maxBuildings": 15,
    "require": [
-    "pokecenter|nurse_joy",
-    "pokemart|department_store"
+    "pokecenter"
    ],
    "cells": [
     [
@@ -1184,7 +1184,8 @@
    ],
    "gym": null,
    "buildings": [],
-   "allow": []
+   "allow": [],
+   "noMart": true
   }
  ],
  "routes": [
