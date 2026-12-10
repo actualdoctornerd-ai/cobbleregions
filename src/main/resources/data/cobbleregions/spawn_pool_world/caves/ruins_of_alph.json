@@ -34,6 +34,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "ruins_of_alph-cofagrigus",
+   "type": "pokemon",
+   "pokemon": "cofagrigus",
+   "bucket": "common",
+   "level": "34-48",
+   "weight": 22.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ruins_of_alph"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "ruins_of_alph-sigilyph",
    "type": "pokemon",
    "pokemon": "sigilyph",
@@ -64,6 +79,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "ruins_of_alph-golurk",
+   "type": "pokemon",
+   "pokemon": "golurk",
+   "bucket": "common",
+   "level": "43-48",
+   "weight": 22.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ruins_of_alph"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "ruins_of_alph-elgyem",
    "type": "pokemon",
    "pokemon": "elgyem",
@@ -79,42 +109,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "ruins_of_alph-golurk",
-   "type": "pokemon",
-   "pokemon": "golurk",
-   "bucket": "ultra-rare",
-   "level": "43-48",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/ruins_of_alph"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "ruins_of_alph-cofagrigus",
-   "type": "pokemon",
-   "pokemon": "cofagrigus",
-   "bucket": "ultra-rare",
-   "level": "34-48",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/ruins_of_alph"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "ruins_of_alph-beheeyem",
    "type": "pokemon",
    "pokemon": "beheeyem",
-   "bucket": "ultra-rare",
+   "bucket": "common",
    "level": "42-49",
-   "weight": 2.0,
+   "weight": 22.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ruins_of_alph"

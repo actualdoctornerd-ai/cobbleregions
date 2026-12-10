@@ -32,12 +32,17 @@ public final class ShapeFunctions {
      *  roof. None near a surface mouth (its open cut). Carvers skip it (CarverGuardMixin) and features can't hollow it
      *  (FeatureGuard), so no later pass has to plug holes into our caves. */
     public static final int ROOF_SHELL = 4;
+    /** A cavern's roof shell and floor shell. A round cave's walls are steep, so a thin shell over each column came apart
+     *  into slabs hanging in the air where a vanilla cave or a carver ran by behind them (Dragon's Den, C-28). */
+    public static int cavernRoof(Column c) { return c.cavern().round > 0 ? CAVERN_ROUND_ROOF : ROOF_SHELL; }
+    public static int cavernBed(Column c) { return c.cavern().round > 0 ? 8 : FLOOR_SHELL; }
+    private static final int CAVERN_ROUND_ROOF = 16;
     public static boolean roofShell(Column c, int y) {
         if (!(y <= c.shellTop())) return false;   // never above the ground (C-09; false where shellTop is NaN)
         // over a natural chamber (and its trails and grottos): the rock right above its roof
         if (c.hallStyle() != null && y >= Math.ceil(c.hallTop()) && y < c.hallTop() + ROOF_SHELL) return true;
         // over a cavern's roof (always CAVERN_COVER under the ground, so the shell stays under it)
-        if (c.cavern() != null && y >= Math.ceil(c.cavernTop()) && y < c.cavernTop() + ROOF_SHELL) return true;
+        if (c.cavern() != null && y >= Math.ceil(c.cavernTop()) && y < c.cavernTop() + cavernRoof(c)) return true;
         if (c.tunnel() == null || !c.tunnel().isCave()) return false;
         // in a chamber the chamber's roof is the roof: the route's own stood there as a tube (Mt. Silver, C-23)
         if (inChamber(c)) return false;
@@ -110,7 +115,7 @@ public final class ShapeFunctions {
     public static boolean cavernShell(Column c, int y) {
         if (c.cavern() == null || !(y <= c.shellTop())) return false;
         double f = Math.floor(c.cavernFloor());
-        return y < f && y >= f - FLOOR_SHELL;
+        return y < f && y >= f - cavernBed(c);
     }
 
     /** How much of the natural density to keep: 1 away from towns/roads, 1 - weight on them. */

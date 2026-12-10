@@ -19,12 +19,72 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "union_cave-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "common",
+   "level": "22-46",
+   "weight": 12.15,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "union_cave-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "common",
+   "level": "41-54",
+   "weight": 5.47,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "union_cave-geodude",
    "type": "pokemon",
    "pokemon": "geodude",
    "bucket": "common",
-   "level": "20-30",
+   "level": "20-29",
    "weight": 23.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "union_cave-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 10.35,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "union_cave-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "35-50",
+   "weight": 4.66,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -38,8 +98,23 @@
    "type": "pokemon",
    "pokemon": "sandshrew",
    "bucket": "common",
-   "level": "20-30",
+   "level": "20-26",
    "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "union_cave-sandslash",
+   "type": "pokemon",
+   "pokemon": "sandslash",
+   "bucket": "common",
+   "level": "22-45",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -67,9 +142,9 @@
    "id": "union_cave-raticate",
    "type": "pokemon",
    "pokemon": "raticate",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-41",
-   "weight": 10.0,
+   "weight": 7.65,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -94,42 +169,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "union_cave-golbat",
+   "id": "union_cave-steelix",
    "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "uncommon",
-   "level": "22-46",
-   "weight": 7.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "union_cave-graveler",
-   "type": "pokemon",
-   "pokemon": "graveler",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 12.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "union_cave-sandslash",
-   "type": "pokemon",
-   "pokemon": "sandslash",
-   "bucket": "rare",
-   "level": "22-45",
-   "weight": 10.0,
+   "pokemon": "steelix",
+   "bucket": "common",
+   "level": "34-51",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -154,12 +199,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "union_cave-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "union_cave-wimpod",
    "type": "pokemon",
    "pokemon": "wimpod",
    "bucket": "rare",
    "level": "20-25",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "union_cave-golisopod",
+   "type": "pokemon",
+   "pokemon": "golisopod",
+   "bucket": "rare",
+   "level": "30-53",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -184,6 +259,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "union_cave-carracosta",
+   "type": "pokemon",
+   "pokemon": "carracosta",
+   "bucket": "rare",
+   "level": "37-50",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "union_cave-roggenrola",
    "type": "pokemon",
    "pokemon": "roggenrola",
@@ -199,72 +289,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "union_cave-steelix",
+   "id": "union_cave-boldore",
    "type": "pokemon",
-   "pokemon": "steelix",
+   "pokemon": "boldore",
    "bucket": "rare",
-   "level": "34-51",
-   "weight": 3.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "union_cave-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "rare",
-   "level": "41-54",
-   "weight": 3.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "union_cave-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "ultra-rare",
-   "level": "34-50",
-   "weight": 6.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "union_cave-swoobat",
-   "type": "pokemon",
-   "pokemon": "swoobat",
-   "bucket": "ultra-rare",
-   "level": "27-43",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "union_cave-golisopod",
-   "type": "pokemon",
-   "pokemon": "golisopod",
-   "bucket": "ultra-rare",
-   "level": "30-53",
-   "weight": 2.0,
+   "level": "25-39",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -277,39 +307,9 @@
    "id": "union_cave-gigalith",
    "type": "pokemon",
    "pokemon": "gigalith",
-   "bucket": "ultra-rare",
-   "level": "34-52",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "union_cave-carracosta",
-   "type": "pokemon",
-   "pokemon": "carracosta",
-   "bucket": "ultra-rare",
-   "level": "37-50",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "union_cave-boldore",
-   "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "ultra-rare",
-   "level": "25-39",
-   "weight": 2.0,
+   "bucket": "rare",
+   "level": "35-52",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -348,6 +348,35 @@
    "spawnablePositionType": "fishing"
   },
   {
+   "id": "union_cave-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "20-54",
+   "weight": 38.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "union_cave-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "20-54",
+   "weight": 38.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
    "id": "union_cave-goldeen-water",
    "type": "pokemon",
    "pokemon": "goldeen",
@@ -369,6 +398,35 @@
    "bucket": "common",
    "level": "20-32",
    "weight": 47.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "union_cave-seaking-water",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "common",
+   "level": "33-45",
+   "weight": 21.15,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "union_cave-seaking-rod",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "common",
+   "level": "33-45",
+   "weight": 21.15,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -411,7 +469,7 @@
    "pokemon": "quagsire",
    "bucket": "common",
    "level": "20-43",
-   "weight": 37.0,
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -426,7 +484,7 @@
    "pokemon": "quagsire",
    "bucket": "common",
    "level": "20-43",
-   "weight": 37.0,
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -464,11 +522,40 @@
    "spawnablePositionType": "fishing"
   },
   {
+   "id": "union_cave-tentacruel-water",
+   "type": "pokemon",
+   "pokemon": "tentacruel",
+   "bucket": "common",
+   "level": "30-52",
+   "weight": 9.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "union_cave-tentacruel-rod",
+   "type": "pokemon",
+   "pokemon": "tentacruel",
+   "bucket": "common",
+   "level": "30-52",
+   "weight": 9.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/union_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
    "id": "union_cave-krabby-water",
    "type": "pokemon",
    "pokemon": "krabby",
    "bucket": "common",
-   "level": "20-33",
+   "level": "20-32",
    "weight": 20.0,
    "condition": {
     "biomes": [
@@ -483,7 +570,7 @@
    "type": "pokemon",
    "pokemon": "krabby",
    "bucket": "common",
-   "level": "20-33",
+   "level": "20-32",
    "weight": 20.0,
    "condition": {
     "biomes": [
@@ -493,12 +580,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "union_cave-seaking-water",
+   "id": "union_cave-kingler-water",
    "type": "pokemon",
-   "pokemon": "seaking",
-   "bucket": "uncommon",
-   "level": "33-45",
-   "weight": 7.0,
+   "pokemon": "kingler",
+   "bucket": "common",
+   "level": "28-48",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -508,12 +595,12 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "union_cave-seaking-rod",
+   "id": "union_cave-kingler-rod",
    "type": "pokemon",
-   "pokemon": "seaking",
-   "bucket": "uncommon",
-   "level": "33-45",
-   "weight": 7.0,
+   "pokemon": "kingler",
+   "bucket": "common",
+   "level": "28-48",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -551,64 +638,6 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "union_cave-gyarados-water",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "rare",
-   "level": "20-54",
-   "weight": 42.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "union_cave-gyarados-rod",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "rare",
-   "level": "20-54",
-   "weight": 42.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "union_cave-tentacruel-water",
-   "type": "pokemon",
-   "pokemon": "tentacruel",
-   "bucket": "rare",
-   "level": "30-52",
-   "weight": 3.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "union_cave-tentacruel-rod",
-   "type": "pokemon",
-   "pokemon": "tentacruel",
-   "bucket": "rare",
-   "level": "30-52",
-   "weight": 3.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "union_cave-staryu-water",
    "type": "pokemon",
    "pokemon": "staryu",
@@ -638,41 +667,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "union_cave-kingler-water",
-   "type": "pokemon",
-   "pokemon": "kingler",
-   "bucket": "rare",
-   "level": "28-48",
-   "weight": 3.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "union_cave-kingler-rod",
-   "type": "pokemon",
-   "pokemon": "kingler",
-   "bucket": "rare",
-   "level": "28-48",
-   "weight": 3.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/union_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "union_cave-starmie-water",
    "type": "pokemon",
    "pokemon": "starmie",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "29-52",
-   "weight": 2.0,
+   "weight": 1.35,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"
@@ -685,9 +685,9 @@
    "id": "union_cave-starmie-rod",
    "type": "pokemon",
    "pokemon": "starmie",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "29-52",
-   "weight": 2.0,
+   "weight": 1.35,
    "condition": {
     "biomes": [
      "cobbleregions:cave/union_cave"

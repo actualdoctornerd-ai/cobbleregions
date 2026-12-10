@@ -8,8 +8,38 @@
    "type": "pokemon",
    "pokemon": "geodude",
    "bucket": "common",
-   "level": "20-30",
+   "level": "20-29",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "35-50",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -34,12 +64,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_central-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "common",
+   "level": "34-51",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_central-bronzor",
    "type": "pokemon",
    "pokemon": "bronzor",
    "bucket": "common",
    "level": "20-30",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-bronzong",
+   "type": "pokemon",
+   "pokemon": "bronzong",
+   "bucket": "common",
+   "level": "33-50",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -64,6 +124,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_central-hippowdon",
+   "type": "pokemon",
+   "pokemon": "hippowdon",
+   "bucket": "common",
+   "level": "34-53",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_central-cubone",
    "type": "pokemon",
    "pokemon": "cubone",
@@ -79,12 +154,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "grand_underground_central-graveler",
+   "id": "grand_underground_central-marowak",
    "type": "pokemon",
-   "pokemon": "graveler",
-   "bucket": "uncommon",
-   "level": "25-39",
-   "weight": 10.0,
+   "pokemon": "marowak",
+   "bucket": "common",
+   "level": "28-43",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -100,6 +175,36 @@
    "bucket": "uncommon",
    "level": "20-35",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-rhydon",
+   "type": "pokemon",
+   "pokemon": "rhydon",
+   "bucket": "uncommon",
+   "level": "42-49",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-rhyperior",
+   "type": "pokemon",
+   "pokemon": "rhyperior",
+   "bucket": "uncommon",
+   "level": "52-57",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -129,7 +234,22 @@
    "pokemon": "lairon",
    "bucket": "uncommon",
    "level": "32-43",
-   "weight": 10.0,
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-aggron",
+   "type": "pokemon",
+   "pokemon": "aggron",
+   "bucket": "uncommon",
+   "level": "42-53",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -143,8 +263,23 @@
    "type": "pokemon",
    "pokemon": "phanpy",
    "bucket": "uncommon",
-   "level": "20-33",
+   "level": "20-29",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-donphan",
+   "type": "pokemon",
+   "pokemon": "donphan",
+   "bucket": "uncommon",
+   "level": "25-50",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -169,12 +304,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_central-claydol",
+   "type": "pokemon",
+   "pokemon": "claydol",
+   "bucket": "uncommon",
+   "level": "36-50",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_central-trapinch",
    "type": "pokemon",
    "pokemon": "trapinch",
    "bucket": "uncommon",
    "level": "20-29",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-vibrava",
+   "type": "pokemon",
+   "pokemon": "vibrava",
+   "bucket": "uncommon",
+   "level": "35-40",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-flygon",
+   "type": "pokemon",
+   "pokemon": "flygon",
+   "bucket": "uncommon",
+   "level": "45-52",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -202,9 +382,39 @@
    "id": "grand_underground_central-larvitar",
    "type": "pokemon",
    "pokemon": "larvitar",
-   "bucket": "rare",
+   "bucket": "ultra-rare",
    "level": "20-30",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "30-54",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -217,9 +427,39 @@
    "id": "grand_underground_central-beldum",
    "type": "pokemon",
    "pokemon": "beldum",
-   "bucket": "rare",
-   "level": "20-30",
+   "bucket": "ultra-rare",
+   "level": "20-25",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-metang",
+   "type": "pokemon",
+   "pokemon": "metang",
+   "bucket": "ultra-rare",
+   "level": "20-44",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-metagross",
+   "type": "pokemon",
+   "pokemon": "metagross",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -233,8 +473,23 @@
    "type": "pokemon",
    "pokemon": "sandshrew",
    "bucket": "rare",
-   "level": "20-30",
+   "level": "20-26",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-sandslash",
+   "type": "pokemon",
+   "pokemon": "sandslash",
+   "bucket": "rare",
+   "level": "22-45",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -259,12 +514,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_central-gliscor",
+   "type": "pokemon",
+   "pokemon": "gliscor",
+   "bucket": "rare",
+   "level": "38-51",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_central-teddiursa",
    "type": "pokemon",
    "pokemon": "teddiursa",
    "bucket": "rare",
    "level": "20-33",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-ursaring",
+   "type": "pokemon",
+   "pokemon": "ursaring",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-ursaluna",
+   "type": "pokemon",
+   "pokemon": "ursaluna",
+   "bucket": "rare",
+   "level": "55-65",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -289,6 +589,36 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_central-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_central-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "35-52",
+   "weight": 2.03,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_central"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_central-nacli",
    "type": "pokemon",
    "pokemon": "nacli",
@@ -304,207 +634,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "grand_underground_central-rhydon",
+   "id": "grand_underground_central-naclstack",
    "type": "pokemon",
-   "pokemon": "rhydon",
+   "pokemon": "naclstack",
    "bucket": "rare",
-   "level": "42-49",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-marowak",
-   "type": "pokemon",
-   "pokemon": "marowak",
-   "bucket": "rare",
-   "level": "28-43",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "ultra-rare",
-   "level": "34-50",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-steelix",
-   "type": "pokemon",
-   "pokemon": "steelix",
-   "bucket": "ultra-rare",
-   "level": "34-51",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-bronzong",
-   "type": "pokemon",
-   "pokemon": "bronzong",
-   "bucket": "ultra-rare",
-   "level": "33-50",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-hippowdon",
-   "type": "pokemon",
-   "pokemon": "hippowdon",
-   "bucket": "ultra-rare",
-   "level": "34-53",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-aggron",
-   "type": "pokemon",
-   "pokemon": "aggron",
-   "bucket": "ultra-rare",
-   "level": "42-53",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-donphan",
-   "type": "pokemon",
-   "pokemon": "donphan",
-   "bucket": "ultra-rare",
-   "level": "25-50",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-claydol",
-   "type": "pokemon",
-   "pokemon": "claydol",
-   "bucket": "ultra-rare",
-   "level": "36-50",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-pupitar",
-   "type": "pokemon",
-   "pokemon": "pupitar",
-   "bucket": "ultra-rare",
-   "level": "30-54",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-tyranitar",
-   "type": "pokemon",
-   "pokemon": "tyranitar",
-   "bucket": "ultra-rare",
-   "level": "55-65",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-metang",
-   "type": "pokemon",
-   "pokemon": "metang",
-   "bucket": "ultra-rare",
-   "level": "20-44",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-metagross",
-   "type": "pokemon",
-   "pokemon": "metagross",
-   "bucket": "ultra-rare",
-   "level": "55-65",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-gigalith",
-   "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "ultra-rare",
-   "level": "34-52",
-   "weight": 10.0,
+   "level": "24-36",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"
@@ -517,144 +652,9 @@
    "id": "grand_underground_central-garganacl",
    "type": "pokemon",
    "pokemon": "garganacl",
-   "bucket": "ultra-rare",
-   "level": "38-50",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-vibrava",
-   "type": "pokemon",
-   "pokemon": "vibrava",
    "bucket": "rare",
-   "level": "35-40",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-sandslash",
-   "type": "pokemon",
-   "pokemon": "sandslash",
-   "bucket": "ultra-rare",
-   "level": "22-45",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-gliscor",
-   "type": "pokemon",
-   "pokemon": "gliscor",
-   "bucket": "ultra-rare",
-   "level": "38-51",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-ursaring",
-   "type": "pokemon",
-   "pokemon": "ursaring",
-   "bucket": "ultra-rare",
-   "level": "30-50",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-boldore",
-   "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "ultra-rare",
-   "level": "25-39",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-naclstack",
-   "type": "pokemon",
-   "pokemon": "naclstack",
-   "bucket": "ultra-rare",
-   "level": "24-36",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-rhyperior",
-   "type": "pokemon",
-   "pokemon": "rhyperior",
-   "bucket": "ultra-rare",
-   "level": "44-54",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-flygon",
-   "type": "pokemon",
-   "pokemon": "flygon",
-   "bucket": "ultra-rare",
-   "level": "45-52",
-   "weight": 2.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_central"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_central-ursaluna",
-   "type": "pokemon",
-   "pokemon": "ursaluna",
-   "bucket": "ultra-rare",
-   "level": "55-65",
-   "weight": 2.5,
+   "level": "38-50",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_central"

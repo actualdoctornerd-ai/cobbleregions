@@ -14,21 +14,21 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A floating town's ground (Pacifidlog): bamboo plank rafts level with the sea, framed with stripped bamboo and floating
- * on bamboo posts, joined by walkways. The middle one carries the Pokemon Center; the others are house lots, left empty
+ * on the water, joined by walkways. The middle one carries the Pokemon Center; the others are house lots, left empty
  * for houses built by hand. Only water, air and plants are replaced, so a building on a raft is never touched.
  */
 public final class WaterDecks {
     private WaterDecks() {}
 
-    private static final int MARGIN = 3;
+    private static final int MARGIN = 2;
 
     /** The rafts round the town's centre: {x, z, half-width along x, along z}. The first is the Center's. */
-    private static final int[][] RAFTS = {{0, 0, 17, 17},
-            {-50, -50, 10, 8}, {0, -48, 12, 9}, {50, -46, 9, 11}, {-50, 0, 9, 12}, {52, 2, 12, 9}, {-46, 50, 11, 9}, {2, 50, 9, 10}, {48, 48, 10, 10}};
+    private static final int[][] RAFTS = {{0, 0, 13, 13},
+            {-38, -38, 8, 6}, {0, -37, 9, 7}, {38, -35, 7, 8}, {-38, 0, 7, 9}, {40, 2, 9, 7}, {-35, 38, 8, 7}, {2, 38, 7, 8}, {37, 37, 8, 8}};
     /** The walkways between them: {from x, from z, to x, to z} along their middle line. */
-    private static final int[][] WALKS = {{0, -39, 0, -17}, {2, 17, 2, 40}, {-41, 0, -17, 0}, {17, 2, 40, 2},
-            {-40, -48, -12, -48}, {12, -47, 41, -47}, {-35, 50, -7, 50}, {11, 49, 38, 49}, {-50, -42, -50, -12}, {50, 11, 50, 38}};
-    private static final int EXTENT = 70;
+    private static final int[][] WALKS = {{0, -30, 0, -13}, {2, 13, 2, 30}, {-31, 0, -13, 0}, {13, 2, 31, 2},
+            {-30, -37, -9, -37}, {9, -36, 31, -36}, {-27, 38, -5, 38}, {9, 37, 29, 37}, {-38, -32, -38, -9}, {40, 9, 40, 29}};
+    private static final int EXTENT = 60;
 
     public static void place(CobbleRegionsState s, WorldGenLevel level, ChunkPos cp) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
@@ -55,9 +55,6 @@ public final class WaterDecks {
             int in = Math.min(Math.min(x - minX, maxX - x), Math.min(z - minZ, maxZ - z));
             set(level, m, x, y, z, corner ? POST : edgeX ? log(Direction.Axis.Z) : edgeZ ? log(Direction.Axis.X)
                     : (in == 1 ? Blocks.BAMBOO_MOSAIC : Blocks.BAMBOO_PLANKS).defaultBlockState());
-            // floats: posts down into the water at the corners and every 5 blocks along the frame
-            if (corner || in == 0 && Math.floorMod(edgeX ? z - minZ : x - minX, 5) == 0)
-                for (int k = 1; k <= 3; k++) set(level, m, x, y - k, z, POST);
             if (corner) {
                 set(level, m, x, y + 1, z, Blocks.BAMBOO_FENCE.defaultBlockState());
                 set(level, m, x, y + 2, z, Blocks.LANTERN.defaultBlockState());
@@ -65,7 +62,7 @@ public final class WaterDecks {
         }
     }
 
-    /** A walkway three wide: planks between two bamboo beams, on a pair of posts every 6 blocks. */
+    /** A walkway three wide: planks between two bamboo beams, afloat like the rafts (T-34: no posts under either). */
     private static void walk(WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, int minX, int minZ, int maxX, int maxZ, int y, boolean alongX) {
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ(), x1 = x0 + 15, z1 = z0 + 15;
         for (int x = Math.max(minX, x0); x <= Math.min(maxX, x1); x++) for (int z = Math.max(minZ, z0); z <= Math.min(maxZ, z1); z++) {
@@ -73,7 +70,6 @@ public final class WaterDecks {
             m.set(x, y, z);
             if (!open(level.getBlockState(m))) continue;   // the raft it runs onto
             level.setBlock(m, side ? log(alongX ? Direction.Axis.X : Direction.Axis.Z) : Blocks.BAMBOO_PLANKS.defaultBlockState(), 2);
-            if (side && Math.floorMod(alongX ? x - minX : z - minZ, 6) == 3) for (int k = 1; k <= 3; k++) set(level, m, x, y - k, z, POST);
         }
     }
 

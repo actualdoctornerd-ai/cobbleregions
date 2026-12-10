@@ -1,6 +1,7 @@
 """Re-read the generated templates and sanity-check them (format, jigsaw, walkability)."""
 import glob, math, os, sys, zipfile
 from collections import deque
+import villagers as VW
 from nbt_io import read_file, read_zip_member, voxels
 COBBLEVERSE_SERVER = os.environ.get('COBBLEVERSE_SERVER', '')  # a COBBLEVERSE server folder (mods/, datapacks/, versions/); see docs/guides/structures.md
 
@@ -60,7 +61,7 @@ def ref_names():
 def passable(n):
     if n is not None and 'sea_lantern' in n:      # full block, despite the 'lantern' substring
         return False
-    return n is None or any(t in n for t in PASS)
+    return n is None or any(t in n for t in PASS) or VW.kind(n) == 'air'          # (grass and flowers too)
 
 def walk(root, ladders=True, start=None):
     """Flood-fill player positions from just outside the front door."""
@@ -187,8 +188,90 @@ def check_city_layout(path, allowed):
     print('  size', r['size'], 'blocks', len(r['blocks']), 'entities', len(r.get('entities', [])),
           'DataVersion', r['DataVersion'], 'max y', sy - 1)
     print('  base layer %d/%d, jigsaws left %d, lanterns %d, unknown ids: %s' % (base, sx * sz, jig, lamps, bad or 'none'))
+    for line in life_checks(r, rep):
+        print('  ' + line)
     print('  from the street: %d/%d buildings entered and climbed to the roof%s' % (
         ok, len(rep['buildings']), ('; ' + '; '.join(fails)) if fails else ''))
+
+
+JOBS = {'farmer': 'composter', 'fisherman': 'barrel', 'butcher': 'smoker', 'shepherd': 'loom', 'librarian': 'lectern',
+        'cartographer': 'cartography_table', 'fletcher': 'fletching_table'}
+
+
+def life_checks(root, rep):
+    """What the people of a city need: floors a villager can walk, doors and stairs two wide, stalls that are manned and
+    look away from the buildings, battle courts, stages with room for an audience."""
+    pal = root['palette']
+    vox = {tuple(b['pos']): pal[b['state']] for b in root['blocks']}
+    name = lambda x, y, z: vox[(x, y, z)]['Name'].split(':')[1] if (x, y, z) in vox else 'air'
+    solid_ = VW.cells_of((p, s['Name'], s.get('Properties')) for p, s in vox.items())
+    starts = [(x, 1, z) for x0, z0, w, d in rep['walks'] for x in range(x0, x0 + w) for z in range(z0, z0 + d)]
+    reach = VW.walk(solid_, starts)
+    floor = cut = single = double = narrow_ = wide = 0
+    rooms_ = []
+    for b in rep['buildings']:
+        x0, z0, w, d = b['x'], b['z'], b['w'], b['d']
+        f, parts = VW.rooms(solid_, (x0, z0, w, d), reach, b['roof_y'] + 1)
+        floor += len(f)
+        cut += sum(map(len, parts))
+        rooms_ += [(len(q), b['id'], b['design'], min(q)) for q in parts if len(q) >= 3]
+        for x in range(x0, x0 + w):
+            for z in range(z0, z0 + d):
+                for y in range(1, b['roof_y'] + 1):
+                    s = vox.get((x, y, z))
+                    if s is None:
+                        continue
+                    n, p = s['Name'], s.get('Properties', {})
+                    side = DIRV.get(p.get('facing'))
+                    if side and (n.endswith('_door') and p.get('half') == 'lower' or n == 'minecraft:stone_brick_stairs' and p.get('half') == 'bottom'):
+                        if not n.endswith('_door') and (x, y + 1, z) not in reach:
+                            continue                            # (a cornice, not stairs)
+                        pair = any(vox.get((x + a * side[1], y, z + a * side[0]), {}).get('Name') == n for a in (1, -1))
+                        if n.endswith('_door'):
+                            single, double = single + (not pair), double + pair
+                        else:
+                            narrow_, wide = narrow_ + (not pair), wide + pair
+    rooms_.sort(reverse=True)
+    yield 'villagers walk %.1f %% of the indoor floor (%d of %d); rooms cut off: %s' % (
+        100.0 * (floor - cut) / max(1, floor), floor - cut, floor, rooms_ or 'none')
+    yield 'doors two wide %d, one wide %d; stair steps two wide %d, one wide %d' % (double // 2, single, wide, narrow_)
+    built = [(b['x'], b['z'], b['w'], b['d']) for b in rep['buildings'] + rep['specials']]
+    faults = []
+    ents = {}
+    for e in root.get('entities', []):
+        ents[tuple(int(c) for c in e['blockPos'])] = e['nbt']
+    for x, z, face, trade in rep.get('stalls', []):
+        fx, fz = DIRV[face]
+        near = []
+        for a, b, w, d in built:
+            px, pz = min(max(x, a), a + w - 1) - x, min(max(z, b), b + d - 1) - z
+            ahead = px * fx + pz * fz
+            near.append(((px * px + pz * pz) ** 0.5, ahead > 0 and ahead >= max(abs(px), abs(pz))))
+        close = min(near)[0] if near else 99
+        if close < 30 and all(front for dist, front in near if dist < close + 3):      # (a margin round the lots)
+            faults.append('stall at %d,%d faces a building' % (x, z))
+        if name(x + fx, 1, z + fz) != JOBS[trade]:
+            faults.append('stall at %d,%d has no %s' % (x, z, JOBS[trade]))
+        for k in (-1, 0, 1):
+            n = name(x + fx - fz * k, 2, z + fz + fx * k)
+            if solid('minecraft:' + n) and n not in ('air', 'candle', 'bookstack', 'sea_pickle', 'salmon_trophy'):
+                faults.append('stall at %d,%d has a %s on its counter' % (x, z, n))
+        v = ents.get((x, 1, z))
+        if not v or str(v.get('VillagerData', {}).get('profession')) != 'minecraft:' + trade:
+            faults.append('stall at %d,%d has no keeper' % (x, z))
+        if (x, 1, z) not in reach:
+            faults.append('stall at %d,%d: its keeper is shut in' % (x, z))
+    sides = [f for _, _, f, _ in rep.get('stalls', [])]
+    yield 'stalls %d, facing %s; faults: %s' % (len(sides), {k: sides.count(k) for k in sorted(set(sides))}, '; '.join(faults) or 'none')
+    laid = sum('court' in p['features'] for p in rep.get('parks', [])) + sum('court' in s['as'] for s in rep['specials'])
+    stages, shut = 0, 0
+    for (x, y, z), s in vox.items():
+        if s['Name'] == 'minecraft:spruce_stairs' and y == 1:
+            dx, dz = DIRV[s['Properties']['facing']]
+            if name(x + dx, 1, z + dz) == 'spruce_planks' and name(x + 2 * dx, 1, z + 2 * dz) == 'spruce_planks':
+                stages += 1
+                shut += any(name(x - k * dx, yy, z - k * dz) != 'air' for k in (1, 2) for yy in (1, 2))
+    yield 'battle courts %d; stages %d, with no open floor before them %d' % (laid + len(rep.get('courts', [])), stages // 3, shut)
 
 
 # =================================================================== detail correctness checks
@@ -237,6 +320,13 @@ def solid(n):
     return True
 
 
+SCREENS = ('monitor', 'pc', 'healing_machine')
+
+
+def s_cauldron(n):
+    return n.endswith('cauldron')
+
+
 def detail_checks(root, skip=()):
     """Orientation / support / furniture / container checks.  Returns Counter of
     issue kinds and a few examples.  `skip` = [(x0, z0, w, d)] rectangles to ignore
@@ -260,7 +350,17 @@ def detail_checks(root, skip=()):
     def skipped(x, z):
         return any(x0 <= x < x0 + w and z0 <= z < z0 + d for (x0, z0, w, d) in skip)
     loot = loot_ids()
+    wall = lambda q: all(solid(name((q[0], q[1] + k, q[2]))) for k in (0, 1))
+    way = lambda q: solid(name((q[0], q[1] - 1, q[2]))) and all(VW.kind(name((q[0], q[1] + k, q[2]))) == 'air' for k in (0, 1))
+
+    def passage(x, y, z):
+        we = [(x - 1, y, z), (x + 1, y, z)]
+        ns = [(x, y, z - 1), (x, y, z + 1)]
+        return solid(name((x, y - 1, z))) and any(all(wall(q) for q in a) and all(way(q) for q in b) for a, b in ((we, ns), (ns, we)))
+
     for (x, y, z), (n, p) in vox.items():
+        if s_cauldron(n):
+            bad('cauldron', (x, y, z))
         if skipped(x, z):
             continue
         s = n.split(':', 1)[-1]
@@ -273,6 +373,12 @@ def detail_checks(root, skip=()):
               or s.endswith('wall_torch')) and dv:
             if not solid(name((x - dv[0], y, z - dv[1]))):
                 bad('wall-mounted block without support', (x, y, z))
+        elif s.endswith('_wall_mirror') and dv:
+            if not solid(name((x - dv[0], y, z - dv[1]))):
+                bad('mirror without a wall', (x, y, z))
+        elif s.endswith('_picture_frame'):
+            if name((x, y - 1, z)) in (None, 'minecraft:air'):
+                bad('picture frame standing on nothing', (x, y, z))
         elif s == 'lantern':
             if p.get('hanging') == 'true':
                 if name((x, y + 1, z)) in (None, 'minecraft:air'):
@@ -300,14 +406,21 @@ def detail_checks(root, skip=()):
                 if name((x, y - 1, z)) in (None, 'minecraft:air'):
                     bad('bed foot outside the room', (x, y, z))
         if n.startswith(FURNITURE_NS) or n in CONTAINERS:
+            if s in SCREENS and dv:
+                dv = (-dv[0], -dv[1])            # these face the way their user looks: the screen is behind
             if dv and any(k in s for k in FACING_FURNITURE + ('chest',)):
                 front = name((x + dv[0], y, z + dv[1]))
                 if solid(front):
                     bad('furniture facing a wall', (x, y, z))
             if s == 'monitor' and dv:
                 fb = name((x + dv[0], y - 1, z + dv[1]))
-                if not (fb is None or 'chair' in str(fb) or not solid(fb)) or fb is None:
-                    bad('monitor not facing a chair or open floor', (x, y, z))
+                back = name((x - dv[0], y - 1, z - dv[1]))
+                if fb is None or solid(fb) or 'chair' in str(back) and 'chair' not in str(fb):
+                    bad('monitor not facing its chair or open floor', (x, y, z))
+            if s.endswith(('fridge', 'freezer')) and not any(name((x, y + k, z)) not in (None, 'minecraft:air') for k in range(2, 14)):
+                bad('fridge outside', (x, y, z))
+            if s not in SCREENS and not s.endswith(VW.FLOORS) and 'carpet' not in s and not n.endswith(('_plaque', '_shelf')) and passage(x, y, z):
+                bad('furniture blocking a one-wide way', (x, y, z))
             if s.endswith('_chair') and dv:
                 fr = name((x + dv[0], y, z + dv[1])) or ''
                 if not any(k in fr for k in TABLELIKE):
@@ -315,7 +428,8 @@ def detail_checks(root, skip=()):
         if n in CONTAINERS:
             nb = nbts.get((x, y, z)) or {}
             lt = nb.get('LootTable')
-            if not lt or lt not in loot:
+            stall = n == 'minecraft:barrel' and y == 1 and (name((x, 3, z)) or '').endswith('_wool')   # a fisherman's job block
+            if not stall and (not lt or lt not in loot):
                 bad('container without a valid loot table', (x, y, z))
     for e in root.get('entities', []):
         nb = e['nbt']

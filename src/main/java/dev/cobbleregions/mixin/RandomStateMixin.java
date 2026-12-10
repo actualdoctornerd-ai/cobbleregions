@@ -33,12 +33,15 @@ public abstract class RandomStateMixin {
         if (s == null || settings != s.overworldNoiseSettings) return;
         NoiseRouter r = this.router;
         int minY = settings.noiseSettings().minY();
+        // the craters (Sootopolis) are part of the natural ground: towns, roads and cave mouths are planned on them
+        var craters = dev.cobbleregions.gen.CraterDensity.all(s);
+        DensityFunction natural = craters.isEmpty() ? r.finalDensity() : new dev.cobbleregions.gen.CraterDensity(r.finalDensity(), craters);
         // Only the world's real RandomState decides town levels and road grades; other mods sometimes build
         // throwaway RandomStates with other seeds, which would describe different terrain.
         if (seed == s.mask.seed) {
             // vanilla's cheese-cave noise, for the natural chambers of the caves (C-04)
             dev.cobbleregions.world.Places.cheese = ((RandomState) (Object) this).getOrCreateNoise(net.minecraft.world.level.levelgen.Noises.CAVE_CHEESE);
-            var estimator = new HeightEstimator(r.finalDensity(), settings.seaLevel(), minY, minY + settings.noiseSettings().height());
+            var estimator = new HeightEstimator(natural, settings.seaLevel(), minY, minY + settings.noiseSettings().height());
             if (CobbleRegionsState.dataDir != null) estimator.keepIn(new dev.cobbleregions.gen.HeightStore(
                     CobbleRegionsState.dataDir.resolve(dev.cobbleregions.gen.HeightStore.FILE), dev.cobbleregions.gen.HeightStore.fingerprint(seed, CobbleRegionsState.dataDir)));
             long t0 = System.nanoTime();
@@ -78,7 +81,8 @@ public abstract class RandomStateMixin {
         } else {
             dev.cobbleregions.CobbleRegions.LOG.debug("[Cobble Regions] Ignoring a RandomState with seed {} for height estimates", seed);
         }
-        DensityFunction withIslands = r.finalDensity(), initial = r.initialDensityWithoutJaggedness();
+        DensityFunction withIslands = natural, initial = r.initialDensityWithoutJaggedness();
+        if (!craters.isEmpty()) initial = new dev.cobbleregions.gen.CraterDensity(initial, craters);
         if (s.sky != null) withIslands = DensityFunctions.max(withIslands, DensityFunctions.interpolated(new SkyIslandDensity(s.sky)));
         if (!s.places.isEmpty()) {
             // natural caves: vanilla's own caves widened inside them (ShapeFunctions.Bias), before the flattening's keep

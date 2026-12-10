@@ -97,7 +97,15 @@ public final class ValidateRegions {
             System.out.println("Sea routes, seed " + seed + ":");
             List<String> bad = new java.util.ArrayList<>();
             for (Landmass lm : all) bad.addAll(dev.cobbleregions.gen.SeaRoutes.audit(mask, lm));
-            if (!bad.isEmpty()) throw new IllegalArgumentException("sea routes (seed " + seed + "):" + nl() + String.join(nl(), bad));
+            // G-15: no biome patch of a few chunks but the ones drawn on purpose and islets.
+            for (Landmass lm : all) {
+                List<String> left = new java.util.ArrayList<>();
+                int[] n = mask.ground().audit(lm, left);
+                System.out.printf("  %s: %d biome patches under %d chunks merged, %d kept (on purpose, or an islet)%n", lm.name, n[0] - n[1], dev.cobbleregions.world.GroundBiomes.MIN_PATCH, n[2]);
+                if (n[1] > n[2]) bad.add(lm.name + ": biome patches of a few chunks: " + left);
+                else if (Boolean.getBoolean("cobbleregions.patches")) System.out.println("    " + left);
+            }
+            if (!bad.isEmpty()) throw new IllegalArgumentException("sea routes and biome patches (seed " + seed + "):" + nl() + String.join(nl(), bad));
         }
         System.out.printf("OK: %d legend codes; totals %d towns, %d roads, %d cave routes, %d caverns, %d rivers, %d lakes, %d landmarks; %d Day Care landmarks entrance-anchored%n",
                 cfg.legend.size(), towns, roads, caves, caverns, rivers, lakes, marks, dayCareLandmarks);

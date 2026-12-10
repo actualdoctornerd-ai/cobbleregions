@@ -19,6 +19,36 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "granite_cave-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "common",
+   "level": "22-46",
+   "weight": 14.85,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "common",
+   "level": "41-54",
+   "weight": 6.68,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "granite_cave-makuhita",
    "type": "pokemon",
    "pokemon": "makuhita",
@@ -34,12 +64,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "granite_cave-hariyama",
+   "type": "pokemon",
+   "pokemon": "hariyama",
+   "bucket": "common",
+   "level": "24-47",
+   "weight": 13.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "granite_cave-aron",
    "type": "pokemon",
    "pokemon": "aron",
    "bucket": "common",
    "level": "20-33",
    "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-lairon",
+   "type": "pokemon",
+   "pokemon": "lairon",
+   "bucket": "common",
+   "level": "32-43",
+   "weight": 13.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-aggron",
+   "type": "pokemon",
+   "pokemon": "aggron",
+   "bucket": "common",
+   "level": "42-53",
+   "weight": 6.08,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -83,8 +158,38 @@
    "type": "pokemon",
    "pokemon": "abra",
    "bucket": "uncommon",
-   "level": "20-31",
+   "level": "20-25",
    "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-kadabra",
+   "type": "pokemon",
+   "pokemon": "kadabra",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 8.1,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-alakazam",
+   "type": "pokemon",
+   "pokemon": "alakazam",
+   "bucket": "uncommon",
+   "level": "35-50",
+   "weight": 3.65,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -98,7 +203,7 @@
    "type": "pokemon",
    "pokemon": "geodude",
    "bucket": "uncommon",
-   "level": "20-30",
+   "level": "20-29",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -109,12 +214,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "granite_cave-golbat",
+   "id": "granite_cave-graveler",
    "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "rare",
-   "level": "22-46",
-   "weight": 17.0,
+   "pokemon": "graveler",
+   "bucket": "uncommon",
+   "level": "25-39",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -124,42 +229,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "granite_cave-lairon",
+   "id": "granite_cave-golem",
    "type": "pokemon",
-   "pokemon": "lairon",
-   "bucket": "rare",
-   "level": "32-43",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-hariyama",
-   "type": "pokemon",
-   "pokemon": "hariyama",
-   "bucket": "rare",
-   "level": "24-47",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-kadabra",
-   "type": "pokemon",
-   "pokemon": "kadabra",
-   "bucket": "rare",
-   "level": "20-40",
-   "weight": 9.0,
+   "pokemon": "golem",
+   "bucket": "uncommon",
+   "level": "35-50",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -184,12 +259,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "granite_cave-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "granite_cave-rolycoly",
    "type": "pokemon",
    "pokemon": "rolycoly",
    "bucket": "rare",
    "level": "20-25",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-carkol",
+   "type": "pokemon",
+   "pokemon": "carkol",
+   "bucket": "rare",
+   "level": "20-38",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-coalossal",
+   "type": "pokemon",
+   "pokemon": "coalossal",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -214,6 +334,36 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "granite_cave-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "35-52",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "granite_cave-carbink",
    "type": "pokemon",
    "pokemon": "carbink",
@@ -229,12 +379,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "granite_cave-graveler",
+   "id": "granite_cave-timburr",
    "type": "pokemon",
-   "pokemon": "graveler",
+   "pokemon": "timburr",
    "bucket": "rare",
-   "level": "25-39",
-   "weight": 2.0,
+   "level": "20-29",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -244,12 +394,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "granite_cave-timburr",
+   "id": "granite_cave-gurdurr",
    "type": "pokemon",
-   "pokemon": "timburr",
+   "pokemon": "gurdurr",
    "bucket": "rare",
-   "level": "20-31",
-   "weight": 5.0,
+   "level": "25-41",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-conkeldurr",
+   "type": "pokemon",
+   "pokemon": "conkeldurr",
+   "bucket": "rare",
+   "level": "36-51",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -274,12 +439,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "granite_cave-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "granite_cave-nosepass",
    "type": "pokemon",
    "pokemon": "nosepass",
    "bucket": "rare",
    "level": "20-38",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/granite_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "granite_cave-probopass",
+   "type": "pokemon",
+   "pokemon": "probopass",
+   "bucket": "rare",
+   "level": "33-53",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -304,162 +499,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "granite_cave-crobat",
+   "id": "granite_cave-fraxure",
    "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "ultra-rare",
-   "level": "41-54",
-   "weight": 8.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-aggron",
-   "type": "pokemon",
-   "pokemon": "aggron",
-   "bucket": "ultra-rare",
-   "level": "42-53",
-   "weight": 8.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-alakazam",
-   "type": "pokemon",
-   "pokemon": "alakazam",
-   "bucket": "ultra-rare",
-   "level": "35-50",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-swoobat",
-   "type": "pokemon",
-   "pokemon": "swoobat",
-   "bucket": "ultra-rare",
-   "level": "27-43",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-gigalith",
-   "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "ultra-rare",
-   "level": "34-52",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-coalossal",
-   "type": "pokemon",
-   "pokemon": "coalossal",
-   "bucket": "ultra-rare",
-   "level": "34-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-carkol",
-   "type": "pokemon",
-   "pokemon": "carkol",
-   "bucket": "ultra-rare",
-   "level": "20-41",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-boldore",
-   "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "ultra-rare",
-   "level": "25-39",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "ultra-rare",
-   "level": "34-50",
-   "weight": 1.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-steelix",
-   "type": "pokemon",
-   "pokemon": "steelix",
-   "bucket": "ultra-rare",
-   "level": "34-51",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-probopass",
-   "type": "pokemon",
-   "pokemon": "probopass",
-   "bucket": "ultra-rare",
-   "level": "33-53",
-   "weight": 5.0,
+   "pokemon": "fraxure",
+   "bucket": "rare",
+   "level": "38-43",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"
@@ -472,54 +517,9 @@
    "id": "granite_cave-haxorus",
    "type": "pokemon",
    "pokemon": "haxorus",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "48-54",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-gurdurr",
-   "type": "pokemon",
-   "pokemon": "gurdurr",
-   "bucket": "ultra-rare",
-   "level": "25-41",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-fraxure",
-   "type": "pokemon",
-   "pokemon": "fraxure",
-   "bucket": "ultra-rare",
-   "level": "38-43",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/granite_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "granite_cave-conkeldurr",
-   "type": "pokemon",
-   "pokemon": "conkeldurr",
-   "bucket": "ultra-rare",
-   "level": "36-51",
-   "weight": 5.0,
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/granite_cave"

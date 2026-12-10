@@ -74,7 +74,7 @@ public final class Caves {
     static final double ROUND_SHORE = 20, ROUND_LANDING = 22;
     /** The small islands round the middle one: how many, and their radii. */
     static final int ROUND_ISLANDS = 9;
-    static final double ROUND_ISLE_MIN = 4, ROUND_ISLE_MAX = 9;
+    static final double ROUND_ISLE_MIN = 5, ROUND_ISLE_MAX = 10;
 
     /**
      * C-24: a round cave's {floor, roof} at (x, z), or null outside it: a squashed sphere, the dome `height` blocks high
@@ -88,18 +88,22 @@ public final class Caves {
         double roof = base + 2 + cv.height * dome + 1.5 * edgeNoise(x, z, 43) * smoothstep(0, 0.3, 1 - u);
         double up = Math.max(island(d, cv.island), 0);
         if (!Double.isNaN(cv.inX)) up = Math.max(up, island(Math.hypot(x - cv.inX, z - cv.inZ), ROUND_LANDING));
-        int h = cv.name.hashCode();
         for (int i = 0; i < ROUND_ISLANDS; i++) {
-            long k = (h * 31L + i) * 0x9E3779B97F4A7C15L;
-            k ^= k >>> 31; k *= 0xBF58476D1CE4E5B9L; k ^= k >>> 29;
-            double u1 = (k & 0xffff) / 65536.0, u2 = (k >>> 16 & 0xffff) / 65536.0, u3 = (k >>> 32 & 0xffff) / 65536.0;
-            double a = (i + 0.2 + 0.6 * u1) * Math.PI * 2 / ROUND_ISLANDS, r = cv.round * (0.36 + 0.42 * u2);
-            double ix = cv.cx + Math.cos(a) * r, iz = cv.cz + Math.sin(a) * r;
-            up = Math.max(up, island(Math.hypot(x - ix, z - iz) + 2 * edgeNoise(x, z, 9), ROUND_ISLE_MIN + (ROUND_ISLE_MAX - ROUND_ISLE_MIN) * u3));
+            double[] isle = roundIsle(cv, i);
+            up = Math.max(up, island(Math.hypot(x - isle[0], z - isle[1]) + 2 * edgeNoise(x, z, 9), isle[2]));
         }
         double bowl = cv.pool * Math.min(1, dome * 1.1);
         double floor = Math.round(base - bowl * (1 - up) );
         return new double[]{Math.max(floor, host.estimator == null ? -54 : host.estimator.minY() + 8), roof};
+    }
+
+    /** A round cave's small island i: {x, z, radius}. */
+    static double[] roundIsle(Cavern cv, int i) {
+        long k = (cv.name.hashCode() * 31L + i) * 0x9E3779B97F4A7C15L;
+        k ^= k >>> 31; k *= 0xBF58476D1CE4E5B9L; k ^= k >>> 29;
+        double u1 = (k & 0xffff) / 65536.0, u2 = (k >>> 16 & 0xffff) / 65536.0, u3 = (k >>> 32 & 0xffff) / 65536.0;
+        double a = (i + 0.2 + 0.6 * u1) * Math.PI * 2 / ROUND_ISLANDS, r = cv.round * (0.36 + 0.42 * u2);
+        return new double[]{cv.cx + Math.cos(a) * r, cv.cz + Math.sin(a) * r, ROUND_ISLE_MIN + (ROUND_ISLE_MAX - ROUND_ISLE_MIN) * u3};
     }
 
     /** 1 on an island of radius r, sloping to 0 over the water beside it. */
@@ -231,10 +235,13 @@ public final class Caves {
             gb = Math.max(gb, (b - f[i] - COVER_SLACK) / (L - s));
         }
         ga = Math.min(ga, CLIMB_GRADE); gb = Math.min(gb, CLIMB_GRADE);
+        // C-27: never so gentle that the passage can't reach both its ends. A short passage up from a deep cavern was held
+        // under its own mouth, which opened as a pit 23-30 blocks deep (Mt. Silver, Dragon's Den, Spear Pillar's path).
+        double cap = Math.max(RAMP_GRADE, Math.abs(a - b) / Math.max(1, L));
         for (int i = 0; i <= n; i++) {
             double s = i * h;
             f[i] = Math.max(f[i], Math.max(a - ga * s, b - gb * (L - s)));
-            f[i] = Math.min(f[i], Math.min(a + RAMP_GRADE * s, b + RAMP_GRADE * (L - s)));
+            f[i] = Math.min(f[i], Math.min(a + cap * s, b + cap * (L - s)));
         }
         return f;
     }
@@ -418,11 +425,18 @@ public final class Caves {
         if (far < 16) return false;
         double here = exposure(t, atA, 0);
         if (here < SLIDE_FROM) return false;
+        Cavern in = atA ? t.endB : t.endA;
+        double other = in != null ? cavernFloor(in) : mouthFloor(atA ? t.bx : t.ax, atA ? t.bz : t.az);
+        double steepest = Math.max(RAMP_GRADE, Math.abs(mouthFloor(t, atA) - other) / L);
         double best = here, at = 0;
         for (double d = 16; d <= far; d += 8) {
             double[] q = t.pointAt(atA ? d : L - d);
             double g = host.estimate(q[0], q[1]);
             if (g <= host.seaLevel() + 1 || !Double.isNaN(host.waterWork.waterTop(q[0], q[1]))) continue;
+            // C-27: not where the passage left could no longer climb to the mouth, nor where a place nearby pulls the mouth
+            // deep under its ground (both opened it in a pit)
+            double mf = mouthFloorAt(t, atA, q[0], q[1], null);
+            if (Math.abs(mf - other) > steepest * (L - d) || placeGround(q[0], q[1]) - mf > MOUTH_SLACK) continue;
             double e = exposure(t, atA, d);
             if (e + d * 0.15 < best) { best = e + d * 0.15; at = d; }
         }

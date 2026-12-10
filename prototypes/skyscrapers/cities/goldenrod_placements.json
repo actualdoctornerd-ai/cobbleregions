@@ -50,7 +50,7 @@
     }
    },
    "check_before": {
-    "exterior": 6538,
+    "exterior": 6537,
     "violations": {
      "minecraft:smooth_stone": 171,
      "minecraft:quartz_pillar": 82,
@@ -59,7 +59,7 @@
     "bright_pct": 0.0
    },
    "check_after": {
-    "exterior": 6538,
+    "exterior": 6537,
     "violations": {},
     "bright_pct": 0.0
    }
@@ -151,7 +151,7 @@
    "check_before": {
     "exterior": 2400,
     "violations": {
-     "minecraft:smooth_stone": 319,
+     "minecraft:smooth_stone": 317,
      "minecraft:smooth_stone_slab": 12
     },
     "bright_pct": 0.0
@@ -200,18 +200,18 @@
    "check_before": {
     "exterior": 3037,
     "violations": {
-     "minecraft:smooth_stone": 353,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 351,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_stone_slab": 12,
-     "minecraft:red_wool": 5,
-     "minecraft:white_wool": 45
+     "minecraft:white_wool": 48,
+     "minecraft:red_wool": 1
     },
     "bright_pct": 2.2
    },
    "check_after": {
     "exterior": 3037,
     "violations": {},
-    "bright_pct": 0.7
+    "bright_pct": 0.6
    }
   },
   {
@@ -252,11 +252,11 @@
    "check_before": {
     "exterior": 3503,
     "violations": {
-     "minecraft:smooth_stone": 313,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 311,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_stone_slab": 12,
-     "minecraft:white_wool": 48,
-     "minecraft:orange_wool": 6
+     "minecraft:orange_wool": 1,
+     "minecraft:white_wool": 49
     },
     "bright_pct": 1.6
    },
@@ -356,8 +356,8 @@
    "check_before": {
     "exterior": 2984,
     "violations": {
-     "minecraft:smooth_stone": 345,
-     "minecraft:white_concrete": 10,
+     "minecraft:smooth_stone": 343,
+     "minecraft:white_concrete": 12,
      "minecraft:smooth_stone_slab": 12
     },
     "bright_pct": 0.3
@@ -404,19 +404,20 @@
     }
    },
    "check_before": {
-    "exterior": 3033,
+    "exterior": 3032,
     "violations": {
-     "minecraft:smooth_stone": 353,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 351,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_quartz_slab": 80,
      "minecraft:smooth_stone_slab": 50,
+     "minecraft:brown_wool": 5,
      "minecraft:white_wool": 7,
-     "minecraft:brown_wool": 4
+     "minecraft:green_wool": 4
     },
     "bright_pct": 0.5
    },
    "check_after": {
-    "exterior": 3033,
+    "exterior": 3032,
     "violations": {},
     "bright_pct": 0.3
    }
@@ -509,11 +510,11 @@
    "check_before": {
     "exterior": 3695,
     "violations": {
-     "minecraft:smooth_stone": 351,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 349,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_stone_slab": 12,
-     "minecraft:white_wool": 49,
-     "minecraft:yellow_wool": 4
+     "minecraft:white_wool": 46,
+     "minecraft:yellow_wool": 2
     },
     "bright_pct": 1.9
    },
@@ -804,20 +805,19 @@
     }
    },
    "check_before": {
-    "exterior": 5685,
+    "exterior": 5684,
     "violations": {
-     "minecraft:smooth_stone": 556,
-     "minecraft:white_concrete": 11,
+     "minecraft:smooth_stone": 555,
+     "minecraft:white_concrete": 12,
      "minecraft:smooth_quartz_slab": 176,
      "minecraft:smooth_stone_slab": 98,
-     "minecraft:brown_wool": 5,
-     "minecraft:white_wool": 7,
-     "minecraft:green_wool": 4
+     "minecraft:green_wool": 5,
+     "minecraft:white_wool": 7
     },
     "bright_pct": 0.3
    },
    "check_after": {
-    "exterior": 5685,
+    "exterior": 5684,
     "violations": {},
     "bright_pct": 0.2
    }
@@ -858,20 +858,19 @@
     }
    },
    "check_before": {
-    "exterior": 3533,
+    "exterior": 3532,
     "violations": {
-     "minecraft:smooth_stone": 504,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 502,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_quartz_slab": 110,
      "minecraft:smooth_stone_slab": 58,
-     "minecraft:blue_wool": 5,
-     "minecraft:white_wool": 8,
-     "minecraft:brown_wool": 4
+     "minecraft:green_wool": 5,
+     "minecraft:white_wool": 8
     },
     "bright_pct": 0.5
    },
    "check_after": {
-    "exterior": 3533,
+    "exterior": 3532,
     "violations": {},
     "bright_pct": 0.3
    }
@@ -914,8 +913,8 @@
    "check_before": {
     "exterior": 3010,
     "violations": {
-     "minecraft:smooth_stone": 340,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 338,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_quartz_slab": 84,
      "minecraft:smooth_stone_slab": 50,
      "minecraft:white_wool": 8,
@@ -964,7 +963,7 @@
     }
    },
    "check_before": {
-    "exterior": 6611,
+    "exterior": 6610,
     "violations": {
      "minecraft:smooth_stone": 245,
      "minecraft:quartz_pillar": 82,
@@ -973,7 +972,7 @@
     "bright_pct": 0.0
    },
    "check_after": {
-    "exterior": 6611,
+    "exterior": 6610,
     "violations": {},
     "bright_pct": 0.0
    }
@@ -1014,10 +1013,10 @@
     }
    },
    "check_before": {
-    "exterior": 4450,
+    "exterior": 4449,
     "violations": {
-     "minecraft:smooth_stone": 432,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 430,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_quartz_slab": 168,
      "minecraft:smooth_stone_slab": 92,
      "minecraft:white_wool": 9,
@@ -1026,7 +1025,7 @@
     "bright_pct": 0.4
    },
    "check_after": {
-    "exterior": 4450,
+    "exterior": 4449,
     "violations": {},
     "bright_pct": 0.2
    }
@@ -1266,11 +1265,11 @@
    "check_before": {
     "exterior": 4859,
     "violations": {
-     "minecraft:smooth_stone": 341,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 339,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_quartz_slab": 161,
-     "minecraft:smooth_stone_slab": 83,
-     "minecraft:blue_wool": 3,
+     "minecraft:smooth_stone_slab": 84,
+     "minecraft:brown_wool": 3,
      "minecraft:white_wool": 5,
      "minecraft:green_wool": 3,
      "minecraft:spruce_planks": 49,
@@ -1372,19 +1371,19 @@
     }
    },
    "check_before": {
-    "exterior": 3893,
+    "exterior": 3892,
     "violations": {
-     "minecraft:smooth_stone": 474,
-     "minecraft:white_concrete": 12,
-     "minecraft:smooth_quartz_slab": 103,
+     "minecraft:smooth_stone": 472,
+     "minecraft:white_concrete": 14,
+     "minecraft:smooth_quartz_slab": 102,
      "minecraft:smooth_stone_slab": 58,
      "minecraft:white_wool": 7,
-     "minecraft:green_wool": 4
+     "minecraft:blue_wool": 4
     },
     "bright_pct": 0.4
    },
    "check_after": {
-    "exterior": 3893,
+    "exterior": 3892,
     "violations": {},
     "bright_pct": 0.2
    }
@@ -1427,12 +1426,12 @@
    "check_before": {
     "exterior": 5121,
     "violations": {
-     "minecraft:smooth_stone": 489,
-     "minecraft:white_concrete": 12,
+     "minecraft:smooth_stone": 487,
+     "minecraft:white_concrete": 14,
      "minecraft:smooth_quartz_slab": 178,
      "minecraft:smooth_stone_slab": 90,
+     "minecraft:brown_wool": 5,
      "minecraft:white_wool": 8,
-     "minecraft:brown_wool": 4,
      "minecraft:spruce_planks": 49,
      "minecraft:stripped_spruce_wood": 24,
      "minecraft:spruce_slab": 9
@@ -1680,7 +1679,7 @@
   "b005 hotel: palette conformance orange_wool->yellow_concrete, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
   "b006 office: palette conformance gray_concrete->light_gray_concrete, quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete",
   "b007 hotel: palette conformance smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete",
-  "b008 apartments: palette conformance brown_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b008 apartments: palette conformance brown_wool->yellow_concrete, green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
   "b009 office: palette conformance quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
   "b010 hotel: palette conformance smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite, yellow_wool->yellow_concrete",
   "b011 townhouses: palette conformance deepslate_tile_slab->polished_deepslate_slab, smooth_stone->polished_andesite",
@@ -1688,8 +1687,8 @@
   "b013 townhouses: palette conformance smooth_stone->polished_andesite",
   "b014 townhouses: palette conformance smooth_stone->polished_andesite",
   "b015 office: palette conformance quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
-  "b016 apartments: palette conformance brown_wool->yellow_concrete, green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
-  "b017 apartments: palette conformance blue_wool->yellow_concrete, brown_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b016 apartments: palette conformance green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b017 apartments: palette conformance green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
   "b018 apartments: palette conformance brown_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
   "b019 office: palette conformance quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
   "b020 apartments: palette conformance green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
@@ -1697,9 +1696,9 @@
   "b022 townhouses: palette conformance smooth_stone->polished_andesite",
   "b023 townhouses: palette conformance smooth_stone->polished_andesite",
   "b024 office: palette conformance quartz_pillar->polished_andesite, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab",
-  "b025 apartments: palette conformance blue_wool->yellow_concrete, green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b025 apartments: palette conformance brown_wool->yellow_concrete, green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite",
   "b026 hotel: palette conformance gray_concrete->light_gray_concrete, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete",
-  "b027 apartments: palette conformance green_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
+  "b027 apartments: palette conformance blue_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, white_concrete->light_gray_concrete, white_wool->polished_andesite",
   "b028 apartments: palette conformance brown_wool->yellow_concrete, smooth_quartz_slab->polished_andesite_slab, smooth_stone->polished_andesite, smooth_stone_slab->polished_andesite_slab, spruce_planks->light_gray_concrete, spruce_slab->polished_andesite_slab, stripped_spruce_wood->light_gray_concrete, white_concrete->light_gray_concrete, white_wool->polished_andesite"
  ],
  "pockets": 7,
@@ -1900,21 +1899,103 @@
  ],
  "street_paths": 1,
  "life": {
-  "kerb": 51,
+  "kerb": 58,
   "islands": 13,
   "outdoors": 45,
   "indoors": 48,
   "stalls": 12
  },
+ "courts": [
+  [
+   37,
+   166,
+   17,
+   11
+  ]
+ ],
+ "stalls": [
+  [
+   62,
+   164,
+   "north",
+   "farmer"
+  ],
+  [
+   50,
+   151,
+   "south",
+   "librarian"
+  ],
+  [
+   73,
+   174,
+   "west",
+   "fisherman"
+  ],
+  [
+   72,
+   138,
+   "south",
+   "fletcher"
+  ],
+  [
+   88,
+   191,
+   "west",
+   "shepherd"
+  ],
+  [
+   90,
+   182,
+   "west",
+   "cartographer"
+  ],
+  [
+   91,
+   118,
+   "west",
+   "butcher"
+  ],
+  [
+   84,
+   150,
+   "west",
+   "farmer"
+  ],
+  [
+   87,
+   172,
+   "west",
+   "librarian"
+  ],
+  [
+   38,
+   188,
+   "north",
+   "fisherman"
+  ],
+  [
+   36,
+   117,
+   "west",
+   "fletcher"
+  ],
+  [
+   77,
+   163,
+   "west",
+   "shepherd"
+  ]
+ ],
  "waterlogged_cleared": 0,
  "water_sealed": 2,
  "fill": {
   "land": 62460,
-  "built_or_designed_parks": 61288,
+  "built_or_designed_parks": 61101,
   "pockets": 25112,
-  "pct_buildings_parks": 98.1,
+  "pct_buildings_parks": 97.8,
   "pct_designed_total": 100.0
  },
- "blocks": 676772,
+ "blocks": 676444,
  "entities": 115
 }

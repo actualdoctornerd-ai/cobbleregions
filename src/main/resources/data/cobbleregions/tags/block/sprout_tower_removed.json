@@ -1,0 +1,28 @@
+{
+  "values": [
+    "minecraft:yellow_wall_banner",
+    "minecraft:command_block",
+    "minecraft:barrier",
+    "minecraft:lectern",
+    "minecraft:warped_button",
+    "minecraft:warped_wall_sign",
+    "minecraft:potted_torchflower",
+    "minecraft:bell",
+    {
+      "id": "lumymon:hooh_altar",
+      "required": false
+    },
+    {
+      "id": "cobblemon:gilded_chest",
+      "required": false
+    },
+    {
+      "id": "cobblefurnies:statue_ancient",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:barrel",
+      "required": false
+    }
+  ]
+}

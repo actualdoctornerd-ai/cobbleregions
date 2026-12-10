@@ -41,6 +41,7 @@ MAIN_W, SIDE_W = 11, 5            # corridor widths: avenue = 2 + 7 + 2, side st
 COMPRESS_MIN_LEN = 60             # only long streets are cut out of the grid
 ZIPS = glob.glob(os.path.join(COBBLEVERSE_SERVER, 'datapacks', '*.zip')) + \
     glob.glob(os.path.join(COBBLEVERSE_SERVER, 'datapacks', 'extra', '*.zip'))
+COURTS = 3                        # Pokemon battle courts in a city, its parks' own included
 TERRACED = ('townhouses', 'shopflat')
 _SIZES = {}
 
@@ -134,7 +135,7 @@ def draw_street(c, rect, ns, kind, roles, rng, greenery, occ, city):
                     BC.tree(c, x, z)
 
 
-def pocket(c, cells, roles, rng, flowers):
+def pocket(c, cells, roles, rng, flowers, away):
     """Designed filler for leftover cells.  Large pockets become small parks; smaller ones are paved
     courtyards kept mostly clear: a tree pit on a sparse 9-grid, a lamp on a 12-grid, an odd bench."""
     if len(cells) >= 300:
@@ -160,6 +161,8 @@ def pocket(c, cells, roles, rng, flowers):
         elif ix == 7 and iz == 4 and block3 and rng.random() < 0.4 and all(c.get(x, 1, z + k) is None for k in (-1, 0, 1)):
             for k, s in zip((-1, 0, 1), ('right', 'middle', 'left')):
                 c.set(x, 1, z + k, D.HC + 'bench', {'facing': 'east', 'shape': s, 'waterlogged': 'false'})
+            if away(x, z) in ('west', 'north'):                              # its back to the building
+                D.bench(c, x, 1, z - 1, 'west', 3)
 
 
 def pocket_park(c, cells, roles, rng, flowers):
@@ -187,6 +190,22 @@ def pocket_park(c, cells, roles, rng, flowers):
                 c.set(x, 1, z + k, D.HC + 'bench', {'facing': 'west', 'shape': s, 'waterlogged': 'false'})
     if all((cx + dx, cz + dz) in cs for dx in range(-6, 7) for dz in range(-6, 7)):
         BC.plaza(c, {'x': cx - 6, 'z': cz - 6, 'w': 13, 'd': 13}, rng, roles)
+
+
+def doorsteps(c, b):
+    """The cells just outside a placed building's street doors."""
+    dx, dz = D.DIRS[b['faces']]
+    x0, z0, x1, z1 = b['x'], b['z'], b['x'] + b['w'] - 1, b['z'] + b['d'] - 1
+    out = []
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            n, pr, _ = c.b.get((x, 1, z), ('', {}, None))
+            if n.endswith('_door') and pr.get('facing') == b['faces']:
+                p = (x, z)
+                while x0 <= p[0] <= x1 and z0 <= p[1] <= z1:
+                    p = (p[0] + dx, p[1] + dz)
+                out.append(p)
+    return sorted(set(out))
 
 
 def seal_water(c):
@@ -631,6 +650,7 @@ def build_city(city, mapping):
     report['street_paths'] = SL.connect_streets(c, occ, city)
     # every free cell becomes a designed pocket
     free = [(x, z) for x in range(X) for z in range(Z) if (x, z) not in occ]
+    away = SL.away_from_buildings(occ)
     seen = set()
     for cell in free:
         if cell in seen:
@@ -645,18 +665,23 @@ def build_city(city, mapping):
                 if 0 <= q[0] < X and 0 <= q[1] < Z and q not in occ and q not in seen:
                     seen.add(q); stack.append(q)
         if len(comp) >= 300:
+            for b in report['buildings']:                           # its trails reach the doors that open onto it
+                PK.BRIDGE_ENDS.append([p for p in doorsteps(c, b) if p in set(comp)])
             feats = PK.dress_region(c, comp, pctx)
             xs_ = [p[0] for p in comp]; zs_ = [p[1] for p in comp]
             report['parks'].append({'kind': 'pocket park', 'x': min(xs_), 'z': min(zs_), 'w': max(xs_) - min(xs_) + 1,
                                     'd': max(zs_) - min(zs_) + 1, 'cells': len(comp), 'features': feats})
             report['pockets'] += 1
         else:
-            pocket(c, comp, roles, rng, flowers)
+            pocket(c, comp, roles, rng, flowers, away)
         for p in comp:
             occ[p] = 'park' if len(comp) >= 300 else 'pocket'
     life = random.Random('life/' + city)
     report['life'] = SL.dress_streets(c, streets_m, life, city, flowers)
+    laid = sum('court' in p['features'] for p in report['parks']) + sum('court' in s['as'] for s in report['specials'])
+    report['courts'] = [list(r) for r in SL.battle_courts(c, occ, random.Random('courts/' + city), COURTS - laid)]
     keepers = SL.market(c, occ, life, max(4, min(12, X * Z // 7000)))
+    report['stalls'] = [list(k) for k in keepers]
     report['life'].update(SL.people(c, occ, report['buildings'], keepers, life))
     # no block leaves the generator waterlogged unless it stands beside water (a fountain rim, a pond edge)
     report['waterlogged_cleared'] = dry_waterlogged(c)

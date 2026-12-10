@@ -19,12 +19,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_southeast-toxicroak",
+   "type": "pokemon",
+   "pokemon": "toxicroak",
+   "bucket": "common",
+   "level": "37-49",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_southeast-skorupi",
    "type": "pokemon",
    "pokemon": "skorupi",
    "bucket": "common",
    "level": "20-33",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-drapion",
+   "type": "pokemon",
+   "pokemon": "drapion",
+   "bucket": "common",
+   "level": "40-50",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -49,12 +79,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_southeast-quagsire",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "common",
+   "level": "20-43",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_southeast-barboach",
    "type": "pokemon",
    "pokemon": "barboach",
    "bucket": "common",
    "level": "20-29",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-whiscash",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "common",
+   "level": "30-47",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -79,12 +139,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "grand_underground_southeast-quagsire",
+   "id": "grand_underground_southeast-muk",
    "type": "pokemon",
-   "pokemon": "quagsire",
-   "bucket": "uncommon",
-   "level": "20-43",
-   "weight": 10.0,
+   "pokemon": "muk",
+   "bucket": "common",
+   "level": "38-50",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -109,12 +169,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_southeast-tangrowth",
+   "type": "pokemon",
+   "pokemon": "tangrowth",
+   "bucket": "uncommon",
+   "level": "24-54",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_southeast-paras",
    "type": "pokemon",
    "pokemon": "paras",
    "bucket": "uncommon",
-   "level": "20-29",
+   "level": "20-28",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-parasect",
+   "type": "pokemon",
+   "pokemon": "parasect",
+   "bucket": "uncommon",
+   "level": "24-41",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -139,12 +229,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_southeast-venomoth",
+   "type": "pokemon",
+   "pokemon": "venomoth",
+   "bucket": "uncommon",
+   "level": "31-45",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_southeast-nidoranf",
    "type": "pokemon",
    "pokemon": "nidoranf",
    "bucket": "uncommon",
-   "level": "20-28",
+   "level": "20-25",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-nidorina",
+   "type": "pokemon",
+   "pokemon": "nidorina",
+   "bucket": "uncommon",
+   "level": "20-37",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-nidoqueen",
+   "type": "pokemon",
+   "pokemon": "nidoqueen",
+   "bucket": "uncommon",
+   "level": "37-51",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -158,8 +293,38 @@
    "type": "pokemon",
    "pokemon": "nidoranm",
    "bucket": "uncommon",
-   "level": "20-27",
+   "level": "20-25",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-nidorino",
+   "type": "pokemon",
+   "pokemon": "nidorino",
+   "bucket": "uncommon",
+   "level": "20-37",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-nidoking",
+   "type": "pokemon",
+   "pokemon": "nidoking",
+   "bucket": "uncommon",
+   "level": "37-51",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -173,8 +338,23 @@
    "type": "pokemon",
    "pokemon": "ekans",
    "bucket": "uncommon",
-   "level": "20-29",
+   "level": "20-26",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-arbok",
+   "type": "pokemon",
+   "pokemon": "arbok",
+   "bucket": "uncommon",
+   "level": "22-45",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -214,12 +394,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_southeast-lickilicky",
+   "type": "pokemon",
+   "pokemon": "lickilicky",
+   "bucket": "rare",
+   "level": "34-52",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_southeast-gligar",
    "type": "pokemon",
    "pokemon": "gligar",
    "bucket": "rare",
    "level": "20-43",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-gliscor",
+   "type": "pokemon",
+   "pokemon": "gliscor",
+   "bucket": "rare",
+   "level": "38-51",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -244,12 +454,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "grand_underground_southeast-piloswine",
+   "type": "pokemon",
+   "pokemon": "piloswine",
+   "bucket": "rare",
+   "level": "33-45",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-mamoswine",
+   "type": "pokemon",
+   "pokemon": "mamoswine",
+   "bucket": "rare",
+   "level": "43-53",
+   "weight": 2.03,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "grand_underground_southeast-toedscool",
    "type": "pokemon",
    "pokemon": "toedscool",
    "bucket": "rare",
    "level": "20-34",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/grand_underground_southeast"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "grand_underground_southeast-toedscruel",
+   "type": "pokemon",
+   "pokemon": "toedscruel",
+   "bucket": "rare",
+   "level": "30-52",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"
@@ -274,267 +529,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "grand_underground_southeast-parasect",
-   "type": "pokemon",
-   "pokemon": "parasect",
-   "bucket": "rare",
-   "level": "24-41",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-arbok",
-   "type": "pokemon",
-   "pokemon": "arbok",
-   "bucket": "rare",
-   "level": "22-45",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-muk",
-   "type": "pokemon",
-   "pokemon": "muk",
-   "bucket": "rare",
-   "level": "38-50",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-toxicroak",
-   "type": "pokemon",
-   "pokemon": "toxicroak",
-   "bucket": "ultra-rare",
-   "level": "37-49",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-drapion",
-   "type": "pokemon",
-   "pokemon": "drapion",
-   "bucket": "ultra-rare",
-   "level": "40-50",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-tangrowth",
-   "type": "pokemon",
-   "pokemon": "tangrowth",
-   "bucket": "ultra-rare",
-   "level": "24-54",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-venomoth",
-   "type": "pokemon",
-   "pokemon": "venomoth",
-   "bucket": "ultra-rare",
-   "level": "31-45",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-nidoqueen",
-   "type": "pokemon",
-   "pokemon": "nidoqueen",
-   "bucket": "ultra-rare",
-   "level": "37-51",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-nidoking",
-   "type": "pokemon",
-   "pokemon": "nidoking",
-   "bucket": "ultra-rare",
-   "level": "37-51",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-lickilicky",
-   "type": "pokemon",
-   "pokemon": "lickilicky",
-   "bucket": "ultra-rare",
-   "level": "34-52",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-toedscruel",
-   "type": "pokemon",
-   "pokemon": "toedscruel",
-   "bucket": "ultra-rare",
-   "level": "30-52",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "grand_underground_southeast-grafaiai",
    "type": "pokemon",
    "pokemon": "grafaiai",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "28-49",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-whiscash",
-   "type": "pokemon",
-   "pokemon": "whiscash",
-   "bucket": "rare",
-   "level": "30-47",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-nidorina",
-   "type": "pokemon",
-   "pokemon": "nidorina",
-   "bucket": "rare",
-   "level": "20-37",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-nidorino",
-   "type": "pokemon",
-   "pokemon": "nidorino",
-   "bucket": "rare",
-   "level": "20-37",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-gliscor",
-   "type": "pokemon",
-   "pokemon": "gliscor",
-   "bucket": "ultra-rare",
-   "level": "38-51",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-piloswine",
-   "type": "pokemon",
-   "pokemon": "piloswine",
-   "bucket": "ultra-rare",
-   "level": "33-45",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/grand_underground_southeast"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "grand_underground_southeast-mamoswine",
-   "type": "pokemon",
-   "pokemon": "mamoswine",
-   "bucket": "ultra-rare",
-   "level": "40-53",
-   "weight": 2.5,
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/grand_underground_southeast"

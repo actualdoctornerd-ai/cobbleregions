@@ -71,6 +71,7 @@ KIT_TOWN = ['cobbleregions:kit_shopflat', 'cobbleregions:kit_cafe', 'cobbleregio
                                            'cafe_b', 'shopflat_c')]
 
 TOWN_BUILDINGS = {  # special buildings that stand inside a town in the games
+    'Cinnabar': ['cobbleregions:sulfur_spring'],   # P-10
     'Pallet': ['cobbleverse:ash'],   # Ash's house (with Ash and Delia), main COBBLEVERSE datapack
     # infill_*: stand on free ground between the village's own buildings (gen/TownAssembly.infillSpot). Ecruteak gets ten more
     # houses of its own cherry village (T-06).
@@ -339,6 +340,7 @@ LANDMARK_PADS = {
     'cobbleverse:mythical/manaphy': (20, 20, 2),
     # Points of interest (docs/research/poi-audit-2026-11.md): pack buildings set beside towns.
     'terralith:valley_lodge': (29, 19, 1),
+    'cobbleregions:sprout_tower': (23, 23, 1),   # COBBLEVERSE's Bell Tower with its gold swapped out (its plinth is template y 1)
     # Cobble Regions set pieces (prototypes/setpieces, M5): the rocket's apron is template y 1 (y 0 a stone footing), the hot
     # spring's ground top is template y 2 (its pools sink into the two layers under it).
     'cobbleregions:rocket_gantry': (35, 35, 2), 'cobbleregions:hot_spring': (30, 27, 3),
@@ -348,8 +350,11 @@ LANDMARK_PADS = {
 # Fixed pad heights (first air block) instead of the ground's median: the Sea Temple's seabed hollow, 19 under the surface.
 PAD_Y = {'cobbleverse:mythical/manaphy': 44}
 # Template front (the side its entrance faces with no rotation) of structures that are turned to face their approach.
-FRONT = {'cobbleverse:kanto_league': 'E', 'cobbleverse:johto_league': 'E'}
-TURN = {('E', 'E'): 'none', ('E', 'S'): 'clockwise_90', ('E', 'W'): 'clockwise_180', ('E', 'N'): 'counterclockwise_90'}
+FRONT = {'cobbleverse:kanto_league': 'E', 'cobbleverse:johto_league': 'E', 'cobbleverse:sinnoh_league': 'E', 'cobbleregions:sprout_tower': 'N'}
+# Landmarks turned to face a set side: the Sinnoh League's front faces Victory Road's exit (P-03), Sprout Tower's door Violet (P-04).
+FACES = {'cobbleverse:sinnoh_league': 'S', 'cobbleregions:sprout_tower': 'S'}
+TURN = {('E', 'E'): 'none', ('E', 'S'): 'clockwise_90', ('E', 'W'): 'clockwise_180', ('E', 'N'): 'counterclockwise_90',
+        ('N', 'S'): 'clockwise_180'}
 
 
 # Elevation levels written into the config: lowland sits clearly above sea level so natural variation

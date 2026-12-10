@@ -52,7 +52,7 @@
    "check_before": {
     "exterior": 1952,
     "violations": {
-     "minecraft:polished_andesite": 50,
+     "minecraft:polished_andesite": 53,
      "minecraft:yellow_wool": 12,
      "minecraft:white_wool": 11
     },
@@ -101,7 +101,7 @@
    "check_before": {
     "exterior": 1611,
     "violations": {
-     "minecraft:polished_andesite": 54,
+     "minecraft:polished_andesite": 57,
      "minecraft:yellow_wool": 13,
      "minecraft:white_wool": 12
     },
@@ -148,9 +148,9 @@
     }
    },
    "check_before": {
-    "exterior": 2190,
+    "exterior": 2189,
     "violations": {
-     "minecraft:polished_andesite": 49,
+     "minecraft:polished_andesite": 50,
      "minecraft:yellow_wool": 12,
      "minecraft:white_wool": 11,
      "minecraft:spruce_planks": 49,
@@ -160,7 +160,7 @@
     "bright_pct": 1.1
    },
    "check_after": {
-    "exterior": 2190,
+    "exterior": 2189,
     "violations": {},
     "bright_pct": 0.5
    }
@@ -200,16 +200,16 @@
     }
    },
    "check_before": {
-    "exterior": 2499,
+    "exterior": 2498,
     "violations": {
-     "minecraft:polished_andesite": 54,
+     "minecraft:polished_andesite": 52,
      "minecraft:yellow_wool": 13,
      "minecraft:white_wool": 12
     },
     "bright_pct": 1.0
    },
    "check_after": {
-    "exterior": 2499,
+    "exterior": 2498,
     "violations": {},
     "bright_pct": 0.5
    }
@@ -300,9 +300,9 @@
     "exterior": 2709,
     "violations": {
      "minecraft:polished_andesite": 75,
-     "minecraft:white_concrete": 12,
-     "minecraft:yellow_wool": 4,
-     "minecraft:white_wool": 49
+     "minecraft:white_concrete": 14,
+     "minecraft:white_wool": 47,
+     "minecraft:yellow_wool": 4
     },
     "bright_pct": 2.4
    },
@@ -350,16 +350,16 @@
     "exterior": 2869,
     "violations": {
      "minecraft:polished_andesite": 81,
-     "minecraft:white_concrete": 12,
-     "minecraft:white_wool": 59,
-     "minecraft:yellow_wool": 5
+     "minecraft:white_concrete": 14,
+     "minecraft:white_wool": 61,
+     "minecraft:yellow_wool": 2
     },
     "bright_pct": 2.8
    },
    "check_after": {
     "exterior": 2869,
     "violations": {},
-    "bright_pct": 0.7
+    "bright_pct": 0.6
    }
   },
   {
@@ -592,7 +592,7 @@
     "exterior": 2683,
     "violations": {
      "minecraft:polished_andesite": 72,
-     "minecraft:white_concrete": 12
+     "minecraft:white_concrete": 14
     },
     "bright_pct": 0.3
    },
@@ -820,12 +820,57 @@
  ],
  "street_paths": 1,
  "life": {
-  "kerb": 25,
+  "kerb": 29,
   "islands": 4,
   "outdoors": 27,
   "indoors": 19,
   "stalls": 7
  },
+ "courts": [],
+ "stalls": [
+  [
+   86,
+   223,
+   "south",
+   "librarian"
+  ],
+  [
+   58,
+   109,
+   "west",
+   "farmer"
+  ],
+  [
+   28,
+   80,
+   "north",
+   "fletcher"
+  ],
+  [
+   146,
+   58,
+   "east",
+   "fisherman"
+  ],
+  [
+   15,
+   68,
+   "north",
+   "shepherd"
+  ],
+  [
+   47,
+   145,
+   "west",
+   "butcher"
+  ],
+  [
+   8,
+   220,
+   "south",
+   "cartographer"
+  ]
+ ],
  "waterlogged_cleared": 0,
  "water_sealed": 0,
  "fill": {
@@ -835,6 +880,6 @@
   "pct_buildings_parks": 97.9,
   "pct_designed_total": 100.0
  },
- "blocks": 150720,
+ "blocks": 150039,
  "entities": 53
 }

@@ -603,6 +603,7 @@ public final class RouteNetwork {
      */
     private void townSpurs(Tunnel t, List<Places.RouteSpec> specs) {
         for (boolean atA : new boolean[]{true, false}) {
+            if (t.lone) padSpur(t, atA, specs);
             if (!t.surfaceEnd(atA) || t.lone || host.caveWork.roadAtEnd(t, atA)) continue;
             double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
             int[] rc = {host.row(mz), host.col(mx)};
@@ -615,6 +616,26 @@ public final class RouteNetwork {
             host.roads.add(sp.build());
             specs.add(sp);
             CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} gets a {}-block road to {} (R-14)", t.name, atA ? "A" : "B", (int) Math.hypot(e[0] - mx, e[1] - mz), tn.name);
+        }
+    }
+
+    /**
+     * C-27: a path from a mouth at the rim of a summit site's pad (mouthsToLandPads) on towards the site. Where the mouth
+     * then moves down its slope (Caves.slideMouth) the path runs on to it: Spear Pillar's way up came out 45 blocks short
+     * of the site with nothing between.
+     */
+    private void padSpur(Tunnel t, boolean atA, List<Places.RouteSpec> specs) {
+        if (!t.surfaceEnd(atA) || host.caveWork.roadAtEnd(t, atA)) return;
+        double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
+        for (LandPad lp : host.landPads) for (double[] c : lp.circles) {
+            double d = Math.hypot(mx - c[0], mz - c[1]);
+            if (c[2] < PLATEAU_PAD || d > c[2] + 4 || d < c[2] - 8) continue;
+            double in = c[2] - 18;
+            List<double[]> nodes = new ArrayList<>(List.of(new double[]{mx, mz}, new double[]{c[0] + (mx - c[0]) / d * in, c[1] + (mz - c[1]) / d * in}));
+            Places.RouteSpec sp = host.new RouteSpec(t.name + " path", Places.MIN_ROAD_WIDTH / 2 + 1, null, nodes, new ArrayList<>(List.of(t, lp)));
+            host.roads.add(sp.build());
+            specs.add(sp);
+            return;
         }
     }
 

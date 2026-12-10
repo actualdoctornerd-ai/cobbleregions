@@ -59,8 +59,15 @@ public final class Places {
     final Object[] owner;  // cell -> Town / Road / Tunnel / Landmark that owns it (for allow lists)
     public final List<Town> towns = new ArrayList<>();
     public final List<Road> roads = new ArrayList<>();
+    /** Routes the map gives a Pokemon Center however short or steep (places.json routes[].center: Route 223's landing, P-03). */
+    public final java.util.Set<String> centerRoutes = new java.util.HashSet<>();
+    /** Those of them whose Center is the red-roofed one (routes[].center: "red"). */
+    public final java.util.Set<String> redCenters = new java.util.HashSet<>();
     public final List<Tunnel> tunnels = new ArrayList<>();
     public final List<Landmark> landmarks = new ArrayList<>();
+    /** Waterfalls at the end of a Surf route (P-20). */
+    public final List<Waterfall> waterfalls = new ArrayList<>();
+    public final List<Crater> craters = new ArrayList<>();
     public final List<Cavern> caverns = new ArrayList<>();
 
     /** The natural cavern this column lies in, chamber or rock, or null. */
@@ -276,6 +283,8 @@ public final class Places {
 
         List<RouteSpec> specs = parseWork.parseRoutes(places, placesName);
         parseWork.parseLandmarks(places, placesName);
+        parseWork.parseWaterfalls(places);
+        parseWork.parseCraters(places);
         routeWork.mouthsToLandPads(specs);
         routeWork.snapToLandPads(specs);
         routeWork.mouthLeads(specs);
@@ -589,6 +598,10 @@ public final class Places {
     // ------------------------------------------------------------------------- side caverns (C-04)
 
     public final List<SideCavern> sideCaverns = new ArrayList<>();
+
+    /** A round cave's small islands (Caves.roundCave): how many, and island i's {x, z, radius}. */
+    public static int roundIsles() { return Caves.ROUND_ISLANDS; }
+    public static double[] roundIsle(Cavern cv, int i) { return Caves.roundIsle(cv, i); }
 
     public double sideFloor(SideCavern sc) { return trailWork.sideFloor(sc); }
 

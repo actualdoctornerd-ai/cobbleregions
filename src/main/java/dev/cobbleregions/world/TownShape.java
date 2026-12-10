@@ -99,7 +99,6 @@ public final class TownShape {
      * ring used to raise the sea to the town level: a solid grass rim round Goldenrod that closed its basin into a pond.
      */
     double seaSide(Town t, double x, double z, double w, double h) {
-        if (h < host.seaLevel() - 2) return h;
         if (t.city == null && w >= 0.999) return h;      // a village's built ground and its margin stay land
         int[] bb = t.buildBox;
         var hb = t.harbour;
@@ -113,6 +112,7 @@ public final class TownShape {
             return port && hb.applyAsInt(ix, iz) == 0 ? Math.min(h, Math.min(naturalNear(x, z), harbourBed(x, z))) : h;
         }
         double nat = naturalNear(x, z);
+        double ground = shoreGround(t, x, z, w, h, nat);
         // In front of a port city's harbour mouth the ring is a channel at the basin's floor out to the ring's last quarter,
         // narrowing back to the ground over MOUTH_SIDE blocks either side: the ring kept the natural ground there (land
         // under the build reached it through naturalNear's 8-block grid, and spits of shore lay in front of the mouth), and
@@ -122,9 +122,18 @@ public final class TownShape {
             if (side < MOUTH_SIDE) {
                 double cut = (1 - smoothstep(0, MOUTH_SIDE, side)) * Math.min(1, 4 * w);
                 double floor = Math.min(nat, harbourBed(x, z));
-                return Math.min(h, h + (floor - h) * cut);
+                return Math.min(ground, ground + (floor - ground) * cut);
             }
         }
+        return ground;
+    }
+
+    /**
+     * seaSide's ground off a harbour mouth's channel. Every height goes through it, however deep: heights more than 2 under
+     * the sea used to be left as the ring had them, so where the ring's own slope passed that depth the dredged seabed met it
+     * in a wall, a lip 8 blocks high all round a port (T-35).
+     */
+    private double shoreGround(Town t, double x, double z, double w, double h, double nat) {
         // Only the open sea is sea. Low natural ground inside the island (an inland basin under sea level) is land the town
         // levels like any other: Saffron's lane and its Route 5 exit lay in such a basin, were dredged to sea level - 6
         // and the aquifer flooded them, so the lane had a 60-block gap of water and the road ran as planks on it (W-01/W-02).
@@ -132,8 +141,9 @@ public final class TownShape {
         if (t.city != null) {
             if (nat >= host.seaLevel()) return h;              // land: the ring as before
             // the seabed runs level with a harbour basin's floor at the build's edge and blends back to the natural seabed
-            // across the ring: one continuous floor through a basin's mouth
-            double bed = harbourBed(x, z);
+            // across the ring: one continuous floor through a basin's mouth. Dredged only: a deeper seabed stays as deep,
+            // as the channel does (raised to the basin's floor, it stood as a wall along the channel's side)
+            double bed = Math.min(nat, harbourBed(x, z));
             return Math.min(h, nat + (bed - nat) * Math.min(1, w));
         }
         if (nat >= host.seaLevel() - 2) return h;
@@ -185,8 +195,15 @@ public final class TownShape {
         return best;
     }
 
-    /** A port city's streets over the sea's surface: quays two to three blocks clear of the water. */
+    /** A port's streets over the sea's surface: quays two to three blocks clear of the water. */
     static final int PORT_STREETS = 3;
+
+    /** A village with a pier on its shore (the map's ports). */
+    private boolean pierTown(Town t) {
+        if (t.city != null || t.onWater) return false;
+        for (Port q : host.ports) if (q.pier && t.name.equals(q.town)) return true;
+        return false;
+    }
 
     /** A town sits at the median natural height of its centre and footprint, never below sea level. */
     public int townHeight(Town t) {
@@ -198,8 +215,10 @@ public final class TownShape {
         hs.sort(Integer::compare);
         int v = Math.max(host.seaLevel() + 2, hs.get(hs.size() / 2));
         // A port's quays stand just over the water: at the land's height its harbour was a pool walled in above the sea
-        // (Goldenrod's, ten blocks up).
-        if (t.port) v = Math.min(v, host.seaLevel() + PORT_STREETS);
+        // (Goldenrod's, ten blocks up). A village with a pier likewise: at the land's height its plate ended in a sheer bank
+        // over the pier (Cinnabar's, 15 blocks: T-27).
+        if (t.port || pierTown(t)) v = Math.min(v, host.seaLevel() + PORT_STREETS);
+        if (t.overSea > 0) v = host.seaLevel() + t.overSea + 1;
         if (host.estimator != null) t.height = v;   // before the terrain is known the estimate is a placeholder: don't keep it
         return v;
     }

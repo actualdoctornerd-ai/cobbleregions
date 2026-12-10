@@ -19,12 +19,72 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "mt_moon-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "common",
+   "level": "22-46",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_moon-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "common",
+   "level": "41-54",
+   "weight": 8.1,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "mt_moon-geodude",
    "type": "pokemon",
    "pokemon": "geodude",
    "bucket": "common",
-   "level": "20-30",
+   "level": "20-29",
    "weight": 32.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_moon-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 14.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_moon-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "35-50",
+   "weight": 6.48,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_moon"
@@ -38,8 +98,23 @@
    "type": "pokemon",
    "pokemon": "sandshrew",
    "bucket": "common",
-   "level": "20-30",
+   "level": "20-26",
    "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_moon-sandslash",
+   "type": "pokemon",
+   "pokemon": "sandslash",
+   "bucket": "common",
+   "level": "22-45",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_moon"
@@ -53,7 +128,7 @@
    "type": "pokemon",
    "pokemon": "paras",
    "bucket": "common",
-   "level": "20-29",
+   "level": "20-28",
    "weight": 10.0,
    "condition": {
     "biomes": [
@@ -64,12 +139,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "mt_moon-sandslash",
+   "id": "mt_moon-parasect",
    "type": "pokemon",
-   "pokemon": "sandslash",
-   "bucket": "uncommon",
-   "level": "22-45",
-   "weight": 5.0,
+   "pokemon": "parasect",
+   "bucket": "common",
+   "level": "24-41",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_moon-cleffa",
+   "type": "pokemon",
+   "pokemon": "cleffa",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_moon"
@@ -84,7 +174,7 @@
    "pokemon": "clefairy",
    "bucket": "common",
    "level": "20-32",
-   "weight": 10.0,
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_moon"
@@ -94,27 +184,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "mt_moon-golbat",
+   "id": "mt_moon-clefable",
    "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "rare",
-   "level": "22-46",
-   "weight": 20.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_moon"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_moon-graveler",
-   "type": "pokemon",
-   "pokemon": "graveler",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 16.0,
+   "pokemon": "clefable",
+   "bucket": "common",
+   "level": "27-48",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_moon"
@@ -139,12 +214,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "mt_moon-parasect",
+   "id": "mt_moon-boldore",
    "type": "pokemon",
-   "pokemon": "parasect",
+   "pokemon": "boldore",
    "bucket": "rare",
-   "level": "24-41",
-   "weight": 5.0,
+   "level": "25-39",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_moon-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "35-52",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_moon"
@@ -184,116 +274,26 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "mt_moon-beheeyem",
+   "type": "pokemon",
+   "pokemon": "beheeyem",
+   "bucket": "rare",
+   "level": "42-49",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_moon"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "mt_moon-carbink",
    "type": "pokemon",
    "pokemon": "carbink",
    "bucket": "rare",
    "level": "25-50",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_moon"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_moon-clefable",
-   "type": "pokemon",
-   "pokemon": "clefable",
-   "bucket": "rare",
-   "level": "27-48",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_moon"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_moon-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "ultra-rare",
-   "level": "41-54",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_moon"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_moon-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "ultra-rare",
-   "level": "34-50",
-   "weight": 8.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_moon"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_moon-gigalith",
-   "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "ultra-rare",
-   "level": "34-52",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_moon"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_moon-boldore",
-   "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "ultra-rare",
-   "level": "25-39",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_moon"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_moon-beheeyem",
-   "type": "pokemon",
-   "pokemon": "beheeyem",
-   "bucket": "ultra-rare",
-   "level": "42-49",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_moon"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_moon-cleffa",
-   "type": "pokemon",
-   "pokemon": "cleffa",
-   "bucket": "rare",
-   "level": "20-25",
    "weight": 5.0,
    "condition": {
     "biomes": [

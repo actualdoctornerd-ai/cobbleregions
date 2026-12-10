@@ -68,7 +68,19 @@ final class CaveSigns {
         CobbleRegions.LOG.debug("[Cobble Regions] {}: no wall for a sign at mouth {}", t.name, a ? "A" : "B");
     }
 
+    /** C-29: a torch on the wall over the sign, so it is seen in the dark. */
+    private static void torch(WorldGenLevel level, BlockPos sign, Direction facing) {
+        BlockPos up = sign.above(), wall = up.relative(facing.getOpposite());
+        if (!level.getBlockState(up).isAir()) return;
+        if (!level.getBlockState(wall).isFaceSturdy(level, wall, facing)) {
+            if (!level.getBlockState(wall).isAir()) return;
+            level.setBlock(wall, level.getBlockState(wall.below()), 2);   // the rock the sign hangs on, one block higher
+        }
+        level.setBlock(up, Blocks.WALL_TORCH.defaultBlockState().setValue(net.minecraft.world.level.block.WallTorchBlock.FACING, facing), 2);
+    }
+
     private static void write(WorldGenLevel level, BlockPos at, Direction facing, String label) {
+        torch(level, at, facing);
         level.setBlock(at, Blocks.SPRUCE_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, facing), 2);
         if (!(level.getBlockEntity(at) instanceof SignBlockEntity sign)) return;
         List<String> lines = lines(caveName(label));

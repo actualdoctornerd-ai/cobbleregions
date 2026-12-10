@@ -44,7 +44,8 @@ public final class RoutePads {
     static final String PICKS = "route-pads-v3.json";
 
     /**
-     * A levelled pad (for a Pokemon Center) near the middle of each land route of 400+ blocks, on dry land beside it.
+     * A levelled pad (for a Pokemon Center) near the middle of each land route of 400+ blocks (or one the map asks for a
+     * Center on: Places.centerRoutes), on dry land beside it.
      * Called once the terrain is known: the sites within 150 blocks of the middle (every 25 blocks, both sides) are scored
      * by how far the natural ground under the pad lies from the road's grade ({@link Places#padRelief}), and the flattest
      * is taken (the first one, from the middle outwards, within PAD_FLAT). A route whose flattest site needs more than
@@ -66,7 +67,7 @@ public final class RoutePads {
             Places p = host.places.get(pi);
             for (int ri = 0; ri < p.roads.size(); ri++) {
                 Road r = p.roads.get(ri);
-                if (r.length() < 400) continue;
+                if (r.length() < 400 && !p.centerRoutes.contains(r.name)) continue;
                 String key = pi + "/" + ri + "/" + r.name;
                 double[] old = saved.get(key);
                 boolean ok = old != null && old.length == 5 && Math.abs(old[4] - r.length()) < 0.5;
@@ -84,7 +85,7 @@ public final class RoutePads {
             out.put((String) j[3], new double[]{pick[0], pick[1], pick[2], pick[3], r.length()});
             if (Double.isNaN(pick[0])) continue;   // saved: no valid site on this route
             double L = r.length();
-            if (pick[2] > PAD_RELIEF_MAX) {
+            if (pick[2] > PAD_RELIEF_MAX && !p.centerRoutes.contains(r.name)) {
                 steep++;
                 worst = Math.max(worst, pick[2]);
                 CobbleRegions.LOG.info("[Cobble Regions] {}: no Pokemon Center (flattest site needs {} blocks of relief, over {})", r.name,
@@ -98,7 +99,7 @@ public final class RoutePads {
             Request crq = new Request(r.name + " Pokemon Center", List.of(dev.cobbleregions.gen.Centers.STRUCTURE.toString()), List.of());
             host.placements.put(crq, new Placement(null, 0, List.of(), true, (int) Math.floor(pad.x), (int) Math.floor(pad.z)));
             host.centerRequests.put(crq, new CenterRequest(net.minecraft.core.Direction.getNearest(q[3] * pad.side, 0, -q[2] * pad.side),
-                    "route:" + r.name, (int) Math.floor(q[0]), (int) Math.floor(q[1])));
+                    "route:" + r.name, (int) Math.floor(q[0]), (int) Math.floor(q[1]), p.redCenters.contains(r.name)));
             host.addRequest(crq, (long) Math.floor(pad.x), (long) Math.floor(pad.z), host.requestCfg, host.requestStructs, host.requestSets);
             double rel = pick[2];
             n++;
@@ -167,6 +168,7 @@ public final class RoutePads {
         done:
         for (double ds : new double[]{0, 25, -25, 50, -50, 75, -75, 100, -100, 125, -125, 150, -150}) {
             double sAt = L / 2 + ds;
+            if (sAt < 0 || sAt > L) continue;
             for (int side : new int[]{first, -first}) {
                 long t1 = System.nanoTime();
                 boolean okSite = padSiteCheap(p, r, sAt, side) && padSiteOk(p, r, sAt, side);

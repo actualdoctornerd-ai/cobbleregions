@@ -258,6 +258,41 @@ public final class Landmass {
         return idx < 0 ? cellAt(x, z) : cells[idx];
     }
 
+    /**
+     * The land biome that wins the same vote ({@link #cellSmoothed}) among the land tiles alone, by biome: sea and beach
+     * ("~") tiles have no biome and don't vote. With no land tile within `radius`, the nearest within twelve tiles; else null.
+     */
+    public String landBiome(double x, double z, double radius) {
+        double rad = Math.max(1, radius);
+        int c0 = (int) Math.floor((x - rad - originX) / cell), c1 = (int) Math.floor((x + rad - originX) / cell);
+        int r0 = (int) Math.floor((z - rad - originZ) / cell), r1 = (int) Math.floor((z + rad - originZ) / cell);
+        java.util.Map<String, Double> votes = new java.util.LinkedHashMap<>(8);
+        for (int r = Math.max(0, r0); r <= Math.min(rows - 1, r1); r++) {
+            double wz = kernel((originZ + (double) (r + 1) * cell - z) / rad) - kernel((originZ + (double) r * cell - z) / rad);
+            if (wz <= 0) continue;
+            for (int c = Math.max(0, c0); c <= Math.min(cols - 1, c1); c++) {
+                LegendEntry base = cells[r * cols + c].base();
+                if (base.kind() != LegendEntry.Kind.BIOME) continue;
+                double wx = kernel((originX + (double) (c + 1) * cell - x) / rad) - kernel((originX + (double) c * cell - x) / rad);
+                if (wx > 0) votes.merge(base.biome(), wx * wz, Double::sum);
+            }
+        }
+        String won = null;
+        double best = -1;
+        for (var e : votes.entrySet()) if (e.getValue() > best + 1e-12) { best = e.getValue(); won = e.getKey(); }
+        if (won != null) return won;
+        int[] rc = rowCol(x, z);
+        best = Double.MAX_VALUE;
+        for (int r = Math.max(0, rc[0] - 12); r <= Math.min(rows - 1, rc[0] + 12); r++)
+            for (int c = Math.max(0, rc[1] - 12); c <= Math.min(cols - 1, rc[1] + 12); c++) {
+                LegendEntry base = cells[r * cols + c].base();
+                if (base.kind() != LegendEntry.Kind.BIOME) continue;
+                double d = Math.hypot(originX + (c + 0.5) * cell - x, originZ + (r + 0.5) * cell - z);
+                if (d < best) { best = d; won = base.biome(); }
+            }
+        return won;
+    }
+
     /** Smooth cumulative weight of a bump kernel on [-1, 1]. */
     private static double kernel(double t) {
         if (t <= -1) return 0;

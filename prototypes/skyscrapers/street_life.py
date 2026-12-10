@@ -181,7 +181,7 @@ def connect_streets(c, occ, city):
 def kerb_piece(c, cells, inward, rng, roles, flowers):
     """Street furniture on three kerb cells in a row; `inward` is the side they face."""
     (x0, z0), (x1, z1), (x2, z2) = cells
-    kind = rng.choice(['bench', 'bench', 'planter', 'planter', 'vending', 'bikes', 'post', 'statue', 'news'])
+    kind = rng.choice(['bench', 'bench', 'planter', 'planter', 'bikes', 'post', 'statue', 'news'])
     along = 'ew' if z0 == z2 else 'ns'
     if kind == 'bench':
         names = ['left', 'middle', 'right']
@@ -193,15 +193,11 @@ def kerb_piece(c, cells, inward, rng, roles, flowers):
         for k, (x, z) in enumerate(cells):
             c.set(x, 0, z, 'grass_block')
             c.set(x, 1, z, 'azalea' if k == 1 else rng.choice(flowers))
-    elif kind == 'vending':
-        D.fridge(c, x0, 1, z0, inward, rng.choice(['light', 'dark']))
-        D.fridge(c, x1, 1, z1, inward, rng.choice(['light', 'dark']))
-        c.set(x2, 1, z2, 'cauldron')
     elif kind == 'bikes':
         for (x, z) in cells:
             c.set(x, 1, z, 'iron_bars')
     elif kind == 'post':
-        c.set(x0, 1, z0, 'cauldron')
+        D.litter_bin(c, x0, 1, z0)
         c.set(x1, 1, z1, 'red_concrete')
         c.set(x1, 2, z1, 'polished_blackstone_slab', {'type': 'bottom', 'waterlogged': 'false'})
     elif kind == 'statue':
@@ -279,31 +275,104 @@ def dress_streets(c, streets, rng, city, flowers):
 
 
 # ------------------------------------------------------------------ market stalls
-STALL_WARES = [['melon', 'pumpkin', 'hay_block'], ['potted_red_tulip', 'potted_allium', 'potted_azalea_bush'],
-               ['cake', 'honeycomb_block', 'hay_block'], ['bookshelf', 'jukebox', 'note_block'],
-               ['dried_kelp_block', 'packed_ice', 'sponge']]
+# The keeper's job block, built into the counter (the villager beside it takes it for work and mans the stall by day), and
+# the small things that lie on the counter either side of it: never a whole block.
+STALLS = {'farmer': (('composter', {'level': '0'}), [('potted_red_tulip', None), ('potted_allium', None), ('potted_azalea_bush', None)]),
+          'fisherman': (('barrel', {'facing': 'up', 'open': 'false'}), [(D.HC + 'salmon_trophy', None), ('sea_pickle', {'pickles': '2', 'waterlogged': 'false'}), ('lantern', None)]),
+          'butcher': (('smoker', {'facing': None, 'lit': 'false'}), [('cake', {'bites': '0'}), ('candle', None)]),
+          'shepherd': (('loom', {'facing': None}), [('red_carpet', None), ('cyan_carpet', None), ('yellow_carpet', None)]),
+          'librarian': (('lectern', {'facing': None, 'has_book': 'false', 'powered': 'false'}),
+                        [('beautify:bookstack', None), ('candle', None)]),
+          'cartographer': (('cartography_table', None), [('beautify:bookstack', None), ('lantern', None), ('potted_fern', None)]),
+          'fletcher': (('fletching_table', None), [('potted_bamboo', None), ('candle', None)])}
 
 
-def stall(c, x, z, rng, colour):
-    """A 5 x 3 market stall facing north: posts, a striped canopy, a counter with wares and its keeper behind it."""
-    for dx in (0, 4):
-        for dz in (0, 2):
+def away_from_buildings(occ):
+    """(x, z) -> the side that looks away from the nearest building (north where there is none near)."""
+    built = {p for p, tag in occ.items() if tag in ('building', 'special')}
+
+    def face(x, z):
+        for r in range(1, 31):                                   # rings outward
+            near = [(a, b) for a in range(-r, r + 1) for b in ((-r, r) if abs(a) < r else range(-r, r + 1)) if (x + a, z + b) in built]
+            if near:
+                a, b = min(near, key=lambda p: (p[0] ** 2 + p[1] ** 2, p))
+                return ('west' if a > 0 else 'east') if abs(a) > abs(b) else ('north' if b > 0 else 'south')
+        return 'north'
+    return face
+
+
+def stall_cell(x, z, face):
+    """(i, j) -> (x, z) of a stall centred on (x + 2, z + 1): i along its counter, j from the counter (0) to the back (2)."""
+    cx, cz = x + 2, z + 1
+    fx, fz = D.DIRS[face]
+    rx, rz = -fz, fx                                             # (north: east)
+    return lambda i, j: (cx + rx * (i - 2) - fx * (j - 1), cz + rz * (i - 2) - fz * (j - 1))
+
+
+def stall(c, cell, face, trade, rng, colour):
+    """A 5 x 3 market stall: posts, a striped canopy, a counter with small wares round the keeper's job block, the keeper
+    behind it.  `cell`: stall_cell."""
+    for i in (0, 4):
+        for j in (0, 2):
+            x, z = cell(i, j)
             for y in (1, 2):
-                c.set(x + dx, y, z + dz, 'spruce_fence')
-    for dx in range(5):
-        for dz in range(3):
-            c.set(x + dx, 3, z + dz, (colour if dx % 2 == 0 else 'white') + '_wool')
-    wares = rng.choice(STALL_WARES)
-    for dx in (1, 2, 3):
-        c.set(x + dx, 1, z, 'spruce_planks')
-        name = wares[(dx - 1) % 3]
-        c.set(x + dx, 2, z, name, {'bites': '0'} if name == 'cake' else None)
-    c.set(x + 1, 2, z + 1, 'lantern', {'hanging': 'true', 'waterlogged': 'false'})
-    return x + 2, z + 1
+                c.set(x, y, z, 'spruce_fence')
+    for i in range(5):
+        for j in range(3):
+            x, z = cell(i, j)
+            c.set(x, 3, z, (colour if i % 2 == 0 else 'white') + '_wool')
+    (job, props), wares = STALLS[trade]
+    wares = rng.sample(wares, 2)
+    for i in (1, 2, 3):
+        x, z = cell(i, 0)
+        if i == 2:
+            c.set(x, 1, z, job, {k: (D.OPP[face] if v is None else v) for k, v in props.items()} if props else None)
+            continue
+        c.set(x, 1, z, 'spruce_planks')
+        name, p = wares[i // 2]
+        if name == 'beautify:bookstack':
+            p = {'facing': face, 'bookstack_model': str(rng.randint(0, 6))}
+        elif name == 'candle':
+            p = {'candles': str(rng.randint(1, 4)), 'lit': 'false', 'waterlogged': 'false'}
+        elif name == 'lantern':
+            p = {'hanging': 'false', 'waterlogged': 'false'}
+        elif name.endswith('_trophy'):
+            p = {'facing': face, 'waterlogged': 'false'}
+        c.set(x, 2, z, name, p)
+    x, z = cell(2, 1)
+    return x, z, face, trade
+
+
+def battle_courts(c, occ, rng, want):
+    """Pokemon battle courts (parks.f_court) on open ground, until the city has `want` more.  Returns their rects."""
+    W, _, Z = c.size
+    out = []
+    ground = ('plaza', 'pocket', 'park')
+    low = {None} | {M + n for n in PK.SOFT}
+    ok = {p for p, tag in occ.items() if tag in ground and c.get(p[0], 0, p[1]) not in (M + 'water', None)
+          and all(c.get(p[0], y, p[1]) in low for y in range(1, 6))}
+    for (w, d) in ((17, 11), (11, 17), (15, 9), (9, 15)):
+        spots = sorted(p for p in ok if p[0] < W - w - 1 and p[1] < Z - d - 1)
+        rng.shuffle(spots)
+        for (x, z) in spots:
+            if len(out) >= want:
+                return out
+            if any(abs(x - a) < 50 and abs(z - b) < 50 for a, b, _, _ in out):
+                continue
+            cells = [(x + i, z + j) for i in range(-1, w + 1) for j in range(-1, d + 1)]
+            if all(p in ok for p in cells):
+                for p in cells:
+                    PK.clear_col(c, p[0], p[1], 1, 6)
+                PK.f_court(c, x, z, w, d, rng, {})
+                for i in range(w):
+                    for j in range(d):
+                        occ[(x + i, z + j)] = 'court'
+                out.append((x, z, w, d))
+    return out
 
 
 def market(c, occ, rng, want):
-    """Stalls on open ground (squares and courtyards first, then lawns), well apart.  Returns their keepers' cells."""
+    """Stalls on open ground (squares and courtyards first, then lawns), well apart.  Returns their keepers' (x, z, face, trade)."""
     W, _, Z = c.size
     soft = (None,)
     spots = [(x, z) for x in range(2, W - 8) for z in range(2, Z - 6) if occ.get((x, z)) in ('plaza', 'pocket')]
@@ -311,39 +380,45 @@ def market(c, occ, rng, want):
     rng.shuffle(spots)
     rng.shuffle(lawns)
     spots += lawns                                              # a city with no square holds its market in the park
-    out, at = [], []
+    out, at, n = [], [], 0
+    away = away_from_buildings(occ)
+    kinds = sorted(STALLS)
+    rng.shuffle(kinds)
     colours = ['red', 'blue', 'yellow', 'green', 'orange', 'cyan']
     for (x, z) in spots:
         if len(out) >= want:
             break
         if any(abs(x - a) < 12 and abs(z - b) < 9 for a, b in at):
             continue
-        if all(occ.get((x + i, z + j)) in ('plaza', 'pocket', 'park') and c.get(x + i, 0, z + j) not in (M + 'water', None)
-               and all(c.get(x + i, y, z + j) in soft for y in (1, 2, 3)) for i in range(-1, 6) for j in range(-2, 5)):
-            out.append(stall(c, x, z, rng, rng.choice(colours)))
+        face = away(x + 2, z + 1)
+        cell = stall_cell(x, z, face)
+        if all(occ.get(p) in ('plaza', 'pocket', 'park') and c.get(p[0], 0, p[1]) not in (M + 'water', None)
+               and all(c.get(p[0], y, p[1]) in soft for y in (1, 2, 3)) for p in (cell(i, j) for i in range(-1, 6) for j in range(-2, 5))):
+            out.append(stall(c, cell, face, kinds[n % len(kinds)], rng, rng.choice(colours)))
             at.append((x, z))
+            n += 1
     return out
 
 
 # ------------------------------------------------------------------ people
 LOOKS = ['plains', 'plains', 'savanna', 'taiga', 'snow', 'jungle', 'desert', 'swamp']
 TRADES = ['none', 'none', 'nitwit', 'librarian', 'cartographer', 'farmer', 'fisherman', 'cleric', 'shepherd', 'butcher']
-SHOPKEEPERS = ['farmer', 'butcher', 'fisherman', 'shepherd', 'librarian']
 
 
-def person(x, y, z, rng, trades=TRADES):
+def person(x, y, z, rng, trades=TRADES, yaw=None):
     trade = rng.choice(trades)
+    turn = rng.randint(-180, 179)
     return ((x + 0.5, float(y), z + 0.5),
             {'id': 'minecraft:villager', 'PersistenceRequired': Byte(1), 'Xp': Int(1), 'Health': Float(20.0),
-             'Rotation': List(5, [Float(float(rng.randint(-180, 179))), Float(0.0)]),
+             'Rotation': List(5, [Float(float(turn if yaw is None else yaw)), Float(0.0)]),
              'VillagerData': {'type': 'minecraft:' + rng.choice(LOOKS), 'profession': 'minecraft:' + trade, 'level': Int(2)}})
 
 
 def people(c, occ, buildings, keepers, rng):
     """Stallkeepers, somebody on the ground floor of every building, and passers-by on the streets and squares."""
     W, _, Z = c.size
-    for (x, z) in keepers:
-        c.entities.append(person(x, 1, z, rng, SHOPKEEPERS))
+    for (x, z, face, trade) in keepers:
+        c.entities.append(person(x, 1, z, rng, [trade], {'south': 0, 'west': 90, 'north': 180, 'east': -90}[face]))
     indoors = 0
     for b in buildings:
         cells = [(x, z) for x in range(b['x'] + 2, b['x'] + b['w'] - 2) for z in range(b['z'] + 2, b['z'] + b['d'] - 2)

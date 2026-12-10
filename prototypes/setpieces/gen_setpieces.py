@@ -947,9 +947,9 @@ def glitter_lighthouse():
     for y in range(T0, T1 + 1):                                  # ladder shaft column on the south wall
         b.set(c, y, c + 3, 'stone_bricks')
         b.set(c, y, c + 2, 'ladder', {'facing': 'north', 'waterlogged': 'false'})
-    for y in range(T0, T1 + 1):
-        if y % 7 == 0:
-            b.air(c, y, c + 2); b.set(c, y, c + 2, 'ladder', {'facing': 'north', 'waterlogged': 'false'})
+    for y in range(1, T0):                                       # the same shaft down through the base's two floors (P-13)
+        b.set(c, y, c + 3, 'stone_bricks')
+        b.set(c, y, c + 2, 'ladder', {'facing': 'north', 'waterlogged': 'false'})
     # gallery + lantern room
     G = T1 + 1
     for dx, dz in disc(6.0):
@@ -964,6 +964,10 @@ def glitter_lighthouse():
         b.set(c + dx, G + 2, c + dz, 'glowstone' if (dx, dz) == (0, 0) else 'gold_block' if abs(dx) + abs(dz) == 1 else 'air')
     b.set(c, G + 3, c, 'sea_lantern')
     b.air(c, G + 1, c + 2)
+    for y in (G + 1, G + 2):                                     # the lantern room's door onto the gallery
+        for dx, dz in ring(3.5, 1.0):
+            if dx == 0 and dz < 0:
+                b.air(c, y, c + dz)
     # blue octagonal cap
     for k, r in enumerate((4.5, 3.5, 2.5, 1.5, 0.5)):
         for dx, dz in disc(r):
@@ -972,7 +976,47 @@ def glitter_lighthouse():
     return b
 
 
+def sulfur_spring():
+    """Cinnabar's hot spring (P-10): two sulfur terraces of warm water, one over the other. Sulfur and cinnabar are
+    VanillaBackport's blocks (gen/TemplateCompat names the stand-ins). y 0 is the ground, level with the street."""
+    X, Z = 17, 15
+    b = Build(X, 6, Z)
+    rnd = random.Random(11)
+    cx, cz = 8, 7
+
+    def oval(rx, rz, ox=0, oz=0):
+        return {(x, z) for x in range(X) for z in range(Z)
+                if ((x - cx - ox) / rx) ** 2 + ((z - cz - oz) / rz) ** 2 <= 1.0}
+
+    def rim(cells):
+        return {(x, z) for x, z in cells if any(n not in cells for n in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)))}
+    apron, low, high = oval(8.4, 7.4), oval(7.0, 6.0), oval(4.2, 3.3, 1, -1)
+    for x, z in apron:
+        b.set(x, 0, z, rnd.choice(['sulfur', 'sulfur', 'sulfur_bricks', 'polished_sulfur', 'cinnabar']))
+    low_rim, high_rim = rim(low), rim(high)
+    for x, z in low - high:
+        b.set(x, 1, z, 'polished_sulfur' if (x, z) in low_rim else 'water', None if (x, z) in low_rim else {'level': '0'})
+    for x, z in high:
+        b.set(x, 1, z, 'sulfur')
+        b.set(x, 2, z, 'sulfur' if (x, z) in high_rim else 'water', None if (x, z) in high_rim else {'level': '0'})
+    # steps up the rim on the south and west sides
+    zs = max(z for x, z in low if x == cx)
+    for x in (cx - 1, cx, cx + 1):
+        b.set(x, 1, zs + 1, 'sulfur_brick_stairs', stair('north'))
+    # spikes and lumps along the upper rim, a lamp post each side of the steps
+    for i, (x, z) in enumerate(sorted(high_rim)):
+        if i % 4 == 0:
+            b.set(x, 3, z, 'sulfur_spike', {'thickness': 'tip', 'vertical_direction': 'up', 'waterlogged': 'false'})
+        elif i % 7 == 0:
+            b.set(x, 3, z, 'sulfur_slab', slab())
+    for x in (cx - 2, cx + 2):
+        b.set(x, 1, zs + 1, 'sulfur_brick_wall')
+        b.set(x, 2, zs + 1, 'lantern', {'hanging': 'false', 'waterlogged': 'false'})
+    return b
+
+
 PIECES = {
+    'cinnabar_sulfur_spring': sulfur_spring,
     'mossdeep_rocket_gantry': rocket_gantry,
     'lavaridge_hot_spring': hot_spring,
     'chimney_cable_base': lambda: cable_station(False),
@@ -990,7 +1034,7 @@ PIECES = {
 
 # pieces whose whole volume (from this y up) should replace what is there when placed
 CLEAR_ABOVE = {'mossdeep_rocket_gantry': 2, 'lavaridge_hot_spring': 3, 'chimney_cable_base': 1,
-               'chimney_cable_summit': 1, 'olivine_glitter_lighthouse': 1}
+               'chimney_cable_summit': 1, 'olivine_glitter_lighthouse': 1, 'cinnabar_sulfur_spring': 1}
 
 
 def _gondola_only():

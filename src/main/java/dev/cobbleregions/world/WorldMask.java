@@ -158,6 +158,24 @@ public final class WorldMask {
         return new Sample(land, vanilla, target, shelf, best, cell);
     }
 
+    /** The land biome the tiles of `lm` give at a block (Landmass.landBiome behind the border warp), or null. */
+    String landBiome(Landmass lm, double x, double z) {
+        double[] b = borderWarp(x, z);
+        return lm.landBiome(b[0], b[1], cfg.blendSmoothing * lm.cell);
+    }
+
+    private volatile GroundBiomes ground;
+
+    /** The land biomes without micro-patches (G-15); laid out on first use (well under a second a region). */
+    public GroundBiomes ground() {
+        GroundBiomes g = ground;
+        if (g == null) synchronized (this) {
+            g = ground;
+            if (g == null) ground = g = new GroundBiomes(this);
+        }
+        return g;
+    }
+
     /** The heart of the mod: reshape the natural continentalness at (x, z). Hot path. */
     public double continents(int x, int z, double natural) {
         Sample s = sample(x, z);

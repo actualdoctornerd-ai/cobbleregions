@@ -6,6 +6,8 @@ from atlas.tables import (
     CAVERN_AREA,
     CAVERN_DROPPED,
     ENTRANCE_ANCHORED,
+    FACES,
+    FRONT,
     FLAT_TOWN_BIOMES,
     FLOATING_TOWN_CENTER,
     GYMS,
@@ -24,6 +26,7 @@ from atlas.tables import (
     SUMMIT_SITES,
     THEMED_VILLAGE,
     TILE,
+    TURN,
     TOWN_BIOME,
     TOWN_BUILDINGS,
     TOWN_MAX_BUILDINGS,
@@ -75,6 +78,15 @@ class PlacesMixin:
             finally:
                 RUINS[:] = saved
         self.level_landmarks()
+        # waterfalls at the end of a Surf route (maps[].waterfalls): the middle of the cliff's edge, blocks from the origin
+        self.waterfalls = [{'name': w['name'], 'x': round((self.M + (w['at'][0] + xoff) * tpu) * TILE), 'z': round((self.M + w['at'][1] * tpu) * TILE),
+                            'height': w['height'], 'blend': w.get('blend', 32), 'shelf': w['shelf']}
+                           for m, xoff in self.regions for w in m.get('waterfalls', [])]
+
+        # drowned volcanoes (maps[].craters): the level floor's and the pool's middle and radius, in blocks from the origin
+        blocks = lambda p, xoff: [round((self.M + (p[0] + xoff) * tpu) * TILE), round((self.M + p[1] * tpu) * TILE), p[2]]
+        self.craters = [{'name': c['name'], 'floor': blocks(c['floor'], xoff), 'pool': blocks(c['pool'], xoff)}
+                        for m, xoff in self.regions if tpu >= 6 for c in m.get('craters', [])]   # full-size maps only
 
     def place_towns(self, legend, m, region, town_tiles, used_structures):
         """Towns of one region."""
@@ -119,7 +131,7 @@ class PlacesMixin:
             lv = min(int(self.elev[r][c]) if self.elev[r][c] != '.' else 1 for r, c in cells)
             for r, c in cells:
                 self.codes[r][c] = tcode
-                self.elev[r][c] = str(min(lv, 3))
+                self.elev[r][c] = str(3 if t.get('overSea') else min(lv, 3))
                 self.features[r][c] = 'T'
                 town_tiles[(r, c)] = t['name']
             # Mega Mart by city size: every big city gets the department-store village; themes only below that.
@@ -165,6 +177,7 @@ class PlacesMixin:
                                'gym': [gym] if gym else None, 'buildings': buildings, 'allow': [],
                                **({'city': city_build(t['name'])} if city_build(t['name']) else {}),
                                **({'noMart': True} if t.get('noMart') else {}),
+                               **({'overSea': t['overSea']} if t.get('overSea') else {}),
                                **({'noCenter': True} if t.get('noCenter') else {}),
                                **({'treeWood': t['treeWood']} if t.get('treeWood') else {}),
                                **({'treehouses': True} if t.get('treehouses') else {}),
@@ -354,7 +367,8 @@ class PlacesMixin:
                     if self.features[r][c] == '.':
                         self.features[r][c] = 'R'
                 self.routes.append({'name': label, 'kind': 'road', 'path': [[r + 1, c + 1] for r, c in seg],
-                                    'width': 12, 'bridge': rt['mode'] == 'bridge', 'region': region, **({'straight': True} if rt.get('straight') else {})})
+                                    'width': 12, 'bridge': rt['mode'] == 'bridge', 'region': region, **({'straight': True} if rt.get('straight') else {}),
+                                    **({'center': rt['center']} if rt.get('center') else {})})
                 return part
             # No roads on the open sea: a land route that crosses 2+ ocean tiles in a row is cut there
             # (the crossing is a Surf stretch). Single ocean tiles are coastline jags and stay bridged.
@@ -550,6 +564,8 @@ class PlacesMixin:
             w, d, sink = LANDMARK_PADS[sid]
             r = round(math.hypot(w, d) / 2 + 2)
             l.update({'pad': {'radius': r, 'blend': 32 if r > 40 else 24}, 'anchor': 'pad', 'depth': sink, 'centre': True})
+            if sid in FACES:
+                l['rotation'] = TURN[(FRONT[sid], FACES[sid])]
             if sid in ENTRANCE_ANCHORED:
                 l.update({'anchor': 'entrance', 'depth': 0})
             if sid in SUMMIT_SITES:

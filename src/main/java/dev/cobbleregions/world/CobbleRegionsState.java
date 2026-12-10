@@ -63,7 +63,7 @@ public final class CobbleRegionsState {
     public Placement placementOf(Request rq) { return placements.get(rq); }
 
     /** A route's Pokemon Center (gen/Centers): its entrance faces the road; its waystone is keyed waystoneKey. */
-    public record CenterRequest(net.minecraft.core.Direction facing, String waystoneKey, int roadX, int roadZ) {}
+    public record CenterRequest(net.minecraft.core.Direction facing, String waystoneKey, int roadX, int roadZ, boolean red) {}
     final Map<Request, CenterRequest> centerRequests = new java.util.IdentityHashMap<>();
     public CenterRequest centerOf(Request rq) { return centerRequests.get(rq); }
     // kept from the constructor for the route Center requests, which are added once the terrain is known
@@ -608,6 +608,12 @@ public final class CobbleRegionsState {
             if (maxX >= p.lm.originX && maxZ >= p.lm.originZ && minX < p.lm.originX + (long) p.lm.cols * p.lm.cell && minZ < p.lm.originZ + (long) p.lm.rows * p.lm.cell
                     && p.touchesRoad(minX, minZ, maxX, maxZ, 2, pads)) return true;
         return false;
+    }
+
+    /** The middle {x, z} of the round cave of this name (its structure stands there), or null. */
+    public int[] roundCaveMiddle(String name) {
+        for (Places pl : places) for (Cavern cv : pl.caverns) if (cv.round > 0 && cv.name.equals(name)) return new int[]{(int) Math.floor(cv.cx), (int) Math.floor(cv.cz)};
+        return null;
     }
 
     /** Whether a structure's box (inclusive block coords) cuts into a cave-route tunnel or cavern, with `margin` blocks to spare. */

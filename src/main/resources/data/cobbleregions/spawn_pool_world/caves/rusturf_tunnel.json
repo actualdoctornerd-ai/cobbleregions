@@ -19,6 +19,36 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "rusturf_tunnel-loudred",
+   "type": "pokemon",
+   "pokemon": "loudred",
+   "bucket": "common",
+   "level": "20-39",
+   "weight": 45.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-exploud",
+   "type": "pokemon",
+   "pokemon": "exploud",
+   "bucket": "common",
+   "level": "40-49",
+   "weight": 20.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "rusturf_tunnel-aron",
    "type": "pokemon",
    "pokemon": "aron",
@@ -34,12 +64,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-loudred",
+   "id": "rusturf_tunnel-lairon",
    "type": "pokemon",
-   "pokemon": "loudred",
-   "bucket": "rare",
-   "level": "20-39",
-   "weight": 50.0,
+   "pokemon": "lairon",
+   "bucket": "common",
+   "level": "32-43",
+   "weight": 22.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-aggron",
+   "type": "pokemon",
+   "pokemon": "aggron",
+   "bucket": "common",
+   "level": "42-53",
+   "weight": 10.12,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -64,12 +109,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "rusturf_tunnel-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "common",
+   "level": "27-43",
+   "weight": 22.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "rusturf_tunnel-nacli",
    "type": "pokemon",
    "pokemon": "nacli",
    "bucket": "common",
    "level": "20-28",
    "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-naclstack",
+   "type": "pokemon",
+   "pokemon": "naclstack",
+   "bucket": "common",
+   "level": "24-36",
+   "weight": 22.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-garganacl",
+   "type": "pokemon",
+   "pokemon": "garganacl",
+   "bucket": "common",
+   "level": "38-50",
+   "weight": 10.12,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -94,102 +184,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-exploud",
-   "type": "pokemon",
-   "pokemon": "exploud",
-   "bucket": "ultra-rare",
-   "level": "40-49",
-   "weight": 25.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rusturf_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rusturf_tunnel-swoobat",
-   "type": "pokemon",
-   "pokemon": "swoobat",
-   "bucket": "ultra-rare",
-   "level": "27-43",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rusturf_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rusturf_tunnel-naclstack",
-   "type": "pokemon",
-   "pokemon": "naclstack",
-   "bucket": "ultra-rare",
-   "level": "24-36",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rusturf_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rusturf_tunnel-garganacl",
-   "type": "pokemon",
-   "pokemon": "garganacl",
-   "bucket": "ultra-rare",
-   "level": "38-50",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rusturf_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "rusturf_tunnel-excadrill",
    "type": "pokemon",
    "pokemon": "excadrill",
-   "bucket": "ultra-rare",
+   "bucket": "common",
    "level": "31-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rusturf_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rusturf_tunnel-lairon",
-   "type": "pokemon",
-   "pokemon": "lairon",
-   "bucket": "rare",
-   "level": "32-43",
-   "weight": 25.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rusturf_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rusturf_tunnel-aggron",
-   "type": "pokemon",
-   "pokemon": "aggron",
-   "bucket": "ultra-rare",
-   "level": "42-53",
-   "weight": 12.5,
+   "weight": 22.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"

@@ -16,7 +16,8 @@ from nbt_io import List, TAG_COMPOUND, read_typed_bytes, write_file  # noqa: E40
 
 OUT = os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'data', 'cobbleregions', 'structure', 'setpieces')
 PIECES = ['mossdeep_rocket_gantry', 'lavaridge_hot_spring', 'chimney_cable_base', 'chimney_cable_summit', 'chimney_cable_pylon',
-          'chimney_cable_gondola', 'sunyshore_walk_straight', 'sunyshore_walk_corner', 'sunyshore_walk_stairs', 'olivine_glitter_lighthouse']
+          'chimney_cable_gondola', 'sunyshore_walk_straight', 'sunyshore_walk_corner', 'sunyshore_walk_stairs', 'olivine_glitter_lighthouse',
+          'cinnabar_sulfur_spring']
 AIR_CAP = {'mossdeep_rocket_gantry': 34}
 
 

@@ -210,6 +210,8 @@ are still long: `Columns.column` (~490 lines) and `RoadProfile.profile` (~350).
 | `Places` (782) | Towns, roads, tunnels, caverns, lakes, rivers, ports, landmarks and pads of one landmass, plus `column(x, z)`. Heights are estimated lazily and cached. Helpers: `PlaceParser` (reading the places file), `PlaceIndex` (tile index), `RouteNetwork` (road routing, bridges, junctions), `RoadProfile` (grades), `Caves` and `CaveTrails` (tunnels, caverns, trails), `Water` (rivers and lakes), `TownShape`, `Pads`, `Columns` (`column(x, z)`). |
 | `Landmass` (377) | One matrix in the world: signed coast distance, target continentalness, vanilla weight, cell lookup. |
 | `WorldMask` (208) | Combines landmasses, islets and exclusions into the per-column `Sample`. |
+| `Crater` | A drowned volcano with a town inside (Sootopolis): walls, a pool and an underwater passage, as part of the natural terrain (`gen/CraterDensity`). |
+| `GroundBiomes` | The map's land biome at a block: land tiles only, micro-patches merged (G-15). |
 | `SkyIslands` / `Islets` | Deterministic floating islands and small ocean islands. |
 | `StructureRules` | Ordered allow and deny rules. |
 | `Availability` | What the installed mods and datapacks provide. |

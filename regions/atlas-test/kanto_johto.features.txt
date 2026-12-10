@@ -1,18 +1,18 @@
 # Kanto + Johto: 56 x 32 tiles of 80 blocks (4480 x 2560 blocks). Row 1 is north.
 # . nothing  T town  R road  C cave route  E cave entrance  W water route  L landmark
 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . C . C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . E . . . C . . . . . . . . . . . . . . . . . . . T T T T . . . . . . . . . . .
-. . . . . . . . . . . . . . . . . . . . . . C . . . . . . . . . . . . . . . . . E T T T T . L . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . C C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . C . . C . . . . . . . . . . . . . . . . . . . T T T T . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . E . . . . C . . . . . . . . . . . . . . . . . E T T T T . L . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . L . . C . . . . . L T T T T . . . . . C . T T T T R R . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . R . . . . . . . . . T T T T . . . . . C . T T T T C . . . . . . . . . .
 . . . . . . . . . . . . . . . . . . . . R . . . . . . . . . T T T T R . . . . . C R R R W W E . . L . . . . . .
 . . . . . . . . . . . . . T T T T . . . R . . . . . . . . . T T T T R R R E C C E R R R . R E C C . L . . . . .
 . . . . L . . . . . . . . T T T T . . T T T . . T T T T . . R E . . . T T T T T T C R T T T T T T C L . . . . .
 . . . . . L . . . . R R R T T T T E R T T T E E T T T T C . R E . . . T T T T T T C R T T T T T T C C E . . . .
-. . . . . . . . . R E . L T T T T L . T T T . . T T T T C . T T T T . T T T T T T R R T T T T T T . . T T T . .
-. . . . . . . T T T T C L L L R C . . . . C . . T T T T C . T T T T . T T T T T T . R T T T T T T E R T T T . .
+. . . . . . . . . R E . L T T T T C . T T T . . T T T T C . T T T T . T T T T T T R R T T T T T T . . T T T . .
+. . . . . . . T T T T C L L L R C . L . . C . . T T T T C . T T T T . T T T T T T . R T T T T T T E R T T T . .
 . . . . . L . T T T T C . . . R . L T T T T C . R . . . C . T T T T . T T T T T T E R T T T T T T C . T T T . .
 . . . . . . . T T . W W T T T T . L T T T T C . R . . . . C T T T T C T T T T T T C C T T T T T T C . . . . . .
 . . . . L . . T T . . W T T T T . L T T T T C . R . . . . R R R L R . C C . R . . . R C E . R R C . . . . . . .

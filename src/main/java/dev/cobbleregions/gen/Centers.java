@@ -61,8 +61,9 @@ public final class Centers {
     private static final ResourceLocation BCA = ResourceLocation.fromNamespaceAndPath("bca", "default/one_off/pokecenter");
 
     /** The installed Center template for a biome, or null when none is installed. */
-    public static ResourceLocation template(Holder<Biome> biome, StructureTemplateManager templates) {
+    public static ResourceLocation template(Holder<Biome> biome, boolean red, StructureTemplateManager templates) {
         List<ResourceLocation> order = new ArrayList<>();
+        if (red) order.add(BCA);
         String b = biome == null ? "" : biome.unwrapKey().map(k -> k.location().getPath()).orElse("");
         for (Kind k : KINDS) if (matches(biome, b, k)) { order.add(ResourceLocation.fromNamespaceAndPath("cobblemon", k.template())); break; }
         order.add(PLAINS);
@@ -85,9 +86,9 @@ public final class Centers {
      * A one-piece Center start, its entrance facing `facing` (null: as the template stands), its box centred on x, z and
      * its entrance floor (the solid block under the door) at floorY. Null when no Center template is installed.
      */
-    public static StructureStart start(Structure structure, ChunkPos chunk, Holder<Biome> biome, Direction facing,
+    public static StructureStart start(Structure structure, ChunkPos chunk, Holder<Biome> biome, boolean red, Direction facing,
                                        int x, int z, int floorY, StructureTemplateManager templates) {
-        ResourceLocation id = template(biome, templates);
+        ResourceLocation id = template(biome, red, templates);
         if (id == null) return null;
         SinglePoolElement el = StructurePoolElement.single(id.toString(), LiquidSettings.IGNORE_WATERLOGGING).apply(StructureTemplatePool.Projection.RIGID);
         Rotation rot = Rotation.NONE;

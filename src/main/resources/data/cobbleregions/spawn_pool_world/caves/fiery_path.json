@@ -19,12 +19,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "fiery_path-camerupt",
+   "type": "pokemon",
+   "pokemon": "camerupt",
+   "bucket": "common",
+   "level": "33-46",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "fiery_path-grimer",
    "type": "pokemon",
    "pokemon": "grimer",
    "bucket": "common",
    "level": "20-33",
    "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-muk",
+   "type": "pokemon",
+   "pokemon": "muk",
+   "bucket": "common",
+   "level": "38-50",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"
@@ -64,12 +94,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "fiery_path-magcargo",
+   "type": "pokemon",
+   "pokemon": "magcargo",
+   "bucket": "common",
+   "level": "38-43",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "fiery_path-machop",
    "type": "pokemon",
    "pokemon": "machop",
    "bucket": "common",
    "level": "20-31",
    "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-machoke",
+   "type": "pokemon",
+   "pokemon": "machoke",
+   "bucket": "common",
+   "level": "28-41",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-machamp",
+   "type": "pokemon",
+   "pokemon": "machamp",
+   "bucket": "common",
+   "level": "38-51",
+   "weight": 3.04,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"
@@ -94,27 +169,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "fiery_path-camerupt",
+   "id": "fiery_path-weezing",
    "type": "pokemon",
-   "pokemon": "camerupt",
-   "bucket": "rare",
-   "level": "33-46",
-   "weight": 20.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-muk",
-   "type": "pokemon",
-   "pokemon": "muk",
-   "bucket": "rare",
-   "level": "38-50",
-   "weight": 15.0,
+   "pokemon": "weezing",
+   "bucket": "uncommon",
+   "level": "35-49",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"
@@ -139,12 +199,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "fiery_path-centiskorch",
+   "type": "pokemon",
+   "pokemon": "centiskorch",
+   "bucket": "rare",
+   "level": "28-53",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "fiery_path-salandit",
    "type": "pokemon",
    "pokemon": "salandit",
    "bucket": "rare",
    "level": "20-32",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-salazzle",
+   "type": "pokemon",
+   "pokemon": "salazzle",
+   "bucket": "rare",
+   "level": "33-38",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"
@@ -169,12 +259,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "fiery_path-magcargo",
+   "id": "fiery_path-carkol",
    "type": "pokemon",
-   "pokemon": "magcargo",
+   "pokemon": "carkol",
    "bucket": "rare",
-   "level": "38-43",
-   "weight": 5.0,
+   "level": "20-38",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-coalossal",
+   "type": "pokemon",
+   "pokemon": "coalossal",
+   "bucket": "rare",
+   "level": "34-51",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"
@@ -199,42 +304,57 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "fiery_path-weezing",
-   "type": "pokemon",
-   "pokemon": "weezing",
-   "bucket": "rare",
-   "level": "35-49",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-machoke",
-   "type": "pokemon",
-   "pokemon": "machoke",
-   "bucket": "rare",
-   "level": "28-41",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "fiery_path-tyrogue",
    "type": "pokemon",
    "pokemon": "tyrogue",
    "bucket": "rare",
    "level": "20-25",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-hitmonchan",
+   "type": "pokemon",
+   "pokemon": "hitmonchan",
+   "bucket": "rare",
+   "level": "20-46",
+   "weight": 0.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-hitmonlee",
+   "type": "pokemon",
+   "pokemon": "hitmonlee",
+   "bucket": "rare",
+   "level": "20-46",
+   "weight": 0.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-hitmontop",
+   "type": "pokemon",
+   "pokemon": "hitmontop",
+   "bucket": "rare",
+   "level": "20-46",
+   "weight": 0.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"
@@ -259,6 +379,36 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "fiery_path-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "fiery_path-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "35-52",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/fiery_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "fiery_path-diglett",
    "type": "pokemon",
    "pokemon": "diglett",
@@ -274,162 +424,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "fiery_path-salazzle",
-   "type": "pokemon",
-   "pokemon": "salazzle",
-   "bucket": "ultra-rare",
-   "level": "20-30",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-coalossal",
-   "type": "pokemon",
-   "pokemon": "coalossal",
-   "bucket": "ultra-rare",
-   "level": "34-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-centiskorch",
-   "type": "pokemon",
-   "pokemon": "centiskorch",
-   "bucket": "ultra-rare",
-   "level": "28-53",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-carkol",
-   "type": "pokemon",
-   "pokemon": "carkol",
-   "bucket": "ultra-rare",
-   "level": "20-41",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-machamp",
-   "type": "pokemon",
-   "pokemon": "machamp",
-   "bucket": "ultra-rare",
-   "level": "36-51",
-   "weight": 1.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-hitmontop",
-   "type": "pokemon",
-   "pokemon": "hitmontop",
-   "bucket": "ultra-rare",
-   "level": "20-46",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-hitmonlee",
-   "type": "pokemon",
-   "pokemon": "hitmonlee",
-   "bucket": "ultra-rare",
-   "level": "20-46",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-hitmonchan",
-   "type": "pokemon",
-   "pokemon": "hitmonchan",
-   "bucket": "ultra-rare",
-   "level": "20-46",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-gigalith",
-   "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "ultra-rare",
-   "level": "34-52",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "fiery_path-dugtrio",
    "type": "pokemon",
    "pokemon": "dugtrio",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "26-43",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/fiery_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "fiery_path-boldore",
-   "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "ultra-rare",
-   "level": "25-39",
-   "weight": 5.0,
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/fiery_path"

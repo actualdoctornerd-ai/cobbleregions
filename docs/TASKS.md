@@ -27,6 +27,142 @@ Sinnoh -9760,8160 (cell [row, col] is at x = originX + col*80, z = originZ + row
 
 ---
 
+## 2026-12-10 playtest
+
+Fresh world `Test World 2`, on the jar of 2026-12-09 (before P-03, P-04, P-10 and P-13). Confirmed good: the Surf route to the Sinnoh League, Centers and
+Marts, the cities, small towns' ground, the ports, Routes 22-23, 26-27, 28 and 45-46, Spear Pillar, the Lake of Rage, biome names on the Pokénav.
+
+### P-20 Sinnoh League behind a waterfall
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): Route 223 ends in a cove under a 30-block waterfall; at the top a red Center and Victory Road's entrance, and the League stands higher.
+- **Size:** M
+- **Where:** Sinnoh map, `world/RouteNetwork`, `world/Columns`, `gen/`
+- **Problem:** Route 223 should end at a large waterfall, about 30 blocks tall, that a player climbs; at the top a red Pokémon Center and Victory Road's entrance, then Victory Road (a cave route) to the League, which stands higher than it did. No long land stretch at the end of the sea route. The land may grow a little to the south.
+
+### P-22 Hoenn League behind a waterfall
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): Route 127-128 ends under a 30-block waterfall; Ever Grande and its Center stand level with its top, Victory Road climbs from there through the hill, and the League stands on a cliff north of it.
+- **Size:** M
+- **Where:** Hoenn map, `world/TownShape` (a town's `overSea`)
+- **Problem:** The Hoenn League's island should stand higher, set up like Sinnoh's: a waterfall on the south, a Pokémon Center, Victory Road, then the League.
+
+### P-23 Sootopolis in a crater
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): walls about 60 blocks high round the town, open sea all round them, a pool about 150 across on its south side, and a lit underwater passage (with a pocket of air halfway) from it to Route 126, outside the south wall.
+- **Size:** L
+- **Where:** `world/Crater`, `gen/CraterDensity`, `gen/Craters`, Hoenn map (`craters`)
+- **Problem:** Sootopolis should stand inside an ancient volcano: a crater with highish walls, and an underwater route under them into a largish pool on the south side. Water entirely surrounds the crater.
+
+### T-27 Cinnabar stands above its own shore
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): a village with a pier stands at most 3 over the sea; the landing starts at the pier's root and is an open cutting.
+- **Size:** S
+- **Where:** `world/Places` (town height), `gen/PortDecorator`
+- **Problem:** The town plate is raised, with a sheer bank to the sea, so the dock and its steps stand oddly: a hole in the plate by the steps (-905, 94, 1281).
+
+### T-28 Olivine's dock cuts into its gym; lighthouse too far
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the pier's strip is reserved before the town is laid out, and the lighthouse stands nearer the town's middle. The town itself is not moved.
+- **Size:** M
+- **Where:** `gen/PortDecorator`, Johto map
+- **Problem:** The pier's steps cut a corner out of the gym (-4831, 80, -94). The lighthouse is too far from the town; perhaps move the town nearer the shore.
+
+### T-29 Furniture that stands wrong
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): frames stand on furniture, stalls face away from buildings, screens face their chair, no fridges outdoors, furniture kept out of doorways and one-wide passages.
+- **Size:** M
+- **Where:** `prototypes/skyscrapers` (`details.py`, `interiors.py`, `street_life.py`)
+- **Problem:** Pictures float with nothing behind them (Saffron 279, 93, -493); stalls and other random things all face one way (maybe away from the nearest building); computers face away from their chair; fridges stand outdoors; a plant blocks a doorway (Jubilife -8371, 72, 12271).
+
+### T-30 Stalls that work
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): each stall has a job block in its counter and a villager behind it, only small things on top; no cauldrons in the cities.
+- **Size:** S
+- **Where:** `prototypes/skyscrapers/street_life.py`
+- **Problem:** A villager job block built into each stall, so a villager mans it by day; no full blocks on the counter, only small things. Fewer cauldrons: villagers take them as jobs.
+
+### T-31 Battle courts and stage seating in cities
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): a battle court replaces each caged court, at least 3 in every city; stages have steps, open floor and benches in front.
+- **Size:** S
+- **Where:** `prototypes/skyscrapers`
+- **Problem:** A few Pokémon battle courts, as other towns have; an open area in front of each stage for the audience.
+
+### T-32 Buildings villagers can walk
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): stairs and doorways two wide (a few shallow cafes keep a one-wide stair doorway); villagers reach every indoor floor in the offline check.
+- **Size:** M
+- **Where:** `prototypes/skyscrapers`
+- **Problem:** Stairs and doorways two blocks wide wherever possible.
+
+### T-33 Fortree has no tree houses
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the street test refused every spot; platforms are joined by bridges and most carry a small house.
+- **Size:** S
+- **Where:** `gen/TreeHouses`
+- **Problem:** No tree house or bridge: the log says 0 tree platforms.
+
+### T-34 Pacifidlog's rafts
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): no posts; smaller rafts, closer together; the Center's lawn is bamboo.
+- **Size:** S
+- **Where:** `gen/WaterDecks`
+- **Problem:** No posts under the rafts (they float), no grass under the Center, rafts a bit smaller.
+
+### T-35 A raised lip under the sea at a port's edge
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the dredging skipped anything deeper than 2 under the sea.
+- **Size:** S
+- **Where:** `world/Columns`
+- **Problem:** On the outer edge of the flattened ground, under water (Slateport -3755, 72, 5868).
+
+### C-26 Oreburgh Gate goes under flat land
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): Oreburgh is two tiles further east and the gap is one ridge (level 5), so the Gate is four tiles long and runs under it.
+- **Size:** S
+- **Where:** Sinnoh map
+- **Problem:** The hills stand beside the tunnel. Make it longer and run it through the mountains, about level with Jubilife and Oreburgh.
+
+### C-27 Cave mouths not joined to anything
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the mouths were pits because a passage shortened by C-23 couldn't climb to its mouth (Caves.floorProfile, slideMouth). Dragon's Den opens on Route 45-46; Spear Pillar's mouth has a path to the site.
+- **Size:** M
+- **Where:** `world/Caves` (`slideMouth`), `world/RouteNetwork`
+- **Problem:** Routes should lead to the mouth at its height: Dragon's Den from Route 45-46 (-2751, 151, -663); Spear Pillar's mouth to the pillar (-7229, 228, 11259); Mt. Silver's mouth is covered by the end of Route 28 (-1977, 104, -156).
+
+### C-28 Dragon's Den inside
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the ruins are centred on the island, the cave's walls have a thick shell (no loose slabs), and the small islands carry small ruins (gen/IsleRuins).
+- **Size:** S
+- **Where:** `world/Caves` (`roundCave`)
+- **Problem:** The ruins stand off the middle of their island (-2551, 53, -956); floating stone in the lake (-2508, 53, -974); more, smaller ruins on the small islands.
+
+### C-29 A torch over cave signs
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): a wall torch over each cave sign.
+- **Size:** S
+- **Where:** `gen/CaveSigns`
+- **Problem:** So they are easier to see.
+
+### C-30 Fiery Path opens in a lake
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): it opens on the higher ground north of the lagoon, on Route 112.
+- **Size:** S
+- **Where:** Hoenn map, `world/Caves`
+
+### M-06 Mt. Chimney high all the way round
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the crater rim is level 9 all round; Lavaridge is two tiles further south, and the volcano one tile east.
+- **Size:** M
+- **Where:** Hoenn map
+- **Problem:** The thin sides of the crater should be as thick as the thick side (which is right); it is a short walk from Lavaridge to the crater. Things may have to move a few chunks.
+
+### G-14 A lookout's pad digs a pit
+- **Status:** todo
+- **Size:** S
+- **Where:** `world/Places`
+- **Problem:** By the Lake of Rage (-3199, 119, -1624). Not a priority.
+
+### G-15 Micro biomes
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): only land tiles vote for land biomes, and patches under 25 chunks merge into their neighbour (world/GroundBiomes).
+- **Size:** M
+- **Where:** `world/StateBiomes`, `world/Landmass`
+- **Problem:** A few chunks of one biome inside another, mostly at its edge.
+
+### P-21 Spawn tables
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): an evolution tree shares one tier, later stages rarer; very rare only for pseudo-legendaries and the like; no duplicates (tools/gen_cave_biomes.py --check). Unova's cave tables are left as they were (Unova on hold).
+- **Size:** M
+- **Where:** `tools/gen_cave_biomes.py`, `tools/gen_lake_biomes.py`
+- **Problem:** A whole evolution tree spawns in one tier unless said otherwise, its later stages rarer within it. Very rare is for pseudo-legendaries, the rarest Pokémon, and lesser legendaries with no structure of their own. The Lake of Rage table has duplicates.
+
+### T-36 Infill houses not built
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the infill structures had jigsaw depth 0.
+- **Size:** S
+- **Where:** `data/cobbleregions/worldgen/structure/infill_*`
+- **Problem:** Found in the log: none of Ecruteak's cherry houses nor Sunyshore's infill "could be generated here".
+
 ## 2026-12-09 playtest
 
 Fresh world `Test World 1` (jar of `3387ac4`), not pregenerated. Confirmed good: Pallet, Viridian, gym map, Route 22-23's ground, Cerulean's gym,
@@ -1347,7 +1483,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** the overlap audit passes for city plots too.
 
 ### T-04 Every town has its Center and Mart
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world). Every Kanto, Johto, Hoenn and Sinnoh town's map flags match the table in [BUILDINGS.md](BUILDINGS.md), each with one gym where the games have one; a town built with no Center, two, or the wrong Marts is now logged (`TownAssembly.checkBasics`)
 - **Size:** M
 - **Where:** `mixin/ChunkGeneratorMixin`, village caps in `tools/convert_atlas.py`, `command/StructureCheck`
 - **Problem:** some Johto towns are too small and some lacked a Center. Exactly one gym where the games have one.
@@ -1475,7 +1611,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** a player can walk from a Coronet route to Spear Pillar through the cave.
 
 ### P-03 Sinnoh League sequence
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world). Route 223 lands on a wider shore with a Center (the map's `center` on a route gives it one however short), Victory Road runs from there through the hill to the cliff top, and the League stands there with its front south (`FACES`)
 - **Size:** M
 - **Where:** League setup in `tools/convert_atlas.py`, `gen/RouteCenters`, cave routes
 - **Problem:** Route 223 from Sunyshore is right. Where it lands there should be a Pokémon Center, then the
@@ -1483,7 +1619,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** the sequence generates in order and the League is grounded and faces south.
 
 ### P-04 Sprout Tower north of Violet
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world). `cobbleregions:sprout_tower` places COBBLEVERSE's Bell Tower with its gold, altar, loot and command block swapped out and its red walls in wood, due north of Violet at the end of a short path, door to the town
 - **Size:** M
 - **Where:** `tools/convert_atlas.py` (landmark "Sprout Tower"), a placement-time block processor
 - **Problem:** the planned stand-in wasn't found or recognised. Reuse COBBLEVERSE's Bell Tower
@@ -1534,7 +1670,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** the converter reports no biome patch below a minimum size or outside its climate band.
 
 ### P-10 Cinnabar hot spring with sulfur
-- **Status:** todo (after K-11; 2026-12-06 playtest P8)
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world). The magma spring came from an add-on mod the pack no longer has (K-16); Cinnabar has our own, two terraces of VanillaBackport's sulfur (`cinnabar_sulfur_spring`)
 - **Size:** S
 - **Problem:** Cinnabar's hot spring uses magma and campfires. Maintainer: "should use sulfer, not magma and campfires".
 - **Suggested check:** the spring is built from sulfur blocks (from the pack) with no magma or campfires.
@@ -1566,7 +1702,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** F3 shows the biome on the lake; its spawn file lists those species and levels.
 
 ### P-13 Olivine Lighthouse's first floor
-- **Status:** todo (after K-11; 2026-12-06 playtest notes)
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world). The tower's ladder starts at the ground floor, and the lantern room opens onto its gallery
 - **Size:** S
 - **Problem:** the first floor is empty while the floors above have ladders, so there is no way up.
 - **Suggested check:** a player can climb from the ground floor to the top.

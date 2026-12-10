@@ -9,7 +9,7 @@ the main feature of a park nearby.
 Feature pieces: hedge maze (small / large, with a centrepiece), formal garden,
 rose garden with pergola, tiered fountain, wall fountain, jet pool, Pokemon-statue
 fountain, pond with lily pads / reeds / bridge, gazebo / bandstand, playground,
-sports court, amphitheatre steps, Zen rock garden, community garden, dog run.
+Pokemon battle court, stage with seats, Zen rock garden, community garden, dog run.
 """
 import math
 
@@ -67,6 +67,9 @@ SOFT = set(FLOWERS) | {'short_grass', 'tall_grass', 'fern', 'large_fern', 'sugar
 BANK_ROCKS = (M + 'mossy_cobblestone', M + 'cobblestone', M + 'andesite')   # _pond_planting's bank stones
 
 
+LAWN = tuple(M + n for n in ('grass_block', 'mud', 'dirt_path', 'coarse_dirt', 'rooted_dirt', 'podzol', 'moss_block'))
+
+
 def _link_bridges(c, cells, taken):
     """Joins both ends of every pond bridge in `cells` to the nearest trail (a dirt path, the shortest way round over
     lawn and planting, never through water, trees or rocks), so a park bridge is part of the path network (B-03)."""
@@ -89,7 +92,7 @@ def _link_bridges(c, cells, taken):
                 break
             for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 q = (p[0] + a, p[1] + b)
-                if q in prev or q not in cells or c.get(q[0], 0, q[1]) not in (M + 'grass_block', M + 'mud', M + 'dirt_path', M + 'coarse_dirt') \
+                if q in prev or q not in cells or c.get(q[0], 0, q[1]) not in LAWN \
                         or not soft(q[0], 1, q[1]) or not soft(q[0], 2, q[1]):
                     continue
                 prev[q] = p
@@ -195,7 +198,8 @@ def picnic(c, x, z):
 
 
 def bin_(c, x, z):
-    put(c, x, 1, z, 'cauldron')
+    if c.inb(x, 1, z):
+        D.litter_bin(c, x, 1, z)
 
 
 # ------------------------------------------------------------------ feature pieces (x0, z0 = NW corner)
@@ -477,39 +481,68 @@ def f_playground(c, x0, z0, w, d, rng, roles):
 
 
 def f_court(c, x0, z0, w, d, rng, roles):
+    """A Pokemon battle court, flat and open all round, as the small towns' battle pads are: a field with a white outline,
+    its halves either side of a Poke Ball on the middle line, a trainer's box at each end (one red, one blue), low lamps at
+    the corners and benches along the sides."""
     surf = rng.choice(['green_terracotta', 'terracotta', 'cyan_terracotta'])
-    for x in range(x0, x0 + w):
-        for z in range(z0, z0 + d):
+    long_x = w > d
+    L, A = (w, d) if long_x else (d, w)                       # along the court, across it
+    at = lambda t, o: (x0 + t, z0 + o) if long_x else (x0 + o, z0 + t)
+    mt, mo = L // 2, A // 2
+    for t in range(L):
+        for o in range(A):
+            x, z = at(t, o)
             clear_col(c, x, z, 1, 8)
-            edge = x in (x0, x0 + w - 1) or z in (z0, z0 + d - 1)
-            line = x in (x0 + 1, x0 + w - 2) or z in (z0 + 1, z0 + d - 2, z0 + d // 2)
-            put(c, x, 0, z, 'smooth_stone' if edge else 'white_concrete' if line else surf)
-            if edge and not (abs(x - (x0 + w // 2)) <= 1 and z == z0):
-                put(c, x, 1, z, 'iron_bars'); put(c, x, 2, z, 'iron_bars')
-    for z in (z0 + 2, z0 + d - 3):                                        # goals / hoops
-        for x in (x0 + w // 2 - 1, x0 + w // 2 + 1):
-            put(c, x, 1, z, 'white_concrete' if False else 'spruce_fence'); put(c, x, 2, z, 'spruce_fence')
-        put(c, x0 + w // 2, 2, z, 'spruce_fence')
+            q = (t - mt) ** 2 + (o - mo) ** 2
+            if t in (0, L - 1) or o in (0, A - 1):
+                blk = 'smooth_stone'
+            elif q <= 1:
+                blk = 'white_concrete'                        # the Poke Ball: a button, a black band, red and white halves
+            elif q <= 6 and (t == mt or q <= 2):
+                blk = 'black_concrete'
+            elif q <= 6:
+                blk = 'red_concrete' if t < mt else 'white_concrete'
+            elif t in (1, L - 2) or o in (1, A - 2) or t == mt:
+                blk = 'white_concrete'
+            elif t in (2, 3, L - 4, L - 3) and abs(o - mo) <= 1:
+                blk = 'red_concrete' if t < mt else 'blue_concrete'      # where the trainers stand
+            else:
+                blk = surf
+            c.set(x, 0, z, blk)
+    for t, o in ((0, 0), (0, A - 1), (L - 1, 0), (L - 1, A - 1)):
+        x, z = at(t, o)
+        put(c, x, 1, z, 'stone_brick_wall', POST); put(c, x, 2, z, 'lantern', {'hanging': 'false', 'waterlogged': 'false'})
+    for t in (mt - 4, mt + 4):
+        for o, f in ((0, 'south' if long_x else 'east'), (A - 1, 'north' if long_x else 'west')):
+            x, z = at(t, o)
+            bench(c, x, z, f, 1)
     return w, d
 
 
 def f_amphi(c, x0, z0, w, d, rng, roles):
-    """Amphitheatre steps facing a small stage (also reads as a skate bowl edge)."""
-    stage_d = 3
+    """A stage with an open floor before it for the audience: the stage three deep with steps up at its front, a clear floor
+    with a row of benches, and two rising rows of seats behind.  Stage to the north or the south, park by park."""
+    flip = (x0 // 3 + z0 // 3) % 2
+    row = lambda k: z0 + d - 1 - k if flip else z0 + k        # k-th row from the back of the stage
+    up, seats = ('south', 'north') if flip else ('north', 'south')      # stairs climb towards the stage / away from it
+    cx = x0 + w // 2
     for x in range(x0, x0 + w):
-        for z in range(z0, z0 + d):
+        for k in range(d):
+            z = row(k)
             clear_col(c, x, z, 1, 8)
             put(c, x, 0, z, 'smooth_stone')
-            k = z - z0 - stage_d
-            if k < 0:
+            if k < 2:
                 put(c, x, 1, z, 'spruce_planks')                               # stage
-            else:
-                for y in range(1, min(k // 2 + 1, 4) + 1):
-                    put(c, x, y, z, 'stone_bricks')
-                yk = min(k // 2 + 1, 4)
-                if k % 2 == 0 and k // 2 + 1 <= 4:
-                    put(c, x, yk, z, 'stone_brick_stairs', {'facing': 'south', 'half': 'bottom', 'shape': 'straight', 'waterlogged': 'false'})
-    lamp(c, x0, z0, 2); lamp(c, x0 + w - 1, z0, 2)
+            elif k == 2 and abs(x - cx) <= 1:
+                put(c, x, 1, z, 'spruce_stairs', D.stair(up))
+            elif k == d - 2:
+                put(c, x, 1, z, 'stone_brick_stairs', D.stair(seats))
+            elif k == d - 1:
+                put(c, x, 1, z, 'stone_bricks')
+                put(c, x, 2, z, 'stone_brick_stairs', D.stair(seats))
+    for x in list(range(x0 + 1, cx - 1)) + list(range(cx + 2, x0 + w - 1)):    # benches either side of an aisle
+        bench(c, x, row(5), up, 1)
+    lamp(c, x0, row(0), 2); lamp(c, x0 + w - 1, row(0), 2)
     return w, d
 
 
@@ -541,7 +574,7 @@ def f_zen(c, x0, z0, w, d, rng, roles):
 
 def f_community(c, x0, z0, w, d, rng, roles):
     """Community garden: two or three raised beds, each a water channel with a farmland row either side
-    (every farmland block is within one of water), a gravel walk, a composter and a water butt."""
+    (every farmland block is within one of water), a gravel walk, a composter and a pot."""
     crops = [('wheat', 7), ('carrots', 7), ('potatoes', 7), ('beetroots', 3)]
     for x in range(x0, x0 + w):
         for z in range(z0, z0 + d):
@@ -563,7 +596,7 @@ def f_community(c, x0, z0, w, d, rng, roles):
                     put(c, x, 1, z, crop, {'age': str(max(1, age - rng.randint(0, 2)))})
         for x in range(x0 + 1, x0 + w - 3):
             put(c, x, 0, bz + 3, 'gravel') if bz + 3 < z0 + d - 1 else None
-    put(c, x0 + w - 2, 1, z0 + 1, 'composter'); put(c, x0 + w - 2, 1, z0 + 2, 'water_cauldron', {'level': '3'})
+    put(c, x0 + w - 2, 1, z0 + 1, 'composter'); D.litter_bin(c, x0 + w - 2, 1, z0 + 2)
     put(c, x0 + w - 1, 1, z0 + 1, 'hay_block', {'axis': 'y'}); put(c, x0 + w - 1, 1, z0 + 2, 'barrel', {'facing': 'up', 'open': 'false'})
     for x in range(x0, x0 + w):
         if x % 3:
@@ -582,7 +615,7 @@ def f_dogrun(c, x0, z0, w, d, rng, roles):
     put(c, x0 + w // 2, 1, z0, 'oak_fence_gate', {'facing': 'north', 'in_wall': 'false', 'open': 'false', 'powered': 'false'})
     for x in range(x0 + 2, x0 + w - 2, 3):                                 # hurdles
         put(c, x, 1, z0 + d // 2, 'oak_fence')
-    put(c, x0 + 1, 1, z0 + d - 2, 'water_cauldron', {'level': '3'}); bin_(c, x0 + w - 2, z0 + d - 2)
+    bin_(c, x0 + 1, z0 + d - 2); bin_(c, x0 + w - 2, z0 + d - 2)
     bench(c, x0 + 2, z0 + 1, 'south', 2)
     return w, d
 
@@ -1220,7 +1253,7 @@ def _frame(c, cells, keep, x0, z0, w, d, rng, kind):
 
 def dress_plot(c, x0, z0, w, d, ctx, gate=None, keep=()):
     """Fill the inside of a landmark plot (x0, z0, w, d = the lawn inside the plot's rim) with one finished
-    piece: a community garden, a playground, a marked sports court, a fountain plaza, formal flower beds,
+    piece: a community garden, a playground, a battle court, a fountain plaza, formal flower beds,
     a pond with planting and a path, or a tree grove with a shaded seat; each framed by a border, plus a
     trail from the gate and a few trees.  Big plots get the park treatment instead.  Returns the feature."""
     rng, city = ctx['rng'], ctx['city']

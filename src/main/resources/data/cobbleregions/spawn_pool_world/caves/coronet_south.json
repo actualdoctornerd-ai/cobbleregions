@@ -8,8 +8,38 @@
    "type": "pokemon",
    "pokemon": "geodude",
    "bucket": "common",
-   "level": "20-30",
+   "level": "20-29",
    "weight": 23.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 10.35,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "35-50",
+   "weight": 4.66,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -34,12 +64,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "coronet_south-bronzong",
+   "type": "pokemon",
+   "pokemon": "bronzong",
+   "bucket": "common",
+   "level": "33-50",
+   "weight": 9.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "coronet_south-meditite",
    "type": "pokemon",
    "pokemon": "meditite",
    "bucket": "common",
    "level": "20-30",
    "weight": 17.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-medicham",
+   "type": "pokemon",
+   "pokemon": "medicham",
+   "bucket": "common",
+   "level": "37-43",
+   "weight": 7.65,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -64,12 +124,72 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "coronet_south-clefairy",
+   "type": "pokemon",
+   "pokemon": "clefairy",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-clefable",
+   "type": "pokemon",
+   "pokemon": "clefable",
+   "bucket": "common",
+   "level": "27-48",
+   "weight": 2.43,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "coronet_south-machop",
    "type": "pokemon",
    "pokemon": "machop",
    "bucket": "common",
    "level": "20-31",
    "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-machoke",
+   "type": "pokemon",
+   "pokemon": "machoke",
+   "bucket": "common",
+   "level": "28-41",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-machamp",
+   "type": "pokemon",
+   "pokemon": "machamp",
+   "bucket": "common",
+   "level": "38-51",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -94,6 +214,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "coronet_south-chimecho",
+   "type": "pokemon",
+   "pokemon": "chimecho",
+   "bucket": "uncommon",
+   "level": "24-46",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "coronet_south-zubat",
    "type": "pokemon",
    "pokemon": "zubat",
@@ -109,12 +244,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "coronet_south-clefairy",
+   "id": "coronet_south-golbat",
    "type": "pokemon",
-   "pokemon": "clefairy",
+   "pokemon": "golbat",
    "bucket": "uncommon",
-   "level": "20-32",
-   "weight": 7.0,
+   "level": "22-46",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "uncommon",
+   "level": "41-54",
+   "weight": 1.62,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -139,42 +289,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "coronet_south-graveler",
+   "id": "coronet_south-probopass",
    "type": "pokemon",
-   "pokemon": "graveler",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 12.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-bronzong",
-   "type": "pokemon",
-   "pokemon": "bronzong",
-   "bucket": "rare",
-   "level": "33-50",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-medicham",
-   "type": "pokemon",
-   "pokemon": "medicham",
-   "bucket": "rare",
-   "level": "37-43",
-   "weight": 8.0,
+   "pokemon": "probopass",
+   "bucket": "uncommon",
+   "level": "33-53",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -199,12 +319,57 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "coronet_south-swoobat",
+   "type": "pokemon",
+   "pokemon": "swoobat",
+   "bucket": "rare",
+   "level": "27-43",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "coronet_south-roggenrola",
    "type": "pokemon",
    "pokemon": "roggenrola",
    "bucket": "rare",
    "level": "20-28",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-boldore",
+   "type": "pokemon",
+   "pokemon": "boldore",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/coronet_south"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "coronet_south-gigalith",
+   "type": "pokemon",
+   "pokemon": "gigalith",
+   "bucket": "rare",
+   "level": "35-52",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -229,177 +394,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "coronet_south-machoke",
-   "type": "pokemon",
-   "pokemon": "machoke",
-   "bucket": "rare",
-   "level": "28-41",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-chimecho",
-   "type": "pokemon",
-   "pokemon": "chimecho",
-   "bucket": "rare",
-   "level": "24-46",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "coronet_south-carbink",
    "type": "pokemon",
    "pokemon": "carbink",
    "bucket": "rare",
    "level": "25-50",
    "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-clefable",
-   "type": "pokemon",
-   "pokemon": "clefable",
-   "bucket": "rare",
-   "level": "27-48",
-   "weight": 4.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-probopass",
-   "type": "pokemon",
-   "pokemon": "probopass",
-   "bucket": "rare",
-   "level": "33-53",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "ultra-rare",
-   "level": "34-50",
-   "weight": 6.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-swoobat",
-   "type": "pokemon",
-   "pokemon": "swoobat",
-   "bucket": "ultra-rare",
-   "level": "27-43",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-machamp",
-   "type": "pokemon",
-   "pokemon": "machamp",
-   "bucket": "ultra-rare",
-   "level": "36-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-gigalith",
-   "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "ultra-rare",
-   "level": "34-52",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-boldore",
-   "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "ultra-rare",
-   "level": "25-39",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-golbat",
-   "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "rare",
-   "level": "22-46",
-   "weight": 4.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "coronet_south-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "ultra-rare",
-   "level": "41-54",
-   "weight": 2.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -438,41 +438,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "coronet_south-zubat-water",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 90.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "coronet_south-zubat-rod",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 90.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "coronet_south-gyarados-water",
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
    "level": "20-54",
-   "weight": 55.0,
+   "weight": 45.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -487,35 +458,6 @@
    "pokemon": "gyarados",
    "bucket": "common",
    "level": "20-54",
-   "weight": 55.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "coronet_south-whiscash-water",
-   "type": "pokemon",
-   "pokemon": "whiscash",
-   "bucket": "common",
-   "level": "30-47",
-   "weight": 45.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "coronet_south-whiscash-rod",
-   "type": "pokemon",
-   "pokemon": "whiscash",
-   "bucket": "common",
-   "level": "30-47",
    "weight": 45.0,
    "condition": {
     "biomes": [
@@ -554,12 +496,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "coronet_south-golbat-water",
+   "id": "coronet_south-whiscash-water",
    "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "uncommon",
-   "level": "22-46",
-   "weight": 10.0,
+   "pokemon": "whiscash",
+   "bucket": "common",
+   "level": "30-47",
+   "weight": 20.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"
@@ -569,41 +511,12 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "coronet_south-golbat-rod",
+   "id": "coronet_south-whiscash-rod",
    "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "uncommon",
-   "level": "22-46",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "coronet_south-crobat-water",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "rare",
-   "level": "41-54",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/coronet_south"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "coronet_south-crobat-rod",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "rare",
-   "level": "41-54",
-   "weight": 5.0,
+   "pokemon": "whiscash",
+   "bucket": "common",
+   "level": "30-47",
+   "weight": 20.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/coronet_south"

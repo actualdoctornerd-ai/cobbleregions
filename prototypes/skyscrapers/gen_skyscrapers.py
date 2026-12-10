@@ -31,6 +31,7 @@ import random
 
 import interiors as IN
 import details as D
+import villagers as VW
 
 from nbt_io import Double, Float, Int, List, TAG_COMPOUND, write_file
 COBBLEVERSE_SERVER = os.environ.get('COBBLEVERSE_SERVER', '')  # a COBBLEVERSE server folder (mods/, datapacks/, versions/); see docs/guides/structures.md
@@ -54,6 +55,7 @@ class Build:
         self.size = (sx, sy, sz)
         self.b = {}
         self.noplace = set()        # (x, z) cells furniture must never use (stair cores)
+        self.keep = set()           # (x, y, z) cells nothing is put on (doorways: details.keep_clear)
         self.entities = []          # [((x, y, z) floats, typed nbt compound)]
 
     def set(self, x, y, z, name, props=None, nbt=None):
@@ -228,18 +230,23 @@ def section(b, x0, z0, w, d, f0, f1, h, facade, floor_blk, light_blk='sea_lanter
             b.set(x, yr + 1, z, parapet(side, u, L, corner) if callable(parapet) else parapet)
 
 
-def core(b, cx0, cz0, h, n_floors, wall, ladder_x=None, roof_hatch=False, hatch_blk=None):
-    """Switchback stair + ladder 'elevator' shaft serving floors 0..n_floors-1.
+def lift_x(bx0, cx0):
+    """Where the ladder shaft goes in a corridor with a doorway every six blocks (at 3 and 4): clear of them."""
+    return min((x for x in range(cx0, cx0 + 6) if (x - bx0) % 6 in (0, 1)), key=lambda x: abs(x - cx0 - 2))
 
-    Stairwell interior: x cx0..cx0+h+1 (landings at both ends), lanes z=cz0 (even
-    floors, ascending east) and z=cz0+1 (odd floors, ascending west).  Walls
-    around it; doorway on the south wall at the landing used on each floor.
-    Ladder shaft: cell (lx, cz0-2), ladder on its west wall, exit east, walls
-    around; it runs up through the roof to a hatch house.
+
+def core(b, cx0, cz0, h, n_floors, wall, ladder_x=None, roof_hatch=False, hatch_blk=None):
+    """Stairs two wide + ladder 'elevator' shaft serving floors 0..n_floors-1.
+
+    Stairwell interior: x cx0-1..cx0+h+1, lanes z = cz0 and cz0+1.  Every flight runs up eastwards over both lanes, above
+    the one below, from the two-deep landing at cx0-1 to the one at cx0+h+1; a two-wide doorway in the south wall at both
+    ends of every floor, and the two rows south of it are kept clear to walk back for the next flight.
+    Ladder shaft: cell (lx, cz0-2), ladder on its west wall, exit east, walls around; it runs up to a roof hatch.
     """
     top = n_floors - 1                      # last floor reached by stairs
     y_top = n_floors * h                    # roof slab y
-    xw0, xw1 = cx0 - 1, cx0 + h + 2
+    xa, xb = cx0 - 1, cx0 + h + 1           # the stairwell's inside
+    xw0, xw1 = xa - 1, xb + 1
     lx = ladder_x if ladder_x is not None else cx0 + 2
     lz = cz0 - 2
     b.noplace |= {(x, z) for x in range(xw0, xw1 + 1) for z in range(cz0 - 1, cz0 + 3)}
@@ -248,49 +255,46 @@ def core(b, cx0, cz0, h, n_floors, wall, ladder_x=None, roof_hatch=False, hatch_
         yf = f * h
         for k in range(h):
             y = yf + k
-            # stairwell walls
+            # stairwell walls (on a slim tower's side, the facade is the wall)
             for x in range(xw0, xw1 + 1):
-                b.set(x, y, cz0 - 1, wall)
-                b.set(x, y, cz0 + 2, wall)
+                for z in (cz0 - 1, cz0 + 2):
+                    if x != xw0 or b.get(x, y, z) in (None, M + 'air'):
+                        b.set(x, y, z, wall)
             for z in (cz0, cz0 + 1):
-                b.set(xw0, y, z, wall)
-                b.set(xw1, y, z, wall)
+                for x in (xw0, xw1):
+                    if x != xw0 or b.get(x, y, z) in (None, M + 'air'):
+                        b.set(x, y, z, wall)
             # stairwell interior
-            for x in range(cx0, cx0 + h + 2):
+            for x in range(xa, xb + 1):
                 for z in (cz0, cz0 + 1):
-                    landing = x in (cx0, cx0 + h + 1)
-                    b.set(x, y, z, (wall if (k == 0 and landing) else 'air'))
+                    b.set(x, y, z, wall if k == 0 and (f == 0 or x <= cx0 or x == xb) else 'air')
             # ladder shaft walls (west, north, east) and ladder
             b.set(lx - 1, y, lz, wall)
             b.set(lx + 1, y, lz, wall)
             b.set(lx - 1, y, lz - 1, wall); b.set(lx, y, lz - 1, wall); b.set(lx + 1, y, lz - 1, wall)
             b.set(lx, y, lz, 'ladder', {'facing': 'east', 'waterlogged': 'false'})
-        # doorway on south wall at this floor's landing, 2 wide (both lanes reachable)
-        land_x = cx0 if f % 2 == 0 else cx0 + h + 1
-        for k in (1, 2):
-            b.set(land_x, yf + k, cz0 + 2, 'air')
+        D.way_through(b, [(xa, cz0 + 2), (cx0, cz0 + 2)] + ([(xb - 1, cz0 + 2), (xb, cz0 + 2)] if f else []), yf + 1, False)
+        D.keep_clear(b, range(xa, xb + 1), (cz0 + 3, cz0 + 4), yf + 1)
         # ladder exit east at each floor: the east wall cell opens
         for k in (1, 2):
             b.set(lx + 1, yf + k, lz, 'air')
-        # south side of the ladder cell is the stairwell's north wall: keep solid
     # flights (after all floors, so the next floor's slab pass can't erase the top step)
     for f in range(top):
-        yf = f * h
-        if f % 2 == 0:
-            for i in range(h):
-                b.set(cx0 + 1 + i, yf + 1 + i, cz0, 'stone_brick_stairs', stair('east'))
-        else:
-            for i in range(h):
-                b.set(cx0 + h - i, yf + 1 + i, cz0 + 1, 'stone_brick_stairs', stair('west'))
-    # doormats in front of the stairwell doors and the ladder exit (keeps furniture out)
+        for i in range(h):
+            for z in (cz0, cz0 + 1):
+                b.set(cx0 + 1 + i, f * h + 1 + i, z, 'stone_brick_stairs', stair('east'))
+    for i in range(min(top, 1) * (h + 1)):                  # solid under the first flight: no sealed pocket there
+        for k in range(1, min(i, h - 1) + 1):
+            for z in (cz0, cz0 + 1):
+                b.set(cx0 + 1 + i, k, z, wall)
+    # doormats at the ladder exit (keeps furniture out)
     for f in range(n_floors):
         yf = f * h
-        for cell in ((cx0, cz0 + 3), (cx0 + h + 1, cz0 + 3), (lx + 2, lz),
-                     (cx0, cz0 + 2), (cx0 + h + 1, cz0 + 2), (lx + 1, lz)):
+        for cell in ((lx + 2, lz), (lx + 1, lz)):
             if b.get(cell[0], yf + 1, cell[1]) == M + 'air':
                 b.set(cell[0], yf + 1, cell[1], 'gray_carpet')
     # cap the stairwell under the roof with a solid ceiling
-    for x in range(cx0, cx0 + h + 2):
+    for x in range(xa, xb + 1):
         for z in (cz0, cz0 + 1):
             b.set(x, y_top, z, wall)
     if roof_hatch:
@@ -747,6 +751,7 @@ def finish(b, v, name, meta, clutter=1.0, solar=True, skylights=False):
         for (x0, z0, w, d, f, h) in b.floors:
             if f > 0:
                 IN.office(b, x0 + 1, z0 + 1, x0 + w - 2, z0 + d - 2, f * h + 1, life)
+    VW.clear_ways(b, meta['yr'])
     rng = v.rng('roof')
     if v.roof != 'default':
         roof_feature(b, meta, v.roof, rng)
@@ -819,7 +824,7 @@ def office_tower(v=None):
     section(b, *secs[1][:4], n1, n2, h, fac, floor, roof_blk='smooth_stone', parapet=par, terrace_door=True)
     section(b, *secs[2][:4], n2, F, h, crown, floor, roof_blk='light_gray_concrete',
             parapet='light_blue_stained_glass', terrace_door=True)
-    cx0, cz0 = bx0 + Sx // 2 - 4, bz0 + Sz // 2
+    cx0, cz0 = bx0 + Sx // 2 - 3, bz0 + Sz // 2
     core(b, cx0, cz0, h, F, 'light_gray_concrete', ladder_x=cx0 + 2)
     yr = F * h
     cx = bx0 + Sx // 2
@@ -912,7 +917,7 @@ def galactic_hq(v=None):
         section(b, *secs[-1][:4], f, f + n, h, fac, floor, roof_blk='smooth_quartz', parapet=par, terrace_door=True)
         f += n
     c = (bx0 + Sx // 2, bz0 + Sz // 2)
-    cx0, cz0 = c[0] - 5, c[1] - 3
+    cx0, cz0 = c[0] - 4, c[1] - 3
     core(b, cx0, cz0, h, F, 'smooth_quartz', ladder_x=cx0)
     yr = F * h
     cx = c[0]
@@ -923,7 +928,7 @@ def galactic_hq(v=None):
     b.fill(cx - 5, 1, gz_, cx + 5, 1, gz_, 'yellow_concrete')
     b.set(cx, 1, gz_, 'air'); b.set(cx - 1, 1, gz_, 'air'); b.set(cx + 1, 1, gz_, 'air')
     for x in (cx - 4, cx - 2, cx + 2, cx + 4):
-        D.monitor(b, x, 2, gz_, 'north')
+        D.monitor(b, x, 2, gz_, 'south')
     for x in (bx0 + 3, bx0 + Sx - 4):
         D.plant(b, x, 1, bz0 + 3, 'bonsai')
     for z in range(bz0 + 5, bz0 + 10, 2):
@@ -1028,7 +1033,7 @@ def broadcast_tower(v=None):
         b.set(x, 1, bz0 + 8, 'bookshelf')
     b.fill(bx0 + Px - 9, 1, bz0 + 6, bx0 + Px - 3, 1, bz0 + 6, 'cyan_terracotta')    # studio desk
     for x in range(bx0 + Px - 8, bx0 + Px - 3, 2):
-        D.monitor(b, x, 2, bz0 + 6, 'north')
+        D.monitor(b, x, 2, bz0 + 6, 'south')
     for x in range(bx0 + 3, bx0 + 7):
         D.tv(b, x, 2, bz0 + Pz - 2, 'north')
     D.sofa(b, bx0 + 3, 1, bz0 + Pz - 5, 'south', 'gray', 3)
@@ -1144,20 +1149,19 @@ def apartments(v=None):
         for x in range(bx0 + 1, bx0 + bw - 1):
             for k in (1, 2, 3):
                 for z in (zc - 4, zc + 5):
-                    if (x - bx0) % 6 == 3 and k < 3:
-                        b.set(x, y + k, z, 'air')
-                    else:
-                        b.set(x, y + k, z, 'white_concrete')
-        for x in range(bx0 + 6, bx0 + bw - 1, 6):
+                    b.set(x, y + k, z, 'air' if (x - bx0) % 6 in (3, 4) and k < 3 else 'white_concrete')
+                    if k == 1 and (x - bx0) % 6 in (3, 4):
+                        D.keep_clear(b, (x,), range(z - 2, z + 3), y + 1)
+        for x in range(bx0 + 6, bx0 + bw - 4, 6):                  # (the last flat takes a strip too narrow for a door)
             for z in list(range(bz0 + 1, zc - 4)) + list(range(zc + 6, bz0 + bd - 1)):
                 for k in (1, 2, 3):
                     b.set(x, y + k, z, 'white_concrete')
-    cx0, cz0 = bx0 + bw // 2 - 4, zc
-    core(b, cx0, cz0, h, F, 'white_concrete', ladder_x=cx0 + 2)
+    cx0, cz0 = bx0 + bw // 2 - 3, zc
+    core(b, cx0, cz0, h, F, 'white_concrete', ladder_x=lift_x(bx0, cx0))
     for f in range(1, F):
         y = f * h + 1
         for fx in range(bx0, bx0 + bw - 6, 6):
-            fx1 = min(fx + 6, bx0 + bw - 1)
+            fx1 = fx + 6 if fx + 6 < bx0 + bw - 4 else bx0 + bw - 1
             if zc - 4 - bz0 >= 6:
                 D.flat(b, fx, fx1, bz0, zc - 4, y, 'north', rng)
             if bz0 + bd - 1 - (zc + 5) >= 6:
@@ -1191,7 +1195,8 @@ def apartments(v=None):
             b.set(x, 3, bz0 - 1, awn if (x - sx0) % 2 == 0 else 'white_wool')   # striped awning
             b.set(x, 1, bz0, 'glass'); b.set(x, 2, bz0, 'glass')    # display window
         dx = (sx0 + sx1) // 2
-        door(b, dx, 1, bz0, 'birch_door', 'north', 'left')
+        D.doors(b, dx, 1, bz0, 'birch_door', 'north')
+        D.keep_clear(b, (dx, dx + 1), range(bz0 + 1, bz0 + 5), 1)
         if kind == 'mart':
             D.plaque(b, dx, 4, bz0 - 1, 'north', 'blue')
             for x in range(sx0 + 1, sx1):
@@ -1362,7 +1367,7 @@ def department_store(v=None, mart=False):
                    None if f % 2 else {'facing': 'north'})
         for x in range(bx0 + 4, bx0 + bw - 4, 6):
             b.set(x, y, bz0 + 5, 'potted_azalea_bush')
-    cx0, cz0 = bx0 + bw // 2 - 4, bz0 + bd // 2
+    cx0, cz0 = bx0 + bw // 2 - 3, bz0 + bd // 2 - 1
     lx = cx0 + 2
     core(b, cx0, cz0, h, nf, 'dark_prismarine', ladder_x=lx)
     if mart:
@@ -1400,16 +1405,15 @@ def department_store(v=None, mart=False):
                     else:
                         b.set(x, yr + k, z, 'air')
                 meta['reserved'].add((x, z))
-        for k in (1, 2):
-            b.set(px0 + pw // 2, yr + k, pz0, 'air')
+        D.way_through(b, [(px0 + pw // 2, pz0), (px0 + pw // 2 + 1, pz0)], yr + 1, False)
         for i in range(4):                               # hipped red roof
             for x in range(px0 - 1 + i, px0 + pw + 1 - i):
                 for z in range(pz0 - 1 + i, pz0 + pd + 1 - i):
                     edge = x in (px0 - 1 + i, px0 + pw - i) or z in (pz0 - 1 + i, pz0 + pd - i)
                     if i == 3 or edge:
                         b.set(x, yr + 5 + i, z, 'red_nether_bricks')
-        for x in range(px0 + 2, px0 + pw - 2, 2):        # vending machines + cafe tables
-            D.fridge(b, x, yr + 1, pz0 + pd - 2, 'north', 'light')
+        for x in range(px0 + 2, px0 + pw - 2, 2):        # a counter + cafe tables
+            D.cabinetry(b, x, yr + 1, pz0 + pd - 2, 'north', 'white')
         for x in range(px0 + 2, px0 + pw - 2, 3):
             D.table(b, x, yr + 1, pz0 + 3, 'white_dark'); D.chair(b, x + 1, yr + 1, pz0 + 3, 'west', 'white')
         for x in range(bx0 + 5, cx0 + 2, 3):
@@ -1640,6 +1644,7 @@ def kit_meta(rect, yr, roof_blk):
 
 
 def finish_lot(b, v, name):
+    VW.clear_ways(b, b.size[1])
     sw = v.swaps()
     if sw:
         for pos, (n, p, nbt) in list(b.b.items()):
@@ -1664,9 +1669,12 @@ def yard(b, x0, z0, x1, z1, rng, gate_x=None, tree=True):
                  [(x1, z) for z in range(z0, z1 + 1)], 1)
     gx = gate_x if gate_x is not None else (x0 + x1) // 2
     for z in range(z0, z1 + 1):
-        b.set(gx, 0, z, 'dirt_path')
-    b.set(gx, 1, z1, 'spruce_fence_gate', {'facing': 'south', 'in_wall': 'false', 'open': 'false', 'powered': 'false'})
-    b.set(x0 + 1, 1, z0, 'cauldron'); b.set(x0 + 2, 1, z0, 'cauldron')
+        for x in (gx, gx + 1):
+            b.set(x, 0, z, 'dirt_path')
+            b.keep.add((x, 1, z))
+    for x in (gx, gx + 1):                                                   # the gate stands open: villagers can't work one
+        b.set(x, 1, z1, 'spruce_fence_gate', {'facing': 'south', 'in_wall': 'false', 'open': 'true', 'powered': 'false'})
+    D.litter_bin(b, x0 + 1, 1, z0); D.litter_bin(b, x0 + 2, 1, z0)
     D.loot(b, x1 - 1, 1, z0 + 1 if z1 - z0 > 2 else z0, 'garden', 'up', 'barrel')            # garden barrel
     if tree and x1 - x0 >= 6 and z1 - z0 >= 5:
         tx, tz = x1 - 3, z1 - 3
@@ -1707,8 +1715,8 @@ def shopflat(v=None):
     section(b, bx0, bz0, bw, bd, 0, F, h, fac, lambda x, z, f: 'spruce_planks' if f else 'polished_diorite',
             light_step=5, roof_blk='smooth_stone', parapet=lambda s, u, L, c: 'smooth_quartz_slab' if not c else 'smooth_quartz')
     reserve_access(b, bx0, bz0)
-    D.stair_z(b, bx0 + 1, bz0 + 1, h, F, wall='white_terracotta')
-    door(b, bx0 + 1, 1, bz0, 'spruce_door', 'north', 'left')                     # street door to the flats
+    D.stair_z(b, bx0 + 1, bz0 + 1, h, F, wall='white_terracotta', land=2)
+    D.doors(b, bx0 + 1, 1, bz0, 'spruce_door', 'north')                     # street door to the flats
     # shops
     x0, x1 = bx0 + 4, bx0 + bw - 2
     n = 3 if x1 - x0 >= 23 else 2
@@ -1722,7 +1730,7 @@ def shopflat(v=None):
                 for k in (1, 2, 3):
                     b.set(sx1 + 1, k, z, 'white_terracotta')
         D.shopfront(b, sx0, sx1, bz0, kinds[i], rng, band='red_terracotta', awning='red_wool', depth=bd - 2)
-    door(b, x0 + 1, 1, bz0 + bd - 1, 'spruce_door', 'south', 'left')               # back door to the yard
+    D.doors(b, x0 + 1, 1, bz0 + bd - 1, 'spruce_door', 'south')               # back door to the yard
     # flats
     for f in range(1, F):
         y = f * h + 1
@@ -1731,7 +1739,7 @@ def shopflat(v=None):
             for z in range(bz0 + 1, bz0 + bd - 1):
                 for k in (1, 2, 3):
                     b.set(xm, f * h + k, z, 'white_terracotta')
-            b.set(xm, y, bz0 + bd - 3, 'air'); b.set(xm, y + 1, bz0 + bd - 3, 'air')
+            D.way_through(b, [(xm, bz0 + bd - 4), (xm, bz0 + bd - 3)], y, True)
             D.open_flat(b, x0, bz0 + 1, xm - 1, bz0 + bd - 2, y, rng)
             D.open_flat(b, xm + 1, bz0 + 1, x1, bz0 + bd - 2, y, rng)
         else:
@@ -1779,20 +1787,20 @@ def cafe(v=None):
         b.set(x, 3, bz0 - 1, 'red_wool' if (x - bx0) % 2 == 0 else 'white_wool')
     for z in range(bz0, bz0 + bd):
         b.set(ex + 1, 3, z, 'red_wool' if (z - bz0) % 2 == 0 else 'white_wool')
-    door(b, bx0 + 3, 1, bz0, 'birch_door', 'north', 'left')
-    door(b, ex, 1, bz0 + 2, 'birch_door', 'east', 'left')
+    D.doors(b, bx0 + 3, 1, bz0, 'birch_door', 'north')
+    D.doors(b, ex, 1, bz0 + 2, 'birch_door', 'east')
     D.plaque(b, bx0 + 5, 4, bz0 - 1, 'north', 'brown') if F > 1 else None
     # counter, tables, plants
     for x in range(bx0 + 2, bx0 + bw - 3):
         if D.free(b, x, 1, bz0 + bd - 3, 2):
             D.cabinetry(b, x, 1, bz0 + bd - 3, 'north', 'brown')
-    D.monitor(b, bx0 + bw - 4, 2, bz0 + bd - 3, 'north') if b.get(bx0 + bw - 4, 1, bz0 + bd - 3) else None
-    sz0 = bz0 + bd - h - 4
+    D.monitor(b, bx0 + bw - 4, 2, bz0 + bd - 3, 'south') if b.get(bx0 + bw - 4, 1, bz0 + bd - 3) else None
+    land = 2 if bd >= 11 else 1
+    sz0 = bz0 + bd - h - 3 - land
     reserve_access(b, bx0, bz0)
     if F > 1:
-        D.stair_z(b, bx0 + 1, sz0 + 1, h, F, wall='white_terracotta')
-        b.set(bx0 + 3, 1, sz0 + 1, 'air'); b.set(bx0 + 3, 2, sz0 + 1, 'air')        # ground doorway
-        b.set(bx0 + 4, 1, sz0 + 1, 'gray_carpet')
+        D.stair_z(b, bx0 + 1, sz0 + 1, h, F, wall='white_terracotta', land=land)
+        D.way_through(b, [(bx0 + 3, sz0 + 1 + i) for i in range(land)], 1, True)     # ground doorway
     for (tx, tz) in ((bx0 + 5, bz0 + 3), (bx0 + 9, bz0 + 3), (bx0 + 5, bz0 + 6), (bx0 + 9, bz0 + 6)):
         if D.area_free(b, [(tx, tz), (tx + 1, tz)], 1, 2, 1):
             D.table(b, tx, 1, tz, 'oak'); D.chair(b, tx + 1, 1, tz, 'west', 'oak')
@@ -1850,14 +1858,14 @@ def small_office(v=None):
     section(b, bx0, bz0, bw, bd, 0, F, h, fac, lambda x, z, f: 'polished_diorite' if f == 0 else 'spruce_planks',
             roof_blk='smooth_stone', parapet=lambda s, u, L, c: 'smooth_quartz')
     reserve_access(b, bx0, bz0)
-    cx0, cz0 = bx0 + bw // 2 - 4, bz0 + bd // 2
+    cx0, cz0 = bx0 + bw // 2 - 3, bz0 + bd // 2
     core(b, cx0, cz0, h, F, 'white_terracotta', ladder_x=cx0 + 2)
     cx = bx0 + bw // 2
     entrance(b, cx, bz0, 4, 'smooth_quartz', 'birch_door', canopy='smooth_quartz_slab', canopy_depth=2)
     lobby_runner(b, cx, bz0 + 1, cz0 - 4, carpet=CF + 'gray_poke_wool_carpet')
     for x in (cx - 3, cx - 2):
         D.cabinetry(b, x, 1, bz0 + 4, 'north', 'white')
-    D.monitor(b, cx - 3, 2, bz0 + 4, 'north')
+    D.monitor(b, cx - 3, 2, bz0 + 4, 'south')
     D.sofa(b, bx0 + bw - 3, 1, bz0 + 2, 'west', 'gray', 2)
     D.plant(b, bx0 + 1, 1, bz0 + 1, 'topiary'); D.plant(b, bx0 + bw - 2, 1, bz0 + bd - 2, 'topiary')
     for f in range(1, F):
@@ -1876,7 +1884,7 @@ def small_office(v=None):
                 b.set(x, 1, z, rng.choice(['azalea', 'flowering_azalea', 'poppy', 'oxeye_daisy', 'allium']))
     for x in (cx - 6, cx + 4):
         D.bench(b, x + 2, 1, pz0 + 6, 'north', 3)
-    door(b, cx, 1, bz0 + bd - 1, 'birch_door', 'south', 'left')
+    D.doors(b, cx, 1, bz0 + bd - 1, 'birch_door', 'south')
     meta = kit_meta((bx0, bz0, bw, bd), F * h, 'smooth_stone')
     top_access(b, meta, 'white_terracotta', (F - 1) * h)
     jigsaw(b, cx, 0, 'minecraft:polished_andesite')
@@ -1925,7 +1933,7 @@ def townhouses(v=None):
         xs += wk
     for i, (hx, wk) in enumerate(houses):
         # door, stoop, bay window, interior stairs and rooms
-        door(b, hx + 2, 1, bz0, doors[i % len(doors)], 'north', 'left')
+        D.doors(b, hx + 2, 1, bz0, doors[i % len(doors)], 'north')
         b.set(hx + 2, 1, bz0 - 1, 'air') if b.get(hx + 2, 1, bz0 - 1) else None
         b.set(hx + 1, 4, bz0 - 1, 'smooth_quartz_slab', slab('bottom'))
         b.set(hx + 2, 4, bz0 - 1, 'smooth_quartz_slab', slab('bottom')); b.set(hx + 3, 4, bz0 - 1, 'smooth_quartz_slab', slab('bottom'))
@@ -1936,7 +1944,7 @@ def townhouses(v=None):
                 b.set(x, h + 3, bz0 - 1, 'smooth_quartz_slab', slab('bottom'))
                 b.set(x, h + 1, bz0, 'air'); b.set(x, h + 2, bz0, 'air')
         D.stair_z(b, hx + 1, bz0 + bd - h - 3, h, F)
-        door(b, hx + 3, 1, bz0 + bd - 1, 'spruce_door', 'south', 'left')
+        D.doors(b, hx + 3, 1, bz0 + bd - 1, 'spruce_door', 'south')
         b.set(hx + 3, 1, bz0 + bd - 2, 'brown_carpet')                 # doormat keeps the back door clear
         b.set(hx + 3, 1, bz0 + 1, 'brown_carpet')
         for f in range(F):
@@ -1999,16 +2007,18 @@ def hotel(v=None):
         for x in range(bx0 + 1, bx0 + bw - 1):
             for k in (1, 2, 3):
                 for z in (zc - 4, zc + 5):
-                    b.set(x, y + k, z, 'air' if ((x - bx0) % 6 == 3 and k < 3) else 'white_concrete')
-        for x in range(bx0 + 6, bx0 + bw - 1, 6):
+                    b.set(x, y + k, z, 'air' if (x - bx0) % 6 in (3, 4) and k < 3 else 'white_concrete')
+                    if k == 1 and (x - bx0) % 6 in (3, 4):
+                        D.keep_clear(b, (x,), range(z - 2, z + 3), y + 1)
+        for x in range(bx0 + 6, bx0 + bw - 4, 6):
             for z in list(range(bz0 + 1, zc - 4)) + list(range(zc + 6, bz0 + bd - 1)):
                 for k in (1, 2, 3):
                     b.set(x, y + k, z, 'white_concrete')
-    cx0, cz0 = bx0 + bw // 2 - 4, zc
-    core(b, cx0, cz0, h, F, 'white_concrete', ladder_x=cx0 + 2)
+    cx0, cz0 = bx0 + bw // 2 - 3, zc
+    core(b, cx0, cz0, h, F, 'white_concrete', ladder_x=lift_x(bx0, cx0))
     for f in range(1, F):
         for rx in range(bx0, bx0 + bw - 6, 6):
-            rx1 = min(rx + 5, bx0 + bw - 2)
+            rx1 = rx + 5 if rx + 6 < bx0 + bw - 4 else bx0 + bw - 2
             D.hotel_room(b, rx + 1, rx1, bz0, f * h + 1, 'north', rng)
             D.hotel_room(b, rx + 1, rx1, bz0 + bd - 1, f * h + 1, 'south', rng)
     cx = bx0 + bw // 2
@@ -2016,7 +2026,7 @@ def hotel(v=None):
     lobby_runner(b, cx, bz0 + 1, cz0 - 4, carpet=CF + 'red_poke_wool_carpet')
     for x in range(cx + 3, cx + 7):
         D.cabinetry(b, x, 1, bz0 + 5, 'north', 'white')
-    D.monitor(b, cx + 4, 2, bz0 + 5, 'north'); D.monitor(b, cx + 6, 2, bz0 + 5, 'north')
+    D.monitor(b, cx + 4, 2, bz0 + 5, 'south'); D.monitor(b, cx + 6, 2, bz0 + 5, 'south')
     D.sofa(b, bx0 + 2, 1, bz0 + 3, 'east', 'brown', 3); D.sofa(b, bx0 + 5, 1, bz0 + 5, 'west', 'brown', 3)
     D.table(b, bx0 + 3, 1, bz0 + 4); D.table(b, bx0 + 4, 1, bz0 + 4)
     D.plant(b, bx0 + 1, 1, bz0 + 1, 'topiary'); D.plant(b, bx0 + bw - 2, 1, bz0 + 1, 'topiary')
@@ -2084,8 +2094,7 @@ def warehouse(v=None):
         b.set(dx0 - 1, 1, bz0 - 1, 'black_concrete'); b.set(dx0 + 4, 1, bz0 - 1, 'black_concrete')
         for x in range(dx0, dx0 + 4):
             b.set(x, 0, 1, 'yellow_terracotta') if (x - dx0) % 2 == 0 else None
-    door(b, bx0 + bw // 2, 1, bz0, 'iron_door', 'north', 'left')
-    b.set(bx0 + bw // 2 + 1, 2, bz0 - 1, 'stone_button', {'face': 'wall', 'facing': 'north', 'powered': 'false'})
+    D.doors(b, bx0 + bw // 2, 1, bz0, 'spruce_door', 'north')
     # racks
     for z in range(bz0 + 4, bz0 + bd - 9, 3):
         for x0 in (bx0 + 2, bx0 + bw // 2 + 2):
@@ -2098,9 +2107,10 @@ def warehouse(v=None):
             b.set(x, 4, z, 'spruce_planks')
         b.set(x, 5, mz0, 'iron_bars')
     for i in range(4):
-        b.set(bx0 + 1, 1 + i, mz0 - 4 + i, 'spruce_stairs', stair('south'))
-        b.set(bx0 + 1, 4, mz0 - 4 + i, 'air') if i < 3 else None
-    b.set(bx0 + 1, 5, mz0, 'air')
+        for x in (bx0 + 1, bx0 + 2):
+            b.set(x, 1 + i, mz0 - 4 + i, 'spruce_stairs', stair('south'))
+    for x in (bx0 + 1, bx0 + 2):
+        b.set(x, 5, mz0, 'air')
     for x in range(bx0 + 4, bx0 + bw - 4, 4):
         if D.free(b, x, 5, mz0 + 3) and D.free(b, x + 1, 5, mz0 + 3):
             D.desk(b, x, 5, mz0 + 3, 'south'); D.monitor(b, x, 6, mz0 + 3, 'south'); D.chair(b, x, 5, mz0 + 4, 'north', 'black')
@@ -2189,7 +2199,7 @@ def civic(v=None):
     for (px, pz) in ((bx0 + 5, 5), (bx0 + bw - 8, 5)):
         for dx in range(3):
             b.set(px + dx, 0, pz, 'grass_block'); b.set(px + dx, 1, pz, rng.choice(['azalea', 'flowering_azalea']))
-    cx0, cz0 = bx0 + bw // 2 - 4, bz0 + bd // 2 + 1
+    cx0, cz0 = bx0 + bw // 2 - 3, bz0 + bd // 2 + 1
     reserve_access(b, bx0, bz0)
     core(b, cx0, cz0, h, F, 'white_terracotta', ladder_x=cx0 + 2)
     lobby_runner(b, cx, bz0 + 1, cz0 - 4, carpet=CF + ('blue_poke_wool_carpet' if kind == 'library' else 'gray_poke_wool_carpet'))
@@ -2218,7 +2228,7 @@ def civic(v=None):
                 if D.free(b, x, y, z1) and D.free(b, x, y, z1 - 1):
                     D.bed(b, x, y, z1, 'south', wood='birch', color='white', sheet='white')
             if D.free(b, x0 + 1, y, z0 + 2):
-                b.set(x0 + 1, y, z0 + 2, D.CM + 'healing_machine', {'charge': '5', 'facing': 'east', 'natural': 'false'})
+                D.healing_machine(b, x0 + 1, y, z0 + 2, 'east')
             for z in range(z0 + 3, z0 + 6):
                 if D.free(b, x0, y, z, 2):
                     D.cabinetry(b, x0, y, z, 'east', 'white')
@@ -2298,8 +2308,8 @@ def plaza_lot(v=None):
     for (lx, lz) in ((cx - 6, cz - 6), (cx + 6, cz - 6), (cx - 6, cz + 6), (cx + 6, cz + 6)):
         _lamp(b, lx, lz)
     for (bx, bz) in ((cx - 9, cz - 7), (cx + 9, cz + 7)):
-        b.set(bx, 1, bz, 'cauldron')
-    # kiosk with awning and vending machines
+        D.litter_bin(b, bx, 1, bz)
+    # kiosk with awning
     kx, kz = W - 8, D_ - 9
     for x in range(kx, kx + 4):
         for z in range(kz, kz + 3):
@@ -2310,7 +2320,6 @@ def plaza_lot(v=None):
     for x in range(kx, kx + 4):
         b.set(x, 2, kz - 1, 'red_wool' if x % 2 else 'white_wool')
         b.set(x, 1, kz, 'glass') if x in (kx + 1, kx + 2) else None
-    D.fridge(b, kx - 2, 1, kz + 1, 'north', 'light')
     for x in range(1, W - 1, 4):
         D.plant(b, x, 1, 1, 'pothos') if x % 8 == 1 else None
     jigsaw(b, cx, 0, 'minecraft:polished_andesite')
@@ -2360,7 +2369,7 @@ def park_lot(v=None):
         D.bench(b, bx, 1, bz, f, 3)
     for (lx, lz) in ((cx - 3, 4), (cx + 3, 4), (4, cz), (W - 5, cz)):
         _lamp(b, lx, lz)
-    b.set(cx + 3, 1, 5, 'cauldron')
+    D.litter_bin(b, cx + 3, 1, 5)
     jigsaw(b, cx, 0, 'minecraft:dirt_path')
     return finish_lot(b, v, NAMES['park_lot'])
 
@@ -2401,7 +2410,6 @@ def promenade_lot(v=None):
             b.set(x, 3, z, 'smooth_quartz_slab', slab('bottom'))
         b.set(x, 2, kz + 3, 'red_wool' if x % 2 else 'white_wool')
     b.set(kx + 1, 1, kz + 2, 'glass'); b.set(kx + 2, 1, kz + 2, 'glass')
-    D.fridge(b, kx + 5, 1, kz + 1, 'south', 'light')
     for x in range(W):
         if x % 5 == 0:
             b.set(x, 1, 1, 'andesite_wall', D.WALLPOST)
@@ -2467,7 +2475,7 @@ def gatehouse(v=None):
     for x in range(bx0 + 2, bx0 + 6):
         if D.free(b, x, 1, cz):
             D.cabinetry(b, x, 1, cz, 'north', 'white')
-    D.monitor(b, bx0 + 3, 2, cz, 'north') if b.get(bx0 + 3, 1, cz) else None
+    D.monitor(b, bx0 + 3, 2, cz, 'south') if b.get(bx0 + 3, 1, cz) else None
     if D.free(b, bx0 + 3, 1, cz + 1):
         D.chair(b, bx0 + 3, 1, cz + 1, 'north', 'black')
     if D.free(b, bx0 + 1, 1, cz + 1) and D.free(b, bx0 + 2, 1, cz + 1):
@@ -2585,7 +2593,7 @@ def house(v=None):
     section(b, bx0, bz0, hw, hd, 0, F, h, fac, lambda x, z, f: 'oak_planks' if f else 'spruce_planks',
             light_step=4, roof_blk='spruce_planks')
     cx = bx0 + hw // 2
-    door(b, cx, 1, bz0, rng.choice(['oak_door', 'spruce_door', 'birch_door', 'dark_oak_door', 'cherry_door']), 'north', 'left')
+    D.doors(b, cx, 1, bz0, rng.choice(['oak_door', 'spruce_door', 'birch_door', 'dark_oak_door', 'cherry_door']), 'north')
     b.set(cx, 0, bz0 - 1, 'smooth_quartz_slab', slab('top'))
     for z in range(1, bz0 - 1):
         b.set(cx, 0, z, 'dirt_path')
@@ -2604,7 +2612,7 @@ def house(v=None):
     for y in range(F * h + 1, top + 2):
         b.set(bx0 + hw - 2, y, bz0 + hd - 2, 'bricks')
     yard(b, 0, bz0 + hd, W - 1, D_ - 1, rng, gate_x=cx)
-    door(b, cx, 1, bz0 + hd - 1, 'spruce_door', 'south', 'left')
+    D.doors(b, cx, 1, bz0 + hd - 1, 'spruce_door', 'south')
     jigsaw(b, cx, 0, 'minecraft:dirt_path')
     return finish_lot(b, v, NAMES['house'])
 

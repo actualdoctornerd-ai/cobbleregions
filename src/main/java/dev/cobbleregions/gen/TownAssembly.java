@@ -98,6 +98,9 @@ public final class TownAssembly {
         }
     }
 
+    /** A floating town's Center: the same one with the raft's planks for its lawn (worldgen/processor_list/raft.json, T-34). */
+    private static final java.util.Map<String, String> RAFT_CENTER = java.util.Map.of("cobbleregions:pokecenter", "cobbleregions:pokecenter_raft");
+
     /** Forced structures of this chunk: map cells, towns (village, gym, inserted buildings) and landmarks. */
     public static void forced(ChunkGenerator self, RegistryAccess access, ChunkGeneratorStructureState state, StructureManager structureManager,
                                 ChunkAccess chunk, StructureTemplateManager templates) {
@@ -109,6 +112,9 @@ public final class TownAssembly {
         var structures = access.registryOrThrow(Registries.STRUCTURE);
         for (CobbleRegionsState.Request rq : requests) {
             Structure structure = resolve(rq.options(), access, self, state, chunk, random);
+            Object[] floating = s.town(rq.label());
+            if (floating != null && ((Town) floating[0]).onWater && RAFT_CENTER.get(keyOf(structures, structure)) instanceof String raft
+                    && dev.cobbleregions.world.Availability.structure(structures, ResourceLocation.parse(raft))) structure = structures.get(ResourceLocation.parse(raft));
             if (structure == null || chunk.getStartForStructure(structure) != null) continue;
             CobbleRegionsState.FORCING.set(true);
             long t0 = System.nanoTime();
@@ -138,7 +144,14 @@ public final class TownAssembly {
                     // The pieces' own bottom: the start's box is grown by 12 for terrain adaptation (beard), which left
                     // beard structures 12 blocks over the cavern floor (Cerulean Cave, Seafoam icebergs, Dragon's Den).
                     int dy = rq.floorY().getAsInt() - ps.stream().mapToInt(p -> p.getBoundingBox().minY()).min().orElse(start.getBoundingBox().minY());
-                    for (StructurePiece p : ps) p.move(0, dy, 0);
+                    int[] mid = s.roundCaveMiddle(rq.label());
+                    int dx = 0, dz = 0;
+                    if (mid != null) {   // on a round cave's middle island: its largest piece over the island's middle (C-28)
+                        var big = ps.stream().map(StructurePiece::getBoundingBox).max(java.util.Comparator.comparingInt(b -> b.getXSpan() * b.getZSpan())).orElseThrow();
+                        dx = mid[0] - (big.minX() + big.maxX()) / 2;
+                        dz = mid[1] - (big.minZ() + big.maxZ()) / 2;
+                    }
+                    for (StructurePiece p : ps) p.move(dx, dy, dz);
                     // A piece that would stand on or over the seabed (its bottom at or above the sea floor, under the sea) is
                     // the structure's surface shaft: in open sea its water stood as a free column 20 blocks over the waves
                     // (Seafloor Cavern's shipwreck cove, S-04). Everything on a cavern floor belongs under the ground.
@@ -177,7 +190,7 @@ public final class TownAssembly {
                 Places townPlaces = town != null ? (Places) tw[1] : null;
                 List<List<String>> inserts = new ArrayList<>(rq.inserts());
                 if (town != null) {
-                    start = clipToTown(start, rq, town, townPlaces, s);
+                    start = clipToTown(start, rq, town, townPlaces, s, PortDecorator.reserved(town, self, chunk, state.randomState()));
                     if (town.onWater) start = onRaft(start, town, s, templates, self, state, chunk);
                     if (town.noMart) start = withoutMart(start, rq);
                     inserts.addAll(missingBasics(start, rq, town));
@@ -192,6 +205,7 @@ public final class TownAssembly {
                 if (town != null) start = withoutWrongCenter(start, rq, town, insertedStarts);
                 if (rq.maxBuildings() > 0) start = trimVillage(start, rq, inserted);
                 if (town != null) start = limitFarms(start, rq);
+                if (town != null) checkBasics(start, rq, town, insertedStarts);
                 structureManager.setStartForStructure(SectionPos.bottomOf(chunk), structure, start, chunk);
                 if (town != null) dev.cobbleregions.gen.Waystones.recordCenter(s, rq.label(), town, start, insertedStarts, templates); // the town waystone, at its Pokemon Center
                 if (town != null && !town.onWater) s.recordTownLayout(town, start, insertedStarts); // what it built (trees, piers keep clear)
@@ -326,7 +340,7 @@ public final class TownAssembly {
      * Keep a town's village on its plate: pieces reaching more than TOWN_EDGE_MARGIN past it are removed
      * (with the small pieces inside them, e.g. their NPCs), and so are buildings that would stand on a route.
      */
-    private static StructureStart clipToTown(StructureStart village, CobbleRegionsState.Request rq, Town town, Places places, CobbleRegionsState s) {
+    private static StructureStart clipToTown(StructureStart village, CobbleRegionsState.Request rq, Town town, Places places, CobbleRegionsState s, List<int[]> pier) {
         List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
         StructurePiece centre = pieces.get(0);
         List<StructurePiece> victims = new ArrayList<>();
@@ -334,7 +348,7 @@ public final class TownAssembly {
             if (p == centre) continue;
             BoundingBox b = p.getBoundingBox();
             if ((places.boxOutsideTown(town, b.minX(), b.minZ(), b.maxX(), b.maxZ()) > TOWN_EDGE_MARGIN)
-                    || (dev.cobbleregions.world.PieceKinds.isBuilding(p) && s.touchesRoad(b.minX(), b.minZ(), b.maxX(), b.maxZ()))) victims.add(p);
+                    || (dev.cobbleregions.world.PieceKinds.isBuilding(p) && (s.touchesRoad(b.minX(), b.minZ(), b.maxX(), b.maxZ()) || meets(pier, b)))) victims.add(p);
         }
         if (victims.isEmpty()) return village;
         int before = pieces.size();
@@ -343,12 +357,18 @@ public final class TownAssembly {
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
 
-    /** A floating town's own building (Pacifidlog's Center until the village is built): its floor a block over the sea, on the middle raft (gen/WaterDecks). */
+    /** Whether a box meets any of these {minX, minZ, maxX, maxZ} areas (PortDecorator.reserved: a town's pier). */
+    private static boolean meets(List<int[]> areas, BoundingBox b) {
+        for (int[] a : areas) if (b.intersects(a[0], a[1], a[2], a[3])) return true;
+        return false;
+    }
+
+    /** A floating town's own building (Pacifidlog's Center until the village is built): the floor round its door level with the sea, on and in the middle raft (gen/WaterDecks). */
     private static StructureStart onRaft(StructureStart village, Town town, CobbleRegionsState s, StructureTemplateManager templates,
                                           ChunkGenerator gen, ChunkGeneratorStructureState state, ChunkAccess chunk) {
         List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
         BoundingBox b = BoundingBox.encapsulatingBoxes(pieces.stream().map(StructurePiece::getBoundingBox).toList()).orElse(village.getBoundingBox());
-        int floor = gen.getBaseHeight((b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2, Heightmap.Types.WORLD_SURFACE_WG, chunk, state.randomState());
+        int floor = gen.getBaseHeight((b.minX() + b.maxX()) / 2, (b.minZ() + b.maxZ()) / 2, Heightmap.Types.WORLD_SURFACE_WG, chunk, state.randomState()) - 1;   // the sea's top block, the raft's planks
         int dy = floor - StructureReference.floor(pieces, templates).y();
         int dx = (int) town.cx - (b.minX() + b.maxX()) / 2, dz = (int) town.cz - (b.minZ() + b.maxZ()) / 2;   // the middle raft
         for (StructurePiece p : pieces) p.move(dx, dy, dz);
@@ -364,6 +384,20 @@ public final class TownAssembly {
         removeWithContents(pieces, marts, centre);
         CobbleRegions.LOG.info("[Cobble Regions] {}: left out {} Poke Mart(s) its village rolled", rq.label(), marts.size());
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
+    }
+
+    /** T-04: what the finished town really has, against what the games give it; a Center or Mart missing or doubled is logged. */
+    private static void checkBasics(StructureStart village, CobbleRegionsState.Request rq, Town town, List<StructureStart> inserted) {
+        List<StructurePiece> all = new ArrayList<>(village.getPieces());
+        for (StructureStart st : inserted) all.addAll(st.getPieces());
+        long centers = all.stream().filter(p -> dev.cobbleregions.world.PieceKinds.isCenter(dev.cobbleregions.world.PieceNames.of(p))).count();
+        long marts = all.stream().filter(dev.cobbleregions.world.PieceKinds::isMart).count();
+        List<String> can = dev.cobbleregions.world.Availability.satisfiable(rq.require());
+        boolean wantsCenter = can.stream().anyMatch(dev.cobbleregions.world.PieceKinds::isCenter);
+        boolean wantsMart = !town.noMart && can.stream().anyMatch(q -> q.contains("pokemart"));
+        if (wantsCenter && centers != 1 || wantsMart && marts == 0 || town.noMart && marts > 0)
+            CobbleRegions.LOG.warn("[Cobble Regions] {}: has {} Pokemon Center(s) and {} Mart(s); should have one Center and {} (T-04)", rq.label(), centers, marts,
+                    town.noMart ? "no Mart" : "a Mart");
     }
 
     /** The Pokemon Centers a village rolled that aren't the kind its town has (Town.noCenter): insertBuildings puts the right one there. */
@@ -512,6 +546,7 @@ public final class TownAssembly {
         List<BoundingBox> placedFootprints = new ArrayList<>();
         var structures = access.registryOrThrow(Registries.STRUCTURE);
         boolean water = town != null && town.onWater;
+        List<int[]> pier = town == null ? List.of() : PortDecorator.reserved(town, gen, chunk, state.randomState());
         // A town built from the city kits keeps none of its village's cottages (T-07, T-08): they go once the kits have
         // taken their lots, and the infill buildings (below) stand on the ground that frees.
         boolean kitTown = inserts.stream().filter(o -> o.get(0).startsWith("cobbleregions:kit_")).count() >= 2;
@@ -540,7 +575,7 @@ public final class TownAssembly {
             BoundingBox room = new BoundingBox(0, bb.minY(), 0, wide - 1, bb.maxY(), wide - 1);
             boolean infill = town != null && options.get(0).startsWith("cobbleregions:infill_");
             if (infill && kitTown) pieces.removeIf(p -> p != centre && !taken.contains(p) && dev.cobbleregions.world.PieceKinds.isHouse(p) && !dev.cobbleregions.world.PieceKinds.isProtected(p));
-            int[] gap = infill ? infillSpot(pieces, placedFootprints, vb, wide, town, places, chunk) : null;
+            int[] gap = infill ? infillSpot(pieces, placedFootprints, pier, vb, wide, town, places, chunk) : null;
             if (infill && gap == null) { CobbleRegions.LOG.info("[Cobble Regions] {}: no room left for {}", rq.label(), structures.getKey(b)); continue; }
             boolean tooBig = bb.getXSpan() > vb.getXSpan() * 0.8 && bb.getZSpan() > vb.getZSpan() * 0.8;
             if (!tooBig && !infill) {
@@ -551,6 +586,7 @@ public final class TownAssembly {
                     int cx = (hb.minX() + hb.maxX()) / 2, cz = (hb.minZ() + hb.maxZ()) / 2;
                     BoundingBox f = at(room, cx, hb.minY(), cz);
                     if (CobbleRegionsState.get() != null && CobbleRegionsState.get().touchesRoad(f.minX(), f.minZ(), f.maxX(), f.maxZ())) continue;
+                    if (meets(pier, f)) continue;   // the town's pier comes ashore here
                     if (blocked.stream().noneMatch(x -> x.intersects(f.inflatedBy(2)))) { host = cand; tx = cx; tz = cz; ty = hb.minY(); break; }
                 }
             }
@@ -583,6 +619,7 @@ public final class TownAssembly {
                     if (!dev.cobbleregions.world.Reach.fits(chunk.getPos(), sd[0] - reach, sd[1] - reach, sd[0] + reach, sd[1] + reach)) continue;
                     // never on a route (or right beside it): another side or position instead
                     if (ts != null && ts.touchesRoad(f0.minX() - 2, f0.minZ() - 2, f0.maxX() + 2, f0.maxZ() + 2)) continue;
+                    if (meets(pier, f0)) continue;
                     double out = town == null ? 0 : places.boxOutsideTown(town, f0.minX(), f0.minZ(), f0.maxX(), f0.maxZ());
                     if (first || out < bestOut - 0.5) {
                         bestOut = out; first = false;
@@ -654,7 +691,7 @@ public final class TownAssembly {
      * The free ground nearest the town's middle for a building up to `wide` blocks across: three blocks clear of the
      * village's streets and houses and of the buildings already added, inside the town, off its routes and lakes. Null: none.
      */
-    private static int[] infillSpot(List<StructurePiece> pieces, List<BoundingBox> placed, BoundingBox village, int wide, Town town, Places places, ChunkAccess chunk) {
+    private static int[] infillSpot(List<StructurePiece> pieces, List<BoundingBox> placed, List<int[]> pier, BoundingBox village, int wide, Town town, Places places, ChunkAccess chunk) {
         CobbleRegionsState s = CobbleRegionsState.get();
         int half = wide / 2 + 1;
         int[] best = null;
@@ -670,7 +707,7 @@ public final class TownAssembly {
                     if (b.getXSpan() * b.getZSpan() > 16 && b.intersects(x0, z0, x1, z1)) continue next;
                 }
                 for (BoundingBox b : placed) if (b.intersects(x0, z0, x1, z1)) continue next;
-                if (places.boxOutsideTown(town, x0, z0, x1, z1) > 0) continue;
+                if (places.boxOutsideTown(town, x0, z0, x1, z1) > 0 || meets(pier, new BoundingBox(x0, 0, z0, x1, 0, z1))) continue;
                 if (s != null && (s.touchesRoad(x0, z0, x1, z1) || s.boxInLake(x0, z0, x1, z1))) continue;
                 best = new int[]{x, z};
                 bestD = d;
@@ -682,7 +719,7 @@ public final class TownAssembly {
 
     /** A Pokemon Center from the shared placer (gen/Centers), or an invalid start when no Center template is installed. */
     private static StructureStart centerOrInvalid(Structure b, ChunkAccess chunk, Holder<Biome> biome, net.minecraft.core.Direction facing, StructureTemplateManager templates) {
-        StructureStart st = dev.cobbleregions.gen.Centers.start(b, chunk.getPos(), biome, facing, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ(), 0, templates);
+        StructureStart st = dev.cobbleregions.gen.Centers.start(b, chunk.getPos(), biome, false, facing, chunk.getPos().getMiddleBlockX(), chunk.getPos().getMiddleBlockZ(), 0, templates);
         return st == null ? StructureStart.INVALID_START : st;
     }
 
@@ -694,7 +731,7 @@ public final class TownAssembly {
         int x = pl != null ? pl.x() : chunk.getPos().getMiddleBlockX(), z = pl != null ? pl.z() : chunk.getPos().getMiddleBlockZ();
         int floor = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, chunk, state.randomState()) - 1;
         StructureStart st = dev.cobbleregions.gen.Centers.start(structure, chunk.getPos(), biomeAt(gen, state, chunk, x, z),
-                cr == null ? null : cr.facing(), x, z, floor, templates);
+                cr != null && cr.red(), cr == null ? null : cr.facing(), x, z, floor, templates);
         if (st == null) return StructureStart.INVALID_START;
         CobbleRegions.LOG.info("[Cobble Regions] {}: {} at {} {} {} facing {}", rq.label(), dev.cobbleregions.world.PieceNames.of(st.getPieces().get(0)),
                 x, floor, z, cr == null ? "-" : cr.facing().getName());

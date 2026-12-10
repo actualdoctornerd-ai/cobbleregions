@@ -28253,6 +28253,21 @@
           "mode": "land"
         },
         {
+          "name": "Sprout Tower path",
+          "mode": "land",
+          "straight": true,
+          "pts": [
+            [
+              4.8,
+              3.36
+            ],
+            [
+              4.8,
+              3.083
+            ]
+          ]
+        },
+        {
           "name": "35–37",
           "pts": [
             [
@@ -39322,7 +39337,33 @@
           "floorMinY": 24,
           "floorMaxY": 24,
           "access": [
-            "town:Blackthorn"
+            "Route 45–46"
+          ],
+          "entrance": [
+            [
+              7.25,
+              2.25
+            ],
+            [
+              7.4167,
+              2.4167
+            ],
+            [
+              7.25,
+              2.5833
+            ],
+            [
+              7.0833,
+              2.75
+            ],
+            [
+              6.9167,
+              2.75
+            ],
+            [
+              6.75,
+              2.75
+            ]
           ]
         },
         {
@@ -54231,18 +54272,12 @@
         {
           "name": "Sprout Tower",
           "at": [
-            "town",
-            "Violet",
-            [
-              0,
-              -1
-            ]
+            "point",
+            4.8,
+            2.917
           ],
-          "structure": {
-            "id": "terralith:mage_tower_autumn",
-            "anchor": "ground",
-            "depth": 1
-          }
+          "structure": "cobbleregions:sprout_tower",
+          "note": "Due north of Violet, at the end of its own path: COBBLEVERSE's Bell Tower with the gold swapped out as it is placed (P-04)."
         },
         {
           "name": "Team Rocket Hideout",
@@ -55334,7 +55369,7 @@
         {
           "name": "Lavaridge",
           "x": 2.652,
-          "y": 2.4598337950138505,
+          "y": 2.7931,
           "kind": "town",
           "id": 9,
           "biome": "Ū",
@@ -55423,14 +55458,15 @@
           "y": 4.875346260387811,
           "kind": "city",
           "id": 16,
-          "biome": "P"
+          "biome": "P",
+          "overSea": 30
         }
       ],
       "landmarks": [
         {
           "name": "Mt. Chimney",
           "x": 2.88,
-          "y": 2.160664819944598,
+          "y": 1.95,
           "description": "Volcanic Peaks core with Yellowstone hot springs southwest.",
           "id": "A"
         },
@@ -55485,8 +55521,8 @@
         },
         {
           "name": "League / Victory Road",
-          "x": 10.632,
-          "y": 4.43213296398892,
+          "x": 10.6,
+          "y": 3.6,
           "description": "Highland approach through the Ever Grande island.",
           "id": "I"
         }
@@ -55674,12 +55710,12 @@
           "name": "112",
           "pts": [
             [
-              3.6239999999999997,
-              2.4598337950138505
+              3.624,
+              2.4598
             ],
             [
               2.652,
-              2.4598337950138505
+              2.7931
             ]
           ],
           "mode": "land"
@@ -56023,11 +56059,11 @@
             ],
             [
               9.228,
-              4.110803324099723
+              5.05
             ],
             [
               7.98,
-              4.110803324099723
+              5.05
             ]
           ],
           "mode": "water"
@@ -56056,7 +56092,46 @@
               4.875346260387811
             ]
           ],
-          "mode": "water"
+          "mode": "water",
+          "stretches": [
+            {
+              "name": "127–128",
+              "mode": "water",
+              "pts": [
+                [
+                  9.228,
+                  3.03601108033241
+                ],
+                [
+                  9.468,
+                  3.03601108033241
+                ],
+                [
+                  9.468,
+                  5.38
+                ],
+                [
+                  10.698,
+                  5.38
+                ]
+              ]
+            },
+            {
+              "name": "127–128 (2)",
+              "mode": "land",
+              "straight": true,
+              "pts": [
+                [
+                  10.64,
+                  5.125
+                ],
+                [
+                  10.66,
+                  4.95
+                ]
+              ]
+            }
+          ]
         },
         {
           "name": "129–131",
@@ -56080,12 +56155,12 @@
           "name": "Sky Pillar approach",
           "pts": [
             [
-              7.884,
+              7.98,
               5.429362880886426
             ],
             [
-              7.884,
-              5.10803324099723
+              7.98,
+              5.05
             ]
           ],
           "mode": "water"
@@ -56112,11 +56187,67 @@
               4.875346260387811
             ],
             [
-              10.632,
-              4.43213296398892
+              10.6,
+              3.6
             ]
           ],
-          "mode": "tunnel"
+          "mode": "tunnel",
+          "stretches": [
+            {
+              "name": "Victory Road",
+              "mode": "land",
+              "pts": [
+                [
+                  10.692,
+                  4.875
+                ],
+                [
+                  10.692,
+                  4.583
+                ]
+              ]
+            },
+            {
+              "name": "Victory Road",
+              "mode": "tunnel",
+              "pts": [
+                [
+                  10.692,
+                  4.583
+                ],
+                [
+                  10.525,
+                  4.4167
+                ],
+                [
+                  10.525,
+                  4.25
+                ],
+                [
+                  10.692,
+                  4.083
+                ],
+                [
+                  10.692,
+                  3.9167
+                ]
+              ]
+            },
+            {
+              "name": "Victory Road (2)",
+              "mode": "land",
+              "pts": [
+                [
+                  10.692,
+                  3.9167
+                ],
+                [
+                  10.6,
+                  3.6
+                ]
+              ]
+            }
+          ]
         }
       ],
       "rivers": [
@@ -72204,6 +72335,32 @@
           "floorMaxY": 0,
           "access": [
             "Route 112"
+          ],
+          "entrance": [
+            [
+              2.75,
+              1.75
+            ],
+            [
+              2.9167,
+              1.9167
+            ],
+            [
+              3.0833,
+              2.0833
+            ],
+            [
+              3.25,
+              2.25
+            ],
+            [
+              3.4167,
+              2.4167
+            ],
+            [
+              3.5833,
+              2.4167
+            ]
           ]
         },
         {
@@ -72465,16 +72622,16 @@
           "name": "Ever Grande · Victory Road",
           "pts": [
             [
-              10.69,
-              4.8
+              10.692,
+              4.583
             ],
             [
-              10.63,
-              4.58
+              10.525,
+              4.33
             ],
             [
-              10.63,
-              4.43
+              10.692,
+              3.9167
             ]
           ],
           "biomes": [
@@ -72665,6 +72822,28 @@
           "floorMaxY": 24,
           "access": [
             "town:Sootopolis"
+          ],
+          "entrance": [
+            [
+              7.9167,
+              3.75
+            ],
+            [
+              8.083,
+              3.5833
+            ],
+            [
+              8.25,
+              3.5833
+            ],
+            [
+              8.4167,
+              3.75
+            ],
+            [
+              8.25,
+              3.75
+            ]
           ]
         },
         {
@@ -93334,8 +93513,8 @@
             "town",
             "Lavaridge",
             [
-              0,
-              1
+              -1,
+              0
             ]
           ],
           "structure": "cobbleregions:hot_spring",
@@ -93822,9 +94001,9 @@
           "shape": [
             "ellipse",
             2.62,
-            2.5,
+            2.72,
             0.38,
-            0.32
+            0.42
           ],
           "to": {
             "terralith:volcanic_crater": null,
@@ -94502,6 +94681,70 @@
             "min_tpu": 6
           },
           "note": "Mirage Island on Route 130, west of Pacifidlog: a low islet for the mirage isles biome. Shrunk to about 9 land tiles (maintainer, 2026-12-08): a tiny islet in the games."
+        },
+        {
+          "label": "Ever Grande landing",
+          "shape": [
+            "ellipse",
+            10.7,
+            4.92,
+            0.34,
+            0.36
+          ],
+          "biome": "minecraft:plains",
+          "options": {
+            "level": 3,
+            "step": 3
+          },
+          "note": "The cliff Route 127–128 ends at, with Ever Grande on top (P-22)."
+        },
+        {
+          "label": "Hoenn League cliff",
+          "shape": [
+            "ellipse",
+            10.6,
+            3.75,
+            0.42,
+            0.5
+          ],
+          "biome": "terralith:rocky_mountains",
+          "options": {
+            "level": 6,
+            "step": 2
+          },
+          "note": "The cliff top Hoenn's League stands on, reached through Victory Road (P-22)."
+        },
+        {
+          "label": "Sootopolis volcano",
+          "shape": [
+            "ellipse",
+            8.03,
+            4.16,
+            0.5,
+            0.6
+          ],
+          "biome": "terralith:rocky_mountains",
+          "options": {
+            "level": 4,
+            "step": 3
+          },
+          "note": "The land under Sootopolis's crater walls (craters, P-23)."
+        },
+        {
+          "label": "Ever Grande ridge",
+          "shape": [
+            "ellipse",
+            10.64,
+            4.3,
+            0.36,
+            0.4
+          ],
+          "biome": "terralith:rocky_mountains",
+          "options": {
+            "level": 6,
+            "step": 3
+          },
+          "note": "The land under Victory Road's hill (P-22)."
         }
       ],
       "caveBiomes": [
@@ -94652,6 +94895,110 @@
             ]
           },
           "note": "Route 118's west shore where Route 119's river meets the sea: down to sea level with a few pools, so the mangroves stand in water (as the Great Marsh does in Sinnoh)."
+        },
+        {
+          "label": "Mt. Chimney crater rim",
+          "shape": [
+            "ellipse",
+            2.9167,
+            1.9167,
+            0.36,
+            0.36
+          ],
+          "options": {
+            "raise": true,
+            "level": 9,
+            "ring": 2
+          },
+          "note": "M-06 (playtest 2026-12-10): \"the terrain around the volcano should be high the entire way around\": the north and south sides were a thin, low rim."
+        },
+        {
+          "label": "Ever Grande ridge",
+          "shape": [
+            "ellipse",
+            10.62,
+            4.28,
+            0.32,
+            0.3
+          ],
+          "options": {
+            "raise": true,
+            "level": 6,
+            "ring": 1
+          },
+          "note": "The hill Victory Road runs through, between Ever Grande and the League (P-22)."
+        },
+        {
+          "label": "Hoenn League cliff",
+          "shape": [
+            "ellipse",
+            10.6,
+            3.65,
+            0.3,
+            0.35
+          ],
+          "options": {
+            "raise": true,
+            "level": 6,
+            "ring": 1
+          },
+          "note": "The League's cliff top (P-22)."
+        },
+        {
+          "label": "Ever Grande landing",
+          "shape": [
+            "ellipse",
+            10.69,
+            4.9,
+            0.36,
+            0.34
+          ],
+          "options": {
+            "raise": true,
+            "level": 3,
+            "ring": 1
+          },
+          "note": "Ever Grande's ground, near the top of its waterfall (P-22)."
+        }
+      ],
+      "waterfalls": [
+        {
+          "name": "Ever Grande waterfall",
+          "at": [
+            10.698,
+            5.1667
+          ],
+          "height": 30,
+          "blend": 32,
+          "shelf": [
+            [
+              0,
+              -42,
+              42
+            ],
+            [
+              -30,
+              -56,
+              50
+            ]
+          ],
+          "note": "Route 127–128 ends at a 30-block waterfall; at its top are Ever Grande's Pokémon Center and Victory Road's mouth (P-22). Ever Grande's overSea matches the height."
+        }
+      ],
+      "craters": [
+        {
+          "name": "Sootopolis",
+          "floor": [
+            8.03,
+            4.083,
+            175
+          ],
+          "pool": [
+            7.98,
+            4.625,
+            78
+          ],
+          "note": "Sootopolis stands in an ancient volcano: walls all round, a pool on the south side, and an underwater passage from it under the wall to Route 126 (P-23). [x, y, radius in blocks]."
         }
       ]
     },
@@ -94697,7 +95044,7 @@
         },
         {
           "name": "Oreburgh",
-          "x": 3.15,
+          "x": 3.4833,
           "y": 7.712082262210797,
           "kind": "city",
           "id": 4,
@@ -94908,8 +95255,8 @@
         },
         {
           "name": "Pokémon League",
-          "x": 8.68,
-          "y": 5.012853470437017,
+          "x": 8.917,
+          "y": 4.75,
           "description": "Cliff-top League; water approach and Victory Road.",
           "id": "G"
         },
@@ -94996,7 +95343,7 @@
               7.712082262210797
             ],
             [
-              3.15,
+              3.4833,
               7.712082262210797
             ]
           ],
@@ -95043,6 +95390,14 @@
             ],
             [
               3.15,
+              7.2
+            ],
+            [
+              3.4833,
+              7.2
+            ],
+            [
+              3.4833,
               7.712082262210797
             ]
           ],
@@ -95052,7 +95407,7 @@
           "name": "207–208",
           "pts": [
             [
-              3.15,
+              3.4833,
               7.712082262210797
             ],
             [
@@ -95328,7 +95683,7 @@
           "mode": "water",
           "stretches": [
             {
-              "name": "223 / Victory Road",
+              "name": "223",
               "mode": "water",
               "pts": [
                 [
@@ -95336,22 +95691,64 @@
                   7.712082262210797
                 ],
                 [
-                  8.725,
-                  6.0
+                  8.8,
+                  6.12
                 ]
               ]
             },
             {
               "name": "223",
               "mode": "land",
+              "center": "red",
+              "straight": true,
               "pts": [
                 [
-                  8.725,
-                  6.0
+                  8.75,
+                  5.95
                 ],
                 [
-                  8.7,
-                  5.5625
+                  8.75,
+                  5.75
+                ]
+              ]
+            },
+            {
+              "name": "223 / Victory Road",
+              "mode": "tunnel",
+              "pts": [
+                [
+                  8.75,
+                  5.75
+                ],
+                [
+                  8.583,
+                  5.583
+                ],
+                [
+                  8.583,
+                  5.417
+                ],
+                [
+                  8.75,
+                  5.25
+                ],
+                [
+                  8.917,
+                  5.083
+                ]
+              ]
+            },
+            {
+              "name": "223 (2)",
+              "mode": "land",
+              "pts": [
+                [
+                  8.917,
+                  5.083
+                ],
+                [
+                  8.917,
+                  4.917
                 ]
               ]
             }
@@ -139449,17 +139846,49 @@
           "label": "Oreburgh Gate ridge",
           "shape": [
             "ellipse",
-            2.66,
+            2.8333,
             7.75,
-            0.26,
-            0.42
+            0.25,
+            0.5
           ],
           "options": {
             "raise": true,
-            "level": 4,
+            "level": 5,
             "ring": 1
           },
           "note": "Route 203 runs through Oreburgh Gate, a tunnel in the ridge between Jubilife and Oreburgh. The land there was level 1 and came out under water round the tunnel (playtest 2026-12-09)."
+        },
+        {
+          "label": "Victory Road ridge",
+          "shape": [
+            "ellipse",
+            8.74,
+            5.36,
+            0.3,
+            0.28
+          ],
+          "options": {
+            "raise": true,
+            "level": 6,
+            "ring": 1
+          },
+          "note": "The hill Victory Road runs through, between Route 223's landing and the League (P-03)."
+        },
+        {
+          "label": "Pokémon League cliff",
+          "shape": [
+            "ellipse",
+            8.917,
+            4.8,
+            0.27,
+            0.35
+          ],
+          "options": {
+            "raise": true,
+            "level": 6,
+            "ring": 1
+          },
+          "note": "The League's cliff top (P-03)."
         }
       ],
       "landExtensions": [
@@ -139495,6 +139924,62 @@
             "min_tpu": 6
           },
           "note": "Fullmoon Island off Canalave (Cresselia; B8), beside the pack's own fullmoon_island structure."
+        },
+        {
+          "label": "Victory Road landing",
+          "shape": [
+            "ellipse",
+            8.75,
+            5.8,
+            0.36,
+            0.26
+          ],
+          "biome": "minecraft:plains",
+          "options": {
+            "level": 3,
+            "step": 3
+          },
+          "note": "The cliff Route 223 ends at, with room on top for the Pokémon Center and Victory Road's mouth (P-03, P-20)."
+        },
+        {
+          "label": "Pokémon League cliff",
+          "shape": [
+            "ellipse",
+            8.917,
+            4.85,
+            0.34,
+            0.5
+          ],
+          "biome": "terralith:rocky_mountains",
+          "options": {
+            "level": 6,
+            "step": 2
+          },
+          "note": "The cliff top the League stands on, reached through Victory Road (P-03)."
+        }
+      ],
+      "waterfalls": [
+        {
+          "name": "Route 223 waterfall",
+          "at": [
+            8.805,
+            5.9917
+          ],
+          "height": 30,
+          "blend": 32,
+          "shelf": [
+            [
+              -38,
+              -56,
+              56
+            ],
+            [
+              0,
+              -42,
+              42
+            ]
+          ],
+          "note": "Route 223 ends at a 30-block waterfall; at its top are a red Pokémon Center and Victory Road's mouth (P-20). 'at' is the middle of the edge; 'shelf' is the levelled ground on top: [x, z, radius] in blocks from there."
         }
       ],
       "caveBiomes": [

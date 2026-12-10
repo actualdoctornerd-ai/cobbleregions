@@ -4,12 +4,27 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
+   "id": "seafloor_cavern-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 100.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafloor_cavern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "seafloor_cavern-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
    "level": "22-46",
-   "weight": 100.0,
+   "weight": 45.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafloor_cavern"
@@ -22,9 +37,9 @@
    "id": "seafloor_cavern-crobat",
    "type": "pokemon",
    "pokemon": "crobat",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "41-54",
-   "weight": 50.0,
+   "weight": 20.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafloor_cavern"
@@ -49,12 +64,42 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "seafloor_cavern-toxapex",
+   "type": "pokemon",
+   "pokemon": "toxapex",
+   "bucket": "common",
+   "level": "38-50",
+   "weight": 22.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafloor_cavern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "seafloor_cavern-frillish",
    "type": "pokemon",
    "pokemon": "frillish",
    "bucket": "common",
    "level": "20-34",
    "weight": 50.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafloor_cavern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafloor_cavern-jellicent",
+   "type": "pokemon",
+   "pokemon": "jellicent",
+   "bucket": "common",
+   "level": "40-48",
+   "weight": 22.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafloor_cavern"
@@ -94,57 +139,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "seafloor_cavern-toxapex",
-   "type": "pokemon",
-   "pokemon": "toxapex",
-   "bucket": "ultra-rare",
-   "level": "38-50",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafloor_cavern"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafloor_cavern-jellicent",
-   "type": "pokemon",
-   "pokemon": "jellicent",
-   "bucket": "ultra-rare",
-   "level": "40-48",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafloor_cavern"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "seafloor_cavern-clawitzer",
    "type": "pokemon",
    "pokemon": "clawitzer",
-   "bucket": "ultra-rare",
+   "bucket": "common",
    "level": "37-50",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafloor_cavern"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafloor_cavern-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 50.0,
+   "weight": 22.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafloor_cavern"
@@ -183,6 +183,35 @@
    "spawnablePositionType": "fishing"
   },
   {
+   "id": "seafloor_cavern-wailord-water",
+   "type": "pokemon",
+   "pokemon": "wailord",
+   "bucket": "common",
+   "level": "40-50",
+   "weight": 45.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafloor_cavern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafloor_cavern-wailord-rod",
+   "type": "pokemon",
+   "pokemon": "wailord",
+   "bucket": "common",
+   "level": "40-50",
+   "weight": 45.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafloor_cavern"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
    "id": "seafloor_cavern-magikarp-water",
    "type": "pokemon",
    "pokemon": "magikarp",
@@ -204,6 +233,35 @@
    "bucket": "common",
    "level": "20-25",
    "weight": 65.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafloor_cavern"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafloor_cavern-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "20-54",
+   "weight": 29.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafloor_cavern"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafloor_cavern-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "20-54",
+   "weight": 29.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafloor_cavern"
@@ -241,70 +299,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "seafloor_cavern-wailord-water",
-   "type": "pokemon",
-   "pokemon": "wailord",
-   "bucket": "rare",
-   "level": "40-50",
-   "weight": 50.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafloor_cavern"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "seafloor_cavern-wailord-rod",
-   "type": "pokemon",
-   "pokemon": "wailord",
-   "bucket": "rare",
-   "level": "40-50",
-   "weight": 50.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafloor_cavern"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "seafloor_cavern-gyarados-water",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "rare",
-   "level": "20-54",
-   "weight": 32.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafloor_cavern"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "seafloor_cavern-gyarados-rod",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "rare",
-   "level": "20-54",
-   "weight": 32.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafloor_cavern"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "seafloor_cavern-tentacruel-water",
    "type": "pokemon",
    "pokemon": "tentacruel",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "30-52",
-   "weight": 18.0,
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafloor_cavern"
@@ -317,9 +317,9 @@
    "id": "seafloor_cavern-tentacruel-rod",
    "type": "pokemon",
    "pokemon": "tentacruel",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "30-52",
-   "weight": 18.0,
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafloor_cavern"

@@ -29,6 +29,10 @@ public abstract class RoadAquiferMixin {
         if (substance > 0) return;
         CobbleRegionsState s = CobbleRegionsState.get();
         if (s == null || s.places.isEmpty()) return;
+        // a crater's pool, its underwater passage and the sea round it (Sootopolis)
+        for (var pl : s.places) for (var cr : pl.craters)
+            if (cr.flooded(ctx.blockX(), ctx.blockY(), ctx.blockZ())) { cir.setReturnValue(Blocks.WATER.defaultBlockState()); return; }
+            else if (cr.near(ctx.blockX(), ctx.blockZ()) && cr.bore(ctx.blockX(), ctx.blockY(), ctx.blockZ()) == 2) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
         Column c = s.column(ctx.blockX(), ctx.blockZ());
         // a natural chamber round a cave route stays dry (no aquifer water or lava pooled in it)
         if (c.hallStyle() != null && ctx.blockY() >= c.hallFloor() && ctx.blockY() < c.hallTop()) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }

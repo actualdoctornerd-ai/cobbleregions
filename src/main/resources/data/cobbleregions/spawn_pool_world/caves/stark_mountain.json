@@ -4,12 +4,42 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
+   "id": "stark_mountain-slugma",
+   "type": "pokemon",
+   "pokemon": "slugma",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "stark_mountain-magcargo",
    "type": "pokemon",
    "pokemon": "magcargo",
    "bucket": "common",
    "level": "38-43",
-   "weight": 30.0,
+   "weight": 13.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-koffing",
+   "type": "pokemon",
+   "pokemon": "koffing",
+   "bucket": "common",
+   "level": "20-34",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"
@@ -24,6 +54,21 @@
    "pokemon": "weezing",
    "bucket": "common",
    "level": "35-49",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-rhyhorn",
+   "type": "pokemon",
+   "pokemon": "rhyhorn",
+   "bucket": "common",
+   "level": "20-35",
    "weight": 15.0,
    "condition": {
     "biomes": [
@@ -39,6 +84,36 @@
    "pokemon": "rhydon",
    "bucket": "common",
    "level": "42-49",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-rhyperior",
+   "type": "pokemon",
+   "pokemon": "rhyperior",
+   "bucket": "common",
+   "level": "52-57",
+   "weight": 3.04,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-geodude",
+   "type": "pokemon",
+   "pokemon": "geodude",
+   "bucket": "common",
+   "level": "20-29",
    "weight": 15.0,
    "condition": {
     "biomes": [
@@ -54,6 +129,36 @@
    "pokemon": "graveler",
    "bucket": "common",
    "level": "25-39",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "35-50",
+   "weight": 3.04,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "common",
+   "level": "20-25",
    "weight": 15.0,
    "condition": {
     "biomes": [
@@ -69,7 +174,37 @@
    "pokemon": "golbat",
    "bucket": "common",
    "level": "22-46",
-   "weight": 15.0,
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "common",
+   "level": "41-54",
+   "weight": 3.04,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-machop",
+   "type": "pokemon",
+   "pokemon": "machop",
+   "bucket": "uncommon",
+   "level": "20-31",
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"
@@ -84,7 +219,7 @@
    "pokemon": "machoke",
    "bucket": "uncommon",
    "level": "28-41",
-   "weight": 10.0,
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"
@@ -94,12 +229,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "stark_mountain-slugma",
+   "id": "stark_mountain-machamp",
    "type": "pokemon",
-   "pokemon": "slugma",
+   "pokemon": "machamp",
    "bucket": "uncommon",
-   "level": "20-25",
-   "weight": 5.0,
+   "level": "38-51",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"
@@ -124,11 +259,26 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "stark_mountain-geodude",
+   "id": "stark_mountain-steelix",
    "type": "pokemon",
-   "pokemon": "geodude",
+   "pokemon": "steelix",
    "bucket": "uncommon",
-   "level": "20-30",
+   "level": "34-51",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/stark_mountain"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "stark_mountain-numel",
+   "type": "pokemon",
+   "pokemon": "numel",
+   "bucket": "uncommon",
+   "level": "20-31",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -144,52 +294,7 @@
    "pokemon": "camerupt",
    "bucket": "uncommon",
    "level": "33-46",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-rhyperior",
-   "type": "pokemon",
-   "pokemon": "rhyperior",
-   "bucket": "rare",
-   "level": "44-54",
-   "weight": 8.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "rare",
-   "level": "34-50",
-   "weight": 8.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "rare",
-   "level": "41-54",
-   "weight": 8.0,
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"
@@ -214,11 +319,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "stark_mountain-machamp",
+   "id": "stark_mountain-larvesta",
    "type": "pokemon",
-   "pokemon": "machamp",
-   "bucket": "rare",
-   "level": "36-51",
+   "pokemon": "larvesta",
+   "bucket": "ultra-rare",
+   "level": "20-36",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -229,12 +334,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "stark_mountain-larvesta",
+   "id": "stark_mountain-volcarona",
    "type": "pokemon",
-   "pokemon": "larvesta",
-   "bucket": "rare",
-   "level": "20-36",
-   "weight": 5.0,
+   "pokemon": "volcarona",
+   "bucket": "ultra-rare",
+   "level": "59-65",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"
@@ -259,86 +364,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "stark_mountain-steelix",
-   "type": "pokemon",
-   "pokemon": "steelix",
-   "bucket": "rare",
-   "level": "34-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-rhyhorn",
-   "type": "pokemon",
-   "pokemon": "rhyhorn",
-   "bucket": "rare",
-   "level": "20-35",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-koffing",
-   "type": "pokemon",
-   "pokemon": "koffing",
-   "bucket": "rare",
-   "level": "20-34",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "stark_mountain-magby",
    "type": "pokemon",
    "pokemon": "magby",
    "bucket": "rare",
-   "level": "20-37",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-volcarona",
-   "type": "pokemon",
-   "pokemon": "volcarona",
-   "bucket": "ultra-rare",
-   "level": "55-65",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-magmortar",
-   "type": "pokemon",
-   "pokemon": "magmortar",
-   "bucket": "ultra-rare",
-   "level": "45-54",
+   "level": "20-34",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -352,9 +382,9 @@
    "id": "stark_mountain-magmar",
    "type": "pokemon",
    "pokemon": "magmar",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "30-50",
-   "weight": 5.0,
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"
@@ -364,42 +394,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "stark_mountain-zubat",
+   "id": "stark_mountain-magmortar",
    "type": "pokemon",
-   "pokemon": "zubat",
+   "pokemon": "magmortar",
    "bucket": "rare",
-   "level": "20-25",
-   "weight": 7.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-machop",
-   "type": "pokemon",
-   "pokemon": "machop",
-   "bucket": "rare",
-   "level": "20-31",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/stark_mountain"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "stark_mountain-numel",
-   "type": "pokemon",
-   "pokemon": "numel",
-   "bucket": "rare",
-   "level": "20-31",
-   "weight": 2.5,
+   "level": "45-54",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/stark_mountain"

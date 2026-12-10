@@ -1044,6 +1044,126 @@
       }
     },
     {
+      "id": "cobbleregions-city-vaporeon",
+      "pokemon": "vaporeon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-45",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-jolteon",
+      "pokemon": "jolteon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-45",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-flareon",
+      "pokemon": "flareon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-45",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-espeon",
+      "pokemon": "espeon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-45",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-umbreon",
+      "pokemon": "umbreon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-45",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-leafeon",
+      "pokemon": "leafeon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-45",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-glaceon",
+      "pokemon": "glaceon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-45",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
+      "id": "cobbleregions-city-sylveon",
+      "pokemon": "sylveon",
+      "type": "pokemon",
+      "spawnablePositionType": "grounded",
+      "bucket": "uncommon",
+      "level": "20-45",
+      "weight": 0.1,
+      "condition": {
+        "biomes": [
+          "#cobbleregions:is_city"
+        ],
+        "canSeeSky": true
+      }
+    },
+    {
       "id": "cobbleregions-city-growlithe",
       "pokemon": "growlithe",
       "type": "pokemon",
@@ -1637,7 +1757,7 @@
       "type": "empty",
       "spawnablePositionType": "grounded",
       "bucket": "rare",
-      "weight": 2.88,
+      "weight": 4.17,
       "condition": {
         "biomes": [
           "#cobbleregions:is_city"
@@ -1709,7 +1829,7 @@
       "pokemon": "mimikyu",
       "type": "pokemon",
       "spawnablePositionType": "grounded",
-      "bucket": "ultra-rare",
+      "bucket": "rare",
       "level": "23-48",
       "weight": 2,
       "condition": {
@@ -1725,7 +1845,7 @@
       "type": "empty",
       "spawnablePositionType": "grounded",
       "bucket": "ultra-rare",
-      "weight": 1.55,
+      "weight": 0.72,
       "condition": {
         "biomes": [
           "#cobbleregions:is_city"
@@ -1735,7 +1855,7 @@
     {
       "type": "pokemon",
       "spawnablePositionType": "grounded",
-      "bucket": "ultra-rare",
+      "bucket": "rare",
       "condition": {
         "biomes": [
           "#cobbleregions:is_city"
@@ -1750,7 +1870,7 @@
     {
       "type": "pokemon",
       "spawnablePositionType": "grounded",
-      "bucket": "ultra-rare",
+      "bucket": "rare",
       "condition": {
         "biomes": [
           "#cobbleregions:is_city"

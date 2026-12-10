@@ -428,14 +428,14 @@
     }
    },
    "check_before": {
-    "exterior": 2193,
+    "exterior": 2192,
     "violations": {
      "minecraft:stripped_spruce_wood": 24
     },
     "bright_pct": 1.1
    },
    "check_after": {
-    "exterior": 2193,
+    "exterior": 2192,
     "violations": {},
     "bright_pct": 1.1
    }
@@ -862,12 +862,12 @@
     }
    },
    "check_before": {
-    "exterior": 2347,
+    "exterior": 2346,
     "violations": {},
     "bright_pct": 1.0
    },
    "check_after": {
-    "exterior": 2347,
+    "exterior": 2346,
     "violations": {},
     "bright_pct": 1.0
    }
@@ -1216,8 +1216,8 @@
    "d": 204,
    "cells": 11796,
    "features": [
-    "playground",
-    "formal"
+    "pond",
+    "playground"
    ]
   },
   {
@@ -1228,8 +1228,8 @@
    "d": 57,
    "cells": 3828,
    "features": [
-    "pond",
-    "zen"
+    "fountain_tiered",
+    "court"
    ]
   }
  ],
@@ -1290,21 +1290,91 @@
  ],
  "street_paths": 0,
  "life": {
-  "kerb": 21,
+  "kerb": 18,
   "islands": 6,
   "outdoors": 34,
   "indoors": 29,
   "stalls": 9
  },
+ "courts": [
+  [
+   226,
+   113,
+   17,
+   11
+  ],
+  [
+   158,
+   137,
+   17,
+   11
+  ]
+ ],
+ "stalls": [
+  [
+   98,
+   194,
+   "west",
+   "fletcher"
+  ],
+  [
+   96,
+   183,
+   "west",
+   "cartographer"
+  ],
+  [
+   97,
+   153,
+   "south",
+   "librarian"
+  ],
+  [
+   85,
+   151,
+   "south",
+   "fisherman"
+  ],
+  [
+   94,
+   173,
+   "west",
+   "butcher"
+  ],
+  [
+   105,
+   163,
+   "west",
+   "shepherd"
+  ],
+  [
+   83,
+   186,
+   "north",
+   "farmer"
+  ],
+  [
+   84,
+   196,
+   "north",
+   "fletcher"
+  ],
+  [
+   175,
+   158,
+   "west",
+   "cartographer"
+  ]
+ ],
  "waterlogged_cleared": 0,
  "water_sealed": 0,
  "fill": {
   "land": 51516,
-  "built_or_designed_parks": 51135,
+  "built_or_designed_parks": 50761,
   "pockets": 21662,
-  "pct_buildings_parks": 99.3,
+  "pct_buildings_parks": 98.5,
   "pct_designed_total": 100.0
  },
- "blocks": 166723,
+ "blocks": 166502,
  "entities": 72
 }

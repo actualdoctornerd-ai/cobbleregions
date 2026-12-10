@@ -340,13 +340,19 @@ final class SeaRoutePlanner {
     }
 
     /**
-     * The nearest town (its centre), built road, pier line, cave-route mouth or landmark to (x, z): {x, z, distance}, or
+     * The nearest town (its centre), built road, pier line, cave-route mouth, landmark or crater passage to (x, z): {x, z, distance}, or
      * null; what[0] gets its kind and name. A pier counts by where its line leaves the shore.
      */
     private static double[] nearestPlace(WorldMask mask, Places pl, double x, double z, String[] what) {
         double best = Double.MAX_VALUE;
         double[] at = null;
+        // a town in a crater (Sootopolis) is reached through the underwater passage, from the sea outside it
+        for (var c : pl.craters) {
+            double ez = c.outZ() + 24, d = Math.hypot(c.px() - x, ez - z);
+            if (d < best) { best = d; at = new double[]{c.px(), ez}; what[0] = "crater " + c.name(); }
+        }
         for (Town t : pl.towns) {
+            if (pl.craters.stream().anyMatch(c -> Math.hypot(c.fx() - t.cx, c.fz() - t.cz) < c.floor())) continue;
             double d = Math.max(0, pl.distanceToTown(t, x, z));
             if (d < best) { best = d; at = new double[]{t.cx, t.cz}; what[0] = "town " + t.name; }
         }

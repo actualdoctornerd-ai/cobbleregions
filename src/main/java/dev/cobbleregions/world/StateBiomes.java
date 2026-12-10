@@ -208,6 +208,27 @@ public final class StateBiomes {
 
     static final int LAKE_BIOME_ABOVE = 4;
 
+    /** Land biomes by column, per thread: a chunk asks for the same 16 columns at every height. */
+    private static final class ColumnCache {
+        GroundBiomes of;
+        final long[] keys = new long[256];
+        final String[] biomes = new String[256];
+        final boolean[] set = new boolean[256];
+    }
+    private final ThreadLocal<ColumnCache> groundCache = ThreadLocal.withInitial(ColumnCache::new);
+
+    /** WorldMask.ground at a column, cached. */
+    private String groundBiomeAt(Landmass lm, int x, int z) {
+        if (lm == null) return null;
+        GroundBiomes g = host.mask.ground();
+        ColumnCache c = groundCache.get();
+        if (c.of != g) { c.of = g; java.util.Arrays.fill(c.set, false); }
+        long key = ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+        int i = ((x >> 2) & 15) << 4 | ((z >> 2) & 15);
+        if (!c.set[i] || c.keys[i] != key) { c.keys[i] = key; c.biomes[i] = g.at(lm, x, z); c.set[i] = true; }
+        return c.biomes[i];
+    }
+
     double surfaceAt(int x, int z, Column col) {
         if (col.flatW() >= 0.3) return col.flatH();
         Places p = host.placesAt(x, z);
@@ -258,7 +279,11 @@ public final class StateBiomes {
         if (cityB != null) return natural.is(CAVE) && deepUnderground(blockX, blockY, blockZ) ? natural : cityB;
         Holder<Biome> tb = townBiomeAt(blockX, blockZ);
         if (tb != null) return natural.is(CAVE) && deepUnderground(blockX, blockY, blockZ) ? natural : tb;
-        if (s.cell().base().kind() != CobbleRegionsConfig.LegendEntry.Kind.BIOME) return seaOr(s, blockX, blockZ, natural);
+        // The land biome the map gives here (GroundBiomes: land tiles only, no micro-patches, G-15). On a beach ("~") or sea
+        // tile's dry land too: there only the natural sea, beach, stony shore, river and deep caves show through.
+        String ground = groundBiomeAt(s.landmass(), blockX, blockZ);
+        if (ground == null) return seaOr(s, blockX, blockZ, natural);
+        if (s.cell().base().kind() != CobbleRegionsConfig.LegendEntry.Kind.BIOME && natural.is(net.minecraft.world.level.biome.Biomes.STONY_SHORE)) return natural;
         // Inside a town the town's own ground biome always wins (no river or beach running through it),
         // so its village matches the town; only cave biomes underneath stay natural.
         Column col = host.column(blockX, blockZ);
@@ -268,7 +293,7 @@ public final class StateBiomes {
             if (deepCave) return natural;
         } else if (col.river() != null && col.hasWater() && !deepCave) {
             // A CobbleRegions river's channel is river (frozen where its land is snowy); the land biome runs right up to it.
-            Holder<Biome> land = host.biomes.get(s.cell().base().biome());
+            Holder<Biome> land = host.biomes.get(ground);
             float lt = land != null ? land.value().getBaseTemperature() : 0.5f;
             boolean snowy = land != null && lt <= 0.15f;
             // a warm river through tropical land (Terralith's warm river, where the world has it): the land round it on
@@ -289,13 +314,13 @@ public final class StateBiomes {
                     // Minecraft's own river is frozen where its temperature noise is cold, which knows nothing of the map
                     // (a strip of ice and snow in the meadows below the Pokemon League): frozen only through snowy land
                     if (natural.is(net.minecraft.world.level.biome.Biomes.FROZEN_RIVER)) {
-                        Holder<Biome> land = host.biomes.get(s.cell().base().biome()), river = host.oceans.get("river");
+                        Holder<Biome> land = host.biomes.get(ground), river = host.oceans.get("river");
                         if (river != null && land != null && land.value().getBaseTemperature() > 0.15f) return river;
                     }
                     return climateShore(blockX, blockZ, natural);
                 }
         }
-        Holder<Biome> h = host.biomes.get(s.cell().base().biome());
+        Holder<Biome> h = host.biomes.get(ground);
         return h == null ? natural : h;
     }
 }

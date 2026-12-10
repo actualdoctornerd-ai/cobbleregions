@@ -19,57 +19,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "tohjo_falls-raticate",
-   "type": "pokemon",
-   "pokemon": "raticate",
-   "bucket": "common",
-   "level": "20-41",
-   "weight": 30.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "tohjo_falls-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
    "level": "22-46",
-   "weight": 20.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "tohjo_falls-slowpoke",
-   "type": "pokemon",
-   "pokemon": "slowpoke",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "tohjo_falls-rattata",
-   "type": "pokemon",
-   "pokemon": "rattata",
-   "bucket": "uncommon",
-   "level": "20-25",
-   "weight": 5.0,
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -82,9 +37,9 @@
    "id": "tohjo_falls-crobat",
    "type": "pokemon",
    "pokemon": "crobat",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "41-54",
-   "weight": 10.0,
+   "weight": 6.08,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -94,12 +49,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "tohjo_falls-slowking",
+   "id": "tohjo_falls-rattata",
    "type": "pokemon",
-   "pokemon": "slowking",
-   "bucket": "rare",
-   "level": "37-49",
-   "weight": 8.0,
+   "pokemon": "rattata",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -109,19 +64,106 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "tohjo_falls-slowbro",
+   "id": "tohjo_falls-raticate",
+   "type": "pokemon",
+   "pokemon": "raticate",
+   "bucket": "common",
+   "level": "20-41",
+   "weight": 13.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "tohjo_falls-slowpoke-water",
+   "type": "pokemon",
+   "pokemon": "slowpoke",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "tohjo_falls-slowpoke-rod",
+   "type": "pokemon",
+   "pokemon": "slowpoke",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "tohjo_falls-slowbro-water",
    "type": "pokemon",
    "pokemon": "slowbro",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "37-49",
-   "weight": 8.0,
+   "weight": 6.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
     ],
     "canSeeSky": false
    },
-   "spawnablePositionType": "grounded"
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "tohjo_falls-slowbro-rod",
+   "type": "pokemon",
+   "pokemon": "slowbro",
+   "bucket": "common",
+   "level": "37-49",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "tohjo_falls-slowking-water",
+   "type": "pokemon",
+   "pokemon": "slowking",
+   "bucket": "common",
+   "level": "37-49",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "tohjo_falls-slowking-rod",
+   "type": "pokemon",
+   "pokemon": "slowking",
+   "bucket": "common",
+   "level": "37-49",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
   },
   {
    "id": "tohjo_falls-tympole",
@@ -129,7 +171,37 @@
    "pokemon": "tympole",
    "bucket": "common",
    "level": "20-29",
-   "weight": 10.0,
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "tohjo_falls-palpitoad",
+   "type": "pokemon",
+   "pokemon": "palpitoad",
+   "bucket": "common",
+   "level": "25-38",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "tohjo_falls-seismitoad",
+   "type": "pokemon",
+   "pokemon": "seismitoad",
+   "bucket": "common",
+   "level": "36-51",
+   "weight": 3.04,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -144,7 +216,22 @@
    "pokemon": "ducklett",
    "bucket": "common",
    "level": "20-31",
-   "weight": 10.0,
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "tohjo_falls-swanna",
+   "type": "pokemon",
+   "pokemon": "swanna",
+   "bucket": "common",
+   "level": "35-47",
+   "weight": 6.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -157,9 +244,24 @@
    "id": "tohjo_falls-chewtle",
    "type": "pokemon",
    "pokemon": "chewtle",
-   "bucket": "rare",
-   "level": "20-28",
-   "weight": 5.0,
+   "bucket": "common",
+   "level": "20-26",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "tohjo_falls-drednaw",
+   "type": "pokemon",
+   "pokemon": "drednaw",
+   "bucket": "common",
+   "level": "22-49",
+   "weight": 6.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -175,66 +277,6 @@
    "bucket": "rare",
    "level": "21-46",
    "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "tohjo_falls-swanna",
-   "type": "pokemon",
-   "pokemon": "swanna",
-   "bucket": "ultra-rare",
-   "level": "35-47",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "tohjo_falls-seismitoad",
-   "type": "pokemon",
-   "pokemon": "seismitoad",
-   "bucket": "ultra-rare",
-   "level": "36-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "tohjo_falls-palpitoad",
-   "type": "pokemon",
-   "pokemon": "palpitoad",
-   "bucket": "ultra-rare",
-   "level": "25-38",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "tohjo_falls-drednaw",
-   "type": "pokemon",
-   "pokemon": "drednaw",
-   "bucket": "ultra-rare",
-   "level": "22-49",
-   "weight": 2.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -273,6 +315,35 @@
    "spawnablePositionType": "fishing"
   },
   {
+   "id": "tohjo_falls-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "20-54",
+   "weight": 38.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "tohjo_falls-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "20-54",
+   "weight": 38.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/tohjo_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
    "id": "tohjo_falls-goldeen-water",
    "type": "pokemon",
    "pokemon": "goldeen",
@@ -302,41 +373,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "tohjo_falls-slowpoke-water",
-   "type": "pokemon",
-   "pokemon": "slowpoke",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 30.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "tohjo_falls-slowpoke-rod",
-   "type": "pokemon",
-   "pokemon": "slowpoke",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 30.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "tohjo_falls-seaking-water",
    "type": "pokemon",
    "pokemon": "seaking",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "33-45",
-   "weight": 10.0,
+   "weight": 31.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"
@@ -349,96 +391,9 @@
    "id": "tohjo_falls-seaking-rod",
    "type": "pokemon",
    "pokemon": "seaking",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "33-45",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "tohjo_falls-gyarados-water",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "rare",
-   "level": "20-54",
-   "weight": 42.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "tohjo_falls-gyarados-rod",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "rare",
-   "level": "20-54",
-   "weight": 42.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "tohjo_falls-slowking-water",
-   "type": "pokemon",
-   "pokemon": "slowking",
-   "bucket": "rare",
-   "level": "37-49",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "tohjo_falls-slowking-rod",
-   "type": "pokemon",
-   "pokemon": "slowking",
-   "bucket": "rare",
-   "level": "37-49",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "tohjo_falls-slowbro-water",
-   "type": "pokemon",
-   "pokemon": "slowbro",
-   "bucket": "rare",
-   "level": "37-49",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/tohjo_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "tohjo_falls-slowbro-rod",
-   "type": "pokemon",
-   "pokemon": "slowbro",
-   "bucket": "rare",
-   "level": "37-49",
-   "weight": 15.0,
+   "weight": 31.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/tohjo_falls"

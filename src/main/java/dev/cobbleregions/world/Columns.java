@@ -109,6 +109,8 @@ public final class Columns {
         s.coverCaverns();
         s.mound();
         s.apron();
+        s.plunge();
+        s.craterPool();
         s.halls();
         s.trails();
         s.summitCap();
@@ -183,6 +185,8 @@ public final class Columns {
         String hallStyle = null, hallOwner = null;   // hallOwner: the cave route or cavern the chamber belongs to
         double capY;
         double shellTop = Double.NaN;
+        Waterfall fall = null;
+        Crater crater = null;
         double pillarD = Double.NaN, pillarR = Double.NaN, poolTop = Double.NaN;
 
         Scan(int x, int z, boolean surfaceOnly, boolean offshore) {
@@ -204,6 +208,8 @@ public final class Columns {
                 case 7 -> landPad(ref);
                 case 6 -> pad(ref);
                 case 5 -> lake(ref);
+                case 14 -> fall = host.waterfalls.get(ref[1]);
+                case 15 -> crater = host.craters.get(ref[1]);
                 default -> river(ref);
             }
         }
@@ -685,6 +691,27 @@ public final class Columns {
                 double base = flatW > 0 ? flatH * flatW + host.townShape.naturalNear(x, z) * (1 - flatW) : host.townShape.naturalNear(x, z);
                 flatH = base + (apronH - base) * apronW; flatW = Math.max(flatW, apronW);
             }
+        }
+
+        /** A great waterfall's stream through its shelf, and the cove of the sea under its cliff (P-20). */
+        void plunge() {
+            if (fall == null) return;
+            if (fall.stream(x, z)) {
+                flatW = 1; flatH = fall.water() + 1 - Waterfall.DEEP; water = fall.water();
+                return;
+            }
+            double w = fall.cove(x, z);
+            if (w <= 0) return;
+            double nat = host.townShape.naturalNear(x, z), base = flatW > 0 ? flatH * flatW + nat * (1 - flatW) : nat;
+            flatH = base + (fall.bed(host.seaLevel()) - base) * w;
+            flatW = Math.max(flatW, w);
+            if (flatH < host.seaLevel() - 1) water = host.seaLevel() - 1;
+        }
+
+        /** The pool in a crater: its own ground, under the sea's water. */
+        void craterPool() {
+            if (crater == null || !crater.inPool(x, z)) return;
+            flatW = 1; flatH = crater.ground(x, z); water = host.seaLevel() - 1;
         }
 
         /** The chamber of a natural cavern or side cavern here, and a cave route's banks in its floor. */

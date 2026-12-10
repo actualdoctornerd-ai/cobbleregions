@@ -65,11 +65,12 @@ public final class PortDecorator {
         for (Places p : s.places) for (Port port : p.ports) {
             if (!port.pier) continue;
             if (Math.abs(port.x - cp.getMiddleBlockX()) > SEARCH + 160 || Math.abs(port.z - cp.getMiddleBlockZ()) > SEARCH + 160) continue;
-            Plan plan = plan(level, port, cp);
+            var src = level.getLevel().getChunkSource();
+            Plan plan = plan(new Sea(src.getGenerator(), level, src.randomState()), port);
             if (plan == NONE) continue;
             try {
                 landPath(s, level, port, plan, cp);
-                build(level, plan, cp, port);
+                build(s, level, plan, cp, port);
             } catch (Exception e) {
                 CobbleRegions.LOG.warn("[Cobble Regions] {}: pier failed in chunk {}: {}", port.name, cp, e.toString());
             }
@@ -78,17 +79,53 @@ public final class PortDecorator {
 
     // ------------------------------------------------------------------------------------ planning
 
+    /** The shaped ground a pier is planned on: the generator's noise, the same from a chunk's structure starts or its features. */
+    private record Sea(net.minecraft.world.level.chunk.ChunkGenerator gen, net.minecraft.world.level.LevelHeightAccessor level,
+                       net.minecraft.world.level.levelgen.RandomState rs) {
+        int seaLevel() { return gen.getSeaLevel(); }
+        int floor(int x, int z) { return gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs); }
+    }
+
+    /**
+     * The ground a town's pier needs kept clear, {minX, minZ, maxX, maxZ}: the pier and its landing, and the shore before
+     * its lighthouse. The town's buildings keep off it (TownAssembly), not the other way round: the pier can't wait for
+     * the layout, as a chunk far out on the water may be built before the town is laid out (T-28: Olivine's gym).
+     */
+    static java.util.List<int[]> reserved(Town town, net.minecraft.world.level.chunk.ChunkGenerator gen,
+                                          net.minecraft.world.level.LevelHeightAccessor level, net.minecraft.world.level.levelgen.RandomState rs) {
+        CobbleRegionsState s = CobbleRegionsState.get();
+        java.util.List<int[]> out = new java.util.ArrayList<>();
+        if (s == null) return out;
+        for (Places p : s.places) for (Port port : p.ports) {
+            if (!port.pier || !town.name.equals(port.town)) continue;
+            Plan q = plan(new Sea(gen, level, rs), port);
+            if (q == NONE) continue;
+            out.add(box(q.x(q.start() - LANDING, -HALF - 3), q.z(q.start() - LANDING, -HALF - 3), q.x(q.end(), HALF + 3), q.z(q.end(), HALF + 3)));
+            int[] l = q.light();
+            if (l != null) {   // door side (l[3], l[4]): a path's width up the shore, and the sea side out to a plinth's far edge
+                int wide = SetPieces.glitter(port) ? GlitterLighthouse.GLITTER_OUT : 4;
+                out.add(box(l[0] + l[3] * LANDING - l[4] * 4, l[1] + l[4] * LANDING + l[3] * 4, l[0] + l[4] * 4, l[1] - l[3] * 4));
+                out.add(box(l[0] - l[4] * wide, l[1] - l[3] * wide, l[0] - l[3] * 2 * wide + l[4] * wide, l[1] - l[4] * 2 * wide + l[3] * wide));
+            }
+        }
+        return out;
+    }
+
+    private static int[] box(int ax, int az, int bx, int bz) {
+        return new int[]{Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz)};
+    }
+
     /**
      * The pier is planned on the town's real ground: its plate (or a city's mask) is fixed from the map, so the plan is
      * the same whichever chunk asks first.
      */
-    private static Plan plan(WorldGenLevel level, Port port, ChunkPos cp) {
+    private static Plan plan(Sea sea, Port port) {
         if (port.plan instanceof Plan p) return p;
         synchronized (port) {
             if (port.plan instanceof Plan p) return p;
             Plan p;
             try {
-                p = makePlan(level, port);
+                p = makePlan(sea, port);
             } catch (Exception e) {
                 CobbleRegions.LOG.warn("[Cobble Regions] {}: could not plan the pier: {}", port.name, e.toString());
                 p = NONE;
@@ -98,11 +135,8 @@ public final class PortDecorator {
         }
     }
 
-    private static Plan makePlan(WorldGenLevel level, Port port) {
-        ServerLevel sl = level.getLevel();
-        var gen = sl.getChunkSource().getGenerator();
-        var rs = sl.getChunkSource().randomState();
-        int sea = gen.getSeaLevel(), water = sea - 1;   // top water block
+    private static Plan makePlan(Sea sea, Port port) {
+        int water = sea.seaLevel() - 1;   // top water block
         int cx = (int) Math.floor(port.x), cz = (int) Math.floor(port.z);
         // From the town centre cell straight out to sea; if that line finds no shore, try lines beside it.
         for (int off : new int[]{0, 10, -10, 20, -20, 30, -30}) {
@@ -117,7 +151,7 @@ public final class PortDecorator {
                 Town town = (Town) tw[0];
                 int back = (int) Math.round((ax - town.cx) * port.dx + (az - town.cz) * port.dz);   // port cell ahead of the centre
                 int sx = ax - port.dx * Math.max(0, back), sz = az - port.dz * Math.max(0, back);
-                int shore = townShore(level, gen, rs, town, (Places) tw[1], sx, sz, port.dx, port.dz, Math.max(0, back), Math.max(0, back) + SHORE_REACH, water);
+                int shore = townShore(sea, town, (Places) tw[1], sx, sz, port.dx, port.dz, Math.max(0, back), Math.max(0, back) + SHORE_REACH, water);
                 if (shore < 1) continue;   // the centre line is in the sea, or no open sea ahead: try a line beside it
                 ax = sx + port.dx * (shore - 1); az = sz + port.dz * (shore - 1);
                 if (shore - 1 != Math.max(0, back))
@@ -129,7 +163,7 @@ public final class PortDecorator {
             int landAhead = 0;
             for (int t = 0; t <= SEARCH; t++) {
                 int x = ax + port.dx * t, z = az + port.dz * t;
-                int floor = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) - 1;
+                int floor = sea.floor(x, z) - 1;
                 if (root < 0) {
                     if (floor >= water) { seenLand = true; continue; }
                     if (!seenLand) break;          // the line starts in water: not this one
@@ -157,14 +191,14 @@ public final class PortDecorator {
                 end = Math.max(root + MIN_LEN, Math.min(root + MAX_LEN, deepest));
                 CobbleRegions.LOG.info("[Cobble Regions] {}: water only {} deep within {} blocks of the shore; pier ends there", port.name, water - deepestY, MAX_LEN);
             }
-            int deckY = sea + 1;
+            int deckY = sea.seaLevel() + 1;
             int seed = port.name.hashCode() & 0x7FFFFFFF;
             boolean head = "head".equals(port.lighthouse);
             Plan p0 = new Plan(ax, az, port.dx, port.dz, deckY, Math.max(0, root - 3), root, end, head, null, port.boat, seed, Set.of());
             Set<Long> rails = new HashSet<>();
             for (int t = root; t <= end; t++) for (int l = -HEAD; l <= HEAD; l++) if (isRail(p0, t, l)) rails.add(BlockPos.asLong(p0.x(t, l), 0, p0.z(t, l)));
             int[] light = head ? new int[]{p0.x(p0.towerT(), p0.towerL()), p0.z(p0.towerT(), p0.towerL()), deckY, port.dz, -port.dx}
-                    : port.lighthouse != null ? shoreLight(level, port, cx, cz, deckY) : null;
+                    : port.lighthouse != null ? shoreLight(sea, port, p0, deckY) : null;
             Plan p = new Plan(ax, az, port.dx, port.dz, deckY, p0.start(), root, end, head, light, port.boat, seed, rails);
             CobbleRegions.LOG.info("[Cobble Regions] {}: pier from {} {} to {} {} ({} blocks over water){}{}", port.name, p.x(root, 0), p.z(root, 0),
                     p.x(end, 0), p.z(end, 0), end - root, light != null ? ", lighthouse at " + light[0] + " " + light[2] + " " + light[1] : "",
@@ -183,16 +217,15 @@ public final class PortDecorator {
      * in a row, none of them a CobbleRegions river or lake), or -1 (none within `reach`, or the line starts in the sea). Ponds,
      * streams and canals inside the town don't count, and an islet beyond the shore is never reached.
      */
-    private static int townShore(WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator gen, net.minecraft.world.level.levelgen.RandomState rs,
-                                 Town town, Places places, int x, int z, int dx, int dz, int lead, int reach, int water) {
+    private static int townShore(Sea sea, Town town, Places places, int x, int z, int dx, int dz, int lead, int reach, int water) {
         CobbleRegionsState s = CobbleRegionsState.get();
         int run = 0;
         boolean seenLand = false;
         for (int t = 0; t <= reach + SHORE_RUN; t++) {
             int bx = x + dx * t, bz = z + dz * t;
-            boolean sea = gen.getBaseHeight(bx, bz, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) - 1 < water
+            boolean wet = sea.floor(bx, bz) - 1 < water
                     && (s == null || !s.column(bx, bz).hasWater());
-            if (!sea) {
+            if (!wet) {
                 // the first land on the line is the town's own ground (its village, or its tiles before it has one), not an islet
                 if (!seenLand && !ownGround(town, places, bx, bz)) return -1;
                 seenLand = true; run = 0; continue;
@@ -208,40 +241,50 @@ public final class PortDecorator {
         return places.plateDistance(town, x, z) <= 16;
     }
 
+    /** A shore lighthouse stands this far or more sideways from the pier's line: clear of the boat and the plinth. */
+    static final int LIGHT_CLEAR = 30, LIGHT_REACH = 120;
+
     /**
-     * A lighthouse on the shore at one end of the town's sea edge (as in the games): from a point ~100 blocks along the
-     * edge toward that end, straight out to sea; it stands on the waterline (half on land, a small headland), door
-     * toward the town.
+     * A lighthouse on the shore at one end of the town's sea edge (as in the games): the spot nearest the town's middle of
+     * those straight in from the open sea, from LIGHT_CLEAR to LIGHT_REACH blocks along the edge from the pier toward that
+     * end; it stands on the waterline (half on land, a small headland), door toward the town. It stood ~100 blocks along,
+     * wherever the shore there was: Olivine's 200 blocks from the town's middle, down the coast (T-28).
      */
-    private static int[] shoreLight(WorldGenLevel level, Port port, int cx, int cz, int deckY) {
-        ServerLevel sl = level.getLevel();
-        var gen = sl.getChunkSource().getGenerator();
-        var rs = sl.getChunkSource().randomState();
-        int water = gen.getSeaLevel() - 1;
+    private static int[] shoreLight(Sea sea, Port port, Plan pier, int deckY) {
+        int water = sea.seaLevel() - 1;
         String e = port.lighthouse;
         int ex = e.equals("E") ? 1 : e.equals("W") ? -1 : 0, ez = e.equals("S") ? 1 : e.equals("N") ? -1 : 0;
         int sideX = ex * Math.abs(port.dz), sideZ = ez * Math.abs(port.dx);   // only the part across the pier direction
-        for (int off : new int[]{100, 80, 60, 120, 40}) {
-            int ax = cx + sideX * off, az = cz + sideZ * off;
+        Object[] tw = port.town == null || CobbleRegionsState.get() == null ? null : CobbleRegionsState.get().town(port.town);
+        double mx = tw == null ? port.x : ((Town) tw[0]).cx, mz = tw == null ? port.z : ((Town) tw[0]).cz;
+        int[] best = null;
+        double bestD = Double.MAX_VALUE;
+        for (int off = LIGHT_CLEAR; off <= LIGHT_REACH; off += 10) {
+            // from beside the town's middle (the pier's line starts on the shore already) out to sea
+            int ax = (port.dx != 0 ? (int) Math.floor(mx) : pier.ax()) + sideX * off, az = (port.dz != 0 ? (int) Math.floor(mz) : pier.az()) + sideZ * off;
             boolean seenLand = false;
-            for (int t = 0; t <= SEARCH; t++) {
+            for (int t = 0; t <= SEARCH; t += 3) {
                 int x = ax + port.dx * t, z = az + port.dz * t;
-                int floor = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) - 1;
-                if (floor >= water) { seenLand = true; continue; }
+                if (sea.floor(x, z) - 1 >= water) { seenLand = true; continue; }
                 if (!seenLand) break;
                 // the open sea, not a pond or a stream: water on and on ahead (the Glitter Lighthouse's 23-block plinth stands
                 // out in it; a pond in the middle of Olivine was taken for the shore)
                 boolean open = true;
                 for (int k = 1; k <= OPEN_WATER && open; k += 3)
-                    if (gen.getBaseHeight(x + port.dx * k, z + port.dz * k, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) - 1 >= water) open = false;
+                    if (sea.floor(x + port.dx * k, z + port.dz * k) - 1 >= water) open = false;
                 if (!open) continue;
-                int lx = x + port.dx, lz = z + port.dz;   // one block out: the plinth sits half in the water
-                int g = gen.getBaseHeight(lx, lz, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) - 1;
-                return new int[]{lx, lz, Math.max(deckY, g), -port.dx, -port.dz};
+                while (sea.floor(x - port.dx, z - port.dz) - 1 < water) { x -= port.dx; z -= port.dz; }   // back to the first water
+                double d = Math.hypot(x - mx, z - mz);
+                if (d < bestD) {
+                    int lx = x + port.dx, lz = z + port.dz;   // one block out: the plinth sits half in the water
+                    best = new int[]{lx, lz, Math.max(deckY, sea.floor(lx, lz) - 1), -port.dx, -port.dz};
+                    bestD = d;
+                }
+                break;
             }
         }
-        CobbleRegions.LOG.warn("[Cobble Regions] {}: no shore for the lighthouse at the town's {} end", port.name, e);
-        return null;
+        if (best == null) CobbleRegions.LOG.warn("[Cobble Regions] {}: no shore for the lighthouse at the town's {} end", port.name, e);
+        return best;
     }
 
     /** Rail positions: the outer planks along both sides, the head's back corners and its front (gap for the ladder). */
@@ -297,7 +340,7 @@ public final class PortDecorator {
         }
     }
 
-    private static void build(WorldGenLevel level, Plan p, ChunkPos cp, Port port) {
+    private static void build(CobbleRegionsState s, WorldGenLevel level, Plan p, ChunkPos cp, Port port) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int deck = p.deckY();
         for (int t = p.start(); t <= p.end() + 1; t++) for (int l = -HEAD; l <= HEAD; l++) {
@@ -327,7 +370,7 @@ public final class PortDecorator {
                 }
             }
         }
-        landing(level, m, p, cp);
+        landing(s, level, m, p, cp, port);
         if (p.light() != null && SetPieces.glitter(port) && !p.lighthouse()) SetPieces.buildGlitter(level, port, p.light(), cp);   // Olivine: the Glitter Lighthouse
         else if (p.light() != null) lighthouse(level, m, p.light(), cp);
         if (p.boat()) Boat.build(level, m, p, cp);
@@ -408,30 +451,42 @@ public final class PortDecorator {
         }
     }
 
+    /** How far in from the pier's first plank a town's buildings keep clear, and how far the shore there is cut at most. */
+    static final int LANDING = 14, LANDING_MAX = 40;
+
     /**
      * Where the shore stands higher than the deck (the deck is at sea level + 1), the bank before the pier's first plank is
      * cut down 1 in 1 to the deck's height across the walkway (and a block either side), so the pier doesn't run into a
-     * bank wall that buried its landing by up to 6 blocks.
+     * bank wall that buried its landing by up to 6 blocks. An open cutting as far in as the bank is high: cut 12 long and 10
+     * high at most, it ran into Cinnabar's 15-block bank as a tunnel, with a hole in the town's ground over its end (T-27).
      */
-    private static void landing(WorldGenLevel level, BlockPos.MutableBlockPos m, Plan p, ChunkPos cp) {
-        for (int t = p.start() - 1; t >= p.start() - 12; t--) {
-            int allowed = p.deckY() + (p.start() - 1 - t);   // top block allowed here
+    private static void landing(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, Plan p, ChunkPos cp, Port port) {
+        java.util.List<int[]> built = port.town == null ? null : s.townBoxes(port.town);
+        for (int t = p.root(); t >= p.root() - LANDING_MAX; t--) {
+            int up = p.root() - t, allowed = p.deckY() + up;   // top block allowed here: the deck's height where it meets the land
+            int in = p.start() - 1 - t;                        // blocks in from the first plank
             for (int l = -HALF - 1; l <= HALF + 1; l++) {
                 int x = p.x(t, l), z = p.z(t, l);
                 if ((x >> 4) != cp.x || (z >> 4) != cp.z) continue;
-                for (int y = allowed + 1; y <= allowed + 10; y++) {
+                if (built != null && built.stream().anyMatch(b -> x >= b[0] && x <= b[2] && z >= b[1] && z <= b[3])) continue;   // the town's own
+                m.set(x, p.deckY(), z);
+                if (in < 0 && level.getBlockState(m).is(Blocks.SPRUCE_PLANKS)) continue;   // the deck
+                int top = groundTop(level, m, x, z, level.getMaxBuildHeight() - 1);
+                for (int y = allowed + 1; top > allowed && y <= top + 10; y++) {
                     m.set(x, y, z);
                     BlockState st = level.getBlockState(m);
                     if (st.isAir()) continue;
                     if (!st.getFluidState().isEmpty()) break;
                     level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
                 }
+                if (in >= 12) continue;
                 m.set(x, allowed, z);
-                BlockState top = level.getBlockState(m);
-                if (top.is(Blocks.DIRT) || top.is(Blocks.STONE)) level.setBlock(m, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                BlockState ground = level.getBlockState(m);
+                if (ground.is(Blocks.DIRT) || ground.is(Blocks.STONE)) level.setBlock(m, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+                if (in < 0) continue;
                 // ... and where the shore lies lower than the deck (a beach), it is raised 1 in 1 up to the first plank, so
                 // the landing has no drop beside or before it (Snowpoint's stood 2 over the sand)
-                int want = p.deckY() - (p.start() - 1 - t);
+                int want = p.deckY() - in;
                 int g = allowed;
                 for (; g > want - 8; g--) { m.set(x, g, z); BlockState st = level.getBlockState(m); if (!st.isAir() && !(st.canBeReplaced() && st.getFluidState().isEmpty())) break; }
                 m.set(x, g, z);

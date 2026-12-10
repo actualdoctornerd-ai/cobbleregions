@@ -4,12 +4,42 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
+   "id": "cave_of_origin-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 69.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "cave_of_origin-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
    "level": "22-46",
-   "weight": 69.0,
+   "weight": 31.05,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "common",
+   "level": "41-54",
+   "weight": 13.97,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cave_of_origin"
@@ -49,21 +79,6 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "cave_of_origin-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "rare",
-   "level": "41-54",
-   "weight": 34.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cave_of_origin"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "cave_of_origin-sigilyph",
    "type": "pokemon",
    "pokemon": "sigilyph",
@@ -94,6 +109,36 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "cave_of_origin-lampent",
+   "type": "pokemon",
+   "pokemon": "lampent",
+   "bucket": "common",
+   "level": "41-46",
+   "weight": 6.98,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-chandelure",
+   "type": "pokemon",
+   "pokemon": "chandelure",
+   "bucket": "common",
+   "level": "51-56",
+   "weight": 3.14,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "cave_of_origin-golett",
    "type": "pokemon",
    "pokemon": "golett",
@@ -109,57 +154,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "cave_of_origin-gimmighoul",
-   "type": "pokemon",
-   "pokemon": "gimmighoul",
-   "bucket": "rare",
-   "level": "20-30",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cave_of_origin"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cave_of_origin-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cave_of_origin"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cave_of_origin-lampent",
-   "type": "pokemon",
-   "pokemon": "lampent",
-   "bucket": "ultra-rare",
-   "level": "41-46",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cave_of_origin"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "cave_of_origin-golurk",
    "type": "pokemon",
    "pokemon": "golurk",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "43-48",
-   "weight": 2.0,
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cave_of_origin"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cave_of_origin-gimmighoul",
+   "type": "pokemon",
+   "pokemon": "gimmighoul",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cave_of_origin"
@@ -174,22 +189,7 @@
    "pokemon": "gholdengo",
    "bucket": "ultra-rare",
    "level": "20-30",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cave_of_origin"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cave_of_origin-chandelure",
-   "type": "pokemon",
-   "pokemon": "chandelure",
-   "bucket": "ultra-rare",
-   "level": "41-52",
-   "weight": 2.0,
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cave_of_origin"

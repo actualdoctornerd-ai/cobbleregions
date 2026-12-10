@@ -841,6 +841,7 @@ the_end the_void warm_ocean warped_forest windswept_forest windswept_gravelly_hi
 wooded_badlands'''.split())
 
 STRUCTURE_FALLBACKS = {
+    'cobbleregions:sprout_tower': ['terralith:mage_tower_autumn'],   # without COBBLEVERSE's Bell Tower
     'cobblemon:ruins/ancient_dais_ruins': ['cobblemon:ruins/toppled_pillars_ruins', 'cobblemon:ruins/temperate_gimmi_tower'],
     'cobblemon:ruins/stonjourner_henge_ruins': ['cobblemon:ruins/toppled_pillars_ruins'],
     'cobblemon:ruins/sol_henge_ruins': ['cobblemon:ruins/toppled_pillars_ruins'],

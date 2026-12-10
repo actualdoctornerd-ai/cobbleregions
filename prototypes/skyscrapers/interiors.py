@@ -75,7 +75,8 @@ def w_shelf(b, x, y, z, f, rng):
     b.set(x, y + 1, z, D.HC + rng.choice(WOODS) + '_shelf', {'facing': f, 'shape': 'single', 'type': rng.choice('12345')})
 
 
-def w_picture(b, x, y, z, f, rng):
+def w_picture(b, x, y, z, f, rng):                      # a picture frame stands on furniture: it does not hang
+    b.set(x, y, z, D.HC + rng.choice(WOODS) + '_drawer', {'facing': f, 'shape': 'single', 'type': rng.choice('1234')})
     b.set(x, y + 1, z, BT + rng.choice(WOODS) + '_picture_frame',
           {'diagonal': 'false', 'facing': f, 'frame_motive': str(rng.randint(0, 12))})
 
@@ -317,11 +318,8 @@ def glass_room(b, x0, z0, x1, z1, y, rng):
         for x, z in line:
             for k in range(top):
                 b.set(x, y + k, z, 'glass')
-        dx = rx + W // 2
-        for k in (0, 1):
-            b.set(dx, y + k, wz, 'air')
-        for z in (wz - sz, wz, wz + sz):
-            b.set(dx, y, z, 'gray_carpet')                # doormat: nothing is placed in the doorway
+        dx = rx + W // 2 - 1
+        D.way_through(b, [(dx, wz), (dx + 1, wz)], y, False)
         kind = rng.choice(['meeting', 'boss', 'lounge', 'lab'])
         if kind == 'boss':
             D.desk(b, rx + 2, y, rz + 1, 'south', rng.choice(['oak', 'spruce', 'dark_oak']))

@@ -185,7 +185,7 @@
    "features": "hoenn.features.txt",
    "places": "hoenn.places.json",
    "originX": -3280,
-   "originZ": 2560,
+   "originZ": 2400,
    "cellSize": 80,
    "spawn": false
   },
@@ -195,8 +195,8 @@
    "elevation": "sinnoh.elevation.txt",
    "features": "sinnoh.features.txt",
    "places": "sinnoh.places.json",
-   "originX": -6080,
-   "originZ": 6400,
+   "originX": -6000,
+   "originZ": 6320,
    "cellSize": 80,
    "spawn": false
   },
@@ -246,9 +246,9 @@
   "H": "terralith:forested_highlands",
   "Ī": "terralith:sakura_valley",
   "ŵ": "terralith:yosemite_lowlands",
-  "ğ": "minecraft:stony_peaks",
   "Ĝ": "minecraft:snowy_slopes",
   "Ŕ": "terralith:steppe",
+  "ğ": "minecraft:stony_peaks",
   "ē": "minecraft:meadow",
   "ġ": "minecraft:sunflower_plains",
   "I": "minecraft:birch_forest",
@@ -286,17 +286,16 @@
   },
   "Ū": "terralith:ashen_savanna",
   "Ĵ": "terralith:amethyst_rainforest",
-  "Ħ": "minecraft:windswept_savanna",
   "ň": "terralith:hot_shrubland",
+  "Ħ": "minecraft:windswept_savanna",
   "ũ": "terralith:rocky_jungle",
   "Ě": "minecraft:savanna_plateau",
   "Đ": "minecraft:jungle",
   "ű": "terralith:lush_desert",
-  "ā": "minecraft:bamboo_jungle",
   "į": "terralith:savanna_slopes",
+  "Ē": "minecraft:mangrove_swamp",
   "ŧ": "terralith:cloud_forest",
-  "C": "terralith:caldera",
-  "Ğ": "minecraft:sparse_jungle",
+  "ī": "terralith:lush_valley",
   "t:swamp": {
    "biome": "minecraft:swamp"
   },
@@ -324,7 +323,6 @@
   "Ť": "terralith:amethyst_canyon",
   "ņ": "terralith:brushland",
   "Z": "terralith:arid_highlands",
-  "ī": "terralith:lush_valley",
   "Ā": "minecraft:badlands",
   "Ÿ": "terralith:ancient_sands",
   "ś": "terralith:desert_oasis",
@@ -388,7 +386,7 @@
    "label": "Fiery Path",
    "biome": "minecraft:sulfur_caves",
    "x": -2240,
-   "z": 3428,
+   "z": 3268,
    "radius": 487,
    "minY": -64,
    "maxY": 30
@@ -397,7 +395,7 @@
    "label": "Route 119 lush caves",
    "biome": "minecraft:lush_caves",
    "x": -1604,
-   "z": 3564,
+   "z": 3404,
    "radius": 108,
    "minY": -64,
    "maxY": 30
@@ -405,8 +403,8 @@
   {
    "label": "Turnback Cave",
    "biome": "minecraft:deep_dark",
-   "x": -3920,
-   "z": 8320,
+   "x": -3840,
+   "z": 8240,
    "radius": 449,
    "minY": -64,
    "maxY": 0
@@ -506,9 +504,6 @@
   ],
   "terralith:brushland": [
    "minecraft:savanna"
-  ],
-  "terralith:caldera": [
-   "minecraft:stony_peaks"
   ],
   "terralith:cloud_forest": [
    "minecraft:windswept_forest"

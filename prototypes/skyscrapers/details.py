@@ -8,7 +8,9 @@ conventions were taken from COBBLEVERSE templates:
     `facing` = the side the front (seat, doors) looks at;
   * multi-piece sofas and benches run left -> right towards CCW(facing);
   * beds: `facing` points at the head; double-bed halves run left -> right
-    towards CW(facing).
+    towards CW(facing);
+  * cobblemon's monitor, pc and healing machine are the odd ones out: their `facing` is the way their user looks, so the
+    screen is on the opposite side (monitor, pc and healing_machine below take the side the screen is on).
 Only ids that exist in the pack's mod jars are used (validate.py checks).
 """
 import random
@@ -41,9 +43,48 @@ def is_air(b, x, y, z):
 
 
 def free(b, x, y, z, h=1):
-    if (x, z) in getattr(b, 'noplace', ()):
+    """Furniture may stand here: air, not kept clear, and not the only way between two walls (or pieces of furniture)."""
+    if (x, z) in b.noplace or (x, y, z) in b.keep:
         return False
-    return all(is_air(b, x, y + k, z) for k in range(h))
+    return all(is_air(b, x, y + k, z) for k in range(h)) and not narrow(b, x, y, z)
+
+
+def narrow(b, x, y, z):
+    """A one-wide passage: something on two opposite sides, open on the other two."""
+    shut = lambda a, c: not walked(b.get(x + a, y, z + c))
+    e, w, n, s = shut(1, 0), shut(-1, 0), shut(0, -1), shut(0, 1)
+    return (e and w and not n and not s) or (n and s and not e and not w)
+
+
+def walked(n):
+    return n is None or n == M + 'air' or n.endswith(('_carpet', '_door'))
+
+
+def keep_clear(b, xs, zs, y):
+    """Nothing is ever put on these floor cells: a doorway and the step either side of it."""
+    b.keep |= {(x, y, z) for x in xs for z in zs}
+
+
+def doors(b, x, y, z, name, facing):
+    """Double doors at (x, z) and the next cell east (or south, in an east or west wall); the way in is kept clear."""
+    ns = facing in ('north', 'south')
+    for i in (0, 1):
+        xx, zz = (x + i, z) if ns else (x, z + i)
+        hinge = 'left' if (i == 0) == (facing in ('north', 'east')) else 'right'
+        for k, half in ((0, 'lower'), (1, 'upper')):
+            b.set(xx, y + k, zz, name, {'facing': facing, 'half': half, 'hinge': hinge, 'open': 'false', 'powered': 'false'})
+    if ns:
+        keep_clear(b, (x, x + 1), range(z - 2, z + 3), y)
+    else:
+        keep_clear(b, range(x - 2, x + 3), (z, z + 1), y)
+
+
+def way_through(b, cells, y, along_x):
+    """An open doorway through a wall: `cells` (x, z) of it; along_x if one walks through it along x."""
+    for (x, z) in cells:
+        for k in (0, 1):
+            b.set(x, y + k, z, 'air')
+        keep_clear(b, range(x - 2, x + 3) if along_x else (x,), (z,) if along_x else range(z - 2, z + 3), y)
 
 
 def area_free(b, cells, y, h=2, margin=1):
@@ -104,10 +145,13 @@ def floor_lamp(b, x, y, z, color='white'):
 
 
 def monitor(b, x, y, z, facing):
-    b.set(x, y, z, CM + 'monitor', {'facing': facing, 'screen': 'off'})
+    """`facing`: the side its screen is on."""
+    b.set(x, y, z, CM + 'monitor', {'facing': OPP[facing], 'screen': 'off'})
 
 
 def pc(b, x, y, z, facing):
+    """`facing`: the side its screen is on."""
+    facing = OPP[facing]
     b.set(x, y, z, CM + 'pc', {'facing': facing, 'natural': 'false', 'on': 'false', 'part': 'bottom', 'waterlogged': 'false'})
     b.set(x, y + 1, z, CM + 'pc', {'facing': facing, 'natural': 'false', 'on': 'false', 'part': 'top', 'waterlogged': 'false'})
 
@@ -136,6 +180,15 @@ def stove(b, x, y, z, facing, color='white'):
 
 def plaque(b, x, y, z, facing, color='gray'):
     b.set(x, y, z, CM + color + '_plaque', {'face': 'wall', 'facing': facing, 'waterlogged': 'false'})
+
+
+def healing_machine(b, x, y, z, facing):
+    b.set(x, y, z, CM + 'healing_machine', {'charge': '5', 'facing': OPP[facing], 'natural': 'false'})
+
+
+def litter_bin(b, x, y, z):
+    """A pot for litter: a cauldron would be a villager's job."""
+    b.set(x, y, z, 'decorated_pot', {'cracked': 'false', 'facing': 'north', 'waterlogged': 'false'})
 
 
 def display_case(b, x, y, z, facing):
@@ -280,7 +333,7 @@ def store_floor(b, x0, z0, w, d, y, rng, ground, floor=0):
     if area_free(b, [(cx, cz), (cx, cz + 1), (cx, cz + 2)], y, 2, 0):
         for k in range(3):
             cabinetry(b, cx, y, cz + k, 'east', 'white')
-        monitor(b, cx, y + 1, cz + 1, 'east')
+        monitor(b, cx, y + 1, cz + 1, 'west')                       # towards the till's staff side
     loot_in_corner(b, x0 + 1, z0 + d - 3, x0 + w - 2, z0 + d - 2, y, 'pokecenter')      # stock room barrel
     for (px, pz) in ((x0 + 1, z0 + d - 2), (x0 + w - 2, z0 + d - 2)):
         if free(b, px, y, pz, 2):
@@ -363,7 +416,7 @@ def vestibule(b, cx, z, y=1, glass='glass', roof='smooth_quartz_slab', depth=2, 
 
 def frontage(b, W, depth, cx, rng, keep=4, style='plaza'):
     """Street furniture in the template's own front strip (z 0..depth-1):
-    planters, benches, a bin, a bike rack, bollards and a vending machine."""
+    planters, benches, a bin, a bike rack and bollards."""
     y = 1
     left = [x for x in range(1, cx - keep)]
     right = [x for x in range(cx + keep + 1, W - 1)]
@@ -385,13 +438,10 @@ def frontage(b, W, depth, cx, rng, keep=4, style='plaza'):
         if x + 2 in xs:
             bench(b, x, y, zb, 'north', 3); x += 3
         if x in xs:
-            b.set(x, y, zb, 'cauldron'); x += 2
+            litter_bin(b, x, y, zb); x += 2
         if x + 2 in xs and rng.random() < 0.6:
             for i in range(3):
                 b.set(x + i, y, zb, 'iron_bars')       # bike rack
-            x += 4
-        if x in xs and rng.random() < 0.5:
-            fridge(b, x, y, zb, 'north', rng.choice(['light', 'dark']))   # vending machine
     put_run(left)
     put_run(right)
 
@@ -538,51 +588,52 @@ def terrace_planters(b, x0, z0, w, d, yr, inner, rng):
 
 
 # ===================================================================== low-rise kit
-def stair_z(b, x0, z0, h, n_floors, wall=None, door_side='east'):
-    """Switchback stair running along z: lanes x0 (even flights, up southwards) and
-    x0+1 (odd flights, up northwards), landings at z0 and z0+h+1 on every floor.
-    With `wall` it is enclosed, with doorways on `door_side` at both landings of
-    every upper floor.  Returns the cells it occupies (x, z)."""
+def stair_z(b, x0, z0, h, n_floors, wall=None, door_side='east', land=1):
+    """Stairs two wide (x0 and x0+1), every flight running up southwards above the one below: up from the start landing
+    (`land` deep, from z0) to the row past the last step, then back through the rooms to the next flight.  With `wall` it
+    is enclosed, with two-wide doorways (a landing one deep has a one-wide one) on `door_side` at both ends of every upper
+    floor.  Returns the cells it occupies (x, z)."""
     xs = (x0, x0 + 1)
+    s0 = z0 + land - 1                             # the last cell of the start landing
+    end = s0 + h + 1                               # the arrival landing
+    side = 1 if door_side == 'east' else -1
+    dx = x0 + 2 if door_side == 'east' else x0 - 1
     for f in range(n_floors):
         yf = f * h
         for k in range(h):
             y = yf + k
             for x in xs:
-                for z in range(z0, z0 + h + 2):
-                    landing = z in (z0, z0 + h + 1)
-                    if k == 0:
-                        b.set(x, y, z, (wall or 'smooth_stone') if landing else 'air')
-                    else:
-                        b.set(x, y, z, 'air')
+                for z in range(z0, end + 1):
+                    floor = k == 0 and (f == 0 or z <= s0 or z == end)
+                    b.set(x, y, z, (wall or 'smooth_stone') if floor else 'air')
             if wall:
-                for z in range(z0 - 1, z0 + h + 3):
+                for z in range(z0 - 1, end + 2):
                     b.set(x0 - 1, y, z, wall); b.set(x0 + 2, y, z, wall)
                 for x in xs:
-                    b.set(x, y, z0 - 1, wall); b.set(x, y, z0 + h + 2, wall)
-        if wall and f > 0:
-            dx = x0 + 2 if door_side == 'east' else x0 - 1
-            out = dx + (1 if door_side == 'east' else -1)
-            for z in (z0, z0 + h + 1):
-                for k in (1, 2):
-                    b.set(dx, yf + k, z, 'air')
-                if b.get(out, yf + 1, z) == M + 'air':
-                    b.set(out, yf + 1, z, 'gray_carpet')          # doormat keeps furniture out
-    for f in range(n_floors - 1):
-        yf = f * h
-        if f % 2 == 0:
-            for i in range(h):
-                b.set(x0, yf + 1 + i, z0 + 1 + i, 'stone_brick_stairs', stair('south'))
+                    b.set(x, y, z0 - 1, wall); b.set(x, y, end + 1, wall)
+        ends = list(range(z0, s0 + 1)) + ([end - 1, end] if f else [])
+        if wall:
+            if f > 0:
+                way_through(b, [(dx, z) for z in ends], yf + 1, True)
         else:
-            for i in range(h):
-                b.set(x0 + 1, yf + 1 + i, z0 + h - i, 'stone_brick_stairs', stair('north'))
+            keep_clear(b, range(x0 - 2, x0 + 4), ends, yf + 1)
+            keep_clear(b, xs, (z0 - 1, z0 - 2, end + 1), yf + 1)
+    for f in range(n_floors - 1):
+        for i in range(h):
+            for x in xs:
+                b.set(x, f * h + 1 + i, s0 + 1 + i, 'stone_brick_stairs', stair('south'))
+    if wall and n_floors > 1:                      # solid under the first flight: no sealed pocket there
+        for i in range(h + 1):
+            for k in range(1, min(i, h - 1) + 1):
+                for x in xs:
+                    b.set(x, k, s0 + 1 + i, wall)
     top = n_floors * h
     for x in xs:                                   # ceiling over the top flight
-        for z in range(z0, z0 + h + 2):
+        for z in range(z0, end + 1):
             b.set(x, top, z, wall or 'smooth_stone')
-    cells = {(x, z) for x in range(x0 - 1, x0 + 3) for z in range(z0 - 1, z0 + h + 3)}
-    if hasattr(b, 'noplace'):
-        b.noplace |= cells
+    cells = {(x, z) for x in range(x0 - 1, x0 + 3) for z in range(z0 - 1, end + 2)} if wall else \
+        {(x, z) for x in xs for z in range(z0, end + 1)}
+    b.noplace |= cells
     return cells
 
 
@@ -594,9 +645,9 @@ def shopfront(b, sx0, sx1, zf, kind, rng, band='red_terracotta', awning='red_woo
         b.set(x, 3, zf, band)
         b.set(x, 3, zf - 1, awning if (x - sx0) % 2 == 0 else 'white_wool')
     dx = (sx0 + sx1) // 2
-    b.set(dx, 1, zf, door_blk, {'facing': 'north', 'half': 'lower', 'hinge': 'left', 'open': 'false', 'powered': 'false'})
-    b.set(dx, 2, zf, door_blk, {'facing': 'north', 'half': 'upper', 'hinge': 'left', 'open': 'false', 'powered': 'false'})
+    doors(b, dx, 1, zf, door_blk, 'north')
     back = zf + depth - 1
+    keep_clear(b, (dx, dx + 1), range(zf + 1, back), 1)             # the way through to the counter
     kind_loot = {'mart': 'pokecenter', 'cafe': 'kitchen', 'bakery': 'kitchen', 'florist': 'garden'}.get(kind, 'sitting')
     if free(b, sx0, 1, back, 2) and free(b, sx0, 1, back - 1):
         loot(b, sx0, 1, back, kind_loot, 'north', 'barrel')
@@ -604,13 +655,13 @@ def shopfront(b, sx0, sx1, zf, kind, rng, band='red_terracotta', awning='red_woo
         if b.get(dx + 1, 4, zf - 1) is None:
             plaque(b, dx + 1, 4, zf - 1, 'north', 'blue')
         for x in range(sx0 + 1, sx1):
-            if x != dx and free(b, x, 1, zf + 3, 2):
+            if free(b, x, 1, zf + 3, 2):
                 cabinetry(b, x, 1, zf + 3, 'north', 'blue'); display_case(b, x, 2, zf + 3, 'north')
         if free(b, sx1, 1, back, 2):
             cabinetry(b, sx1, 1, back, 'west', 'white'); monitor(b, sx1, 2, back, 'west')
     elif kind == 'cafe':
         for x in range(sx0 + 1, sx1, 2):
-            if x != dx and free(b, x, 1, zf + 2) and free(b, x, 1, zf + 3):
+            if free(b, x, 1, zf + 2) and free(b, x, 1, zf + 3):
                 table(b, x, 1, zf + 2, 'oak'); chair(b, x, 1, zf + 3, 'north', 'oak')
         for x in range(sx0, sx1 + 1):
             if free(b, x, 1, back):
@@ -620,7 +671,7 @@ def shopfront(b, sx0, sx1, zf, kind, rng, band='red_terracotta', awning='red_woo
             if free(b, x, 1, back):
                 b.set(x, 1, back, rng.choice(['potted_azalea_bush', 'potted_red_tulip', 'potted_fern', 'potted_allium',
                                               'potted_oxeye_daisy']))
-            if x % 2 and x != dx and free(b, x, 1, zf + 2, 2):
+            if x % 2 and free(b, x, 1, zf + 2, 2):
                 plant(b, x, 1, zf + 2, 'pothos')
     elif kind == 'bakery':
         for x in range(sx0, sx1 + 1):
@@ -629,11 +680,11 @@ def shopfront(b, sx0, sx1, zf, kind, rng, band='red_terracotta', awning='red_woo
                 if x % 3 == 0:
                     b.set(x, 2, back, 'cake', {'bites': '0'})
         for x in range(sx0 + 1, sx1, 3):
-            if x != dx and free(b, x, 1, zf + 3):
+            if free(b, x, 1, zf + 3):
                 table(b, x, 1, zf + 3, 'birch')
     else:  # boutique
         for x in range(sx0 + 1, sx1):
-            if x != dx and free(b, x, 1, zf + 3, 2):
+            if free(b, x, 1, zf + 3, 2):
                 if x % 3 == 0:
                     plant(b, x, 1, zf + 3, 'topiary')
                 else:

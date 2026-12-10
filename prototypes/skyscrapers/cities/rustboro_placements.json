@@ -302,7 +302,7 @@
     }
    },
    "check_before": {
-    "exterior": 1732,
+    "exterior": 1730,
     "violations": {
      "minecraft:yellow_wool": 12,
      "minecraft:white_wool": 10
@@ -310,7 +310,7 @@
     "bright_pct": 1.3
    },
    "check_after": {
-    "exterior": 1732,
+    "exterior": 1730,
     "violations": {},
     "bright_pct": 0.0
    }
@@ -448,9 +448,9 @@
    "check_before": {
     "exterior": 4107,
     "violations": {
-     "minecraft:white_concrete": 12,
-     "minecraft:yellow_wool": 6,
-     "minecraft:white_wool": 66
+     "minecraft:white_concrete": 14,
+     "minecraft:yellow_wool": 5,
+     "minecraft:white_wool": 64
     },
     "bright_pct": 1.8
    },
@@ -798,8 +798,8 @@
     "exterior": 1462,
     "violations": {
      "minecraft:polished_diorite": 100,
-     "minecraft:yellow_wool": 17,
-     "minecraft:white_wool": 65
+     "minecraft:yellow_wool": 18,
+     "minecraft:white_wool": 64
     },
     "bright_pct": 6.0
    },
@@ -895,14 +895,14 @@
     }
    },
    "check_before": {
-    "exterior": 6001,
+    "exterior": 5999,
     "violations": {
      "minecraft:quartz_pillar": 88
     },
     "bright_pct": 0.0
    },
    "check_after": {
-    "exterior": 6001,
+    "exterior": 5999,
     "violations": {},
     "bright_pct": 0.0
    }
@@ -1320,8 +1320,8 @@
    "d": 84,
    "cells": 3559,
    "features": [
-    "zen",
-    "amphitheatre"
+    "pond",
+    "zen"
    ]
   },
   {
@@ -1332,7 +1332,7 @@
    "d": 84,
    "cells": 832,
    "features": [
-    "gazebo"
+    "dogrun"
    ]
   },
   {
@@ -1343,8 +1343,8 @@
    "d": 136,
    "cells": 5226,
    "features": [
-    "zen",
-    "community"
+    "pond",
+    "fountain_wall"
    ]
   },
   {
@@ -1355,7 +1355,7 @@
    "d": 81,
    "cells": 2155,
    "features": [
-    "fountain_statue"
+    "community"
    ]
   }
  ],
@@ -1398,21 +1398,85 @@
  ],
  "street_paths": 0,
  "life": {
-  "kerb": 13,
+  "kerb": 17,
   "islands": 4,
   "outdoors": 26,
   "indoors": 39,
   "stalls": 7
  },
+ "courts": [
+  [
+   96,
+   64,
+   17,
+   11
+  ],
+  [
+   148,
+   192,
+   15,
+   9
+  ],
+  [
+   59,
+   7,
+   9,
+   15
+  ]
+ ],
+ "stalls": [
+  [
+   138,
+   64,
+   "south",
+   "fisherman"
+  ],
+  [
+   124,
+   65,
+   "south",
+   "cartographer"
+  ],
+  [
+   111,
+   59,
+   "south",
+   "librarian"
+  ],
+  [
+   118,
+   74,
+   "north",
+   "butcher"
+  ],
+  [
+   96,
+   58,
+   "south",
+   "shepherd"
+  ],
+  [
+   164,
+   110,
+   "east",
+   "fletcher"
+  ],
+  [
+   25,
+   192,
+   "west",
+   "farmer"
+  ]
+ ],
  "waterlogged_cleared": 0,
  "water_sealed": 0,
  "fill": {
   "land": 45210,
-  "built_or_designed_parks": 44106,
+  "built_or_designed_parks": 43649,
   "pockets": 17664,
-  "pct_buildings_parks": 97.6,
+  "pct_buildings_parks": 96.5,
   "pct_designed_total": 100.0
  },
- "blocks": 319052,
+ "blocks": 318839,
  "entities": 72
 }

@@ -92,6 +92,16 @@ public final class PlaceIndex {
                 addArea(new int[]{5, li, -1}, c - reach, r - reach, c + reach, r + reach);
             }
         }
+        for (int wi = 0; wi < host.waterfalls.size(); wi++) {
+            Waterfall w = host.waterfalls.get(wi);
+            double m = Waterfall.REACH;
+            addArea(new int[]{14, wi, -1}, host.col(w.x() - m), host.row(w.z() - m), host.col(w.x() + m), host.row(w.z() + m));
+        }
+        for (int ci = 0; ci < host.craters.size(); ci++) {
+            Crater c = host.craters.get(ci);
+            double m = c.pool() + 8;
+            addArea(new int[]{15, ci, -1}, host.col(c.px() - m), host.row(c.pz() - m), host.col(c.px() + m), host.row(c.pz() + m));
+        }
         for (int pi = 0; pi < host.landPads.size(); pi++) {
             LandPad lp = host.landPads.get(pi);
             for (double[] c : lp.circles) {

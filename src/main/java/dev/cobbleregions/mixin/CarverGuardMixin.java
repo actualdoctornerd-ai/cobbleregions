@@ -72,12 +72,12 @@ public abstract class CarverGuardMixin {
             // and the rock under a cavern's floor (ShapeFunctions.cavernShell): a carver under it left the floor hanging;
             // and the shell over its roof
             if (c.cavern() != null) {
-                for (int y = Math.max(minY, (int) Math.ceil(c.cavernTop())); y < Math.min(maxY + 1, c.cavernTop() + dev.cobbleregions.gen.ShapeFunctions.ROOF_SHELL); y++) {
+                for (int y = Math.max(minY, (int) Math.ceil(c.cavernTop())); y < Math.min(maxY + 1, c.cavernTop() + dev.cobbleregions.gen.ShapeFunctions.cavernRoof(c)); y++) {
                     if (mask == null) mask = proto.getOrCreateCarvingMask(step);
                     mask.set(x, y, z);
                 }
                 int f = (int) Math.floor(c.cavernFloor());
-                for (int y = Math.max(minY, f - dev.cobbleregions.gen.ShapeFunctions.FLOOR_SHELL); y < Math.min(maxY + 1, f); y++) {
+                for (int y = Math.max(minY, f - dev.cobbleregions.gen.ShapeFunctions.cavernBed(c)); y < Math.min(maxY + 1, f); y++) {
                     if (mask == null) mask = proto.getOrCreateCarvingMask(step);
                     mask.set(x, y, z);
                 }

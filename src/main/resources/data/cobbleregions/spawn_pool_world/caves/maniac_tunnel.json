@@ -8,8 +8,38 @@
    "type": "pokemon",
    "pokemon": "geodude",
    "bucket": "common",
-   "level": "20-30",
+   "level": "20-29",
    "weight": 88.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/maniac_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "maniac_tunnel-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 39.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/maniac_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "maniac_tunnel-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "35-50",
+   "weight": 17.82,
    "condition": {
     "biomes": [
      "cobbleregions:cave/maniac_tunnel"
@@ -34,27 +64,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "maniac_tunnel-graveler",
-   "type": "pokemon",
-   "pokemon": "graveler",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 44.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/maniac_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "maniac_tunnel-hippowdon",
    "type": "pokemon",
    "pokemon": "hippowdon",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "34-53",
-   "weight": 6.0,
+   "weight": 19.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/maniac_tunnel"
@@ -79,12 +94,72 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "maniac_tunnel-krokorok",
+   "type": "pokemon",
+   "pokemon": "krokorok",
+   "bucket": "common",
+   "level": "29-35",
+   "weight": 19.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/maniac_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "maniac_tunnel-krookodile",
+   "type": "pokemon",
+   "pokemon": "krookodile",
+   "bucket": "common",
+   "level": "40-52",
+   "weight": 8.91,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/maniac_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "maniac_tunnel-rolycoly",
    "type": "pokemon",
    "pokemon": "rolycoly",
    "bucket": "common",
    "level": "20-25",
    "weight": 44.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/maniac_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "maniac_tunnel-carkol",
+   "type": "pokemon",
+   "pokemon": "carkol",
+   "bucket": "common",
+   "level": "20-38",
+   "weight": 19.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/maniac_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "maniac_tunnel-coalossal",
+   "type": "pokemon",
+   "pokemon": "coalossal",
+   "bucket": "common",
+   "level": "34-51",
+   "weight": 8.91,
    "condition": {
     "biomes": [
      "cobbleregions:cave/maniac_tunnel"
@@ -109,6 +184,36 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "maniac_tunnel-naclstack",
+   "type": "pokemon",
+   "pokemon": "naclstack",
+   "bucket": "common",
+   "level": "24-36",
+   "weight": 19.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/maniac_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "maniac_tunnel-garganacl",
+   "type": "pokemon",
+   "pokemon": "garganacl",
+   "bucket": "common",
+   "level": "38-50",
+   "weight": 8.91,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/maniac_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "maniac_tunnel-drilbur",
    "type": "pokemon",
    "pokemon": "drilbur",
@@ -124,117 +229,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "maniac_tunnel-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "ultra-rare",
-   "level": "34-50",
-   "weight": 22.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/maniac_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "maniac_tunnel-naclstack",
-   "type": "pokemon",
-   "pokemon": "naclstack",
-   "bucket": "ultra-rare",
-   "level": "24-36",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/maniac_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "maniac_tunnel-krookodile",
-   "type": "pokemon",
-   "pokemon": "krookodile",
-   "bucket": "ultra-rare",
-   "level": "40-52",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/maniac_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "maniac_tunnel-krokorok",
-   "type": "pokemon",
-   "pokemon": "krokorok",
-   "bucket": "ultra-rare",
-   "level": "29-35",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/maniac_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "maniac_tunnel-garganacl",
-   "type": "pokemon",
-   "pokemon": "garganacl",
-   "bucket": "ultra-rare",
-   "level": "38-50",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/maniac_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "maniac_tunnel-excadrill",
    "type": "pokemon",
    "pokemon": "excadrill",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "31-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/maniac_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "maniac_tunnel-coalossal",
-   "type": "pokemon",
-   "pokemon": "coalossal",
-   "bucket": "ultra-rare",
-   "level": "34-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/maniac_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "maniac_tunnel-carkol",
-   "type": "pokemon",
-   "pokemon": "carkol",
-   "bucket": "ultra-rare",
-   "level": "20-41",
-   "weight": 2.0,
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/maniac_tunnel"

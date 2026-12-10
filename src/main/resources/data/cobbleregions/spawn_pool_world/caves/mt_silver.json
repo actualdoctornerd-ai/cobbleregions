@@ -4,11 +4,56 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
+   "id": "mt_silver-teddiursa",
+   "type": "pokemon",
+   "pokemon": "teddiursa",
+   "bucket": "common",
+   "level": "20-33",
+   "weight": 22.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "mt_silver-ursaring",
    "type": "pokemon",
    "pokemon": "ursaring",
    "bucket": "common",
    "level": "30-50",
+   "weight": 9.9,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-ursaluna",
+   "type": "pokemon",
+   "pokemon": "ursaluna",
+   "bucket": "common",
+   "level": "55-65",
+   "weight": 4.46,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-phanpy",
+   "type": "pokemon",
+   "pokemon": "phanpy",
+   "bucket": "common",
+   "level": "20-29",
    "weight": 22.0,
    "condition": {
     "biomes": [
@@ -24,7 +69,22 @@
    "pokemon": "donphan",
    "bucket": "common",
    "level": "25-50",
-   "weight": 22.0,
+   "weight": 9.9,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-wooper",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "common",
+   "level": "20-25",
+   "weight": 21.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -39,7 +99,22 @@
    "pokemon": "quagsire",
    "bucket": "common",
    "level": "20-43",
-   "weight": 21.0,
+   "weight": 9.45,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-psyduck",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 14.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -54,7 +129,7 @@
    "pokemon": "golduck",
    "bucket": "common",
    "level": "33-50",
-   "weight": 14.0,
+   "weight": 6.3,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -94,27 +169,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "mt_silver-teddiursa",
+   "id": "mt_silver-weavile",
    "type": "pokemon",
-   "pokemon": "teddiursa",
+   "pokemon": "weavile",
    "bucket": "uncommon",
-   "level": "20-33",
-   "weight": 6.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-phanpy",
-   "type": "pokemon",
-   "pokemon": "phanpy",
-   "bucket": "uncommon",
-   "level": "20-33",
-   "weight": 6.0,
+   "level": "38-51",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -139,6 +199,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "mt_silver-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "uncommon",
+   "level": "34-51",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "mt_silver-aipom",
    "type": "pokemon",
    "pokemon": "aipom",
@@ -154,11 +229,71 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "mt_silver-ambipom",
+   "type": "pokemon",
+   "pokemon": "ambipom",
+   "bucket": "uncommon",
+   "level": "32-48",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "mt_silver-larvitar",
    "type": "pokemon",
    "pokemon": "larvitar",
-   "bucket": "uncommon",
+   "bucket": "rare",
    "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "rare",
+   "level": "30-54",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "rare",
+   "level": "55-65",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "uncommon",
+   "level": "20-25",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -174,7 +309,7 @@
    "pokemon": "golbat",
    "bucket": "uncommon",
    "level": "22-46",
-   "weight": 5.0,
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -184,12 +319,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "mt_silver-ursaluna",
+   "id": "mt_silver-crobat",
    "type": "pokemon",
-   "pokemon": "ursaluna",
-   "bucket": "rare",
-   "level": "55-65",
-   "weight": 11.0,
+   "pokemon": "crobat",
+   "bucket": "uncommon",
+   "level": "41-54",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -202,9 +337,24 @@
    "id": "mt_silver-frigibax",
    "type": "pokemon",
    "pokemon": "frigibax",
-   "bucket": "rare",
+   "bucket": "ultra-rare",
    "level": "20-30",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-baxcalibur",
+   "type": "pokemon",
+   "pokemon": "baxcalibur",
+   "bucket": "ultra-rare",
+   "level": "54-59",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -232,9 +382,39 @@
    "id": "mt_silver-deino",
    "type": "pokemon",
    "pokemon": "deino",
-   "bucket": "rare",
+   "bucket": "ultra-rare",
    "level": "20-30",
    "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-zweilous",
+   "type": "pokemon",
+   "pokemon": "zweilous",
+   "bucket": "ultra-rare",
+   "level": "50-55",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-hydreigon",
+   "type": "pokemon",
+   "pokemon": "hydreigon",
+   "bucket": "ultra-rare",
+   "level": "64-69",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -259,27 +439,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "mt_silver-weavile",
+   "id": "mt_silver-beartic",
    "type": "pokemon",
-   "pokemon": "weavile",
+   "pokemon": "beartic",
    "bucket": "rare",
-   "level": "38-51",
-   "weight": 4.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-steelix",
-   "type": "pokemon",
-   "pokemon": "steelix",
-   "bucket": "rare",
-   "level": "34-51",
-   "weight": 4.0,
+   "level": "37-51",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -293,8 +458,23 @@
    "type": "pokemon",
    "pokemon": "natu",
    "bucket": "rare",
-   "level": "20-32",
+   "level": "20-29",
    "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-xatu",
+   "type": "pokemon",
+   "pokemon": "xatu",
+   "bucket": "rare",
+   "level": "25-47",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -319,237 +499,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "mt_silver-graveler",
-   "type": "pokemon",
-   "pokemon": "graveler",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 4.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-ambipom",
-   "type": "pokemon",
-   "pokemon": "ambipom",
-   "bucket": "rare",
-   "level": "32-48",
-   "weight": 3.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "rare",
-   "level": "41-54",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-pupitar",
-   "type": "pokemon",
-   "pokemon": "pupitar",
-   "bucket": "rare",
-   "level": "30-54",
-   "weight": 1.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-zweilous",
-   "type": "pokemon",
-   "pokemon": "zweilous",
-   "bucket": "ultra-rare",
-   "level": "55-65",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-hydreigon",
-   "type": "pokemon",
-   "pokemon": "hydreigon",
-   "bucket": "ultra-rare",
-   "level": "55-65",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-beartic",
-   "type": "pokemon",
-   "pokemon": "beartic",
-   "bucket": "ultra-rare",
-   "level": "37-51",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-baxcalibur",
-   "type": "pokemon",
-   "pokemon": "baxcalibur",
-   "bucket": "ultra-rare",
-   "level": "20-30",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-arctibax",
-   "type": "pokemon",
-   "pokemon": "arctibax",
-   "bucket": "ultra-rare",
-   "level": "20-30",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-xatu",
-   "type": "pokemon",
-   "pokemon": "xatu",
-   "bucket": "ultra-rare",
-   "level": "25-47",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "mt_silver-mismagius",
    "type": "pokemon",
    "pokemon": "mismagius",
-   "bucket": "ultra-rare",
+   "bucket": "rare",
    "level": "39-50",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "ultra-rare",
-   "level": "34-50",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-tyranitar",
-   "type": "pokemon",
-   "pokemon": "tyranitar",
-   "bucket": "ultra-rare",
-   "level": "55-65",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-wooper",
-   "type": "pokemon",
-   "pokemon": "wooper",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 10.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-psyduck",
-   "type": "pokemon",
-   "pokemon": "psyduck",
-   "bucket": "rare",
-   "level": "20-32",
-   "weight": 7.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_silver-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 2.5,
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -563,8 +518,38 @@
    "type": "pokemon",
    "pokemon": "geodude",
    "bucket": "rare",
-   "level": "20-30",
-   "weight": 2.0,
+   "level": "20-29",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "rare",
+   "level": "25-39",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_silver-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "rare",
+   "level": "35-50",
+   "weight": 0.81,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -603,99 +588,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "mt_silver-seaking-water",
-   "type": "pokemon",
-   "pokemon": "seaking",
-   "bucket": "common",
-   "level": "33-45",
-   "weight": 46.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "mt_silver-seaking-rod",
-   "type": "pokemon",
-   "pokemon": "seaking",
-   "bucket": "common",
-   "level": "33-45",
-   "weight": 46.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "mt_silver-poliwhirl-water",
-   "type": "pokemon",
-   "pokemon": "poliwhirl",
-   "bucket": "common",
-   "level": "25-39",
-   "weight": 46.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "mt_silver-poliwhirl-rod",
-   "type": "pokemon",
-   "pokemon": "poliwhirl",
-   "bucket": "common",
-   "level": "25-39",
-   "weight": 46.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "mt_silver-poliwag-water",
-   "type": "pokemon",
-   "pokemon": "poliwag",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 40.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "mt_silver-poliwag-rod",
-   "type": "pokemon",
-   "pokemon": "poliwag",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 40.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_silver"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "mt_silver-gyarados-water",
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
    "level": "20-54",
-   "weight": 30.0,
+   "weight": 38.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -710,7 +608,7 @@
    "pokemon": "gyarados",
    "bucket": "common",
    "level": "20-54",
-   "weight": 30.0,
+   "weight": 38.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -722,9 +620,9 @@
    "id": "mt_silver-goldeen-water",
    "type": "pokemon",
    "pokemon": "goldeen",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 15.0,
+   "weight": 46.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -737,9 +635,96 @@
    "id": "mt_silver-goldeen-rod",
    "type": "pokemon",
    "pokemon": "goldeen",
-   "bucket": "uncommon",
+   "bucket": "common",
    "level": "20-32",
-   "weight": 15.0,
+   "weight": 46.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_silver-seaking-water",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "common",
+   "level": "33-45",
+   "weight": 20.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_silver-seaking-rod",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "common",
+   "level": "33-45",
+   "weight": 20.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_silver-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 46.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_silver-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 46.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_silver-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 20.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_silver"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_silver-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "common",
+   "level": "25-39",
+   "weight": 20.7,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -751,9 +736,9 @@
    "id": "mt_silver-poliwrath-water",
    "type": "pokemon",
    "pokemon": "poliwrath",
-   "bucket": "rare",
-   "level": "34-51",
-   "weight": 23.0,
+   "bucket": "common",
+   "level": "35-51",
+   "weight": 4.66,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -766,9 +751,9 @@
    "id": "mt_silver-poliwrath-rod",
    "type": "pokemon",
    "pokemon": "poliwrath",
-   "bucket": "rare",
-   "level": "34-51",
-   "weight": 23.0,
+   "bucket": "common",
+   "level": "35-51",
+   "weight": 4.66,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -780,9 +765,9 @@
    "id": "mt_silver-politoed-water",
    "type": "pokemon",
    "pokemon": "politoed",
-   "bucket": "rare",
-   "level": "34-50",
-   "weight": 23.0,
+   "bucket": "common",
+   "level": "35-50",
+   "weight": 4.66,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"
@@ -795,9 +780,9 @@
    "id": "mt_silver-politoed-rod",
    "type": "pokemon",
    "pokemon": "politoed",
-   "bucket": "rare",
-   "level": "34-50",
-   "weight": 23.0,
+   "bucket": "common",
+   "level": "35-50",
+   "weight": 4.66,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_silver"

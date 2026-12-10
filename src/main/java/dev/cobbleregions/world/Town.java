@@ -23,6 +23,8 @@ public final class Town {
     public final List<String> allow;
     public int maxBuildings; // 0 = no cap
     public List<String> require = List.of(); // piece-name patterns the village must contain
+    /** Its ground stands this many blocks over the sea (Ever Grande, level with the top of its waterfall); 0: where the land is. */
+    public int overSea;
     public boolean big;       // a big city: paved approach roads
     /** A packaged city build placed instead of the village (gen/Cities), e.g. "saffron"; null for a village. */
     public String city;

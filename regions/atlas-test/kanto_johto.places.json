@@ -1706,7 +1706,11 @@
    "gym": [
     "cobbleverse:blaine"
    ],
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:sulfur_spring"
+    ]
+   ],
    "allow": []
   }
  ],
@@ -2924,7 +2928,7 @@
      25
     ],
     [
-     4,
+     5,
      18
     ]
    ],
@@ -2950,22 +2954,22 @@
      21
     ],
     [
-     2,
+     3,
      20
     ],
     [
-     3,
+     4,
      19
     ],
     [
-     4,
+     5,
      18
     ]
    ],
    "width": 9,
    "style": "stone",
    "access": "Dragon’s Den",
-   "toward": "town:Blackthorn"
+   "toward": "Route 45–46"
   },
   {
    "name": "Mt. Silver entrance",
@@ -5186,22 +5190,24 @@
    "name": "Sprout Tower",
    "cells": [
     [
-     12,
-     18
+     13,
+     19
     ]
    ],
    "structure": [
+    "cobbleregions:sprout_tower",
     "terralith:mage_tower_autumn"
    ],
    "placement": "map",
    "allow": [],
-   "anchor": "pad",
-   "depth": 1,
    "pad": {
-    "radius": 19,
+    "radius": 18,
     "blend": 24
    },
-   "centre": true
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true,
+   "rotation": "clockwise_180"
   },
   {
    "name": "Team Rocket Hideout",

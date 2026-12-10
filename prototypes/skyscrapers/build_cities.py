@@ -47,7 +47,7 @@ ROOF_H = {'office': 5, 'galactic': 6, 'broadcast': 5, 'apartments': 4, 'dept': 6
 # street and roof equipment, furniture, plants and soil, water.
 NEUTRAL_WORDS = ('air', 'water', 'glass', 'lantern', 'end_rod', 'lightning_rod', 'redstone_lamp', 'daylight_detector',
                  'door', 'trapdoor', 'ladder', 'iron_bars', 'chain', 'fence', 'gate', 'wall_sign', '_sign', 'banner',
-                 'button', 'cauldron', 'barrel', 'composter', 'hay_block', 'bookshelf', 'campfire', 'carpet', 'bed',
+                 'button', 'cauldron', 'decorated_pot', 'barrel', 'composter', 'hay_block', 'bookshelf', 'campfire', 'carpet', 'bed',
                  'leaves', 'log', 'azalea', 'grass', 'dirt', 'moss', 'flower', 'tulip', 'poppy', 'daisy', 'allium',
                  'orchid', 'cornflower', 'dandelion', 'bluet', 'peony', 'lily_pad', 'sand', 'potted_', 'cake',
                  'iron_block', 'iron_door', 'blast_furnace', 'andesite_wall', 'blackstone_wall', 'stone_brick_wall',

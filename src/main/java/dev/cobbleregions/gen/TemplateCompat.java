@@ -34,6 +34,15 @@ public final class TemplateCompat {
      */
     static final Map<String, String> FALLBACKS = new LinkedHashMap<>();
     static {
+        // VanillaBackport (Cinnabar's sulfur spring)
+        put("minecraft:sulfur", "minecraft:yellow_terracotta");
+        put("minecraft:polished_sulfur", "minecraft:smooth_sandstone");
+        put("minecraft:sulfur_bricks", "minecraft:cut_sandstone");
+        put("minecraft:sulfur_brick_stairs", "minecraft:sandstone_stairs");
+        put("minecraft:sulfur_brick_wall", "minecraft:sandstone_wall");
+        put("minecraft:sulfur_slab", "minecraft:sandstone_slab");
+        put("minecraft:sulfur_spike", "minecraft:air");
+        put("minecraft:cinnabar", "minecraft:red_terracotta");
         // Cobblemon
         put("cobblemon:healing_machine", "minecraft:lodestone");
         put("cobblemon:pc[part=bottom]", "minecraft:smooth_stone");

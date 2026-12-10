@@ -7,9 +7,9 @@ Each landmass has a 5-tile margin; where the atlas land runs off its frame it co
 
 | Landmass | Tiles | Blocks | North-west corner | Towns | Roads | Cave tunnels | Caverns | Rivers | Lakes | Placed structures |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanto + Johto | 106 × 58 | 8,480 × 4,640 | -6400, -2320 | 20 | 28 | 22 | 12 | 5 | 2 | 38 |
-| Hoenn | 82 × 58 | 6,560 × 4,640 | -6080, 2720 | 16 | 15 | 10 | 8 | 9 | 3 | 34 |
-| Sinnoh | 70 × 70 | 5,600 × 5,600 | -9760, 8160 | 17 | 19 | 18 | 13 | 7 | 12 | 39 |
+| Kanto + Johto | 106 × 58 | 8,480 × 4,640 | -6400, -2320 | 20 | 29 | 22 | 12 | 5 | 2 | 38 |
+| Hoenn | 82 × 58 | 6,560 × 4,640 | -6080, 2720 | 16 | 17 | 10 | 8 | 9 | 3 | 34 |
+| Sinnoh | 70 × 70 | 5,600 × 5,600 | -9760, 8160 | 17 | 21 | 18 | 12 | 7 | 12 | 39 |
 | Unova | 76 × 70 | 6,080 × 5,600 | 5120, 0 | 19 | 30 | 14 | 8 | 2 | 3 | 17 |
 
 ## Ocean between landmasses (closest coasts)
@@ -46,7 +46,7 @@ World spawn: Pallet Town, x=-960, z=560.
 | Celadon (Kanto) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:erika | — |
 | Saffron (Kanto) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:sabrina | cobbleverse:team_rocket_tower |
 | Fuchsia (Kanto) | city, 16 tiles | 15 | bca:village/default_large, set:minecraft:villages | cobbleverse:koga | — |
-| Cinnabar (Kanto) | town, 7 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:blaine | — |
+| Cinnabar (Kanto) | town, 7 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:blaine | cobbleregions:sulfur_spring |
 | Littleroot (Hoenn) | town, 9 tiles | 10 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Oldale (Hoenn) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Petalburg (Hoenn) | city, 16 tiles | 14 | bca:village/default_large, set:minecraft:villages | cobbleverse:norman | — |
@@ -104,8 +104,8 @@ World spawn: Pallet Town, x=-960, z=560.
 
 - Johto: `cobbleverse:rocket_radio_tower` → Goldenrod, on its city plot (or beside the city if too big)
 - Kanto: `cobbleverse:team_rocket_tower` → Saffron, on its city plot (or beside the city if too big)
-- Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
 - Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
+- Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
 - Sinnoh: `cobbleverse:wind_plant` → Floaroma, landmark at tile [43, 20], 2 tile(s) from the town edge, outside the town surroundings (floral)
 
 Random copies of these are banned (structures.legendaryPatterns). The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.
@@ -143,7 +143,7 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Johto: Ruins of Alph (3) → `cobblemon:ruins/sol_henge_ruins` at tile [30, 29]
 - Johto: Ruins of Alph (4) → `cobblemon:ruins/luna_henge_ruins` at tile [30, 33]
 - Johto: Ruins of Alph (5) → `cobblemon:ruins/toppled_pillars_ruins` at tile [32, 31]
-- Johto: Sprout Tower → `terralith:mage_tower_autumn` at tile [23, 31]
+- Johto: Sprout Tower → `cobbleregions:sprout_tower` at tile [23, 34]
 - Johto: Team Rocket Hideout → `cobblemon:ruins/hidden_bunker_ruins` at tile [21, 34]
 - Johto: Embedded Tower → `terralith:mage_tower_winter` at tile [35, 8]
 - Johto: Safari Zone → `cobblemon:habitats/freshwater_pond` at tile [29, 7]
@@ -178,12 +178,12 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Hoenn: Desert Ruins Route 111 → `cobbleverse:legendary/regirock` at tile [21, 29]
 - Hoenn: Island Cave → `cobbleverse:legendary/regice` at tile [40, 7]
 - Hoenn: Ancient Tomb Route 120 → `cobbleverse:legendary/registeel` at tile [18, 35]
-- Hoenn: Seafloor Cavern awakening chamber → `cobbleverse:legendary/kyogre` at tile [23, 69]
+- Hoenn: Seafloor Cavern awakening chamber → `cobbleverse:legendary/kyogre` at tile [20, 75]
 - Hoenn: Crescent Isle → `cobbleverse:crescent_isle` at tile [40, 64]
-- Hoenn: League / Victory Road → `cobbleverse:hoenn_league` at tile [31, 68]
+- Hoenn: League / Victory Road → `cobbleverse:hoenn_league` at tile [26, 68]
 - Hoenn: Desert Ruins surroundings (1) → `cobblemon:ruins/deserted_monument_ruins` at tile [20, 30]
 - Hoenn: Desert Ruins surroundings (2) → `cobblemon:ruins/deserted_gimmi_tower` at tile [22, 30]
-- Hoenn: Mt. Chimney (Groudon) → `cobbleverse:legendary/groudon` at tile [17, 22]
+- Hoenn: Mt. Chimney (Groudon) → `cobbleverse:legendary/groudon` at tile [17, 23]
 - Hoenn: Sealed Chamber → `repurposed_structures:temple_ocean` at tile [38, 35]
 - Hoenn: Mt. Pyre → `cobbleverse:crown_cemetery` at tile [35, 35]
 - Hoenn: Weather Institute → `mega_showdown:observatory` at tile [19, 39]
@@ -196,12 +196,12 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Hoenn: Route 118 garden → `cobblemon:ruins/old_garden_ruins` at tile [25, 34]
 - Hoenn: Route 119 lookout → `mega_showdown:observatory` at tile [27, 39]
 - Hoenn: Berry Master's garden → `cobblemon:ruins/old_garden_ruins` at tile [28, 35]
-- Hoenn: Lavaridge hot springs → `cobbleregions:hot_spring` at tile [23, 18]
-- Hoenn: Lavaridge hot springs (2) → `cobblemon:habitats/thermal_crevices` at tile [22, 17]
+- Hoenn: Lavaridge hot springs → `cobbleregions:hot_spring` at tile [19, 18]
+- Hoenn: Lavaridge hot springs (2) → `cobblemon:habitats/thermal_crevices` at tile [18, 17]
 - Hoenn: Mossdeep Space Center → `cobbleregions:rocket_gantry` at tile [21, 62]
 - Hoenn: Mossdeep Space Center (2) → `mega_showdown:observatory` at tile [20, 61]
 - Hoenn: Battle Frontier → `cobblemon:ruins/meteor_battleground_ruins` at tile [43, 58]
-- Hoenn: Magma Hideout (1) → `cobblemon:ruins/hidden_bunker_ruins` at tile [17, 25]
+- Hoenn: Magma Hideout (1) → `cobblemon:ruins/hidden_bunker_ruins` at tile [17, 20]
 - Hoenn: Team Aqua Hideout → `cobblemon:ruins/hidden_bunker_ruins` at tile [17, 40]
 - Hoenn: Safari Zone → `cobblemon:habitats/freshwater_pond` at tile [18, 40]
 - Hoenn: Safari Zone (2) → `cobblemon:habitats/berry_patch` at tile [16, 39]
@@ -216,7 +216,7 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Sinnoh: Fullmoon Island → `cobbleverse:fullmoon_island` at tile [13, 5]
 - Sinnoh: Route 224 white rock and Seabreak Path access → `cobbleverse:flower_paradise` at tile [24, 62]
 - Sinnoh: Snowpoint Temple → `cobbleverse:snowpoint_temple` at tile [7, 28]
-- Sinnoh: Pokémon League → `cobbleverse:sinnoh_league` at tile [36, 58]
+- Sinnoh: Pokémon League → `cobbleverse:sinnoh_league` at tile [34, 59]
 - Sinnoh: Valley Windworks → `cobbleverse:wind_plant` at tile [43, 20]
 - Sinnoh: Solaceon Ruins → `minecraft:stronghold` at tile [44, 44]
 - Sinnoh: Sea Temple (Manaphy) → `cobbleverse:mythical/manaphy` at tile [63, 54]
@@ -237,8 +237,8 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Sinnoh: Route 218 lookout → `mega_showdown:observatory` at tile [52, 7]
 - Sinnoh: Route 222 ruins → `cobblemon:ruins/toppled_pillars_ruins` at tile [51, 51]
 - Sinnoh: Route 229 shrine → `cobblemon:ruins/ancient_dais_ruins` at tile [25, 54]
-- Sinnoh: Oreburgh Mine → `terralith:underground/mining_outpost` at tile [56, 21]
-- Sinnoh: Oreburgh Mine (2) → `repurposed_structures:mineshaft_stone` at tile [56, 20]
+- Sinnoh: Oreburgh Mine → `terralith:underground/mining_outpost` at tile [56, 23]
+- Sinnoh: Oreburgh Mine (2) → `repurposed_structures:mineshaft_stone` at tile [55, 22]
 - Sinnoh: Battle Frontier → `cobblemon:ruins/meteor_battleground_ruins` at tile [29, 45]
 - Sinnoh: Floaroma Meadow → `cobblemon:habitats/pinkflowerbed_clearing` at tile [39, 14]
 - Sinnoh: Floaroma Meadow (2) → `cobblemon:habitats/sunflowerbed_clearing` at tile [38, 15]
@@ -279,7 +279,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Johto | Ruins of Alph (3) | `cobblemon:ruins/sol_henge_ruins` | [30, 29] | cluster within 120 blocks of Ruins of Alph |
 | Johto | Ruins of Alph (4) | `cobblemon:ruins/luna_henge_ruins` | [30, 33] | cluster within 120 blocks of Ruins of Alph |
 | Johto | Ruins of Alph (5) | `cobblemon:ruins/toppled_pillars_ruins` | [32, 31] | cluster within 120 blocks of Ruins of Alph |
-| Johto | Sprout Tower | `terralith:mage_tower_autumn` | [23, 31] | beside Violet (anchor ground, depth 1) |
+| Johto | Sprout Tower | `cobbleregions:sprout_tower` | [23, 34] | at its atlas spot |
 | Johto | Team Rocket Hideout | `cobblemon:ruins/hidden_bunker_ruins` | [21, 34] | beside Mahogany |
 | Johto | Embedded Tower | `terralith:mage_tower_winter` | [35, 8] | at its atlas spot, 1 tile(s) from the atlas spot (anchor ground, depth 1) |
 | Johto | Safari Zone | `cobblemon:habitats/freshwater_pond` | [29, 7] | at its atlas spot, 1 tile(s) from the atlas spot |
@@ -312,7 +312,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Kanto | Indigo Plateau | `cobbleverse:kanto_league` | [11, 59] | Indigo Plateau complex: facing S (clockwise_90), west/north of the shared plaza, one pad height |
 | Johto | Ilex Forest shrine | `cobbleverse:celebi_shrine` | [41, 24] | levelled pad r=20, blend 24, sunk 1 |
 | Johto | Ruins of Alph (5) | `cobblemon:ruins/toppled_pillars_ruins` | [32, 31] | levelled pad r=19, blend 24, sunk 1 |
-| Johto | Sprout Tower | `terralith:mage_tower_autumn` | [23, 31] | levelled pad r=19, blend 24, sunk 1 |
+| Johto | Sprout Tower | `cobbleregions:sprout_tower` | [23, 34] | levelled pad r=18, blend 24, sunk 1 |
 | Johto | Embedded Tower | `terralith:mage_tower_winter` | [35, 8] | levelled pad r=19, blend 24, sunk 1 |
 | Johto | Lake of Rage lookout | `mega_showdown:observatory` | [9, 38] | levelled pad r=13, blend 24, sunk 1 |
 | Johto | Safari Zone gate | `cobblemon:ruins/old_garden_ruins` | [30, 6] | levelled pad r=17, blend 24, sunk 1 |
@@ -334,8 +334,8 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Hoenn | New Mauville | `terralith:underground/old_refinery` | [29, 28] | cavern floor, roof 20, depth 53 |
 | Hoenn | Desert Ruins surroundings (1) | `cobblemon:ruins/deserted_monument_ruins` | [20, 30] | cluster within 100 blocks of Desert Ruins surroundings |
 | Hoenn | Desert Ruins surroundings (2) | `cobblemon:ruins/deserted_gimmi_tower` | [22, 30] | cluster within 100 blocks of Desert Ruins surroundings |
-| Hoenn | Mt. Chimney (Groudon) | `cobbleverse:legendary/groudon` | [17, 22] | moved off the roads and towns its lava would cover, 1 tile(s) from the atlas spot (anchor seabed, depth 2, centre True) |
-| Hoenn | Mt. Chimney (Groudon) | `(crater lake)` | [17, 22] | round lake r=78, water 34 below the rim, 64-block slopes, 24 deep |
+| Hoenn | Mt. Chimney (Groudon) | `cobbleverse:legendary/groudon` | [17, 23] | at its atlas spot (anchor seabed, depth 2, centre True) |
+| Hoenn | Mt. Chimney (Groudon) | `(crater lake)` | [17, 23] | round lake r=78, water 34 below the rim, 64-block slopes, 24 deep |
 | Hoenn | Sealed Chamber | `repurposed_structures:temple_ocean` | [38, 35] | on open water (1 tiles clear) (anchor seabed, depth 1) |
 | Hoenn | Mt. Pyre | `cobbleverse:crown_cemetery` | [35, 35] | at its atlas spot |
 | Hoenn | Weather Institute | `mega_showdown:observatory` | [19, 39] | at its atlas spot, 1 tile(s) from the atlas spot |
@@ -348,12 +348,12 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Hoenn | Route 118 garden | `cobblemon:ruins/old_garden_ruins` | [25, 34] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Hoenn | Route 119 lookout | `mega_showdown:observatory` | [27, 39] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Hoenn | Berry Master's garden | `cobblemon:ruins/old_garden_ruins` | [28, 35] | at its atlas spot, 1 tile(s) from the atlas spot |
-| Hoenn | Lavaridge hot springs | `cobbleregions:hot_spring` | [23, 18] | beside Lavaridge |
-| Hoenn | Lavaridge hot springs (2) | `cobblemon:habitats/thermal_crevices` | [22, 17] | cluster within 40 blocks of Lavaridge hot springs |
+| Hoenn | Lavaridge hot springs | `cobbleregions:hot_spring` | [19, 18] | beside Lavaridge |
+| Hoenn | Lavaridge hot springs (2) | `cobblemon:habitats/thermal_crevices` | [18, 17] | cluster within 40 blocks of Lavaridge hot springs |
 | Hoenn | Mossdeep Space Center | `cobbleregions:rocket_gantry` | [21, 62] | beside Mossdeep |
 | Hoenn | Mossdeep Space Center (2) | `mega_showdown:observatory` | [20, 61] | cluster within 60 blocks of Mossdeep Space Center |
 | Hoenn | Battle Frontier | `cobblemon:ruins/meteor_battleground_ruins` | [43, 58] | on an island, 1 tile(s) from the atlas spot |
-| Hoenn | Magma Hideout (1) | `cobblemon:ruins/hidden_bunker_ruins` | [17, 25] | cluster within 200 blocks of Magma Hideout |
+| Hoenn | Magma Hideout (1) | `cobblemon:ruins/hidden_bunker_ruins` | [17, 20] | cluster within 200 blocks of Magma Hideout |
 | Hoenn | Team Aqua Hideout | `cobblemon:ruins/hidden_bunker_ruins` | [17, 40] | beside Lilycove |
 | Hoenn | Safari Zone | `cobblemon:habitats/freshwater_pond` | [18, 40] | beside Lilycove |
 | Hoenn | Safari Zone (2) | `cobblemon:habitats/berry_patch` | [16, 39] | cluster within 160 blocks of Safari Zone |
@@ -363,7 +363,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Hoenn | Desert Ruins Route 111 | `cobbleverse:legendary/regirock` | [21, 29] | levelled pad r=27, blend 24, sunk 2 |
 | Hoenn | Island Cave | `cobbleverse:legendary/regice` | [40, 7] | levelled pad r=27, blend 24, sunk 2 |
 | Hoenn | Ancient Tomb Route 120 | `cobbleverse:legendary/registeel` | [18, 35] | levelled pad r=27, blend 24, sunk 2 |
-| Hoenn | League / Victory Road | `cobbleverse:hoenn_league` | [31, 68] | levelled pad r=82, blend 32, sunk 1 |
+| Hoenn | League / Victory Road | `cobbleverse:hoenn_league` | [26, 68] | levelled pad r=82, blend 32, sunk 1 |
 | Hoenn | Mt. Pyre | `cobbleverse:crown_cemetery` | [35, 35] | levelled pad r=35, blend 24, sunk 1 |
 | Hoenn | Weather Institute | `mega_showdown:observatory` | [19, 39] | levelled pad r=13, blend 24, sunk 1 |
 | Hoenn | Faraway Island (Mew) | `cobbleverse:mythical/mew` | [52, 33] | levelled pad r=29, blend 24, sunk 2 |
@@ -373,7 +373,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Hoenn | Route 118 garden | `cobblemon:ruins/old_garden_ruins` | [25, 34] | levelled pad r=17, blend 24, sunk 1 |
 | Hoenn | Route 119 lookout | `mega_showdown:observatory` | [27, 39] | levelled pad r=13, blend 24, sunk 1 |
 | Hoenn | Berry Master's garden | `cobblemon:ruins/old_garden_ruins` | [28, 35] | levelled pad r=17, blend 24, sunk 1 |
-| Hoenn | Lavaridge hot springs | `cobbleregions:hot_spring` | [23, 18] | levelled pad r=22, blend 24, sunk 3 |
+| Hoenn | Lavaridge hot springs | `cobbleregions:hot_spring` | [19, 18] | levelled pad r=22, blend 24, sunk 3 |
 | Hoenn | Mossdeep Space Center | `cobbleregions:rocket_gantry` | [21, 62] | levelled pad r=27, blend 24, sunk 2 |
 | Hoenn | Mossdeep Space Center (2) | `mega_showdown:observatory` | [20, 61] | levelled pad r=13, blend 24, sunk 1 |
 | Hoenn | Battle Frontier | `cobblemon:ruins/meteor_battleground_ruins` | [43, 58] | levelled pad r=26, blend 24, sunk 1 |
@@ -401,8 +401,8 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Sinnoh | Route 218 lookout | `mega_showdown:observatory` | [52, 7] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Sinnoh | Route 222 ruins | `cobblemon:ruins/toppled_pillars_ruins` | [51, 51] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Sinnoh | Route 229 shrine | `cobblemon:ruins/ancient_dais_ruins` | [25, 54] | at its atlas spot, 1 tile(s) from the atlas spot |
-| Sinnoh | Oreburgh Mine | `terralith:underground/mining_outpost` | [56, 21] | beside Oreburgh (anchor ground, depth 1) |
-| Sinnoh | Oreburgh Mine (2) | `repurposed_structures:mineshaft_stone` | [55, 20] | cluster within 60 blocks of Oreburgh Mine (anchor buried, depth 8) |
+| Sinnoh | Oreburgh Mine | `terralith:underground/mining_outpost` | [56, 23] | beside Oreburgh (anchor ground, depth 1) |
+| Sinnoh | Oreburgh Mine (2) | `repurposed_structures:mineshaft_stone` | [55, 22] | cluster within 60 blocks of Oreburgh Mine (anchor buried, depth 8) |
 | Sinnoh | Battle Frontier | `cobblemon:ruins/meteor_battleground_ruins` | [29, 45] | beside Fight Area |
 | Sinnoh | Floaroma Meadow | `cobblemon:habitats/pinkflowerbed_clearing` | [39, 14] | beside Floaroma |
 | Sinnoh | Floaroma Meadow (2) | `cobblemon:habitats/sunflowerbed_clearing` | [38, 15] | cluster within 60 blocks of Floaroma Meadow |
@@ -413,7 +413,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Sinnoh | Great Marsh observatory | `mega_showdown:observatory` | [61, 42] | beside Pastoria |
 | Sinnoh | Spear Pillar | `cobbleverse:spear_pillar` | [38, 32] | levelled pad r=64, blend 24, sunk 1 |
 | Sinnoh | Snowpoint Temple | `cobbleverse:snowpoint_temple` | [7, 28] | levelled pad r=29, blend 24, sunk 2 |
-| Sinnoh | Pokémon League | `cobbleverse:sinnoh_league` | [36, 58] | levelled pad r=52, blend 32, sunk 1 |
+| Sinnoh | Pokémon League | `cobbleverse:sinnoh_league` | [34, 59] | levelled pad r=52, blend 32, sunk 1 |
 | Sinnoh | Valley Windworks | `cobbleverse:wind_plant` | [43, 20] | levelled pad r=40, blend 24, sunk 2 |
 | Sinnoh | Sea Temple (Manaphy) | `cobbleverse:mythical/manaphy` | [63, 54] | levelled pad r=16, blend 24, sunk 2 |
 | Sinnoh | Old Chateau | `minecraft:mansion` | [37, 19] | levelled pad r=53, blend 32, sunk 1 |
@@ -429,7 +429,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Sinnoh | Route 218 lookout | `mega_showdown:observatory` | [52, 7] | levelled pad r=13, blend 24, sunk 1 |
 | Sinnoh | Route 222 ruins | `cobblemon:ruins/toppled_pillars_ruins` | [51, 51] | levelled pad r=19, blend 24, sunk 1 |
 | Sinnoh | Route 229 shrine | `cobblemon:ruins/ancient_dais_ruins` | [25, 54] | levelled pad r=17, blend 24, sunk 1 |
-| Sinnoh | Oreburgh Mine | `terralith:underground/mining_outpost` | [56, 21] | levelled pad r=10, blend 24, sunk 1 |
+| Sinnoh | Oreburgh Mine | `terralith:underground/mining_outpost` | [56, 23] | levelled pad r=10, blend 24, sunk 1 |
 | Sinnoh | Battle Frontier | `cobblemon:ruins/meteor_battleground_ruins` | [29, 45] | levelled pad r=26, blend 24, sunk 1 |
 | Sinnoh | Fuego Ironworks | `terralith:underground/old_refinery` | [45, 20] | levelled pad r=15, blend 24, sunk 2 |
 | Sinnoh | Pokémon Mansion | `repurposed_structures:mansion_oak` | [53, 38] | levelled pad r=47, blend 32, sunk 1 |
@@ -489,8 +489,8 @@ Patches 235 → 103, median 4 → 14 tiles, largest 99 → 127, under the minimu
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
 | `minecraft:forest` | 264 | 24 | 321 | 5 |  |
-| `terralith:rocky_mountains` | 257 | 8 | 234 | 5 |  |
-| `terralith:forested_highlands` | 235 | 12 | 190 | 6 |  |
+| `terralith:rocky_mountains` | 257 | 8 | 236 | 5 |  |
+| `terralith:forested_highlands` | 235 | 12 | 188 | 6 |  |
 | `minecraft:birch_forest` | 158 | 18 | 80 | 2 |  |
 | `minecraft:taiga` | 131 | 3 | 188 | 2 |  |
 | `minecraft:plains` | 104 | 8 | 150 | 3 |  |
@@ -499,8 +499,8 @@ Patches 235 → 103, median 4 → 14 tiles, largest 99 → 127, under the minimu
 | `terralith:temperate_highlands` | 91 | 1 | 107 | 1 |  |
 | `terralith:shrubland` | 84 | 6 | 58 | 1 |  |
 | `minecraft:flower_forest` | 81 | 13 | 71 | 4 |  |
-| `minecraft:snowy_slopes` | 61 | 7 | 82 | 5 |  |
 | `minecraft:old_growth_pine_taiga` | 61 | 2 | 68 | 1 |  |
+| `minecraft:snowy_slopes` | 61 | 7 | 82 | 5 |  |
 | `minecraft:sunflower_plains` | 51 | 16 | 38 | 1 |  |
 | `terralith:blooming_valley` | 50 | 4 | 28 | 1 |  |
 | `minecraft:old_growth_birch_forest` | 40 | 4 | 46 | 1 |  |
@@ -522,18 +522,18 @@ Patches 235 → 103, median 4 → 14 tiles, largest 99 → 127, under the minimu
 | `minecraft:pale_garden` | 19 | 2 | 25 | 1 |  |
 | `minecraft:stony_peaks` | 18 | 3 | 17 | 2 |  |
 | `terralith:cold_shrubland` | 14 | 3 | 16 | 2 |  |
-| `terralith:blooming_plateau` | 10 | 1 | 18 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 10 | 2 | 17 | 1 |  |
-| `terralith:yosemite_cliffs` | 8 | 1 | 11 | 1 |  |
-| `terralith:brushland` | 8 | 1 | 35 | 1 |  |
+| `terralith:blooming_plateau` | 10 | 1 | 18 | 1 |  |
 | `terralith:sakura_valley` | 8 | 1 | 16 | 1 |  |
-| `minecraft:swamp` | 7 | 4 | 10 | 1 |  |
+| `terralith:brushland` | 8 | 1 | 35 | 1 |  |
+| `terralith:yosemite_cliffs` | 8 | 1 | 11 | 1 |  |
 | `minecraft:savanna` | 7 | 1 | 8 | 2 |  |
+| `minecraft:swamp` | 7 | 4 | 10 | 1 |  |
 | `minecraft:windswept_forest` | 7 | 4 | 7 | 4 |  |
-| `terralith:white_cliffs` | 6 | 1 | 13 | 1 |  |
-| `terralith:lavender_valley` | 6 | 1 | 6 | 1 |  |
 | `terralith:orchid_swamp` | 6 | 3 | 7 | 1 |  |
+| `terralith:lavender_valley` | 6 | 1 | 6 | 1 |  |
 | `terralith:volcanic_peaks` | 6 | 4 | 6 | 4 |  |
+| `terralith:white_cliffs` | 6 | 1 | 13 | 1 |  |
 | `terralith:bryce_canyon` | 4 | 1 | 4 | 1 |  |
 | `minecraft:desert` | 3 | 1 | 5 | 1 |  |
 | `minecraft:windswept_gravelly_hills` | 2 | 1 | 2 | 1 |  |
@@ -541,83 +541,84 @@ Patches 235 → 103, median 4 → 14 tiles, largest 99 → 127, under the minimu
 
 ### Hoenn
 
-Patches 62 → 41, median 3.0 → 4 tiles, largest 60 → 60, under the minimum patch 52 → 28.
+Patches 71 → 49, median 3 → 4 tiles, largest 60 → 60, under the minimum patch 60 → 35.
 
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
-| `minecraft:forest` | 89 | 12 | 76 | 4 |  |
+| `minecraft:forest` | 89 | 12 | 68 | 5 |  |
 | `minecraft:desert` | 61 | 2 | 60 | 1 |  |
+| `minecraft:windswept_savanna` | 53 | 11 | 51 | 9 |  |
 | `minecraft:jungle` | 45 | 11 | 36 | 2 |  |
-| `minecraft:plains` | 42 | 3 | 41 | 3 |  |
-| `terralith:forested_highlands` | 35 | 2 | 31 | 2 |  |
-| `terralith:ashen_savanna` | 34 | 2 | 34 | 2 |  |
+| `minecraft:plains` | 44 | 5 | 43 | 5 |  |
+| `terralith:ashen_savanna` | 42 | 4 | 42 | 4 |  |
+| `terralith:forested_highlands` | 32 | 2 | 34 | 2 |  |
 | `minecraft:sparse_jungle` | 29 | 4 | 37 | 3 |  |
 | `minecraft:dark_forest` | 27 | 1 | 32 | 2 |  |
 | `terralith:cloud_forest` | 26 | 2 | 32 | 1 |  |
-| `terralith:hot_shrubland` | 17 | 2 | 18 | 2 |  |
-| `minecraft:windswept_savanna` | 17 | 5 | 16 | 4 |  |
+| `terralith:volcanic_crater` | 17 | 1 | 17 | 1 |  |
 | `minecraft:mangrove_swamp` | 16 | 1 | 16 | 1 |  |
-| `terralith:volcanic_crater` | 16 | 1 | 16 | 1 |  |
 | `terralith:rocky_jungle` | 14 | 3 | 16 | 1 |  |
-| `terralith:lush_valley` | 9 | 5 | 9 | 5 |  |
+| `terralith:hot_shrubland` | 13 | 3 | 17 | 2 |  |
 | `terralith:mirage_isles` | 9 | 1 | 16 | 2 |  |
-| `terralith:volcanic_peaks` | 8 | 3 | 8 | 3 |  |
+| `terralith:lush_valley` | 8 | 4 | 8 | 4 |  |
+| `terralith:volcanic_peaks` | 6 | 2 | 6 | 2 |  |
 | `terralith:caldera` | 6 | 2 | 6 | 2 |  |
 
 ### Sinnoh
 
-Patches 198 → 89, median 4.0 → 16 tiles, largest 92 → 129, under the minimum patch 164 → 43.
+Patches 198 → 96, median 4.0 → 15.0 tiles, largest 92 → 127, under the minimum patch 163 → 50.
 
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
-| `minecraft:forest` | 194 | 14 | 202 | 7 |  |
+| `minecraft:forest` | 194 | 14 | 189 | 8 |  |
 | `minecraft:taiga` | 135 | 14 | 135 | 6 |  |
 | `minecraft:swamp` | 100 | 2 | 114 | 2 |  |
-| `terralith:rocky_mountains` | 75 | 11 | 129 | 1 |  |
-| `terralith:forested_highlands` | 70 | 17 | 36 | 4 |  |
+| `terralith:forested_highlands` | 76 | 15 | 45 | 4 |  |
+| `terralith:rocky_mountains` | 75 | 12 | 136 | 2 |  |
 | `minecraft:old_growth_pine_taiga` | 66 | 6 | 61 | 3 |  |
 | `minecraft:meadow` | 60 | 5 | 69 | 2 |  |
-| `minecraft:snowy_taiga` | 59 | 9 | 30 | 2 |  |
-| `minecraft:old_growth_birch_forest` | 53 | 7 | 43 | 2 |  |
+| `minecraft:snowy_taiga` | 59 | 9 | 31 | 2 |  |
+| `minecraft:plains` | 59 | 4 | 67 | 4 |  |
 | `minecraft:birch_forest` | 53 | 5 | 27 | 1 |  |
-| `minecraft:snowy_plains` | 51 | 8 | 30 | 1 |  |
-| `minecraft:plains` | 48 | 4 | 57 | 4 |  |
+| `minecraft:old_growth_birch_forest` | 53 | 7 | 43 | 2 |  |
+| `minecraft:snowy_plains` | 51 | 8 | 26 | 3 |  |
+| `terralith:steppe` | 46 | 4 | 50 | 1 |  |
 | `terralith:valley_clearing` | 46 | 5 | 24 | 1 |  |
-| `terralith:steppe` | 46 | 4 | 49 | 1 |  |
-| `minecraft:old_growth_spruce_taiga` | 44 | 3 | 32 | 2 |  |
+| `minecraft:old_growth_spruce_taiga` | 44 | 3 | 37 | 3 |  |
 | `terralith:shield` | 40 | 4 | 27 | 2 |  |
-| `minecraft:stony_peaks` | 37 | 5 | 20 | 2 |  |
 | `minecraft:beach` | 35 | 2 | 38 | 2 |  |
+| `minecraft:stony_peaks` | 32 | 5 | 17 | 3 |  |
 | `terralith:temperate_highlands` | 29 | 3 | 31 | 2 |  |
 | `terralith:shrubland` | 29 | 1 | 31 | 1 |  |
 | `terralith:birch_taiga` | 28 | 6 | 33 | 3 |  |
 | `minecraft:snowy_slopes` | 27 | 5 | 17 | 1 |  |
-| `minecraft:frozen_peaks` | 26 | 6 | 21 | 1 |  |
-| `terralith:glacial_chasm` | 24 | 1 | 38 | 1 |  |
-| `minecraft:dark_forest` | 22 | 2 | 36 | 3 |  |
-| `terralith:red_oasis` | 20 | 2 | 27 | 2 |  |
+| `minecraft:frozen_peaks` | 26 | 6 | 20 | 1 |  |
+| `terralith:glacial_chasm` | 24 | 1 | 41 | 1 |  |
+| `minecraft:dark_forest` | 22 | 2 | 34 | 3 |  |
 | `terralith:volcanic_peaks` | 20 | 1 | 20 | 1 |  |
+| `terralith:red_oasis` | 20 | 2 | 27 | 2 |  |
 | `terralith:snowy_badlands` | 19 | 1 | 29 | 1 |  |
-| `minecraft:windswept_gravelly_hills` | 18 | 2 | 16 | 2 |  |
 | `terralith:cold_shrubland` | 18 | 5 | 16 | 2 |  |
+| `minecraft:windswept_gravelly_hills` | 18 | 2 | 16 | 2 |  |
 | `terralith:wintry_lowlands` | 18 | 2 | 30 | 1 |  |
 | `minecraft:flower_forest` | 16 | 4 | 14 | 2 |  |
-| `minecraft:jagged_peaks` | 15 | 2 | 16 | 1 |  |
-| `terralith:ice_marsh` | 15 | 1 | 19 | 1 |  |
 | `terralith:orchid_swamp` | 15 | 3 | 16 | 1 |  |
-| `terralith:siberian_taiga` | 14 | 1 | 17 | 1 |  |
+| `minecraft:jagged_peaks` | 15 | 2 | 16 | 1 |  |
+| `terralith:ice_marsh` | 15 | 1 | 20 | 1 |  |
 | `terralith:wintry_forest` | 14 | 7 | 16 | 1 |  |
+| `terralith:siberian_taiga` | 14 | 1 | 17 | 1 |  |
 | `terralith:snowy_shield` | 14 | 1 | 19 | 1 |  |
 | `minecraft:desert` | 11 | 1 | 15 | 1 |  |
 | `terralith:snowy_cherry_grove` | 11 | 1 | 16 | 1 |  |
-| `terralith:blooming_valley` | 10 | 1 | 18 | 2 |  |
+| `terralith:blooming_valley` | 10 | 1 | 16 | 2 |  |
 | `minecraft:pale_garden` | 9 | 1 | 16 | 1 |  |
 | `terralith:moonlight_valley` | 9 | 1 | 16 | 2 |  |
-| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
-| `terralith:siberian_grove` | 7 | 3 | 7 | 2 |  |
 | `minecraft:sparse_jungle` | 7 | 4 | 4 | 1 |  |
+| `terralith:siberian_grove` | 7 | 3 | 7 | 2 |  |
+| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
 | `terralith:moonlight_grove` | 4 | 1 | 4 | 1 |  |
 | `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
+| `terralith:alpine_highlands` | 1 | 1 | 1 | 1 |  |
 | `terralith:lush_valley` | 1 | 1 | 1 | 1 |  |
 | `minecraft:sunflower_plains` | 1 | 1 | 1 | 1 |  |
 
@@ -652,8 +653,8 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 | `minecraft:snowy_taiga` | 18 | 1 | 23 | 1 |  |
 | `terralith:sakura_grove` | 16 | 1 | 16 | 1 |  |
 | `terralith:lavender_forest` | 16 | 1 | 16 | 1 |  |
-| `terralith:ice_marsh` | 15 | 1 | 17 | 1 |  |
 | `minecraft:swamp` | 15 | 2 | 16 | 1 |  |
+| `terralith:ice_marsh` | 15 | 1 | 17 | 1 |  |
 | `terralith:amethyst_canyon` | 13 | 1 | 16 | 1 |  |
 | `terralith:arid_highlands` | 9 | 1 | 16 | 1 |  |
 | `minecraft:wooded_badlands` | 9 | 1 | 16 | 1 |  |
@@ -692,10 +693,12 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Hoenn: route 118 (bridge) → 118 (land) (stretches).
 - Hoenn: route 122 (water) → 122 (water) (stretches).
 - Hoenn: route 123 (land) → 123 (land) (stretches).
+- Hoenn: route 127–128 (water) → 127–128 (water), 127–128 (2) (land) (stretches).
+- Hoenn: route Victory Road (tunnel) → Victory Road (land), Victory Road (tunnel), Victory Road (2) (land) (stretches).
 - Sinnoh: route 201 (land) → 201 (land) (stretches).
 - Sinnoh: route 218 (bridge) → 218 (land) (stretches).
 - Sinnoh: route 219–221 (water) → 219–220 (water), 221 (land) (stretches).
-- Sinnoh: route 223 / Victory Road (water) → 223 / Victory Road (water), 223 (land) (stretches).
+- Sinnoh: route 223 / Victory Road (water) → 223 (water), 223 (land), 223 / Victory Road (tunnel), 223 (2) (land) (stretches).
 - Unova: route Skyarrow Bridge (bridge) → Pinwheel Forest (land), Skyarrow Bridge (bridge), Skyarrow Bridge / Castelia (land) (stretches).
 - Unova: route 5 / Driftveil bridge (bridge) → 5 (land), Driftveil Drawbridge (bridge), 5 / Driftveil (land) (stretches).
 - Unova: route 7 / Twist Mountain (tunnel) → 7 (land), 7 / Twist Mountain (tunnel) (stretches).
@@ -764,7 +767,7 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Johto: Dark Cave: entrance passage surfaces by Route 45–46 (access).
 - Johto: Slowpoke Well: entrance passage surfaces by town:Azalea (access).
 - Johto: Mt. Mortar: entrance passage surfaces by Route 42 (access).
-- Johto: Dragon’s Den: entrance passage surfaces by town:Blackthorn (access).
+- Johto: Dragon’s Den: entrance passage surfaces by Route 45–46 (access).
 - Johto: Mt. Silver: entrance passage surfaces by Route 28 / Mt. Silver (access).
 - Johto: Whirl Islands: entrance passage surfaces by Route 40–41 (access).
 - Kanto: Cerulean Cave: entrance passage surfaces by town:Cerulean (access).
@@ -812,7 +815,7 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Kanto: biome fix 'Route 24-25 flowers': 17 tiles changed of 20 in its area (BIOME_FIXES): forested_highlands → flower_forest 17.
 - Kanto: biome fix 'Kanto north conifers': 55 tiles changed of 66 in its area (BIOME_FIXES): forested_highlands → taiga 55.
 - Kanto: biome fix 'Cerulean north birch taiga': 25 tiles changed of 52 in its area (BIOME_FIXES): forested_highlands → birch_taiga 25.
-- Kanto + Johto: biome smoothing (SMOOTHING): elevation band 27 tiles, near-duplicates consolidated 253 tiles, majority filter 427 tiles, small patches merged 124 tiles, slivers 15 tiles, regrown to keep every biome 157 tiles. Before: 235 patches, median 4 tiles, largest 99, 192 under the 16-tile minimum patch; after: 103 patches, median 14 tiles, largest 127, 54 under the 16-tile minimum patch.
+- Kanto + Johto: biome smoothing (SMOOTHING): elevation band 27 tiles, near-duplicates consolidated 253 tiles, majority filter 425 tiles, small patches merged 124 tiles, slivers 15 tiles, regrown to keep every biome 157 tiles. Before: 235 patches, median 4 tiles, largest 99, 192 under the 16-tile minimum patch; after: 103 patches, median 14 tiles, largest 127, 54 under the 16-tile minimum patch.
 - Kanto + Johto: altitude rule (HIGH_BIOMES): 50 tiles of cold/high-mountain biome below its band changed: rocky_mountains → forest 15, rocky_mountains → valley_clearing 9, rocky_mountains → old_growth_birch_forest 6, grove → forested_highlands 5, rocky_mountains → snowy_taiga 3, rocky_mountains → plains 3, rocky_mountains → sunflower_plains 2, rocky_mountains → forested_highlands 2, grove → snowy_taiga 2, snowy_slopes → taiga 1, stony_peaks → dappled_forest 1, alpine_grove → plains 1.
 - Johto: biome fix 'Ice Path summit ice': 13 tiles changed of 13 in its area (BIOME_FIXES, late): snowy_slopes → frozen_peaks 13.
 - Johto: biome fix 'Mt. Silver south foot': 2 tiles changed of 45 in its area (BIOME_FIXES, late): snowy_taiga → taiga 2.
@@ -847,19 +850,30 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Hoenn: land extension Ever Grande cliffs: 3 tiles of terralith:lush_valley added (LAND_EXTENSIONS).
 - Hoenn: land extension Mirage Island: 0 tiles raised to meet it.
 - Hoenn: land extension Mirage Island: 9 tiles of terralith:mirage_isles added (LAND_EXTENSIONS).
+- Hoenn: land extension Ever Grande landing: 2 tiles raised to meet it.
+- Hoenn: land extension Ever Grande landing: 2 tiles of minecraft:plains added (LAND_EXTENSIONS).
+- Hoenn: land extension Hoenn League cliff: 1 tiles raised to meet it.
+- Hoenn: land extension Hoenn League cliff: 22 tiles of terralith:rocky_mountains added (LAND_EXTENSIONS).
+- Hoenn: land extension Sootopolis volcano: 2 tiles raised to meet it.
+- Hoenn: land extension Sootopolis volcano: 10 tiles of terralith:rocky_mountains added (LAND_EXTENSIONS).
+- Hoenn: land extension Ever Grande ridge: 12 tiles raised to meet it.
+- Hoenn: land extension Ever Grande ridge: 4 tiles of terralith:rocky_mountains added (LAND_EXTENSIONS).
 - Hoenn: wetland 'Route 118 river mouth': 11 tiles in the area, 13 tiles lowered (to level 0 inside, stepping up one level per tile around it) (ELEVATION_FIXES).
+- Hoenn: ridge 'Mt. Chimney crater rim': 27 tiles raised (to level 9 inside, one level less per tile around it) (ELEVATION_FIXES).
+- Hoenn: ridge 'Ever Grande ridge': 12 tiles raised (to level 6 inside, one level less per tile around it) (ELEVATION_FIXES).
+- Hoenn: ridge 'Hoenn League cliff': 16 tiles raised (to level 6 inside, one level less per tile around it) (ELEVATION_FIXES).
+- Hoenn: ridge 'Ever Grande landing': 5 tiles raised (to level 3 inside, one level less per tile around it) (ELEVATION_FIXES).
 - Hoenn: Rustboro uses the city build rustboro instead of its village.
 - Hoenn: Slateport uses the city build slateport instead of its village.
 - Hoenn: Mauville uses the city build mauville instead of its village.
 - Hoenn: Lilycove uses the city build lilycove instead of its village.
 - Hoenn: Pacifidlog is a floating town on 4 sea tiles (cobbleregions:pokecenter); no land raised.
 - Hoenn: tunnel '116 / Rusturf' mostly runs under low ground (0/4 tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.
-- Hoenn: tunnel 'Victory Road' mostly runs under low ground (1/2 tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.
 - Hoenn: Route 103 west bent through lower ground (up to 52 blocks, VALLEY_SEEK).
 - Hoenn: Route 104 bent through lower ground (up to 49 blocks, VALLEY_SEEK).
 - Hoenn: Route 110 bent through lower ground (up to 93 blocks, VALLEY_SEEK).
 - Hoenn: Route 111 bent through lower ground (up to 123 blocks, VALLEY_SEEK).
-- Hoenn: Route 112 bent through lower ground (up to 144 blocks, VALLEY_SEEK).
+- Hoenn: Route 112 bent through lower ground (up to 130 blocks, VALLEY_SEEK).
 - Hoenn: Route 113 bent through lower ground (up to 144 blocks, VALLEY_SEEK).
 - Hoenn: Route 114–115 bent through lower ground (up to 94 blocks, VALLEY_SEEK).
 - Hoenn: Route 118 crosses 4 tiles of open sea; no road there.
@@ -870,7 +884,7 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Hoenn: Desert Ruins Route 111 moved 1 tile(s) off a town/road/water tile.
 - Hoenn: raised a small island for Island Cave.
 - Hoenn: Island Cave Route 105 (cobbleverse:legendary/regice) moved to Island Cave (LEGENDARY_MOVES).
-- Hoenn: Seafloor Cavern awakening chamber (cobbleverse:legendary/kyogre) placed on open water (a sea structure, 7 tiles from the nearest sea route), 12 tile(s) from its atlas spot.
+- Hoenn: Seafloor Cavern awakening chamber (cobbleverse:legendary/kyogre) placed on open water (a sea structure, 13 tiles from the nearest sea route), 15 tile(s) from its atlas spot.
 - Hoenn: Crescent Isle (cobbleverse:crescent_isle) placed on open water (a sea structure, 2 tiles from the nearest sea route), 6 tile(s) from its atlas spot.
 - Hoenn: League / Victory Road moved 1 tile(s) off a town/road/water tile.
 - Hoenn: Granite Cave cavern deepened from 42 to 50 blocks for its 18-block roof.
@@ -885,24 +899,24 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Hoenn: New Mauville: entrance passage surfaces by Route 110 (access).
 - Hoenn: Scorched Slab: entrance passage surfaces by Route 120–121 (access).
 - Hoenn: 8 cavern entrance passage(s) (cave_connectors).
-- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 111 5, Route 112 8, Route 113 14, Route 114–115 42, Route 123 9
-- Hoenn: Surf routes kept open: 14 tiles turned to water beside 117 W tiles, 9 shore tiles lowered (ensure_surf_water).
-- Switchbacks (SWITCHBACK_GRADE): Route 111 (2), Route 112 (3), Route 113 (6), Route 114–115 (3), Route 117 (2), Route 120–121 (1)
-- Hoenn: biome fix 'Hoenn temperate specks': 94 tiles changed of 497 in its area (BIOME_FIXES): birch_forest → forest 38, flower_forest → forest 13, shrubland → hot_shrubland 11, meadow → hot_shrubland 11, mushroom_fields → dark_forest 9, savanna → plains 4, savanna_plateau → plains 4, sunflower_plains → forest 2, blooming_valley → forest 2.
-- Hoenn: biome fix 'Hoenn mesa specks': 33 tiles changed of 497 in its area (BIOME_FIXES): desert_canyon → desert 8, badlands → desert 5, wooded_badlands → desert 5, white_cliffs → desert 5, bryce_canyon → desert 4, red_oasis → desert 4, brushland → desert 2.
-- Hoenn: biome fix 'Hoenn rainforest specks': 42 tiles changed of 497 in its area (BIOME_FIXES): cloud_forest → jungle 18, bamboo_jungle → jungle 9, amethyst_rainforest → jungle 8, savanna_slopes → sparse_jungle 6, orchid_swamp → jungle 1.
-- Hoenn: biome fix 'Hoenn rock specks': 13 tiles changed of 497 in its area (BIOME_FIXES): volcanic_crater → forested_highlands 9, rocky_mountains → windswept_savanna 4.
+- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 111 6, Route 112 5, Route 113 21, Route 114–115 42, Route 123 9
+- Hoenn: Surf routes kept open: 16 tiles turned to water beside 126 W tiles, 10 shore tiles lowered (ensure_surf_water).
+- Switchbacks (SWITCHBACK_GRADE): Route 111 (2), Route 112 (2), Route 113 (8), Route 114–115 (3), Route 117 (2), Route 120–121 (1)
+- Hoenn: biome fix 'Hoenn temperate specks': 93 tiles changed of 534 in its area (BIOME_FIXES): birch_forest → forest 38, flower_forest → forest 13, shrubland → hot_shrubland 11, meadow → hot_shrubland 10, mushroom_fields → dark_forest 9, savanna → plains 4, savanna_plateau → plains 4, sunflower_plains → forest 2, blooming_valley → forest 2.
+- Hoenn: biome fix 'Hoenn mesa specks': 33 tiles changed of 534 in its area (BIOME_FIXES): desert_canyon → desert 8, badlands → desert 5, wooded_badlands → desert 5, white_cliffs → desert 5, bryce_canyon → desert 4, red_oasis → desert 4, brushland → desert 2.
+- Hoenn: biome fix 'Hoenn rainforest specks': 42 tiles changed of 534 in its area (BIOME_FIXES): cloud_forest → jungle 18, bamboo_jungle → jungle 9, amethyst_rainforest → jungle 8, savanna_slopes → sparse_jungle 6, orchid_swamp → jungle 1.
+- Hoenn: biome fix 'Hoenn rock specks': 49 tiles changed of 534 in its area (BIOME_FIXES): rocky_mountains → windswept_savanna 40, volcanic_crater → forested_highlands 9.
 - Hoenn: biome fix 'Petalburg Woods': 14 tiles changed of 27 in its area (BIOME_FIXES): rocky_jungle → dark_forest 8, forest → dark_forest 5, sparse_jungle → dark_forest 1.
 - Hoenn: biome fix 'Routes 101-103 grass': 22 tiles changed of 22 in its area (BIOME_FIXES): forest → plains 16, jungle → plains 6.
 - Hoenn: biome fix 'Route 110 grass': 12 tiles changed of 22 in its area (BIOME_FIXES): jungle → plains 7, forest → plains 5.
 - Hoenn: biome fix 'Route 116 hills': 8 tiles changed of 38 in its area (BIOME_FIXES): volcanic_peaks → forested_highlands 8.
-- Hoenn: biome fix 'Route 111 desert': 32 tiles changed of 66 in its area (BIOME_FIXES): jungle → desert 10, rocky_jungle → desert 8, sparse_jungle → desert 8, hot_shrubland → desert 5, ashen_savanna → desert 1.
+- Hoenn: biome fix 'Route 111 desert': 32 tiles changed of 65 in its area (BIOME_FIXES): jungle → desert 10, rocky_jungle → desert 8, sparse_jungle → desert 8, hot_shrubland → desert 5, ashen_savanna → desert 1.
 - Hoenn: biome fix 'Route 113 and Fallarbor ash': 18 tiles changed of 35 in its area (BIOME_FIXES): forested_highlands → ashen_savanna 12, hot_shrubland → ashen_savanna 5, sparse_jungle → ashen_savanna 1.
-- Hoenn: biome fix 'Lavaridge ash': 3 tiles changed of 3 in its area (BIOME_FIXES): forested_highlands → ashen_savanna 3.
+- Hoenn: biome fix 'Lavaridge ash': 5 tiles changed of 5 in its area (BIOME_FIXES): hot_shrubland → ashen_savanna 3, forested_highlands → ashen_savanna 2.
 - Hoenn: biome fix 'Mt. Chimney east flank': 9 tiles changed of 17 in its area (BIOME_FIXES): desert → ashen_savanna 9.
-- Hoenn: biome fix 'Mt. Chimney crater': 16 tiles changed of 19 in its area (BIOME_FIXES): volcanic_peaks → volcanic_crater 16.
+- Hoenn: biome fix 'Mt. Chimney crater': 17 tiles changed of 24 in its area (BIOME_FIXES): volcanic_peaks → volcanic_crater 17.
 - Hoenn: biome fix 'Route 114 grass': 10 tiles changed of 48 in its area (BIOME_FIXES): ashen_savanna → hot_shrubland 10.
-- Hoenn: biome fix 'Route 114 rocky hills': 3 tiles changed of 17 in its area (BIOME_FIXES): hot_shrubland → windswept_savanna 2, ashen_savanna → windswept_savanna 1.
+- Hoenn: biome fix 'Route 114 rocky hills': 3 tiles changed of 18 in its area (BIOME_FIXES): hot_shrubland → windswept_savanna 2, ashen_savanna → windswept_savanna 1.
 - Hoenn: biome fix 'Route 123 and Route 118 east': 27 tiles changed of 28 in its area (BIOME_FIXES): forest → sparse_jungle 15, jungle → sparse_jungle 12.
 - Hoenn: biome fix 'Route 119 rainforest': 3 tiles changed of 36 in its area (BIOME_FIXES): hot_shrubland → jungle 2, sparse_jungle → jungle 1.
 - Hoenn: biome fix 'Fortree rocky jungle': 11 tiles changed of 17 in its area (BIOME_FIXES): jungle → rocky_jungle 11.
@@ -911,23 +925,23 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Hoenn: biome fix 'Dewford island': 9 tiles changed of 9 in its area (BIOME_FIXES): mirage_isles → sparse_jungle 7, jungle → sparse_jungle 1, hot_shrubland → sparse_jungle 1.
 - Hoenn: biome fix 'Route 118 mangroves': 16 tiles changed of 16 in its area (BIOME_FIXES): sparse_jungle → mangrove_swamp 9, cloud_forest → mangrove_swamp 3, jungle → mangrove_swamp 2, forest → mangrove_swamp 2.
 - Hoenn: wetland 'Route 118 river mouth': 2 shallow pools (ELEVATION_FIXES).
-- Hoenn: biome smoothing (SMOOTHING): elevation band 9 tiles, near-duplicates consolidated 37 tiles, majority filter 46 tiles, small patches merged 15 tiles, slivers 2 tiles, regrown to keep every biome 31 tiles. Before: 62 patches, median 3.0 tiles, largest 60, 52 under the 16-tile minimum patch; after: 41 patches, median 4 tiles, largest 60, 28 under the 16-tile minimum patch.
+- Hoenn: biome smoothing (SMOOTHING): elevation band 9 tiles, near-duplicates consolidated 37 tiles, majority filter 48 tiles, small patches merged 5 tiles, slivers 2 tiles, regrown to keep every biome 31 tiles. Before: 71 patches, median 3 tiles, largest 60, 60 under the 16-tile minimum patch; after: 49 patches, median 4 tiles, largest 60, 35 under the 16-tile minimum patch.
 - Hoenn: altitude rule (HIGH_BIOMES): 0 tiles of cold/high-mountain biome below its band changed.
-- Hoenn: biome fix 'Route 117 flower gardens': 7 tiles changed of 7 in its area (BIOME_FIXES, late): forest → flower_forest 6, hot_shrubland → flower_forest 1.
-- Hoenn: biome fix 'Hoenn Safari Zone': 8 tiles changed of 8 in its area (BIOME_FIXES, late): jungle → savanna 8.
+- Hoenn: biome fix 'Route 117 flower gardens': 7 tiles changed of 7 in its area (BIOME_FIXES, late): hot_shrubland → flower_forest 5, forest → flower_forest 2.
+- Hoenn: biome fix 'Hoenn Safari Zone': 8 tiles changed of 8 in its area (BIOME_FIXES, late): jungle → savanna 6, rocky_jungle → savanna 2.
 - Hoenn: biome fix 'Mt. Pyre rock': 14 tiles changed of 14 in its area (BIOME_FIXES, late): mirage_isles → stony_peaks 7, cloud_forest → stony_peaks 5, beach → stony_peaks 2.
-- Hoenn: biome fix 'Weather Institute rainforest': 18 tiles changed of 23 in its area (BIOME_FIXES, late): rocky_jungle → amethyst_rainforest 10, beach → amethyst_rainforest 7, jungle → amethyst_rainforest 1.
+- Hoenn: biome fix 'Weather Institute rainforest': 18 tiles changed of 23 in its area (BIOME_FIXES, late): rocky_jungle → amethyst_rainforest 11, beach → amethyst_rainforest 7.
 - Hoenn: biome fix 'Fortree jungle': 28 tiles changed of 31 in its area (BIOME_FIXES, late): desert → jungle 28.
-- Hoenn: biome fix 'Fortree hillside leftovers': 6 tiles changed of 36 in its area (BIOME_FIXES, late): rocky_jungle → jungle 6.
-- Hoenn: biome fix 'Route 116 rocky jungle': 29 tiles changed of 48 in its area (BIOME_FIXES, late): forested_highlands → rocky_jungle 29.
+- Hoenn: biome fix 'Fortree hillside leftovers': 3 tiles changed of 36 in its area (BIOME_FIXES, late): rocky_jungle → jungle 3.
+- Hoenn: biome fix 'Route 116 rocky jungle': 32 tiles changed of 46 in its area (BIOME_FIXES, late): forested_highlands → rocky_jungle 32.
 - Hoenn: biome fix 'Route 119 south foot': 16 tiles changed of 23 in its area (BIOME_FIXES, late): sparse_jungle → jungle 16.
-- Hoenn: biome fix 'Jagged Pass west slopes': 16 tiles changed of 16 in its area (BIOME_FIXES, late): rocky_jungle → savanna_plateau 10, windswept_savanna → savanna_plateau 3, hot_shrubland → savanna_plateau 2, ashen_savanna → savanna_plateau 1.
-- Hoenn: biome fix 'Route 112 slopes': 16 tiles changed of 21 in its area (BIOME_FIXES, late): hot_shrubland → savanna_slopes 5, forest → savanna_slopes 5, ashen_savanna → savanna_slopes 3, volcanic_peaks → savanna_slopes 3.
+- Hoenn: biome fix 'Jagged Pass west slopes': 15 tiles changed of 15 in its area (BIOME_FIXES, late): rocky_jungle → savanna_plateau 11, windswept_savanna → savanna_plateau 2, ashen_savanna → savanna_plateau 2.
+- Hoenn: biome fix 'Route 112 slopes': 11 tiles changed of 15 in its area (BIOME_FIXES, late): ashen_savanna → savanna_slopes 5, hot_shrubland → savanna_slopes 4, volcanic_peaks → savanna_slopes 2.
 - Hoenn: biome fix 'Route 111 north rocks': 12 tiles changed of 19 in its area (BIOME_FIXES, late): ashen_savanna → desert_canyon 12.
 - Hoenn: biome fix 'Mt. Chimney east cliffs': 15 tiles changed of 27 in its area (BIOME_FIXES, late): desert → bryce_canyon 8, ashen_savanna → bryce_canyon 7.
 - Hoenn: biome fix 'Route 111 east lush edge': 16 tiles changed of 16 in its area (BIOME_FIXES, late): jungle → lush_desert 9, desert → lush_desert 7.
 - Hoenn: biome fix 'Route 119 bamboo grove': 16 tiles changed of 17 in its area (BIOME_FIXES, late): jungle → bamboo_jungle 16.
-- Hoenn: biome fix 'Mt. Chimney ash ring': 22 tiles changed of 56 in its area (BIOME_FIXES, late): desert_canyon → ashen_savanna 11, bryce_canyon → ashen_savanna 11.
+- Hoenn: biome fix 'Mt. Chimney ash ring': 22 tiles changed of 60 in its area (BIOME_FIXES, late): desert_canyon → ashen_savanna 11, bryce_canyon → ashen_savanna 11.
 - Hoenn: 23 river points lowered to their ground (at most 6 blocks).
 - Hoenn: 2 river points out at sea past a mouth dropped.
 - Sinnoh: narrow (1-2 tile) water line of 12 atlas tiles (atlas rows 39-45, cols 65-68) converted to a river.
@@ -946,17 +960,23 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Sinnoh: land extension Iron Island: 3 tiles of minecraft:windswept_gravelly_hills added (LAND_EXTENSIONS).
 - Sinnoh: land extension Fullmoon Island: 0 tiles raised to meet it.
 - Sinnoh: land extension Fullmoon Island: 4 tiles of terralith:moonlight_grove added (LAND_EXTENSIONS).
+- Sinnoh: land extension Victory Road landing: 4 tiles raised to meet it.
+- Sinnoh: land extension Victory Road landing: 11 tiles of minecraft:plains added (LAND_EXTENSIONS).
+- Sinnoh: land extension Pokémon League cliff: 12 tiles raised to meet it.
+- Sinnoh: land extension Pokémon League cliff: 2 tiles of terralith:rocky_mountains added (LAND_EXTENSIONS).
 - Sinnoh: wetland 'Great Marsh wetland': 110 tiles in the area, 79 tiles lowered (to level 0 inside, stepping up one level per tile around it) (ELEVATION_FIXES).
 - Sinnoh: ridge 'Veilstone rock rim': 19 tiles raised (to level 4 inside, one level less per tile around it) (ELEVATION_FIXES).
-- Sinnoh: ridge 'Oreburgh Gate ridge': 21 tiles raised (to level 4 inside, one level less per tile around it) (ELEVATION_FIXES).
+- Sinnoh: ridge 'Oreburgh Gate ridge': 35 tiles raised (to level 5 inside, one level less per tile around it) (ELEVATION_FIXES).
+- Sinnoh: ridge 'Victory Road ridge': 19 tiles raised (to level 6 inside, one level less per tile around it) (ELEVATION_FIXES).
+- Sinnoh: ridge 'Pokémon League cliff': 5 tiles raised (to level 6 inside, one level less per tile around it) (ELEVATION_FIXES).
 - Sinnoh: Jubilife uses the city build jubilife instead of its village.
 - Sinnoh: Hearthome uses the city build hearthome instead of its village.
 - Sinnoh: Veilstone uses the city build veilstone instead of its village.
 - Sinnoh: the Oreburgh Gate stretch of route 203 is a cave route (throughCave).
 - Sinnoh: the Ravaged Path stretch of route 204–205 is a cave route (throughCave).
-- Sinnoh: tunnel '203 / Oreburgh Gate' mostly runs under low ground (0/4 tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.
 - Sinnoh: tunnel '204–205 / Ravaged Path' mostly runs under low ground (0/3 tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.
 - Sinnoh: Route 201 bent through lower ground (up to 44 blocks, VALLEY_SEEK).
+- Sinnoh: Route 203 (2) bent through lower ground (up to 70 blocks, VALLEY_SEEK).
 - Sinnoh: Route 204–205 (2) bent through lower ground (up to 140 blocks, VALLEY_SEEK).
 - Sinnoh: Route 210 bent through lower ground (up to 134 blocks, VALLEY_SEEK).
 - Sinnoh: Route 212 bent through lower ground (up to 112 blocks, VALLEY_SEEK).
@@ -987,9 +1007,9 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Sinnoh: Turnback Cave: entrance passage surfaces by Route 214 (access).
 - Sinnoh: Iron Island: entrance passage surfaces by island (access).
 - Sinnoh: boat route from Canalave to Iron Island: 16 sea tiles (boatFrom).
-- Sinnoh: 13 cavern entrance passage(s) (cave_connectors).
-- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 210 4, Route 212 8, Route 216–217 (2) 8, Route 223 2, Route 226–229 78
-- Sinnoh: Surf routes kept open: 8 tiles turned to water beside 27 W tiles, 0 shore tiles lowered (ensure_surf_water).
+- Sinnoh: 12 cavern entrance passage(s) (cave_connectors).
+- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 210 4, Route 212 8, Route 216–217 (2) 8, Route 226–229 78
+- Sinnoh: Surf routes kept open: 8 tiles turned to water beside 27 W tiles, 3 shore tiles lowered (ensure_surf_water).
 - Switchbacks (SWITCHBACK_GRADE): Route 209 (1), Route 210 (2), Route 216–217 (2) (6), Route 226–229 (1)
 - Sinnoh: biome fix 'Great Marsh': 19 tiles changed of 53 in its area (BIOME_FIXES): forest → swamp 9, meadow → swamp 5, valley_clearing → swamp 5.
 - Sinnoh: biome fix 'Pastoria south marsh': 39 tiles changed of 41 in its area (BIOME_FIXES): old_growth_spruce_taiga → swamp 25, birch_forest → swamp 13, forest → swamp 1.
@@ -1007,7 +1027,7 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Sinnoh: biome fix 'Eterna Forest': 10 tiles changed of 28 in its area (BIOME_FIXES): forest → dark_forest 9, old_growth_spruce_taiga → dark_forest 1.
 - Sinnoh: biome fix 'Old Chateau grounds': 9 tiles changed of 9 in its area (BIOME_FIXES): old_growth_birch_forest → pale_garden 5, dark_forest → pale_garden 3, old_growth_spruce_taiga → pale_garden 1.
 - Sinnoh: biome fix 'Floaroma meadow': 9 tiles changed of 11 in its area (BIOME_FIXES): taiga → flower_forest 5, sunflower_plains → flower_forest 2, old_growth_spruce_taiga → flower_forest 1, valley_clearing → flower_forest 1.
-- Sinnoh: biome fix 'Oreburgh rim rock': 10 tiles changed of 23 in its area (BIOME_FIXES): siberian_grove → stony_peaks 8, alpine_highlands → stony_peaks 2.
+- Sinnoh: biome fix 'Oreburgh rim rock': 6 tiles changed of 17 in its area (BIOME_FIXES): siberian_grove → stony_peaks 6.
 - Sinnoh: biome fix 'Oreburgh rim shield': 1 tiles changed of 2 in its area (BIOME_FIXES): siberian_grove → shield 1.
 - Sinnoh: biome fix 'North of Eterna lowland': 5 tiles changed of 20 in its area (BIOME_FIXES): wintry_lowlands → birch_taiga 5.
 - Sinnoh: biome fix 'Eterna snowy-badlands speck': 1 tiles changed of 6 in its area (BIOME_FIXES): snowy_badlands → rocky_mountains 1.
@@ -1026,8 +1046,8 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Sinnoh: biome fix 'Route 222 and Sunyshore beach': 19 tiles changed of 26 in its area (BIOME_FIXES): steppe → beach 14, shrubland → beach 3, birch_taiga → beach 2.
 - Sinnoh: biome fix 'Route 210 north highlands': 18 tiles changed of 49 in its area (BIOME_FIXES): valley_clearing → temperate_highlands 18.
 - Sinnoh: biome fix 'Route 210 north foot': 11 tiles changed of 14 in its area (BIOME_FIXES): valley_clearing → meadow 11.
-- Sinnoh: biome fix 'Victory Road foot': 18 tiles changed of 21 in its area (BIOME_FIXES): valley_clearing → plains 18.
-- Sinnoh: biome fix 'Route 224': 31 tiles changed of 57 in its area (BIOME_FIXES): birch_forest → forest 31.
+- Sinnoh: biome fix 'Victory Road foot': 18 tiles changed of 32 in its area (BIOME_FIXES): valley_clearing → plains 18.
+- Sinnoh: biome fix 'Route 224': 31 tiles changed of 59 in its area (BIOME_FIXES): birch_forest → forest 31.
 - Sinnoh: biome fix 'Route 224 Gracidea meadow': 10 tiles changed of 10 in its area (BIOME_FIXES): forest → blooming_valley 10.
 - Sinnoh: biome fix 'Veilstone rock': 27 tiles changed of 51 in its area (BIOME_FIXES): steppe → shield 27.
 - Sinnoh: biome fix 'Veilstone rim rock': 7 tiles changed of 7 in its area (BIOME_FIXES): forest → stony_peaks 3, taiga → stony_peaks 3, shield → stony_peaks 1.
@@ -1036,11 +1056,11 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Sinnoh: biome fix 'Battle Zone lush specks': 3 tiles changed of 127 in its area (BIOME_FIXES): lush_valley → taiga 3.
 - Sinnoh: biome fix 'Route 205-206 slopes': 18 tiles changed of 29 in its area (BIOME_FIXES): valley_clearing → forested_highlands 18.
 - Sinnoh: wetland 'Great Marsh wetland': 9 shallow pools (ELEVATION_FIXES).
-- Sinnoh: biome smoothing (SMOOTHING): elevation band 11 tiles, near-duplicates consolidated 173 tiles, majority filter 311 tiles, small patches merged 72 tiles, slivers 11 tiles, regrown to keep every biome 114 tiles. Before: 198 patches, median 4.0 tiles, largest 92, 164 under the 16-tile minimum patch; after: 89 patches, median 16 tiles, largest 129, 43 under the 16-tile minimum patch.
-- Sinnoh: altitude rule (HIGH_BIOMES): 13 tiles of cold/high-mountain biome below its band changed: frozen_peaks → snowy_cherry_grove 6, stony_peaks → shield 3, snowy_slopes → snowy_plains 2, glacial_chasm → snowy_cherry_grove 1, jagged_peaks → forested_highlands 1.
+- Sinnoh: biome smoothing (SMOOTHING): elevation band 16 tiles, near-duplicates consolidated 169 tiles, majority filter 313 tiles, small patches merged 78 tiles, slivers 13 tiles, regrown to keep every biome 117 tiles. Before: 198 patches, median 4.0 tiles, largest 92, 163 under the 16-tile minimum patch; after: 96 patches, median 15.0 tiles, largest 127, 50 under the 16-tile minimum patch.
+- Sinnoh: altitude rule (HIGH_BIOMES): 17 tiles of cold/high-mountain biome below its band changed: frozen_peaks → snowy_cherry_grove 5, jagged_peaks → forested_highlands 5, stony_peaks → shield 3, snowy_slopes → snowy_plains 2, glacial_chasm → snowy_plains 1, glacial_chasm → snowy_cherry_grove 1.
 - Sinnoh: biome fix 'Snowpoint snowy shore': 9 tiles changed of 9 in its area (BIOME_FIXES, late): ice_marsh → snowy_beach 6, snowy_taiga → snowy_beach 2, snowy_plains → snowy_beach 1.
 - Sinnoh: biome fix 'Snow belt regrowth cleanup': 10 tiles changed of 232 in its area (BIOME_FIXES, late): moonlight_valley → wintry_lowlands 7, ice_spikes → glacial_chasm 3.
-- Sinnoh: 12 river points lowered to their ground (at most 12 blocks).
+- Sinnoh: 13 river points lowered to their ground (at most 12 blocks).
 - Sinnoh: 3 river points out at sea past a mouth dropped.
 - Unova: narrow (1-2 tile) water line of 12 atlas tiles (atlas rows 28-31, cols 43-49) converted to a river.
 - Unova: narrow (1-2 tile) water line of 8 atlas tiles (atlas rows 64-66, cols 43-49) converted to a river.
@@ -1099,7 +1119,6 @@ Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the mini
 - Unova: placed as on the world map, 1.00x the map's distance from Kanto + Johto (2,000+ blocks of ocean).
 - Sinnoh: placed as on the world map, 1.22x the map's distance from Kanto + Johto (2,000+ blocks of ocean).
 - Hoenn: Route 103 lookout moved out of a city's suburb band to tile [29, 23].
-- Sinnoh: Oreburgh Mine (2) moved out of a city's suburb band to tile [56, 20].
 - Johto: cave biome Mt. Mortar dripstone: minecraft:dripstone_caves under a 536-block circle (CAVE_BIOMES).
 - Kanto: cave biome Mt. Moon dripstone: minecraft:dripstone_caves under a 192-block circle (CAVE_BIOMES).
 - Hoenn: cave biome Fiery Path: minecraft:sulfur_caves under a 487-block circle (CAVE_BIOMES).

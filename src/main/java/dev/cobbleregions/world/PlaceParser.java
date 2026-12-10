@@ -53,6 +53,7 @@ public final class PlaceParser {
             Town t = new Town(name, village, inserts, strings(o, "allow"));
             t.maxBuildings = (int) num(o, "maxBuildings", 0);
             t.require = strings(o, "require");
+            t.overSea = (int) num(o, "overSea", 0);
             t.big = "big city".equals(str(o, "kind", ""));
             t.city = str(o, "city", null);
             t.hasGym = o.has("gym") && !o.get("gym").isJsonNull();
@@ -237,6 +238,10 @@ public final class PlaceParser {
             }
             List<int[]> path = host.path(o, placesName + " route " + name);
             if (path.isEmpty()) continue;
+            if (o.has("center")) {   // true, or "red" for the red-roofed Center
+                host.centerRoutes.add(name);
+                if ("red".equals(o.get("center").getAsString())) host.redCenters.add(name);
+            }
             List<double[]> nodes = new ArrayList<>();
             List<Object> anchors = new ArrayList<>();
             // Lead into the town at each end, so the road meets its edge.
@@ -291,6 +296,35 @@ public final class PlaceParser {
             for (int[] rc : path) if (name.equals(host.owner[rc[0] * host.lm.cols + rc[1]])) host.owner[rc[0] * host.lm.cols + rc[1]] = road;
         }
         return specs;
+    }
+
+    /** Part of the constructor: the places file's "waterfalls": each with the levelled shelf its stream runs off. */
+    void parseWaterfalls(JsonObject places) {
+        for (JsonElement e : arr(places, "waterfalls")) {
+            JsonObject o = e.getAsJsonObject();
+            Waterfall w = new Waterfall(str(o, "name", "Waterfall"), (int) Math.floor(host.lm.originX + num(o, "x", 0)),
+                    (int) Math.floor(host.lm.originZ + num(o, "z", 0)), host.seaLevel() + (int) num(o, "height", 30) + 1);
+            List<double[]> cs = new ArrayList<>();
+            for (JsonElement ce : arr(o, "shelf")) {
+                JsonArray ca = ce.getAsJsonArray();
+                cs.add(new double[]{w.x() + ca.get(0).getAsDouble(), w.z() + ca.get(1).getAsDouble(), ca.get(2).getAsDouble()});
+            }
+            if (cs.isEmpty()) continue;
+            LandPad pad = new LandPad(w.name(), cs.toArray(new double[0][]), num(o, "blend", 32));
+            host.landPads.add(pad);
+            host.padHeights.put(pad.group, w.top());
+            host.waterfalls.add(w);
+        }
+    }
+
+    /** Part of the constructor: the places file's "craters" ("floor" and "pool": [x, z, radius] in blocks). */
+    void parseCraters(JsonObject places) {
+        for (JsonElement e : arr(places, "craters")) {
+            JsonObject o = e.getAsJsonObject();
+            JsonArray f = o.getAsJsonArray("floor"), p = o.getAsJsonArray("pool");
+            host.craters.add(new Crater(str(o, "name", "Crater"), host.lm.originX + f.get(0).getAsDouble(), host.lm.originZ + f.get(1).getAsDouble(), f.get(2).getAsDouble(),
+                    host.lm.originX + p.get(0).getAsDouble(), host.lm.originZ + p.get(1).getAsDouble(), p.get(2).getAsDouble(), host.seaLevel()));
+        }
     }
 
     /** Part of the constructor: the places file's "landmarks". */

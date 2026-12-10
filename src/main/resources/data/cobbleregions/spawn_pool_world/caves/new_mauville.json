@@ -19,6 +19,21 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "new_mauville-electrode",
+   "type": "pokemon",
+   "pokemon": "electrode",
+   "bucket": "common",
+   "level": "30-49",
+   "weight": 22.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "new_mauville-magnemite",
    "type": "pokemon",
    "pokemon": "magnemite",
@@ -37,9 +52,9 @@
    "id": "new_mauville-magneton",
    "type": "pokemon",
    "pokemon": "magneton",
-   "bucket": "rare",
+   "bucket": "common",
    "level": "30-47",
-   "weight": 25.0,
+   "weight": 22.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"
@@ -49,12 +64,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "new_mauville-electrode",
+   "id": "new_mauville-magnezone",
    "type": "pokemon",
-   "pokemon": "electrode",
-   "bucket": "rare",
-   "level": "30-49",
-   "weight": 25.0,
+   "pokemon": "magnezone",
+   "bucket": "common",
+   "level": "42-54",
+   "weight": 10.12,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"
@@ -79,12 +94,72 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "new_mauville-eelektrik",
+   "type": "pokemon",
+   "pokemon": "eelektrik",
+   "bucket": "common",
+   "level": "39-44",
+   "weight": 11.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-eelektross",
+   "type": "pokemon",
+   "pokemon": "eelektross",
+   "bucket": "common",
+   "level": "49-54",
+   "weight": 5.06,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
    "id": "new_mauville-klink",
    "type": "pokemon",
    "pokemon": "klink",
    "bucket": "common",
    "level": "20-30",
    "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-klang",
+   "type": "pokemon",
+   "pokemon": "klang",
+   "bucket": "common",
+   "level": "38-44",
+   "weight": 11.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-klinklang",
+   "type": "pokemon",
+   "pokemon": "klinklang",
+   "bucket": "common",
+   "level": "49-54",
+   "weight": 5.06,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"
@@ -109,117 +184,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "new_mauville-charjabug",
-   "type": "pokemon",
-   "pokemon": "charjabug",
-   "bucket": "rare",
-   "level": "20-40",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/new_mauville"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "new_mauville-magnezone",
-   "type": "pokemon",
-   "pokemon": "magnezone",
-   "bucket": "ultra-rare",
-   "level": "42-54",
-   "weight": 12.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/new_mauville"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "new_mauville-vikavolt",
-   "type": "pokemon",
-   "pokemon": "vikavolt",
-   "bucket": "ultra-rare",
-   "level": "35-50",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/new_mauville"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "new_mauville-klinklang",
-   "type": "pokemon",
-   "pokemon": "klinklang",
-   "bucket": "ultra-rare",
-   "level": "49-54",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/new_mauville"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "new_mauville-klang",
-   "type": "pokemon",
-   "pokemon": "klang",
-   "bucket": "ultra-rare",
-   "level": "38-44",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/new_mauville"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "new_mauville-galvantula",
    "type": "pokemon",
    "pokemon": "galvantula",
-   "bucket": "ultra-rare",
+   "bucket": "common",
    "level": "36-47",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/new_mauville"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "new_mauville-eelektross",
-   "type": "pokemon",
-   "pokemon": "eelektross",
-   "bucket": "ultra-rare",
-   "level": "39-52",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/new_mauville"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "new_mauville-eelektrik",
-   "type": "pokemon",
-   "pokemon": "eelektrik",
-   "bucket": "ultra-rare",
-   "level": "39-44",
-   "weight": 2.0,
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"
@@ -233,8 +203,38 @@
    "type": "pokemon",
    "pokemon": "grubbin",
    "bucket": "rare",
-   "level": "20-30",
-   "weight": 2.5,
+   "level": "20-25",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-charjabug",
+   "type": "pokemon",
+   "pokemon": "charjabug",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/new_mauville"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "new_mauville-vikavolt",
+   "type": "pokemon",
+   "pokemon": "vikavolt",
+   "bucket": "rare",
+   "level": "35-50",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/new_mauville"

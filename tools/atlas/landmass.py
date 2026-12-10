@@ -704,6 +704,8 @@ class Landmass(PlacesMixin, CavesMixin, PortsMixin):
         strip = lambda d: {k: v for k, v in d.items() if k not in ('region',) and not k.startswith('_')}
         places = {'towns': [strip(t) for t in self.towns], 'routes': [strip(r) for r in self.routes] + [strip(r) for r in getattr(self, 'sea_routes', [])], 'caves': [strip(c) for c in self.caves],
                   'caverns': [strip(c) for c in self.caverns], 'rivers': [strip(r) for r in self.rivers], 'lakes': getattr(self, 'lakes', []),
-                  'landmarks': [strip(l) for l in self.landmarks], 'ports': [strip(p) for p in getattr(self, 'ports', [])], 'forks': getattr(self, 'forks', [])}
+                  'landmarks': [strip(l) for l in self.landmarks], 'ports': [strip(p) for p in getattr(self, 'ports', [])], 'forks': getattr(self, 'forks', []),
+                  **({'waterfalls': self.waterfalls} if getattr(self, 'waterfalls', None) else {}),
+                  **({'craters': self.craters} if getattr(self, 'craters', None) else {})}
         with open(os.path.join(out, slug + '.places.json'), 'w', encoding='utf-8') as f:
             json.dump(places, f, ensure_ascii=False, indent=1)
