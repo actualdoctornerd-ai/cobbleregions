@@ -12,33 +12,33 @@
   {
    "route": "Route 204",
    "side": "N",
-   "from": 52,
-   "to": 63,
+   "from": 50,
+   "to": 61,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Route 202",
    "side": "S",
-   "from": 52,
-   "to": 63,
+   "from": 50,
+   "to": 61,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Route 218",
    "side": "W",
-   "from": 102,
-   "to": 113,
+   "from": 100,
+   "to": 111,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Route 203",
    "side": "E",
-   "from": 102,
-   "to": 113,
-   "depth": 3,
+   "from": 100,
+   "to": 111,
+   "depth": 0,
    "gate": false
   }
  ],
@@ -158,5 +158,10 @@
   }
  ],
  "harbour": 0,
- "entities": 0
+ "paving": [
+  "minecraft:stone_bricks",
+  "minecraft:polished_andesite",
+  "minecraft:polished_deepslate"
+ ],
+ "entities": 142
 }

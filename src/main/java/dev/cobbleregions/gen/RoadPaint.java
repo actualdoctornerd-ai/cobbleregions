@@ -54,7 +54,7 @@ public final class RoadPaint {
         CobbleRegionsState s = CobbleRegionsState.get();
         dev.cobbleregions.gen.Cities.Plan city = surface == null && s != null ? dev.cobbleregions.gen.Cities.at(s, x, z, 8) : null;
         if (city != null) {
-            // Out of a city build: asphalt, then stone, then gravel, then the biome's own road, across its suburb band.
+            // Out of a city build: paving, then gravel, then the biome's own road, across its suburb band.
             surface = dev.cobbleregions.gen.Cities.roadSurface(s, x, z, h);
         } else if (surface == null && !cold) {
             // Paved near big cities, fading out to the biome's own road over 120-220 blocks from the city edge.

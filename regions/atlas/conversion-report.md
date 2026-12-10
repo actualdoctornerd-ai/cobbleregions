@@ -10,7 +10,7 @@ Each landmass has a 5-tile margin; where the atlas land runs off its frame it co
 | Kanto + Johto | 106 × 58 | 8,480 × 4,640 | -6400, -2320 | 20 | 28 | 22 | 12 | 5 | 2 | 38 |
 | Hoenn | 82 × 58 | 6,560 × 4,640 | -6080, 2720 | 16 | 15 | 10 | 8 | 9 | 3 | 34 |
 | Sinnoh | 70 × 70 | 5,600 × 5,600 | -9760, 8160 | 17 | 19 | 18 | 13 | 7 | 12 | 39 |
-| Unova | 76 × 70 | 6,080 × 5,600 | 5120, 0 | 19 | 18 | 13 | 8 | 10 | 7 | 17 |
+| Unova | 76 × 70 | 6,080 × 5,600 | 5120, 0 | 19 | 30 | 14 | 8 | 2 | 3 | 17 |
 
 ## Ocean between landmasses (closest coasts)
 
@@ -32,7 +32,7 @@ World spawn: Pallet Town, x=-960, z=560.
 | Violet (Johto) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, set:minecraft:villages | cobbleverse:valerio | — |
 | Azalea (Johto) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:raffaello | — |
 | Goldenrod (Johto) | big city, 24 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:chiara | cobbleverse:rocket_radio_tower |
-| Ecruteak (Johto) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/dark_mid, set:minecraft:villages | cobbleverse:angelo | cobbleverse:bell_tower, cobbleverse:burned_tower |
+| Ecruteak (Johto) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/dark_mid, set:minecraft:villages | cobbleverse:angelo | cobbleverse:bell_tower, cobbleverse:burned_tower, cobbleregions:infill_cherry_1, cobbleregions:infill_cherry_2, cobbleregions:infill_cherry_3, cobbleregions:infill_cherry_4, cobbleregions:infill_cherry_5, cobbleregions:infill_cherry_6, cobbleregions:infill_cherry_7, cobbleregions:infill_cherry_8, cobbleregions:infill_cherry_9, cobbleregions:infill_cherry_10 |
 | Olivine (Johto) | city, 12 tiles | 14 | bca:village/default_large, set:minecraft:villages | cobbleverse:jasmine | — |
 | Cianwood (Johto) | city, 16 tiles | 12 | bca:village/fighting_mid, set:minecraft:villages | cobbleverse:furio | — |
 | Mahogany (Johto) | town, 9 tiles | no cap | repurposed_structures:village_bamboo, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | cobbleverse:alfredo | — |
@@ -68,13 +68,13 @@ World spawn: Pallet Town, x=-960, z=560.
 | Jubilife (Sinnoh) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
 | Oreburgh (Sinnoh) | city, 16 tiles | no cap | repurposed_structures:village_mountains, bca:village/default_mid, set:minecraft:villages | cobbleverse:pedro | — |
 | Floaroma (Sinnoh) | town, 9 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Eterna (Sinnoh) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, set:minecraft:villages | cobbleverse:gardenia | cobbleverse:eterna_building |
+| Eterna (Sinnoh) | city, 16 tiles | no cap | repurposed_structures:village_cherry, bca:village/default_mid, set:minecraft:villages | cobbleverse:gardenia | cobbleregions:kit_shopflat, cobbleregions:kit_cafe, cobbleregions:kit_shopflat_b, cobbleregions:kit_cafe_b, cobbleverse:eterna_building, cobbleregions:infill_townhouses_a, cobbleregions:infill_shopflat_a, cobbleregions:infill_cafe_a, cobbleregions:infill_townhouses_b, cobbleregions:infill_shopflat_b, cobbleregions:infill_townhouses_c, cobbleregions:infill_cafe_b, cobbleregions:infill_shopflat_c |
 | Hearthome (Sinnoh) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:fannie | — |
 | Solaceon (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Celestic (Sinnoh) | town, 9 tiles | no cap | terralith:fortified_village, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Veilstone (Sinnoh) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | cobbleverse:marzia | cobbleverse:team_galactic_hq |
 | Pastoria (Sinnoh) | city, 16 tiles | no cap | repurposed_structures:village_swamp, bca:village/default_mid, set:minecraft:villages | cobbleverse:omar | — |
-| Sunyshore (Sinnoh) | city, 16 tiles | 10 | bca:village/default_mid, set:minecraft:villages | cobbleverse:corrado | cobbleregions:kit_shopflat, cobbleregions:kit_cafe, cobbleregions:kit_shopflat_b, cobbleregions:kit_cafe_b |
+| Sunyshore (Sinnoh) | city, 16 tiles | 10 | bca:village/default_mid, set:minecraft:villages | cobbleverse:corrado | cobbleregions:kit_shopflat, cobbleregions:kit_cafe, cobbleregions:kit_shopflat_b, cobbleregions:kit_cafe_b, cobbleregions:infill_townhouses_a, cobbleregions:infill_shopflat_a, cobbleregions:infill_cafe_a |
 | Canalave (Sinnoh) | city, 16 tiles | 15 | bca:village/default_large, set:minecraft:villages | cobbleverse:ferruccio | — |
 | Snowpoint (Sinnoh) | city, 16 tiles | no cap | minecraft:village_snowy, bca:village/default_mid, set:minecraft:villages | cobbleverse:bianca | — |
 | Fight Area (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
@@ -82,21 +82,21 @@ World spawn: Pallet Town, x=-960, z=560.
 | Resort Area (Sinnoh) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | terralith:valley_lodge |
 | Nuvema (Unova) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Accumula (Unova) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Striaton (Unova) | city, 9 tiles | 12 | bca:village/default_mid, set:minecraft:villages | — | — |
-| Nacrene (Unova) | city, 9 tiles | 12 | bca:village/default_mid, set:minecraft:villages | — | — |
+| Striaton (Unova) | city, 16 tiles | 12 | bca:village/default_mid, set:minecraft:villages | — | — |
+| Nacrene (Unova) | city, 16 tiles | 12 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Castelia (Unova) | big city, 16 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
 | Nimbasa (Unova) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
-| Driftveil (Unova) | city, 9 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
-| Mistralton (Unova) | city, 9 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
-| Icirrus (Unova) | city, 9 tiles | no cap | repurposed_structures:village_swamp, bca:village/default_mid, set:minecraft:villages | — | — |
+| Driftveil (Unova) | city, 16 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
+| Mistralton (Unova) | city, 16 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
+| Icirrus (Unova) | city, 16 tiles | no cap | repurposed_structures:village_swamp, bca:village/default_mid, set:minecraft:villages | — | — |
 | Opelucid (Unova) | big city, 36 tiles | no cap | bca:village/default_large, set:minecraft:villages | — | — |
 | Lacunosa (Unova) | town, 9 tiles | no cap | terralith:fortified_village, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Undella (Unova) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Black City / White Forest (Unova) | version site, 9 tiles | 13 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
+| Black City / White Forest (Unova) | version site, 25 tiles | 13 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Anville (Unova) | town, 9 tiles | 11 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Aspertia (Unova) | city, 9 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
+| Aspertia (Unova) | city, 16 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Floccesy (Unova) | town, 9 tiles | 12 | bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
-| Virbank (Unova) | city, 9 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
+| Virbank (Unova) | city, 16 tiles | 13 | bca:village/default_mid, set:minecraft:villages | — | — |
 | Lentimas (Unova) | town, 9 tiles | no cap | minecraft:village_desert, bca:village/default_mid, bca:village/default_small, set:minecraft:villages | — | — |
 | Humilau (Unova) | city, 9 tiles | no cap | repurposed_structures:village_swamp, bca:village/default_mid, set:minecraft:villages | — | — |
 
@@ -104,8 +104,8 @@ World spawn: Pallet Town, x=-960, z=560.
 
 - Johto: `cobbleverse:rocket_radio_tower` → Goldenrod, on its city plot (or beside the city if too big)
 - Kanto: `cobbleverse:team_rocket_tower` → Saffron, on its city plot (or beside the city if too big)
-- Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
 - Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
+- Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
 - Sinnoh: `cobbleverse:wind_plant` → Floaroma, landmark at tile [43, 20], 2 tile(s) from the town edge, outside the town surroundings (floral)
 
 Random copies of these are banned (structures.legendaryPatterns). The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.
@@ -129,9 +129,9 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 | Snowpoint (Sinnoh) | E | yes | yes | 0 | — | [10, 30] | moored boat (Cobble Regions) | — |
 | Fight Area (Sinnoh) | W | no | yes | 2 | — | [26, 44] | moored boat (Cobble Regions) | — |
 | Castelia (Unova) | S | yes | yes | 0 | — | [55, 41] | moored boat (Cobble Regions) | — |
-| Driftveil (Unova) | E | yes | yes | 1 | — | [38, 26] | — | — |
+| Driftveil (Unova) | E | yes | yes | 0 | — | [39, 27] | — | — |
 | Undella (Unova) | E | yes | yes | 0 | — | — | — | — |
-| Virbank (Unova) | E | no | yes | 3 | — | [49, 24] | moored boat (Cobble Regions) | — |
+| Virbank (Unova) | E | yes | yes | 0 | — | [50, 25] | moored boat (Cobble Regions) | — |
 | Humilau (Unova) | S | yes | yes | 1 | — | [19, 66] | — | — |
 
 ## Legendary sites and leagues placed
@@ -249,21 +249,21 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 - Sinnoh: Great Marsh observatory → `mega_showdown:observatory` at tile [61, 42]
 - Unova: Floccesy Ranch → `cobblemon:ruins/old_garden_ruins` at tile [45, 17]
 - Unova: Relic Castle ruins → `cobblemon:ruins/deserted_town_center_ruins` at tile [46, 39]
-- Unova: Relic Castle ruins (2) → `cobblemon:ruins/deserted_monument_ruins` at tile [44, 39]
-- Unova: Relic Castle ruins (3) → `cobblemon:ruins/sunscorched_shaded_ruins` at tile [46, 37]
-- Unova: Relic Castle ruins (4) → `cobblemon:ruins/deserted_tower_ruins` at tile [46, 41]
-- Unova: Dragonspiral Tower → `terralith:mage_tower_summer` at tile [16, 23]
-- Unova: Celestial Tower → `cobblemon:ruins/temperate_gimmi_tower` at tile [24, 17]
+- Unova: Relic Castle ruins (2) → `cobblemon:ruins/deserted_monument_ruins` at tile [46, 37]
+- Unova: Relic Castle ruins (3) → `cobblemon:ruins/sunscorched_shaded_ruins` at tile [46, 41]
+- Unova: Relic Castle ruins (4) → `cobblemon:ruins/deserted_tower_ruins` at tile [48, 39]
+- Unova: Dragonspiral Tower → `terralith:mage_tower_summer` at tile [15, 23]
+- Unova: Celestial Tower → `cobblemon:ruins/temperate_gimmi_tower` at tile [23, 17]
 - Unova: Abundant Shrine → `cobblemon:ruins/ancient_dais_ruins` at tile [34, 57]
 - Unova: Abundant Shrine (2) → `cobblemon:habitats/freshwater_pond` at tile [33, 56]
 - Unova: Entralink → `mega_showdown:wishing_weald` at tile [29, 40]
 - Unova: Strange House → `terralith:witch_hut` at tile [31, 55]
 - Unova: P2 Laboratory → `mega_showdown:observatory` at tile [64, 57]
 - Unova: Rumination Field → `cobblemon:ruins/toppled_pillars_ruins` at tile [47, 56]
-- Unova: Victory Road Trial Chamber → `minecraft:trial_chambers` at tile [15, 50]
+- Unova: Victory Road Trial Chamber → `minecraft:trial_chambers` at tile [15, 49]
 - Unova: Twist Mountain mine → `repurposed_structures:mineshaft_icy` at tile [25, 24]
-- Unova: N's Castle → `repurposed_structures:mansion_snowy` at tile [10, 52]
-- Unova: Dreamyard → `terralith:underground/old_refinery` at tile [47, 66]
+- Unova: N's Castle → `repurposed_structures:mansion_snowy` at tile [10, 51]
+- Unova: Dreamyard → `terralith:underground/old_refinery` at tile [46, 66]
 
 ## Ruins, cave dressing and other landmarks
 
@@ -440,32 +440,32 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Unova | Relic Castle | `repurposed_structures:mansion_desert` | [45, 37] | cavern floor, roof 36, depth 69 |
 | Unova | Floccesy Ranch | `cobblemon:ruins/old_garden_ruins` | [45, 17] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Unova | Relic Castle ruins | `cobblemon:ruins/deserted_town_center_ruins` | [46, 39] | at its atlas spot, 1 tile(s) from the atlas spot |
-| Unova | Relic Castle ruins (2) | `cobblemon:ruins/deserted_monument_ruins` | [44, 39] | cluster within 120 blocks of Relic Castle ruins |
-| Unova | Relic Castle ruins (3) | `cobblemon:ruins/sunscorched_shaded_ruins` | [46, 37] | cluster within 120 blocks of Relic Castle ruins |
-| Unova | Relic Castle ruins (4) | `cobblemon:ruins/deserted_tower_ruins` | [46, 41] | cluster within 120 blocks of Relic Castle ruins |
-| Unova | Dragonspiral Tower | `terralith:mage_tower_summer` | [16, 23] | at its atlas spot (anchor ground, depth 1) |
-| Unova | Celestial Tower | `cobblemon:ruins/temperate_gimmi_tower` | [24, 17] | at its atlas spot |
+| Unova | Relic Castle ruins (2) | `cobblemon:ruins/deserted_monument_ruins` | [46, 37] | cluster within 120 blocks of Relic Castle ruins |
+| Unova | Relic Castle ruins (3) | `cobblemon:ruins/sunscorched_shaded_ruins` | [46, 41] | cluster within 120 blocks of Relic Castle ruins |
+| Unova | Relic Castle ruins (4) | `cobblemon:ruins/deserted_tower_ruins` | [48, 39] | cluster within 120 blocks of Relic Castle ruins |
+| Unova | Dragonspiral Tower | `terralith:mage_tower_summer` | [15, 23] | at its atlas spot, 1 tile(s) from the atlas spot (anchor ground, depth 1) |
+| Unova | Celestial Tower | `cobblemon:ruins/temperate_gimmi_tower` | [23, 17] | at its atlas spot, 1 tile(s) from the atlas spot |
 | Unova | Abundant Shrine | `cobblemon:ruins/ancient_dais_ruins` | [34, 57] | at its atlas spot |
 | Unova | Abundant Shrine (2) | `cobblemon:habitats/freshwater_pond` | [33, 56] | cluster within 40 blocks of Abundant Shrine |
 | Unova | Entralink | `mega_showdown:wishing_weald` | [29, 40] | at its atlas spot |
 | Unova | Strange House | `terralith:witch_hut` | [31, 55] | at its atlas spot |
 | Unova | P2 Laboratory | `mega_showdown:observatory` | [64, 57] | on an island, 4 tile(s) from the atlas spot |
 | Unova | Rumination Field | `cobblemon:ruins/toppled_pillars_ruins` | [47, 56] | at its atlas spot, 1 tile(s) from the atlas spot |
-| Unova | Victory Road Trial Chamber | `minecraft:trial_chambers` | [15, 50] | at its atlas spot (anchor buried, depth 10) |
+| Unova | Victory Road Trial Chamber | `minecraft:trial_chambers` | [15, 49] | at its atlas spot, 1 tile(s) from the atlas spot (anchor buried, depth 10) |
 | Unova | Twist Mountain mine | `repurposed_structures:mineshaft_icy` | [25, 24] | at its atlas spot (anchor buried, depth 8) |
-| Unova | N's Castle | `repurposed_structures:mansion_snowy` | [10, 52] | at its atlas spot, 1 tile(s) from the atlas spot |
-| Unova | Dreamyard | `terralith:underground/old_refinery` | [47, 66] | at its atlas spot (anchor ground, depth 1) |
+| Unova | N's Castle | `repurposed_structures:mansion_snowy` | [10, 51] | at its atlas spot |
+| Unova | Dreamyard | `terralith:underground/old_refinery` | [46, 66] | at its atlas spot, 1 tile(s) from the atlas spot (anchor ground, depth 1) |
 | Unova | Floccesy Ranch | `cobblemon:ruins/old_garden_ruins` | [45, 17] | levelled pad r=17, blend 24, sunk 1 |
 | Unova | Relic Castle ruins | `cobblemon:ruins/deserted_town_center_ruins` | [46, 39] | levelled pad r=21, blend 24, sunk 1 |
-| Unova | Relic Castle ruins (3) | `cobblemon:ruins/sunscorched_shaded_ruins` | [46, 37] | levelled pad r=18, blend 24, sunk 1 |
-| Unova | Dragonspiral Tower | `terralith:mage_tower_summer` | [16, 23] | levelled pad r=19, blend 24, sunk 1 |
+| Unova | Relic Castle ruins (3) | `cobblemon:ruins/sunscorched_shaded_ruins` | [46, 41] | levelled pad r=18, blend 24, sunk 1 |
+| Unova | Dragonspiral Tower | `terralith:mage_tower_summer` | [15, 23] | levelled pad r=19, blend 24, sunk 1 |
 | Unova | Abundant Shrine | `cobblemon:ruins/ancient_dais_ruins` | [34, 57] | levelled pad r=17, blend 24, sunk 1 |
 | Unova | Entralink | `mega_showdown:wishing_weald` | [29, 40] | levelled pad r=22, blend 24, sunk 1 |
 | Unova | Strange House | `terralith:witch_hut` | [31, 55] | levelled pad r=11, blend 24, sunk 1 |
 | Unova | P2 Laboratory | `mega_showdown:observatory` | [64, 57] | levelled pad r=13, blend 24, sunk 1 |
 | Unova | Rumination Field | `cobblemon:ruins/toppled_pillars_ruins` | [47, 56] | levelled pad r=19, blend 24, sunk 1 |
-| Unova | N's Castle | `repurposed_structures:mansion_snowy` | [10, 52] | levelled pad r=47, blend 32, sunk 1 |
-| Unova | Dreamyard | `terralith:underground/old_refinery` | [47, 66] | levelled pad r=15, blend 24, sunk 2 |
+| Unova | N's Castle | `repurposed_structures:mansion_snowy` | [10, 51] | levelled pad r=47, blend 32, sunk 1 |
+| Unova | Dreamyard | `terralith:underground/old_refinery` | [46, 66] | levelled pad r=15, blend 24, sunk 2 |
 
 Random copies of these are banned (structures.legendaryPatterns). Anything not placed (other legendaries, Unova sites, Mew, Jirachi, Deoxys, Manaphy, Darkrai…) still spawns normally where the pack puts it.
 
@@ -478,7 +478,7 @@ Approximate ground Y (the middle of each tile elevation level) of land below the
 | Kanto + Johto | 2242 | 79 → 70 | 91 → 70 | 107 → 91 | 127 → 127 |
 | Hoenn | 771 | 70 → 64 | 79 → 70 | 91 → 79 | 107 → 107 |
 | Sinnoh | 1612 | 79 → 70 | 91 → 70 | 91 → 79 | 107 → 107 |
-| Unova | 2793 | 79 → 70 | 91 → 70 | 91 → 79 | 107 → 107 |
+| Unova | 2530 | 79 → 70 | 91 → 70 | 91 → 79 | 107 → 107 |
 
 ## Biome smoothing (SMOOTHING)
 
@@ -514,30 +514,30 @@ Patches 235 → 103, median 4 → 14 tiles, largest 99 → 127, under the minimu
 | `terralith:birch_taiga` | 25 | 1 | 26 | 1 |  |
 | `minecraft:snowy_taiga` | 24 | 3 | 17 | 1 |  |
 | `terralith:lush_valley` | 23 | 2 | 23 | 2 |  |
-| `terralith:sakura_grove` | 22 | 6 | 16 | 3 |  |
 | `minecraft:dappled_forest` | 22 | 1 | 16 | 2 |  |
+| `terralith:sakura_grove` | 22 | 6 | 16 | 3 |  |
 | `minecraft:ice_spikes` | 20 | 1 | 20 | 1 |  |
 | `minecraft:mushroom_fields` | 20 | 1 | 20 | 1 |  |
 | `terralith:lavender_forest` | 20 | 5 | 16 | 2 |  |
 | `minecraft:pale_garden` | 19 | 2 | 25 | 1 |  |
 | `minecraft:stony_peaks` | 18 | 3 | 17 | 2 |  |
 | `terralith:cold_shrubland` | 14 | 3 | 16 | 2 |  |
-| `minecraft:old_growth_spruce_taiga` | 10 | 2 | 17 | 1 |  |
 | `terralith:blooming_plateau` | 10 | 1 | 18 | 1 |  |
-| `terralith:brushland` | 8 | 1 | 35 | 1 |  |
+| `minecraft:old_growth_spruce_taiga` | 10 | 2 | 17 | 1 |  |
 | `terralith:yosemite_cliffs` | 8 | 1 | 11 | 1 |  |
+| `terralith:brushland` | 8 | 1 | 35 | 1 |  |
 | `terralith:sakura_valley` | 8 | 1 | 16 | 1 |  |
-| `minecraft:windswept_forest` | 7 | 4 | 7 | 4 |  |
-| `minecraft:savanna` | 7 | 1 | 8 | 2 |  |
 | `minecraft:swamp` | 7 | 4 | 10 | 1 |  |
-| `terralith:orchid_swamp` | 6 | 3 | 7 | 1 |  |
+| `minecraft:savanna` | 7 | 1 | 8 | 2 |  |
+| `minecraft:windswept_forest` | 7 | 4 | 7 | 4 |  |
 | `terralith:white_cliffs` | 6 | 1 | 13 | 1 |  |
-| `terralith:volcanic_peaks` | 6 | 4 | 6 | 4 |  |
 | `terralith:lavender_valley` | 6 | 1 | 6 | 1 |  |
+| `terralith:orchid_swamp` | 6 | 3 | 7 | 1 |  |
+| `terralith:volcanic_peaks` | 6 | 4 | 6 | 4 |  |
 | `terralith:bryce_canyon` | 4 | 1 | 4 | 1 |  |
 | `minecraft:desert` | 3 | 1 | 5 | 1 |  |
-| `terralith:alpine_highlands` | 2 | 2 | 2 | 2 |  |
 | `minecraft:windswept_gravelly_hills` | 2 | 1 | 2 | 1 |  |
+| `terralith:alpine_highlands` | 2 | 2 | 2 | 2 |  |
 
 ### Hoenn
 
@@ -582,14 +582,14 @@ Patches 198 → 89, median 4.0 → 16 tiles, largest 92 → 129, under the minim
 | `minecraft:birch_forest` | 53 | 5 | 27 | 1 |  |
 | `minecraft:snowy_plains` | 51 | 8 | 30 | 1 |  |
 | `minecraft:plains` | 48 | 4 | 57 | 4 |  |
-| `terralith:steppe` | 46 | 4 | 49 | 1 |  |
 | `terralith:valley_clearing` | 46 | 5 | 24 | 1 |  |
+| `terralith:steppe` | 46 | 4 | 49 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 44 | 3 | 32 | 2 |  |
 | `terralith:shield` | 40 | 4 | 27 | 2 |  |
 | `minecraft:stony_peaks` | 37 | 5 | 20 | 2 |  |
 | `minecraft:beach` | 35 | 2 | 38 | 2 |  |
-| `terralith:shrubland` | 29 | 1 | 31 | 1 |  |
 | `terralith:temperate_highlands` | 29 | 3 | 31 | 2 |  |
+| `terralith:shrubland` | 29 | 1 | 31 | 1 |  |
 | `terralith:birch_taiga` | 28 | 6 | 33 | 3 |  |
 | `minecraft:snowy_slopes` | 27 | 5 | 17 | 1 |  |
 | `minecraft:frozen_peaks` | 26 | 6 | 21 | 1 |  |
@@ -602,20 +602,20 @@ Patches 198 → 89, median 4.0 → 16 tiles, largest 92 → 129, under the minim
 | `terralith:cold_shrubland` | 18 | 5 | 16 | 2 |  |
 | `terralith:wintry_lowlands` | 18 | 2 | 30 | 1 |  |
 | `minecraft:flower_forest` | 16 | 4 | 14 | 2 |  |
+| `minecraft:jagged_peaks` | 15 | 2 | 16 | 1 |  |
 | `terralith:ice_marsh` | 15 | 1 | 19 | 1 |  |
 | `terralith:orchid_swamp` | 15 | 3 | 16 | 1 |  |
-| `minecraft:jagged_peaks` | 15 | 2 | 16 | 1 |  |
-| `terralith:snowy_shield` | 14 | 1 | 19 | 1 |  |
-| `terralith:wintry_forest` | 14 | 7 | 16 | 1 |  |
 | `terralith:siberian_taiga` | 14 | 1 | 17 | 1 |  |
+| `terralith:wintry_forest` | 14 | 7 | 16 | 1 |  |
+| `terralith:snowy_shield` | 14 | 1 | 19 | 1 |  |
 | `minecraft:desert` | 11 | 1 | 15 | 1 |  |
 | `terralith:snowy_cherry_grove` | 11 | 1 | 16 | 1 |  |
 | `terralith:blooming_valley` | 10 | 1 | 18 | 2 |  |
-| `terralith:moonlight_valley` | 9 | 1 | 16 | 2 |  |
 | `minecraft:pale_garden` | 9 | 1 | 16 | 1 |  |
+| `terralith:moonlight_valley` | 9 | 1 | 16 | 2 |  |
+| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
 | `terralith:siberian_grove` | 7 | 3 | 7 | 2 |  |
 | `minecraft:sparse_jungle` | 7 | 4 | 4 | 1 |  |
-| `terralith:ashen_savanna` | 7 | 1 | 7 | 1 |  |
 | `terralith:moonlight_grove` | 4 | 1 | 4 | 1 |  |
 | `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
 | `terralith:lush_valley` | 1 | 1 | 1 | 1 |  |
@@ -623,47 +623,47 @@ Patches 198 → 89, median 4.0 → 16 tiles, largest 92 → 129, under the minim
 
 ### Unova
 
-Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the minimum patch 121 → 30.
+Patches 126 → 69, median 8.0 → 25 tiles, largest 180 → 220, under the minimum patch 81 → 20.
 
 | Biome | Tiles before | Patches before | Tiles after | Patches after | Flag |
 |---|---|---|---|---|---|
-| `minecraft:forest` | 542 | 31 | 579 | 11 |  |
-| `minecraft:birch_forest` | 272 | 16 | 276 | 6 |  |
-| `minecraft:old_growth_birch_forest` | 245 | 14 | 128 | 6 |  |
-| `terralith:valley_clearing` | 181 | 9 | 139 | 5 |  |
-| `minecraft:meadow` | 174 | 11 | 207 | 7 |  |
-| `minecraft:taiga` | 158 | 8 | 184 | 5 |  |
-| `minecraft:flower_forest` | 147 | 9 | 112 | 2 |  |
-| `minecraft:plains` | 140 | 7 | 149 | 4 |  |
-| `terralith:steppe` | 117 | 3 | 122 | 4 |  |
-| `terralith:forested_highlands` | 84 | 3 | 158 | 2 |  |
-| `minecraft:old_growth_spruce_taiga` | 71 | 7 | 36 | 1 |  |
-| `terralith:birch_taiga` | 66 | 8 | 42 | 2 |  |
-| `terralith:shrubland` | 58 | 4 | 52 | 2 |  |
-| `minecraft:old_growth_pine_taiga` | 51 | 2 | 61 | 1 |  |
-| `terralith:rocky_mountains` | 46 | 3 | 38 | 5 |  |
-| `terralith:cold_shrubland` | 42 | 3 | 39 | 1 |  |
-| `terralith:lush_valley` | 41 | 5 | 26 | 1 |  |
-| `minecraft:desert` | 27 | 2 | 28 | 1 |  |
-| `minecraft:swamp` | 25 | 3 | 23 | 1 |  |
-| `minecraft:dark_forest` | 25 | 2 | 39 | 2 |  |
-| `minecraft:badlands` | 24 | 1 | 33 | 1 |  |
-| `terralith:lavender_forest` | 23 | 3 | 18 | 1 |  |
-| `terralith:ancient_sands` | 18 | 2 | 16 | 2 |  |
-| `terralith:volcanic_peaks` | 18 | 1 | 18 | 1 |  |
-| `minecraft:windswept_hills` | 18 | 4 | 38 | 4 |  |
-| `terralith:amethyst_canyon` | 17 | 1 | 21 | 1 |  |
+| `minecraft:taiga` | 352 | 6 | 397 | 2 |  |
+| `minecraft:forest` | 345 | 38 | 258 | 10 |  |
+| `minecraft:plains` | 260 | 14 | 211 | 7 |  |
+| `terralith:rocky_mountains` | 175 | 3 | 181 | 3 |  |
+| `minecraft:meadow` | 143 | 6 | 129 | 3 |  |
+| `minecraft:old_growth_pine_taiga` | 136 | 8 | 130 | 4 |  |
+| `terralith:forested_highlands` | 129 | 7 | 135 | 2 |  |
+| `minecraft:flower_forest` | 91 | 1 | 103 | 1 |  |
+| `minecraft:windswept_forest` | 79 | 2 | 81 | 2 |  |
+| `minecraft:birch_forest` | 72 | 2 | 104 | 2 |  |
+| `minecraft:old_growth_birch_forest` | 62 | 8 | 37 | 2 |  |
+| `minecraft:old_growth_spruce_taiga` | 55 | 1 | 55 | 1 |  |
+| `terralith:valley_clearing` | 47 | 1 | 39 | 1 |  |
+| `terralith:lush_valley` | 43 | 1 | 64 | 1 |  |
+| `terralith:brushland` | 42 | 1 | 60 | 1 |  |
+| `minecraft:desert` | 41 | 2 | 24 | 3 |  |
+| `minecraft:dark_forest` | 38 | 2 | 40 | 2 |  |
+| `minecraft:dappled_forest` | 34 | 1 | 37 | 1 |  |
+| `terralith:volcanic_peaks` | 28 | 1 | 28 | 1 |  |
+| `minecraft:sunflower_plains` | 22 | 1 | 27 | 1 |  |
+| `terralith:shrubland` | 21 | 1 | 27 | 1 |  |
+| `minecraft:windswept_hills` | 19 | 1 | 25 | 1 |  |
+| `minecraft:snowy_taiga` | 18 | 1 | 23 | 1 |  |
+| `terralith:sakura_grove` | 16 | 1 | 16 | 1 |  |
+| `terralith:lavender_forest` | 16 | 1 | 16 | 1 |  |
 | `terralith:ice_marsh` | 15 | 1 | 17 | 1 |  |
-| `terralith:brushland` | 14 | 3 | 16 | 1 |  |
-| `terralith:arid_highlands` | 12 | 3 | 21 | 1 |  |
-| `minecraft:dappled_forest` | 11 | 1 | 19 | 1 |  |
-| `minecraft:wooded_badlands` | 10 | 1 | 18 | 1 |  |
-| `terralith:desert_oasis` | 10 | 1 | 16 | 1 |  |
-| `terralith:sandstone_valley` | 9 | 1 | 22 | 1 |  |
-| `minecraft:eroded_badlands` | 7 | 1 | 7 | 1 |  |
-| `minecraft:snowy_plains` | 4 | 2 | 4 | 2 |  |
-| `minecraft:sunflower_plains` | 4 | 3 | 4 | 1 |  |
-| `minecraft:beach` | 2 | 2 | 2 | 2 |  |
+| `minecraft:swamp` | 15 | 2 | 16 | 1 |  |
+| `terralith:amethyst_canyon` | 13 | 1 | 16 | 1 |  |
+| `terralith:arid_highlands` | 9 | 1 | 16 | 1 |  |
+| `minecraft:wooded_badlands` | 9 | 1 | 16 | 1 |  |
+| `terralith:ancient_sands` | 8 | 1 | 16 | 1 |  |
+| `terralith:steppe` | 8 | 1 | 16 | 1 |  |
+| `minecraft:snowy_slopes` | 7 | 1 | 7 | 1 |  |
+| `terralith:desert_oasis` | 6 | 1 | 6 | 1 |  |
+| `minecraft:eroded_badlands` | 5 | 1 | 6 | 1 |  |
+| `minecraft:badlands` | 5 | 1 | 5 | 1 |  |
+| `minecraft:beach` | 4 | 3 | 4 | 3 |  |
 
 ## Biome substitutions (COBBLEVERSE replaces these Terralith biomes)
 
@@ -696,10 +696,16 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Sinnoh: route 218 (bridge) → 218 (land) (stretches).
 - Sinnoh: route 219–221 (water) → 219–220 (water), 221 (land) (stretches).
 - Sinnoh: route 223 / Victory Road (water) → 223 / Victory Road (water), 223 (land) (stretches).
+- Unova: route Skyarrow Bridge (bridge) → Pinwheel Forest (land), Skyarrow Bridge (bridge), Skyarrow Bridge / Castelia (land) (stretches).
+- Unova: route 5 / Driftveil bridge (bridge) → 5 (land), Driftveil Drawbridge (bridge), 5 / Driftveil (land) (stretches).
 - Unova: route 7 / Twist Mountain (tunnel) → 7 (land), 7 / Twist Mountain (tunnel) (stretches).
+- Unova: route 8–9 / Tubeline (bridge) → 8 (land), Tubeline Bridge (bridge), 9 (land) (stretches).
+- Unova: route 11 / Village Bridge (bridge) → 11 (land), Village Bridge (bridge), 12 (land) (stretches).
+- Unova: route 15 / Marvelous Bridge (bridge) → 15 (land), Marvelous Bridge (bridge), 16 (land) (stretches).
 - Unova: route 17–18 (water) → 17–18 (water) (stretches).
-- Unova: coast fix 'Castelia south shore': 171 atlas cells turned to sea (ATLAS_COAST_FIXES).
-- Unova: coast fix 'Driftveil bay': 47 atlas cells turned to sea (ATLAS_COAST_FIXES).
+- Unova: route 10 (land) → 10 (land), 10 / bridge (bridge), 10 / Victory Road (land) (stretches).
+- Unova: coast fix 'Castelia south shore': 194 atlas cells turned to sea (ATLAS_COAST_FIXES).
+- Unova: coast fix 'Driftveil bay': 1 atlas cells turned to sea (ATLAS_COAST_FIXES).
 - Unova: coast fix 'Virbank waterfront': 4 atlas cells turned to sea (ATLAS_COAST_FIXES).
 - Unova: coast fix 'Route 21 sea and Undella Bay': 130 atlas cells turned to sea (ATLAS_COAST_FIXES).
 - Kanto + Johto: narrow (1-2 tile) water line of 13 atlas tiles (atlas rows 12-23, cols 119-120) converted to a river.
@@ -1036,66 +1042,59 @@ Patches 181 → 92, median 7 → 22.0 tiles, largest 146 → 211, under the mini
 - Sinnoh: biome fix 'Snow belt regrowth cleanup': 10 tiles changed of 232 in its area (BIOME_FIXES, late): moonlight_valley → wintry_lowlands 7, ice_spikes → glacial_chasm 3.
 - Sinnoh: 12 river points lowered to their ground (at most 12 blocks).
 - Sinnoh: 3 river points out at sea past a mouth dropped.
-- Unova: narrow (1-2 tile) water line of 12 atlas tiles (atlas rows 10-18, cols 33-35) converted to a river.
-- Unova: narrow (1-2 tile) water line of 16 atlas tiles (atlas rows 29-38, cols 31-33) converted to a river.
-- Unova: narrow (1-2 tile) water line of 53 atlas tiles (atlas rows 0-37, cols 49-54) converted to a river.
-- Unova: narrow (1-2 tile) water line of 30 atlas tiles (atlas rows 35-59, cols 61-70) converted to a river.
-- Unova: narrow (1-2 tile) water line of 8 atlas tiles (atlas rows 64-66, cols 43-49) converted to a river.
-- Unova: narrow (1-2 tile) water line of 9 atlas tiles (atlas rows 0-8, cols 33-34) converted to a river.
 - Unova: narrow (1-2 tile) water line of 12 atlas tiles (atlas rows 28-31, cols 43-49) converted to a river.
-- Unova: narrow (1-2 tile) water line of 8 atlas tiles (atlas rows 47-54, cols 34-35) converted to a river.
-- Unova: 8 thin water strips turned into river lines.
-- Unova: 66 inland beach tiles took their neighbouring biome.
-- Unova: smoothed 14 single-tile biome specks.
-- Unova: land runs off the atlas frame on some edges; reshaped it into a curved coast with rounded corners (91 tiles added, 53 removed).
-- Unova: wetland 'Icirrus wetland': 44 tiles in the area, 90 tiles lowered (to level 0 inside, stepping up one level per tile around it) (ELEVATION_FIXES).
+- Unova: narrow (1-2 tile) water line of 8 atlas tiles (atlas rows 64-66, cols 43-49) converted to a river.
+- Unova: 1 thin water strips turned into river lines.
+- Unova: smoothed 3 single-tile biome specks.
+- Unova: land runs off the atlas frame on some edges; reshaped it into a curved coast with rounded corners (86 tiles added, 53 removed).
+- Unova: wetland 'Icirrus wetland': 29 tiles in the area, 61 tiles lowered (to level 0 inside, stepping up one level per tile around it) (ELEVATION_FIXES).
 - Unova: wetland 'Giant Chasm crater': 12 tiles in the area, 12 tiles lowered (to level 2 inside, stepping up one level per tile around it) (ELEVATION_FIXES).
 - Unova: Castelia uses the city build castelia instead of its village.
 - Unova: Nimbasa uses the city build nimbasa instead of its village.
 - Unova: Opelucid uses the city build opelucid instead of its village.
 - Unova: the Chargestone Cave stretch of route 6 is a cave route (throughCave).
-- Unova: the Victory Road · Black/White stretch of route 22–23 / Victory Road is a cave route (throughCave).
+- Unova: the Victory Road · Black 2/White 2 stretch of route 22–23 / Victory Road is a cave route (throughCave).
+- Unova: route 10 does not pass Victory Road · Black/White; left on the surface.
+- Unova: the Victory Road · Black/White stretch of route 10 / Victory Road is a cave route (throughCave).
 - Unova: tunnel '6 / Chargestone Cave' mostly runs under low ground (0/9 tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.
 - Unova: Route 7 bent through lower ground (up to 108 blocks, VALLEY_SEEK).
-- Unova: Route 12–13 bent through lower ground (up to 116 blocks, VALLEY_SEEK).
-- Unova: Route 14 bent through lower ground (up to 132 blocks, VALLEY_SEEK).
-- Unova: Route 22–23 / Victory Road bent through lower ground (up to 144 blocks, VALLEY_SEEK).
+- Unova: Route 8 bent through lower ground (up to 53 blocks, VALLEY_SEEK).
+- Unova: Route 9 bent through lower ground (up to 44 blocks, VALLEY_SEEK).
+- Unova: Route 13 bent through lower ground (up to 107 blocks, VALLEY_SEEK).
+- Unova: Route 14 bent through lower ground (up to 98 blocks, VALLEY_SEEK).
+- Unova: Route Celestial Tower path bent through lower ground (up to 129 blocks, VALLEY_SEEK).
 - Unova: Clay Tunnel cavern deepened from 68 to 87 blocks for its 12-block roof.
 - Unova: raised a small island for P2 Laboratory.
 - Unova: 7 / Twist Mountain: end tile left the Clay Tunnel cavern, so the route opens on the surface.
 - Unova: Mistralton Cave: entrance passage surfaces by Route 6 (access).
-- Unova: Giant Chasm: entrance passage surfaces by Route 12–13 (access).
+- Unova: Giant Chasm: entrance passage surfaces by Route 13 (access).
 - Unova: Clay Tunnel: entrance passage surfaces by town:Driftveil (access).
 - Unova: Relic Passage: entrance passage surfaces by town:Castelia (access).
 - Unova: Relic Passage: entrance passage surfaces by town:Driftveil (access).
 - Unova: Relic Castle: entrance passage surfaces by Route 4 (access).
 - Unova: 9 cavern entrance passage(s) (cave_connectors).
-- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 12–13 16, Route 14 16, Route 22–23 / Victory Road 35
-- Unova: Surf routes kept open: 6 tiles turned to water beside 49 W tiles, 11 shore tiles lowered (ensure_surf_water).
-- Switchbacks (SWITCHBACK_GRADE): Route 7 (1), Route 12–13 (2), Route 14 (1), Route 22–23 / Victory Road (2)
+- Route elevation smoothing (ROUTE_BAND): tiles lowered per route: Route 10 / Victory Road 11, Route 13 7, Route 14 15, Route 22–23 / Victory Road 10, Route 8 5, Route Dragonspiral path 2
+- Unova: Surf routes kept open: 5 tiles turned to water beside 49 W tiles, 11 shore tiles lowered (ensure_surf_water).
+- Switchbacks (SWITCHBACK_GRADE): Route 7 (1), Route 13 (2), Route 14 (3), Route Celestial Tower path (2)
 - Unova: biome fix 'P2 Laboratory island': 7 tiles changed of 7 in its area (BIOME_FIXES): beach → plains 7.
-- Unova: biome fix 'Desert Resort': 26 tiles changed of 30 in its area (BIOME_FIXES): arid_highlands → desert 12, lush_desert → desert 5, sandstone_valley → desert 3, eroded_badlands → desert 2, brushland → desert 2, flower_forest → desert 1, desert_oasis → desert 1.
-- Unova: biome fix 'Route 4': 6 tiles changed of 22 in its area (BIOME_FIXES): arid_highlands → desert 4, eroded_badlands → desert 1, sandstone_valley → desert 1.
-- Unova: biome fix 'Relic Castle sands': 7 tiles changed of 8 in its area (BIOME_FIXES): desert → ancient_sands 7.
-- Unova: biome fix 'Desert Resort west rim': 24 tiles changed of 25 in its area (BIOME_FIXES): flower_forest → badlands 17, brushland → badlands 6, eroded_badlands → badlands 1.
-- Unova: biome fix 'Desert Resort north rim': 3 tiles changed of 5 in its area (BIOME_FIXES): desert → eroded_badlands 2, forest → eroded_badlands 1.
-- Unova: biome fix 'Desert Resort oasis': 10 tiles changed of 12 in its area (BIOME_FIXES): desert → desert_oasis 6, forest → desert_oasis 3, brushland → desert_oasis 1.
-- Unova: biome fix 'Desert Resort east rim': 11 tiles changed of 12 in its area (BIOME_FIXES): desert → arid_highlands 5, desert_oasis → arid_highlands 3, brushland → arid_highlands 2, meadow → arid_highlands 1.
-- Unova: biome fix 'Route 4 sandy valley': 8 tiles changed of 8 in its area (BIOME_FIXES): birch_forest → sandstone_valley 5, desert → sandstone_valley 3.
-- Unova: biome fix 'Icirrus marsh and Route 8': 30 tiles changed of 31 in its area (BIOME_FIXES): steppe → swamp 12, taiga → swamp 10, old_growth_spruce_taiga → swamp 8.
-- Unova: biome fix 'Icirrus winter fringe': 15 tiles changed of 15 in its area (BIOME_FIXES): swamp → ice_marsh 7, taiga → ice_marsh 6, old_growth_spruce_taiga → ice_marsh 2.
-- Unova: biome fix 'Twist Mountain rock': 6 tiles changed of 28 in its area (BIOME_FIXES): swamp → rocky_mountains 6.
-- Unova: biome fix 'Twist Mountain north slope': 1 tiles changed of 7 in its area (BIOME_FIXES): swamp → forested_highlands 1.
-- Unova: biome fix 'Route 13 beaches': 2 tiles changed of 4 in its area (BIOME_FIXES): forest → beach 2.
-- Unova: biome fix 'Route 13 sea cliffs': 18 tiles changed of 27 in its area (BIOME_FIXES): forest → windswept_hills 15, flower_forest → windswept_hills 3.
-- Unova: biome fix 'Chargestone crags': 17 tiles changed of 20 in its area (BIOME_FIXES): old_growth_spruce_taiga → amethyst_canyon 17.
-- Unova: biome fix 'Lostlorn Forest': 11 tiles changed of 17 in its area (BIOME_FIXES): forest → dark_forest 5, flower_forest → dark_forest 3, lush_valley → dark_forest 2, birch_forest → dark_forest 1.
-- Unova: wetland 'Icirrus wetland': 5 shallow pools (ELEVATION_FIXES).
-- Unova: biome smoothing (SMOOTHING): elevation band 81 tiles, near-duplicates consolidated 215 tiles, majority filter 409 tiles, small patches merged 199 tiles, slivers 15 tiles, regrown to keep every biome 127 tiles. Before: 181 patches, median 7 tiles, largest 146, 121 under the 16-tile minimum patch; after: 92 patches, median 22.0 tiles, largest 211, 30 under the 16-tile minimum patch.
-- Unova: altitude rule (HIGH_BIOMES): 12 tiles of cold/high-mountain biome below its band changed: rocky_mountains → forest 5, rocky_mountains → forested_highlands 4, rocky_mountains → old_growth_pine_taiga 2, rocky_mountains → ice_marsh 1.
-- Unova: biome fix 'Desert Resort lush edge': 18 tiles changed of 19 in its area (BIOME_FIXES, late): desert → lush_desert 18.
-- Unova: 19 river points lowered to their ground (at most 34 blocks).
-- Unova: 2 river points out at sea past a mouth dropped.
+- Unova: biome fix 'Desert Resort': 2 tiles changed of 79 in its area (BIOME_FIXES): plains → desert 2.
+- Unova: biome fix 'Relic Castle sands': 8 tiles changed of 8 in its area (BIOME_FIXES): desert → ancient_sands 8.
+- Unova: biome fix 'Desert Resort west rim': 5 tiles changed of 16 in its area (BIOME_FIXES): wooded_badlands → badlands 5.
+- Unova: biome fix 'Desert Resort north rim': 5 tiles changed of 5 in its area (BIOME_FIXES): desert → eroded_badlands 5.
+- Unova: biome fix 'Desert Resort oasis': 8 tiles changed of 8 in its area (BIOME_FIXES): desert → desert_oasis 8.
+- Unova: biome fix 'Desert Resort east rim': 9 tiles changed of 9 in its area (BIOME_FIXES): desert → arid_highlands 6, desert_oasis → arid_highlands 2, plains → arid_highlands 1.
+- Unova: biome fix 'Route 4 sandy valley': 0 tiles changed of 8 in its area (BIOME_FIXES).
+- Unova: biome fix 'Icirrus marsh and Route 8': 22 tiles changed of 22 in its area (BIOME_FIXES): forest → swamp 16, forested_highlands → swamp 3, taiga → swamp 2, old_growth_spruce_taiga → swamp 1.
+- Unova: biome fix 'Icirrus winter fringe': 15 tiles changed of 15 in its area (BIOME_FIXES): swamp → ice_marsh 7, old_growth_spruce_taiga → ice_marsh 4, forest → ice_marsh 4.
+- Unova: biome fix 'Route 13 beaches': 4 tiles changed of 4 in its area (BIOME_FIXES): plains → beach 2, forest → beach 2.
+- Unova: biome fix 'Route 13 sea cliffs': 19 tiles changed of 27 in its area (BIOME_FIXES): forest → windswept_hills 19.
+- Unova: biome fix 'Chargestone crags': 13 tiles changed of 15 in its area (BIOME_FIXES): windswept_forest → amethyst_canyon 8, valley_clearing → amethyst_canyon 5.
+- Unova: biome fix 'Lostlorn Forest': 18 tiles changed of 18 in its area (BIOME_FIXES): flower_forest → dark_forest 13, old_growth_birch_forest → dark_forest 2, plains → dark_forest 2, forest → dark_forest 1.
+- Unova: wetland 'Icirrus wetland': 1 shallow pools (ELEVATION_FIXES).
+- Unova: biome smoothing (SMOOTHING): elevation band 20 tiles, near-duplicates consolidated 157 tiles, majority filter 297 tiles, small patches merged 75 tiles, slivers 13 tiles, regrown to keep every biome 106 tiles. Before: 126 patches, median 8.0 tiles, largest 180, 81 under the 16-tile minimum patch; after: 69 patches, median 25 tiles, largest 220, 20 under the 16-tile minimum patch.
+- Unova: altitude rule (HIGH_BIOMES): 29 tiles of cold/high-mountain biome below its band changed: rocky_mountains → windswept_forest 10, rocky_mountains → amethyst_canyon 5, rocky_mountains → forested_highlands 4, rocky_mountains → forest 4, rocky_mountains → swamp 3, rocky_mountains → taiga 1, rocky_mountains → valley_clearing 1, rocky_mountains → steppe 1.
+- Unova: biome fix 'Desert Resort lush edge': 5 tiles changed of 7 in its area (BIOME_FIXES, late): desert → lush_desert 5.
+- Unova: 8 river points lowered to their ground (at most 7 blocks).
 - Hoenn: placed as on the world map, 1.36x the map's distance from Kanto + Johto (2,000+ blocks of ocean).
 - Unova: placed as on the world map, 1.00x the map's distance from Kanto + Johto (2,000+ blocks of ocean).
 - Sinnoh: placed as on the world map, 1.22x the map's distance from Kanto + Johto (2,000+ blocks of ocean).

@@ -4,7 +4,7 @@
  "template": "cobbleregions:cities/goldenrod",
  "size": [
   306,
-  70,
+  77,
   300
  ],
  "band": 80,
@@ -12,17 +12,17 @@
   {
    "route": "Route 35",
    "side": "N",
-   "from": 168,
-   "to": 179,
+   "from": 166,
+   "to": 177,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Route 34",
    "side": "S",
-   "from": 168,
-   "to": 179,
-   "depth": 3,
+   "from": 166,
+   "to": 177,
+   "depth": 0,
    "gate": false
   }
  ],
@@ -186,7 +186,7 @@
    "id": "S10",
    "name": "Department Store",
    "structure": "custom",
-   "as": "dept_mart (7 floors, 10 merchants)",
+   "as": "dept_mart (9 floors, 10 merchants)",
    "plot": [
     182,
     152,
@@ -249,5 +249,10 @@
   }
  ],
  "harbour": 21804,
- "entities": 10
+ "paving": [
+  "minecraft:packed_mud",
+  "minecraft:mud_bricks",
+  "minecraft:bricks"
+ ],
+ "entities": 115
 }

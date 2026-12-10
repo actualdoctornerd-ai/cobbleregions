@@ -4,7 +4,7 @@
  "template": "cobbleregions:cities/veilstone",
  "size": [
   314,
-  45,
+  51,
   302
  ],
  "band": 80,
@@ -184,5 +184,10 @@
   }
  ],
  "harbour": 0,
- "entities": 10
+ "paving": [
+  "minecraft:smooth_stone",
+  "minecraft:stone_bricks",
+  "minecraft:mossy_stone_bricks"
+ ],
+ "entities": 120
 }

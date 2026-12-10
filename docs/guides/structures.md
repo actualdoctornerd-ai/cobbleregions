@@ -42,7 +42,7 @@ the repo.
 
 ## Changing a kit piece or set piece
 
-1. Edit the generator (`gen_skyscrapers.py` / `details.py` for kits, `gen_setpieces.py` / `setpiece_kit.py` for set
+1. Edit the generator (`gen_skyscrapers.py` / `details.py` for kits, `interiors.py` for what rooms hold, `street_life.py` for a city's streets and people, `gen_setpieces.py` / `setpiece_kit.py` for set
    pieces) and run it.
 2. Validate: `python prototypes/skyscrapers/validate.py` or `python prototypes/setpieces/validate_setpieces.py`.
 3. Render: `render_previews.py` or `render_setpieces.py`. New set pieces and visible changes need the maintainer's

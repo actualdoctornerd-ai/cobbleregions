@@ -190,6 +190,9 @@ def desk_cluster(b, x, y, z, rng, color='gray'):
 
 def office_floor(b, x0, z0, w, d, y, rng, rich):
     """Desk clusters on a 5-grid; rich floors add a meeting table, lounge and plants."""
+    import interiors as IN
+    if rich or rng.random() < 0.6:
+        IN.glass_room(b, x0 + 1, z0 + 1, x0 + w - 2, z0 + d - 2, y, rng)
     placed = 0
     step = 5 if rich else 7
     for gx in range(x0 + 2, x0 + w - 3, step):
@@ -217,6 +220,7 @@ def office_floor(b, x0, z0, w, d, y, rng, rich):
             sofa(b, lx, y, lz, 'south', 'gray', 2)
             table(b, lx - 1, y, lz + 1); table(b, lx, y, lz + 1)
             floor_lamp(b, lx + 1, y, lz) if free(b, lx + 1, y, lz) else None
+    IN.office(b, x0, z0, x0 + w - 1, z0 + d - 1, y, rng)
     return placed
 
 
@@ -258,11 +262,14 @@ def flat(b, fx0, fx1, zw, zc, y, facing_out, rng):
         plant(b, u(2), y, v(1), 'pothos')
     if rng.random() < 0.25 and free(b, u(4), y, v(5)) and free(b, u(4), y, v(4)):
         loot(b, u(4), y, v(5), 'bedroom', facing_out)
+    import interiors as IN
+    IN.walls(b, fx0 + 1, min(zw, zc) + 1, fx1 - 1, max(zw, zc) - 1, y, rng, 'home', 2)
 
 
-def store_floor(b, x0, z0, w, d, y, rng, ground):
+def store_floor(b, x0, z0, w, d, y, rng, ground, floor=0):
     """Display-case aisles, a cashier counter with a monitor and some plants."""
-    for ax in range(x0 + 3, x0 + w - 4, 5):
+    import interiors as IN
+    for ax in range(x0 + 3, x0 + w - 4, 10):              # every other aisle; the floor's own trade fills the rest
         for az in range(z0 + 3, z0 + d - 8, 4):
             cells = [(ax + i, az) for i in range(3)]
             if area_free(b, cells, y, 2, 1):
@@ -278,6 +285,7 @@ def store_floor(b, x0, z0, w, d, y, rng, ground):
     for (px, pz) in ((x0 + 1, z0 + d - 2), (x0 + w - 2, z0 + d - 2)):
         if free(b, px, y, pz, 2):
             plant(b, px, y, pz, 'topiary')
+    IN.store(b, x0, z0, x0 + w - 1, z0 + d - 1, y, rng, floor)
 
 
 # ===================================================================== exterior trim
@@ -630,6 +638,8 @@ def shopfront(b, sx0, sx1, zf, kind, rng, band='red_terracotta', awning='red_woo
                     plant(b, x, 1, zf + 3, 'topiary')
                 else:
                     cabinetry(b, x, 1, zf + 3, 'north', 'white')
+    import interiors as IN
+    IN.shop(b, sx0, zf + 1, sx1, back, 1, rng, kind)
 
 
 def open_flat(b, x0, z0, x1, z1, y, rng, front='north'):
@@ -673,6 +683,8 @@ def open_flat(b, x0, z0, x1, z1, y, rng, front='north'):
             plant(b, px, y, pz, rng.choice(['pothos', 'topiary', 'bonsai']))
     if rng.random() < 0.4 and free(b, x1 - 1, y, back) and free(b, x1 - 1, y, back - sgn):
         loot(b, x1 - 1, y, back, 'bedroom', front)                    # wardrobe chest
+    import interiors as IN
+    IN.walls(b, x0, z0, x1, z1, y, rng, 'home', 2)
 
 
 def hotel_room(b, x0, x1, zw, y, facing_out, rng):
@@ -694,6 +706,8 @@ def hotel_room(b, x0, x1, zw, y, facing_out, rng):
     rug(b, x0 + 1, min(v(2), v(3)), x0 + 1, max(v(2), v(3)), y, 'red')
     if rng.random() < 0.2 and free(b, x0, y, v(3)) and free(b, x0 + 1, y, v(3)):
         loot(b, x0, y, v(3), 'bedroom', 'east')
+    import interiors as IN
+    IN.walls(b, x0, min(v(1), v(5)), x1, max(v(1), v(5)), y, rng, 'room', 2)
 
 
 def cafe_table(b, x, y, z, colour='white'):

@@ -491,7 +491,8 @@ public final class StructureCheck {
                 cols++;
                 mp.set(x, g, z);
                 BlockState st = level.getBlockState(mp);
-                if (st.is(net.minecraft.world.level.block.Blocks.GRAY_CONCRETE) || st.is(net.minecraft.world.level.block.Blocks.GRAY_CONCRETE_POWDER)
+                if (p.meta.paving()[0].is(st.getBlock()) || p.meta.paving()[1].is(st.getBlock()) || p.meta.paving()[2].is(st.getBlock())
+                        || st.is(net.minecraft.world.level.block.Blocks.GRAY_CONCRETE) || st.is(net.minecraft.world.level.block.Blocks.GRAY_CONCRETE_POWDER)
                         || st.is(net.minecraft.world.level.block.Blocks.SMOOTH_STONE) || st.is(net.minecraft.world.level.block.Blocks.STONE_BRICKS)
                         || st.is(net.minecraft.world.level.block.Blocks.POLISHED_ANDESITE) || st.is(net.minecraft.world.level.block.Blocks.LIGHT_GRAY_CONCRETE)
                         || st.is(net.minecraft.world.level.block.Blocks.WHITE_CONCRETE)) paved++;

@@ -161,11 +161,11 @@ def check_city_layout(path, allowed):
     lamps = sum(1 for b in r['blocks'] if names[b['state']] == 'minecraft:lantern')
     grid = {tuple(b['pos']): names[b['state']] for b in r['blocks'] if b['pos'][1] <= 1}
     start = None
-    for st in sorted(lay['streets'], key=lambda s_: -(s_['w'] * s_['d'])):
-        for t in range(0, max(st['w'], st['d'])):
-            x = st['x'] + (st['w'] // 2 if st['w'] < st['d'] else t)
-            z = st['z'] + (t if st['w'] < st['d'] else st['d'] // 2)
-            if grid.get((x, 0, z)) == 'minecraft:gray_concrete' and (x, 1, z) not in grid:
+    for x0, z0, w, d in sorted(rep['walks'], key=lambda s_: -(s_[2] * s_[3])):
+        for t in range(0, max(w, d)):
+            x = x0 + (w // 2 if w < d else t)
+            z = z0 + (t if w < d else d // 2)
+            if (x, 0, z) in grid and (x, 1, z) not in grid:
                 start = (x, 1, z)
                 break
         if start:
@@ -349,7 +349,6 @@ def detail_report(paths, out):
 
 
 # =================================================================== park checks
-ROAD_Y0 = ('minecraft:gray_concrete', 'minecraft:white_concrete')
 PARK_MIN_AREA = 150
 PARK_MIN_DENSITY = 0.55        # share of cells that are not bare lawn
 REPEAT_SIM = 0.97              # cosine similarity of feature signatures that counts as "the same design"
@@ -358,7 +357,7 @@ REPEAT_DIST = 70
 
 def park_regions(root, rep):
     """Open-ground regions (parks, plazas, pockets) of a city template: everything
-    that is not road (+2 margin), water, a building or a special footprint, grouped
+    that is not street (+2 margin), water, a building or a special footprint, grouped
     into 4-connected components of at least PARK_MIN_AREA cells."""
     X, _, Z = root['size']
     pal = [p['Name'] for p in root['palette']]
@@ -371,7 +370,7 @@ def park_regions(root, rep):
         elif 1 <= y <= 6 and n != 'minecraft:air':
             above.setdefault((x, z), []).append(n)
     blocked = set()
-    road = [p for p, n in y0.items() if n in ROAD_Y0]
+    road = [(x, z) for x0, z0, w, d in rep.get('walks', []) for x in range(x0, x0 + w) for z in range(z0, z0 + d)]
     for (x, z) in road:
         for dx in range(-2, 3):
             for dz in range(-2, 3):

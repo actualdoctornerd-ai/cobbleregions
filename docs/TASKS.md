@@ -125,13 +125,13 @@ Cerulean Cave, Route 5-6, the Seafoam Islands, Goldenrod (for now), Rusturf, Mt.
 - **Where:** `themedVillage` in `regions/source/region-plans.json`
 
 ### T-22 Cities feel empty
-- **Status:** todo, for the town and city pass
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Windows run up to the ceiling and are wider; floors have their own furniture (offices with glazed rooms, themed shop floors, pictures, shelves, plants); streets have benches, stands, flower beds and market stalls; villagers walk them and stand in the buildings; half as many empty spawn rolls in a city (more Pokémon). `prototypes/skyscrapers/interiors.py`, `street_life.py`
 - **Size:** L
 - **Where:** the city builds (`prototypes/skyscrapers`)
 - **Problem:** the cities feel empty of life; the windows are a bit too short; the interiors are a bit boring.
 
 ### T-23 Goldenrod's department store is hard to spot
-- **Status:** todo, for the town and city pass
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Two floors taller, DEPT STORE in lit letters, Poké Balls on the roof and both sides, striped awning, paved forecourt to the avenue. Celadon, Lilycove and Veilstone get the same front
 - **Size:** S
 - **Where:** Goldenrod's special plot S10 (`prototypes/city-layouts`)
 - **Problem:** the department store needs to be clearer.
@@ -1279,6 +1279,40 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 ## 1.3 Cities and towns
 
 
+### G-13 Unova: the region's maps
+- **Status:** maps redrawn (claude, 2026-12-09); the owner's look owed, in game and on the render
+- **Size:** L
+- **Where:** `maps[]` Unova in `regions/source/region-plans.json`
+- **Problem:** Unova was a mosaic of random biomes. The owner, 2026-12-09: "build the Unova Region maps, don't worry
+  about city/town details aside from size/location. Custom making those."
+- **Done:** biomes, heights, routes and cave entrances redrawn from the Black 2/White 2 world map: the two estuaries,
+  the desert from Nimbasa to Castelia, Twist Mountain's snow, the western range, the volcano. Routes 5, 8-11, 15-16 and
+  Skyarrow are land with a bridge only over the water; Route 10 and Route 22-23 each have their own Victory Road; new
+  paths to Celestial Tower and Dragonspiral Tower. Cities are 4 tiles across, Black City 5, the big three 6 (or their build).
+- **Left:** gyms, the League, city detail (hand-built). Anville has no road (a train in the games).
+
+### T-24 Less flattened ground round small towns
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world)
+- **Size:** S
+- **Where:** `Places.SMALL_PLATE_SCALE`, `PLATE_BLEND_*`; `world/PlaceParser`, `world/TownShape`
+- **Problem:** the owner, 2026-12-09: "reduce the size of the flattened area around smaller towns in all regions."
+- **Done:** a town of 9 tiles or fewer levels 72 blocks round its middle (84 with a gym), not 90; every village then
+  blends out over 16-48 blocks, not 28-64. A town's reach falls from 122-158 blocks to 92-124.
+
+### T-25 Our biomes on the Pokénav
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (no new world needed)
+- **Size:** S
+- **Where:** `tools/gen_biome_names.py`, `assets/cobbleregions/lang/en_us.json`
+- **Problem:** the Pokénav says "Unknown Biome" for a biome with no display name, and our caves and lakes had none.
+
+### T-26 Streets for walking, no cars
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world)
+- **Size:** M
+- **Where:** `street_life.PAVING`, `build_cities_dense.draw_street`; `gen/Cities.Meta.paving`, `gen/CityBuild`, `gen/SuburbBand`
+- **Problem:** the maintainer, 2026-12-09: "Make the streets walkable, not car streets, and drop the cars - barely any cars in pokemon."
+- **Done:** every street is the city's own paving from side to side, with flower beds and benches down the wide ones; no
+  cars, lane lines, crossings or car parks. The lane round a city and the roads out of it are paved to match.
+
 ### L-08 Shore kinds follow the coast's climate
 - **Status:** done in code (claude, 2026-12-08), in-game check owed.
 - **Asked by:** the maintainer, 2026-12-08: "fill in the missing shore types".
@@ -1299,14 +1333,14 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** a facing audit confirms every Center, Mart and gym door faces the town centre or its street.
 
 ### T-02 Story-building yards count as footprint
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). What a swapped-in building must not overlap is checked with room to turn either way, two blocks clear
 - **Size:** S
 - **Where:** `mixin/ChunkGeneratorMixin` (overlap removal)
 - **Problem:** 08.51.08: a house overlaps the outer fence of Ash's house.
 - **Suggested check:** an overlap audit (boxes including fences and yards) passes for every story building.
 
 ### T-03 City gyms take a whole plot
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Nothing is built on a gym's plot (Celadon, Rustboro and Veilstone had a building on theirs)
 - **Size:** S
 - **Where:** `gen/Cities` (gym plot), city metadata from `tools/package_cities.py`
 - **Problem:** 10.20.18 (or the next shot): Veilstone's gym cuts through another building.
@@ -1330,14 +1364,14 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** New Bark has the fewest buildings in Johto and no large structure in its middle.
 
 ### T-06 Grow Ecruteak
-- **Status:** todo. A higher minimum building count and a deeper copy of the same cherry village were tried and dropped (the village already counts 24 buildings; the copy came out smaller). Growing it needs a different village style: the maintainer's call
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Ten more houses of its cherry village on the free ground between the others (`infill_cherry_*`, `gen/TownAssembly.infillSpot`)
 - **Size:** S
 - **Where:** `tools/convert_atlas.py`
 - **Problem:** Ecruteak is "Still too small though. None of the towns should be that small." (Both towers are correct.)
 - **Suggested check:** Ecruteak has a larger village that the towers don't dwarf.
 
 ### T-07 Fill Eterna with small city buildings
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Low-rise kit buildings in place of its cottages: 4 on village lots, up to 8 on the ground that frees
 - **Size:** M
 - **Where:** `TOWN_BUILDINGS` in `tools/convert_atlas.py`, kit structures under `data/cobbleregions/worldgen`
 - **Problem:** Eterna is too small. Fill it with Cobble Regions' low-rise city kit buildings so it reads as a
@@ -1345,7 +1379,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** Eterna generates with kit buildings and passes the completeness audit.
 
 ### T-08 Sunyshore built from matching city pieces
-- **Status:** todo (partly done: 4 kit buildings added, beach style dropped)
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Its cottages go; 4 kit buildings on village lots, up to 3 on the ground that frees
 - **Size:** M
 - **Where:** `TOWN_BUILDINGS`, `TOWN_MAX_BUILDINGS` in `tools/convert_atlas.py`
 - **Problem:** 10.13.17: clashing styles. 3 ordinary BCA cottages remain. Everything should match the walkways,
@@ -1353,7 +1387,7 @@ Route-continuity, bridge-end, mouth-walkability and orphan-segment audits pass o
 - **Suggested check:** no village cottage remains in Sunyshore.
 
 ### T-09 Big-city streets and car parks all connect
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Streets run through every crossing and join up; there are no car parks left (T-26)
 - **Size:** M
 - **Where:** `prototypes/skyscrapers/build_cities_dense.py`, `gen/Cities`
 - **Problem:** in the big cities, some streets and car parks are isolated. They may dead-end but must join the
@@ -1969,7 +2003,7 @@ Repeat 1.x until a playtest finds only small things.
 
 Not part of completion unless the owner asks.
 
-- **Unova:** the next major task (maintainer, 2026-12-09). Points of interest, gyms and League; it generates as land only today.
+- **Unova:** started (G-13). Points of interest, gyms and League; it generates as land only today.
 - **Ridged mountains:** a heightmap-based approach for realistic ridges, to be prototyped on Mt. Silver first
   (see M-03).
 - **Hand-made towns and cities.**

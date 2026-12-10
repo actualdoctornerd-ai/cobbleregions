@@ -70,7 +70,7 @@ CAVES = [
     ('challengers_cave', "Challenger's Cave", 'stony_peaks', ['Challenger’s Cave']),
     ('chargestone_cave', 'Chargestone Cave', 'dripstone_caves', ['6 / Chargestone Cave']),
     ('twist_mountain', 'Twist Mountain', 'stony_peaks', ['7 / Twist Mountain']),
-    ('victory_road_unova', 'Victory Road (Unova)', 'stony_peaks', ['22–23 / Victory Road / Victory Road']),
+    ('victory_road_unova', 'Victory Road (Unova)', 'stony_peaks', ['22–23 / Victory Road / Victory Road', '10 / Victory Road / Victory Road']),
 ] + [(f'grand_underground_{s}', f'Grand Underground · {s} sector', b, [f'Grand Underground · {s} sector'])
      for s, b in (('southwest', 'lush_caves'), ('southeast', 'lush_caves'), ('central', 'stony_peaks'),
                   ('northwest', 'stony_peaks'), ('northeast', 'dripstone_caves'), ('northern', 'frozen_peaks'))]

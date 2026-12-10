@@ -80,6 +80,20 @@ public final class Cities {
     public static final class Meta {
         public String city, name, template;
         public int sx, sy, sz, band;
+        /** What the city's streets are paved with: two blocks in a check, and the band along both sides. */
+        final String[] pavingIds = new String[3];
+        private volatile net.minecraft.world.level.block.state.BlockState[] paving;   // looked up when first laid: the offline checks have no block registry
+        public net.minecraft.world.level.block.state.BlockState[] paving() {
+            var a = paving;
+            if (a == null) {
+                a = new net.minecraft.world.level.block.state.BlockState[3];
+                for (int i = 0; i < 3; i++) a[i] = net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                        .get(net.minecraft.resources.ResourceLocation.parse(pavingIds[i])).defaultBlockState();
+                paving = a;
+            }
+            return a;
+        }
+        public net.minecraft.world.level.block.state.BlockState street(int x, int z) { return paving()[(Math.floorDiv(x, 2) + Math.floorDiv(z, 2)) & 1]; }
         public int harbour;   // columns of water joined to the build's edge
         public final List<Entry> entries = new ArrayList<>();
         public int[] gymPlot; public String gymStructure; public int gymRotation;
@@ -149,6 +163,8 @@ public final class Cities {
         m.sx = size[0]; m.sy = size[1]; m.sz = size[2];
         m.band = o.has("band") ? o.get("band").getAsInt() : 60;
         m.harbour = o.has("harbour") ? o.get("harbour").getAsInt() : 0;
+        JsonArray pv = o.getAsJsonArray("paving");
+        for (int i = 0; i < 3; i++) m.pavingIds[i] = pv.get(i).getAsString();
         for (JsonElement e : o.getAsJsonArray("entries")) {
             JsonObject q = e.getAsJsonObject();
             m.entries.add(new Entry(q.get("route").getAsString(), q.get("side").getAsString().charAt(0), q.get("from").getAsInt(),
@@ -337,7 +353,7 @@ public final class Cities {
     }
 
     /**
-     * Road surface near a city: asphalt by the city, then stone, then gravel, then (null) the biome's own road, by the
+     * Road surface near a city: paving by the city, then gravel, then (null) the biome's own road, by the
      * distance from the city edge over its band, with a ragged changeover (h: a per-column hash).
      */
     public static String roadSurface(CobbleRegionsState s, int x, int z, long h) {
@@ -345,7 +361,6 @@ public final class Cities {
             if (!p.inArea(x, z, 8)) continue;
             double d = p.edgeDistance(x, z) / Math.max(1, p.band);
             d += (((h >>> 44) & 0xFF) / 255.0 - 0.5) * 0.12;
-            if (d < 0.3) return "asphalt";
             if (d < 0.55) return "paved";
             if (d < 0.8) return "gravel";
             return null;

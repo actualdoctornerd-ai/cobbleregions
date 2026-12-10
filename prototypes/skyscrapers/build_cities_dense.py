@@ -1,8 +1,8 @@
 """Dense city builds: the 13 layouts packed into Pokemon downtowns.
 
 Same inputs and checks as build_cities.py, with a densifying pass:
-  * tighter grid: long side streets narrowed to 5 wide (3-wide road), avenues and
-    boulevards to 11 (7-wide road); the removed columns / rows are cut out of the
+  * tighter grid: long side streets narrowed to 5 wide (3 wide between its borders), avenues and
+    boulevards to 11 (7); the removed columns / rows are cut out of the
     city, so blocks, parks, water and landmarks keep their order and relative position
   * every block is packed with kit buildings in rows along its street fronts
     (back to back where the block is deep, terraces and shop rows sharing party walls)
@@ -30,6 +30,7 @@ import build_cities as BC
 import details as D
 import gen_skyscrapers as g
 import parks as PK
+import street_life as SL
 from gen_skyscrapers import Build, M
 from nbt_io import read_bytes
 COBBLEVERSE_SERVER = os.environ.get('COBBLEVERSE_SERVER', '')  # a COBBLEVERSE server folder (mods/, datapacks/, versions/); see docs/guides/structures.md
@@ -102,23 +103,22 @@ def mrect(r, sx, sz):
 
 
 # ------------------------------------------------------------------ drawing
-def draw_street(c, rect, ns, kind, roles, rng, greenery, occ):
+def draw_street(c, rect, ns, kind, roles, rng, greenery, occ, city):
+    """A walking street: the city's paving between two border bands, an apron of plain paving at the doors of a wide one."""
     x0, z0, w, d = rect
     across = w if ns else d
     sw = 2 if across >= 9 else 1
     pv = roles.get('paving') or ['smooth_stone']
-    side_blk, curb = pv[0], (pv[1] if len(pv) > 1 else 'polished_andesite')
+    band = SL.PAVING[city][2]
     W, H, Z = c.size
     for x in range(x0, min(W, x0 + w)):
         for z in range(z0, min(Z, z0 + d)):
             o = (x - x0) if ns else (z - z0)
             t = (z - z0) if ns else (x - x0)
             if sw <= o < across - sw:
-                blk = 'gray_concrete'
-                if across - 2 * sw >= 5 and o == across // 2 and t % 6 < 3:
-                    blk = 'white_concrete'
+                blk = SL.paving(city, x, z)
             else:
-                blk = curb if (sw == 2 and o in (1, across - 2)) else side_blk
+                blk = band if sw == 1 or o in (1, across - 2) else pv[0]
             c.set(x, 0, z, blk)
             occ[(x, z)] = 'street'
     length = d if ns else w
@@ -293,6 +293,7 @@ def pack_row(c, occ, rowrect, face, main, ctx, report):
     rng = ctx['rng']
     pos = 0
     prev_terraced = False
+    prev_end = None                  # where the building before ended: only a neighbour's wall is shared
     phase = rng.uniform(0, 6.3)
     while pos < length - 11:
         rem = min(36, length - pos)
@@ -314,7 +315,7 @@ def pack_row(c, occ, rowrect, face, main, ctx, report):
             along, deep = (tw, td) if along_x else (td, tw)
             if along > rem or deep > depth:
                 continue
-            ov = 2 if (prev_terraced and design in TERRACED) else (1 if pos > 0 else 0)
+            ov = (2 if (prev_terraced and design in TERRACED) else 1) if pos == prev_end else 0
             p0 = max(0, pos - ov)
             if along_x:
                 bx = x0 + p0
@@ -330,7 +331,7 @@ def pack_row(c, occ, rowrect, face, main, ctx, report):
                 continue
             ctx['add'](b, name, v, rect, rot, face)
             mark(occ, *rect, tag='building')
-            pos = p0 + along
+            pos = prev_end = p0 + along
             prev_terraced = design in TERRACED
             placed = True
             break
@@ -510,7 +511,9 @@ def build_city(city, mapping):
             z0 += (d - new) // 2; d = new
         rect = (x0, z0, w, d)
         streets_m.append((rect, ns, s['kind']))
-        draw_street(c, rect, ns, s['kind'], roles, rng, greenery, occ)
+        draw_street(c, rect, ns, s['kind'], roles, rng, greenery, occ, city)
+    report['paving'] = SL.PAVING[city]
+    report['walks'] = SL.join_streets(c, occ, streets_m, city)        # the open middle of every street
 
     def add_building(b, name, v, rect, rot, face, bid=None):
         before = BC.check_building(b, pal)
@@ -557,6 +560,7 @@ def build_city(city, mapping):
                 v = g.Variant('dept_mart', seed=s['x'] * 1000 + s['z'], floors=floors, palette='city:' + city)
                 built, _ = g.build_variant(v)
                 BC.conform(built, roles, pal, rng)
+                SL.store_front(built, built.floors[0][:4], floors * 6)
                 kind = 'dept_mart (%d floors, %d merchants)' % (floors, len(built.entities))
             elif s['kind'] == 'park':
                 park_rect(x0, z0, w, d, 'special park: ' + name)
@@ -586,6 +590,8 @@ def build_city(city, mapping):
                 ox, oz, bw_, bd_ = BC.place(c, built, (x0, z0, w, d), s.get('rotation', 0), s.get('faces'))
                 mark(occ, max(0, ox - 1), max(0, oz - 1), min(bw_ + 2, X - max(0, ox - 1)), min(bd_ + 2, Z - max(0, oz - 1)), 'special')
                 fp = (ox, oz, bw_, bd_)
+                if kind.startswith('dept_mart'):
+                    SL.forecourt(c, occ, fp, face, roles)
             elif kind in ('designed park', 'lot'):
                 fp = (x0, z0, w, d)
                 if kind == 'lot':
@@ -594,6 +600,8 @@ def build_city(city, mapping):
             kind = 'placeholder (error: %s)' % e
         if kind.startswith('placeholder'):
             fw, fd = real_footprint(s, w, d)
+            if 'gym' in name.lower() and s['structure'].startswith('cobbleverse:'):
+                fw, fd = w, d                    # the gym's whole plot: the mod keeps only its ground (T-03)
             px0 = x0 + (w - fw) // 2
             pz0 = z0 + (d - fd) // 2
             if face == 'north':
@@ -620,6 +628,7 @@ def build_city(city, mapping):
             continue
         rect = mrect(blk, sx, sz)
         pack_block(c, occ, rect, blk.get('front', 'NS'), ctx, report, side_of(rect, streets_m))
+    report['street_paths'] = SL.connect_streets(c, occ, city)
     # every free cell becomes a designed pocket
     free = [(x, z) for x in range(X) for z in range(Z) if (x, z) not in occ]
     seen = set()
@@ -643,6 +652,12 @@ def build_city(city, mapping):
             report['pockets'] += 1
         else:
             pocket(c, comp, roles, rng, flowers)
+        for p in comp:
+            occ[p] = 'park' if len(comp) >= 300 else 'pocket'
+    life = random.Random('life/' + city)
+    report['life'] = SL.dress_streets(c, streets_m, life, city, flowers)
+    keepers = SL.market(c, occ, life, max(4, min(12, X * Z // 7000)))
+    report['life'].update(SL.people(c, occ, report['buildings'], keepers, life))
     # no block leaves the generator waterlogged unless it stands beside water (a fountain rim, a pond edge)
     report['waterlogged_cleared'] = dry_waterlogged(c)
     # raised pools (fountain basins) whose rim a later piece cut open get the gap closed

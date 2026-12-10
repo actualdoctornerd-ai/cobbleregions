@@ -221,9 +221,9 @@ public final class SuburbBand {
         }
     }
 
-    /** The perimeter lane (rings 1-5 around the city) at street level, lamps on its outer sidewalk. */
+    /** The perimeter lane (rings 1-5 around the city) at street level, in the city's paving, lamps on its outer border. */
     private static void lane(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, Cities.Plan p, int x0, int z0, int x1, int z1, int base) {
-        BlockState road = Blocks.GRAY_CONCRETE.defaultBlockState(), walk = Blocks.SMOOTH_STONE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        BlockState air = Blocks.AIR.defaultBlockState();
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
             int k = ring(p, x, z);
             if (k < 1 || k > LANE + 1) continue;
@@ -246,8 +246,8 @@ public final class SuburbBand {
             m.set(x, base, z);
             if (k == LANE + 1) { level.setBlock(m, Blocks.GRASS_BLOCK.defaultBlockState(), 2); continue; } // a grass verge
             boolean onRoute = c.road() != null && c.roadEdge() <= 0.5;
-            level.setBlock(m, k == 1 || k == LANE ? walk : road, 2);
-            // a lamp every 14 blocks on the outer sidewalk (not where a route crosses)
+            level.setBlock(m, k == 1 || k == LANE ? p.meta.paving()[2] : p.meta.street(x, z), 2);
+            // a lamp every 14 blocks on the outer border (not where a route crosses)
             if (k == LANE && !onRoute && Math.floorMod(x + z, 14) == 0 && ring(p, x + 1, z) <= LANE && ring(p, x - 1, z) <= LANE + 1) {
                 m.set(x, base + 1, z); level.setBlock(m, Blocks.SPRUCE_FENCE.defaultBlockState(), 2);
                 m.set(x, base + 2, z); level.setBlock(m, Blocks.SPRUCE_FENCE.defaultBlockState(), 2);

@@ -4,7 +4,7 @@
  "template": "cobbleregions:cities/nimbasa",
  "size": [
   316,
-  46,
+  52,
   302
  ],
  "band": 80,
@@ -12,16 +12,16 @@
   {
    "route": "Route 5",
    "side": "W",
-   "from": 82,
-   "to": 93,
+   "from": 80,
+   "to": 91,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Route 4",
    "side": "S",
-   "from": 42,
-   "to": 53,
+   "from": 40,
+   "to": 51,
    "depth": 0,
    "gate": false
   },
@@ -186,5 +186,10 @@
   }
  ],
  "harbour": 2110,
- "entities": 0
+ "paving": [
+  "minecraft:smooth_sandstone",
+  "minecraft:cut_sandstone",
+  "minecraft:brown_terracotta"
+ ],
+ "entities": 97
 }

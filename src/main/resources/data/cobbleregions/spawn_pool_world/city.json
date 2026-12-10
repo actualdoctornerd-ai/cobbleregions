@@ -856,7 +856,7 @@
       "type": "empty",
       "spawnablePositionType": "grounded",
       "bucket": "common",
-      "weight": 56.2,
+      "weight": 28.1,
       "condition": {
         "biomes": [
           "#cobbleregions:is_city"
@@ -1520,7 +1520,7 @@
       "type": "empty",
       "spawnablePositionType": "grounded",
       "bucket": "uncommon",
-      "weight": 34.35,
+      "weight": 17.18,
       "condition": {
         "biomes": [
           "#cobbleregions:is_city"
@@ -1637,7 +1637,7 @@
       "type": "empty",
       "spawnablePositionType": "grounded",
       "bucket": "rare",
-      "weight": 5.76,
+      "weight": 2.88,
       "condition": {
         "biomes": [
           "#cobbleregions:is_city"
@@ -1725,7 +1725,7 @@
       "type": "empty",
       "spawnablePositionType": "grounded",
       "bucket": "ultra-rare",
-      "weight": 3.1,
+      "weight": 1.55,
       "condition": {
         "biomes": [
           "#cobbleregions:is_city"

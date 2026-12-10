@@ -29,6 +29,7 @@ import math
 import os
 import random
 
+import interiors as IN
 import details as D
 
 from nbt_io import Double, Float, Int, List, TAG_COMPOUND, write_file
@@ -184,8 +185,10 @@ def section(b, x0, z0, w, d, f0, f1, h, facade, floor_blk, light_blk='sea_lanter
 
     facade(side, u, L, k, f, corner) -> block name (or (name, props)); k is the
     height inside the floor (0 = slab level).  The roof slab goes at y=f1*h and an
-    optional 1-high parapet on top of it.
+    optional 1-high parapet on top of it.  Above the ground floor, a window runs on up to the ceiling: the
+    facade's top row is glass wherever the row under it is.
     """
+    b.floors = getattr(b, 'floors', []) + [(x0, z0, w, d, f, h) for f in range(f0, f1)]
     for f in range(f0, f1):
         yf = f * h
         for k in range(h):
@@ -204,6 +207,10 @@ def section(b, x0, z0, w, d, f0, f1, h, facade, floor_blk, light_blk='sea_lanter
             # facade
             for x, z, side, u, L, corner in perimeter(x0, z0, w, d):
                 v = facade(side, u, L, k, f, corner)
+                if f > 0 and k == h - 1 and h > 3:
+                    under = facade(side, u, L, k - 1, f, corner)
+                    if isinstance(under, str) and 'glass' in under:
+                        v = under
                 if isinstance(v, tuple):
                     b.set(x, y, z, v[0], v[1])
                 else:
@@ -333,6 +340,9 @@ def entrance(b, cx, z, w, frame, door_blk, canopy=None, canopy_depth=2):
 
 
 # =================================================================== variation
+IN_LOBBY = ('office', 'galactic', 'broadcast', 'small_office', 'hotel', 'civic', 'apartments')   # dressed ground floors
+IN_ALL = ('broadcast', 'civic')                 # upper floors with no furniture plan of their own, dressed here
+
 MAX_Y = 79                     # 80-block cap: highest allowed block y
 
 # base plot sizes (template x, z) at dw = dd = 0
@@ -728,6 +738,15 @@ def top_access(b, meta, wall, y_floor):
 
 def finish(b, v, name, meta, clutter=1.0, solar=True, skylights=False):
     """Shared tail: generic roof feature, rooftop clutter, palette swap, mirroring."""
+    if v.base in IN_LOBBY:
+        life = v.rng('lobby')
+        x0, z0, w, d = b.floors[0][:4]
+        IN.lobby(b, x0 + 1, z0 + 1, x0 + w - 2, z0 + d - 2, 1, life)
+    if v.base in IN_ALL:
+        life = v.rng('walls')
+        for (x0, z0, w, d, f, h) in b.floors:
+            if f > 0:
+                IN.office(b, x0 + 1, z0 + 1, x0 + w - 2, z0 + d - 2, f * h + 1, life)
     rng = v.rng('roof')
     if v.roof != 'default':
         roof_feature(b, meta, v.roof, rng)
@@ -875,9 +894,9 @@ def galactic_hq(v=None):
             return 'cyan_terracotta' if k == 1 else 'light_blue_stained_glass'
         if u % 4 == 0:
             return 'blue_concrete'
-        if k in (2, 3):
+        if k in (1, 2, 3):
             return 'light_blue_stained_glass'
-        return 'blue_concrete' if k == 1 else 'blue_stained_glass'
+        return 'blue_stained_glass'
 
     par = lambda side, u, L, c: 'yellow_concrete'
     floor = lambda x, z, f: ('smooth_stone' if (x // 3 + z // 3) % 2 else 'light_gray_concrete') if f else CF + 'lab_floor'
@@ -963,14 +982,14 @@ def broadcast_tower(v=None):
             return 'yellow_concrete' if f == 2 else 'gray_concrete'
         if f == 0:
             return 'cyan_terracotta' if k == 4 else 'light_blue_stained_glass'
-        return 'light_blue_stained_glass' if k in (2, 3) else 'cyan_terracotta'
+        return 'light_blue_stained_glass' if k in (1, 2, 3) else 'cyan_terracotta'
 
     def shaft(side, u, L, k, f, corner):
         if corner:
             return 'gray_concrete'
         if k == 0:
             return 'yellow_concrete' if f % 3 == 0 else 'orange_terracotta'
-        if u == L // 2 and k in (1, 2, 3):
+        if u in (L // 2 - 1, L // 2, L // 2 + 1) and k in (1, 2, 3):
             return 'light_blue_stained_glass'
         return 'orange_terracotta' if u in (1, L - 2) else 'gray_concrete'
 
@@ -1091,7 +1110,7 @@ def apartments(v=None):
                 return 'bricks'
             return 'glass' if k in (1, 2) else 'white_terracotta'
         bay = u % 6
-        if bay in (2, 3) and k in (1, 2):
+        if bay in (1, 2, 3, 4) and k in (1, 2):
             return 'glass'
         return 'white_terracotta'
 
@@ -1326,9 +1345,9 @@ def department_store(v=None, mart=False):
             if k in (2, 3):
                 return 'red_concrete' if (u % 8) not in (3, 4, 5) else 'sea_lantern' if k == 2 else 'white_concrete'
             return 'smooth_quartz' if k == 1 else 'red_nether_bricks'
-        if k in (2, 3, 4):
+        if k in (1, 2, 3, 4):
             return 'glass'
-        return 'smooth_quartz' if k == 1 else 'black_concrete'
+        return 'black_concrete'
 
     floor = lambda x, z, f: 'black_concrete' if (x % 2 == 0 and z % 2 == 0 and f == 0) else 'smooth_quartz'
     section(b, bx0, bz0, bw, bd, 0, nf, h, fac, floor, roof_blk='smooth_stone',
@@ -1349,7 +1368,7 @@ def department_store(v=None, mart=False):
     if mart:
         mart_floors(b, bx0, bz0, bw, bd, h, rng)
     for f in range(nf):
-        D.store_floor(b, bx0 + 1, bz0 + 1, bw - 2, bd - 2, f * h + 1, rng, ground=(f == 0))
+        D.store_floor(b, bx0 + 1, bz0 + 1, bw - 2, bd - 2, f * h + 1, rng, ground=(f == 0), floor=f)
     yr = nf * h
     cx = bx0 + bw // 2
     entrance(b, cx, bz0, 4, 'dark_prismarine', 'dark_oak_door')
@@ -1636,18 +1655,6 @@ def finish_lot(b, v, name):
     return b, name
 
 
-def parked_car(b, x, z, along_x, colour, carpet):
-    for i in range(4):
-        for j in range(2):
-            px, pz = (x + i, z + j) if along_x else (x + j, z + i)
-            b.set(px, 1, pz, colour)
-            if i in (1, 2):
-                b.set(px, 2, pz, 'black_stained_glass' if i == 1 else 'gray_stained_glass')
-                b.set(px, 3, pz, carpet + '_carpet')
-            else:
-                b.set(px, 2, pz, 'smooth_stone_slab', slab('bottom'))
-
-
 def yard(b, x0, z0, x1, z1, rng, gate_x=None, tree=True):
     """Fenced back yard: grass, a path, bins, barrels, maybe a tree."""
     for x in range(x0, x1 + 1):
@@ -1689,9 +1696,9 @@ def shopflat(v=None):
     def fac(side, u, L, k, f, corner):
         if corner or k == 0:
             return 'smooth_quartz'
-        if f == 0 or (side in 'EW' and u % 5 != 2) or k == 3:
+        if f == 0 or (side in 'EW' and u % 5 not in (1, 2, 3)) or k == 3:
             return 'white_terracotta'
-        if side in 'NS' and u % 4 in (1, 2) and k in (1, 2):
+        if side in 'NS' and u % 4 in (1, 2, 3) and k in (1, 2):
             return 'glass'
         if side in 'EW' and k in (1, 2):
             return 'glass'
@@ -1761,7 +1768,7 @@ def cafe(v=None):
             return 'smooth_quartz'
         if f == 0 and side in 'NE':
             return 'smooth_quartz' if u % 4 == 0 else ('glass' if k in (1, 2) else 'red_terracotta')
-        if k in (1, 2) and u % 3 == 1:
+        if k in (1, 2) and u % 3 in (1, 2):
             return 'glass'
         return 'white_terracotta'
 
@@ -1821,7 +1828,7 @@ def cafe(v=None):
 
 # =================================================================== H. small office
 def small_office(v=None):
-    """3-5 storey office block: ribbon windows, glass lobby, core, rear parking."""
+    """3-5 storey office block: ribbon windows, glass lobby, core, a garden at the back."""
     v = v or Variant('small_office')
     rng = v.rng('small_office')
     h, F = 4, v.floors
@@ -1835,7 +1842,7 @@ def small_office(v=None):
         if corner or k == 0:
             return 'smooth_quartz'
         if f == 0:
-            return 'smooth_quartz' if u % 4 == 0 else ('glass' if k < 3 else 'smooth_sandstone')
+            return 'smooth_quartz' if u % 4 == 0 else 'glass'
         if u % 4 == 0:
             return 'white_terracotta'
         return 'glass' if k in (1, 2) else 'smooth_sandstone'
@@ -1859,15 +1866,16 @@ def small_office(v=None):
     D.cornice(b, bx0, bz0, bw, bd, F * h, 'smooth_quartz_stairs')
     D.wall_banner(b, cx - 3, 3, bz0 - 1, 'north', 'gray'); D.wall_banner(b, cx + 2, 3, bz0 - 1, 'north', 'gray')
     D.frontage(b, W, bz0, cx, rng, keep=3)
-    # rear parking
-    pz0 = bz0 + bd + 1
+    # the staff's garden behind
+    pz0 = bz0 + bd
     for x in range(1, W - 1):
         for z in range(pz0, D_):
-            b.set(x, 0, z, 'white_concrete' if (x % 5 == 0 and z < D_ - 1) else 'gray_concrete')
-    for i, x in enumerate(range(2, W - 5, 5)):
-        if rng.random() < 0.6:
-            col = rng.choice(['white_concrete', 'light_gray_concrete', 'gray_concrete', 'black_concrete'])
-            parked_car(b, x + 1, pz0 + 2, False, col, col.replace('_concrete', ''))
+            path = cx - 1 <= x <= cx + 1 or pz0 + 4 <= z <= pz0 + 5
+            b.set(x, 0, z, 'polished_andesite' if path else 'grass_block')
+            if not path and z > pz0 and x % 3 == 1 and z % 2 == 0:
+                b.set(x, 1, z, rng.choice(['azalea', 'flowering_azalea', 'poppy', 'oxeye_daisy', 'allium']))
+    for x in (cx - 6, cx + 4):
+        D.bench(b, x + 2, 1, pz0 + 6, 'north', 3)
     door(b, cx, 1, bz0 + bd - 1, 'birch_door', 'south', 'left')
     meta = kit_meta((bx0, bz0, bw, bd), F * h, 'smooth_stone')
     top_access(b, meta, 'white_terracotta', (F - 1) * h)
@@ -1905,9 +1913,9 @@ def townhouses(v=None):
         def fac(side, u, L, k, f, corner, wall=wall):
             if corner or k == 0:
                 return 'smooth_quartz'
-            if side == 'N' and k in (1, 2) and u in (L - 3, L - 2) and f >= 0:
+            if side == 'N' and k in (1, 2) and u in (L - 4, L - 3, L - 2):
                 return 'glass'
-            if side == 'S' and k in (1, 2) and u in (2, 3):
+            if side == 'S' and k in (1, 2) and u in (2, 3, 4):
                 return 'glass'
             return wall
 
@@ -1977,8 +1985,8 @@ def hotel(v=None):
         if corner or k == 0:
             return 'smooth_quartz'
         if f == 0:
-            return 'smooth_quartz' if u % 4 == 0 else ('glass' if k < 3 else 'white_terracotta')
-        if u % 6 in (2, 3) and k in (1, 2):
+            return 'smooth_quartz' if u % 4 == 0 else 'glass'
+        if u % 6 in (1, 2, 3, 4) and k in (1, 2):
             return 'glass'
         return 'white_terracotta' if f % 2 else 'smooth_sandstone'
 
@@ -2150,7 +2158,7 @@ def civic(v=None):
             return 'smooth_quartz'
         if k == 4:
             return 'smooth_sandstone'
-        if u % 4 in (1, 2) and k in (1, 2, 3):
+        if u % 4 in (1, 2, 3) and k in (1, 2, 3):
             return 'glass'
         return 'white_terracotta'
 

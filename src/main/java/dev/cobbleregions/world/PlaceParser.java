@@ -78,7 +78,8 @@ public final class PlaceParser {
                 t.cx = host.lm.originX + (ce.get(1).getAsDouble() - 1) * host.lm.cell;
             }
             t.radius = Math.sqrt(t.cells.size()) * host.lm.cell / 2.0;
-            t.plateR = PLATE_SCALE * Math.sqrt(t.cells.size());
+            double scale = t.cells.size() > SMALL_TOWN_TILES ? PLATE_SCALE : t.hasGym ? SMALL_PLATE_SCALE_GYM : SMALL_PLATE_SCALE;
+            t.plateR = scale * Math.sqrt(t.cells.size());
             host.towns.add(t);
             townByName.put(name, t);
         }

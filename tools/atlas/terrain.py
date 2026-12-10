@@ -252,6 +252,8 @@ def town_size(t):
     from its build and band (build_tiles: 5 or 6). Otherwise 4 for big cities, 3 for cities and pack-village towns, 2 for
     water towns; one more for a town or city with a gym or a big story/landmark building (Ecruteak's towers, Eterna's Galactic building), so at least 10 houses fit beside
     it. Floating towns and towns grown by TOWN_GROWTH keep their size."""
+    if t.get('size'):   # set in the region map
+        return t['size']
     if t['kind'] != 'water town' and build_tiles(t['name']):
         return build_tiles(t['name'])
     n = 4 if t['name'] in BIG_CITIES else 3 if t['kind'] in ('city', 'version site') else 2

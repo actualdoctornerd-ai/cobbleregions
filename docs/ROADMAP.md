@@ -75,7 +75,7 @@ after hearing back from LUMYVERSE (Q-06).
 
 Not part of the release unless the maintainer asks. Details in [TASKS.md](TASKS.md#deferred).
 
-- **Unova:** on hold. A new region is its maps plus spot changes for its legendary sites.
+- **Unova:** under way (its maps are redrawn, G-13 in TASKS; its gyms, League and hand-built cities are next).
 - **Unbuilt regions** stay ocean for now; plan them later.
 - **Kanto and Johto Leagues side by side,** the route splitting at a sign. Not to be built yet.
 - **Sea-route markers:** maybe rocks or shallower water.

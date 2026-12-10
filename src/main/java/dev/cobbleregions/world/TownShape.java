@@ -75,7 +75,7 @@ public final class TownShape {
                 double a = k * Math.PI / 8;
                 relief = Math.max(relief, Math.abs(host.estimate(t.cx + Math.cos(a) * r, t.cz + Math.sin(a) * r) - level));
             }
-            t.maskBlend = Math.max(MASK_BLEND_MIN, Math.min(MASK_BLEND_MAX, MASK_BLEND_MIN + 1.5 * relief));
+            t.maskBlend = Math.max(PLATE_BLEND_MIN, Math.min(PLATE_BLEND_MAX, PLATE_BLEND_MIN + 1.5 * relief));
         }
     }
 

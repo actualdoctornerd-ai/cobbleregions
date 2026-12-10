@@ -26,7 +26,6 @@ SKIP = {'air', 'cave_air', 'void_air', 'snow', 'short_grass', 'tall_grass', 'fer
         'poppy', 'dandelion', 'bush', 'firefly_bush', 'sweet_berry_bush', 'vine', 'glow_lichen', 'sugar_cane', 'pink_petals', 'moss_carpet', 'leaf_litter'}
 FAMILY = {
     'planks': {'spruce_planks', 'stripped_spruce_wood', 'spruce_slab', 'muddy_mangrove_roots'},
-    'asphalt': {'gray_concrete', 'gray_concrete_powder', 'light_gray_concrete', 'smooth_stone', 'smooth_stone_slab'},
     'paved': {'stone_bricks', 'cracked_stone_bricks', 'mossy_stone_bricks', 'polished_andesite', 'stone_brick_slab', 'mossy_stone_brick_slab', 'polished_andesite_slab'},
     'brick': {'bricks', 'brick_slab'},
     'redsand': {'smooth_red_sandstone', 'red_sandstone', 'red_sand', 'cut_red_sandstone', 'terracotta', 'orange_terracotta', 'smooth_red_sandstone_slab', 'red_sandstone_slab', 'cut_red_sandstone_slab'},

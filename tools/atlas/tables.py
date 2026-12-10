@@ -65,14 +65,23 @@ GYMS = {  # town -> COBBLEVERSE gym structure (Johto/Hoenn/Sinnoh need their opt
     'Hearthome': 'cobbleverse:fannie', 'Canalave': 'cobbleverse:ferruccio', 'Snowpoint': 'cobbleverse:bianca', 'Sunyshore': 'cobbleverse:corrado',
 }
 
+# A town of our low-rise city buildings: four take village lots, the rest the ground its cottages leave.
+KIT_TOWN = ['cobbleregions:kit_shopflat', 'cobbleregions:kit_cafe', 'cobbleregions:kit_shopflat_b', 'cobbleregions:kit_cafe_b'] + \
+    ['cobbleregions:infill_' + k for k in ('townhouses_a', 'shopflat_a', 'cafe_a', 'townhouses_b', 'shopflat_b', 'townhouses_c',
+                                           'cafe_b', 'shopflat_c')]
+
 TOWN_BUILDINGS = {  # special buildings that stand inside a town in the games
     'Pallet': ['cobbleverse:ash'],   # Ash's house (with Ash and Delia), main COBBLEVERSE datapack
-    'Ecruteak': ['cobbleverse:bell_tower', 'cobbleverse:burned_tower'],
+    # infill_*: stand on free ground between the village's own buildings (gen/TownAssembly.infillSpot). Ecruteak gets ten more
+    # houses of its own cherry village (T-06).
+    'Ecruteak': ['cobbleverse:bell_tower', 'cobbleverse:burned_tower'] + ['cobbleregions:infill_cherry_%d' % i for i in range(1, 11)],
+    # Eterna: a small city of low-rise kit buildings round the Galactic building (T-07).
+    'Eterna': KIT_TOWN,
     'Resort Area': ['terralith:valley_lodge'],   # the Villa
     # Sunyshore (user, 2026-12-01): modern buildings to match its solar walkways, Center, Mart and gym, in place of the
     # village's cottages: flat-roofed shops and cafes from Cobble Regions' city-build kits (structure/kits, wrapped as
     # cobbleregions:kit_*; the _b copies are separate ids so two of each can stand in one town).
-    'Sunyshore': ['cobbleregions:kit_shopflat', 'cobbleregions:kit_cafe', 'cobbleregions:kit_shopflat_b', 'cobbleregions:kit_cafe_b'],
+    'Sunyshore': KIT_TOWN[:7],   # fewer, so its solar walkways keep their ground
 }
 # Buildings that fit a village house lot: a town with only these keeps its size and village size (town_size, VILLAGE_STYLE).
 SMALL_TOWN_BUILDINGS = ('cobbleregions:', 'terralith:valley_lodge')

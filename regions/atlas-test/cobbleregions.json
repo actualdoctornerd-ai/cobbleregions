@@ -321,16 +321,14 @@
   "Ł": "terralith:shield",
   "B": "minecraft:beach",
   "S": "minecraft:swamp",
-  "Ÿ": "terralith:ancient_sands",
-  "ħ": "minecraft:wooded_badlands",
   "Ť": "terralith:amethyst_canyon",
-  "L": "terralith:lavender_forest",
-  "ī": "terralith:lush_valley",
   "ņ": "terralith:brushland",
-  "Ā": "minecraft:badlands",
   "Z": "terralith:arid_highlands",
+  "ī": "terralith:lush_valley",
+  "Ā": "minecraft:badlands",
+  "Ÿ": "terralith:ancient_sands",
   "ś": "terralith:desert_oasis",
-  "Ņ": "terralith:sandstone_valley"
+  "ħ": "minecraft:wooded_badlands"
  },
  "structureCodes": {},
  "structureRules": [
@@ -416,8 +414,8 @@
   {
    "label": "Chargestone dripstone",
    "biome": "minecraft:dripstone_caves",
-   "x": 4224,
-   "z": 768,
+   "x": 3624,
+   "z": 1294,
    "radius": 84,
    "minY": -64,
    "maxY": 30
@@ -533,9 +531,6 @@
   "terralith:ice_marsh": [
    "minecraft:snowy_plains"
   ],
-  "terralith:lavender_forest": [
-   "minecraft:flower_forest"
-  ],
   "terralith:lush_desert": [
    "minecraft:desert"
   ],
@@ -562,9 +557,6 @@
   ],
   "terralith:sakura_valley": [
    "minecraft:cherry_grove"
-  ],
-  "terralith:sandstone_valley": [
-   "minecraft:desert"
   ],
   "terralith:savanna_slopes": [
    "minecraft:savanna_plateau"

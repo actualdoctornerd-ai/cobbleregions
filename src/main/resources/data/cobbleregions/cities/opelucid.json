@@ -12,17 +12,17 @@
   {
    "route": "Route 9",
    "side": "W",
-   "from": 136,
-   "to": 147,
+   "from": 134,
+   "to": 145,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Route 11",
    "side": "E",
-   "from": 136,
-   "to": 147,
-   "depth": 1,
+   "from": 134,
+   "to": 145,
+   "depth": 0,
    "gate": false
   }
  ],
@@ -55,7 +55,7 @@
    "id": "S2",
    "name": "Drayden's house",
    "structure": "custom",
-   "as": "placeholder: meadow",
+   "as": "placeholder: lawn",
    "plot": [
     134,
     94,
@@ -105,5 +105,10 @@
   }
  ],
  "harbour": 0,
- "entities": 0
+ "paving": [
+  "minecraft:smooth_stone",
+  "minecraft:light_gray_concrete",
+  "minecraft:prismarine_bricks"
+ ],
+ "entities": 164
 }

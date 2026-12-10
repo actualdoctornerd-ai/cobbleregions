@@ -38,8 +38,6 @@ KITS = ['gatehouse', 'townhouses', 'house', 'barn', 'shed', 'cafe', 'shopflat']
 sys.path.insert(0, PROTO)
 import nbt_io  # noqa: E402  (the prototypes' own reader; consumed, not edited)
 
-STREET = 'minecraft:gray_concrete'
-
 # Buildings Cobble Regions places on landmark plots the layouts leave as placeholders ('custom'): (city, special id) ->
 # structure. The town's TOWN_BUILDINGS / STORY_BUILDINGS (tools/atlas/tables.py) go on the plot naming them
 # (gen/CityPlanner.planBuildings). Plots waiting for a building of our own: docs/BUILDINGS.md.
@@ -78,8 +76,10 @@ def analyse(city):
     pal = [p['Name'] for p in root['palette']]
     ground = {(b['pos'][0], b['pos'][2]): pal[b['state']] for b in root['blocks'] if b['pos'][1] == 0}
 
+    walks = {(x, z) for x0, z0, w, d in pl['walks'] for x in range(x0, x0 + w) for z in range(z0, z0 + d)}
+
     def street(x, z):
-        return ground.get((x, z)) == STREET
+        return (x, z) in walks
 
     # ---- harbour: the base layer's water joined to the build's edge
     todo = [(x, z) for (x, z), n in ground.items() if n == 'minecraft:water' and (x in (0, X - 1) or z in (0, Z - 1))]
@@ -192,6 +192,7 @@ def analyse(city):
         'city': city, 'name': pl.get('city', city.title()), 'template': 'cobbleregions:cities/' + city,
         'size': [X, Y, Z], 'band': band_for([X, Y, Z]), 'entries': entries, 'gym': gym, 'center': center,
         'marts': marts, 'reserved': reserved, 'specials': specials, 'harbour': len(sea),
+        'paving': ['minecraft:' + b for b in pl['paving']],
         'entities': len(root.get('entities', [])),
     }
 

@@ -4,7 +4,7 @@
  "template": "cobbleregions:cities/lilycove",
  "size": [
   308,
-  51,
+  57,
   308
  ],
  "band": 80,
@@ -12,8 +12,8 @@
   {
    "route": "Route 121",
    "side": "W",
-   "from": 168,
-   "to": 179,
+   "from": 166,
+   "to": 177,
    "depth": 0,
    "gate": false
   },
@@ -53,7 +53,7 @@
    "id": "S1",
    "name": "Lilycove Museum",
    "structure": "custom",
-   "as": "placeholder: meadow",
+   "as": "placeholder: pond",
    "plot": [
     16,
     10,
@@ -168,5 +168,10 @@
   }
  ],
  "harbour": 12320,
- "entities": 10
+ "paving": [
+  "minecraft:polished_diorite",
+  "minecraft:smooth_stone",
+  "minecraft:smooth_sandstone"
+ ],
+ "entities": 138
 }

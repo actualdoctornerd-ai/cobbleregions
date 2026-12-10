@@ -20,9 +20,9 @@
   {
    "route": "Route 104",
    "side": "S",
-   "from": 114,
-   "to": 125,
-   "depth": 3,
+   "from": 112,
+   "to": 123,
+   "depth": 0,
    "gate": false
   },
   {
@@ -129,7 +129,7 @@
    "id": "S5",
    "name": "Cutter's house",
    "structure": "lowrise",
-   "as": "placeholder: fountain",
+   "as": "placeholder: pond",
    "plot": [
     40,
     94,
@@ -153,5 +153,10 @@
   }
  ],
  "harbour": 3456,
- "entities": 0
+ "paving": [
+  "minecraft:stone_bricks",
+  "minecraft:cobblestone",
+  "minecraft:smooth_stone"
+ ],
+ "entities": 72
 }

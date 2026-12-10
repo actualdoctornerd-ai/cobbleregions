@@ -101,7 +101,7 @@
    "check_before": {
     "exterior": 1611,
     "violations": {
-     "minecraft:polished_andesite": 60,
+     "minecraft:polished_andesite": 54,
      "minecraft:yellow_wool": 13,
      "minecraft:white_wool": 12
     },
@@ -150,7 +150,7 @@
    "check_before": {
     "exterior": 2190,
     "violations": {
-     "minecraft:polished_andesite": 52,
+     "minecraft:polished_andesite": 49,
      "minecraft:yellow_wool": 12,
      "minecraft:white_wool": 11,
      "minecraft:spruce_planks": 49,
@@ -200,16 +200,16 @@
     }
    },
    "check_before": {
-    "exterior": 2498,
+    "exterior": 2499,
     "violations": {
-     "minecraft:polished_andesite": 52,
+     "minecraft:polished_andesite": 54,
      "minecraft:yellow_wool": 13,
      "minecraft:white_wool": 12
     },
     "bright_pct": 1.0
    },
    "check_after": {
-    "exterior": 2498,
+    "exterior": 2499,
     "violations": {},
     "bright_pct": 0.5
    }
@@ -301,8 +301,8 @@
     "violations": {
      "minecraft:polished_andesite": 75,
      "minecraft:white_concrete": 12,
-     "minecraft:white_wool": 49,
-     "minecraft:yellow_wool": 3
+     "minecraft:yellow_wool": 4,
+     "minecraft:white_wool": 49
     },
     "bright_pct": 2.4
    },
@@ -351,8 +351,8 @@
     "violations": {
      "minecraft:polished_andesite": 81,
      "minecraft:white_concrete": 12,
-     "minecraft:white_wool": 60,
-     "minecraft:yellow_wool": 6
+     "minecraft:white_wool": 59,
+     "minecraft:yellow_wool": 5
     },
     "bright_pct": 2.8
    },
@@ -448,15 +448,15 @@
     "exterior": 1415,
     "violations": {
      "minecraft:polished_andesite": 33,
-     "minecraft:yellow_wool": 13,
-     "minecraft:white_wool": 54
+     "minecraft:yellow_wool": 15,
+     "minecraft:white_wool": 52
     },
     "bright_pct": 4.9
    },
    "check_after": {
     "exterior": 1415,
     "violations": {},
-    "bright_pct": 1.1
+    "bright_pct": 1.3
    }
   },
   {
@@ -642,9 +642,9 @@
    "structure": "cobbleregions:pokecenter",
    "as": "lot",
    "x": 96,
-   "z": 53,
+   "z": 50,
    "w": 21,
-   "d": 20,
+   "d": 23,
    "plot": [
     96,
     50,
@@ -659,7 +659,7 @@
    "as": "lot",
    "x": 118,
    "z": 50,
-   "w": 22,
+   "w": 23,
    "d": 22,
    "plot": [
     118,
@@ -683,7 +683,7 @@
   "b011 townhouses: palette conformance polished_andesite->smooth_quartz",
   "b012 hotel: palette conformance polished_andesite->smooth_quartz, white_concrete->smooth_quartz"
  ],
- "pockets": 6,
+ "pockets": 7,
  "parks": [
   {
    "kind": "layout park",
@@ -721,9 +721,9 @@
    "kind": "pocket park",
    "x": 0,
    "z": 42,
-   "w": 112,
+   "w": 39,
    "d": 136,
-   "cells": 10090,
+   "cells": 5304,
    "features": [
     "pond",
     "amphitheatre"
@@ -737,7 +737,19 @@
    "d": 46,
    "cells": 2626,
    "features": [
-    "fountain_tiered"
+    "court"
+   ]
+  },
+  {
+   "kind": "pocket park",
+   "x": 42,
+   "z": 42,
+   "w": 70,
+   "d": 136,
+   "cells": 4366,
+   "features": [
+    "court",
+    "fountain_statue"
    ]
   },
   {
@@ -746,10 +758,10 @@
    "z": 42,
    "w": 65,
    "d": 136,
-   "cells": 3526,
+   "cells": 3544,
    "features": [
-    "zen",
-    "pond"
+    "playground",
+    "dogrun"
    ]
   },
   {
@@ -760,7 +772,7 @@
    "d": 46,
    "cells": 2643,
    "features": [
-    "playground"
+    "amphitheatre"
    ]
   },
   {
@@ -775,14 +787,54 @@
    ]
   }
  ],
+ "paving": [
+  "smooth_stone",
+  "polished_andesite",
+  "smooth_quartz"
+ ],
+ "walks": [
+  [
+   114,
+   0,
+   7,
+   232
+  ],
+  [
+   0,
+   38,
+   112,
+   3
+  ],
+  [
+   0,
+   179,
+   236,
+   3
+  ],
+  [
+   112,
+   38,
+   2,
+   3
+  ]
+ ],
+ "street_paths": 1,
+ "life": {
+  "kerb": 25,
+  "islands": 4,
+  "outdoors": 27,
+  "indoors": 19,
+  "stalls": 7
+ },
  "waterlogged_cleared": 0,
+ "water_sealed": 0,
  "fill": {
-  "land": 51831,
-  "built_or_designed_parks": 26600,
-  "pockets": 24148,
-  "pct_buildings_parks": 51.3,
+  "land": 51405,
+  "built_or_designed_parks": 50322,
+  "pockets": 23746,
+  "pct_buildings_parks": 97.9,
   "pct_designed_total": 100.0
  },
- "blocks": 162955,
- "entities": 0
+ "blocks": 150720,
+ "entities": 53
 }

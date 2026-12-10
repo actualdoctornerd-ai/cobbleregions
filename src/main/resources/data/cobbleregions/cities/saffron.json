@@ -4,7 +4,7 @@
  "template": "cobbleregions:cities/saffron",
  "size": [
   300,
-  71,
+  80,
   300
  ],
  "band": 80,
@@ -186,6 +186,11 @@
    "rotation": 0
   }
  ],
- "harbour": 38,
- "entities": 0
+ "harbour": 0,
+ "paving": [
+  "minecraft:stone_bricks",
+  "minecraft:andesite",
+  "minecraft:smooth_stone"
+ ],
+ "entities": 114
 }

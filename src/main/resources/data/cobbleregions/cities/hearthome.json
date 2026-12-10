@@ -4,7 +4,7 @@
  "template": "cobbleregions:cities/hearthome",
  "size": [
   308,
-  35,
+  34,
   310
  ],
  "band": 80,
@@ -12,24 +12,24 @@
   {
    "route": "Route 208",
    "side": "W",
-   "from": 126,
-   "to": 137,
+   "from": 124,
+   "to": 135,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Route 209",
    "side": "E",
-   "from": 126,
-   "to": 137,
+   "from": 124,
+   "to": 135,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Route 212",
    "side": "S",
-   "from": 156,
-   "to": 171,
+   "from": 154,
+   "to": 169,
    "depth": 0,
    "gate": false
   }
@@ -90,7 +90,7 @@
    "id": "S2",
    "name": "Super Contest Hall",
    "structure": "custom",
-   "as": "placeholder: park: rose",
+   "as": "placeholder: park: pond",
    "plot": [
     120,
     68,
@@ -205,5 +205,10 @@
   }
  ],
  "harbour": 0,
- "entities": 0
+ "paving": [
+  "minecraft:smooth_sandstone",
+  "minecraft:cut_sandstone",
+  "minecraft:bricks"
+ ],
+ "entities": 105
 }

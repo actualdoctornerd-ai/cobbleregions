@@ -12,16 +12,16 @@
   {
    "route": "Route 4",
    "side": "N",
-   "from": 62,
-   "to": 73,
+   "from": 60,
+   "to": 71,
    "depth": 0,
    "gate": false
   },
   {
    "route": "Skyarrow Bridge",
    "side": "E",
-   "from": 10,
-   "to": 21,
+   "from": 8,
+   "to": 19,
    "depth": 0,
    "gate": false
   }
@@ -261,5 +261,10 @@
   }
  ],
  "harbour": 4220,
- "entities": 0
+ "paving": [
+  "minecraft:smooth_stone",
+  "minecraft:polished_andesite",
+  "minecraft:polished_deepslate"
+ ],
+ "entities": 101
 }

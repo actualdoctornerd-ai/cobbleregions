@@ -37,8 +37,14 @@ public final class Places {
     public static final double TOWN_BLEND = 24;   // blocks over which a town's flat ground blends out
     /** Round a plate or a city's mask: flat this far past it, then blended out over 28-64 blocks (more against steep ground). */
     public static final double MASK_MARGIN = 4, MASK_BLEND_MIN = 28, MASK_BLEND_MAX = 64;
-    /** A village's plate radius is PLATE_SCALE x sqrt(its tile count): 60 blocks for 4 tiles, 90 for 9, 120 for 16. */
+    /** A village's plate radius is PLATE_SCALE x sqrt(its tile count): 120 blocks for 16 tiles. */
     public static final double PLATE_SCALE = 30;
+    /**
+     * A small town (SMALL_TOWN_TILES or fewer) levels less: 72 blocks for 9 tiles, 84 with a gym to fit, and (like every
+     * village) blends out over 16-48 blocks rather than a city's 28-64 (maintainer, 2026-12-09: "they're too much").
+     */
+    public static final double SMALL_PLATE_SCALE = 24, SMALL_PLATE_SCALE_GYM = 28, PLATE_BLEND_MIN = 16, PLATE_BLEND_MAX = 48;
+    public static final int SMALL_TOWN_TILES = 9;
     /**
      * A village's flattening fades to nothing between these distances from its start chunk: chunks within 8 chunks of it are
      * only shaped after the village is laid out, so nothing farther may depend on the layout (or on its absence).

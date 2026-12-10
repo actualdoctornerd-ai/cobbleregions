@@ -140,6 +140,7 @@ class PlacesMixin:
             gym = GYMS.get(t['name'])
             story = [b for b in STORY_BUILDINGS.get(t['name'], []) if b not in used_structures]
             buildings = [[b] for b in TOWN_BUILDINGS.get(t['name'], [])] + [[b] for b in story]
+            buildings.sort(key=lambda b: b[0].startswith('cobbleregions:infill_'))   # last: they take the ground the others leave
             used_structures.update(b[0] for b in buildings)
             # Building caps (counting Pokemon Center, store and gym): towns 10-12, cities 12-15, big cities none.
             # Story buildings come on top, so they never take the place of the town's ordinary houses.

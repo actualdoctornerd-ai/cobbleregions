@@ -497,6 +497,10 @@ public final class TownAssembly {
             "cobbleregions:kit_shopflat", net.minecraft.core.Direction.NORTH, "cobbleregions:kit_shopflat_b", net.minecraft.core.Direction.NORTH,
             "cobbleregions:kit_cafe", net.minecraft.core.Direction.NORTH, "cobbleregions:kit_cafe_b", net.minecraft.core.Direction.NORTH);
 
+    private static net.minecraft.core.Direction front(String id) {
+        return id.startsWith("cobbleregions:infill_") && !id.contains("cherry") ? net.minecraft.core.Direction.NORTH : FRONTS.get(id);
+    }
+
     private static StructureStart insertBuildings(StructureStart village, CobbleRegionsState.Request rq, List<List<String>> inserts, Town town, Places places,
                                                   RegistryAccess access, ChunkGenerator gen,
                                                   ChunkGeneratorStructureState state, StructureManager structureManager,
@@ -508,6 +512,9 @@ public final class TownAssembly {
         List<BoundingBox> placedFootprints = new ArrayList<>();
         var structures = access.registryOrThrow(Registries.STRUCTURE);
         boolean water = town != null && town.onWater;
+        // A town built from the city kits keeps none of its village's cottages (T-07, T-08): they go once the kits have
+        // taken their lots, and the infill buildings (below) stand on the ground that frees.
+        boolean kitTown = inserts.stream().filter(o -> o.get(0).startsWith("cobbleregions:kit_")).count() >= 2;
         for (int idx = 0; idx < inserts.size(); idx++) {
             List<String> options = inserts.get(idx);
             Structure b = resolve(options, access, gen, state, chunk, random);
@@ -528,30 +535,39 @@ public final class TownAssembly {
             StructurePiece host = null;
             int tx = 0, tz = 0, ty = 0;
             double overhang = 0;
+            // It may still turn to face the town centre, so what it must not overlap is checked with room for either way round.
+            int wide = Math.max(bb.getXSpan(), bb.getZSpan());
+            BoundingBox room = new BoundingBox(0, bb.minY(), 0, wide - 1, bb.maxY(), wide - 1);
+            boolean infill = town != null && options.get(0).startsWith("cobbleregions:infill_");
+            if (infill && kitTown) pieces.removeIf(p -> p != centre && !taken.contains(p) && dev.cobbleregions.world.PieceKinds.isHouse(p) && !dev.cobbleregions.world.PieceKinds.isProtected(p));
+            int[] gap = infill ? infillSpot(pieces, placedFootprints, vb, wide, town, places, chunk) : null;
+            if (infill && gap == null) { CobbleRegions.LOG.info("[Cobble Regions] {}: no room left for {}", rq.label(), structures.getKey(b)); continue; }
             boolean tooBig = bb.getXSpan() > vb.getXSpan() * 0.8 && bb.getZSpan() > vb.getZSpan() * 0.8;
-            if (!tooBig) {
+            if (!tooBig && !infill) {
                 List<StructurePiece> cands = new ArrayList<>(swapped);
                 cands.addAll(hostCandidates(pieces, centre, taken, bb));
                 for (StructurePiece cand : cands) {
                     BoundingBox hb = cand.getBoundingBox();
                     int cx = (hb.minX() + hb.maxX()) / 2, cz = (hb.minZ() + hb.maxZ()) / 2;
-                    BoundingBox f = at(bb, cx, hb.minY(), cz);
+                    BoundingBox f = at(room, cx, hb.minY(), cz);
                     if (CobbleRegionsState.get() != null && CobbleRegionsState.get().touchesRoad(f.minX(), f.minZ(), f.maxX(), f.maxZ())) continue;
-                    if (blocked.stream().noneMatch(x -> x.intersects(f.inflatedBy(1)))) { host = cand; tx = cx; tz = cz; ty = hb.minY(); break; }
+                    if (blocked.stream().noneMatch(x -> x.intersects(f.inflatedBy(2)))) { host = cand; tx = cx; tz = cz; ty = hb.minY(); break; }
                 }
             }
-            if (host == null) { // nowhere inside fits: stand it just outside the village, on the first clear side
+            if (infill) {
+                tx = gap[0]; tz = gap[1];
+            } else if (host == null) { // nowhere inside fits: stand it just outside the village, on the first clear side
                 // Each side's midpoint first, then slid along that side (up to past the village's corners), so a town
                 // that grew on one side (TOWN_GROWTH in the converter) gets the building there.
                 List<int[]> sideList = new ArrayList<>();
                 int vmx = (vb.minX() + vb.maxX()) / 2, vmz = (vb.minZ() + vb.maxZ()) / 2;
                 int slideX = (vb.getXSpan() + bb.getXSpan()) / 2, slideZ = (vb.getZSpan() + bb.getZSpan()) / 2;
-                for (double f : new double[]{0, -0.5, 0.5, -1, 1}) {
+                for (int out : new int[]{6, 18, 30}) for (double f : new double[]{0, -0.5, 0.5, -1, 1}) {
                     int sz = vmz + (int) Math.round(f * slideZ), sx = vmx + (int) Math.round(f * slideX);
-                    sideList.add(new int[]{vb.maxX() + bb.getXSpan() / 2 + 6, sz});
-                    sideList.add(new int[]{vb.minX() - bb.getXSpan() / 2 - 6, sz});
-                    sideList.add(new int[]{sx, vb.maxZ() + bb.getZSpan() / 2 + 6});
-                    sideList.add(new int[]{sx, vb.minZ() - bb.getZSpan() / 2 - 6});
+                    sideList.add(new int[]{vb.maxX() + wide / 2 + out, sz});
+                    sideList.add(new int[]{vb.minX() - wide / 2 - out, sz});
+                    sideList.add(new int[]{sx, vb.maxZ() + wide / 2 + out});
+                    sideList.add(new int[]{sx, vb.minZ() - wide / 2 - out});
                 }
                 int[][] sides = sideList.toArray(new int[0][]);
                 // In a town, the side that keeps the building inside the town's tiles wins (least overhang first).
@@ -559,8 +575,8 @@ public final class TownAssembly {
                 boolean first = true;
                 CobbleRegionsState ts = CobbleRegionsState.get();
                 for (int[] sd : sides) {
-                    BoundingBox f0 = at(bb, sd[0], bb.minY(), sd[1]);
-                    if (blocked.stream().anyMatch(x -> x.intersects(f0.inflatedBy(1)))) continue;
+                    BoundingBox f0 = at(room, sd[0], bb.minY(), sd[1]);
+                    if (blocked.stream().anyMatch(x -> x.intersects(f0.inflatedBy(2)))) continue;
                     // chunks reference starts at most 8 chunks away: a building reaching past that is never built there
                     // (a Sunyshore kit 9-10 chunks out was missing); the turn to face the centre can swap its spans, so check both
                     int reach = Math.max(f0.getXSpan(), f0.getZSpan()) / 2 + 1;
@@ -590,7 +606,7 @@ public final class TownAssembly {
                 net.minecraft.core.Direction toward = net.minecraft.core.Direction.getNearest(town.cx - tx, 0, town.cz - tz);
                 net.minecraft.world.level.block.Rotation r0 = bs.getPieces().get(0) instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe0
                         ? pe0.getRotation() : net.minecraft.world.level.block.Rotation.NONE;
-                net.minecraft.core.Direction known = FRONTS.get(String.valueOf(structures.getKey(b)));
+                net.minecraft.core.Direction known = front(String.valueOf(structures.getKey(b)));
                 net.minecraft.core.Direction side = known != null ? r0.rotate(known) : StructureReference.entranceSide(bs.getPieces(), templates);
                 if (side != null && side != toward) for (net.minecraft.world.level.block.Rotation r : net.minecraft.world.level.block.Rotation.values()) {
                     if (r.rotate(side) != toward) continue;
@@ -627,11 +643,39 @@ public final class TownAssembly {
             structureManager.setStartForStructure(SectionPos.bottomOf(chunk), b, placed, chunk);
             placedOut.add(placed);
             CobbleRegions.LOG.info("[Cobble Regions] {}: {} placed {} ({}x{}){}; entrance floor {} -> {} ({})", rq.label(), structures.getKey(b),
-                    host != null ? "in place of a village house" : tooBig ? "beside the village (bigger than the village)" : "beside the village (no house fits)",
-                    bb.getXSpan(), bb.getZSpan(), host != null ? "" : String.format(" at %d %d, %.0f blocks past the town edge", tx, tz, overhang),
+                    infill ? "between the village's buildings" : host != null ? "in place of a village house" : tooBig ? "beside the village (bigger than the village)" : "beside the village (no house fits)",
+                    bb.getXSpan(), bb.getZSpan(), host != null || infill ? "" : String.format(" at %d %d, %.0f blocks past the town edge", tx, tz, overhang),
                     reference.y(), targetFloor, reference.source());
         }
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
+    }
+
+    /**
+     * The free ground nearest the town's middle for a building up to `wide` blocks across: three blocks clear of the
+     * village's streets and houses and of the buildings already added, inside the town, off its routes and lakes. Null: none.
+     */
+    private static int[] infillSpot(List<StructurePiece> pieces, List<BoundingBox> placed, BoundingBox village, int wide, Town town, Places places, ChunkAccess chunk) {
+        CobbleRegionsState s = CobbleRegionsState.get();
+        int half = wide / 2 + 1;
+        int[] best = null;
+        double bestD = Double.MAX_VALUE;
+        for (int x = village.minX() - half - 8; x <= village.maxX() + half + 8; x += 3) next:
+            for (int z = village.minZ() - half - 8; z <= village.maxZ() + half + 8; z += 3) {
+                double d = Math.hypot(x - town.cx, z - town.cz);
+                if (d >= bestD) continue;
+                int x0 = x - half - 3, z0 = z - half - 3, x1 = x + half + 3, z1 = z + half + 3;
+                if (!dev.cobbleregions.world.Reach.fits(chunk.getPos(), x0, z0, x1, z1)) continue;
+                for (StructurePiece p : pieces) {
+                    BoundingBox b = p.getBoundingBox();
+                    if (b.getXSpan() * b.getZSpan() > 16 && b.intersects(x0, z0, x1, z1)) continue next;
+                }
+                for (BoundingBox b : placed) if (b.intersects(x0, z0, x1, z1)) continue next;
+                if (places.boxOutsideTown(town, x0, z0, x1, z1) > 0) continue;
+                if (s != null && (s.touchesRoad(x0, z0, x1, z1) || s.boxInLake(x0, z0, x1, z1))) continue;
+                best = new int[]{x, z};
+                bestD = d;
+            }
+        return best;
     }
 
     private static int countStarts(ChunkAccess chunk) { return chunk.getAllStarts().size(); }

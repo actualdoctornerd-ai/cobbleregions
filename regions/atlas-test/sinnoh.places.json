@@ -500,7 +500,43 @@
    ],
    "buildings": [
     [
+     "cobbleregions:kit_shopflat"
+    ],
+    [
+     "cobbleregions:kit_cafe"
+    ],
+    [
+     "cobbleregions:kit_shopflat_b"
+    ],
+    [
+     "cobbleregions:kit_cafe_b"
+    ],
+    [
      "cobbleverse:eterna_building"
+    ],
+    [
+     "cobbleregions:infill_townhouses_a"
+    ],
+    [
+     "cobbleregions:infill_shopflat_a"
+    ],
+    [
+     "cobbleregions:infill_cafe_a"
+    ],
+    [
+     "cobbleregions:infill_townhouses_b"
+    ],
+    [
+     "cobbleregions:infill_shopflat_b"
+    ],
+    [
+     "cobbleregions:infill_townhouses_c"
+    ],
+    [
+     "cobbleregions:infill_cafe_b"
+    ],
+    [
+     "cobbleregions:infill_shopflat_c"
     ]
    ],
    "allow": []
@@ -1130,6 +1166,15 @@
     ],
     [
      "cobbleregions:kit_cafe_b"
+    ],
+    [
+     "cobbleregions:infill_townhouses_a"
+    ],
+    [
+     "cobbleregions:infill_shopflat_a"
+    ],
+    [
+     "cobbleregions:infill_cafe_a"
     ]
    ],
    "allow": []

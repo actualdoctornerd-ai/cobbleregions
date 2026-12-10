@@ -376,7 +376,7 @@ final class CityBuild {
         }
         // 2d. A working port in the harbour: wharves, jetties with boats, quay furniture, a breakwater with a lighthouse.
         if (coastal) try { CityHarbour.place(level, cp, p, harbour, sea, base); } catch (Exception e) { CobbleRegions.LOG.warn("[Cobble Regions] {}: harbour dressing failed in chunk {}: {}", p.town.name, cp, e.toString()); }
-        // 3. Exit corridors: pave from the city edge to the first through street (sidewalk at the sides).
+        // 3. Exit corridors: pave from the city edge to the first through street, in the city's own paving (its border band at the sides).
         for (Exit e : p.exits) {
             int[] c = e.corridor;
             if (c == null) continue;
@@ -386,7 +386,7 @@ final class CityBuild {
                 int a = alongX ? x - c[0] : z - c[1];
                 boolean walk = w >= 5 && (a == 0 || a == w - 1);
                 m.set(x, base, z);
-                level.setBlock(m, (walk ? Blocks.SMOOTH_STONE : Blocks.GRAY_CONCRETE).defaultBlockState(), 2);
+                level.setBlock(m, walk ? p.meta.paving()[2] : p.meta.street(x, z), 2);
                 for (int y = S; y <= S + 10; y++) { m.set(x, y, z); if (!level.getBlockState(m).isAir()) level.setBlock(m, air, 2); }
             }
         }

@@ -4,7 +4,7 @@
  "template": "cobbleregions:cities/celadon",
  "size": [
   314,
-  51,
+  57,
   304
  ],
  "band": 80,
@@ -12,9 +12,9 @@
   {
    "route": "Route 7",
    "side": "E",
-   "from": 94,
-   "to": 105,
-   "depth": 1,
+   "from": 92,
+   "to": 103,
+   "depth": 0,
    "gate": false
   },
   {
@@ -121,7 +121,7 @@
    "id": "S5",
    "name": "Prize Exchange",
    "structure": "lowrise",
-   "as": "placeholder: fountain",
+   "as": "placeholder: pond",
    "plot": [
     206,
     112,
@@ -171,5 +171,10 @@
   }
  ],
  "harbour": 0,
- "entities": 10
+ "paving": [
+  "minecraft:polished_diorite",
+  "minecraft:smooth_stone",
+  "minecraft:polished_andesite"
+ ],
+ "entities": 108
 }
