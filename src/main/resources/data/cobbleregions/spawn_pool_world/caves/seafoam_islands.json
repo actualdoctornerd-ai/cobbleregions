@@ -4,11 +4,26 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "seafoam_islands-zubat",
+   "id": "seafoam_islands-seel",
    "type": "pokemon",
-   "pokemon": "zubat",
+   "pokemon": "seel",
    "bucket": "common",
-   "level": "20-25",
+   "level": "35-38",
+   "weight": 13.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-dewgong",
+   "type": "pokemon",
+   "pokemon": "dewgong",
+   "bucket": "common",
+   "level": "35-55",
    "weight": 30.0,
    "condition": {
     "biomes": [
@@ -23,8 +38,8 @@
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 13.5,
+   "level": "35-55",
+   "weight": 28.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -38,8 +53,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 6.08,
+   "level": "35-55",
+   "weight": 12.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -49,41 +64,222 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "seafoam_islands-psyduck-water",
+   "id": "seafoam_islands-jynx",
    "type": "pokemon",
-   "pokemon": "psyduck",
+   "pokemon": "jynx",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 30.0,
+   "level": "35-55",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
     ],
     "canSeeSky": false
    },
-   "spawnablePositionType": "submerged"
+   "spawnablePositionType": "grounded"
   },
   {
-   "id": "seafoam_islands-psyduck-rod",
+   "id": "seafoam_islands-sneasel",
    "type": "pokemon",
-   "pokemon": "psyduck",
+   "pokemon": "sneasel",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 30.0,
+   "level": "35-55",
+   "weight": 12.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
-    ]
+    ],
+    "canSeeSky": false
    },
-   "spawnablePositionType": "fishing"
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-weavile",
+   "type": "pokemon",
+   "pokemon": "weavile",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-parasect",
+   "type": "pokemon",
+   "pokemon": "parasect",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-piloswine",
+   "type": "pokemon",
+   "pokemon": "piloswine",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-mamoswine",
+   "type": "pokemon",
+   "pokemon": "mamoswine",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-raticate",
+   "type": "pokemon",
+   "pokemon": "raticate",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-delibird",
+   "type": "pokemon",
+   "pokemon": "delibird",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-cryogonal",
+   "type": "pokemon",
+   "pokemon": "cryogonal",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-snorunt",
+   "type": "pokemon",
+   "pokemon": "snorunt",
+   "bucket": "rare",
+   "level": "35-46",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-glalie",
+   "type": "pokemon",
+   "pokemon": "glalie",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 0.9,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-froslass",
+   "type": "pokemon",
+   "pokemon": "froslass",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 0.9,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-frigibax",
+   "type": "pokemon",
+   "pokemon": "frigibax",
+   "bucket": "ultra-rare",
+   "level": "35-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-baxcalibur",
+   "type": "pokemon",
+   "pokemon": "baxcalibur",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
   },
   {
    "id": "seafoam_islands-golduck-water",
    "type": "pokemon",
    "pokemon": "golduck",
    "bucket": "common",
-   "level": "33-50",
-   "weight": 13.5,
+   "level": "35-55",
+   "weight": 28.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -97,8 +293,8 @@
    "type": "pokemon",
    "pokemon": "golduck",
    "bucket": "common",
-   "level": "33-50",
-   "weight": 13.5,
+   "level": "35-55",
+   "weight": 28.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -107,12 +303,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "seafoam_islands-seel-water",
+   "id": "seafoam_islands-slowpoke-water",
    "type": "pokemon",
-   "pokemon": "seel",
+   "pokemon": "slowpoke",
    "bucket": "common",
-   "level": "20-33",
-   "weight": 60.0,
+   "level": "35-41",
+   "weight": 22.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -122,12 +318,12 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "seafoam_islands-seel-rod",
+   "id": "seafoam_islands-slowpoke-rod",
    "type": "pokemon",
-   "pokemon": "seel",
+   "pokemon": "slowpoke",
    "bucket": "common",
-   "level": "20-33",
-   "weight": 60.0,
+   "level": "35-41",
+   "weight": 22.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -136,12 +332,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "seafoam_islands-dewgong-water",
+   "id": "seafoam_islands-slowbro-water",
    "type": "pokemon",
-   "pokemon": "dewgong",
+   "pokemon": "slowbro",
    "bucket": "common",
-   "level": "34-48",
-   "weight": 27.0,
+   "level": "35-55",
+   "weight": 4.95,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -151,12 +347,12 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "seafoam_islands-dewgong-rod",
+   "id": "seafoam_islands-slowbro-rod",
    "type": "pokemon",
-   "pokemon": "dewgong",
+   "pokemon": "slowbro",
    "bucket": "common",
-   "level": "34-48",
-   "weight": 27.0,
+   "level": "35-55",
+   "weight": 4.95,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -165,132 +361,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "seafoam_islands-eiscue",
+   "id": "seafoam_islands-slowking-water",
    "type": "pokemon",
-   "pokemon": "eiscue",
+   "pokemon": "slowking",
    "bucket": "common",
-   "level": "22-47",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafoam_islands-cryogonal",
-   "type": "pokemon",
-   "pokemon": "cryogonal",
-   "bucket": "common",
-   "level": "27-52",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafoam_islands-cetoddle",
-   "type": "pokemon",
-   "pokemon": "cetoddle",
-   "bucket": "common",
-   "level": "20-33",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafoam_islands-cetitan",
-   "type": "pokemon",
-   "pokemon": "cetitan",
-   "bucket": "common",
-   "level": "28-52",
-   "weight": 6.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafoam_islands-bergmite",
-   "type": "pokemon",
-   "pokemon": "bergmite",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafoam_islands-avalugg",
-   "type": "pokemon",
-   "pokemon": "avalugg",
-   "bucket": "common",
-   "level": "37-51",
-   "weight": 6.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafoam_islands-smoochum",
-   "type": "pokemon",
-   "pokemon": "smoochum",
-   "bucket": "rare",
-   "level": "20-30",
-   "weight": 2.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafoam_islands-jynx",
-   "type": "pokemon",
-   "pokemon": "jynx",
-   "bucket": "rare",
-   "level": "30-46",
-   "weight": 0.9,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "seafoam_islands-magikarp-water",
-   "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 85.0,
+   "level": "35-55",
+   "weight": 4.95,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -300,157 +376,12 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "seafoam_islands-magikarp-rod",
+   "id": "seafoam_islands-slowking-rod",
    "type": "pokemon",
-   "pokemon": "magikarp",
+   "pokemon": "slowking",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 85.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "seafoam_islands-gyarados-water",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "common",
-   "level": "20-54",
-   "weight": 38.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "seafoam_islands-gyarados-rod",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "common",
-   "level": "20-54",
-   "weight": 38.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "seafoam_islands-horsea-water",
-   "type": "pokemon",
-   "pokemon": "horsea",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 30.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "seafoam_islands-horsea-rod",
-   "type": "pokemon",
-   "pokemon": "horsea",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 30.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "seafoam_islands-seadra-water",
-   "type": "pokemon",
-   "pokemon": "seadra",
-   "bucket": "common",
-   "level": "32-44",
-   "weight": 13.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "seafoam_islands-seadra-rod",
-   "type": "pokemon",
-   "pokemon": "seadra",
-   "bucket": "common",
-   "level": "32-44",
-   "weight": 13.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "seafoam_islands-kingdra-water",
-   "type": "pokemon",
-   "pokemon": "kingdra",
-   "bucket": "common",
-   "level": "42-54",
-   "weight": 6.08,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "seafoam_islands-kingdra-rod",
-   "type": "pokemon",
-   "pokemon": "kingdra",
-   "bucket": "common",
-   "level": "42-54",
-   "weight": 6.08,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "seafoam_islands-krabby-water",
-   "type": "pokemon",
-   "pokemon": "krabby",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 20.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/seafoam_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "seafoam_islands-krabby-rod",
-   "type": "pokemon",
-   "pokemon": "krabby",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 20.0,
+   "level": "35-55",
+   "weight": 4.95,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -463,8 +394,8 @@
    "type": "pokemon",
    "pokemon": "kingler",
    "bucket": "common",
-   "level": "28-48",
-   "weight": 9.0,
+   "level": "35-55",
+   "weight": 22.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -478,8 +409,8 @@
    "type": "pokemon",
    "pokemon": "kingler",
    "bucket": "common",
-   "level": "28-48",
-   "weight": 9.0,
+   "level": "35-55",
+   "weight": 22.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -488,11 +419,40 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "seafoam_islands-slowpoke-water",
+   "id": "seafoam_islands-gyarados-water",
    "type": "pokemon",
-   "pokemon": "slowpoke",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafoam_islands-seadra-water",
+   "type": "pokemon",
+   "pokemon": "seadra",
    "bucket": "uncommon",
-   "level": "20-32",
+   "level": "35-55",
    "weight": 10.0,
    "condition": {
     "biomes": [
@@ -503,11 +463,11 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "seafoam_islands-slowpoke-rod",
+   "id": "seafoam_islands-seadra-rod",
    "type": "pokemon",
-   "pokemon": "slowpoke",
+   "pokemon": "seadra",
    "bucket": "uncommon",
-   "level": "20-32",
+   "level": "35-55",
    "weight": 10.0,
    "condition": {
     "biomes": [
@@ -517,11 +477,185 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "seafoam_islands-slowbro-water",
+   "id": "seafoam_islands-kingdra-water",
    "type": "pokemon",
-   "pokemon": "slowbro",
+   "pokemon": "kingdra",
    "bucket": "uncommon",
-   "level": "37-49",
+   "level": "35-55",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-kingdra-rod",
+   "type": "pokemon",
+   "pokemon": "kingdra",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafoam_islands-staryu-water",
+   "type": "pokemon",
+   "pokemon": "staryu",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-staryu-rod",
+   "type": "pokemon",
+   "pokemon": "staryu",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafoam_islands-starmie-water",
+   "type": "pokemon",
+   "pokemon": "starmie",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-starmie-rod",
+   "type": "pokemon",
+   "pokemon": "starmie",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafoam_islands-shellder-water",
+   "type": "pokemon",
+   "pokemon": "shellder",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-shellder-rod",
+   "type": "pokemon",
+   "pokemon": "shellder",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafoam_islands-cloyster-water",
+   "type": "pokemon",
+   "pokemon": "cloyster",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-cloyster-rod",
+   "type": "pokemon",
+   "pokemon": "cloyster",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafoam_islands-lapras-water",
+   "type": "pokemon",
+   "pokemon": "lapras",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-lapras-rod",
+   "type": "pokemon",
+   "pokemon": "lapras",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafoam_islands-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "35-55",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -532,11 +666,11 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "seafoam_islands-slowbro-rod",
+   "id": "seafoam_islands-dragonair-rod",
    "type": "pokemon",
-   "pokemon": "slowbro",
-   "bucket": "uncommon",
-   "level": "37-49",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "35-55",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -546,12 +680,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "seafoam_islands-slowking-water",
+   "id": "seafoam_islands-dragonite-water",
    "type": "pokemon",
-   "pokemon": "slowking",
-   "bucket": "uncommon",
-   "level": "37-49",
-   "weight": 2.25,
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
@@ -561,18 +695,363 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "seafoam_islands-slowking-rod",
+   "id": "seafoam_islands-dragonite-rod",
    "type": "pokemon",
-   "pokemon": "slowking",
-   "bucket": "uncommon",
-   "level": "37-49",
-   "weight": 2.25,
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/seafoam_islands"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "seafoam_islands-dewgong-alpha",
+   "type": "pokemon",
+   "pokemon": "dewgong alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-jynx-alpha",
+   "type": "pokemon",
+   "pokemon": "jynx alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-weavile-alpha",
+   "type": "pokemon",
+   "pokemon": "weavile alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-parasect-alpha",
+   "type": "pokemon",
+   "pokemon": "parasect alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-mamoswine-alpha",
+   "type": "pokemon",
+   "pokemon": "mamoswine alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-raticate-alpha",
+   "type": "pokemon",
+   "pokemon": "raticate alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-delibird-alpha",
+   "type": "pokemon",
+   "pokemon": "delibird alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-cryogonal-alpha",
+   "type": "pokemon",
+   "pokemon": "cryogonal alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-glalie-alpha",
+   "type": "pokemon",
+   "pokemon": "glalie alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-froslass-alpha",
+   "type": "pokemon",
+   "pokemon": "froslass alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-frigibax-alpha",
+   "type": "pokemon",
+   "pokemon": "frigibax alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-baxcalibur-alpha",
+   "type": "pokemon",
+   "pokemon": "baxcalibur alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "seafoam_islands-golduck-alpha",
+   "type": "pokemon",
+   "pokemon": "golduck alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-slowbro-alpha",
+   "type": "pokemon",
+   "pokemon": "slowbro alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-slowking-alpha",
+   "type": "pokemon",
+   "pokemon": "slowking alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-kingler-alpha",
+   "type": "pokemon",
+   "pokemon": "kingler alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-kingdra-alpha",
+   "type": "pokemon",
+   "pokemon": "kingdra alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-starmie-alpha",
+   "type": "pokemon",
+   "pokemon": "starmie alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-cloyster-alpha",
+   "type": "pokemon",
+   "pokemon": "cloyster alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-lapras-alpha",
+   "type": "pokemon",
+   "pokemon": "lapras alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "seafoam_islands-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/seafoam_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

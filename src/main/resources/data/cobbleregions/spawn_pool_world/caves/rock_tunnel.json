@@ -4,12 +4,12 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "rock_tunnel-cubone",
+   "id": "rock_tunnel-zubat",
    "type": "pokemon",
-   "pokemon": "cubone",
+   "pokemon": "zubat",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 32.0,
+   "level": "20-26",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"
@@ -19,12 +19,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rock_tunnel-marowak",
+   "id": "rock_tunnel-golbat",
    "type": "pokemon",
-   "pokemon": "marowak",
+   "pokemon": "golbat",
    "bucket": "common",
-   "level": "28-43",
-   "weight": 14.4,
+   "level": "20-40",
+   "weight": 15.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 7.09,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"
@@ -53,7 +68,7 @@
    "type": "pokemon",
    "pokemon": "graveler",
    "bucket": "common",
-   "level": "25-39",
+   "level": "20-40",
    "weight": 13.5,
    "condition": {
     "biomes": [
@@ -68,83 +83,8 @@
    "type": "pokemon",
    "pokemon": "golem",
    "bucket": "common",
-   "level": "35-50",
+   "level": "20-40",
    "weight": 6.08,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-golbat",
-   "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "common",
-   "level": "22-46",
-   "weight": 6.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "common",
-   "level": "41-54",
-   "weight": 3.04,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-onix",
-   "type": "pokemon",
-   "pokemon": "onix",
-   "bucket": "common",
-   "level": "20-39",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-steelix",
-   "type": "pokemon",
-   "pokemon": "steelix",
-   "bucket": "common",
-   "level": "34-51",
-   "weight": 6.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"
@@ -158,8 +98,8 @@
    "type": "pokemon",
    "pokemon": "machop",
    "bucket": "common",
-   "level": "20-31",
-   "weight": 15.0,
+   "level": "20-32",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"
@@ -173,8 +113,8 @@
    "type": "pokemon",
    "pokemon": "machoke",
    "bucket": "common",
-   "level": "28-41",
-   "weight": 6.75,
+   "level": "20-40",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"
@@ -188,8 +128,8 @@
    "type": "pokemon",
    "pokemon": "machamp",
    "bucket": "common",
-   "level": "38-51",
-   "weight": 3.04,
+   "level": "20-40",
+   "weight": 4.05,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"
@@ -199,11 +139,146 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rock_tunnel-rolycoly",
+   "id": "rock_tunnel-onix",
    "type": "pokemon",
-   "pokemon": "rolycoly",
-   "bucket": "rare",
-   "level": "20-25",
+   "pokemon": "onix",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 14.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 6.3,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-mankey",
+   "type": "pokemon",
+   "pokemon": "mankey",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-primeape",
+   "type": "pokemon",
+   "pokemon": "primeape",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-annihilape",
+   "type": "pokemon",
+   "pokemon": "annihilape",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 2.43,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-cubone",
+   "type": "pokemon",
+   "pokemon": "cubone",
+   "bucket": "uncommon",
+   "level": "20-32",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-marowak",
+   "type": "pokemon",
+   "pokemon": "marowak",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-diglett",
+   "type": "pokemon",
+   "pokemon": "diglett",
+   "bucket": "uncommon",
+   "level": "20-30",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-dugtrio",
+   "type": "pokemon",
+   "pokemon": "dugtrio",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-voltorb",
+   "type": "pokemon",
+   "pokemon": "voltorb",
+   "bucket": "uncommon",
+   "level": "20-34",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -214,11 +289,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rock_tunnel-carkol",
+   "id": "rock_tunnel-electrode",
    "type": "pokemon",
-   "pokemon": "carkol",
-   "bucket": "rare",
-   "level": "20-38",
+   "pokemon": "electrode",
+   "bucket": "uncommon",
+   "level": "20-40",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -229,26 +304,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rock_tunnel-coalossal",
+   "id": "rock_tunnel-drowzee",
    "type": "pokemon",
-   "pokemon": "coalossal",
-   "bucket": "rare",
-   "level": "34-51",
-   "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-roggenrola",
-   "type": "pokemon",
-   "pokemon": "roggenrola",
-   "bucket": "rare",
-   "level": "20-28",
+   "pokemon": "drowzee",
+   "bucket": "uncommon",
+   "level": "20-30",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -259,101 +319,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rock_tunnel-boldore",
+   "id": "rock_tunnel-hypno",
    "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-gigalith",
-   "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "rare",
-   "level": "35-52",
-   "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-nacli",
-   "type": "pokemon",
-   "pokemon": "nacli",
-   "bucket": "rare",
-   "level": "20-28",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-naclstack",
-   "type": "pokemon",
-   "pokemon": "naclstack",
-   "bucket": "rare",
-   "level": "24-36",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-garganacl",
-   "type": "pokemon",
-   "pokemon": "garganacl",
-   "bucket": "rare",
-   "level": "38-50",
-   "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-drilbur",
-   "type": "pokemon",
-   "pokemon": "drilbur",
-   "bucket": "rare",
-   "level": "20-33",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/rock_tunnel"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "rock_tunnel-excadrill",
-   "type": "pokemon",
-   "pokemon": "excadrill",
-   "bucket": "rare",
-   "level": "31-51",
+   "pokemon": "hypno",
+   "bucket": "uncommon",
+   "level": "20-40",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -368,8 +338,368 @@
    "type": "pokemon",
    "pokemon": "kangaskhan",
    "bucket": "rare",
-   "level": "24-49",
+   "level": "20-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-rhyhorn",
+   "type": "pokemon",
+   "pokemon": "rhyhorn",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-rhydon",
+   "type": "pokemon",
+   "pokemon": "rhydon",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-rhyperior",
+   "type": "pokemon",
+   "pokemon": "rhyperior",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-omanyte",
+   "type": "pokemon",
+   "pokemon": "omanyte",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-omastar",
+   "type": "pokemon",
+   "pokemon": "omastar",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.35,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-kabuto",
+   "type": "pokemon",
+   "pokemon": "kabuto",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-kabutops",
+   "type": "pokemon",
+   "pokemon": "kabutops",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.35,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-larvitar",
+   "type": "pokemon",
+   "pokemon": "larvitar",
+   "bucket": "ultra-rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-machamp-alpha",
+   "type": "pokemon",
+   "pokemon": "machamp alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-steelix-alpha",
+   "type": "pokemon",
+   "pokemon": "steelix alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-annihilape-alpha",
+   "type": "pokemon",
+   "pokemon": "annihilape alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-marowak-alpha",
+   "type": "pokemon",
+   "pokemon": "marowak alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-dugtrio-alpha",
+   "type": "pokemon",
+   "pokemon": "dugtrio alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-electrode-alpha",
+   "type": "pokemon",
+   "pokemon": "electrode alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-hypno-alpha",
+   "type": "pokemon",
+   "pokemon": "hypno alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-kangaskhan-alpha",
+   "type": "pokemon",
+   "pokemon": "kangaskhan alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
    "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-rhyperior-alpha",
+   "type": "pokemon",
+   "pokemon": "rhyperior alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-omastar-alpha",
+   "type": "pokemon",
+   "pokemon": "omastar alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-kabutops-alpha",
+   "type": "pokemon",
+   "pokemon": "kabutops alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rock_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rock_tunnel-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 1.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rock_tunnel"

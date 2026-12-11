@@ -1068,6 +1068,14 @@
   "maps": [
     {
       "name": "Kanto",
+      "caveMaps": {
+        "3–4 / Mt. Moon": "mt_moon",
+        "10 / Rock Tunnel": "rock_tunnel",
+        "22–23 / Victory Road": "victory_road_kanto",
+        "Cerulean Cave": {"map": "cerulean_cave", "move": [170, 0]},
+        "Seafoam Islands": "seafoam_islands",
+        "Tohjo Falls": "tohjo_falls"
+      },
       "w": 7,
       "h": 8,
       "version": "HGSS route positions from the shared Kanto–Johto schematic; southern islands retained",
@@ -27987,6 +27995,15 @@
     },
     {
       "name": "Johto",
+      "caveMaps": {
+        "32–33 / Union Cave": "union_cave",
+        "44 / Ice Path": "ice_path",
+        "Dark Cave": "dark_cave",
+        "Slowpoke Well": {"map": "slowpoke_well", "move": [-115, 50]},
+        "Mt. Mortar": "mt_mortar",
+        "Mt. Silver": "mt_silver",
+        "Whirl Islands": {"map": "whirl_islands", "move": [0, -120]}
+      },
       "w": 9,
       "h": 7,
       "version": "HGSS shared schematic, including Safari Zone and western coast",
@@ -55266,6 +55283,15 @@
     },
     {
       "name": "Hoenn",
+      "caveMaps": {
+        "116 / Rusturf": "rusturf",
+        "Victory Road": "victory_road_hoenn",
+        "Granite Cave": "granite_cave",
+        "Meteor Falls": "meteor_falls",
+        "Fiery Path / Mt. Chimney depths": "fiery_path",
+        "Shoal Cave": "shoal_cave",
+        "Scorched Slab": "scorched_slab"
+      },
       "w": 12,
       "h": 8,
       "version": "Ruby/Sapphire town-map coastline, with ORAS terrain palette",
@@ -95004,6 +95030,17 @@
     },
     {
       "name": "Sinnoh",
+      "caveMaps": {
+        "203 / Oreburgh Gate": "oreburgh_gate",
+        "204–205 / Ravaged Path": "ravaged_path",
+        "207–208": "coronet_208",
+        "211": "coronet_211",
+        "223 / Victory Road": "victory_road_sinnoh",
+        "Mt. Coronet": {"map": "mt_coronet", "move": [130, 0]},
+        "Wayward Cave": "wayward_cave",
+        "Ruin Maniac Cave / Maniac Tunnel": "maniac_tunnel",
+        "Iron Island": "iron_island"
+      },
       "w": 10,
       "h": 10,
       "version": "Diamond/Pearl town-map coastline, offshore islands and Battle Zone",

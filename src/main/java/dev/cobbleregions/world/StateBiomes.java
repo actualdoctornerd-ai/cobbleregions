@@ -182,7 +182,8 @@ public final class StateBiomes {
         Column c = host.column(x, z);
         if (c == Column.NONE) return null;
         String name = null;
-        if (c.hallOwner() != null && y >= c.hallFloor() - 6 && y <= c.hallTop() + 4) name = c.hallOwner();
+        if (c.gridAt(x, y, z) != GridCave.NATURAL) name = c.grid().name;
+        else if (c.hallOwner() != null && y >= c.hallFloor() - 6 && y <= c.hallTop() + 4) name = c.hallOwner();
         else if (c.cavern() != null && y >= c.cavernFloor() - 6 && y <= c.cavernTop() + 4) name = c.cavern().name;
         else if (c.tunnel() != null && c.tunnel().isCave() && c.tunnelD() < tunnelHalfWidth(c.tunnel()) + 4
                 && y >= c.tunnelFloor() - 6 && y <= c.tunnelFloor() + 20) name = c.tunnel().name;

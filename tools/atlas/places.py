@@ -257,9 +257,10 @@ class PlacesMixin:
                 self.report['notes'].append(f"{region}: tunnel '{name}' mostly runs under low ground ({high}/{len(under)} tiles at elevation 5+); Cobble Regions keeps it at least 14 blocks underground, ramping down from each entrance.")
             style = self.cave_style(m, name)
             ruin = next((c.get('ruin') for c in m['caveSystems'] if c['name'] == rt.get('throughCave')), None)
+            grid = m.get('caveMaps', {}).get(name) if self.tpu >= 6 else None   # a map-drawn cave: full-size maps only
             self.caves.append({'name': name, 'entrances': [[path[0][0] + 1, path[0][1] + 1], [path[-1][0] + 1, path[-1][1] + 1]],
                                'path': [[r + 1, c + 1] for r, c in path], 'width': 9, 'style': style,
-                               **({'ruin': ruin} if ruin else {}), 'region': region})
+                               **({'ruin': ruin} if ruin else {}), **({'grid': grid} if grid else {}), 'region': region})
         return tunnel_names
 
     def place_caverns(self, m, region, tpu, tunnel_names, xoff):
@@ -298,7 +299,9 @@ class PlacesMixin:
                     floors.append(f); beds.append(b)
             depth = int(statistics.median([b - f for b, f in zip(beds, floors)])) if floors else 30
             height = int(m['cavePlan'].get('chamberHeightBlocks') or 12)
-            self.caverns.append({'name': cs['name'], 'cells': [[r + 1, c + 1] for r, c in cells], 'depth': max(12, min(120, depth)),
+            grid = m.get('caveMaps', {}).get(cs['name']) if self.tpu >= 6 else None   # a map-drawn cave: full-size maps only
+            grid = {'map': grid} if isinstance(grid, str) else grid or {}
+            self.caverns.append({'name': cs['name'], **({'grid': grid['map']} if grid else {}), **({'gridMove': grid['move']} if grid.get('move') else {}), 'cells': [[r + 1, c + 1] for r, c in cells], 'depth': max(12, min(120, depth)),
                                  'height': height, 'style': self.cave_style(m, cs['name']), 'structure': None, 'region': region,
                                  'kind': cs['kind'], **({'ruin': cs['ruin']} if cs.get('ruin') else {}),
                                  **({'open': True} if cs.get('open') else {}),   # one open cavern, no trails (C-16)
@@ -622,11 +625,28 @@ class PlacesMixin:
                         self.plateau.add((a, b))
             if spec.get('cave'):
                 self.summit_cave(l, r, c, spec['cave'], towns)
+            if spec.get('up'):
+                self.summit_passage(l, r, c, spec['up'])
             d = min(max(abs(r - tr), abs(c - tc)) for tr, tc in towns) if towns else 99
             self.report['notes'].append(f"{l['region']}: {l['name']} on a summit at tile [{r + 1}, {c + 1}] "
                                         f"(moved {max(abs(r - r0), abs(c - c0))} tiles; mean level {mean:.1f} around it; "
                                         f"{raised} tiles raised to level {spec['level']}; {d} tiles from the nearest town; "
                                         f"{sum(1 for t in self.plateau if max(abs(t[0] - r), abs(t[1] - c)) <= k)} plateau tiles).")
+
+    def summit_passage(self, l, r, c, up):
+        """The way up to a summit site from a cavern drawn as a map (SUMMIT_SITES 'up')."""
+        cvn = next((v for v in getattr(self, 'caverns', []) if v.get('region') == l['region'] and v['name'] == up['cavern'] and v.get('grid')), None)
+        if not cvn:
+            return
+        dr, dc = {'N': (-1, 0), 'S': (1, 0), 'E': (0, 1), 'W': (0, -1)}[up['side']]
+        path = [[r + dr * k + 1, c + dc * k + 1] for k in (1, 2)]
+        cvn['cells'] = [x for x in cvn['cells'] if x != path[0]]   # its mouth
+        if path[1] not in cvn['cells']:
+            cvn['cells'].append(path[1])
+        for k, (a, b) in enumerate(path):
+            self.features[a - 1][b - 1] = 'CE'[k == 0]
+        self.caves.append({'name': f"{cvn['name']} entrance", 'entrances': [path[0], path[1]], 'path': path, 'width': 9, 'style': 'stone',
+                           'region': l['region'], 'noRoad': [0], 'climb': round(self.elevY[r][c] or level_mid_y(9)) - 100})   # (how far over the low ground by the cave it comes out)
 
     def summit_cave(self, l, r, c, cv, towns):
         """A cave route from beside a summit site down through its mountain (SUMMIT_SITES 'cave')."""

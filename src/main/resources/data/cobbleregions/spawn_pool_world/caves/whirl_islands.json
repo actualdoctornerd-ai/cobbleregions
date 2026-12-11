@@ -4,85 +4,12 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "whirl_islands-krabby-water",
-   "type": "pokemon",
-   "pokemon": "krabby",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 50.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "whirl_islands-krabby-rod",
-   "type": "pokemon",
-   "pokemon": "krabby",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 50.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "whirl_islands-kingler-water",
-   "type": "pokemon",
-   "pokemon": "kingler",
-   "bucket": "common",
-   "level": "28-48",
-   "weight": 22.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "whirl_islands-kingler-rod",
-   "type": "pokemon",
-   "pokemon": "kingler",
-   "bucket": "common",
-   "level": "28-48",
-   "weight": 22.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "whirl_islands-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 30.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "whirl_islands-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 13.5,
+   "level": "30-50",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -96,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 6.08,
+   "level": "30-50",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -111,8 +38,8 @@
    "type": "pokemon",
    "pokemon": "seel",
    "bucket": "common",
-   "level": "20-33",
-   "weight": 15.0,
+   "level": "30-38",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -126,8 +53,8 @@
    "type": "pokemon",
    "pokemon": "dewgong",
    "bucket": "common",
-   "level": "34-48",
-   "weight": 6.75,
+   "level": "30-50",
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -137,12 +64,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "whirl_islands-frillish",
+   "id": "whirl_islands-raticate",
    "type": "pokemon",
-   "pokemon": "frillish",
+   "pokemon": "raticate",
    "bucket": "common",
-   "level": "20-34",
-   "weight": 15.0,
+   "level": "30-50",
+   "weight": 12.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -152,12 +79,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "whirl_islands-jellicent",
+   "id": "whirl_islands-graveler",
    "type": "pokemon",
-   "pokemon": "jellicent",
+   "pokemon": "graveler",
    "bucket": "common",
-   "level": "40-48",
-   "weight": 6.75,
+   "level": "30-50",
+   "weight": 12.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -167,12 +94,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "whirl_islands-finizen",
+   "id": "whirl_islands-golem",
    "type": "pokemon",
-   "pokemon": "finizen",
+   "pokemon": "golem",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 15.0,
+   "level": "30-50",
+   "weight": 5.4,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -182,12 +109,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "whirl_islands-palafin",
+   "id": "whirl_islands-quagsire",
    "type": "pokemon",
-   "pokemon": "palafin",
+   "pokemon": "quagsire",
    "bucket": "common",
-   "level": "38-46",
-   "weight": 6.75,
+   "level": "30-50",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -197,12 +124,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "whirl_islands-dhelmise",
+   "id": "whirl_islands-delibird",
    "type": "pokemon",
-   "pokemon": "dhelmise",
-   "bucket": "common",
-   "level": "27-52",
-   "weight": 15.0,
+   "pokemon": "delibird",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 6.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -212,12 +139,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "whirl_islands-clauncher",
+   "id": "whirl_islands-dunsparce",
    "type": "pokemon",
-   "pokemon": "clauncher",
-   "bucket": "rare",
-   "level": "20-33",
-   "weight": 5.0,
+   "pokemon": "dunsparce",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 6.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -227,11 +154,26 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "whirl_islands-clawitzer",
+   "id": "whirl_islands-dudunsparce",
    "type": "pokemon",
-   "pokemon": "clawitzer",
-   "bucket": "rare",
-   "level": "37-50",
+   "pokemon": "dudunsparce",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-smoochum",
+   "type": "pokemon",
+   "pokemon": "smoochum",
+   "bucket": "uncommon",
+   "level": "30-34",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -242,12 +184,117 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "whirl_islands-magikarp-water",
+   "id": "whirl_islands-jynx",
    "type": "pokemon",
-   "pokemon": "magikarp",
+   "pokemon": "jynx",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-sneasel",
+   "type": "pokemon",
+   "pokemon": "sneasel",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-weavile",
+   "type": "pokemon",
+   "pokemon": "weavile",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-skarmory",
+   "type": "pokemon",
+   "pokemon": "skarmory",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-larvitar",
+   "type": "pokemon",
+   "pokemon": "larvitar",
+   "bucket": "ultra-rare",
+   "level": "30-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-kingler-water",
+   "type": "pokemon",
+   "pokemon": "kingler",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 85.0,
+   "level": "30-50",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -257,128 +304,12 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "whirl_islands-magikarp-rod",
+   "id": "whirl_islands-kingler-rod",
    "type": "pokemon",
-   "pokemon": "magikarp",
+   "pokemon": "kingler",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 85.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "whirl_islands-gyarados-water",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "common",
-   "level": "20-54",
-   "weight": 38.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "whirl_islands-gyarados-rod",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "common",
-   "level": "20-54",
-   "weight": 38.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "whirl_islands-horsea-water",
-   "type": "pokemon",
-   "pokemon": "horsea",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 45.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "whirl_islands-horsea-rod",
-   "type": "pokemon",
-   "pokemon": "horsea",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 45.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "whirl_islands-seadra-water",
-   "type": "pokemon",
-   "pokemon": "seadra",
-   "bucket": "common",
-   "level": "32-44",
-   "weight": 20.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "whirl_islands-seadra-rod",
-   "type": "pokemon",
-   "pokemon": "seadra",
-   "bucket": "common",
-   "level": "32-44",
-   "weight": 20.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "whirl_islands-kingdra-water",
-   "type": "pokemon",
-   "pokemon": "kingdra",
-   "bucket": "common",
-   "level": "42-54",
-   "weight": 9.11,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/whirl_islands"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "whirl_islands-kingdra-rod",
-   "type": "pokemon",
-   "pokemon": "kingdra",
-   "bucket": "common",
-   "level": "42-54",
-   "weight": 9.11,
+   "level": "30-50",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/whirl_islands"
@@ -391,7 +322,7 @@
    "type": "pokemon",
    "pokemon": "tentacool",
    "bucket": "common",
-   "level": "20-34",
+   "level": "30-34",
    "weight": 30.0,
    "condition": {
     "biomes": [
@@ -406,7 +337,7 @@
    "type": "pokemon",
    "pokemon": "tentacool",
    "bucket": "common",
-   "level": "20-34",
+   "level": "30-34",
    "weight": 30.0,
    "condition": {
     "biomes": [
@@ -420,7 +351,7 @@
    "type": "pokemon",
    "pokemon": "tentacruel",
    "bucket": "common",
-   "level": "30-52",
+   "level": "30-50",
    "weight": 13.5,
    "condition": {
     "biomes": [
@@ -435,7 +366,7 @@
    "type": "pokemon",
    "pokemon": "tentacruel",
    "bucket": "common",
-   "level": "30-52",
+   "level": "30-50",
    "weight": 13.5,
    "condition": {
     "biomes": [
@@ -443,6 +374,683 @@
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "30-50",
+   "weight": 11.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "30-50",
+   "weight": 11.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-horsea-water",
+   "type": "pokemon",
+   "pokemon": "horsea",
+   "bucket": "uncommon",
+   "level": "30-36",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-horsea-rod",
+   "type": "pokemon",
+   "pokemon": "horsea",
+   "bucket": "uncommon",
+   "level": "30-36",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-seadra-water",
+   "type": "pokemon",
+   "pokemon": "seadra",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-seadra-rod",
+   "type": "pokemon",
+   "pokemon": "seadra",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-kingdra-water",
+   "type": "pokemon",
+   "pokemon": "kingdra",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 2.43,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-kingdra-rod",
+   "type": "pokemon",
+   "pokemon": "kingdra",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 2.43,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-lanturn-water",
+   "type": "pokemon",
+   "pokemon": "lanturn",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-lanturn-rod",
+   "type": "pokemon",
+   "pokemon": "lanturn",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-staryu-water",
+   "type": "pokemon",
+   "pokemon": "staryu",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-staryu-rod",
+   "type": "pokemon",
+   "pokemon": "staryu",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-starmie-water",
+   "type": "pokemon",
+   "pokemon": "starmie",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-starmie-rod",
+   "type": "pokemon",
+   "pokemon": "starmie",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-mantyke-water",
+   "type": "pokemon",
+   "pokemon": "mantyke",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-mantyke-rod",
+   "type": "pokemon",
+   "pokemon": "mantyke",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-mantine-water",
+   "type": "pokemon",
+   "pokemon": "mantine",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-mantine-rod",
+   "type": "pokemon",
+   "pokemon": "mantine",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-corsola-water",
+   "type": "pokemon",
+   "pokemon": "corsola",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-corsola-rod",
+   "type": "pokemon",
+   "pokemon": "corsola",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-dratini-water",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "30-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-dratini-rod",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "30-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "whirl_islands-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-dewgong-alpha",
+   "type": "pokemon",
+   "pokemon": "dewgong alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-raticate-alpha",
+   "type": "pokemon",
+   "pokemon": "raticate alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-quagsire-alpha",
+   "type": "pokemon",
+   "pokemon": "quagsire alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-delibird-alpha",
+   "type": "pokemon",
+   "pokemon": "delibird alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-dudunsparce-alpha",
+   "type": "pokemon",
+   "pokemon": "dudunsparce alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-jynx-alpha",
+   "type": "pokemon",
+   "pokemon": "jynx alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-weavile-alpha",
+   "type": "pokemon",
+   "pokemon": "weavile alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-skarmory-alpha",
+   "type": "pokemon",
+   "pokemon": "skarmory alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "whirl_islands-kingler-alpha",
+   "type": "pokemon",
+   "pokemon": "kingler alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-tentacruel-alpha",
+   "type": "pokemon",
+   "pokemon": "tentacruel alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-kingdra-alpha",
+   "type": "pokemon",
+   "pokemon": "kingdra alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-lanturn-alpha",
+   "type": "pokemon",
+   "pokemon": "lanturn alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-starmie-alpha",
+   "type": "pokemon",
+   "pokemon": "starmie alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-mantine-alpha",
+   "type": "pokemon",
+   "pokemon": "mantine alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-corsola-alpha",
+   "type": "pokemon",
+   "pokemon": "corsola alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "whirl_islands-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/whirl_islands"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

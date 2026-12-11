@@ -2727,7 +2727,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "oreburgh_gate"
   },
   {
    "name": "204–205 / Ravaged Path",
@@ -2760,7 +2761,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "ravaged_path"
   },
   {
    "name": "207–208",
@@ -2809,7 +2811,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "coronet_208"
   },
   {
    "name": "211",
@@ -2846,7 +2849,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "coronet_211"
   },
   {
    "name": "223 / Victory Road",
@@ -2883,7 +2887,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "victory_road_sinnoh"
   },
   {
    "name": "Mt. Coronet / Spear Pillar path",
@@ -2924,6 +2929,35 @@
    "noRoad": [
     0
    ]
+  },
+  {
+   "name": "Mt. Coronet entrance",
+   "entrances": [
+    [
+     37,
+     32
+    ],
+    [
+     36,
+     32
+    ]
+   ],
+   "path": [
+    [
+     37,
+     32
+    ],
+    [
+     36,
+     32
+    ]
+   ],
+   "width": 9,
+   "style": "stone",
+   "noRoad": [
+    0
+   ],
+   "climb": 184
   },
   {
    "name": "216–217 / Mt. Coronet",
@@ -3448,6 +3482,11 @@
  "caverns": [
   {
    "name": "Mt. Coronet",
+   "grid": "mt_coronet",
+   "gridMove": [
+    130,
+    0
+   ],
    "cells": [
     [
      17,
@@ -3836,10 +3875,6 @@
     [
      37,
      31
-    ],
-    [
-     37,
-     32
     ],
     [
      37,
@@ -4230,6 +4265,7 @@
   },
   {
    "name": "Wayward Cave",
+   "grid": "wayward_cave",
    "cells": [
     [
      35,
@@ -4392,6 +4428,7 @@
   },
   {
    "name": "Ruin Maniac Cave / Maniac Tunnel",
+   "grid": "maniac_tunnel",
    "cells": [
     [
      40,
@@ -4729,6 +4766,7 @@
   },
   {
    "name": "Iron Island",
+   "grid": "iron_island",
    "cells": [
     [
      28,

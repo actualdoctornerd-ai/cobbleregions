@@ -4,57 +4,12 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "dark_cave-geodude",
-   "type": "pokemon",
-   "pokemon": "geodude",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 45.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/dark_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "dark_cave-graveler",
-   "type": "pokemon",
-   "pokemon": "graveler",
-   "bucket": "common",
-   "level": "25-39",
-   "weight": 20.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/dark_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "dark_cave-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "common",
-   "level": "35-50",
-   "weight": 9.11,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/dark_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "dark_cave-zubat",
    "type": "pokemon",
    "pokemon": "zubat",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 34.0,
+   "level": "10-26",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -68,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 15.3,
+   "level": "10-30",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -83,8 +38,53 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 6.89,
+   "level": "10-30",
+   "weight": 7.09,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-geodude",
+   "type": "pokemon",
+   "pokemon": "geodude",
+   "bucket": "common",
+   "level": "10-29",
+   "weight": 30.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 13.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 6.08,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -98,8 +98,8 @@
    "type": "pokemon",
    "pokemon": "dunsparce",
    "bucket": "common",
-   "level": "20-42",
-   "weight": 17.0,
+   "level": "10-30",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -113,8 +113,83 @@
    "type": "pokemon",
    "pokemon": "dudunsparce",
    "bucket": "common",
-   "level": "32-52",
-   "weight": 7.65,
+   "level": "10-30",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-rattata",
+   "type": "pokemon",
+   "pokemon": "rattata",
+   "bucket": "common",
+   "level": "10-24",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-raticate",
+   "type": "pokemon",
+   "pokemon": "raticate",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-teddiursa",
+   "type": "pokemon",
+   "pokemon": "teddiursa",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-ursaring",
+   "type": "pokemon",
+   "pokemon": "ursaring",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-ursaluna",
+   "type": "pokemon",
+   "pokemon": "ursaluna",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -127,9 +202,9 @@
    "id": "dark_cave-wynaut",
    "type": "pokemon",
    "pokemon": "wynaut",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 17.0,
+   "bucket": "uncommon",
+   "level": "10-19",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -142,9 +217,9 @@
    "id": "dark_cave-wobbuffet",
    "type": "pokemon",
    "pokemon": "wobbuffet",
-   "bucket": "common",
-   "level": "20-41",
-   "weight": 7.65,
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -154,12 +229,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "dark_cave-woobat",
+   "id": "dark_cave-onix",
    "type": "pokemon",
-   "pokemon": "woobat",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 17.0,
+   "pokemon": "onix",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -169,12 +244,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "dark_cave-swoobat",
+   "id": "dark_cave-steelix",
    "type": "pokemon",
-   "pokemon": "swoobat",
-   "bucket": "common",
-   "level": "27-43",
-   "weight": 7.65,
+   "pokemon": "steelix",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -184,11 +259,41 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "dark_cave-roggenrola",
+   "id": "dark_cave-diglett",
    "type": "pokemon",
-   "pokemon": "roggenrola",
-   "bucket": "rare",
-   "level": "20-28",
+   "pokemon": "diglett",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-dugtrio",
+   "type": "pokemon",
+   "pokemon": "dugtrio",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-cubone",
+   "type": "pokemon",
+   "pokemon": "cubone",
+   "bucket": "uncommon",
+   "level": "10-30",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -199,11 +304,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "dark_cave-boldore",
+   "id": "dark_cave-marowak",
    "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "rare",
-   "level": "25-39",
+   "pokemon": "marowak",
+   "bucket": "uncommon",
+   "level": "10-30",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -214,42 +319,117 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "dark_cave-gigalith",
+   "id": "dark_cave-gligar",
    "type": "pokemon",
-   "pokemon": "gigalith",
+   "pokemon": "gligar",
    "bucket": "rare",
-   "level": "35-52",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-gliscor",
+   "type": "pokemon",
+   "pokemon": "gliscor",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-shuckle",
+   "type": "pokemon",
+   "pokemon": "shuckle",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-misdreavus",
+   "type": "pokemon",
+   "pokemon": "misdreavus",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-mismagius",
+   "type": "pokemon",
+   "pokemon": "mismagius",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-larvitar",
+   "type": "pokemon",
+   "pokemon": "larvitar",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "10-30",
    "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/dark_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "dark_cave-noibat",
-   "type": "pokemon",
-   "pokemon": "noibat",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/dark_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "dark_cave-noivern",
-   "type": "pokemon",
-   "pokemon": "noivern",
-   "bucket": "rare",
-   "level": "48-54",
-   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -263,8 +443,8 @@
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "level": "10-24",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -278,8 +458,8 @@
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "level": "10-24",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -292,8 +472,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 45.0,
+   "level": "10-30",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -307,8 +487,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 45.0,
+   "level": "10-30",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -321,8 +501,8 @@
    "type": "pokemon",
    "pokemon": "goldeen",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 70.0,
+   "level": "10-30",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -336,8 +516,8 @@
    "type": "pokemon",
    "pokemon": "goldeen",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 70.0,
+   "level": "10-30",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -350,8 +530,8 @@
    "type": "pokemon",
    "pokemon": "seaking",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 31.5,
+   "level": "10-30",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
@@ -365,14 +545,633 @@
    "type": "pokemon",
    "pokemon": "seaking",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 31.5,
+   "level": "10-30",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/dark_cave"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "uncommon",
+   "level": "10-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "uncommon",
+   "level": "10-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-wooper-water",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "uncommon",
+   "level": "10-24",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-wooper-rod",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "uncommon",
+   "level": "10-24",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-quagsire-water",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-quagsire-rod",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-chinchou-water",
+   "type": "pokemon",
+   "pokemon": "chinchou",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-chinchou-rod",
+   "type": "pokemon",
+   "pokemon": "chinchou",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-lanturn-water",
+   "type": "pokemon",
+   "pokemon": "lanturn",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-lanturn-rod",
+   "type": "pokemon",
+   "pokemon": "lanturn",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-dratini-water",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-dratini-rod",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "dark_cave-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-dudunsparce-alpha",
+   "type": "pokemon",
+   "pokemon": "dudunsparce alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-raticate-alpha",
+   "type": "pokemon",
+   "pokemon": "raticate alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-ursaluna-alpha",
+   "type": "pokemon",
+   "pokemon": "ursaluna alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-wobbuffet-alpha",
+   "type": "pokemon",
+   "pokemon": "wobbuffet alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-steelix-alpha",
+   "type": "pokemon",
+   "pokemon": "steelix alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-dugtrio-alpha",
+   "type": "pokemon",
+   "pokemon": "dugtrio alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-marowak-alpha",
+   "type": "pokemon",
+   "pokemon": "marowak alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-gliscor-alpha",
+   "type": "pokemon",
+   "pokemon": "gliscor alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-shuckle-alpha",
+   "type": "pokemon",
+   "pokemon": "shuckle alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-mismagius-alpha",
+   "type": "pokemon",
+   "pokemon": "mismagius alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "dark_cave-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-seaking-alpha",
+   "type": "pokemon",
+   "pokemon": "seaking alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-poliwrath-alpha",
+   "type": "pokemon",
+   "pokemon": "poliwrath alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-politoed-alpha",
+   "type": "pokemon",
+   "pokemon": "politoed alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-quagsire-alpha",
+   "type": "pokemon",
+   "pokemon": "quagsire alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-lanturn-alpha",
+   "type": "pokemon",
+   "pokemon": "lanturn alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "dark_cave-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/dark_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

@@ -8,8 +8,8 @@
    "type": "pokemon",
    "pokemon": "zubat",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 48.0,
+   "level": "10-26",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -23,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 21.6,
+   "level": "10-30",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -38,8 +38,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 9.72,
+   "level": "10-30",
+   "weight": 8.1,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -49,70 +49,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-psyduck-water",
-   "type": "pokemon",
-   "pokemon": "psyduck",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 60.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/oreburgh_gate"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "oreburgh_gate-psyduck-rod",
-   "type": "pokemon",
-   "pokemon": "psyduck",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 60.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/oreburgh_gate"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "oreburgh_gate-golduck-water",
-   "type": "pokemon",
-   "pokemon": "golduck",
-   "bucket": "common",
-   "level": "33-50",
-   "weight": 27.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/oreburgh_gate"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "oreburgh_gate-golduck-rod",
-   "type": "pokemon",
-   "pokemon": "golduck",
-   "bucket": "common",
-   "level": "33-50",
-   "weight": 27.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/oreburgh_gate"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "oreburgh_gate-geodude",
    "type": "pokemon",
    "pokemon": "geodude",
    "bucket": "common",
-   "level": "20-29",
-   "weight": 24.0,
+   "level": "10-29",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -126,8 +68,8 @@
    "type": "pokemon",
    "pokemon": "graveler",
    "bucket": "common",
-   "level": "25-39",
-   "weight": 10.8,
+   "level": "10-30",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -141,8 +83,8 @@
    "type": "pokemon",
    "pokemon": "golem",
    "bucket": "common",
-   "level": "35-50",
-   "weight": 4.86,
+   "level": "10-30",
+   "weight": 6.08,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -152,12 +94,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-woobat",
+   "id": "oreburgh_gate-machop",
    "type": "pokemon",
-   "pokemon": "woobat",
+   "pokemon": "machop",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 24.0,
+   "level": "10-30",
+   "weight": 12.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -167,12 +109,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-swoobat",
+   "id": "oreburgh_gate-machoke",
    "type": "pokemon",
-   "pokemon": "swoobat",
+   "pokemon": "machoke",
    "bucket": "common",
-   "level": "27-43",
-   "weight": 10.8,
+   "level": "10-30",
+   "weight": 5.4,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -182,12 +124,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-rolycoly",
+   "id": "oreburgh_gate-machamp",
    "type": "pokemon",
-   "pokemon": "rolycoly",
+   "pokemon": "machamp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 24.0,
+   "level": "10-30",
+   "weight": 2.43,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -197,12 +139,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-carkol",
+   "id": "oreburgh_gate-onix",
    "type": "pokemon",
-   "pokemon": "carkol",
+   "pokemon": "onix",
    "bucket": "common",
-   "level": "20-38",
-   "weight": 10.8,
+   "level": "10-30",
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -212,12 +154,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-coalossal",
+   "id": "oreburgh_gate-steelix",
    "type": "pokemon",
-   "pokemon": "coalossal",
+   "pokemon": "steelix",
    "bucket": "common",
-   "level": "34-51",
-   "weight": 4.86,
+   "level": "10-30",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -227,12 +169,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-roggenrola",
+   "id": "oreburgh_gate-bronzor",
    "type": "pokemon",
-   "pokemon": "roggenrola",
+   "pokemon": "bronzor",
    "bucket": "common",
-   "level": "20-28",
-   "weight": 24.0,
+   "level": "10-30",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -242,12 +184,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-boldore",
+   "id": "oreburgh_gate-bronzong",
    "type": "pokemon",
-   "pokemon": "boldore",
+   "pokemon": "bronzong",
    "bucket": "common",
-   "level": "25-39",
-   "weight": 10.8,
+   "level": "10-30",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -257,12 +199,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-gigalith",
+   "id": "oreburgh_gate-bonsly",
    "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "common",
-   "level": "35-52",
-   "weight": 4.86,
+   "pokemon": "bonsly",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -272,11 +214,86 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-nacli",
+   "id": "oreburgh_gate-sudowoodo",
    "type": "pokemon",
-   "pokemon": "nacli",
-   "bucket": "rare",
-   "level": "20-28",
+   "pokemon": "sudowoodo",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-croagunk",
+   "type": "pokemon",
+   "pokemon": "croagunk",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-toxicroak",
+   "type": "pokemon",
+   "pokemon": "toxicroak",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-nosepass",
+   "type": "pokemon",
+   "pokemon": "nosepass",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-probopass",
+   "type": "pokemon",
+   "pokemon": "probopass",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-chingling",
+   "type": "pokemon",
+   "pokemon": "chingling",
+   "bucket": "uncommon",
+   "level": "10-30",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -287,11 +304,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-naclstack",
+   "id": "oreburgh_gate-chimecho",
    "type": "pokemon",
-   "pokemon": "naclstack",
-   "bucket": "rare",
-   "level": "24-36",
+   "pokemon": "chimecho",
+   "bucket": "uncommon",
+   "level": "10-30",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -302,11 +319,161 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "oreburgh_gate-garganacl",
+   "id": "oreburgh_gate-stunky",
    "type": "pokemon",
-   "pokemon": "garganacl",
+   "pokemon": "stunky",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-skuntank",
+   "type": "pokemon",
+   "pokemon": "skuntank",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-cranidos",
+   "type": "pokemon",
+   "pokemon": "cranidos",
    "bucket": "rare",
-   "level": "38-50",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-rampardos",
+   "type": "pokemon",
+   "pokemon": "rampardos",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-shieldon",
+   "type": "pokemon",
+   "pokemon": "shieldon",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-bastiodon",
+   "type": "pokemon",
+   "pokemon": "bastiodon",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-riolu",
+   "type": "pokemon",
+   "pokemon": "riolu",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-lucario",
+   "type": "pokemon",
+   "pokemon": "lucario",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 1.35,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-gible",
+   "type": "pokemon",
+   "pokemon": "gible",
+   "bucket": "ultra-rare",
+   "level": "10-28",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-gabite",
+   "type": "pokemon",
+   "pokemon": "gabite",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-garchomp",
+   "type": "pokemon",
+   "pokemon": "garchomp",
+   "bucket": "ultra-rare",
+   "level": "10-30",
    "weight": 1.01,
    "condition": {
     "biomes": [
@@ -317,12 +484,70 @@
    "spawnablePositionType": "grounded"
   },
   {
+   "id": "oreburgh_gate-psyduck-water",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 40.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-psyduck-rod",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 40.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-golduck-water",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-golduck-rod",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
    "id": "oreburgh_gate-magikarp-water",
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "level": "10-24",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -336,8 +561,8 @@
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "level": "10-24",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -350,8 +575,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 45.0,
+   "level": "10-30",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -365,8 +590,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 45.0,
+   "level": "10-30",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -379,8 +604,8 @@
    "type": "pokemon",
    "pokemon": "barboach",
    "bucket": "common",
-   "level": "20-29",
-   "weight": 45.0,
+   "level": "10-30",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -394,8 +619,8 @@
    "type": "pokemon",
    "pokemon": "barboach",
    "bucket": "common",
-   "level": "20-29",
-   "weight": 45.0,
+   "level": "10-30",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -408,8 +633,8 @@
    "type": "pokemon",
    "pokemon": "whiscash",
    "bucket": "common",
-   "level": "30-47",
-   "weight": 20.25,
+   "level": "10-30",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
@@ -423,14 +648,590 @@
    "type": "pokemon",
    "pokemon": "whiscash",
    "bucket": "common",
-   "level": "30-47",
-   "weight": 20.25,
+   "level": "10-30",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/oreburgh_gate"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-buizel-water",
+   "type": "pokemon",
+   "pokemon": "buizel",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-buizel-rod",
+   "type": "pokemon",
+   "pokemon": "buizel",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-floatzel-water",
+   "type": "pokemon",
+   "pokemon": "floatzel",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-floatzel-rod",
+   "type": "pokemon",
+   "pokemon": "floatzel",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-wooper-water",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "uncommon",
+   "level": "10-24",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-wooper-rod",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "uncommon",
+   "level": "10-24",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-quagsire-water",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-quagsire-rod",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-feebas-water",
+   "type": "pokemon",
+   "pokemon": "feebas",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-feebas-rod",
+   "type": "pokemon",
+   "pokemon": "feebas",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-milotic-water",
+   "type": "pokemon",
+   "pokemon": "milotic",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-milotic-rod",
+   "type": "pokemon",
+   "pokemon": "milotic",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-dratini-water",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-dratini-rod",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "oreburgh_gate-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-machamp-alpha",
+   "type": "pokemon",
+   "pokemon": "machamp alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-steelix-alpha",
+   "type": "pokemon",
+   "pokemon": "steelix alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-bronzong-alpha",
+   "type": "pokemon",
+   "pokemon": "bronzong alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-sudowoodo-alpha",
+   "type": "pokemon",
+   "pokemon": "sudowoodo alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-toxicroak-alpha",
+   "type": "pokemon",
+   "pokemon": "toxicroak alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-probopass-alpha",
+   "type": "pokemon",
+   "pokemon": "probopass alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-chimecho-alpha",
+   "type": "pokemon",
+   "pokemon": "chimecho alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-skuntank-alpha",
+   "type": "pokemon",
+   "pokemon": "skuntank alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-rampardos-alpha",
+   "type": "pokemon",
+   "pokemon": "rampardos alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-bastiodon-alpha",
+   "type": "pokemon",
+   "pokemon": "bastiodon alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-lucario-alpha",
+   "type": "pokemon",
+   "pokemon": "lucario alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-garchomp-alpha",
+   "type": "pokemon",
+   "pokemon": "garchomp alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "oreburgh_gate-golduck-alpha",
+   "type": "pokemon",
+   "pokemon": "golduck alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-whiscash-alpha",
+   "type": "pokemon",
+   "pokemon": "whiscash alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-floatzel-alpha",
+   "type": "pokemon",
+   "pokemon": "floatzel alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-quagsire-alpha",
+   "type": "pokemon",
+   "pokemon": "quagsire alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-milotic-alpha",
+   "type": "pokemon",
+   "pokemon": "milotic alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "oreburgh_gate-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/oreburgh_gate"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

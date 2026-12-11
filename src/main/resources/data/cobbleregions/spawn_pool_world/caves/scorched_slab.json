@@ -4,27 +4,12 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "scorched_slab-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "scorched_slab-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 45.0,
+   "level": "35-55",
+   "weight": 32.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -38,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 20.25,
+   "level": "35-55",
+   "weight": 14.4,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -49,12 +34,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "scorched_slab-slugma",
+   "id": "scorched_slab-baltoy",
    "type": "pokemon",
-   "pokemon": "slugma",
+   "pokemon": "baltoy",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 50.0,
+   "level": "35-40",
+   "weight": 8.1,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -64,27 +49,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "scorched_slab-magcargo",
+   "id": "scorched_slab-claydol",
    "type": "pokemon",
-   "pokemon": "magcargo",
+   "pokemon": "claydol",
    "bucket": "common",
-   "level": "38-43",
-   "weight": 22.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "scorched_slab-numel",
-   "type": "pokemon",
-   "pokemon": "numel",
-   "bucket": "common",
-   "level": "20-31",
-   "weight": 30.0,
+   "level": "35-55",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -98,8 +68,8 @@
    "type": "pokemon",
    "pokemon": "camerupt",
    "bucket": "common",
-   "level": "33-46",
-   "weight": 13.5,
+   "level": "35-55",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -109,12 +79,162 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "scorched_slab-turtonator",
+   "id": "scorched_slab-slugma",
    "type": "pokemon",
-   "pokemon": "turtonator",
+   "pokemon": "slugma",
    "bucket": "common",
-   "level": "24-49",
-   "weight": 50.0,
+   "level": "35-42",
+   "weight": 7.2,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-magcargo",
+   "type": "pokemon",
+   "pokemon": "magcargo",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 16.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 14.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 6.3,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-solrock",
+   "type": "pokemon",
+   "pokemon": "solrock",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-torkoal",
+   "type": "pokemon",
+   "pokemon": "torkoal",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-sableye",
+   "type": "pokemon",
+   "pokemon": "sableye",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-absol",
+   "type": "pokemon",
+   "pokemon": "absol",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-mawile",
+   "type": "pokemon",
+   "pokemon": "mawile",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-swablu",
+   "type": "pokemon",
+   "pokemon": "swablu",
+   "bucket": "rare",
+   "level": "35-39",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-altaria",
+   "type": "pokemon",
+   "pokemon": "altaria",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 1.35,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -128,7 +248,7 @@
    "type": "pokemon",
    "pokemon": "larvesta",
    "bucket": "ultra-rare",
-   "level": "20-36",
+   "level": "35-55",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -143,7 +263,7 @@
    "type": "pokemon",
    "pokemon": "volcarona",
    "bucket": "ultra-rare",
-   "level": "59-65",
+   "level": "35-55",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -154,86 +274,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "scorched_slab-charcadet",
-   "type": "pokemon",
-   "pokemon": "charcadet",
-   "bucket": "common",
-   "level": "20-26",
-   "weight": 50.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "scorched_slab-armarouge",
-   "type": "pokemon",
-   "pokemon": "armarouge",
-   "bucket": "common",
-   "level": "21-53",
-   "weight": 11.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "scorched_slab-ceruledge",
-   "type": "pokemon",
-   "pokemon": "ceruledge",
-   "bucket": "common",
-   "level": "21-53",
-   "weight": 11.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "scorched_slab-barboach-water",
-   "type": "pokemon",
-   "pokemon": "barboach",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 100.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "scorched_slab-barboach-rod",
-   "type": "pokemon",
-   "pokemon": "barboach",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 100.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "scorched_slab-whiscash-water",
    "type": "pokemon",
    "pokemon": "whiscash",
    "bucket": "common",
-   "level": "30-47",
-   "weight": 45.0,
+   "level": "35-55",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -247,37 +293,8 @@
    "type": "pokemon",
    "pokemon": "whiscash",
    "bucket": "common",
-   "level": "30-47",
-   "weight": 45.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "scorched_slab-magikarp-water",
-   "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 65.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "scorched_slab-magikarp-rod",
-   "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 65.0,
+   "level": "35-55",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -290,8 +307,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 29.25,
+   "level": "35-55",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -305,37 +322,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 29.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "scorched_slab-goldeen-water",
-   "type": "pokemon",
-   "pokemon": "goldeen",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 35.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/scorched_slab"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "scorched_slab-goldeen-rod",
-   "type": "pokemon",
-   "pokemon": "goldeen",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 35.0,
+   "level": "35-55",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -348,8 +336,8 @@
    "type": "pokemon",
    "pokemon": "seaking",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 15.75,
+   "level": "35-55",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
@@ -363,14 +351,502 @@
    "type": "pokemon",
    "pokemon": "seaking",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 15.75,
+   "level": "35-55",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/scorched_slab"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "scorched_slab-lombre-water",
+   "type": "pokemon",
+   "pokemon": "lombre",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-lombre-rod",
+   "type": "pokemon",
+   "pokemon": "lombre",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "scorched_slab-ludicolo-water",
+   "type": "pokemon",
+   "pokemon": "ludicolo",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-ludicolo-rod",
+   "type": "pokemon",
+   "pokemon": "ludicolo",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "scorched_slab-crawdaunt-water",
+   "type": "pokemon",
+   "pokemon": "crawdaunt",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-crawdaunt-rod",
+   "type": "pokemon",
+   "pokemon": "crawdaunt",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "scorched_slab-feebas-water",
+   "type": "pokemon",
+   "pokemon": "feebas",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-feebas-rod",
+   "type": "pokemon",
+   "pokemon": "feebas",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "scorched_slab-milotic-water",
+   "type": "pokemon",
+   "pokemon": "milotic",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-milotic-rod",
+   "type": "pokemon",
+   "pokemon": "milotic",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "scorched_slab-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "scorched_slab-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "scorched_slab-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-claydol-alpha",
+   "type": "pokemon",
+   "pokemon": "claydol alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-camerupt-alpha",
+   "type": "pokemon",
+   "pokemon": "camerupt alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-magcargo-alpha",
+   "type": "pokemon",
+   "pokemon": "magcargo alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-solrock-alpha",
+   "type": "pokemon",
+   "pokemon": "solrock alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-torkoal-alpha",
+   "type": "pokemon",
+   "pokemon": "torkoal alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-sableye-alpha",
+   "type": "pokemon",
+   "pokemon": "sableye alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-absol-alpha",
+   "type": "pokemon",
+   "pokemon": "absol alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-mawile-alpha",
+   "type": "pokemon",
+   "pokemon": "mawile alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-altaria-alpha",
+   "type": "pokemon",
+   "pokemon": "altaria alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-volcarona-alpha",
+   "type": "pokemon",
+   "pokemon": "volcarona alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "scorched_slab-whiscash-alpha",
+   "type": "pokemon",
+   "pokemon": "whiscash alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-seaking-alpha",
+   "type": "pokemon",
+   "pokemon": "seaking alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-ludicolo-alpha",
+   "type": "pokemon",
+   "pokemon": "ludicolo alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-crawdaunt-alpha",
+   "type": "pokemon",
+   "pokemon": "crawdaunt alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-milotic-alpha",
+   "type": "pokemon",
+   "pokemon": "milotic alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "scorched_slab-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/scorched_slab"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

@@ -4,12 +4,12 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "victory_road_hoenn-whismur",
+   "id": "victory_road_hoenn-golbat",
    "type": "pokemon",
-   "pokemon": "whismur",
+   "pokemon": "golbat",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 20.0,
+   "level": "45-65",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -19,12 +19,27 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_hoenn-loudred",
+   "id": "victory_road_hoenn-crobat",
    "type": "pokemon",
-   "pokemon": "loudred",
+   "pokemon": "crobat",
    "bucket": "common",
-   "level": "20-39",
-   "weight": 9.0,
+   "level": "45-65",
+   "weight": 13.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-hariyama",
+   "type": "pokemon",
+   "pokemon": "hariyama",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 22.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -38,37 +53,7 @@
    "type": "pokemon",
    "pokemon": "exploud",
    "bucket": "common",
-   "level": "40-49",
-   "weight": 4.05,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_hoenn-aron",
-   "type": "pokemon",
-   "pokemon": "aron",
-   "bucket": "common",
-   "level": "20-33",
-   "weight": 20.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_hoenn-lairon",
-   "type": "pokemon",
-   "pokemon": "lairon",
-   "bucket": "common",
-   "level": "32-43",
+   "level": "45-65",
    "weight": 9.0,
    "condition": {
     "biomes": [
@@ -83,68 +68,8 @@
    "type": "pokemon",
    "pokemon": "aggron",
    "bucket": "common",
-   "level": "42-53",
-   "weight": 4.05,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_hoenn-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 20.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_hoenn-golbat",
-   "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "common",
-   "level": "22-46",
+   "level": "45-65",
    "weight": 9.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_hoenn-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "common",
-   "level": "41-54",
-   "weight": 4.05,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_hoenn-meditite",
-   "type": "pokemon",
-   "pokemon": "meditite",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -158,38 +83,8 @@
    "type": "pokemon",
    "pokemon": "medicham",
    "bucket": "common",
-   "level": "37-43",
-   "weight": 6.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_hoenn-makuhita",
-   "type": "pokemon",
-   "pokemon": "makuhita",
-   "bucket": "common",
-   "level": "20-25",
+   "level": "45-65",
    "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_hoenn-hariyama",
-   "type": "pokemon",
-   "pokemon": "hariyama",
-   "bucket": "common",
-   "level": "24-47",
-   "weight": 6.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -203,8 +98,8 @@
    "type": "pokemon",
    "pokemon": "sableye",
    "bucket": "uncommon",
-   "level": "20-38",
-   "weight": 10.0,
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -218,8 +113,8 @@
    "type": "pokemon",
    "pokemon": "mawile",
    "bucket": "uncommon",
-   "level": "20-38",
-   "weight": 10.0,
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -229,11 +124,56 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_hoenn-durant",
+   "id": "victory_road_hoenn-graveler",
    "type": "pokemon",
-   "pokemon": "durant",
+   "pokemon": "graveler",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-claydol",
+   "type": "pokemon",
+   "pokemon": "claydol",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-absol",
+   "type": "pokemon",
+   "pokemon": "absol",
    "bucket": "rare",
-   "level": "23-48",
+   "level": "45-65",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -244,12 +184,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_hoenn-roggenrola",
+   "id": "victory_road_hoenn-vibrava",
    "type": "pokemon",
-   "pokemon": "roggenrola",
+   "pokemon": "vibrava",
    "bucket": "rare",
-   "level": "20-28",
-   "weight": 5.0,
+   "level": "45-49",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -259,11 +199,41 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_hoenn-boldore",
+   "id": "victory_road_hoenn-flygon",
    "type": "pokemon",
-   "pokemon": "boldore",
+   "pokemon": "flygon",
    "bucket": "rare",
-   "level": "25-39",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-altaria",
+   "type": "pokemon",
+   "pokemon": "altaria",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-shelgon",
+   "type": "pokemon",
+   "pokemon": "shelgon",
+   "bucket": "ultra-rare",
+   "level": "45-54",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -274,12 +244,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_hoenn-gigalith",
+   "id": "victory_road_hoenn-salamence",
    "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "rare",
-   "level": "35-52",
-   "weight": 1.01,
+   "pokemon": "salamence",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -289,41 +259,42 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_hoenn-barboach-water",
+   "id": "victory_road_hoenn-metang",
    "type": "pokemon",
-   "pokemon": "barboach",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 100.0,
+   "pokemon": "metang",
+   "bucket": "ultra-rare",
+   "level": "45-49",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
     ],
     "canSeeSky": false
    },
-   "spawnablePositionType": "submerged"
+   "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_hoenn-barboach-rod",
+   "id": "victory_road_hoenn-metagross",
    "type": "pokemon",
-   "pokemon": "barboach",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 100.0,
+   "pokemon": "metagross",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 4.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
-    ]
+    ],
+    "canSeeSky": false
    },
-   "spawnablePositionType": "fishing"
+   "spawnablePositionType": "grounded"
   },
   {
    "id": "victory_road_hoenn-whiscash-water",
    "type": "pokemon",
    "pokemon": "whiscash",
    "bucket": "common",
-   "level": "30-47",
-   "weight": 45.0,
+   "level": "45-65",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -337,37 +308,8 @@
    "type": "pokemon",
    "pokemon": "whiscash",
    "bucket": "common",
-   "level": "30-47",
-   "weight": 45.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "victory_road_hoenn-magikarp-water",
-   "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 65.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "victory_road_hoenn-magikarp-rod",
-   "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 65.0,
+   "level": "45-65",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -380,8 +322,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 29.25,
+   "level": "45-65",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -395,8 +337,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 29.25,
+   "level": "45-65",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -409,8 +351,8 @@
    "type": "pokemon",
    "pokemon": "luvdisc",
    "bucket": "common",
-   "level": "20-33",
-   "weight": 60.0,
+   "level": "45-65",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -424,37 +366,8 @@
    "type": "pokemon",
    "pokemon": "luvdisc",
    "bucket": "common",
-   "level": "20-33",
-   "weight": 60.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "victory_road_hoenn-wailmer-water",
-   "type": "pokemon",
-   "pokemon": "wailmer",
-   "bucket": "common",
-   "level": "20-40",
-   "weight": 40.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_hoenn"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "victory_road_hoenn-wailmer-rod",
-   "type": "pokemon",
-   "pokemon": "wailmer",
-   "bucket": "common",
-   "level": "20-40",
-   "weight": 40.0,
+   "level": "45-65",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -466,9 +379,9 @@
    "id": "victory_road_hoenn-wailord-water",
    "type": "pokemon",
    "pokemon": "wailord",
-   "bucket": "common",
-   "level": "40-50",
-   "weight": 18.0,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
@@ -481,15 +394,490 @@
    "id": "victory_road_hoenn-wailord-rod",
    "type": "pokemon",
    "pokemon": "wailord",
-   "bucket": "common",
-   "level": "40-50",
-   "weight": 18.0,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_hoenn"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_hoenn-golduck-water",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-golduck-rod",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_hoenn-crawdaunt-water",
+   "type": "pokemon",
+   "pokemon": "crawdaunt",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-crawdaunt-rod",
+   "type": "pokemon",
+   "pokemon": "crawdaunt",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_hoenn-relicanth-water",
+   "type": "pokemon",
+   "pokemon": "relicanth",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-relicanth-rod",
+   "type": "pokemon",
+   "pokemon": "relicanth",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_hoenn-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_hoenn-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_hoenn-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-hariyama-alpha",
+   "type": "pokemon",
+   "pokemon": "hariyama alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-exploud-alpha",
+   "type": "pokemon",
+   "pokemon": "exploud alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-aggron-alpha",
+   "type": "pokemon",
+   "pokemon": "aggron alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-medicham-alpha",
+   "type": "pokemon",
+   "pokemon": "medicham alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-sableye-alpha",
+   "type": "pokemon",
+   "pokemon": "sableye alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-mawile-alpha",
+   "type": "pokemon",
+   "pokemon": "mawile alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-claydol-alpha",
+   "type": "pokemon",
+   "pokemon": "claydol alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-absol-alpha",
+   "type": "pokemon",
+   "pokemon": "absol alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-flygon-alpha",
+   "type": "pokemon",
+   "pokemon": "flygon alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-altaria-alpha",
+   "type": "pokemon",
+   "pokemon": "altaria alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-salamence-alpha",
+   "type": "pokemon",
+   "pokemon": "salamence alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-metagross-alpha",
+   "type": "pokemon",
+   "pokemon": "metagross alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_hoenn-whiscash-alpha",
+   "type": "pokemon",
+   "pokemon": "whiscash alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-luvdisc-alpha",
+   "type": "pokemon",
+   "pokemon": "luvdisc alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-wailord-alpha",
+   "type": "pokemon",
+   "pokemon": "wailord alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-golduck-alpha",
+   "type": "pokemon",
+   "pokemon": "golduck alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-crawdaunt-alpha",
+   "type": "pokemon",
+   "pokemon": "crawdaunt alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-relicanth-alpha",
+   "type": "pokemon",
+   "pokemon": "relicanth alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_hoenn-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_hoenn"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

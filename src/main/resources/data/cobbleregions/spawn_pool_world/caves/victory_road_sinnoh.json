@@ -4,70 +4,27 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "victory_road_sinnoh-buizel-water",
+   "id": "victory_road_sinnoh-golbat",
    "type": "pokemon",
-   "pokemon": "buizel",
+   "pokemon": "golbat",
    "bucket": "common",
-   "level": "20-30",
-   "weight": 75.0,
+   "level": "45-65",
+   "weight": 28.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
     ],
     "canSeeSky": false
    },
-   "spawnablePositionType": "submerged"
+   "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_sinnoh-buizel-rod",
+   "id": "victory_road_sinnoh-crobat",
    "type": "pokemon",
-   "pokemon": "buizel",
+   "pokemon": "crobat",
    "bucket": "common",
-   "level": "20-30",
-   "weight": 75.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "victory_road_sinnoh-floatzel-water",
-   "type": "pokemon",
-   "pokemon": "floatzel",
-   "bucket": "common",
-   "level": "26-50",
-   "weight": 33.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "victory_road_sinnoh-floatzel-rod",
-   "type": "pokemon",
-   "pokemon": "floatzel",
-   "bucket": "common",
-   "level": "26-50",
-   "weight": 33.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "victory_road_sinnoh-machop",
-   "type": "pokemon",
-   "pokemon": "machop",
-   "bucket": "common",
-   "level": "20-31",
-   "weight": 21.0,
+   "level": "45-65",
+   "weight": 12.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -81,8 +38,8 @@
    "type": "pokemon",
    "pokemon": "machoke",
    "bucket": "common",
-   "level": "28-41",
-   "weight": 9.45,
+   "level": "45-65",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -96,23 +53,8 @@
    "type": "pokemon",
    "pokemon": "machamp",
    "bucket": "common",
-   "level": "38-51",
-   "weight": 4.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-geodude",
-   "type": "pokemon",
-   "pokemon": "geodude",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 19.0,
+   "level": "45-65",
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -126,8 +68,8 @@
    "type": "pokemon",
    "pokemon": "graveler",
    "bucket": "common",
-   "level": "25-39",
-   "weight": 8.55,
+   "level": "45-65",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -141,38 +83,8 @@
    "type": "pokemon",
    "pokemon": "golem",
    "bucket": "common",
-   "level": "35-50",
-   "weight": 3.85,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-meditite",
-   "type": "pokemon",
-   "pokemon": "meditite",
-   "bucket": "common",
-   "level": "20-30",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-medicham",
-   "type": "pokemon",
-   "pokemon": "medicham",
-   "bucket": "common",
-   "level": "37-43",
-   "weight": 6.75,
+   "level": "45-65",
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -186,8 +98,8 @@
    "type": "pokemon",
    "pokemon": "onix",
    "bucket": "common",
-   "level": "20-39",
-   "weight": 12.0,
+   "level": "45-65",
+   "weight": 8.1,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -201,8 +113,8 @@
    "type": "pokemon",
    "pokemon": "steelix",
    "bucket": "common",
-   "level": "34-51",
-   "weight": 5.4,
+   "level": "45-65",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -212,102 +124,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_sinnoh-azurill",
+   "id": "victory_road_sinnoh-medicham",
    "type": "pokemon",
-   "pokemon": "azurill",
+   "pokemon": "medicham",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 10.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-marill",
-   "type": "pokemon",
-   "pokemon": "marill",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 4.73,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-azumarill",
-   "type": "pokemon",
-   "pokemon": "azumarill",
-   "bucket": "common",
-   "level": "20-42",
-   "weight": 2.13,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "uncommon",
-   "level": "20-25",
-   "weight": 8.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-golbat",
-   "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "uncommon",
-   "level": "22-46",
-   "weight": 3.6,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-crobat",
-   "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "uncommon",
-   "level": "41-54",
-   "weight": 1.62,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-magnemite",
-   "type": "pokemon",
-   "pokemon": "magnemite",
-   "bucket": "uncommon",
-   "level": "20-33",
-   "weight": 5.0,
+   "level": "45-65",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -321,8 +143,8 @@
    "type": "pokemon",
    "pokemon": "magneton",
    "bucket": "uncommon",
-   "level": "30-47",
-   "weight": 2.25,
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -336,8 +158,8 @@
    "type": "pokemon",
    "pokemon": "magnezone",
    "bucket": "uncommon",
-   "level": "42-54",
-   "weight": 1.01,
+   "level": "45-65",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -347,12 +169,162 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_sinnoh-gible",
+   "id": "victory_road_sinnoh-rhydon",
    "type": "pokemon",
-   "pokemon": "gible",
+   "pokemon": "rhydon",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-rhyperior",
+   "type": "pokemon",
+   "pokemon": "rhyperior",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-bronzong",
+   "type": "pokemon",
+   "pokemon": "bronzong",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-kadabra",
+   "type": "pokemon",
+   "pokemon": "kadabra",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-alakazam",
+   "type": "pokemon",
+   "pokemon": "alakazam",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-riolu",
+   "type": "pokemon",
+   "pokemon": "riolu",
    "bucket": "rare",
-   "level": "20-28",
-   "weight": 5.0,
+   "level": "45-65",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-lucario",
+   "type": "pokemon",
+   "pokemon": "lucario",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-drapion",
+   "type": "pokemon",
+   "pokemon": "drapion",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-hippowdon",
+   "type": "pokemon",
+   "pokemon": "hippowdon",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-gligar",
+   "type": "pokemon",
+   "pokemon": "gligar",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 1.35,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-gliscor",
+   "type": "pokemon",
+   "pokemon": "gliscor",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 3.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -366,8 +338,8 @@
    "type": "pokemon",
    "pokemon": "gabite",
    "bucket": "rare",
-   "level": "24-47",
-   "weight": 2.25,
+   "level": "45-52",
+   "weight": 4.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -381,142 +353,7 @@
    "type": "pokemon",
    "pokemon": "garchomp",
    "bucket": "rare",
-   "level": "55-65",
-   "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-nacli",
-   "type": "pokemon",
-   "pokemon": "nacli",
-   "bucket": "rare",
-   "level": "20-28",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-naclstack",
-   "type": "pokemon",
-   "pokemon": "naclstack",
-   "bucket": "rare",
-   "level": "24-36",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-garganacl",
-   "type": "pokemon",
-   "pokemon": "garganacl",
-   "bucket": "rare",
-   "level": "38-50",
-   "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-drilbur",
-   "type": "pokemon",
-   "pokemon": "drilbur",
-   "bucket": "rare",
-   "level": "20-33",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-excadrill",
-   "type": "pokemon",
-   "pokemon": "excadrill",
-   "bucket": "rare",
-   "level": "31-51",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-durant",
-   "type": "pokemon",
-   "pokemon": "durant",
-   "bucket": "rare",
-   "level": "23-48",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-druddigon",
-   "type": "pokemon",
-   "pokemon": "druddigon",
-   "bucket": "rare",
-   "level": "24-49",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-abra",
-   "type": "pokemon",
-   "pokemon": "abra",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 4.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-kadabra",
-   "type": "pokemon",
-   "pokemon": "kadabra",
-   "bucket": "rare",
-   "level": "20-40",
+   "level": "45-65",
    "weight": 1.8,
    "condition": {
     "biomes": [
@@ -527,12 +364,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_sinnoh-alakazam",
+   "id": "victory_road_sinnoh-pupitar",
    "type": "pokemon",
-   "pokemon": "alakazam",
-   "bucket": "rare",
-   "level": "35-50",
-   "weight": 0.81,
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -542,12 +379,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_sinnoh-rhyhorn",
+   "id": "victory_road_sinnoh-tyranitar",
    "type": "pokemon",
-   "pokemon": "rhyhorn",
-   "bucket": "rare",
-   "level": "20-35",
-   "weight": 3.0,
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -557,100 +394,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_sinnoh-rhydon",
+   "id": "victory_road_sinnoh-floatzel-water",
    "type": "pokemon",
-   "pokemon": "rhydon",
-   "bucket": "rare",
-   "level": "42-49",
-   "weight": 1.35,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-rhyperior",
-   "type": "pokemon",
-   "pokemon": "rhyperior",
-   "bucket": "rare",
-   "level": "52-57",
-   "weight": 0.61,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_sinnoh-seel-water",
-   "type": "pokemon",
-   "pokemon": "seel",
-   "bucket": "uncommon",
-   "level": "20-33",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "victory_road_sinnoh-seel-rod",
-   "type": "pokemon",
-   "pokemon": "seel",
-   "bucket": "uncommon",
-   "level": "20-33",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "victory_road_sinnoh-dewgong-water",
-   "type": "pokemon",
-   "pokemon": "dewgong",
-   "bucket": "uncommon",
-   "level": "34-48",
-   "weight": 6.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "victory_road_sinnoh-dewgong-rod",
-   "type": "pokemon",
-   "pokemon": "dewgong",
-   "bucket": "uncommon",
-   "level": "34-48",
-   "weight": 6.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_sinnoh"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "victory_road_sinnoh-magikarp-water",
-   "type": "pokemon",
-   "pokemon": "magikarp",
+   "pokemon": "floatzel",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "level": "45-65",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -660,12 +409,12 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "victory_road_sinnoh-magikarp-rod",
+   "id": "victory_road_sinnoh-floatzel-rod",
    "type": "pokemon",
-   "pokemon": "magikarp",
+   "pokemon": "floatzel",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "level": "45-65",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -678,8 +427,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 45.0,
+   "level": "45-65",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -693,8 +442,153 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 45.0,
+   "level": "45-65",
+   "weight": 25.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_sinnoh-azurill-water",
+   "type": "pokemon",
+   "pokemon": "azurill",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 4.05,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-azurill-rod",
+   "type": "pokemon",
+   "pokemon": "azurill",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 4.05,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_sinnoh-azumarill-water",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-azumarill-rod",
+   "type": "pokemon",
+   "pokemon": "azumarill",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 20.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_sinnoh-whiscash-water",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-whiscash-rod",
+   "type": "pokemon",
+   "pokemon": "whiscash",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_sinnoh-golduck-water",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-golduck-rod",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_sinnoh-gastrodon-water",
+   "type": "pokemon",
+   "pokemon": "gastrodon",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-gastrodon-rod",
+   "type": "pokemon",
+   "pokemon": "gastrodon",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 6.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_sinnoh"
@@ -706,8 +600,8 @@
    "id": "victory_road_sinnoh-lapras-water",
    "type": "pokemon",
    "pokemon": "lapras",
-   "bucket": "uncommon",
-   "level": "29-54",
+   "bucket": "rare",
+   "level": "45-65",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -721,8 +615,8 @@
    "id": "victory_road_sinnoh-lapras-rod",
    "type": "pokemon",
    "pokemon": "lapras",
-   "bucket": "uncommon",
-   "level": "29-54",
+   "bucket": "rare",
+   "level": "45-65",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -730,6 +624,409 @@
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_sinnoh-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_sinnoh-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "victory_road_sinnoh-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-machamp-alpha",
+   "type": "pokemon",
+   "pokemon": "machamp alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-steelix-alpha",
+   "type": "pokemon",
+   "pokemon": "steelix alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-medicham-alpha",
+   "type": "pokemon",
+   "pokemon": "medicham alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-magnezone-alpha",
+   "type": "pokemon",
+   "pokemon": "magnezone alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-rhyperior-alpha",
+   "type": "pokemon",
+   "pokemon": "rhyperior alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-bronzong-alpha",
+   "type": "pokemon",
+   "pokemon": "bronzong alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-alakazam-alpha",
+   "type": "pokemon",
+   "pokemon": "alakazam alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-lucario-alpha",
+   "type": "pokemon",
+   "pokemon": "lucario alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-drapion-alpha",
+   "type": "pokemon",
+   "pokemon": "drapion alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-hippowdon-alpha",
+   "type": "pokemon",
+   "pokemon": "hippowdon alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-gliscor-alpha",
+   "type": "pokemon",
+   "pokemon": "gliscor alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-garchomp-alpha",
+   "type": "pokemon",
+   "pokemon": "garchomp alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_sinnoh-floatzel-alpha",
+   "type": "pokemon",
+   "pokemon": "floatzel alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-azumarill-alpha",
+   "type": "pokemon",
+   "pokemon": "azumarill alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-whiscash-alpha",
+   "type": "pokemon",
+   "pokemon": "whiscash alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-golduck-alpha",
+   "type": "pokemon",
+   "pokemon": "golduck alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-gastrodon-alpha",
+   "type": "pokemon",
+   "pokemon": "gastrodon alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-lapras-alpha",
+   "type": "pokemon",
+   "pokemon": "lapras alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "victory_road_sinnoh-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_sinnoh"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

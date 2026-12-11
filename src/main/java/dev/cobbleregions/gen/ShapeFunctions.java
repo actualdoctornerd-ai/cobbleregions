@@ -123,6 +123,7 @@ public final class ShapeFunctions {
         public static final MapCodec<Keep> MAP_CODEC = MapCodec.unit(Keep::new);
         @Override public double compute(DensityFunction.FunctionContext ctx) {
             Column c = col(ctx);
+            if (c.grid() != null && c.gridAt(ctx.blockX(), ctx.blockY(), ctx.blockZ()) == dev.cobbleregions.world.GridCave.ROCK) return 0;
             if (c.onBridge() && ctx.blockY() > c.deck()) return 0; // clear headroom over a bridge deck
             if (roofShell(c, ctx.blockY()) || floorShell(c, ctx.blockY()) || cavernShell(c, ctx.blockY())) return 0;
             if (ctx.blockY() > c.capY()) return 0;   // over a summit's plateau cap (P-01); false where capY is NaN
@@ -139,6 +140,7 @@ public final class ShapeFunctions {
         public static final MapCodec<Target> MAP_CODEC = MapCodec.unit(Target::new);
         @Override public double compute(DensityFunction.FunctionContext ctx) {
             Column c = col(ctx);
+            if (c.grid() != null && c.gridAt(ctx.blockX(), ctx.blockY(), ctx.blockZ()) == dev.cobbleregions.world.GridCave.ROCK) return 1;
             if (c.onBridge() && ctx.blockY() > c.deck()) return -1;
             if (roofShell(c, ctx.blockY()) || floorShell(c, ctx.blockY()) || cavernShell(c, ctx.blockY())) return 1;
             if (ctx.blockY() > c.capY()) return -1;
@@ -161,12 +163,17 @@ public final class ShapeFunctions {
      */
     public record Bias() implements DensityFunction.SimpleFunction {
         public static final MapCodec<Bias> MAP_CODEC = MapCodec.unit(Bias::new);
-        static final double STRENGTH = 0.3, PILLAR = 2;
+        static final double STRENGTH = 0.3, PILLAR = 2, ROCK = 2;
         /** Where a cave route runs through a chamber, the rock beside and over it opens this strongly, out to ROUTE_OPEN
          *  blocks past the passage's side: the route crosses the room instead of keeping walls and a roof of its own (C-23). */
         static final double ROUTE_STRENGTH = 3, ROUTE_OPEN = 14;
         @Override public double compute(DensityFunction.FunctionContext ctx) {
             Column c = col(ctx);
+            // C-31: whole rock round a map-drawn cave, into which natural caves narrow and end
+            double rock = c.grid() == null ? 0 : ROCK * c.grid().solid(ctx.blockX(), ctx.blockY(), ctx.blockZ());
+            return rock > 0 ? rock + Math.max(0, shape(c, ctx)) : shape(c, ctx);
+        }
+        private static double shape(Column c, DensityFunction.FunctionContext ctx) {
             if (c.hallStyle() == null) return 0;
             int y = ctx.blockY();
             double f = c.hallFloor(), top = c.hallTop();
@@ -186,7 +193,7 @@ public final class ShapeFunctions {
             return -strength * taper;
         }
         @Override public double minValue() { return -ROUTE_STRENGTH; }
-        @Override public double maxValue() { return PILLAR; }
+        @Override public double maxValue() { return PILLAR + ROCK; }
         @Override public KeyDispatchDataCodec<? extends DensityFunction> codec() { return KeyDispatchDataCodec.of(MAP_CODEC); }
     }
 
@@ -197,6 +204,7 @@ public final class ShapeFunctions {
         @Override public double compute(DensityFunction.FunctionContext ctx) {
             Column c = col(ctx);
             int yy = ctx.blockY();
+            if (c.grid() != null && c.gridAt(ctx.blockX(), yy, ctx.blockZ()) >= dev.cobbleregions.world.GridCave.AIR) return -16;
             // a cave route entering or crossing a cavern keeps its deck (Carve.underDeck) through the cavern's room
             if (c.cavern() != null && yy >= Math.floor(c.cavernFloor()) && yy < c.cavernTop() && !underDeck(c, yy)
                     && !(c.road() != null && c.roadEdge() <= 4 && yy >= c.flatH() - 8))   // a cavern never opens under a road
@@ -222,7 +230,7 @@ public final class ShapeFunctions {
             double f = Math.floor(c.tunnelFloor());
             return yy < f && yy >= f - 2;
         }
-        @Override public double minValue() { return -1; }
+        @Override public double minValue() { return -16; }
         @Override public double maxValue() { return OUTSIDE; }
         @Override public KeyDispatchDataCodec<? extends DensityFunction> codec() { return KeyDispatchDataCodec.of(MAP_CODEC); }
     }

@@ -4,57 +4,12 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "cerulean_cave-paras",
-   "type": "pokemon",
-   "pokemon": "paras",
-   "bucket": "common",
-   "level": "20-28",
-   "weight": 21.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-parasect",
-   "type": "pokemon",
-   "pokemon": "parasect",
-   "bucket": "common",
-   "level": "24-41",
-   "weight": 9.45,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 16.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "cerulean_cave-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 7.2,
+   "level": "45-65",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -68,23 +23,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 3.24,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-geodude",
-   "type": "pokemon",
-   "pokemon": "geodude",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 16.0,
+   "level": "45-65",
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -98,8 +38,8 @@
    "type": "pokemon",
    "pokemon": "graveler",
    "bucket": "common",
-   "level": "25-39",
-   "weight": 7.2,
+   "level": "45-65",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -113,23 +53,8 @@
    "type": "pokemon",
    "pokemon": "golem",
    "bucket": "common",
-   "level": "35-50",
-   "weight": 3.24,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-machop",
-   "type": "pokemon",
-   "pokemon": "machop",
-   "bucket": "common",
-   "level": "20-31",
-   "weight": 15.0,
+   "level": "45-65",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -143,8 +68,8 @@
    "type": "pokemon",
    "pokemon": "machoke",
    "bucket": "common",
-   "level": "28-41",
-   "weight": 6.75,
+   "level": "45-65",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -158,8 +83,8 @@
    "type": "pokemon",
    "pokemon": "machamp",
    "bucket": "common",
-   "level": "38-51",
-   "weight": 3.04,
+   "level": "45-65",
+   "weight": 8.1,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -169,12 +94,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "cerulean_cave-abra",
+   "id": "cerulean_cave-parasect",
    "type": "pokemon",
-   "pokemon": "abra",
+   "pokemon": "parasect",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 13.0,
+   "level": "45-65",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -188,8 +113,8 @@
    "type": "pokemon",
    "pokemon": "kadabra",
    "bucket": "common",
-   "level": "20-40",
-   "weight": 5.85,
+   "level": "45-65",
+   "weight": 16.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -203,23 +128,8 @@
    "type": "pokemon",
    "pokemon": "alakazam",
    "bucket": "common",
-   "level": "35-50",
-   "weight": 2.63,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-magnemite",
-   "type": "pokemon",
-   "pokemon": "magnemite",
-   "bucket": "uncommon",
-   "level": "20-33",
-   "weight": 12.0,
+   "level": "45-65",
+   "weight": 7.2,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -233,8 +143,8 @@
    "type": "pokemon",
    "pokemon": "magneton",
    "bucket": "uncommon",
-   "level": "30-47",
-   "weight": 5.4,
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -248,68 +158,8 @@
    "type": "pokemon",
    "pokemon": "magnezone",
    "bucket": "uncommon",
-   "level": "42-54",
-   "weight": 2.43,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-ditto",
-   "type": "pokemon",
-   "pokemon": "ditto",
-   "bucket": "uncommon",
-   "level": "20-29",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-wynaut",
-   "type": "pokemon",
-   "pokemon": "wynaut",
-   "bucket": "uncommon",
-   "level": "20-25",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-wobbuffet",
-   "type": "pokemon",
-   "pokemon": "wobbuffet",
-   "bucket": "uncommon",
-   "level": "20-41",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-voltorb",
-   "type": "pokemon",
-   "pokemon": "voltorb",
-   "bucket": "uncommon",
-   "level": "20-33",
-   "weight": 5.0,
+   "level": "45-65",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -323,8 +173,8 @@
    "type": "pokemon",
    "pokemon": "electrode",
    "bucket": "uncommon",
-   "level": "30-49",
-   "weight": 2.25,
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -334,132 +184,42 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "cerulean_cave-hatenna",
+   "id": "cerulean_cave-ditto",
    "type": "pokemon",
-   "pokemon": "hatenna",
-   "bucket": "rare",
-   "level": "20-27",
+   "pokemon": "ditto",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-wobbuffet",
+   "type": "pokemon",
+   "pokemon": "wobbuffet",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-marowak",
+   "type": "pokemon",
+   "pokemon": "marowak",
+   "bucket": "uncommon",
+   "level": "45-65",
    "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-hattrem",
-   "type": "pokemon",
-   "pokemon": "hattrem",
-   "bucket": "rare",
-   "level": "32-37",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-hatterene",
-   "type": "pokemon",
-   "pokemon": "hatterene",
-   "bucket": "rare",
-   "level": "42-51",
-   "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-elgyem",
-   "type": "pokemon",
-   "pokemon": "elgyem",
-   "bucket": "rare",
-   "level": "20-34",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-beheeyem",
-   "type": "pokemon",
-   "pokemon": "beheeyem",
-   "bucket": "rare",
-   "level": "42-49",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-drilbur",
-   "type": "pokemon",
-   "pokemon": "drilbur",
-   "bucket": "rare",
-   "level": "20-33",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-excadrill",
-   "type": "pokemon",
-   "pokemon": "excadrill",
-   "bucket": "rare",
-   "level": "31-51",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-carbink",
-   "type": "pokemon",
-   "pokemon": "carbink",
-   "bucket": "rare",
-   "level": "25-50",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-mankey",
-   "type": "pokemon",
-   "pokemon": "mankey",
-   "bucket": "rare",
-   "level": "20-31",
-   "weight": 4.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -473,8 +233,8 @@
    "type": "pokemon",
    "pokemon": "primeape",
    "bucket": "rare",
-   "level": "28-46",
-   "weight": 1.8,
+   "level": "45-65",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -488,23 +248,8 @@
    "type": "pokemon",
    "pokemon": "annihilape",
    "bucket": "rare",
-   "level": "38-54",
-   "weight": 0.81,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "cerulean_cave-meowth",
-   "type": "pokemon",
-   "pokemon": "meowth",
-   "bucket": "rare",
-   "level": "20-29",
-   "weight": 4.0,
+   "level": "45-65",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -518,7 +263,52 @@
    "type": "pokemon",
    "pokemon": "persian",
    "bucket": "rare",
-   "level": "28-44",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-hypno",
+   "type": "pokemon",
+   "pokemon": "hypno",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-rhydon",
+   "type": "pokemon",
+   "pokemon": "rhydon",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-rhyperior",
+   "type": "pokemon",
+   "pokemon": "rhyperior",
+   "bucket": "rare",
+   "level": "45-65",
    "weight": 1.8,
    "condition": {
     "biomes": [
@@ -529,41 +319,42 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "cerulean_cave-magikarp-water",
+   "id": "cerulean_cave-pupitar",
    "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
     ],
     "canSeeSky": false
    },
-   "spawnablePositionType": "submerged"
+   "spawnablePositionType": "grounded"
   },
   {
-   "id": "cerulean_cave-magikarp-rod",
+   "id": "cerulean_cave-tyranitar",
    "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
-    ]
+    ],
+    "canSeeSky": false
    },
-   "spawnablePositionType": "fishing"
+   "spawnablePositionType": "grounded"
   },
   {
    "id": "cerulean_cave-gyarados-water",
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 45.0,
+   "level": "45-65",
+   "weight": 28.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -577,37 +368,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 45.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "cerulean_cave-psyduck-water",
-   "type": "pokemon",
-   "pokemon": "psyduck",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 90.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "cerulean_cave-psyduck-rod",
-   "type": "pokemon",
-   "pokemon": "psyduck",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 90.0,
+   "level": "45-65",
+   "weight": 28.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -620,8 +382,8 @@
    "type": "pokemon",
    "pokemon": "golduck",
    "bucket": "common",
-   "level": "33-50",
-   "weight": 40.5,
+   "level": "45-65",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -635,8 +397,8 @@
    "type": "pokemon",
    "pokemon": "golduck",
    "bucket": "common",
-   "level": "33-50",
-   "weight": 40.5,
+   "level": "45-65",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -645,12 +407,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "cerulean_cave-poliwag-water",
+   "id": "cerulean_cave-slowbro-water",
    "type": "pokemon",
-   "pokemon": "poliwag",
+   "pokemon": "slowbro",
    "bucket": "common",
-   "level": "20-29",
-   "weight": 45.0,
+   "level": "45-65",
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -660,12 +422,41 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "cerulean_cave-poliwag-rod",
+   "id": "cerulean_cave-slowbro-rod",
    "type": "pokemon",
-   "pokemon": "poliwag",
+   "pokemon": "slowbro",
    "bucket": "common",
-   "level": "20-29",
-   "weight": 45.0,
+   "level": "45-65",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "cerulean_cave-slowking-water",
+   "type": "pokemon",
+   "pokemon": "slowking",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-slowking-rod",
+   "type": "pokemon",
+   "pokemon": "slowking",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -677,9 +468,9 @@
    "id": "cerulean_cave-poliwhirl-water",
    "type": "pokemon",
    "pokemon": "poliwhirl",
-   "bucket": "common",
-   "level": "25-39",
-   "weight": 20.25,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -692,9 +483,9 @@
    "id": "cerulean_cave-poliwhirl-rod",
    "type": "pokemon",
    "pokemon": "poliwhirl",
-   "bucket": "common",
-   "level": "25-39",
-   "weight": 20.25,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -706,9 +497,9 @@
    "id": "cerulean_cave-poliwrath-water",
    "type": "pokemon",
    "pokemon": "poliwrath",
-   "bucket": "common",
-   "level": "35-51",
-   "weight": 4.56,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -721,9 +512,9 @@
    "id": "cerulean_cave-poliwrath-rod",
    "type": "pokemon",
    "pokemon": "poliwrath",
-   "bucket": "common",
-   "level": "35-51",
-   "weight": 4.56,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -735,9 +526,9 @@
    "id": "cerulean_cave-politoed-water",
    "type": "pokemon",
    "pokemon": "politoed",
-   "bucket": "common",
-   "level": "35-50",
-   "weight": 4.56,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -750,38 +541,9 @@
    "id": "cerulean_cave-politoed-rod",
    "type": "pokemon",
    "pokemon": "politoed",
-   "bucket": "common",
-   "level": "35-50",
-   "weight": 4.56,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "cerulean_cave-goldeen-water",
-   "type": "pokemon",
-   "pokemon": "goldeen",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 40.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/cerulean_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "cerulean_cave-goldeen-rod",
-   "type": "pokemon",
-   "pokemon": "goldeen",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 40.0,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -793,9 +555,9 @@
    "id": "cerulean_cave-seaking-water",
    "type": "pokemon",
    "pokemon": "seaking",
-   "bucket": "common",
-   "level": "33-45",
-   "weight": 18.0,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
@@ -808,15 +570,462 @@
    "id": "cerulean_cave-seaking-rod",
    "type": "pokemon",
    "pokemon": "seaking",
-   "bucket": "common",
-   "level": "33-45",
-   "weight": 18.0,
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/cerulean_cave"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "cerulean_cave-lapras-water",
+   "type": "pokemon",
+   "pokemon": "lapras",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-lapras-rod",
+   "type": "pokemon",
+   "pokemon": "lapras",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "cerulean_cave-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "cerulean_cave-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "cerulean_cave-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-machamp-alpha",
+   "type": "pokemon",
+   "pokemon": "machamp alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-parasect-alpha",
+   "type": "pokemon",
+   "pokemon": "parasect alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-alakazam-alpha",
+   "type": "pokemon",
+   "pokemon": "alakazam alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-magnezone-alpha",
+   "type": "pokemon",
+   "pokemon": "magnezone alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-electrode-alpha",
+   "type": "pokemon",
+   "pokemon": "electrode alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-ditto-alpha",
+   "type": "pokemon",
+   "pokemon": "ditto alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-wobbuffet-alpha",
+   "type": "pokemon",
+   "pokemon": "wobbuffet alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-marowak-alpha",
+   "type": "pokemon",
+   "pokemon": "marowak alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-annihilape-alpha",
+   "type": "pokemon",
+   "pokemon": "annihilape alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-persian-alpha",
+   "type": "pokemon",
+   "pokemon": "persian alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-hypno-alpha",
+   "type": "pokemon",
+   "pokemon": "hypno alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-rhyperior-alpha",
+   "type": "pokemon",
+   "pokemon": "rhyperior alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "cerulean_cave-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-golduck-alpha",
+   "type": "pokemon",
+   "pokemon": "golduck alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-slowbro-alpha",
+   "type": "pokemon",
+   "pokemon": "slowbro alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-slowking-alpha",
+   "type": "pokemon",
+   "pokemon": "slowking alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-poliwrath-alpha",
+   "type": "pokemon",
+   "pokemon": "poliwrath alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-politoed-alpha",
+   "type": "pokemon",
+   "pokemon": "politoed alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-seaking-alpha",
+   "type": "pokemon",
+   "pokemon": "seaking alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-lapras-alpha",
+   "type": "pokemon",
+   "pokemon": "lapras alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "cerulean_cave-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/cerulean_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

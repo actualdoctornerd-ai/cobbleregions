@@ -8,8 +8,8 @@
    "type": "pokemon",
    "pokemon": "zubat",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 82.0,
+   "level": "10-26",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -23,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 36.9,
+   "level": "10-30",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -38,8 +38,338 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 16.61,
+   "level": "10-30",
+   "weight": 8.1,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-geodude",
+   "type": "pokemon",
+   "pokemon": "geodude",
+   "bucket": "common",
+   "level": "10-29",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 3.04,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-rattata",
+   "type": "pokemon",
+   "pokemon": "rattata",
+   "bucket": "common",
+   "level": "10-24",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-raticate",
+   "type": "pokemon",
+   "pokemon": "raticate",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-paras",
+   "type": "pokemon",
+   "pokemon": "paras",
+   "bucket": "common",
+   "level": "10-28",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-parasect",
+   "type": "pokemon",
+   "pokemon": "parasect",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-sandshrew",
+   "type": "pokemon",
+   "pokemon": "sandshrew",
+   "bucket": "common",
+   "level": "10-26",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-sandslash",
+   "type": "pokemon",
+   "pokemon": "sandslash",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-dunsparce",
+   "type": "pokemon",
+   "pokemon": "dunsparce",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-dudunsparce",
+   "type": "pokemon",
+   "pokemon": "dudunsparce",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-aipom",
+   "type": "pokemon",
+   "pokemon": "aipom",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-ambipom",
+   "type": "pokemon",
+   "pokemon": "ambipom",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-teddiursa",
+   "type": "pokemon",
+   "pokemon": "teddiursa",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-ursaring",
+   "type": "pokemon",
+   "pokemon": "ursaring",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-ursaluna",
+   "type": "pokemon",
+   "pokemon": "ursaluna",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-shuckle",
+   "type": "pokemon",
+   "pokemon": "shuckle",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-cubone",
+   "type": "pokemon",
+   "pokemon": "cubone",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-marowak",
+   "type": "pokemon",
+   "pokemon": "marowak",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-larvitar",
+   "type": "pokemon",
+   "pokemon": "larvitar",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -53,8 +383,8 @@
    "type": "pokemon",
    "pokemon": "slowpoke",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 95.0,
+   "level": "10-30",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -68,8 +398,8 @@
    "type": "pokemon",
    "pokemon": "slowpoke",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 95.0,
+   "level": "10-30",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -82,8 +412,8 @@
    "type": "pokemon",
    "pokemon": "slowbro",
    "bucket": "common",
-   "level": "37-49",
-   "weight": 21.38,
+   "level": "10-30",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -97,8 +427,8 @@
    "type": "pokemon",
    "pokemon": "slowbro",
    "bucket": "common",
-   "level": "37-49",
-   "weight": 21.38,
+   "level": "10-30",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -111,8 +441,8 @@
    "type": "pokemon",
    "pokemon": "slowking",
    "bucket": "common",
-   "level": "37-49",
-   "weight": 21.38,
+   "level": "10-30",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -126,8 +456,8 @@
    "type": "pokemon",
    "pokemon": "slowking",
    "bucket": "common",
-   "level": "37-49",
-   "weight": 21.38,
+   "level": "10-30",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -136,147 +466,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "slowpoke_well-wimpod",
-   "type": "pokemon",
-   "pokemon": "wimpod",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 41.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "slowpoke_well-golisopod",
-   "type": "pokemon",
-   "pokemon": "golisopod",
-   "bucket": "common",
-   "level": "30-53",
-   "weight": 18.45,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "slowpoke_well-tympole",
-   "type": "pokemon",
-   "pokemon": "tympole",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 41.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "slowpoke_well-palpitoad",
-   "type": "pokemon",
-   "pokemon": "palpitoad",
-   "bucket": "common",
-   "level": "25-38",
-   "weight": 18.45,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "slowpoke_well-seismitoad",
-   "type": "pokemon",
-   "pokemon": "seismitoad",
-   "bucket": "common",
-   "level": "36-51",
-   "weight": 8.3,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "slowpoke_well-dewpider",
-   "type": "pokemon",
-   "pokemon": "dewpider",
-   "bucket": "common",
-   "level": "20-26",
-   "weight": 41.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "slowpoke_well-araquanid",
-   "type": "pokemon",
-   "pokemon": "araquanid",
-   "bucket": "common",
-   "level": "22-45",
-   "weight": 18.45,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "slowpoke_well-clobbopus",
-   "type": "pokemon",
-   "pokemon": "clobbopus",
-   "bucket": "common",
-   "level": "20-31",
-   "weight": 41.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "slowpoke_well-grapploct",
-   "type": "pokemon",
-   "pokemon": "grapploct",
-   "bucket": "common",
-   "level": "35-48",
-   "weight": 18.45,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/slowpoke_well"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "slowpoke_well-magikarp-water",
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 85.0,
+   "level": "10-24",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -290,8 +485,8 @@
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 85.0,
+   "level": "10-24",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -304,8 +499,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 38.25,
+   "level": "10-30",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -319,8 +514,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 38.25,
+   "level": "10-30",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -333,8 +528,8 @@
    "type": "pokemon",
    "pokemon": "goldeen",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 70.0,
+   "level": "10-30",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -348,8 +543,8 @@
    "type": "pokemon",
    "pokemon": "goldeen",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 70.0,
+   "level": "10-30",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -362,8 +557,8 @@
    "type": "pokemon",
    "pokemon": "seaking",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 31.5,
+   "level": "10-30",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
@@ -377,14 +572,531 @@
    "type": "pokemon",
    "pokemon": "seaking",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 31.5,
+   "level": "10-30",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/slowpoke_well"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-psyduck-water",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-psyduck-rod",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-golduck-water",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-golduck-rod",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-wooper-water",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "uncommon",
+   "level": "10-24",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-wooper-rod",
+   "type": "pokemon",
+   "pokemon": "wooper",
+   "bucket": "uncommon",
+   "level": "10-24",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-quagsire-water",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-quagsire-rod",
+   "type": "pokemon",
+   "pokemon": "quagsire",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-corsola-water",
+   "type": "pokemon",
+   "pokemon": "corsola",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-corsola-rod",
+   "type": "pokemon",
+   "pokemon": "corsola",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-dratini-water",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-dratini-rod",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "slowpoke_well-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-raticate-alpha",
+   "type": "pokemon",
+   "pokemon": "raticate alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-parasect-alpha",
+   "type": "pokemon",
+   "pokemon": "parasect alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-sandslash-alpha",
+   "type": "pokemon",
+   "pokemon": "sandslash alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-dudunsparce-alpha",
+   "type": "pokemon",
+   "pokemon": "dudunsparce alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-ambipom-alpha",
+   "type": "pokemon",
+   "pokemon": "ambipom alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-ursaluna-alpha",
+   "type": "pokemon",
+   "pokemon": "ursaluna alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-shuckle-alpha",
+   "type": "pokemon",
+   "pokemon": "shuckle alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-marowak-alpha",
+   "type": "pokemon",
+   "pokemon": "marowak alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "slowpoke_well-slowbro-alpha",
+   "type": "pokemon",
+   "pokemon": "slowbro alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-slowking-alpha",
+   "type": "pokemon",
+   "pokemon": "slowking alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-seaking-alpha",
+   "type": "pokemon",
+   "pokemon": "seaking alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-golduck-alpha",
+   "type": "pokemon",
+   "pokemon": "golduck alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-quagsire-alpha",
+   "type": "pokemon",
+   "pokemon": "quagsire alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-corsola-alpha",
+   "type": "pokemon",
+   "pokemon": "corsola alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "slowpoke_well-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/slowpoke_well"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

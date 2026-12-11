@@ -33,6 +33,7 @@ import interiors as IN
 import details as D
 import villagers as VW
 
+import door_carpets
 from nbt_io import Double, Float, Int, List, TAG_COMPOUND, write_file
 COBBLEVERSE_SERVER = os.environ.get('COBBLEVERSE_SERVER', '')  # a COBBLEVERSE server folder (mods/, datapacks/, versions/); see docs/guides/structures.md
 
@@ -94,6 +95,10 @@ class Build:
 
     def save(self, fname):
         self._fix_panes()
+        doors = [(*k, v[1]['facing']) for k, v in self.b.items() if v[0].endswith('_door') and v[1].get('half') == 'lower']
+        for k in door_carpets.at_doors(doors):   # villagers lose their way over a carpet at a door
+            if (self.get(*k) or '').endswith('_carpet'):
+                self.set(*k, 'air')
         top = max(p[1] for p in self.b) + 1          # trim unused headroom
         self.size = (self.size[0], top, self.size[2])
         palette, index, blocks = [], {}, []

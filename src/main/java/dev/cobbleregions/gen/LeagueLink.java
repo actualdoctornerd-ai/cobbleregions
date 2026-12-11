@@ -61,8 +61,8 @@ public final class LeagueLink {
             if (there == null) return;
             // 3. Teleporters both ways.
             BlockPos hereArrive = here.at(arr(local, "arrive")), thereArrive = there.at(arr(remote, "arrive"));
-            teleporter(level, here.at(arr(local, "button")), here.centre(), thereArrive, there.centre(), str(local, "label"));
-            teleporter(level, there.at(arr(remote, "button")), there.centre(), hereArrive, here.centre(), str(remote, "label"));
+            teleporter(level, here.at(arr(local, "button")), here.centre(), thereArrive, there.centre(), "the " + str(local, "label"));
+            teleporter(level, there.at(arr(remote, "button")), there.centre(), hereArrive, here.centre(), "the " + str(remote, "label"));
             level.save(null, true, false);
             if (done != null) {
                 Files.createDirectories(done.getParent());
@@ -84,7 +84,7 @@ public final class LeagueLink {
         BlockPos centre() { return at(new int[]{size.getX() / 2, 2, size.getZ() / 2}); }
     }
 
-    private static Placed findLocal(ServerLevel level, JsonObject local) {
+    static Placed findLocal(ServerLevel level, JsonObject local) {
         ResourceLocation id = ResourceLocation.parse(str(local, "structure"));
         int[] at = arr(local, "at");
         var reg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
@@ -161,7 +161,7 @@ public final class LeagueLink {
     }
 
     /** Button on a command block set in bedrock (at floor level), and a sign naming where it goes. */
-    private static void teleporter(ServerLevel level, BlockPos button, BlockPos localCentre, BlockPos dest, BlockPos destCentre, String label) {
+    static void teleporter(ServerLevel level, BlockPos button, BlockPos localCentre, BlockPos dest, BlockPos destCentre, String label) {
         BlockPos cmd = button.below();
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
             level.setBlock(cmd.offset(dx, 0, dz), Blocks.BEDROCK.defaultBlockState(), 2);
@@ -186,7 +186,7 @@ public final class LeagueLink {
         level.setBlock(sp, Blocks.SPRUCE_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rot), 3);
         if (level.getBlockEntity(sp) instanceof SignBlockEntity sign) {
             SignText text = new SignText().setMessage(1, Component.literal("Press to go to"))
-                    .setMessage(2, Component.literal(label == null ? "the other League" : "the " + label));
+                    .setMessage(2, Component.literal(label));
             sign.setText(text, true);
             sign.setText(text, false);
             sign.setWaxed(true);

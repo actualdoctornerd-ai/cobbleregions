@@ -86,6 +86,12 @@ Marts, the cities, small towns' ground, the ports, Routes 22-23, 26-27, 28 and 4
 - **Where:** `prototypes/skyscrapers`
 - **Problem:** Stairs and doorways two blocks wide wherever possible.
 
+### T-37 No carpet at city doors
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world). Unova's cities are left as they were until they are next built.
+- **Size:** S
+- **Where:** `prototypes/skyscrapers/door_carpets.py`
+- **Problem:** Carpet immediately in front of a door upsets villagers' pathfinding.
+
 ### T-33 Fortree has no tree houses
 - **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the street test refused every spot; platforms are joined by bridges and most carry a small house.
 - **Size:** S
@@ -133,6 +139,12 @@ Marts, the cities, small towns' ground, the ports, Routes 22-23, 26-27, 28 and 4
 - **Size:** S
 - **Where:** Hoenn map, `world/Caves`
 
+### C-31 Caves drawn as maps
+- **Status:** in progress (claude, 2026-12-10): 28 caves traced floor by floor, basements included, from the games' maps (`tracing.py`, `traced.py`) and the Maniac Tunnel drawn by hand, with bridges, waterfalls and high ground to climb; a mouth no longer dips its route; water keeps to its shores. In-game check owed (new world). 2026-12-11: drawn caves with one or two ways in are placed by their mouths (`PlaceParser.placeDrawn`); Mt. Coronet is half as big again, longer north to south, its Route 216 door at Route 216 and its top floor joined to Spear Pillar. Left as they were: Dragon's Den, Unova's, Stark Mountain, Seafloor Cavern, Turnback Cave, Diglett's Cave, Cave of Origin
+- **Size:** L
+- **Where:** `world/GridCave`, `gen/GridCaves`, `prototypes/caves`, `data/cobbleregions/caves`
+- **What:** named caves become floors of rooms, tunnels, stairs and pools drawn on a grid, loosely after the games' own maps, between their cave route's mouths.
+
 ### M-06 Mt. Chimney high all the way round
 - **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): the crater rim is level 9 all round; Lavaridge is two tiles further south, and the volcano one tile east.
 - **Size:** M
@@ -150,6 +162,18 @@ Marts, the cities, small towns' ground, the ports, Routes 22-23, 26-27, 28 and 4
 - **Size:** M
 - **Where:** `world/StateBiomes`, `world/Landmass`
 - **Problem:** A few chunks of one biome inside another, mostly at its edge.
+
+### P-25 League teleporters to the next region
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed (any world): built when a player first comes near the League.
+- **Size:** S
+- **Where:** `gen/RegionLinks`
+- **What:** behind each champion, a button to the next region's starting town: Kanto to New Bark, Johto to Littleroot, Hoenn to Twinleaf, Sinnoh to Nuvema.
+
+### P-24 Drawn caves' spawns
+- **Status:** fixed in code (claude, 2026-12-10), in-game check owed: all 29 drawn caves, each within a 20-level band; pseudo-legendaries rare where the games have them; any last stage of the table as an alpha.
+- **Size:** S
+- **Where:** `tools/gen_cave_biomes.py` (BANDS, EXACT)
+- **Problem:** Levels within a 20-level band near where the games have you find the cave; its game spawns first, then fitting ones of the region's generation; something in every bucket.
 
 ### P-21 Spawn tables
 - **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): an evolution tree shares one tier, later stages rarer; very rare only for pseudo-legendaries and the like; no duplicates (tools/gen_cave_biomes.py --check). Unova's cave tables are left as they were (Unova on hold).
@@ -225,7 +249,7 @@ Cerulean Cave, Route 5-6, the Seafoam Islands, Goldenrod (for now), Rusturf, Mt.
 - **Where:** `tools/atlas/places.py`
 
 ### P-19 Dragon's Den and Lake of Rage spawns
-- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Den: Dratini common and uncommon, Dragonite uncommon at 50-70, other dragons rare and ultra-rare, with Dreepy and Bagon. Lake: only Magikarp (60) and Gyarados (40) common.
+- **Status:** fixed in code (claude, 2026-12-09), in-game check owed (new world). Den: Dratini common and uncommon, Dragonite uncommon at 50-70, other dragons rare and ultra-rare, with Dreepy and Bagon. Lake: only Magikarp and Gyarados common, with an alpha Gyarados; Slowpoke and Lapras rare, Dratini ultra-rare.
 - **Size:** S
 - **Where:** `tools/gen_cave_biomes.py` (`EXACT`), `tools/gen_lake_biomes.py`
 
@@ -1861,7 +1885,7 @@ Repeat 1.x until a playtest finds only small things.
 - **Size:** S
 - **Where:** `share/`, `CREDITS.md`, `fabric.mod.json`
 - **Problem:** release files, credits and licence check for every mod and datapack used (no COBBLEVERSE content
-  shipped; Terralith credit), hear back from LUMYVERSE before posting publicly, listing text and screenshots.
+  shipped; Terralith credit), LUMYVERSE is fine with it (2026-12-10), listing text and screenshots.
 - **Suggested check:** all done.
 
 ---
@@ -2143,8 +2167,6 @@ Not part of completion unless the owner asks.
 - **Ridged mountains:** a heightmap-based approach for realistic ridges, to be prototyped on Mt. Silver first
   (see M-03).
 - **Hand-made towns and cities.**
-- **Kanto and Johto Leagues side by side** (maintainer, not to be built yet): the route splits at a sign, one branch
-  to each League's entrance.
 - **Sea-route markers:** maybe rocks or shallower water along Surf routes. Surf routes stay open sea otherwise.
 - **Unbuilt regions** stay ocean for now; plan them later.
 - **Rusturf Ridge** (no for now) and the **Grand Underground** (not a priority).

@@ -54,6 +54,7 @@ public final class RoadDecorator {
         Waterfalls.place(s, level, cp);
         Craters.place(level, cp, CraterDensity.all(s));
         IsleRuins.place(s, level, cp);
+        GridCaves.place(s, level, cp);
         PortDecorator.place(s, level, cp);
         SetPieces.decorate(s, level, cp);   // cable car, solar walkway (the Glitter Lighthouse is built with Olivine's pier)
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();

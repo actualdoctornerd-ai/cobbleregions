@@ -4,27 +4,12 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "shoal_cave-spheal",
-   "type": "pokemon",
-   "pokemon": "spheal",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "shoal_cave-sealeo",
    "type": "pokemon",
    "pokemon": "sealeo",
    "bucket": "common",
-   "level": "32-41",
-   "weight": 2.25,
+   "level": "35-48",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -38,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "walrein",
    "bucket": "common",
-   "level": "44-53",
-   "weight": 1.01,
+   "level": "35-55",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -49,12 +34,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-eiscue",
+   "id": "shoal_cave-golbat",
    "type": "pokemon",
-   "pokemon": "eiscue",
+   "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-47",
-   "weight": 5.0,
+   "level": "35-55",
+   "weight": 28.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -64,12 +49,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-cetoddle",
+   "id": "shoal_cave-crobat",
    "type": "pokemon",
-   "pokemon": "cetoddle",
+   "pokemon": "crobat",
    "bucket": "common",
-   "level": "20-33",
-   "weight": 5.0,
+   "level": "35-55",
+   "weight": 12.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -79,12 +64,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-cetitan",
+   "id": "shoal_cave-snorunt",
    "type": "pokemon",
-   "pokemon": "cetitan",
+   "pokemon": "snorunt",
    "bucket": "common",
-   "level": "28-52",
-   "weight": 2.25,
+   "level": "35-46",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -94,12 +79,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-binacle",
+   "id": "shoal_cave-glalie",
    "type": "pokemon",
-   "pokemon": "binacle",
+   "pokemon": "glalie",
    "bucket": "common",
-   "level": "20-31",
-   "weight": 5.0,
+   "level": "35-55",
+   "weight": 4.05,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -109,12 +94,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-barbaracle",
+   "id": "shoal_cave-froslass",
    "type": "pokemon",
-   "pokemon": "barbaracle",
+   "pokemon": "froslass",
    "bucket": "common",
-   "level": "39-50",
-   "weight": 2.25,
+   "level": "35-55",
+   "weight": 4.05,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -124,42 +109,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-bergmite",
+   "id": "shoal_cave-raticate",
    "type": "pokemon",
-   "pokemon": "bergmite",
+   "pokemon": "raticate",
    "bucket": "common",
-   "level": "20-30",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "shoal_cave-avalugg",
-   "type": "pokemon",
-   "pokemon": "avalugg",
-   "bucket": "common",
-   "level": "37-51",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "shoal_cave-geodude",
-   "type": "pokemon",
-   "pokemon": "geodude",
-   "bucket": "rare",
-   "level": "20-29",
-   "weight": 5.0,
+   "level": "35-55",
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -172,9 +127,9 @@
    "id": "shoal_cave-graveler",
    "type": "pokemon",
    "pokemon": "graveler",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 2.25,
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -187,39 +142,9 @@
    "id": "shoal_cave-golem",
    "type": "pokemon",
    "pokemon": "golem",
-   "bucket": "rare",
-   "level": "35-50",
-   "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "shoal_cave-seel",
-   "type": "pokemon",
-   "pokemon": "seel",
-   "bucket": "rare",
-   "level": "20-33",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "shoal_cave-dewgong",
-   "type": "pokemon",
-   "pokemon": "dewgong",
-   "bucket": "rare",
-   "level": "34-48",
-   "weight": 2.25,
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -232,8 +157,23 @@
    "id": "shoal_cave-delibird",
    "type": "pokemon",
    "pokemon": "delibird",
-   "bucket": "rare",
-   "level": "20-33",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-mawile",
+   "type": "pokemon",
+   "pokemon": "mawile",
+   "bucket": "uncommon",
+   "level": "35-55",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -244,11 +184,41 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-cubchoo",
+   "id": "shoal_cave-piloswine",
    "type": "pokemon",
-   "pokemon": "cubchoo",
+   "pokemon": "piloswine",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-mamoswine",
+   "type": "pokemon",
+   "pokemon": "mamoswine",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-sneasel",
+   "type": "pokemon",
+   "pokemon": "sneasel",
    "bucket": "rare",
-   "level": "20-31",
+   "level": "35-55",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -259,11 +229,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-beartic",
+   "id": "shoal_cave-weavile",
    "type": "pokemon",
-   "pokemon": "beartic",
+   "pokemon": "weavile",
    "bucket": "rare",
-   "level": "37-51",
+   "level": "35-55",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -274,157 +244,57 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-wailmer-water",
+   "id": "shoal_cave-absol",
    "type": "pokemon",
-   "pokemon": "wailmer",
-   "bucket": "common",
-   "level": "20-40",
-   "weight": 100.0,
+   "pokemon": "absol",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 4.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
     ],
     "canSeeSky": false
    },
-   "spawnablePositionType": "submerged"
+   "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-wailmer-rod",
+   "id": "shoal_cave-shelgon",
    "type": "pokemon",
-   "pokemon": "wailmer",
-   "bucket": "common",
-   "level": "20-40",
-   "weight": 100.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "shoal_cave-wailord-water",
-   "type": "pokemon",
-   "pokemon": "wailord",
-   "bucket": "common",
-   "level": "40-50",
-   "weight": 45.0,
+   "pokemon": "shelgon",
+   "bucket": "ultra-rare",
+   "level": "35-54",
+   "weight": 2.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
     ],
     "canSeeSky": false
    },
-   "spawnablePositionType": "submerged"
+   "spawnablePositionType": "grounded"
   },
   {
-   "id": "shoal_cave-wailord-rod",
+   "id": "shoal_cave-salamence",
    "type": "pokemon",
-   "pokemon": "wailord",
-   "bucket": "common",
-   "level": "40-50",
-   "weight": 45.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "shoal_cave-magikarp-water",
-   "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 65.0,
+   "pokemon": "salamence",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 1.01,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
     ],
     "canSeeSky": false
    },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "shoal_cave-magikarp-rod",
-   "type": "pokemon",
-   "pokemon": "magikarp",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 65.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "shoal_cave-gyarados-water",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "common",
-   "level": "20-54",
-   "weight": 29.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "shoal_cave-gyarados-rod",
-   "type": "pokemon",
-   "pokemon": "gyarados",
-   "bucket": "common",
-   "level": "20-54",
-   "weight": 29.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "shoal_cave-tentacool-water",
-   "type": "pokemon",
-   "pokemon": "tentacool",
-   "bucket": "common",
-   "level": "20-34",
-   "weight": 35.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "shoal_cave-tentacool-rod",
-   "type": "pokemon",
-   "pokemon": "tentacool",
-   "bucket": "common",
-   "level": "20-34",
-   "weight": 35.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/shoal_cave"
-    ]
-   },
-   "spawnablePositionType": "fishing"
+   "spawnablePositionType": "grounded"
   },
   {
    "id": "shoal_cave-tentacruel-water",
    "type": "pokemon",
    "pokemon": "tentacruel",
    "bucket": "common",
-   "level": "30-52",
-   "weight": 15.75,
+   "level": "35-55",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
@@ -438,14 +308,648 @@
    "type": "pokemon",
    "pokemon": "tentacruel",
    "bucket": "common",
-   "level": "30-52",
-   "weight": 15.75,
+   "level": "35-55",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/shoal_cave"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-wailmer-water",
+   "type": "pokemon",
+   "pokemon": "wailmer",
+   "bucket": "common",
+   "level": "35-44",
+   "weight": 28.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-wailmer-rod",
+   "type": "pokemon",
+   "pokemon": "wailmer",
+   "bucket": "common",
+   "level": "35-44",
+   "weight": 28.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-wailord-water",
+   "type": "pokemon",
+   "pokemon": "wailord",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 12.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-wailord-rod",
+   "type": "pokemon",
+   "pokemon": "wailord",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 12.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-gyarados-water",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-gyarados-rod",
+   "type": "pokemon",
+   "pokemon": "gyarados",
+   "bucket": "common",
+   "level": "35-55",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-luvdisc-water",
+   "type": "pokemon",
+   "pokemon": "luvdisc",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-luvdisc-rod",
+   "type": "pokemon",
+   "pokemon": "luvdisc",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-sharpedo-water",
+   "type": "pokemon",
+   "pokemon": "sharpedo",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-sharpedo-rod",
+   "type": "pokemon",
+   "pokemon": "sharpedo",
+   "bucket": "uncommon",
+   "level": "35-55",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-clamperl-water",
+   "type": "pokemon",
+   "pokemon": "clamperl",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-clamperl-rod",
+   "type": "pokemon",
+   "pokemon": "clamperl",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-huntail-water",
+   "type": "pokemon",
+   "pokemon": "huntail",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 1.12,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-huntail-rod",
+   "type": "pokemon",
+   "pokemon": "huntail",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 1.12,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-gorebyss-water",
+   "type": "pokemon",
+   "pokemon": "gorebyss",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 1.12,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-gorebyss-rod",
+   "type": "pokemon",
+   "pokemon": "gorebyss",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 1.12,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-relicanth-water",
+   "type": "pokemon",
+   "pokemon": "relicanth",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-relicanth-rod",
+   "type": "pokemon",
+   "pokemon": "relicanth",
+   "bucket": "rare",
+   "level": "35-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "35-55",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "shoal_cave-walrein-alpha",
+   "type": "pokemon",
+   "pokemon": "walrein alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-glalie-alpha",
+   "type": "pokemon",
+   "pokemon": "glalie alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-froslass-alpha",
+   "type": "pokemon",
+   "pokemon": "froslass alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-raticate-alpha",
+   "type": "pokemon",
+   "pokemon": "raticate alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-delibird-alpha",
+   "type": "pokemon",
+   "pokemon": "delibird alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-mawile-alpha",
+   "type": "pokemon",
+   "pokemon": "mawile alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-mamoswine-alpha",
+   "type": "pokemon",
+   "pokemon": "mamoswine alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-weavile-alpha",
+   "type": "pokemon",
+   "pokemon": "weavile alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-absol-alpha",
+   "type": "pokemon",
+   "pokemon": "absol alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-salamence-alpha",
+   "type": "pokemon",
+   "pokemon": "salamence alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "shoal_cave-tentacruel-alpha",
+   "type": "pokemon",
+   "pokemon": "tentacruel alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-wailord-alpha",
+   "type": "pokemon",
+   "pokemon": "wailord alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-luvdisc-alpha",
+   "type": "pokemon",
+   "pokemon": "luvdisc alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-sharpedo-alpha",
+   "type": "pokemon",
+   "pokemon": "sharpedo alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-huntail-alpha",
+   "type": "pokemon",
+   "pokemon": "huntail alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-gorebyss-alpha",
+   "type": "pokemon",
+   "pokemon": "gorebyss alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-relicanth-alpha",
+   "type": "pokemon",
+   "pokemon": "relicanth alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "shoal_cave-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/shoal_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

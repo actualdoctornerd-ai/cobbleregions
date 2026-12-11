@@ -8,8 +8,8 @@
    "type": "pokemon",
    "pokemon": "zubat",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 75.0,
+   "level": "20-26",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -23,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 33.75,
+   "level": "20-40",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -38,8 +38,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 15.19,
+   "level": "20-40",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -53,8 +53,8 @@
    "type": "pokemon",
    "pokemon": "solrock",
    "bucket": "common",
-   "level": "21-46",
-   "weight": 25.0,
+   "level": "20-40",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -68,8 +68,8 @@
    "type": "pokemon",
    "pokemon": "lunatone",
    "bucket": "common",
-   "level": "21-46",
-   "weight": 25.0,
+   "level": "20-40",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -79,12 +79,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "meteor_falls-noibat",
+   "id": "meteor_falls-whismur",
    "type": "pokemon",
-   "pokemon": "noibat",
+   "pokemon": "whismur",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 12.5,
+   "level": "20-24",
+   "weight": 12.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -94,12 +94,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "meteor_falls-noivern",
+   "id": "meteor_falls-loudred",
    "type": "pokemon",
-   "pokemon": "noivern",
+   "pokemon": "loudred",
    "bucket": "common",
-   "level": "48-54",
-   "weight": 5.62,
+   "level": "20-40",
+   "weight": 5.4,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -109,12 +109,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "meteor_falls-minior",
+   "id": "meteor_falls-exploud",
    "type": "pokemon",
-   "pokemon": "minior",
+   "pokemon": "exploud",
    "bucket": "common",
-   "level": "25-50",
-   "weight": 12.5,
+   "level": "20-40",
+   "weight": 2.43,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -124,12 +124,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "meteor_falls-frigibax",
+   "id": "meteor_falls-geodude",
    "type": "pokemon",
-   "pokemon": "frigibax",
-   "bucket": "ultra-rare",
-   "level": "20-30",
-   "weight": 5.0,
+   "pokemon": "geodude",
+   "bucket": "common",
+   "level": "20-29",
+   "weight": 12.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -139,12 +139,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "meteor_falls-baxcalibur",
+   "id": "meteor_falls-graveler",
    "type": "pokemon",
-   "pokemon": "baxcalibur",
-   "bucket": "ultra-rare",
-   "level": "54-59",
-   "weight": 1.01,
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 5.4,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -154,57 +154,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "meteor_falls-druddigon",
+   "id": "meteor_falls-golem",
    "type": "pokemon",
-   "pokemon": "druddigon",
-   "bucket": "rare",
-   "level": "24-49",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/meteor_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "meteor_falls-deino",
-   "type": "pokemon",
-   "pokemon": "deino",
-   "bucket": "ultra-rare",
-   "level": "20-30",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/meteor_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "meteor_falls-zweilous",
-   "type": "pokemon",
-   "pokemon": "zweilous",
-   "bucket": "ultra-rare",
-   "level": "50-55",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/meteor_falls"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "meteor_falls-hydreigon",
-   "type": "pokemon",
-   "pokemon": "hydreigon",
-   "bucket": "ultra-rare",
-   "level": "64-69",
-   "weight": 1.01,
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 2.43,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -217,9 +172,9 @@
    "id": "meteor_falls-cleffa",
    "type": "pokemon",
    "pokemon": "cleffa",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 5.0,
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -232,9 +187,9 @@
    "id": "meteor_falls-clefairy",
    "type": "pokemon",
    "pokemon": "clefairy",
-   "bucket": "rare",
-   "level": "20-32",
-   "weight": 2.25,
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -247,8 +202,248 @@
    "id": "meteor_falls-clefable",
    "type": "pokemon",
    "pokemon": "clefable",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-baltoy",
+   "type": "pokemon",
+   "pokemon": "baltoy",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-claydol",
+   "type": "pokemon",
+   "pokemon": "claydol",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-nosepass",
+   "type": "pokemon",
+   "pokemon": "nosepass",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-probopass",
+   "type": "pokemon",
+   "pokemon": "probopass",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-swablu",
+   "type": "pokemon",
+   "pokemon": "swablu",
+   "bucket": "uncommon",
+   "level": "20-39",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-altaria",
+   "type": "pokemon",
+   "pokemon": "altaria",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-absol",
+   "type": "pokemon",
+   "pokemon": "absol",
    "bucket": "rare",
-   "level": "27-48",
+   "level": "20-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-trapinch",
+   "type": "pokemon",
+   "pokemon": "trapinch",
+   "bucket": "rare",
+   "level": "20-39",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-vibrava",
+   "type": "pokemon",
+   "pokemon": "vibrava",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-flygon",
+   "type": "pokemon",
+   "pokemon": "flygon",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 0.81,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-bagon",
+   "type": "pokemon",
+   "pokemon": "bagon",
+   "bucket": "rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-shelgon",
+   "type": "pokemon",
+   "pokemon": "shelgon",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-salamence",
+   "type": "pokemon",
+   "pokemon": "salamence",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-beldum",
+   "type": "pokemon",
+   "pokemon": "beldum",
+   "bucket": "ultra-rare",
+   "level": "20-24",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-metang",
+   "type": "pokemon",
+   "pokemon": "metang",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-metagross",
+   "type": "pokemon",
+   "pokemon": "metagross",
+   "bucket": "ultra-rare",
+   "level": "20-40",
    "weight": 1.01,
    "condition": {
     "biomes": [
@@ -263,8 +458,8 @@
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 65.0,
+   "level": "20-24",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -278,8 +473,8 @@
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 65.0,
+   "level": "20-24",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -292,8 +487,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 29.25,
+   "level": "20-40",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -307,8 +502,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 29.25,
+   "level": "20-40",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -321,8 +516,8 @@
    "type": "pokemon",
    "pokemon": "goldeen",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 35.0,
+   "level": "20-37",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -336,8 +531,8 @@
    "type": "pokemon",
    "pokemon": "goldeen",
    "bucket": "common",
-   "level": "20-32",
-   "weight": 35.0,
+   "level": "20-37",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -350,8 +545,8 @@
    "type": "pokemon",
    "pokemon": "seaking",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 15.75,
+   "level": "20-40",
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -365,8 +560,8 @@
    "type": "pokemon",
    "pokemon": "seaking",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 15.75,
+   "level": "20-40",
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -378,9 +573,9 @@
    "id": "meteor_falls-barboach-water",
    "type": "pokemon",
    "pokemon": "barboach",
-   "bucket": "uncommon",
-   "level": "20-29",
-   "weight": 5.0,
+   "bucket": "common",
+   "level": "20-34",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -393,9 +588,9 @@
    "id": "meteor_falls-barboach-rod",
    "type": "pokemon",
    "pokemon": "barboach",
-   "bucket": "uncommon",
-   "level": "20-29",
-   "weight": 5.0,
+   "bucket": "common",
+   "level": "20-34",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -407,9 +602,9 @@
    "id": "meteor_falls-whiscash-water",
    "type": "pokemon",
    "pokemon": "whiscash",
-   "bucket": "uncommon",
-   "level": "30-47",
-   "weight": 2.25,
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/meteor_falls"
@@ -422,8 +617,211 @@
    "id": "meteor_falls-whiscash-rod",
    "type": "pokemon",
    "pokemon": "whiscash",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 11.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-corphish-water",
+   "type": "pokemon",
+   "pokemon": "corphish",
    "bucket": "uncommon",
-   "level": "30-47",
+   "level": "20-34",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-corphish-rod",
+   "type": "pokemon",
+   "pokemon": "corphish",
+   "bucket": "uncommon",
+   "level": "20-34",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-crawdaunt-water",
+   "type": "pokemon",
+   "pokemon": "crawdaunt",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-crawdaunt-rod",
+   "type": "pokemon",
+   "pokemon": "crawdaunt",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-lombre-water",
+   "type": "pokemon",
+   "pokemon": "lombre",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-lombre-rod",
+   "type": "pokemon",
+   "pokemon": "lombre",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-ludicolo-water",
+   "type": "pokemon",
+   "pokemon": "ludicolo",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 1.22,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-ludicolo-rod",
+   "type": "pokemon",
+   "pokemon": "ludicolo",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 1.22,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-relicanth-water",
+   "type": "pokemon",
+   "pokemon": "relicanth",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-relicanth-rod",
+   "type": "pokemon",
+   "pokemon": "relicanth",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-dratini-water",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-dratini-rod",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "20-40",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -431,6 +829,335 @@
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "meteor_falls-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-solrock-alpha",
+   "type": "pokemon",
+   "pokemon": "solrock alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-lunatone-alpha",
+   "type": "pokemon",
+   "pokemon": "lunatone alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-exploud-alpha",
+   "type": "pokemon",
+   "pokemon": "exploud alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-clefable-alpha",
+   "type": "pokemon",
+   "pokemon": "clefable alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-claydol-alpha",
+   "type": "pokemon",
+   "pokemon": "claydol alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-probopass-alpha",
+   "type": "pokemon",
+   "pokemon": "probopass alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-altaria-alpha",
+   "type": "pokemon",
+   "pokemon": "altaria alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-absol-alpha",
+   "type": "pokemon",
+   "pokemon": "absol alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-flygon-alpha",
+   "type": "pokemon",
+   "pokemon": "flygon alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-salamence-alpha",
+   "type": "pokemon",
+   "pokemon": "salamence alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-metagross-alpha",
+   "type": "pokemon",
+   "pokemon": "metagross alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "meteor_falls-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-seaking-alpha",
+   "type": "pokemon",
+   "pokemon": "seaking alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-whiscash-alpha",
+   "type": "pokemon",
+   "pokemon": "whiscash alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-crawdaunt-alpha",
+   "type": "pokemon",
+   "pokemon": "crawdaunt alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-ludicolo-alpha",
+   "type": "pokemon",
+   "pokemon": "ludicolo alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-relicanth-alpha",
+   "type": "pokemon",
+   "pokemon": "relicanth alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "meteor_falls-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/meteor_falls"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

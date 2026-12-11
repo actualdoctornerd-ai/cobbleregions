@@ -1,4 +1,5 @@
 """gen_cave_biomes.py VANILLA_DATA COBBLEMON_JAR : builds the cave biomes from docs/proposals/cave-biomes.md.
+gen_cave_biomes.py --only COBBLEMON_JAR SLUG... : only those caves' spawn tables (caves with a table in EXACT).
 gen_cave_biomes.py --check COBBLEMON_JAR : checks every spawn table in the mod (caves, lakes, the city) against the rules.
 
 Writes, under src/main/resources:
@@ -59,7 +60,7 @@ CAVES = [
     ('wayward_cave', 'Wayward Cave', 'stony_peaks', ['Wayward Cave']),
     ('maniac_tunnel', 'Ruin Maniac Cave / Maniac Tunnel', 'stony_peaks', ['Ruin Maniac Cave / Maniac Tunnel']),
     ('turnback_cave', 'Turnback Cave', 'deep_dark', ['Turnback Cave']),
-    ('victory_road_sinnoh', 'Pokémon League · Victory Road', 'stony_peaks', ['Pokémon League · Victory Road']),
+    ('victory_road_sinnoh', 'Pokémon League · Victory Road', 'stony_peaks', ['Pokémon League · Victory Road', '223 / Victory Road']),
     ('stark_mountain', 'Stark Mountain', 'dripstone_caves', ['Stark Mountain']),
     ('iron_island', 'Iron Island', 'stony_peaks', ['Iron Island']),
     ('oreburgh_gate', 'Oreburgh Gate', 'stony_peaks', ['203 / Oreburgh Gate']),
@@ -272,6 +273,8 @@ RAREST = {'larvesta', 'gimmighoul', 'rotom'}
 DECIDED = {('wayward_cave', 'gible'): 'uncommon'}
 # (biome, species) allowed in two buckets: Dragon's Den's Dratini, "common and uncommon" (P-19).
 TWICE = {('dragons_den', 'dratini')}
+# Lines ultra-rare in one place, as the games have them: Feebas, on a handful of squares of Mt. Coronet's lake.
+HARD = {('mt_coronet', 'feebas')}
 STAGE = 0.45   # a stage's weight of the one before it (shared among the branches)
 
 # Caves with a table of their own, as the maintainer set it: [(bucket, a species of the line, weight, 'land' or 'water')].
@@ -282,6 +285,272 @@ EXACT = {'dragons_den': [('common', 'magikarp', 20.0, 'water'), ('uncommon', 'dr
                          ('ultra-rare', 'goomy', 5.0, 'land'), ('ultra-rare', 'jangmoo', 5.0, 'land')]}
 EXTRA = {'dragons_den': [('common', 'dratini', 100.0, 'water')]}   # single entries besides
 LEVELS = {('dragons_den', 'dragonite'): '50-70'}
+
+# P-24 (maintainer 2026-12-10): caves whose levels keep within a 20-level band, near where the games have you find them:
+# nothing spawns outside it, and every bucket has something on the
+# floor, in the water and on the rod. Their tables are below: first what the games have there, then Pokemon of the
+# region's own generations that suit the place. The stage named takes the weight: a baby before it is the rarer one.
+BANDS = {'oreburgh_gate': (10, 30), 'mt_moon': (15, 35), 'rusturf_tunnel': (10, 30), 'ravaged_path': (10, 30), 'union_cave': (10, 30),
+         'rock_tunnel': (20, 40), 'coronet_south': (25, 45), 'coronet_north': (25, 45), 'ice_path': (30, 50),
+         'victory_road_kanto': (45, 65), 'victory_road_hoenn': (45, 65), 'victory_road_sinnoh': (45, 65)}
+MAX_LEVEL = 65   # no spawn anywhere is over this (but Dragon's Den's Dragonite, which the maintainer set)
+EXACT.update({
+    'oreburgh_gate': [   # Platinum: Zubat, Golbat, Geodude, Psyduck; Magikarp, Gyarados, Barboach and Whiscash on the rod
+        ('common', 'zubat', 40.0, 'land'), ('common', 'geodude', 30.0, 'land'), ('common', 'machop', 12.0, 'land'),
+        ('common', 'onix', 10.0, 'land'), ('common', 'bronzor', 8.0, 'land'),
+        ('uncommon', 'sudowoodo', 8.0, 'land'), ('uncommon', 'croagunk', 8.0, 'land'), ('uncommon', 'nosepass', 6.0, 'land'),
+        ('uncommon', 'chingling', 5.0, 'land'), ('uncommon', 'stunky', 5.0, 'land'),
+        ('rare', 'cranidos', 5.0, 'land'), ('rare', 'shieldon', 5.0, 'land'), ('rare', 'riolu', 3.0, 'land'),
+        ('ultra-rare', 'gible', 5.0, 'land'),
+        ('common', 'psyduck', 40.0, 'water'), ('common', 'magikarp', 40.0, 'water'), ('common', 'barboach', 30.0, 'water'),
+        ('uncommon', 'buizel', 10.0, 'water'), ('uncommon', 'wooper', 10.0, 'water'),
+        ('rare', 'feebas', 5.0, 'water'), ('ultra-rare', 'dratini', 5.0, 'water')],
+    'mt_moon': [   # Red/Blue to HeartGold: Zubat, Geodude, Sandshrew, Paras, Clefairy; its two fossils
+        ('common', 'zubat', 40.0, 'land'), ('common', 'geodude', 30.0, 'land'), ('common', 'paras', 18.0, 'land'),
+        ('common', 'sandshrew', 15.0, 'land'), ('common', 'onix', 8.0, 'land'),
+        ('uncommon', 'clefairy', 14.0, 'land'), ('uncommon', 'machop', 8.0, 'land'), ('uncommon', 'cubone', 6.0, 'land'),
+        ('uncommon', 'teddiursa', 4.0, 'land'),
+        ('rare', 'omanyte', 5.0, 'land'), ('rare', 'kabuto', 5.0, 'land'), ('rare', 'lunatone', 3.0, 'land'), ('rare', 'solrock', 3.0, 'land'),
+        ('ultra-rare', 'larvitar', 5.0, 'land'),
+        ('common', 'magikarp', 40.0, 'water'), ('common', 'poliwag', 20.0, 'water'),
+        ('uncommon', 'goldeen', 10.0, 'water'), ('uncommon', 'psyduck', 8.0, 'water'),
+        ('rare', 'slowpoke', 5.0, 'water'), ('ultra-rare', 'dratini', 5.0, 'water')]})
+EXACT['rock_tunnel'] = [   # the games: Zubat, Geodude, Machop, Onix, Mankey
+    ('common', 'zubat', 35.0, 'land'), ('common', 'geodude', 30.0, 'land'), ('common', 'machop', 20.0, 'land'), ('common', 'onix', 14.0, 'land'), ('common', 'mankey', 12.0, 'land'),
+    ('uncommon', 'cubone', 8.0, 'land'), ('uncommon', 'diglett', 8.0, 'land'), ('uncommon', 'voltorb', 5.0, 'land'), ('uncommon', 'drowzee', 5.0, 'land'),
+    ('rare', 'kangaskhan', 4.0, 'land'), ('rare', 'rhyhorn', 5.0, 'land'), ('rare', 'omanyte', 3.0, 'land'), ('rare', 'kabuto', 3.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land')]
+EXACT['union_cave'] = [   # the games: Geodude, Sandshrew, Zubat, Rattata, Onix; Wooper, Goldeen, Magikarp, Krabby; Lapras on Fridays
+    ('common', 'zubat', 30.0, 'land'), ('common', 'geodude', 30.0, 'land'), ('common', 'sandshrew', 20.0, 'land'), ('common', 'rattata', 15.0, 'land'), ('common', 'onix', 12.0, 'land'),
+    ('uncommon', 'dunsparce', 8.0, 'land'), ('uncommon', 'teddiursa', 6.0, 'land'), ('uncommon', 'phanpy', 6.0, 'land'), ('uncommon', 'aipom', 4.0, 'land'),
+    ('rare', 'gligar', 5.0, 'land'), ('rare', 'shuckle', 5.0, 'land'), ('rare', 'sneasel', 3.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land'),
+    ('common', 'wooper', 40.0, 'water'), ('common', 'magikarp', 35.0, 'water'), ('common', 'goldeen', 25.0, 'water'),
+    ('uncommon', 'krabby', 10.0, 'water'), ('uncommon', 'tentacool', 10.0, 'water'), ('uncommon', 'corsola', 5.0, 'water'),
+    ('rare', 'lapras', 5.0, 'water'), ('rare', 'chinchou', 5.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water')]
+EXACT['ice_path'] = [   # the games: Swinub, Zubat and Golbat, Jynx, Delibird
+    ('common', 'swinub', 35.0, 'land'), ('common', 'golbat', 30.0, 'land'), ('common', 'jynx', 18.0, 'land'), ('common', 'delibird', 15.0, 'land'), ('common', 'sneasel', 12.0, 'land'),
+    ('uncommon', 'dewgong', 8.0, 'land'), ('uncommon', 'shellder', 4.0, 'land'), ('uncommon', 'teddiursa', 6.0, 'land'),
+    ('rare', 'lapras', 3.0, 'land'), ('rare', 'cubchoo', 5.0, 'land'), ('rare', 'snorunt', 5.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land')]
+EXACT['victory_road_kanto'] = [   # the games: Golbat, Graveler, Onix, Machoke, Marowak, Arbok; Ursaring, Donphan and Rhyhorn in HeartGold
+    ('common', 'golbat', 30.0, 'land'), ('common', 'graveler', 30.0, 'land'), ('common', 'onix', 20.0, 'land'), ('common', 'machoke', 18.0, 'land'), ('common', 'marowak', 15.0, 'land'),
+    ('uncommon', 'rhydon', 8.0, 'land'), ('uncommon', 'ursaring', 8.0, 'land'), ('uncommon', 'donphan', 8.0, 'land'), ('uncommon', 'primeape', 5.0, 'land'),
+    ('rare', 'arbok', 5.0, 'land'), ('rare', 'venomoth', 4.0, 'land'), ('rare', 'kangaskhan', 3.0, 'land'), ('rare', 'scyther', 3.0, 'land'),
+    ('ultra-rare', 'dragonite', 5.0, 'land'), ('ultra-rare', 'tyranitar', 4.0, 'land')]
+EXACT['rusturf_tunnel'] = [   # the games: Whismur alone
+    ('common', 'whismur', 60.0, 'land'), ('common', 'zubat', 15.0, 'land'), ('common', 'makuhita', 12.0, 'land'), ('common', 'geodude', 12.0, 'land'), ('common', 'nosepass', 10.0, 'land'),
+    ('uncommon', 'aron', 10.0, 'land'), ('uncommon', 'nincada', 8.0, 'land'), ('uncommon', 'skitty', 4.0, 'land'),
+    ('rare', 'sableye', 5.0, 'land'), ('rare', 'mawile', 5.0, 'land'), ('rare', 'trapinch', 4.0, 'land'),
+    ('ultra-rare', 'bagon', 5.0, 'land')]
+EXACT['victory_road_hoenn'] = [   # the games: Golbat, Hariyama, Loudred, Lairon, Medicham, Sableye, Mawile; Magikarp, Barboach and Whiscash, Luvdisc
+    ('common', 'golbat', 30.0, 'land'), ('common', 'hariyama', 22.0, 'land'), ('common', 'loudred', 20.0, 'land'), ('common', 'lairon', 20.0, 'land'), ('common', 'medicham', 15.0, 'land'),
+    ('uncommon', 'sableye', 8.0, 'land'), ('uncommon', 'mawile', 8.0, 'land'), ('uncommon', 'graveler', 8.0, 'land'), ('uncommon', 'claydol', 4.0, 'land'),
+    ('rare', 'absol', 5.0, 'land'), ('rare', 'flygon', 4.0, 'land'), ('rare', 'altaria', 3.0, 'land'),
+    ('ultra-rare', 'salamence', 5.0, 'land'), ('ultra-rare', 'metagross', 4.0, 'land'),
+    ('common', 'whiscash', 35.0, 'water'), ('common', 'gyarados', 25.0, 'water'), ('common', 'luvdisc', 20.0, 'water'),
+    ('uncommon', 'wailmer', 8.0, 'water'), ('uncommon', 'golduck', 8.0, 'water'), ('uncommon', 'crawdaunt', 5.0, 'water'),
+    ('rare', 'relicanth', 5.0, 'water'),
+    ('ultra-rare', 'dragonair', 5.0, 'water')]
+EXACT['ravaged_path'] = [   # the games: Zubat, Geodude, Psyduck; Magikarp, Barboach
+    ('common', 'zubat', 35.0, 'land'), ('common', 'geodude', 30.0, 'land'), ('common', 'shellos', 12.0, 'land'), ('common', 'bidoof', 12.0, 'land'), ('common', 'machop', 10.0, 'land'),
+    ('uncommon', 'bronzor', 8.0, 'land'), ('uncommon', 'croagunk', 8.0, 'land'), ('uncommon', 'stunky', 6.0, 'land'), ('uncommon', 'chingling', 5.0, 'land'),
+    ('rare', 'riolu', 4.0, 'land'), ('rare', 'hippopotas', 4.0, 'land'), ('rare', 'skorupi', 4.0, 'land'),
+    ('ultra-rare', 'gible', 5.0, 'land'),
+    ('common', 'psyduck', 40.0, 'water'), ('common', 'magikarp', 35.0, 'water'), ('common', 'barboach', 25.0, 'water'),
+    ('uncommon', 'buizel', 10.0, 'water'), ('uncommon', 'wooper', 8.0, 'water'), ('uncommon', 'finneon', 5.0, 'water'),
+    ('rare', 'feebas', 5.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water')]
+EXACT['coronet_south'] = [   # the games: Geodude, Machop, Zubat, Clefairy, Meditite, Chingling, Bronzor, Nosepass; Magikarp, Barboach
+    ('common', 'geodude', 30.0, 'land'), ('common', 'machop', 25.0, 'land'), ('common', 'bronzor', 20.0, 'land'), ('common', 'meditite', 18.0, 'land'), ('common', 'zubat', 15.0, 'land'),
+    ('uncommon', 'clefairy', 10.0, 'land'), ('uncommon', 'chingling', 8.0, 'land'), ('uncommon', 'nosepass', 8.0, 'land'), ('uncommon', 'croagunk', 5.0, 'land'),
+    ('rare', 'riolu', 4.0, 'land'), ('rare', 'snover', 4.0, 'land'), ('rare', 'absol', 3.0, 'land'),
+    ('ultra-rare', 'gible', 5.0, 'land'),
+    ('common', 'magikarp', 40.0, 'water'), ('common', 'barboach', 30.0, 'water'), ('common', 'golduck', 15.0, 'water'),
+    ('uncommon', 'floatzel', 8.0, 'water'), ('uncommon', 'goldeen', 8.0, 'water'),
+    ('rare', 'feebas', 5.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water')]
+EXACT['coronet_north'] = [   # the games: Geodude, Machop, Zubat, Clefairy, Meditite, Chingling, Bronzor, Nosepass
+    ('common', 'geodude', 30.0, 'land'), ('common', 'machop', 25.0, 'land'), ('common', 'bronzor', 22.0, 'land'), ('common', 'meditite', 18.0, 'land'), ('common', 'chingling', 12.0, 'land'),
+    ('uncommon', 'zubat', 12.0, 'land'), ('uncommon', 'clefairy', 10.0, 'land'), ('uncommon', 'nosepass', 8.0, 'land'), ('uncommon', 'abomasnow', 4.0, 'land'),
+    ('rare', 'riolu', 4.0, 'land'), ('rare', 'sneasel', 4.0, 'land'), ('rare', 'absol', 3.0, 'land'),
+    ('ultra-rare', 'gible', 5.0, 'land')]
+EXACT['victory_road_sinnoh'] = [   # the games: Golbat, Machoke, Graveler, Onix and Steelix, Medicham, Magneton, Rhyhorn; Azumarill and Floatzel
+    ('common', 'golbat', 28.0, 'land'), ('common', 'machoke', 25.0, 'land'), ('common', 'graveler', 25.0, 'land'), ('common', 'steelix', 18.0, 'land'), ('common', 'medicham', 18.0, 'land'),
+    ('uncommon', 'magneton', 8.0, 'land'), ('uncommon', 'rhydon', 8.0, 'land'), ('uncommon', 'bronzong', 8.0, 'land'), ('uncommon', 'kadabra', 4.0, 'land'),
+    ('rare', 'lucario', 4.0, 'land'), ('rare', 'drapion', 4.0, 'land'), ('rare', 'hippowdon', 3.0, 'land'), ('rare', 'gliscor', 3.0, 'land'),
+    ('rare', 'gabite', 4.0, 'land'),   # its game home
+    ('ultra-rare', 'tyranitar', 5.0, 'land'),
+    ('common', 'floatzel', 30.0, 'water'), ('common', 'gyarados', 25.0, 'water'), ('common', 'azumarill', 20.0, 'water'),
+    ('uncommon', 'whiscash', 8.0, 'water'), ('uncommon', 'golduck', 8.0, 'water'), ('uncommon', 'gastrodon', 6.0, 'water'),
+    ('rare', 'lapras', 5.0, 'water'),
+    ('ultra-rare', 'dragonair', 5.0, 'water')]
+
+# The caves with one way in, which the maintainer wanted the same of (2026-12-10).
+BANDS.update({'dark_cave': (10, 30), 'slowpoke_well': (10, 30), 'granite_cave': (10, 30), 'mt_mortar': (20, 40), 'fiery_path': (20, 40), 'meteor_falls': (20, 40), 'wayward_cave': (20, 40), 'maniac_tunnel': (25, 45), 'whirl_islands': (30, 50), 'iron_island': (30, 50), 'seafoam_islands': (35, 55), 'shoal_cave': (35, 55), 'scorched_slab': (35, 55), 'mt_coronet': (35, 55), 'tohjo_falls': (40, 60), 'cerulean_cave': (45, 65), 'mt_silver': (45, 65)})
+EXACT['dark_cave'] = [   # the games: Zubat, Geodude, Dunsparce, Teddiursa, Wobbuffet; Magikarp, Goldeen
+    ('common', 'zubat', 35.0, 'land'), ('common', 'geodude', 30.0, 'land'), ('common', 'dunsparce', 15.0, 'land'), ('common', 'rattata', 12.0, 'land'), ('common', 'teddiursa', 10.0, 'land'),
+    ('uncommon', 'wobbuffet', 8.0, 'land'), ('uncommon', 'onix', 8.0, 'land'), ('uncommon', 'diglett', 6.0, 'land'), ('uncommon', 'cubone', 5.0, 'land'),
+    ('rare', 'gligar', 5.0, 'land'), ('rare', 'shuckle', 4.0, 'land'), ('rare', 'misdreavus', 4.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land'),
+    ('common', 'magikarp', 40.0, 'water'), ('common', 'goldeen', 30.0, 'water'),
+    ('uncommon', 'poliwag', 10.0, 'water'), ('uncommon', 'wooper', 10.0, 'water'),
+    ('rare', 'chinchou', 5.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['slowpoke_well'] = [   # the games: Zubat, Slowpoke; Magikarp, Goldeen
+    ('common', 'zubat', 40.0, 'land'), ('common', 'geodude', 15.0, 'land'), ('common', 'rattata', 15.0, 'land'), ('common', 'paras', 12.0, 'land'), ('common', 'sandshrew', 10.0, 'land'),
+    ('uncommon', 'dunsparce', 8.0, 'land'), ('uncommon', 'aipom', 6.0, 'land'), ('uncommon', 'teddiursa', 5.0, 'land'),
+    ('rare', 'shuckle', 5.0, 'land'), ('rare', 'cubone', 4.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land'),
+    ('common', 'slowpoke', 40.0, 'water'), ('common', 'magikarp', 30.0, 'water'), ('common', 'goldeen', 20.0, 'water'),
+    ('uncommon', 'psyduck', 10.0, 'water'), ('uncommon', 'wooper', 8.0, 'water'),
+    ('rare', 'corsola', 5.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['granite_cave'] = [   # the games: Zubat, Makuhita, Aron, Abra, Geodude, Sableye, Mawile
+    ('common', 'zubat', 30.0, 'land'), ('common', 'makuhita', 28.0, 'land'), ('common', 'aron', 22.0, 'land'), ('common', 'geodude', 20.0, 'land'), ('common', 'nosepass', 10.0, 'land'),
+    ('uncommon', 'abra', 10.0, 'land'), ('uncommon', 'sableye', 8.0, 'land'), ('uncommon', 'mawile', 8.0, 'land'), ('uncommon', 'whismur', 5.0, 'land'),
+    ('rare', 'meditite', 4.0, 'land'), ('rare', 'baltoy', 4.0, 'land'), ('rare', 'trapinch', 3.0, 'land'),
+    ('ultra-rare', 'beldum', 5.0, 'land'),
+]
+EXACT['mt_mortar'] = [   # the games: Zubat, Geodude, Machop, Rattata, Marill, Tyrogue; Goldeen, Magikarp
+    ('common', 'golbat', 30.0, 'land'), ('common', 'geodude', 28.0, 'land'), ('common', 'machop', 25.0, 'land'), ('common', 'raticate', 15.0, 'land'), ('common', 'marill', 10.0, 'land'),
+    ('uncommon', 'onix', 8.0, 'land'), ('uncommon', 'cubone', 8.0, 'land'), ('uncommon', 'teddiursa', 6.0, 'land'),
+    ('rare', 'tyrogue', 5.0, 'land'), ('rare', 'heracross', 3.0, 'land'), ('rare', 'gligar', 4.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land'),
+    ('common', 'magikarp', 40.0, 'water'), ('common', 'goldeen', 35.0, 'water'),
+    ('uncommon', 'poliwag', 10.0, 'water'), ('uncommon', 'psyduck', 8.0, 'water'),
+    ('rare', 'chinchou', 5.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['fiery_path'] = [   # the games: Numel, Koffing, Grimer, Torkoal, Slugma, Machop
+    ('common', 'numel', 35.0, 'land'), ('common', 'koffing', 20.0, 'land'), ('common', 'slugma', 20.0, 'land'), ('common', 'machop', 18.0, 'land'), ('common', 'grimer', 15.0, 'land'),
+    ('uncommon', 'torkoal', 12.0, 'land'), ('uncommon', 'spoink', 6.0, 'land'), ('uncommon', 'geodude', 6.0, 'land'),
+    ('rare', 'vulpix', 5.0, 'land'), ('rare', 'houndour', 5.0, 'land'), ('rare', 'magby', 4.0, 'land'),
+    ('ultra-rare', 'larvesta', 5.0, 'land'),
+]
+EXACT['meteor_falls'] = [   # the games: Zubat, Golbat, Solrock, Lunatone, Bagon; Magikarp, Goldeen, Barboach
+    ('common', 'golbat', 35.0, 'land'), ('common', 'solrock', 20.0, 'land'), ('common', 'lunatone', 20.0, 'land'), ('common', 'whismur', 12.0, 'land'), ('common', 'geodude', 12.0, 'land'),
+    ('uncommon', 'clefairy', 8.0, 'land'), ('uncommon', 'baltoy', 6.0, 'land'), ('uncommon', 'nosepass', 6.0, 'land'), ('uncommon', 'swablu', 5.0, 'land'),
+    ('rare', 'absol', 4.0, 'land'), ('rare', 'trapinch', 4.0, 'land'),
+    ('rare', 'bagon', 5.0, 'land'),   # its game home: rare, not ultra-rare (maintainer 2026-12-10)
+    ('ultra-rare', 'beldum', 5.0, 'land'),
+    ('common', 'magikarp', 35.0, 'water'), ('common', 'goldeen', 25.0, 'water'), ('common', 'barboach', 25.0, 'water'),
+    ('uncommon', 'corphish', 10.0, 'water'), ('uncommon', 'lotad', 6.0, 'water'),
+    ('rare', 'relicanth', 4.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['wayward_cave'] = [   # the games: Geodude, Zubat, Onix, Bronzor, Gible under the cycling road
+    ('common', 'geodude', 30.0, 'land'), ('common', 'golbat', 28.0, 'land'), ('common', 'bronzor', 20.0, 'land'), ('common', 'onix', 18.0, 'land'), ('common', 'machop', 12.0, 'land'),
+    ('uncommon', 'gible', 8.0, 'land'), ('uncommon', 'nosepass', 8.0, 'land'), ('uncommon', 'chingling', 6.0, 'land'), ('uncommon', 'sandshrew', 5.0, 'land'),
+    ('rare', 'hippopotas', 4.0, 'land'), ('rare', 'skorupi', 4.0, 'land'), ('rare', 'rhyhorn', 4.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land'),
+]
+EXACT['maniac_tunnel'] = [   # the games: Geodude, Hippopotas, Unown beyond it
+    ('common', 'hippopotas', 35.0, 'land'), ('common', 'graveler', 25.0, 'land'), ('common', 'onix', 18.0, 'land'), ('common', 'bronzor', 14.0, 'land'), ('common', 'sandslash', 12.0, 'land'),
+    ('uncommon', 'dugtrio', 8.0, 'land'), ('uncommon', 'rhyhorn', 8.0, 'land'), ('uncommon', 'trapinch', 6.0, 'land'), ('uncommon', 'baltoy', 5.0, 'land'),
+    ('rare', 'cranidos', 4.0, 'land'), ('rare', 'shieldon', 4.0, 'land'), ('rare', 'lunatone', 3.0, 'land'), ('rare', 'solrock', 3.0, 'land'),
+    ('ultra-rare', 'gible', 5.0, 'land'),
+]
+EXACT['whirl_islands'] = [   # the games: Krabby, Zubat, Seel, Golbat; Horsea, Tentacool, Magikarp
+    ('common', 'golbat', 35.0, 'land'), ('common', 'seel', 25.0, 'land'), ('common', 'raticate', 12.0, 'land'), ('common', 'graveler', 12.0, 'land'), ('common', 'wooper', 10.0, 'land'),
+    ('uncommon', 'delibird', 6.0, 'land'), ('uncommon', 'dunsparce', 6.0, 'land'), ('uncommon', 'jynx', 5.0, 'land'),
+    ('rare', 'sneasel', 4.0, 'land'), ('rare', 'skarmory', 4.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land'),
+    ('common', 'krabby', 35.0, 'water'), ('common', 'tentacool', 30.0, 'water'), ('common', 'magikarp', 25.0, 'water'),
+    ('uncommon', 'horsea', 12.0, 'water'), ('uncommon', 'chinchou', 8.0, 'water'), ('uncommon', 'staryu', 6.0, 'water'),
+    ('rare', 'mantine', 4.0, 'water'), ('rare', 'corsola', 4.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['iron_island'] = [   # the games: Graveler, Golbat, Onix, Steelix
+    ('common', 'graveler', 30.0, 'land'), ('common', 'golbat', 28.0, 'land'), ('common', 'onix', 22.0, 'land'), ('common', 'aron', 15.0, 'land'), ('common', 'magneton', 10.0, 'land'),
+    ('uncommon', 'bronzor', 8.0, 'land'), ('uncommon', 'nosepass', 8.0, 'land'), ('uncommon', 'mawile', 6.0, 'land'),
+    ('rare', 'riolu', 5.0, 'land'), ('rare', 'skarmory', 4.0, 'land'), ('rare', 'sableye', 3.0, 'land'),
+    ('ultra-rare', 'beldum', 5.0, 'land'),
+]
+EXACT['seafoam_islands'] = [   # the games: Zubat, Golbat, Seel, Dewgong, Jynx; Psyduck, Slowpoke, Krabby, Horsea, Staryu, Gyarados
+    ('common', 'dewgong', 30.0, 'land'), ('common', 'golbat', 28.0, 'land'), ('common', 'jynx', 15.0, 'land'), ('common', 'sneasel', 12.0, 'land'), ('common', 'parasect', 10.0, 'land'),
+    ('uncommon', 'piloswine', 8.0, 'land'), ('uncommon', 'raticate', 5.0, 'land'), ('uncommon', 'delibird', 5.0, 'land'),
+    ('rare', 'cryogonal', 4.0, 'land'), ('rare', 'snorunt', 4.0, 'land'),
+    ('ultra-rare', 'frigibax', 5.0, 'land'),
+    ('common', 'golduck', 28.0, 'water'), ('common', 'slowpoke', 22.0, 'water'), ('common', 'kingler', 22.0, 'water'), ('common', 'gyarados', 18.0, 'water'),
+    ('uncommon', 'seadra', 10.0, 'water'), ('uncommon', 'starmie', 8.0, 'water'), ('uncommon', 'shellder', 6.0, 'water'),
+    ('rare', 'lapras', 5.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['shoal_cave'] = [   # the games: Spheal, Zubat, Golbat, Snorunt in the ice room; Wailmer, Tentacool, Magikarp
+    ('common', 'sealeo', 35.0, 'land'), ('common', 'golbat', 28.0, 'land'), ('common', 'snorunt', 18.0, 'land'), ('common', 'raticate', 10.0, 'land'), ('common', 'graveler', 10.0, 'land'),
+    ('uncommon', 'delibird', 8.0, 'land'), ('uncommon', 'mawile', 5.0, 'land'), ('uncommon', 'piloswine', 6.0, 'land'),
+    ('rare', 'sneasel', 5.0, 'land'), ('rare', 'absol', 4.0, 'land'),
+    ('ultra-rare', 'bagon', 5.0, 'land'),
+    ('common', 'tentacruel', 30.0, 'water'), ('common', 'wailmer', 28.0, 'water'), ('common', 'gyarados', 18.0, 'water'),
+    ('uncommon', 'luvdisc', 8.0, 'water'), ('uncommon', 'sharpedo', 8.0, 'water'),
+    ('rare', 'clamperl', 5.0, 'water'), ('rare', 'relicanth', 3.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['scorched_slab'] = [   # the games: Golbat, then dry-ground Pokemon of Route 120 above it
+    ('common', 'golbat', 32.0, 'land'), ('common', 'claydol', 18.0, 'land'), ('common', 'camerupt', 18.0, 'land'), ('common', 'magcargo', 16.0, 'land'), ('common', 'graveler', 14.0, 'land'),
+    ('uncommon', 'solrock', 8.0, 'land'), ('uncommon', 'torkoal', 8.0, 'land'), ('uncommon', 'sableye', 6.0, 'land'),
+    ('rare', 'absol', 5.0, 'land'), ('rare', 'mawile', 4.0, 'land'), ('rare', 'swablu', 3.0, 'land'),
+    ('ultra-rare', 'larvesta', 5.0, 'land'),
+    ('common', 'whiscash', 30.0, 'water'), ('common', 'gyarados', 20.0, 'water'), ('common', 'seaking', 20.0, 'water'),
+    ('uncommon', 'ludicolo', 8.0, 'water'), ('uncommon', 'crawdaunt', 8.0, 'water'),
+    ('rare', 'feebas', 5.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['mt_coronet'] = [   # the games: Graveler, Machoke, Golbat, Bronzong, Medicham, Clefairy, Chingling, Nosepass, Abomasnow, Absol; Gyarados, Whiscash
+    ('common', 'graveler', 28.0, 'land'), ('common', 'machoke', 24.0, 'land'), ('common', 'bronzong', 22.0, 'land'), ('common', 'golbat', 20.0, 'land'), ('common', 'medicham', 16.0, 'land'),
+    ('uncommon', 'abomasnow', 8.0, 'land'), ('uncommon', 'chimecho', 8.0, 'land'), ('uncommon', 'clefairy', 8.0, 'land'), ('uncommon', 'nosepass', 8.0, 'land'),
+    ('rare', 'absol', 5.0, 'land'), ('rare', 'lucario', 4.0, 'land'), ('rare', 'sneasel', 4.0, 'land'), ('rare', 'solrock', 3.0, 'land'), ('rare', 'lunatone', 3.0, 'land'),
+    ('ultra-rare', 'gible', 5.0, 'land'),
+    ('common', 'gyarados', 30.0, 'water'), ('common', 'whiscash', 28.0, 'water'), ('common', 'golduck', 15.0, 'water'),
+    ('uncommon', 'floatzel', 8.0, 'water'), ('uncommon', 'gastrodon', 6.0, 'water'),
+    ('rare', 'lapras', 3.0, 'water'), ('rare', 'dratini', 5.0, 'water'),
+    ('ultra-rare', 'feebas', 5.0, 'water'),
+]
+EXACT['tohjo_falls'] = [   # the games: Golbat, Raticate, Slowpoke; Goldeen and Seaking, Magikarp and Gyarados
+    ('common', 'golbat', 35.0, 'land'), ('common', 'raticate', 25.0, 'land'), ('common', 'quagsire', 15.0, 'land'), ('common', 'parasect', 12.0, 'land'), ('common', 'graveler', 12.0, 'land'),
+    ('uncommon', 'ursaring', 6.0, 'land'), ('uncommon', 'donphan', 6.0, 'land'), ('uncommon', 'granbull', 5.0, 'land'),
+    ('rare', 'gligar', 4.0, 'land'), ('rare', 'skarmory', 4.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land'),
+    ('common', 'slowbro', 30.0, 'water'), ('common', 'seaking', 28.0, 'water'), ('common', 'gyarados', 22.0, 'water'),
+    ('uncommon', 'golduck', 10.0, 'water'), ('uncommon', 'poliwhirl', 8.0, 'water'),
+    ('rare', 'lapras', 4.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['cerulean_cave'] = [   # the games: Golbat, Parasect, Graveler, Machoke, Kadabra, Magneton, Ditto, Wobbuffet, Electrode, Primeape, Persian; Golduck, Gyarados, Poliwrath
+    ('common', 'golbat', 25.0, 'land'), ('common', 'graveler', 20.0, 'land'), ('common', 'machoke', 18.0, 'land'), ('common', 'parasect', 18.0, 'land'), ('common', 'kadabra', 16.0, 'land'),
+    ('uncommon', 'magneton', 8.0, 'land'), ('uncommon', 'electrode', 8.0, 'land'), ('uncommon', 'ditto', 8.0, 'land'), ('uncommon', 'wobbuffet', 6.0, 'land'), ('uncommon', 'marowak', 5.0, 'land'),
+    ('rare', 'primeape', 5.0, 'land'), ('rare', 'persian', 4.0, 'land'), ('rare', 'hypno', 4.0, 'land'), ('rare', 'rhydon', 4.0, 'land'),
+    ('ultra-rare', 'larvitar', 5.0, 'land'),
+    ('common', 'gyarados', 28.0, 'water'), ('common', 'golduck', 25.0, 'water'), ('common', 'slowbro', 20.0, 'water'),
+    ('uncommon', 'poliwhirl', 8.0, 'water'), ('uncommon', 'seaking', 8.0, 'water'),
+    ('rare', 'lapras', 4.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+EXACT['mt_silver'] = [   # the games: Ursaring, Donphan, Golbat, Golduck, Quagsire, Onix, Steelix, Sneasel, Larvitar, Misdreavus; Seaking, Gyarados
+    ('common', 'ursaring', 28.0, 'land'), ('common', 'donphan', 25.0, 'land'), ('common', 'golbat', 20.0, 'land'), ('common', 'graveler', 18.0, 'land'), ('common', 'quagsire', 14.0, 'land'),
+    ('uncommon', 'steelix', 10.0, 'land'), ('uncommon', 'sneasel', 8.0, 'land'), ('uncommon', 'heracross', 6.0, 'land'), ('uncommon', 'aipom', 5.0, 'land'),
+    ('rare', 'misdreavus', 5.0, 'land'), ('rare', 'xatu', 4.0, 'land'), ('rare', 'arbok', 3.0, 'land'), ('rare', 'druddigon', 2.0, 'land'),
+    ('rare', 'pupitar', 5.0, 'land'),   # its game home
+    ('ultra-rare', 'deino', 5.0, 'land'), ('ultra-rare', 'baxcalibur', 3.0, 'land'),
+    ('common', 'golduck', 28.0, 'water'), ('common', 'gyarados', 25.0, 'water'), ('common', 'seaking', 22.0, 'water'),
+    ('uncommon', 'poliwhirl', 8.0, 'water'), ('uncommon', 'slowbro', 8.0, 'water'),
+    ('rare', 'mantine', 4.0, 'water'),
+    ('ultra-rare', 'dratini', 5.0, 'water'),
+]
+
+
+def banded(slug, k, dex):
+    """A stage's levels in a cave with a band: an evolved one may be younger than it could have evolved (maintainer
+    2026-12-10: "its ok if pokemon show up at levels before their evolution would dictate them"). None: a first stage
+    that would have evolved long before."""
+    lo, hi = BANDS[slug]
+    up = [dex.at[n] for n in dex.nxt.get(k, []) if dex.at.get(n)]
+    if up: hi = min(hi, max(up) + 4)
+    return f'{lo}-{hi}' if lo <= hi - 3 else None
 
 
 def lines(slug, rows, dex):
@@ -330,7 +599,7 @@ def spawn_entries(slug, biome, table, dex, sky=False):
     out = []
 
     def add(bucket, k, w, hab):
-        e = {'type': 'pokemon', 'pokemon': k, 'bucket': bucket, 'level': LEVELS.get((slug, k)) or dex.levels(k), 'weight': round(w, 2)}
+        e = {'type': 'pokemon', 'pokemon': k, 'bucket': bucket, 'level': LEVELS.get((slug, k)) or (banded(slug, k, dex) if slug in BANDS else dex.levels(k)), 'weight': round(w, 2)}
         cond = {'biomes': [biome]} if sky else {'biomes': [biome], 'canSeeSky': False}
         twice = any(s['pokemon'] == k and s['bucket'] != bucket for s in out)
         sid = f'{slug}-{k}' + (f'-{bucket}' if twice else '')
@@ -341,8 +610,19 @@ def spawn_entries(slug, biome, table, dex, sky=False):
             out.append({'id': sid + '-rod', **e, 'condition': {'biomes': [biome]}, 'spawnablePositionType': 'fishing'})
 
     for bucket, k, w, hab in table:
-        for stage, depth, branches in dex.tree(k): add(bucket, stage, max(0.1, w * STAGE ** depth / branches), hab)
-    for bucket, k, w, hab in EXTRA.get(slug, ()): add(bucket, k, w, hab)
+        named = next((d for st, d, _ in dex.tree(k) if st == k), 0) if slug in BANDS else 0
+        for stage, depth, branches in dex.tree(k):
+            if slug in BANDS and not banded(slug, stage, dex): continue
+            add(bucket, stage, max(0.1, w * STAGE ** abs(depth - named) / branches), hab)
+    for bucket, k, w, hab in () if slug in BANDS else EXTRA.get(slug, ()): add(bucket, k, w, hab)
+    # the boss bucket: any last stage of the table as an alpha, the rarer lines' less often, at the top of the band
+    for bucket, k, w, hab in table if slug in BANDS else ():
+        hi = BANDS[slug][1]
+        for stage, _, branches in dex.tree(k):
+            if any(n in dex.keys for n in dex.nxt.get(stage, [])): continue
+            out.append({'id': f'{slug}-{stage}-alpha', 'type': 'pokemon', 'pokemon': f'{stage} alpha=true', 'bucket': 'boss', 'level': f'{hi - 3}-{hi}',
+                        'weight': round((4 - BUCKETS.index(bucket)) / branches, 2), 'condition': {'biomes': [biome], 'canSeeSky': False},
+                        'spawnablePositionType': 'grounded' if hab == 'land' else 'submerged'})
     return out
 
 
@@ -354,6 +634,15 @@ def check(dex, sdir=None):
         for f in sorted(files):
             n += 1
             slug, spawns = f[:-5], [s for s in json.load(open(os.path.join(d, f), encoding='utf-8'))['spawns'] if s['type'] == 'pokemon']
+            for s in spawns:
+                lv = [int(v) for v in str(s['level']).split('-')]
+                if lv[-1] > MAX_LEVEL and (slug, s['pokemon']) not in LEVELS: bad.append(f'{slug}: {s["pokemon"]} up to level {lv[-1]}')
+                if slug in BANDS and not BANDS[slug][0] <= lv[0] <= lv[-1] <= BANDS[slug][1]: bad.append(f'{slug}: {s["pokemon"]} at {s["level"]} is out of its band')
+            if slug in BANDS:
+                for pos in ('grounded', 'submerged', 'fishing') if any(e[3] == 'water' for e in EXACT[slug]) else ('grounded',):
+                    for b in BUCKETS:
+                        if not any(s['bucket'] == b and s['spawnablePositionType'] == pos for s in spawns): bad.append(f'{slug}: nothing {b} is {pos}')
+            spawns = [s for s in spawns if s['bucket'] != 'boss']
             for rod in (False, True):
                 es = [s for s in spawns if (s['spawnablePositionType'] == 'fishing') == rod]
                 by = {}
@@ -365,18 +654,18 @@ def check(dex, sdir=None):
                         bad.append(f'{slug}: {k} is listed {len(ss)} times')
                     for s in ss:
                         r = dex.root(k)
-                        if s['bucket'] == 'ultra-rare' and r not in PSEUDO | RAREST: bad.append(f'{slug}: {k} may not be ultra-rare')
+                        if s['bucket'] == 'ultra-rare' and r not in PSEUDO | RAREST and (slug, r) not in HARD: bad.append(f'{slug}: {k} may not be ultra-rare')
                         lo = int(str(s['level']).split('-')[0])
-                        if f != 'city.json' and (slug, k) not in LEVELS and lo < dex.earliest(k): bad.append(f'{slug}: {k} at level {lo} is too young')
+                        if f != 'city.json' and slug not in BANDS and (slug, k) not in LEVELS and lo < dex.earliest(k): bad.append(f'{slug}: {k} at level {lo} is too young')
                 for r in {dex.root(k) for k in by}:
                     tree = [t[0] for t in dex.tree(r)]
-                    gone = [k for k in tree if k not in by]
+                    gone = [k for k in tree if k not in by and (slug not in BANDS or banded(slug, k, dex))]
                     if gone: bad.append(f'{slug}: {r} without {", ".join(gone)}')
                     tiers = {s['bucket'] for k in tree if (slug, k) not in TWICE for s in by.get(k, ())}
                     if len(tiers) > 1: bad.append(f'{slug}: the {r} line is in {", ".join(sorted(tiers))}')
                     for k in tree:
                         p = dex.pre.get(k)
-                        if k in by and p in by and by[k][0]['weight'] >= max(s['weight'] for s in by[p]): bad.append(f'{slug}: {k} is not rarer than {p}')
+                        if k in by and p in by and not (slug in BANDS and any(e[1] == k for e in EXACT[slug])) and by[k][0]['weight'] >= max(s['weight'] for s in by[p]): bad.append(f'{slug}: {k} is not rarer than {p}')
             if os.path.basename(d) == 'caves' and slug not in EXACT:
                 c = {dex.root(s['pokemon']) for s in spawns if s['bucket'] == 'common' and s['spawnablePositionType'] == 'grounded'}
                 if len(c) < COMMON_LINES: bad.append(f'{slug}: only {len(c)} common lines ({", ".join(sorted(c))})')
@@ -418,6 +707,19 @@ def tables(md):
     return out
 
 
+def some(jar, slugs):
+    """Only these caves' spawn tables, from EXACT."""
+    dex = Dex(jar)
+    for slug in slugs:
+        spawns = spawn_entries(slug, f'cobbleregions:cave/{slug}', EXACT[slug], dex)
+        missing = [e[1] for e in EXACT[slug] if e[1] not in dex.keys]
+        if missing: raise SystemExit(f'{slug}: not in Cobblemon: {missing}')
+        json.dump({'enabled': True, 'neededInstalledMods': [], 'neededUninstalledMods': [], 'spawns': spawns},
+                  open(os.path.join(RES, 'data', 'cobbleregions', 'spawn_pool_world', 'caves', slug + '.json'), 'w', encoding='utf-8'), indent=1)
+        print(f'{slug}: {len(spawns)} spawns')
+    checked(dex)
+
+
 def main(vanilla, jar):
     dex = Dex(jar)
     write_decor()
@@ -455,4 +757,5 @@ def main(vanilla, jar):
 
 if __name__ == '__main__':
     if sys.argv[1] == '--check': raise SystemExit(0 if checked(Dex(sys.argv[2])) else 1)
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == '--only': some(sys.argv[2], sys.argv[3:])
+    else: main(sys.argv[1], sys.argv[2])

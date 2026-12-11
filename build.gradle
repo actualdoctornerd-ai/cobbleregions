@@ -114,5 +114,6 @@ tasks.register('packageCities', Exec) {
 // they read regions/atlas and regions/atlas-test) and the ValidateRegions tool that the validateRegions task runs.
 tasks.named('test') {
     useJUnitPlatform()
+    systemProperty 'cobbleregions.caveImages', project.findProperty('caveImages') ?: '' // -PcaveImages=<dir>: the map-drawn caves, block by block
     maxHeapSize = '512m'
 }

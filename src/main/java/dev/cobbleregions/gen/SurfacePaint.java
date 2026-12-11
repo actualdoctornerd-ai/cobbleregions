@@ -52,6 +52,7 @@ public final class SurfacePaint {
             if (c.road() != null && c.onBridge()) { if (c.deckEdge() <= 1.0) Bridges.paint(chunk, m, c, x, z, h); }
             else if (c.road() != null && c.roadEdge() <= 2.5) RoadPaint.paint(chunk, m, c, x, z, lx, lz, h, sea, pl, biomes);
             if (c.tunnel() != null && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel())) CavePaint.finishTunnel(chunk, m, c, x, z, h);
+            if (c.grid() != null) GridCaves.paint(chunk, m, c.grid(), x, z, h);
             if (c.tunnel2() != null) CavePaint.crossingLip(chunk, m, c, x, z, h);
             if (c.cavern() != null) CavePaint.finishCavern(chunk, m, c, x, z, h);
             if (c.hallStyle() != null && (c.tunnel() == null || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel()))) CavePaint.finishHall(chunk, m, c, x, z, h, pl == null || !pl.openCavern(c.hallOwner()));

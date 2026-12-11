@@ -2280,7 +2280,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "rusturf"
   },
   {
    "name": "Victory Road",
@@ -2325,7 +2326,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "victory_road_hoenn"
   },
   {
    "name": "Granite Cave entrance",
@@ -2658,6 +2660,7 @@
  "caverns": [
   {
    "name": "Granite Cave",
+   "grid": "granite_cave",
    "cells": [
     [
      44,
@@ -2766,6 +2769,7 @@
   },
   {
    "name": "Meteor Falls",
+   "grid": "meteor_falls",
    "cells": [
     [
      13,
@@ -2914,6 +2918,7 @@
   },
   {
    "name": "Fiery Path / Mt. Chimney depths",
+   "grid": "fiery_path",
    "cells": [
     [
      16,
@@ -3060,6 +3065,7 @@
   },
   {
    "name": "Shoal Cave",
+   "grid": "shoal_cave",
    "cells": [
     [
      17,
@@ -3482,6 +3488,7 @@
   },
   {
    "name": "Scorched Slab",
+   "grid": "scorched_slab",
    "cells": [
     [
      16,

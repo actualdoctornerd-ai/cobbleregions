@@ -102,6 +102,13 @@ public final class PlaceIndex {
             double m = c.pool() + 8;
             addArea(new int[]{15, ci, -1}, host.col(c.px() - m), host.row(c.pz() - m), host.col(c.px() + m), host.row(c.pz() + m));
         }
+        for (int gi = 0; gi < host.grids.size(); gi++) {
+            GridCave c = host.grids.get(gi);
+            for (Tunnel t : host.tunnels) if (t.grid == c) {   // and the ground round it and its passages
+                int[] a = GridCave.area(t);
+                addArea(new int[]{16, gi, -1}, host.col(a[0]), host.row(a[1]), host.col(a[2]), host.row(a[3]));
+            }
+        }
         for (int pi = 0; pi < host.landPads.size(); pi++) {
             LandPad lp = host.landPads.get(pi);
             for (double[] c : lp.circles) {

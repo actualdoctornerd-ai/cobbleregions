@@ -58,7 +58,7 @@ public final class FeatureGuard {
         CobbleRegionsState s = CobbleRegionsState.get();
         if (s == null || s.places.isEmpty()) return false;
         Column c = s.column(p.getX(), p.getZ());
-        if (hollow) return c != Column.NONE && ShapeFunctions.roofShell(c, p.getY());
+        if (hollow) return c != Column.NONE && (ShapeFunctions.roofShell(c, p.getY()) || c.gridAt(p.getX(), p.getY(), p.getZ()) != dev.cobbleregions.world.GridCave.NATURAL);
         if (!RoadDecorator.roadHere(c, 1.0)) return false;
         int top = c.onBridge() ? (int) c.deck() : Places.surfaceY(c.flatH());
         return p.getY() > top && p.getY() <= top + RoadDecorator.HEADROOM;
@@ -88,6 +88,7 @@ public final class FeatureGuard {
             if (pl != null && pl.nearCaveRoute(origin, 16, 20, 30)) return true;   // nor in a cave route (C-02)
             return false;
         }
+        if (inGrid(s, f, origin)) return true;
         boolean template = placesTemplate(f);
         if (template || f instanceof net.minecraft.world.level.levelgen.feature.GeodeFeature || f instanceof net.minecraft.world.level.levelgen.feature.MonsterRoomFeature) {
             // C-02: features that hollow out rock. A geode's shell points lie up to 16 blocks from its origin and its
@@ -142,6 +143,24 @@ public final class FeatureGuard {
                     && !n.contains("Plant") && !n.contains("Flower") && !n.contains("Bush")) return false;
         }
         if (CobbleRegionsState.isOverworld(generator) && (s.noTreeZone(origin.getX(), origin.getZ()) || s.treeOnCaveRoute(origin))) return true;
+        return false;
+    }
+
+    /** C-31: in or near a map-drawn cave, no feature that hollows rock, pastes a template, or clutters its floors and tunnels. */
+    private static boolean inGrid(CobbleRegionsState s, Feature<?> f, BlockPos p) {
+        boolean big = placesTemplate(f) || f instanceof net.minecraft.world.level.levelgen.feature.GeodeFeature || f instanceof net.minecraft.world.level.levelgen.feature.MonsterRoomFeature;
+        boolean clutter = f instanceof net.minecraft.world.level.levelgen.feature.VegetationPatchFeature || f instanceof net.minecraft.world.level.levelgen.feature.BlockColumnFeature
+                || f instanceof net.minecraft.world.level.levelgen.feature.PointedDripstoneFeature || f instanceof net.minecraft.world.level.levelgen.feature.DripstoneClusterFeature
+                || f instanceof net.minecraft.world.level.levelgen.feature.LargeDripstoneFeature;
+        if (!big && !clutter) return false;
+        var pl = s.placesAt(p.getX(), p.getZ());
+        if (pl == null || pl.grids.isEmpty()) return false;
+        int r = big ? 24 : 8;
+        for (var g : pl.grids) {
+            if (!g.known() || p.getX() < g.x0 - r || p.getZ() < g.z0 - r || p.getX() > g.x0 + g.width() + r || p.getZ() > g.z0 + g.depth() + r) continue;
+            if (!big) { if (g.at(p.getX(), p.getY(), p.getZ()) != dev.cobbleregions.world.GridCave.NATURAL) return true; }
+            else if (g.touches(p.getX() - r, p.getY() - r, p.getZ() - r, p.getX() + r, p.getY() + r, p.getZ() + r, 0)) return true;
+        }
         return false;
     }
 

@@ -60,6 +60,7 @@ public final class CobbleRegions implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPED.register(s -> dev.cobbleregions.gen.CaveBiomes.clear());
         ServerLifecycleEvents.SERVER_STARTING.register(s -> dev.cobbleregions.gen.Waystones.init(s)); // after Balm is up
         CommandRegistrationCallback.EVENT.register((d, ctx, env) -> CobbleRegionsCommand.register(d));
+        dev.cobbleregions.gen.RegionLinks.init(); // the Leagues' teleporters to the next region
         dev.cobbleregions.gen.TownSpawns.init(); // fewer wild Pokémon in towns
     }
 

@@ -3249,7 +3249,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "union_cave"
   },
   {
    "name": "44 / Ice Path",
@@ -3294,7 +3295,8 @@
     ]
    ],
    "width": 9,
-   "style": "ice"
+   "style": "ice",
+   "grid": "ice_path"
   },
   {
    "name": "3–4 / Mt. Moon",
@@ -3340,7 +3342,8 @@
    ],
    "width": 9,
    "style": "stone",
-   "ruin": "cobblemon:ruins/luna_henge_ruins"
+   "ruin": "cobblemon:ruins/luna_henge_ruins",
+   "grid": "mt_moon"
   },
   {
    "name": "10 / Rock Tunnel",
@@ -3397,7 +3400,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "rock_tunnel"
   },
   {
    "name": "22–23 / Victory Road",
@@ -3442,7 +3446,8 @@
     ]
    ],
    "width": 9,
-   "style": "stone"
+   "style": "stone",
+   "grid": "victory_road_kanto"
   },
   {
    "name": "Diglett’s Cave",
@@ -4182,6 +4187,7 @@
  "caverns": [
   {
    "name": "Dark Cave",
+   "grid": "dark_cave",
    "cells": [
     [
      21,
@@ -4420,6 +4426,11 @@
   },
   {
    "name": "Slowpoke Well",
+   "grid": "slowpoke_well",
+   "gridMove": [
+    -115,
+    50
+   ],
    "cells": [
     [
      40,
@@ -4510,6 +4521,7 @@
   },
   {
    "name": "Mt. Mortar",
+   "grid": "mt_mortar",
    "cells": [
     [
      15,
@@ -4797,6 +4809,7 @@
   },
   {
    "name": "Mt. Silver",
+   "grid": "mt_silver",
    "cells": [
     [
      21,
@@ -4994,6 +5007,11 @@
   },
   {
    "name": "Whirl Islands",
+   "grid": "whirl_islands",
+   "gridMove": [
+    0,
+    -120
+   ],
    "cells": [
     [
      31,
@@ -5212,6 +5230,11 @@
   },
   {
    "name": "Cerulean Cave",
+   "grid": "cerulean_cave",
+   "gridMove": [
+    170,
+    0
+   ],
    "cells": [
     [
      8,
@@ -5369,6 +5392,7 @@
   },
   {
    "name": "Seafoam Islands",
+   "grid": "seafoam_islands",
    "cells": [
     [
      43,
@@ -5469,6 +5493,7 @@
   },
   {
    "name": "Tohjo Falls",
+   "grid": "tohjo_falls",
    "cells": [
     [
      35,

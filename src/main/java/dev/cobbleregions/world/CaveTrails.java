@@ -154,6 +154,7 @@ public final class CaveTrails {
     public boolean nearGrotto(double x, double z, double d) {
         for (Trail tr : host.trails) if (tr.grotto && Math.hypot(x - tr.gx, z - tr.gz) < d) return true;
         for (SideCavern sc : host.sideCaverns) for (double[] r : sc.ruins) if (Math.hypot(x - r[0], z - r[1]) < d) return true;
+        for (GridCave gc : host.grids) for (GridCave.Ruin r : gc.ruins) if (Math.hypot(x - r.x(), z - r.z()) < d) return true;
         return false;
     }
 
@@ -200,7 +201,7 @@ public final class CaveTrails {
      *  grottos at its farthest tiles. */
     void buildTrails() {
         for (Tunnel t : host.tunnels) {
-            if (t.cave && t.endA == null && t.endB == null && t.length() >= SIDE_MIN_ROUTE) addSideCavern(t);
+            if (t.cave && t.grid == null && t.endA == null && t.endB == null && t.length() >= SIDE_MIN_ROUTE) addSideCavern(t);
         }
         for (Cavern cv : host.caverns) {
             if (!cv.natural) continue;

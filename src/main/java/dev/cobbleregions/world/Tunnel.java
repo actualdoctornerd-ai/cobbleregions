@@ -16,7 +16,7 @@ import static dev.cobbleregions.world.Places.*;
 
 public final class Tunnel {
     public final String name, style;
-    final double halfWidth;
+    double halfWidth;
     double[] px, pz, ps; // polyline and arc length (final once the places are parsed; see extendEnd)
     double ax, az, bx, bz; // entrances (first/last E cell centres, or where extendEnd moved them)
     volatile Double floorA, floorB;
@@ -35,6 +35,14 @@ public final class Tunnel {
     public String ruin;
     /** The route a cavern's entrance passage surfaces by (places.json "toward"), or null; see RouteNetwork.caveSpurs. */
     String toward;
+    /** Per surface end: the route it opens beside (RouteNetwork.caveSpurs), whose height it takes (Caves.mouthFloorAt). */
+    Road besideA, besideB;
+    /** The map-drawn cave that stands in for this route's middle (places.json "grid", C-31), or null. */
+    public GridCave grid;
+    /** The door of the map-drawn cavern this passage ends at (endA or endB), or null: a route through the cave. */
+    GridCave.Door door;
+    /** How far over the low ground its mouth stands (places.json "climb"), for one high up a mountain. */
+    double climb;
     /** No road leads to this cave's mouths (places.json "noRoad": a summit's pad, an island). */
     boolean lone;
     Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {

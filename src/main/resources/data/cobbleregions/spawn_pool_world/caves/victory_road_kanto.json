@@ -4,72 +4,12 @@
  "neededUninstalledMods": [],
  "spawns": [
   {
-   "id": "victory_road_kanto-geodude",
-   "type": "pokemon",
-   "pokemon": "geodude",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 30.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_kanto"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_kanto-graveler",
-   "type": "pokemon",
-   "pokemon": "graveler",
-   "bucket": "common",
-   "level": "25-39",
-   "weight": 13.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_kanto"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_kanto-golem",
-   "type": "pokemon",
-   "pokemon": "golem",
-   "bucket": "common",
-   "level": "35-50",
-   "weight": 6.08,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_kanto"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_kanto-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 30.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_kanto"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
    "id": "victory_road_kanto-golbat",
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 13.5,
+   "level": "45-65",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -83,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 6.08,
+   "level": "45-65",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -94,12 +34,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-teddiursa",
+   "id": "victory_road_kanto-graveler",
    "type": "pokemon",
-   "pokemon": "teddiursa",
+   "pokemon": "graveler",
    "bucket": "common",
-   "level": "20-33",
-   "weight": 20.0,
+   "level": "45-65",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -109,57 +49,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-ursaring",
+   "id": "victory_road_kanto-golem",
    "type": "pokemon",
-   "pokemon": "ursaring",
+   "pokemon": "golem",
    "bucket": "common",
-   "level": "30-50",
-   "weight": 9.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_kanto"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_kanto-ursaluna",
-   "type": "pokemon",
-   "pokemon": "ursaluna",
-   "bucket": "common",
-   "level": "55-65",
-   "weight": 4.05,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_kanto"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_kanto-phanpy",
-   "type": "pokemon",
-   "pokemon": "phanpy",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 20.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/victory_road_kanto"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "victory_road_kanto-donphan",
-   "type": "pokemon",
-   "pokemon": "donphan",
-   "bucket": "common",
-   "level": "25-50",
-   "weight": 9.0,
+   "level": "45-65",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -173,8 +68,8 @@
    "type": "pokemon",
    "pokemon": "onix",
    "bucket": "common",
-   "level": "20-39",
-   "weight": 15.0,
+   "level": "45-65",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -188,8 +83,8 @@
    "type": "pokemon",
    "pokemon": "steelix",
    "bucket": "common",
-   "level": "34-51",
-   "weight": 6.75,
+   "level": "45-65",
+   "weight": 9.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -199,12 +94,42 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-rhyhorn",
+   "id": "victory_road_kanto-machoke",
    "type": "pokemon",
-   "pokemon": "rhyhorn",
-   "bucket": "uncommon",
-   "level": "20-35",
-   "weight": 5.0,
+   "pokemon": "machoke",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-machamp",
+   "type": "pokemon",
+   "pokemon": "machamp",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 8.1,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-marowak",
+   "type": "pokemon",
+   "pokemon": "marowak",
+   "bucket": "common",
+   "level": "45-65",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -218,8 +143,8 @@
    "type": "pokemon",
    "pokemon": "rhydon",
    "bucket": "uncommon",
-   "level": "42-49",
-   "weight": 2.25,
+   "level": "45-65",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -233,8 +158,8 @@
    "type": "pokemon",
    "pokemon": "rhyperior",
    "bucket": "uncommon",
-   "level": "52-57",
-   "weight": 1.01,
+   "level": "45-65",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -244,11 +169,56 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-glimmet",
+   "id": "victory_road_kanto-ursaring",
    "type": "pokemon",
-   "pokemon": "glimmet",
-   "bucket": "rare",
-   "level": "20-35",
+   "pokemon": "ursaring",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-ursaluna",
+   "type": "pokemon",
+   "pokemon": "ursaluna",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-donphan",
+   "type": "pokemon",
+   "pokemon": "donphan",
+   "bucket": "uncommon",
+   "level": "45-65",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-primeape",
+   "type": "pokemon",
+   "pokemon": "primeape",
+   "bucket": "uncommon",
+   "level": "45-65",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -259,11 +229,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-glimmora",
+   "id": "victory_road_kanto-annihilape",
    "type": "pokemon",
-   "pokemon": "glimmora",
-   "bucket": "rare",
-   "level": "35-53",
+   "pokemon": "annihilape",
+   "bucket": "uncommon",
+   "level": "45-65",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -274,11 +244,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-drilbur",
+   "id": "victory_road_kanto-arbok",
    "type": "pokemon",
-   "pokemon": "drilbur",
+   "pokemon": "arbok",
    "bucket": "rare",
-   "level": "20-33",
+   "level": "45-65",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -289,11 +259,86 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-excadrill",
+   "id": "victory_road_kanto-venomoth",
    "type": "pokemon",
-   "pokemon": "excadrill",
+   "pokemon": "venomoth",
    "bucket": "rare",
-   "level": "31-51",
+   "level": "45-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-kangaskhan",
+   "type": "pokemon",
+   "pokemon": "kangaskhan",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-scyther",
+   "type": "pokemon",
+   "pokemon": "scyther",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-scizor",
+   "type": "pokemon",
+   "pokemon": "scizor",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 0.68,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-kleavor",
+   "type": "pokemon",
+   "pokemon": "kleavor",
+   "bucket": "rare",
+   "level": "45-65",
+   "weight": 0.68,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-dragonair",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "45-59",
    "weight": 2.25,
    "condition": {
     "biomes": [
@@ -304,11 +349,11 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-druddigon",
+   "id": "victory_road_kanto-dragonite",
    "type": "pokemon",
-   "pokemon": "druddigon",
-   "bucket": "rare",
-   "level": "24-49",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "45-65",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -319,12 +364,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-roggenrola",
+   "id": "victory_road_kanto-pupitar",
    "type": "pokemon",
-   "pokemon": "roggenrola",
-   "bucket": "rare",
-   "level": "20-28",
-   "weight": 5.0,
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "45-59",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -334,12 +379,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-boldore",
+   "id": "victory_road_kanto-tyranitar",
    "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 2.25,
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "45-65",
+   "weight": 4.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"
@@ -349,12 +394,237 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "victory_road_kanto-gigalith",
+   "id": "victory_road_kanto-crobat-alpha",
    "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "rare",
-   "level": "35-52",
-   "weight": 1.01,
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-steelix-alpha",
+   "type": "pokemon",
+   "pokemon": "steelix alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-machamp-alpha",
+   "type": "pokemon",
+   "pokemon": "machamp alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-marowak-alpha",
+   "type": "pokemon",
+   "pokemon": "marowak alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-rhyperior-alpha",
+   "type": "pokemon",
+   "pokemon": "rhyperior alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-ursaluna-alpha",
+   "type": "pokemon",
+   "pokemon": "ursaluna alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-donphan-alpha",
+   "type": "pokemon",
+   "pokemon": "donphan alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-annihilape-alpha",
+   "type": "pokemon",
+   "pokemon": "annihilape alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-arbok-alpha",
+   "type": "pokemon",
+   "pokemon": "arbok alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-venomoth-alpha",
+   "type": "pokemon",
+   "pokemon": "venomoth alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-kangaskhan-alpha",
+   "type": "pokemon",
+   "pokemon": "kangaskhan alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-scizor-alpha",
+   "type": "pokemon",
+   "pokemon": "scizor alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-kleavor-alpha",
+   "type": "pokemon",
+   "pokemon": "kleavor alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/victory_road_kanto"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "victory_road_kanto-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "62-65",
+   "weight": 1.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/victory_road_kanto"

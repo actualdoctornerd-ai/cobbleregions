@@ -44,6 +44,9 @@ public final class Cavern {
     volatile Double poolLine;
     /** P-11: its pillar sites by grid cell ({x, z, radius}, or an empty array for none), see Caves.pillarAt. */
     final Map<Long, double[]> pillars = new ConcurrentHashMap<>();
+    /** The cave drawn as a map in this cavern's place (places.json "grid", C-31), whose passages run from its doors. */
+    GridCave grid;
+    GridCave.Door door;
     /** How many map tiles it covers. */
     int tiles;
     Cavern(String name, String style, List<String> structure, boolean[] member, double cx, double cz, double depth, double height) {

@@ -67,6 +67,9 @@ public final class Places {
     public final List<Landmark> landmarks = new ArrayList<>();
     /** Waterfalls at the end of a Surf route (P-20). */
     public final List<Waterfall> waterfalls = new ArrayList<>();
+    public final List<GridCave> grids = new ArrayList<>();
+    /** The caverns drawn as maps (Cavern.grid), which aren't among {@link #caverns}. */
+    final List<Cavern> drawn = new ArrayList<>();
     public final List<Crater> craters = new ArrayList<>();
     public final List<Cavern> caverns = new ArrayList<>();
 
@@ -355,6 +358,7 @@ public final class Places {
         // Now the terrain is known: mouths a town or pad pulls deep into a hillside run on to the foot of the slope (before
         // the rivers, which keep off the mouths)
         boolean mouthsMoved = caveWork.placeMouths();
+        for (GridCave g : grids) g.settle(this);
         // rivers move onto the low ground nearby, then the lookup index follows them.
         for (River rv : rivers) waterWork.seekValley(rv);
         // Set pieces that need the terrain to be planned (the Mt. Chimney cable car's station pads): added now, before any chunk.

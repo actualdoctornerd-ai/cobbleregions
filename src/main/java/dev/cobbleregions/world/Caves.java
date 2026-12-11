@@ -112,6 +112,10 @@ public final class Caves {
     /** Cavern floor: `depth` below the natural ground at its centre (never into the bottom 10 blocks of the world). */
 
     public double cavernFloor(Cavern cv) {
+        if (cv.grid != null) {   // C-31: the floor of the door the passage comes in by
+            cv.grid.settle(host);
+            return cv.grid.known() ? cv.grid.doorY(cv.door) : 40;
+        }
         Double f = cv.floor;
         if (f == null) {
             HeightEstimator e = host.estimator;
@@ -221,6 +225,11 @@ public final class Caves {
         int n = Math.max(1, (int) Math.ceil(L / FLOOR_STEP));
         double h = L / n, g = RAMP_GRADE * h;
         double[] f = new double[n + 1];
+        if (t.grid != null) {
+            t.grid.settle(host);
+            for (int i = 0; i <= n; i++) f[i] = t.grid.floor(t, i * h, endFloor(t, true), endFloor(t, false));
+            return f;
+        }
         for (int i = 0; i <= n; i++) f[i] = rawTunnelFloor(t, i * h);
         for (int i = 1; i <= n; i++) f[i] = Math.min(f[i], f[i - 1] + g);       // lower envelope: no stretch climbs faster than
         for (int i = n - 1; i >= 0; i--) f[i] = Math.min(f[i], f[i + 1] + g);   // RAMP_GRADE either way
@@ -338,6 +347,21 @@ public final class Caves {
             f = Math.max(ph - reach, Math.min(ph + reach, f));
             if (why != null && f != was) why.append(String.format(" -> %.0f (pad %s at %.0f, %.0f away)", f, lp.group, ph, d));
         }
+        // A mouth right beside its route takes the route's height: opening lower, its approach dug a pit into the road
+        // (Meteor Falls on Route 114, playtest 2026-12-10).
+        Road by = atA ? t.besideA : t.besideB;
+        java.util.Set<Road> busy = RoadProfile.PROFILING.get();
+        if (by != null && !busy.contains(by)) {
+            double[] at = nearestOn(by, x, z);
+            if (at[0] < BESIDE_REACH) {
+                busy.add(by);
+                try {
+                    double rh = host.profileWork.roadHeightAt(by, at[1]), reach = TOWN_GRADE * Math.max(0, at[0] - by.halfWidth - 4), was = f;
+                    f = Math.max(rh - reach, Math.min(rh + reach, f));
+                    if (why != null && f != was) why.append(String.format(" -> %.0f (beside %s at %.0f)", f, by.name, rh));
+                } finally { busy.remove(by); }
+            }
+        }
         if (f > ground + MOUTH_SLACK) {
             if (why != null) why.append(String.format(" -> %.0f (no higher than its ground + %.0f)", ground + MOUTH_SLACK, MOUTH_SLACK));
             f = ground + MOUTH_SLACK;
@@ -352,6 +376,18 @@ public final class Caves {
         if (why != null && wet > f) why.append(String.format(" -> %.0f (water)", wet));
         f = Math.max(f, wet);   // waterTop already stands 2-3 above the water
         return f;
+    }
+
+    /** A mouth this near its route takes the route's height, within a walkable grade. */
+    private static final double BESIDE_REACH = 40;
+    /** {distance, arc length} of a road's nearest point. */
+    private static double[] nearestOn(Road r, double x, double z) {
+        double[] best = {Double.MAX_VALUE, 0};
+        for (int k = 0; k + 1 < r.px.length; k++) {
+            double[] q = project(r.px[k], r.pz[k], r.px[k + 1], r.pz[k + 1], x, z);
+            if (q[0] < best[0]) best = new double[]{q[0], r.ps[k] + (r.ps[k + 1] - r.ps[k]) * q[1]};
+        }
+        return best;
     }
 
     /** How far a mouth's floor may stand off its own ground (over it, or under it before it is moved: placeMouths). */
@@ -421,6 +457,7 @@ public final class Caves {
             if (road != null || i != 0 && i != r.nx.length - 1) return false;   // a road that runs past it, or two roads: it stays
             road = r; start = i == 0;
         }
+        if (t.grid != null) { double[] d = t.grid.doorArcs(t); far = Math.min(far, (atA ? d[0] : L - d[1]) - 40); }
         for (Trail tr : host.trails) if (tr.tunnel == t) far = Math.min(far, (atA ? tr.s : L - tr.s) - 40);
         if (far < 16) return false;
         double here = exposure(t, atA, 0);
@@ -1093,6 +1130,7 @@ public final class Caves {
                 }
             }
         }
+        for (GridCave gc : host.grids) if (gc.touches(minX, minY, minZ, maxX, maxY, maxZ, margin)) return true;
         for (Cavern cv : host.caverns) {
             double floor = Math.floor(cavernFloor(cv)), top = floor + cv.height;
             if (maxY < floor - margin || minY > top + margin) continue;

@@ -66,8 +66,7 @@ Then the map is frozen; changes after that need the maintainer's OK (G-08).
 ## 4. Final check and release
 
 Three-seed regeneration with every audit passing (Q-01); generation speed (Q-02); install layers from vanilla to
-the full pack (Q-03); multiplayer and install (Q-04); the maintainer's final playthrough (Q-05); release prep,
-after hearing back from LUMYVERSE (Q-06).
+the full pack (Q-03); multiplayer and install (Q-04); the maintainer's final playthrough (Q-05); release prep (Q-06; LUMYVERSE is fine with it, 2026-12-10).
 
 **Alongside:** unit tests (K-06), stale doc paths (K-01), archive the agent notes (K-07).
 
@@ -77,7 +76,6 @@ Not part of the release unless the maintainer asks. Details in [TASKS.md](TASKS.
 
 - **Unova:** under way (its maps are redrawn, G-13 in TASKS; its gyms, League and hand-built cities are next).
 - **Unbuilt regions** stay ocean for now; plan them later.
-- **Kanto and Johto Leagues side by side,** the route splitting at a sign. Not to be built yet.
 - **Sea-route markers:** maybe rocks or shallower water.
 - **Ridged, realistic mountains:** try on Mt. Silver first (M-03).
 - **Hand-made towns and cities.**

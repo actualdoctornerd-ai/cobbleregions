@@ -22,10 +22,11 @@ RES = os.path.join(ROOT, 'src', 'main', 'resources')
 LAKES = [
     ('lake_of_rage', ['Lake of Rage'], 'water', {'temperature': 0.6, 'downfall': 0.7, 'has_precipitation': True}, [
         ('common', 'magikarp', 100), ('uncommon', 'goldeen', 20), ('uncommon', 'psyduck', 18), ('uncommon', 'poliwag', 16),
-        ('uncommon', 'wooper', 14), ('rare', 'marill', 6)]),
+        ('uncommon', 'wooper', 14), ('rare', 'slowpoke', 6), ('rare', 'lapras', 5), ('ultra-rare', 'dratini', 5)]),
     ('mt_chimney_crater', ['Mt. Chimney (Groudon) crater lake'], 'lava', {'temperature': 2.0, 'downfall': 0.0, 'has_precipitation': False}, [
         ('common', 'slugma', 70), ('uncommon', 'magby', 50), ('rare', 'heatmor', 50)]),
 ]
+ALPHA = {'lake_of_rage': ('gyarados', '52-55')}   # in the boss bucket (maintainer 2026-12-10: "let there be alpha Gyarados")
 WEIGHTS = {('lake_of_rage', 'gyarados'): 90}   # the lake's own Pokemon: near enough as many as Magikarp
 G.LEVELS.update({('lake_of_rage', 'magikarp'): '15-30', ('lake_of_rage', 'gyarados'): '40-55'})
 
@@ -44,6 +45,10 @@ def biome(climate, fluid):
 def spawns(slug, fluid, table, dex):
     out = G.spawn_entries(slug, f'cobbleregions:lake/{slug}', [(b, k, float(w), fluid) for b, k, w in table], dex, sky=True)
     for e in out: e['weight'] = float(WEIGHTS.get((slug, e['pokemon']), e['weight']))
+    if slug in ALPHA:
+        k, lv = ALPHA[slug]
+        out.append({'id': f'{slug}-{k}-alpha', 'type': 'pokemon', 'pokemon': f'{k} alpha=true', 'bucket': 'boss', 'level': lv, 'weight': 5.0,
+                    'condition': {'biomes': [f'cobbleregions:lake/{slug}']}, 'spawnablePositionType': 'submerged'})
     return {'enabled': True, 'neededInstalledMods': [], 'neededUninstalledMods': [], 'spawns': out}
 
 

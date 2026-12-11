@@ -9,7 +9,7 @@
    "pokemon": "geodude",
    "bucket": "common",
    "level": "20-29",
-   "weight": 40.0,
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -23,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "graveler",
    "bucket": "common",
-   "level": "25-39",
-   "weight": 18.0,
+   "level": "20-40",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -38,8 +38,53 @@
    "type": "pokemon",
    "pokemon": "golem",
    "bucket": "common",
-   "level": "35-50",
-   "weight": 8.1,
+   "level": "20-40",
+   "weight": 6.08,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "common",
+   "level": "20-26",
+   "weight": 12.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 28.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 12.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -53,8 +98,8 @@
    "type": "pokemon",
    "pokemon": "bronzor",
    "bucket": "common",
-   "level": "20-30",
-   "weight": 30.0,
+   "level": "20-37",
+   "weight": 20.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -68,8 +113,83 @@
    "type": "pokemon",
    "pokemon": "bronzong",
    "bucket": "common",
-   "level": "33-50",
-   "weight": 13.5,
+   "level": "20-40",
+   "weight": 9.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-onix",
+   "type": "pokemon",
+   "pokemon": "onix",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 18.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 8.1,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-machop",
+   "type": "pokemon",
+   "pokemon": "machop",
+   "bucket": "common",
+   "level": "20-32",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-machoke",
+   "type": "pokemon",
+   "pokemon": "machoke",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-machamp",
+   "type": "pokemon",
+   "pokemon": "machamp",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 2.43,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -84,7 +204,7 @@
    "pokemon": "gible",
    "bucket": "uncommon",
    "level": "20-28",
-   "weight": 20.0,
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -98,8 +218,8 @@
    "type": "pokemon",
    "pokemon": "gabite",
    "bucket": "uncommon",
-   "level": "24-47",
-   "weight": 9.0,
+   "level": "20-40",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -113,8 +233,8 @@
    "type": "pokemon",
    "pokemon": "garchomp",
    "bucket": "uncommon",
-   "level": "55-65",
-   "weight": 4.05,
+   "level": "20-40",
+   "weight": 1.62,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -124,12 +244,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "wayward_cave-zubat",
+   "id": "wayward_cave-nosepass",
    "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 15.0,
+   "pokemon": "nosepass",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -139,12 +259,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "wayward_cave-golbat",
+   "id": "wayward_cave-probopass",
    "type": "pokemon",
-   "pokemon": "golbat",
-   "bucket": "common",
-   "level": "22-46",
-   "weight": 6.75,
+   "pokemon": "probopass",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -154,12 +274,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "wayward_cave-crobat",
+   "id": "wayward_cave-chingling",
    "type": "pokemon",
-   "pokemon": "crobat",
-   "bucket": "common",
-   "level": "41-54",
-   "weight": 3.04,
+   "pokemon": "chingling",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 6.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -169,177 +289,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "wayward_cave-onix",
+   "id": "wayward_cave-chimecho",
    "type": "pokemon",
-   "pokemon": "onix",
-   "bucket": "common",
-   "level": "20-39",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-steelix",
-   "type": "pokemon",
-   "pokemon": "steelix",
-   "bucket": "common",
-   "level": "34-51",
-   "weight": 6.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-noibat",
-   "type": "pokemon",
-   "pokemon": "noibat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 15.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-noivern",
-   "type": "pokemon",
-   "pokemon": "noivern",
-   "bucket": "common",
-   "level": "48-54",
-   "weight": 6.75,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-nacli",
-   "type": "pokemon",
-   "pokemon": "nacli",
-   "bucket": "rare",
-   "level": "20-28",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-naclstack",
-   "type": "pokemon",
-   "pokemon": "naclstack",
-   "bucket": "rare",
-   "level": "24-36",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-garganacl",
-   "type": "pokemon",
-   "pokemon": "garganacl",
-   "bucket": "rare",
-   "level": "38-50",
-   "weight": 1.01,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-drilbur",
-   "type": "pokemon",
-   "pokemon": "drilbur",
-   "bucket": "rare",
-   "level": "20-33",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-excadrill",
-   "type": "pokemon",
-   "pokemon": "excadrill",
-   "bucket": "rare",
-   "level": "31-51",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-axew",
-   "type": "pokemon",
-   "pokemon": "axew",
-   "bucket": "rare",
-   "level": "20-32",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-fraxure",
-   "type": "pokemon",
-   "pokemon": "fraxure",
-   "bucket": "rare",
-   "level": "38-43",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/wayward_cave"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "wayward_cave-haxorus",
-   "type": "pokemon",
-   "pokemon": "haxorus",
-   "bucket": "rare",
-   "level": "48-54",
-   "weight": 1.01,
+   "pokemon": "chimecho",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 2.7,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"
@@ -352,7 +307,7 @@
    "id": "wayward_cave-sandshrew",
    "type": "pokemon",
    "pokemon": "sandshrew",
-   "bucket": "rare",
+   "bucket": "uncommon",
    "level": "20-26",
    "weight": 5.0,
    "condition": {
@@ -367,9 +322,354 @@
    "id": "wayward_cave-sandslash",
    "type": "pokemon",
    "pokemon": "sandslash",
-   "bucket": "rare",
-   "level": "22-45",
+   "bucket": "uncommon",
+   "level": "20-40",
    "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-hippopotas",
+   "type": "pokemon",
+   "pokemon": "hippopotas",
+   "bucket": "rare",
+   "level": "20-38",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-hippowdon",
+   "type": "pokemon",
+   "pokemon": "hippowdon",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-skorupi",
+   "type": "pokemon",
+   "pokemon": "skorupi",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-drapion",
+   "type": "pokemon",
+   "pokemon": "drapion",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-rhyhorn",
+   "type": "pokemon",
+   "pokemon": "rhyhorn",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-rhydon",
+   "type": "pokemon",
+   "pokemon": "rhydon",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-rhyperior",
+   "type": "pokemon",
+   "pokemon": "rhyperior",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 0.81,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-larvitar",
+   "type": "pokemon",
+   "pokemon": "larvitar",
+   "bucket": "ultra-rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-bronzong-alpha",
+   "type": "pokemon",
+   "pokemon": "bronzong alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-steelix-alpha",
+   "type": "pokemon",
+   "pokemon": "steelix alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-machamp-alpha",
+   "type": "pokemon",
+   "pokemon": "machamp alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-garchomp-alpha",
+   "type": "pokemon",
+   "pokemon": "garchomp alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-probopass-alpha",
+   "type": "pokemon",
+   "pokemon": "probopass alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-chimecho-alpha",
+   "type": "pokemon",
+   "pokemon": "chimecho alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-sandslash-alpha",
+   "type": "pokemon",
+   "pokemon": "sandslash alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-hippowdon-alpha",
+   "type": "pokemon",
+   "pokemon": "hippowdon alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-drapion-alpha",
+   "type": "pokemon",
+   "pokemon": "drapion alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-rhyperior-alpha",
+   "type": "pokemon",
+   "pokemon": "rhyperior alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/wayward_cave"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "wayward_cave-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 1.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/wayward_cave"

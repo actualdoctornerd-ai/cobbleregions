@@ -34,6 +34,11 @@ public abstract class RoadAquiferMixin {
             if (cr.flooded(ctx.blockX(), ctx.blockY(), ctx.blockZ())) { cir.setReturnValue(Blocks.WATER.defaultBlockState()); return; }
             else if (cr.near(ctx.blockX(), ctx.blockZ()) && cr.bore(ctx.blockX(), ctx.blockY(), ctx.blockZ()) == 2) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
         Column c = s.column(ctx.blockX(), ctx.blockZ());
+        int grid = c.gridAt(ctx.blockX(), ctx.blockY(), ctx.blockZ());   // a map-drawn cave: its rooms dry, its pools full
+        if (grid >= dev.cobbleregions.world.GridCave.AIR) {
+            cir.setReturnValue((grid == dev.cobbleregions.world.GridCave.WATER ? Blocks.WATER : Blocks.CAVE_AIR).defaultBlockState());
+            return;
+        }
         // a natural chamber round a cave route stays dry (no aquifer water or lava pooled in it)
         if (c.hallStyle() != null && ctx.blockY() >= c.hallFloor() && ctx.blockY() < c.hallTop()) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
         // A cave route and the rock beside it stay dry from its floor up: the aquifer filled vanilla caves beside Mt. Moon's

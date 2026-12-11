@@ -187,6 +187,7 @@ public final class Columns {
         double shellTop = Double.NaN;
         Waterfall fall = null;
         Crater crater = null;
+        GridCave grid = null;
         double pillarD = Double.NaN, pillarR = Double.NaN, poolTop = Double.NaN;
 
         Scan(int x, int z, boolean surfaceOnly, boolean offshore) {
@@ -209,6 +210,10 @@ public final class Columns {
                 case 6 -> pad(ref);
                 case 5 -> lake(ref);
                 case 14 -> fall = host.waterfalls.get(ref[1]);
+                case 16 -> {   // where two caves' areas overlap, the nearer
+                    GridCave gc = host.grids.get(ref[1]);
+                    if (!surfaceOnly && gc.known() && gc != grid && (grid == null || gc.nearness(x, z) > grid.nearness(x, z))) grid = gc;
+                }
                 case 15 -> crater = host.craters.get(ref[1]);
                 default -> river(ref);
             }
@@ -329,6 +334,7 @@ public final class Columns {
             int s = ref[2];
             double[] p = project(t.px[s], t.pz[s], t.px[s + 1], t.pz[s + 1], x, z);
             double sArc = t.ps[s] + (t.ps[s + 1] - t.ps[s]) * p[1];
+            if (t.grid != null && t.grid.standsIn(t, sArc)) return;   // C-31
             if (p[0] < tunnelD) {
                 // the cave route this one displaces stays known as the second (where two routes cross)
                 if (tunnel2 == t) { tunnel2 = null; tunnel2D = Double.MAX_VALUE; }
@@ -685,6 +691,7 @@ public final class Columns {
         void apron() {
             // The approach fades out into a town's ring instead of stopping at its core in a wall (9 blocks at Hearthome).
             if (town != null) apronW *= 1 - Math.max(0, Math.min(1, townRaw));
+            apronW *= 1 - roadCore;   // nor does it ever cut into a route beside it
             if (apronW > 0 && Double.isNaN(water) && !(town != null && townRaw >= 0.999) && roadCore < 0.999) {
                 // In front of a cave mouth the ground is levelled to the mouth's floor (cut through a bump, filled over a dip),
                 // so the mouth always opens onto walkable ground (playtest 2026-12-01: mouths blocked by the slope in front).
@@ -774,7 +781,7 @@ public final class Columns {
 
         /** Nothing here shapes, carves or caps the column. */
         boolean empty() {
-            return flatW <= 0 && tunnel == null && road == null && cavern == null && hallStyle == null && Double.isNaN(capY);
+            return flatW <= 0 && tunnel == null && road == null && cavern == null && hallStyle == null && Double.isNaN(capY) && grid == null;
         }
 
         /**
@@ -821,7 +828,7 @@ public final class Columns {
                     hallStyle, hallFloor, hallTop, hallOpen, hallClear, capY, hallOwner,
                     crossing ? tunnel2 : null, tunnel2D,
                     crossing ? host.caveWork.tunnelFloor(tunnel2, tunnel2S) : Double.NaN,
-                    shellTop, pillarD, pillarR, poolTop);
+                    shellTop, pillarD, pillarR, poolTop, grid);
         }
     }
 }

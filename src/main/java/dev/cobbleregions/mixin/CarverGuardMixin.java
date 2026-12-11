@@ -49,6 +49,11 @@ public abstract class CarverGuardMixin {
             // the rock shell over a cave route's arch or a natural chamber's roof: no carver cuts a skylight through it
             // and a cave route's whole cross-section, floor to shell: a carver crossing Mt. Moon's route cut away the plug
             // over a shallow stretch
+            if (c.grid() != null && c.grid().known()) for (int y = minY; y <= maxY; y++) {   // a map-drawn cave and the rock round it
+                if (c.gridAt(x, y, z) == dev.cobbleregions.world.GridCave.NATURAL && c.grid().solid(x, y, z) < dev.cobbleregions.world.GridCave.NO_CARVER) continue;
+                if (mask == null) mask = proto.getOrCreateCarvingMask(step);
+                mask.set(x, y, z);
+            }
             boolean route = c.tunnel() != null && c.tunnel().isCave() && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 2;
             if (c.hallStyle() != null || route) {
                 int lo = route ? (int) Math.floor(c.tunnelFloor()) - 2 : (int) Math.floor(c.hallTop()) - 1;

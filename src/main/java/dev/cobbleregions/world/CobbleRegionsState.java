@@ -239,6 +239,16 @@ public final class CobbleRegionsState {
                                 (long) r[0], (long) r[1], cfg, structReg, setReg);
                     }
                 }
+                for (GridCave gc : lm.places.grids) for (int i = 0; i < gc.ruins.size(); i++) {   // a map-drawn cave's ruins (C-31)
+                    GridCave.Ruin r = gc.ruins.get(i);
+                    if (r.what().startsWith("template=")) continue;   // gen/GridCaves builds it
+                    // its bottom layer is the ground it stands on
+                    String[] what = r.what().split("@");   // id@sink: a dungeon dug that far under the floor
+                    int sink = what.length > 1 ? Integer.parseInt(what[1]) : 0;
+                    Request rq = new Request(gc.name + " ruin " + (i + 1), List.of(what[0]), List.of(), () -> gc.ruinY(r) - 1 - sink);
+                    placements.put(rq, new Placement(null, 0, List.of(), true, (int) Math.floor(r.x()), (int) Math.floor(r.z()), r.wide() >= r.deep() ? 0 : 1));
+                    addRequest(rq, (long) r.x(), (long) r.z(), cfg, structReg, setReg);
+                }
                 for (Trail tr : lm.places.trails) {   // a ruin in each natural cave's grottos (C-04)
                     if (!tr.grotto || tr.ruin.isEmpty()) continue;
                     Places p = lm.places;

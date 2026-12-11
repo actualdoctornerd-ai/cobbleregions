@@ -306,9 +306,11 @@ CAVERN_REPLACED = {
 # the given side (N/S/E/W), keeps heading that way (stepping aside onto the lowest free tile), and comes out at the
 # first tile that is next to a town or route, or at or below elevation `exit_level`, at most `max_len` tiles long (playtest 2026-12-01: "There should be a cave
 # route that leads to this specific legendary location"; the maintainer: "coming in from the south").
+# `up` adds the passage up to the site from the top door of a cavern drawn as a map, its mouth on the given side.
 SUMMIT_SITES = {'cobbleverse:spear_pillar': {'search': 10, 'radius': 2, 'level': 9, 'town_clear': 4, 'pad': 64, 'blend': 24,
                                              'cave': {'name': 'Mt. Coronet / Spear Pillar path', 'side': 'S',
-                                                      'exit_level': 6, 'max_len': 16}}}
+                                                      'exit_level': 6, 'max_len': 16},
+                                             'up': {'cavern': 'Mt. Coronet', 'side': 'N'}}}
 
 # Padded landmarks whose template has a basement or a raised floor: set by the floor at their front door
 # (`anchor: entrance`, found from the installed template by world/StructureReference), not by the template bottom.

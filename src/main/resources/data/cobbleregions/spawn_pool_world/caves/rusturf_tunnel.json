@@ -8,8 +8,8 @@
    "type": "pokemon",
    "pokemon": "whismur",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 100.0,
+   "level": "10-24",
+   "weight": 60.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -23,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "loudred",
    "bucket": "common",
-   "level": "20-39",
-   "weight": 45.0,
+   "level": "10-30",
+   "weight": 27.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -38,8 +38,158 @@
    "type": "pokemon",
    "pokemon": "exploud",
    "bucket": "common",
-   "level": "40-49",
-   "weight": 20.25,
+   "level": "10-30",
+   "weight": 12.15,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-zubat",
+   "type": "pokemon",
+   "pokemon": "zubat",
+   "bucket": "common",
+   "level": "10-26",
+   "weight": 15.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-golbat",
+   "type": "pokemon",
+   "pokemon": "golbat",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 6.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-crobat",
+   "type": "pokemon",
+   "pokemon": "crobat",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 3.04,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-makuhita",
+   "type": "pokemon",
+   "pokemon": "makuhita",
+   "bucket": "common",
+   "level": "10-28",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-hariyama",
+   "type": "pokemon",
+   "pokemon": "hariyama",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-geodude",
+   "type": "pokemon",
+   "pokemon": "geodude",
+   "bucket": "common",
+   "level": "10-29",
+   "weight": 12.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-graveler",
+   "type": "pokemon",
+   "pokemon": "graveler",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 5.4,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-golem",
+   "type": "pokemon",
+   "pokemon": "golem",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 2.43,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-nosepass",
+   "type": "pokemon",
+   "pokemon": "nosepass",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-probopass",
+   "type": "pokemon",
+   "pokemon": "probopass",
+   "bucket": "common",
+   "level": "10-30",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -52,9 +202,9 @@
    "id": "rusturf_tunnel-aron",
    "type": "pokemon",
    "pokemon": "aron",
-   "bucket": "common",
-   "level": "20-33",
-   "weight": 50.0,
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 10.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -67,9 +217,9 @@
    "id": "rusturf_tunnel-lairon",
    "type": "pokemon",
    "pokemon": "lairon",
-   "bucket": "common",
-   "level": "32-43",
-   "weight": 22.5,
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -82,9 +232,9 @@
    "id": "rusturf_tunnel-aggron",
    "type": "pokemon",
    "pokemon": "aggron",
-   "bucket": "common",
-   "level": "42-53",
-   "weight": 10.12,
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 2.03,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -94,12 +244,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-woobat",
+   "id": "rusturf_tunnel-nincada",
    "type": "pokemon",
-   "pokemon": "woobat",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 50.0,
+   "pokemon": "nincada",
+   "bucket": "uncommon",
+   "level": "10-24",
+   "weight": 8.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -109,12 +259,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-swoobat",
+   "id": "rusturf_tunnel-ninjask",
    "type": "pokemon",
-   "pokemon": "swoobat",
-   "bucket": "common",
-   "level": "27-43",
-   "weight": 22.5,
+   "pokemon": "ninjask",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 3.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -124,12 +274,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-nacli",
+   "id": "rusturf_tunnel-skitty",
    "type": "pokemon",
-   "pokemon": "nacli",
-   "bucket": "common",
-   "level": "20-28",
-   "weight": 50.0,
+   "pokemon": "skitty",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 4.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -139,12 +289,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-naclstack",
+   "id": "rusturf_tunnel-delcatty",
    "type": "pokemon",
-   "pokemon": "naclstack",
-   "bucket": "common",
-   "level": "24-36",
-   "weight": 22.5,
+   "pokemon": "delcatty",
+   "bucket": "uncommon",
+   "level": "10-30",
+   "weight": 1.8,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -154,12 +304,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-garganacl",
+   "id": "rusturf_tunnel-sableye",
    "type": "pokemon",
-   "pokemon": "garganacl",
-   "bucket": "common",
-   "level": "38-50",
-   "weight": 10.12,
+   "pokemon": "sableye",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -169,12 +319,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-drilbur",
+   "id": "rusturf_tunnel-mawile",
    "type": "pokemon",
-   "pokemon": "drilbur",
-   "bucket": "common",
-   "level": "20-33",
-   "weight": 50.0,
+   "pokemon": "mawile",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 5.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"
@@ -184,12 +334,267 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "rusturf_tunnel-excadrill",
+   "id": "rusturf_tunnel-trapinch",
    "type": "pokemon",
-   "pokemon": "excadrill",
-   "bucket": "common",
-   "level": "31-51",
-   "weight": 22.5,
+   "pokemon": "trapinch",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-vibrava",
+   "type": "pokemon",
+   "pokemon": "vibrava",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-flygon",
+   "type": "pokemon",
+   "pokemon": "flygon",
+   "bucket": "rare",
+   "level": "10-30",
+   "weight": 0.81,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-bagon",
+   "type": "pokemon",
+   "pokemon": "bagon",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-shelgon",
+   "type": "pokemon",
+   "pokemon": "shelgon",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-salamence",
+   "type": "pokemon",
+   "pokemon": "salamence",
+   "bucket": "ultra-rare",
+   "level": "10-30",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-exploud-alpha",
+   "type": "pokemon",
+   "pokemon": "exploud alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-hariyama-alpha",
+   "type": "pokemon",
+   "pokemon": "hariyama alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-probopass-alpha",
+   "type": "pokemon",
+   "pokemon": "probopass alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-aggron-alpha",
+   "type": "pokemon",
+   "pokemon": "aggron alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-ninjask-alpha",
+   "type": "pokemon",
+   "pokemon": "ninjask alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-delcatty-alpha",
+   "type": "pokemon",
+   "pokemon": "delcatty alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-sableye-alpha",
+   "type": "pokemon",
+   "pokemon": "sableye alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-mawile-alpha",
+   "type": "pokemon",
+   "pokemon": "mawile alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-flygon-alpha",
+   "type": "pokemon",
+   "pokemon": "flygon alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/rusturf_tunnel"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "rusturf_tunnel-salamence-alpha",
+   "type": "pokemon",
+   "pokemon": "salamence alpha=true",
+   "bucket": "boss",
+   "level": "27-30",
+   "weight": 1.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/rusturf_tunnel"

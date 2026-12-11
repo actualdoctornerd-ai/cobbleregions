@@ -582,6 +582,7 @@ public final class RouteNetwork {
                     double[] q = project(to.px[k], to.pz[k], to.px[k + 1], to.pz[k + 1], mx, mz);
                     if (q[0] < bd) { bd = q[0]; near = new double[]{to.px[k] + (to.px[k + 1] - to.px[k]) * q[1], to.pz[k] + (to.pz[k + 1] - to.pz[k]) * q[1]}; }
                 }
+                if (atA) t.besideA = to; else t.besideB = to;
                 if (near == null || bd > SPUR_REACH) {
                     CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} is {} blocks from {}; no side road", t.name, atA ? "A" : "B", (int) bd, to.name);
                     continue;

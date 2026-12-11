@@ -391,6 +391,7 @@ Newer-generation additions: Roggenrola (rocky, dazzling), Cryogonal (icy), Toeds
   - rare: Vanillite+ 5, Snom+ 5, Frigibax+ 5, Cubchoo+ 5
 
 ### Mt. Moon
+(Replaced by the table in `tools/gen_cave_biomes.py`, `EXACT`: P-24.)
 - **Cave floor:**
   - common: Zubat 40, Geodude 32, Sandshrew 20
   - uncommon: Paras 10, Sandslash 5, Clefairy 5
@@ -430,6 +431,7 @@ Newer-generation additions: Roggenrola (rocky, dazzling), Cryogonal (icy), Toeds
 - one-offs, not spawned: Golbat, Tentacool, Tentacruel
 
 ### Oreburgh Gate
+(Replaced by the table in `tools/gen_cave_biomes.py`, `EXACT`: P-24.)
 - **Cave floor:**
   - common: Zubat 48, Psyduck 35
   - uncommon: Geodude 15

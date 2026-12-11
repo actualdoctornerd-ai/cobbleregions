@@ -8,8 +8,8 @@
    "type": "pokemon",
    "pokemon": "zubat",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 31.0,
+   "level": "20-26",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -23,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 13.95,
+   "level": "20-40",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -38,8 +38,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 6.28,
+   "level": "20-40",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -54,7 +54,7 @@
    "pokemon": "geodude",
    "bucket": "common",
    "level": "20-29",
-   "weight": 20.0,
+   "weight": 28.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -68,8 +68,8 @@
    "type": "pokemon",
    "pokemon": "graveler",
    "bucket": "common",
-   "level": "25-39",
-   "weight": 9.0,
+   "level": "20-40",
+   "weight": 12.6,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -83,8 +83,8 @@
    "type": "pokemon",
    "pokemon": "golem",
    "bucket": "common",
-   "level": "35-50",
-   "weight": 4.05,
+   "level": "20-40",
+   "weight": 5.67,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -98,8 +98,8 @@
    "type": "pokemon",
    "pokemon": "machop",
    "bucket": "common",
-   "level": "20-31",
-   "weight": 18.0,
+   "level": "20-32",
+   "weight": 25.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -113,8 +113,8 @@
    "type": "pokemon",
    "pokemon": "machoke",
    "bucket": "common",
-   "level": "28-41",
-   "weight": 8.1,
+   "level": "20-40",
+   "weight": 11.25,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -128,8 +128,8 @@
    "type": "pokemon",
    "pokemon": "machamp",
    "bucket": "common",
-   "level": "38-51",
-   "weight": 3.65,
+   "level": "20-40",
+   "weight": 5.06,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -143,8 +143,8 @@
    "type": "pokemon",
    "pokemon": "rattata",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 11.0,
+   "level": "20-24",
+   "weight": 6.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -158,128 +158,8 @@
    "type": "pokemon",
    "pokemon": "raticate",
    "bucket": "common",
-   "level": "20-41",
-   "weight": 4.95,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-timburr",
-   "type": "pokemon",
-   "pokemon": "timburr",
-   "bucket": "common",
-   "level": "20-29",
-   "weight": 10.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-gurdurr",
-   "type": "pokemon",
-   "pokemon": "gurdurr",
-   "bucket": "common",
-   "level": "25-41",
-   "weight": 4.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-conkeldurr",
-   "type": "pokemon",
-   "pokemon": "conkeldurr",
-   "bucket": "common",
-   "level": "36-51",
-   "weight": 2.03,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-throh",
-   "type": "pokemon",
-   "pokemon": "throh",
-   "bucket": "rare",
-   "level": "20-47",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-sawk",
-   "type": "pokemon",
-   "pokemon": "sawk",
-   "bucket": "rare",
-   "level": "20-47",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-roggenrola",
-   "type": "pokemon",
-   "pokemon": "roggenrola",
-   "bucket": "rare",
-   "level": "20-28",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-boldore",
-   "type": "pokemon",
-   "pokemon": "boldore",
-   "bucket": "rare",
-   "level": "25-39",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-gigalith",
-   "type": "pokemon",
-   "pokemon": "gigalith",
-   "bucket": "rare",
-   "level": "35-52",
-   "weight": 1.01,
+   "level": "20-40",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -292,24 +172,9 @@
    "id": "mt_mortar-azurill",
    "type": "pokemon",
    "pokemon": "azurill",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "mt_mortar-marill",
-   "type": "pokemon",
-   "pokemon": "marill",
-   "bucket": "rare",
-   "level": "20-25",
-   "weight": 2.25,
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 4.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -322,8 +187,263 @@
    "id": "mt_mortar-azumarill",
    "type": "pokemon",
    "pokemon": "azumarill",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-onix",
+   "type": "pokemon",
+   "pokemon": "onix",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-steelix",
+   "type": "pokemon",
+   "pokemon": "steelix",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-cubone",
+   "type": "pokemon",
+   "pokemon": "cubone",
+   "bucket": "uncommon",
+   "level": "20-32",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-marowak",
+   "type": "pokemon",
+   "pokemon": "marowak",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-teddiursa",
+   "type": "pokemon",
+   "pokemon": "teddiursa",
+   "bucket": "uncommon",
+   "level": "20-34",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-ursaring",
+   "type": "pokemon",
+   "pokemon": "ursaring",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-ursaluna",
+   "type": "pokemon",
+   "pokemon": "ursaluna",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 1.22,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-tyrogue",
+   "type": "pokemon",
+   "pokemon": "tyrogue",
    "bucket": "rare",
-   "level": "20-42",
+   "level": "20-24",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-hitmonchan",
+   "type": "pokemon",
+   "pokemon": "hitmonchan",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 0.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-hitmonlee",
+   "type": "pokemon",
+   "pokemon": "hitmonlee",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 0.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-hitmontop",
+   "type": "pokemon",
+   "pokemon": "hitmontop",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 0.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-heracross",
+   "type": "pokemon",
+   "pokemon": "heracross",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-gligar",
+   "type": "pokemon",
+   "pokemon": "gligar",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-gliscor",
+   "type": "pokemon",
+   "pokemon": "gliscor",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-larvitar",
+   "type": "pokemon",
+   "pokemon": "larvitar",
+   "bucket": "ultra-rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "20-40",
    "weight": 1.01,
    "condition": {
     "biomes": [
@@ -334,70 +454,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "mt_mortar-goldeen-water",
-   "type": "pokemon",
-   "pokemon": "goldeen",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 90.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "mt_mortar-goldeen-rod",
-   "type": "pokemon",
-   "pokemon": "goldeen",
-   "bucket": "common",
-   "level": "20-32",
-   "weight": 90.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
-   "id": "mt_mortar-seaking-water",
-   "type": "pokemon",
-   "pokemon": "seaking",
-   "bucket": "common",
-   "level": "33-45",
-   "weight": 40.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "submerged"
-  },
-  {
-   "id": "mt_mortar-seaking-rod",
-   "type": "pokemon",
-   "pokemon": "seaking",
-   "bucket": "common",
-   "level": "33-45",
-   "weight": 40.5,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/mt_mortar"
-    ]
-   },
-   "spawnablePositionType": "fishing"
-  },
-  {
    "id": "mt_mortar-magikarp-water",
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 85.0,
+   "level": "20-24",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -411,8 +473,8 @@
    "type": "pokemon",
    "pokemon": "magikarp",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 85.0,
+   "level": "20-24",
+   "weight": 40.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -425,8 +487,8 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 38.25,
+   "level": "20-40",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
@@ -440,14 +502,706 @@
    "type": "pokemon",
    "pokemon": "gyarados",
    "bucket": "common",
-   "level": "20-54",
-   "weight": 38.25,
+   "level": "20-40",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/mt_mortar"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-goldeen-water",
+   "type": "pokemon",
+   "pokemon": "goldeen",
+   "bucket": "common",
+   "level": "20-37",
+   "weight": 35.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-goldeen-rod",
+   "type": "pokemon",
+   "pokemon": "goldeen",
+   "bucket": "common",
+   "level": "20-37",
+   "weight": 35.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-seaking-water",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 15.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-seaking-rod",
+   "type": "pokemon",
+   "pokemon": "seaking",
+   "bucket": "common",
+   "level": "20-40",
+   "weight": 15.75,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-poliwag-water",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "uncommon",
+   "level": "20-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-poliwag-rod",
+   "type": "pokemon",
+   "pokemon": "poliwag",
+   "bucket": "uncommon",
+   "level": "20-29",
+   "weight": 10.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-poliwhirl-water",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-poliwhirl-rod",
+   "type": "pokemon",
+   "pokemon": "poliwhirl",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 4.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-poliwrath-water",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-poliwrath-rod",
+   "type": "pokemon",
+   "pokemon": "poliwrath",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-politoed-water",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-politoed-rod",
+   "type": "pokemon",
+   "pokemon": "politoed",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-psyduck-water",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "uncommon",
+   "level": "20-37",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-psyduck-rod",
+   "type": "pokemon",
+   "pokemon": "psyduck",
+   "bucket": "uncommon",
+   "level": "20-37",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-golduck-water",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-golduck-rod",
+   "type": "pokemon",
+   "pokemon": "golduck",
+   "bucket": "uncommon",
+   "level": "20-40",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-chinchou-water",
+   "type": "pokemon",
+   "pokemon": "chinchou",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-chinchou-rod",
+   "type": "pokemon",
+   "pokemon": "chinchou",
+   "bucket": "rare",
+   "level": "20-31",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-lanturn-water",
+   "type": "pokemon",
+   "pokemon": "lanturn",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-lanturn-rod",
+   "type": "pokemon",
+   "pokemon": "lanturn",
+   "bucket": "rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-dratini-water",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-dratini-rod",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "20-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "20-40",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "mt_mortar-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-golem-alpha",
+   "type": "pokemon",
+   "pokemon": "golem alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-machamp-alpha",
+   "type": "pokemon",
+   "pokemon": "machamp alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-raticate-alpha",
+   "type": "pokemon",
+   "pokemon": "raticate alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-azumarill-alpha",
+   "type": "pokemon",
+   "pokemon": "azumarill alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-steelix-alpha",
+   "type": "pokemon",
+   "pokemon": "steelix alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-marowak-alpha",
+   "type": "pokemon",
+   "pokemon": "marowak alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-ursaluna-alpha",
+   "type": "pokemon",
+   "pokemon": "ursaluna alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-hitmonchan-alpha",
+   "type": "pokemon",
+   "pokemon": "hitmonchan alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 0.67,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-hitmonlee-alpha",
+   "type": "pokemon",
+   "pokemon": "hitmonlee alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 0.67,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-hitmontop-alpha",
+   "type": "pokemon",
+   "pokemon": "hitmontop alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 0.67,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-heracross-alpha",
+   "type": "pokemon",
+   "pokemon": "heracross alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-gliscor-alpha",
+   "type": "pokemon",
+   "pokemon": "gliscor alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "mt_mortar-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-seaking-alpha",
+   "type": "pokemon",
+   "pokemon": "seaking alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-poliwrath-alpha",
+   "type": "pokemon",
+   "pokemon": "poliwrath alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 1.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-politoed-alpha",
+   "type": "pokemon",
+   "pokemon": "politoed alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 1.5,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-golduck-alpha",
+   "type": "pokemon",
+   "pokemon": "golduck alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-lanturn-alpha",
+   "type": "pokemon",
+   "pokemon": "lanturn alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "mt_mortar-dragonite-alpha",
+   "type": "pokemon",
+   "pokemon": "dragonite alpha=true",
+   "bucket": "boss",
+   "level": "37-40",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/mt_mortar"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

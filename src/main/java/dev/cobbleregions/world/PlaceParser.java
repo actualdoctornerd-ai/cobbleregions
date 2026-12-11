@@ -102,6 +102,13 @@ public final class PlaceParser {
             List<String> st = o.has("structure") && !o.get("structure").isJsonNull() ? options(o.get("structure")) : List.of();
             Cavern cav = new Cavern(name, str(o, "style", "stone"), st, member, sx / n, sz / n,
                     Math.max(6, num(o, "depth", 30)), Math.max(5, num(o, "height", 12)));
+            if (o.has("grid")) {   // C-31: drawn as a map
+                JsonArray mv = arr(o, "gridMove");
+                cav.grid = GridCave.load(name, cav.style, str(o, "grid", ""), cav.cx + (mv.size() > 0 ? mv.get(0).getAsDouble() : 0), cav.cz + (mv.size() > 1 ? mv.get(1).getAsDouble() : 0), true);
+                host.grids.add(cav.grid);
+                host.drawn.add(cav);
+                continue;
+            }
             cav.sink = (int) num(o, "sink", 0);
             cav.ruin = str(o, "ruin", null);
             cav.open = o.has("open") && o.get("open").getAsBoolean();
@@ -165,6 +172,9 @@ public final class PlaceParser {
         }
     }
 
+    /** Half the width of the passages into a map-drawn cave, whose own tunnels are narrower than a cave route. */
+    private static final double GRID_PASSAGE = 6;
+
     /** Part of the constructor: the places file's "caves". */
     void parseCaves(JsonObject places, String placesName) {
         for (JsonElement e : arr(places, "caves")) {
@@ -180,13 +190,145 @@ public final class PlaceParser {
                     nx[0], nz[0], nx[nx.length - 1], nz[nz.length - 1]);
             t.cave = true;
             t.ruin = str(o, "ruin", null);
+            t.climb = num(o, "climb", 0);
+            if (o.has("grid")) {   // C-31: a cave drawn as a map, between the route's mouths
+                t.grid = GridCave.load(name, t.style, str(o, "grid", ""), (t.ax + t.bx) / 2, (t.az + t.bz) / 2, false);
+                double[][] l = t.grid.line(t.ax, t.az, t.bx, t.bz);
+                t.px = l[0]; t.pz = l[1]; t.ps = l[2];
+                t.halfWidth = GRID_PASSAGE;
+                host.grids.add(t.grid);
+            }
             t.lone = o.has("noRoad");
             if (!o.has("noRoad")) t.toward = str(o, "toward", null);
             t.endA = host.routeWork.cavernAt(path.get(0));
             t.endB = host.routeWork.cavernAt(path.get(path.size() - 1));
+            drawnPassage(t, path, t.endA == null, t.endB == null);
             host.tunnels.add(t);
             for (int[] rc : path) host.owner[rc[0] * host.lm.cols + rc[1]] = host.owner[rc[0] * host.lm.cols + rc[1]] == null ? t : host.owner[rc[0] * host.lm.cols + rc[1]];
         }
+        for (Cavern c : host.drawn) placeDrawn(c);
+    }
+
+    /** A passage into a cavern drawn as a map (C-31) runs from that map's next door straight to its mouth. */
+    private void drawnPassage(Tunnel t, List<int[]> path, boolean a, boolean b) {
+        for (Cavern c : host.drawn) for (boolean atA : new boolean[]{true, false}) {
+            int[] rc = path.get(atA ? 0 : path.size() - 1);
+            int[] far = path.get(atA ? path.size() - 1 : 0);
+            // the cave's end: on its tiles, or (its first tiles lay in a town, and were cut) the end of its own passage nearer its middle
+            boolean here = c.member[rc[0] * host.lm.cols + rc[1]] || !c.member[far[0] * host.lm.cols + far[1]] && t.name.startsWith(c.name + " entrance")
+                    && Math.hypot(host.cx(rc[1]) - c.cx, host.cz(rc[0]) - c.cz) < Math.hypot(host.cx(far[1]) - c.cx, host.cz(far[0]) - c.cz);
+            if (t.grid != null || !here || !(atA ? a : b)) continue;
+            int in = 0;
+            for (Tunnel o : host.tunnels) if (o.grid == c.grid) in++;
+            if (in >= c.grid.doors.size()) { CobbleRegions.LOG.warn("[Cobble Regions] {}: no door of {}'s map left for {}", host.lm.name, c.name, t.name); return; }
+            t.grid = c.grid; t.door = c.grid.doors.get(in);
+            passageTo(c, t, atA);
+            t.halfWidth = GRID_PASSAGE;
+        }
+    }
+
+    /** Its passage from the door of its map to its mouth, the door at its end A or B. */
+    private void passageTo(Cavern c, Tunnel t, boolean atA) {
+        Cavern end = new Cavern(c.name, c.style, List.of(), c.member, c.grid.doorX(t.door), c.grid.doorZ(t.door), c.depth, c.height);
+        end.grid = c.grid; end.door = t.door;
+        double[][] l = c.grid.passageLine(t.door, atA ? t.bx : t.ax, atA ? t.bz : t.az, atA);
+        t.px = l[0]; t.pz = l[1]; t.ps = l[2];
+        if (atA) { t.endA = end; t.ax = end.cx; t.az = end.cz; } else { t.endB = end; t.bx = end.cx; t.bz = end.cz; }
+    }
+
+    /** The way in to a drawn cave, in blocks: far enough to walk down to it, and no further. */
+    private static final double WAY_IN = 100;
+    /** Squares the size of which drawn caves are kept off each other by, in blocks, and how many lie between two. */
+    private static final int LOT = 8, LOTS_APART = 3;
+    private static long lot(double x, double z) { return (long) Math.floor(x / LOT) << 32 ^ ((long) Math.floor(z / LOT) & 0xFFFFFFFFL); }
+
+    /**
+     * A drawn cave lies by its mouths, wherever the map puts the cave (playtest 2026-12-10: "if its just to get to a
+     * single entrance cave then it should not be too long", "its fine to move caves around if it makes the tunnels the
+     * appropriate length"): the spot, clear of
+     * other caves, with the door for each mouth that make its passages as long as they must be and no longer.
+     */
+    private void placeDrawn(Cavern c) {
+        GridCave g = c.grid;
+        List<Tunnel> in = new ArrayList<>();
+        for (Tunnel t : host.tunnels) if (t.grid == g) in.add(t);
+        if (in.isEmpty()) return;
+        java.util.Set<Long> taken = new java.util.HashSet<>();
+        for (GridCave o : host.grids) if (o != g) for (double[] q : o.squares(0)) take(taken, q[0], q[1], LOTS_APART);
+        for (Tunnel o : host.tunnels) if (!in.contains(o)) for (int i = 0; i < o.px.length; i++) take(taken, o.px[i], o.pz[i], LOTS_APART);
+        for (Cavern o : host.caverns) for (int i = 0; i < o.member.length; i++) if (o.member[i])
+            for (int dx = 0; dx < host.lm.cell; dx += LOT) for (int dz = 0; dz < host.lm.cell; dz += LOT)
+                take(taken, host.cx(i % host.lm.cols) - host.lm.cell / 2.0 + dx, host.cz(i / host.lm.cols) - host.lm.cell / 2.0 + dz, 1);
+        List<double[]> room = g.squares(0);
+        List<GridCave.Door> ds = g.doors;
+        int n = in.size();
+        double[][] mouth = new double[n][];
+        for (int k = 0; k < n; k++) mouth[k] = in.get(k).endA != null ? new double[]{in.get(k).bx, in.get(k).bz} : new double[]{in.get(k).ax, in.get(k).az};
+        record Spot(double cost, int dx, int dz, int[] doors) { }
+        List<Spot> spots = new ArrayList<>();
+        for (int d0 = 0; d0 < ds.size(); d0++) for (int d1 = 0; d1 < (n > 1 ? ds.size() : 1); d1++) {
+            if (n > 1 && d0 == d1) continue;
+            int[] use = n > 1 ? new int[]{d0, d1} : new int[]{d0};
+            for (double far = 60; far < 900; far += 15) for (int a = 0; a < 48; a++) {
+                int dx = (int) Math.round(mouth[0][0] + far * Math.cos(a * Math.PI / 24) - g.doorX(ds.get(d0)));
+                int dz = (int) Math.round(mouth[0][1] + far * Math.sin(a * Math.PI / 24) - g.doorZ(ds.get(d0)));
+                double cost = 0.02 * Math.hypot(dx, dz);
+                for (int k = 0; k < n; k++) {
+                    GridCave.Door d = ds.get(use[k]);
+                    double need = WAY_IN + g.above(d) + 2 * in.get(k).climb, len = Math.hypot(g.doorX(d) + dx - mouth[k][0], g.doorZ(d) + dz - mouth[k][1]);
+                    cost += len < need ? 5 * (need - len) : len - need;
+                }
+                spots.add(new Spot(cost, dx, dz, use));
+            }
+        }
+        spots.sort(java.util.Comparator.comparingDouble(Spot::cost));
+        search:
+        for (Spot s : spots) {
+            int wet = 0;
+            for (double[] q : room) {
+                if (taken.contains(lot(q[0] + s.dx, q[1] + s.dz))) continue search;
+                int[] rc = host.lm.rowCol(q[0] + s.dx, q[1] + s.dz);
+                if (rc == null || host.lm.cellAtRC(rc[0], rc[1]) == null || !host.lm.cellAtRC(rc[0], rc[1]).isLand()) wet++;
+            }
+            if (wet > room.size() / 4 && wet > wetNow(room)) continue;
+            for (int k = 0; k < n; k++) {   // nor may its passages run into another cave
+                GridCave.Door d = ds.get(s.doors[k]);
+                double x = g.doorX(d) + s.dx, z = g.doorZ(d) + s.dz, len = Math.hypot(mouth[k][0] - x, mouth[k][1] - z);
+                for (double q = 0; q < len - 60; q += LOT) if (taken.contains(lot(x + (mouth[k][0] - x) * q / len, z + (mouth[k][1] - z) * q / len))) continue search;
+            }
+            for (int k = 0; k < n; k++) if (cuts(g, ds.get(s.doors[k]), mouth[k][0] - s.dx, mouth[k][1] - s.dz)) continue search;
+            GridCave at = g.moved(s.dx, s.dz);
+            host.grids.set(host.grids.indexOf(g), at);
+            c.grid = at; c.cx += s.dx; c.cz += s.dz;
+            for (int k = 0; k < n; k++) {
+                Tunnel t = in.get(k);
+                t.grid = at; t.door = at.doors.get(s.doors[k]);
+                passageTo(c, t, t.endA != null);
+            }
+            return;
+        }
+        CobbleRegions.LOG.warn("[Cobble Regions] {}: no room for {} by its mouths; left where the map has it", host.lm.name, c.name);
+    }
+
+    private static void take(java.util.Set<Long> taken, double x, double z, int by) {
+        for (int dx = -by; dx <= by; dx++) for (int dz = -by; dz <= by; dz++) taken.add(lot(x + dx * LOT, z + dz * LOT));
+    }
+
+    /** How much of a cave, where the map has it, lies under water. */
+    private int wetNow(List<double[]> room) {
+        int wet = 0;
+        for (double[] q : room) { int[] rc = host.lm.rowCol(q[0], q[1]); if (rc == null || host.lm.cellAtRC(rc[0], rc[1]) == null || !host.lm.cellAtRC(rc[0], rc[1]).isLand()) wet++; }
+        return wet;
+    }
+
+    /** Whether a straight passage from a door to a mouth would run through the cave's own rooms, the door's floor or higher. */
+    private static boolean cuts(GridCave g, GridCave.Door d, double mx, double mz) {
+        double x = g.doorX(d), z = g.doorZ(d), len = Math.hypot(mx - x, mz - z);
+        for (double[] q : g.squares(d.floor())) {
+            double along = ((q[0] - x) * (mx - x) + (q[1] - z) * (mz - z)) / len, off = Math.abs((q[0] - x) * (mz - z) - (q[1] - z) * (mx - x)) / len;
+            if (along > 20 && along < len && off < GRID_PASSAGE + 5) return true;
+        }
+        return false;
     }
 
     /**

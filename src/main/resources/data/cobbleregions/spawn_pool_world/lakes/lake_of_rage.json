@@ -340,11 +340,11 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "lake_of_rage-azurill-water",
+   "id": "lake_of_rage-slowpoke-water",
    "type": "pokemon",
-   "pokemon": "azurill",
+   "pokemon": "slowpoke",
    "bucket": "rare",
-   "level": "20-25",
+   "level": "20-32",
    "weight": 6.0,
    "condition": {
     "biomes": [
@@ -354,11 +354,11 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "lake_of_rage-azurill-rod",
+   "id": "lake_of_rage-slowpoke-rod",
    "type": "pokemon",
-   "pokemon": "azurill",
+   "pokemon": "slowpoke",
    "bucket": "rare",
-   "level": "20-25",
+   "level": "20-32",
    "weight": 6.0,
    "condition": {
     "biomes": [
@@ -368,12 +368,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "lake_of_rage-marill-water",
+   "id": "lake_of_rage-slowbro-water",
    "type": "pokemon",
-   "pokemon": "marill",
+   "pokemon": "slowbro",
    "bucket": "rare",
-   "level": "20-25",
-   "weight": 2.7,
+   "level": "37-49",
+   "weight": 1.35,
    "condition": {
     "biomes": [
      "cobbleregions:lake/lake_of_rage"
@@ -382,12 +382,12 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "lake_of_rage-marill-rod",
+   "id": "lake_of_rage-slowbro-rod",
    "type": "pokemon",
-   "pokemon": "marill",
+   "pokemon": "slowbro",
    "bucket": "rare",
-   "level": "20-25",
-   "weight": 2.7,
+   "level": "37-49",
+   "weight": 1.35,
    "condition": {
     "biomes": [
      "cobbleregions:lake/lake_of_rage"
@@ -396,12 +396,12 @@
    "spawnablePositionType": "fishing"
   },
   {
-   "id": "lake_of_rage-azumarill-water",
+   "id": "lake_of_rage-slowking-water",
    "type": "pokemon",
-   "pokemon": "azumarill",
+   "pokemon": "slowking",
    "bucket": "rare",
-   "level": "20-42",
-   "weight": 1.22,
+   "level": "37-49",
+   "weight": 1.35,
    "condition": {
     "biomes": [
      "cobbleregions:lake/lake_of_rage"
@@ -410,18 +410,144 @@
    "spawnablePositionType": "submerged"
   },
   {
-   "id": "lake_of_rage-azumarill-rod",
+   "id": "lake_of_rage-slowking-rod",
    "type": "pokemon",
-   "pokemon": "azumarill",
+   "pokemon": "slowking",
    "bucket": "rare",
-   "level": "20-42",
-   "weight": 1.22,
+   "level": "37-49",
+   "weight": 1.35,
    "condition": {
     "biomes": [
      "cobbleregions:lake/lake_of_rage"
     ]
    },
    "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "lake_of_rage-lapras-water",
+   "type": "pokemon",
+   "pokemon": "lapras",
+   "bucket": "rare",
+   "level": "29-54",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "lake_of_rage-lapras-rod",
+   "type": "pokemon",
+   "pokemon": "lapras",
+   "bucket": "rare",
+   "level": "29-54",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "lake_of_rage-dratini-water",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "lake_of_rage-dratini-rod",
+   "type": "pokemon",
+   "pokemon": "dratini",
+   "bucket": "ultra-rare",
+   "level": "20-30",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "lake_of_rage-dragonair-water",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "30-42",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "lake_of_rage-dragonair-rod",
+   "type": "pokemon",
+   "pokemon": "dragonair",
+   "bucket": "ultra-rare",
+   "level": "30-42",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "lake_of_rage-dragonite-water",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "submerged"
+  },
+  {
+   "id": "lake_of_rage-dragonite-rod",
+   "type": "pokemon",
+   "pokemon": "dragonite",
+   "bucket": "ultra-rare",
+   "level": "55-65",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "fishing"
+  },
+  {
+   "id": "lake_of_rage-gyarados-alpha",
+   "type": "pokemon",
+   "pokemon": "gyarados alpha=true",
+   "bucket": "boss",
+   "level": "52-55",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:lake/lake_of_rage"
+    ]
+   },
+   "spawnablePositionType": "submerged"
   }
  ]
 }

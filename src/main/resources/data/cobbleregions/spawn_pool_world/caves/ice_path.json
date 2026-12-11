@@ -8,8 +8,8 @@
    "type": "pokemon",
    "pokemon": "swinub",
    "bucket": "common",
-   "level": "20-25",
-   "weight": 40.0,
+   "level": "30-37",
+   "weight": 35.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -23,8 +23,8 @@
    "type": "pokemon",
    "pokemon": "piloswine",
    "bucket": "common",
-   "level": "33-45",
-   "weight": 18.0,
+   "level": "30-50",
+   "weight": 15.75,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -38,23 +38,8 @@
    "type": "pokemon",
    "pokemon": "mamoswine",
    "bucket": "common",
-   "level": "43-53",
-   "weight": 8.1,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/ice_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "ice_path-zubat",
-   "type": "pokemon",
-   "pokemon": "zubat",
-   "bucket": "common",
-   "level": "20-25",
-   "weight": 30.0,
+   "level": "30-50",
+   "weight": 7.09,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -68,8 +53,8 @@
    "type": "pokemon",
    "pokemon": "golbat",
    "bucket": "common",
-   "level": "22-46",
-   "weight": 13.5,
+   "level": "30-50",
+   "weight": 30.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -83,23 +68,8 @@
    "type": "pokemon",
    "pokemon": "crobat",
    "bucket": "common",
-   "level": "41-54",
-   "weight": 6.08,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/ice_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "ice_path-delibird",
-   "type": "pokemon",
-   "pokemon": "delibird",
-   "bucket": "common",
-   "level": "20-33",
-   "weight": 20.0,
+   "level": "30-50",
+   "weight": 13.5,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -113,8 +83,8 @@
    "type": "pokemon",
    "pokemon": "smoochum",
    "bucket": "common",
-   "level": "20-30",
-   "weight": 10.0,
+   "level": "30-34",
+   "weight": 8.1,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -128,8 +98,8 @@
    "type": "pokemon",
    "pokemon": "jynx",
    "bucket": "common",
-   "level": "30-46",
-   "weight": 4.5,
+   "level": "30-50",
+   "weight": 18.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -139,12 +109,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "ice_path-vanillite",
+   "id": "ice_path-delibird",
    "type": "pokemon",
-   "pokemon": "vanillite",
+   "pokemon": "delibird",
    "bucket": "common",
-   "level": "20-31",
-   "weight": 10.0,
+   "level": "30-50",
+   "weight": 15.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -154,12 +124,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "ice_path-vanillish",
+   "id": "ice_path-sneasel",
    "type": "pokemon",
-   "pokemon": "vanillish",
+   "pokemon": "sneasel",
    "bucket": "common",
-   "level": "35-40",
-   "weight": 4.5,
+   "level": "30-50",
+   "weight": 12.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -169,12 +139,12 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "ice_path-vanilluxe",
+   "id": "ice_path-weavile",
    "type": "pokemon",
-   "pokemon": "vanilluxe",
+   "pokemon": "weavile",
    "bucket": "common",
-   "level": "47-54",
-   "weight": 2.03,
+   "level": "30-50",
+   "weight": 5.4,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -184,57 +154,117 @@
    "spawnablePositionType": "grounded"
   },
   {
-   "id": "ice_path-snom",
+   "id": "ice_path-seel",
    "type": "pokemon",
-   "pokemon": "snom",
+   "pokemon": "seel",
+   "bucket": "uncommon",
+   "level": "30-38",
+   "weight": 3.6,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-dewgong",
+   "type": "pokemon",
+   "pokemon": "dewgong",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 8.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-shellder",
+   "type": "pokemon",
+   "pokemon": "shellder",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-cloyster",
+   "type": "pokemon",
+   "pokemon": "cloyster",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 1.8,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-teddiursa",
+   "type": "pokemon",
+   "pokemon": "teddiursa",
+   "bucket": "uncommon",
+   "level": "30-34",
+   "weight": 6.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-ursaring",
+   "type": "pokemon",
+   "pokemon": "ursaring",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 2.7,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-ursaluna",
+   "type": "pokemon",
+   "pokemon": "ursaluna",
+   "bucket": "uncommon",
+   "level": "30-50",
+   "weight": 1.22,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-lapras",
+   "type": "pokemon",
+   "pokemon": "lapras",
    "bucket": "rare",
-   "level": "20-25",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/ice_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "ice_path-frosmoth",
-   "type": "pokemon",
-   "pokemon": "frosmoth",
-   "bucket": "rare",
-   "level": "20-48",
-   "weight": 2.25,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/ice_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "ice_path-frigibax",
-   "type": "pokemon",
-   "pokemon": "frigibax",
-   "bucket": "ultra-rare",
-   "level": "20-30",
-   "weight": 5.0,
-   "condition": {
-    "biomes": [
-     "cobbleregions:cave/ice_path"
-    ],
-    "canSeeSky": false
-   },
-   "spawnablePositionType": "grounded"
-  },
-  {
-   "id": "ice_path-baxcalibur",
-   "type": "pokemon",
-   "pokemon": "baxcalibur",
-   "bucket": "ultra-rare",
-   "level": "54-59",
-   "weight": 1.01,
+   "level": "30-50",
+   "weight": 3.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
@@ -248,7 +278,7 @@
    "type": "pokemon",
    "pokemon": "cubchoo",
    "bucket": "rare",
-   "level": "20-31",
+   "level": "30-41",
    "weight": 5.0,
    "condition": {
     "biomes": [
@@ -263,8 +293,293 @@
    "type": "pokemon",
    "pokemon": "beartic",
    "bucket": "rare",
-   "level": "37-51",
+   "level": "30-50",
    "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-snorunt",
+   "type": "pokemon",
+   "pokemon": "snorunt",
+   "bucket": "rare",
+   "level": "30-46",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-glalie",
+   "type": "pokemon",
+   "pokemon": "glalie",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 1.12,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-froslass",
+   "type": "pokemon",
+   "pokemon": "froslass",
+   "bucket": "rare",
+   "level": "30-50",
+   "weight": 1.12,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-larvitar",
+   "type": "pokemon",
+   "pokemon": "larvitar",
+   "bucket": "ultra-rare",
+   "level": "30-34",
+   "weight": 5.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-pupitar",
+   "type": "pokemon",
+   "pokemon": "pupitar",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 2.25,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-tyranitar",
+   "type": "pokemon",
+   "pokemon": "tyranitar",
+   "bucket": "ultra-rare",
+   "level": "30-50",
+   "weight": 1.01,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-mamoswine-alpha",
+   "type": "pokemon",
+   "pokemon": "mamoswine alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-crobat-alpha",
+   "type": "pokemon",
+   "pokemon": "crobat alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-jynx-alpha",
+   "type": "pokemon",
+   "pokemon": "jynx alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-delibird-alpha",
+   "type": "pokemon",
+   "pokemon": "delibird alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-weavile-alpha",
+   "type": "pokemon",
+   "pokemon": "weavile alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 4.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-dewgong-alpha",
+   "type": "pokemon",
+   "pokemon": "dewgong alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-cloyster-alpha",
+   "type": "pokemon",
+   "pokemon": "cloyster alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-ursaluna-alpha",
+   "type": "pokemon",
+   "pokemon": "ursaluna alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 3.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-lapras-alpha",
+   "type": "pokemon",
+   "pokemon": "lapras alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-beartic-alpha",
+   "type": "pokemon",
+   "pokemon": "beartic alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 2.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-glalie-alpha",
+   "type": "pokemon",
+   "pokemon": "glalie alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-froslass-alpha",
+   "type": "pokemon",
+   "pokemon": "froslass alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 1.0,
+   "condition": {
+    "biomes": [
+     "cobbleregions:cave/ice_path"
+    ],
+    "canSeeSky": false
+   },
+   "spawnablePositionType": "grounded"
+  },
+  {
+   "id": "ice_path-tyranitar-alpha",
+   "type": "pokemon",
+   "pokemon": "tyranitar alpha=true",
+   "bucket": "boss",
+   "level": "47-50",
+   "weight": 1.0,
    "condition": {
     "biomes": [
      "cobbleregions:cave/ice_path"
