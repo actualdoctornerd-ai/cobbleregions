@@ -2182,7 +2182,7 @@ Repeat 1.x until a playtest finds only small things.
 
 Not part of completion unless the owner asks.
 
-- **Unova:** started (G-13). Points of interest, gyms and League; it generates as land only today.
+- **Unova:** towns (a village each, with its Center and Mart; Castelia, Nimbasa and Opelucid as city builds), routes, caves and landmarks generate (owner, 2026-12-11: "just put a village at every location where a town would be"). Left: gyms and League (none in COBBLEVERSE yet), drawn caves, the owner's look at the maps (G-13).
 - **Ridged mountains:** a heightmap-based approach for realistic ridges, to be prototyped on Mt. Silver first
   (see M-03).
 - **Hand-made towns and cities.**

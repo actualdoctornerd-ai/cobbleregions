@@ -19,7 +19,8 @@ Good to know
     and cities are big. Pre-generating with a chunk pre-generator mod is optional.
   - It also works outside COBBLEVERSE (only Fabric API is required). You get the regions, routes and towns;
     the gyms, leagues and story buildings come from COBBLEVERSE.
-  - Unova generates as land only for now (no gyms or points of interest yet).
+  - Unova has its towns (villages with a Pokémon Center and Mart), routes, caves and some landmarks, but no gyms or
+    League yet, and its caves are plain ones, not drawn after the games' maps.
 
 Credits and licence: see CREDITS.md. Cobble Regions is MIT-licensed.
 Cobble Regions is an unofficial fan project, not affiliated with or endorsed by Nintendo, Creatures Inc.,

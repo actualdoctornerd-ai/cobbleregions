@@ -2,7 +2,7 @@
 
 *by Doctor Nerd. COBBLEVERSE Compatible.*
 
-A Fabric mod for Minecraft 1.21.1 that generates an ocean world with the Pokémon regions as islands: **Kanto + Johto, Hoenn and Sinnoh**, with their routes, towns, cities, caves and landmarks where the games put them. You spawn in Pallet Town. (Unova generates as land only for now.)
+A Fabric mod for Minecraft 1.21.1 that generates an ocean world with the Pokémon regions as islands: **Kanto + Johto, Hoenn and Sinnoh**, with their routes, towns, cities, caves and landmarks where the games put them. You spawn in Pallet Town. Unova has its towns, routes and caves too, but no gyms or League yet.
 
 Everything between the map's features (terrain detail, caves, ores, trees, beaches) still comes from Minecraft's own generator and whichever terrain datapacks you have, so the world looks natural rather than built.
 
