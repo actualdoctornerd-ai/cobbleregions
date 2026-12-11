@@ -416,6 +416,40 @@ public final class Water {
         return v;
     }
 
+    /** The ground at a spot of natural height `nat` once round lakes have shaped their banks (Columns, lake): for pads by a shore. */
+    int banked(double x, double z, int nat) {
+        double h = nat, best = 0;
+        for (Lake lk : host.lakes) {
+            if (!(lk.radius > 0)) continue;
+            double d = -roundInside(lk, x, z);
+            if (d < 0 || d > Places.LAKE_BANK_MAX + Places.LAKE_FADE) continue;
+            double w = bankWeight(lk, d, nat);
+            if (w > best) { best = w; h = nat + (bankHeight(lk, d, nat) - nat) * w; }
+        }
+        return (int) Math.round(h);
+    }
+
+    private double bankWidth(Lake lk, double nat) {
+        double level = lakeLevel(lk);
+        // L-09: where the land falls away below the water (a gully, a valley head by the shore) the bank stays level a
+        // way out before it goes down, wide enough to walk round the lake and never a drop at the water's edge.
+        if (nat < level) return Math.min(Places.LAKE_BANK_MAX, Math.max(Columns.LAKE_BROW * 3, Columns.LAKE_BROW + (level - nat) * Places.LAKE_SLOPE));
+        return Math.max(lk.bank, Math.min(Places.LAKE_BANK_MAX, Math.abs(nat - level - 1) * Places.LAKE_SLOPE));
+    }
+
+    /** How much a round lake shapes the ground `d` blocks outside its shore, where the natural ground is `nat`. */
+    double bankWeight(Lake lk, double d, double nat) {
+        double bankW = bankWidth(lk, nat);
+        return d <= bankW ? 1 : 1 - smoothstep(bankW, bankW + Places.LAKE_FADE, d);
+    }
+
+    /** And the height it shapes it to. */
+    double bankHeight(Lake lk, double d, double nat) {
+        double level = lakeLevel(lk);
+        double brow = nat < level ? Columns.LAKE_BROW * Math.min(1, (level - nat) / 8) : 0;
+        return level + 1 + (nat - level - 1) * smoothstep(brow, bankWidth(lk, nat), d);
+    }
+
     /** Natural ground just outside a round lake's shore, every 15 degrees (the shore wobbles with the angle). */
     double[] rimHeights(Lake lk) {
         double[] hs = lk.rimH;

@@ -152,7 +152,8 @@ public final class Pads {
 
     /**
      * A landmark pad's height (first air block, like a town's): the median natural ground over its discs (centre and a
-     * ring at 60% of the radius), shared by its group, never below sea level + 2.
+     * ring at 60% of the radius), shared by its group, never below sea level + 2. By a round lake it is the lake's bank:
+     * a lookout moved to the Lake of Rage's shore stood on the low natural ground, a pit in the bank over it (G-14).
      */
     public int landPadHeight(LandPad lp) {
         Integer h = host.padHeights.get(lp.group);
@@ -161,10 +162,11 @@ public final class Pads {
         for (LandPad o : host.landPads) {
             if (!o.group.equals(lp.group)) continue;
             for (double[] c : o.circles) {
-                hs.add(host.estimate(c[0], c[1]));
+                hs.add(host.waterWork.banked(c[0], c[1], host.estimate(c[0], c[1])));
                 for (int i = 0; i < 8; i++) {
                     double a = i * Math.PI / 4;
-                    hs.add(host.estimate(c[0] + Math.cos(a) * c[2] * 0.6, c[1] + Math.sin(a) * c[2] * 0.6));
+                    double hx = c[0] + Math.cos(a) * c[2] * 0.6, hz = c[1] + Math.sin(a) * c[2] * 0.6;
+                    hs.add(host.waterWork.banked(hx, hz, host.estimate(hx, hz)));
                 }
             }
         }

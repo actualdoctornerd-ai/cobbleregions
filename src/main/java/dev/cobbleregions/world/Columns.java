@@ -453,15 +453,10 @@ public final class Columns {
                 // the shore): where the land keeps rising behind the shore (a crater, a mountain flank) the bank
                 // meets it at the bank's outer edge instead of leaving a wall at the fade (seed 1: 130 high).
                 double level = host.waterWork.lakeLevel(lk), d = -e, nat = host.townShape.naturalNear(x, z);
-                double bankW = Math.max(lk.bank, Math.min(LAKE_BANK_MAX, Math.abs(nat - level - 1) * LAKE_SLOPE));
-                // L-09: where the land falls away below the water (a gully, a valley head by the shore) the bank stays level a
-                // way out before it goes down, wide enough to walk round the lake and never a drop at the water's edge.
-                boolean falls = nat < level;
-                if (falls) bankW = Math.min(LAKE_BANK_MAX, Math.max(LAKE_BROW * 3, LAKE_BROW + (level - nat) * LAKE_SLOPE));
-                double w = d <= bankW ? 1 : 1 - smoothstep(bankW, bankW + LAKE_FADE, d);
+                double w = host.waterWork.bankWeight(lk, d, nat);
                 if (w > 0 && w >= riverW) {
                     riverW = w;
-                    riverH = level + 1 + (nat - level - 1) * smoothstep(falls ? LAKE_BROW * Math.min(1, (level - nat) / 8) : 0, bankW, d);
+                    riverH = host.waterWork.bankHeight(lk, d, nat);
                     if (d < 4) riverH = Math.max(riverH, level + 1);   // a low lip holds the water where the ground falls away
                 }
                 return;

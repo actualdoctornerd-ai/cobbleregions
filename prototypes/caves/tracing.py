@@ -330,19 +330,21 @@ class Traced:
                     self.passage(p[0], line[::-1], a, b, p, q)
                 continue
             da, ha = self.spread(p[0], a); db, hb = self.spread(q[0], b)
-            spots = []
             R = math.ceil((6.5 + 0.9) / self.cell - 0.5)
-            for y in range(R + 1, self.h - R - 1):
-                for x in range(R + 1, self.w - R - 1):
-                    if not all(self.free(l, x, y, R, i) for l, i in ((p[0], a), (q[0], b))): continue
-                    if any(not self.free(l, x, y, R, 0) for l in range(q[0] + 1, p[0])): continue
-                    if any(q[0] <= t[0] <= p[0] and math.hypot(t[1] - x, t[2] - y) < R + t[3] for t in taken): continue
-                    for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):
-                        e = (x + dx * (R + 1), y + dy * (R + 1))
-                        if e not in da or e not in db: continue
-                        cost = da[e] + db[e] + 0.35 * (math.hypot(x - p[1], y - p[2]) + math.hypot(x - q[1], y - q[2]))
-                        spots.append((cost, x, y, dx, dy, e, R))
-            best = next((s for s in sorted(spots) if self.whole(p[0], a, *s[1:]) and self.whole(q[0], b, *s[1:])), None)
+            for tight in (0, 1.5):   # closer to other steps, where there is no room otherwise
+                spots = []
+                for y in range(R + 1, self.h - R - 1):
+                    for x in range(R + 1, self.w - R - 1):
+                        if not all(self.free(l, x, y, R, i) for l, i in ((p[0], a), (q[0], b))): continue
+                        if any(not self.free(l, x, y, R, 0) for l in range(q[0] + 1, p[0])): continue
+                        if any(q[0] <= t[0] <= p[0] and math.hypot(t[1] - x, t[2] - y) < R + t[3] - tight for t in taken): continue
+                        for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):
+                            e = (x + dx * (R + 1), y + dy * (R + 1))
+                            if e not in da or e not in db: continue
+                            cost = da[e] + db[e] + 0.35 * (math.hypot(x - p[1], y - p[2]) + math.hypot(x - q[1], y - q[2]))
+                            spots.append((cost, x, y, dx, dy, e, R))
+                best = next((s for s in sorted(spots) if self.whole(p[0], a, *s[1:]) and self.whole(q[0], b, *s[1:])), None)
+                if best: break
             if best is None: self.warn.append(f'no room for stairs from {self.local(*p)} to {self.local(*q)}'); continue
             _, x, y, dx, dy, e, R = best
             if best[0] > 45: self.warn.append(f'far stairs ({best[0]:.0f}) from {self.local(*p)} to {self.local(*q)}')

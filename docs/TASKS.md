@@ -152,7 +152,7 @@ Marts, the cities, small towns' ground, the ports, Routes 22-23, 26-27, 28 and 4
 - **Problem:** The thin sides of the crater should be as thick as the thick side (which is right); it is a short walk from Lavaridge to the crater. Things may have to move a few chunks.
 
 ### G-14 A lookout's pad digs a pit
-- **Status:** todo
+- **Status:** fixed in code (claude, 2026-12-11), in-game check owed (new world): the pad took the natural ground's height, under the lake's raised bank.
 - **Size:** S
 - **Where:** `world/Places`
 - **Problem:** By the Lake of Rage (-3199, 119, -1624). Not a priority.
