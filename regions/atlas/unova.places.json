@@ -51,7 +51,11 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:lab_juniper"
+    ]
+   ],
    "allow": [],
    "noMart": true,
    "noCenter": true

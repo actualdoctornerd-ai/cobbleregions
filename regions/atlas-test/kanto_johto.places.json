@@ -50,7 +50,11 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:lab_elm"
+    ]
+   ],
    "allow": [],
    "noMart": true,
    "noCenter": true
@@ -366,6 +370,9 @@
     "cobbleverse:chiara"
    ],
    "buildings": [
+    [
+     "cobbleregions:game_corner_goldenrod"
+    ],
     [
      "cobbleverse:rocket_radio_tower"
     ]
@@ -839,6 +846,9 @@
    "buildings": [
     [
      "cobbleverse:ash"
+    ],
+    [
+     "cobbleregions:lab_oak"
     ]
    ],
    "allow": [],
@@ -1100,7 +1110,7 @@
   {
    "name": "Lavender",
    "kind": "town",
-   "maxBuildings": 11,
+   "maxBuildings": 12,
    "require": [
     "pokecenter",
     "pokemart|department_store"
@@ -1148,7 +1158,11 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:pokemon_tower"
+    ]
+   ],
    "allow": [],
    "treeWood": "pale_oak"
   },
@@ -1398,7 +1412,11 @@
    "gym": [
     "cobbleverse:erika"
    ],
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:game_corner_celadon"
+    ]
+   ],
    "allow": [],
    "city": "celadon"
   },
@@ -3262,30 +3280,30 @@
    "name": "Underground Path · Routes 5–6 entrance",
    "entrances": [
     [
-     9,
-     44
+     18,
+     42
     ],
     [
-     8,
-     47
+     16,
+     39
     ]
    ],
    "path": [
     [
-     9,
-     44
+     18,
+     42
     ],
     [
-     8,
-     45
+     17,
+     41
     ],
     [
-     7,
-     46
+     16,
+     40
     ],
     [
-     8,
-     47
+     16,
+     39
     ]
    ],
    "width": 9,
@@ -5107,6 +5125,27 @@
    "centre": true
   },
   {
+   "name": "Route 34 Day Care",
+   "cells": [
+    [
+     22,
+     16
+    ]
+   ],
+   "structure": [
+    "cobbleregions:daycare_route34"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 22,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
    "name": "Ruins of Alph",
    "cells": [
     [
@@ -5535,6 +5574,27 @@
    "rotation": "clockwise_90"
   },
   {
+   "name": "Route 5 Day Care",
+   "cells": [
+    [
+     8,
+     47
+    ]
+   ],
+   "structure": [
+    "cobbleregions:daycare_route5"
+   ],
+   "placement": "map",
+   "allow": [],
+   "pad": {
+    "radius": 22,
+    "blend": 24
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
    "name": "Safari Zone",
    "cells": [
     [
@@ -5598,7 +5658,7 @@
    "centre": true
   },
   {
-   "name": "Pokémon Tower",
+   "name": "Lavender cemetery",
    "cells": [
     [
      10,
@@ -5617,20 +5677,6 @@
    "anchor": "pad",
    "depth": 1,
    "centre": true
-  },
-  {
-   "name": "Pokémon Tower (2)",
-   "cells": [
-    [
-     9,
-     51
-    ]
-   ],
-   "structure": [
-    "cobblemon:ruins/temperate_gimmi_tower"
-   ],
-   "placement": "map",
-   "allow": []
   },
   {
    "name": "Birth Island (Deoxys)",

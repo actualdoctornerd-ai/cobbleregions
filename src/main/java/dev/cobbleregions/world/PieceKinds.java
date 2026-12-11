@@ -51,6 +51,9 @@ public final class PieceKinds {
     /** A Poke Mart or department store, by its template name. */
     public static boolean isMart(StructurePiece p) { return p instanceof PoolElementStructurePiece && has(name(p), MART); }
 
+    /** A department store (it stands in for a town's Poke Mart). */
+    public static boolean isStore(StructurePiece p) { return isMart(p) && name(p).contains("department_store"); }
+
     public static boolean isCenter(String n) { return has(n, CENTER); }
 
     /** The red Pokemon Center (BCA's), not a village style's own. */

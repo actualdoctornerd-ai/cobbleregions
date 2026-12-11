@@ -36,12 +36,39 @@ public final class WaterDecks {
             if (!t.onWater || Math.abs(t.cx - cp.getMiddleBlockX()) > EXTENT || Math.abs(t.cz - cp.getMiddleBlockZ()) > EXTENT) continue;
             int cx = (int) t.cx, cz = (int) t.cz, y = level.getSeaLevel() - 1;   // the sea's top block
             for (int[] r : RAFTS) raft(level, m, cp, cx + r[0] - r[2], cz + r[1] - r[3], cx + r[0] + r[2], cz + r[1] + r[3], y);
+            if (s.mask.cfg.stopgap("raftHuts")) huts(level, m, cp, cx, cz, y, s.mask.cfg.stopgap("townVillagers"));
             for (int[] w : WALKS) {
                 boolean alongX = w[1] == w[3];
                 walk(level, m, cp, cx + w[0] - (alongX ? 0 : 1), cz + w[1] - (alongX ? 1 : 0), cx + w[2] + (alongX ? 0 : 1), cz + w[3] + (alongX ? 1 : 0), y, alongX);
             }
         }
         for (int[] d : s.decks()) raft(level, m, cp, d[0] - MARGIN, d[1] - MARGIN, d[2] + MARGIN, d[3] + MARGIN, d[4]);
+    }
+
+    /** The rafts left empty for the village's own houses, built by hand, while the rest carry stand-in huts. */
+    private static final java.util.Set<Integer> FREE = java.util.Set.of(4, 8);
+
+    /**
+     * Until Pacifidlog's own houses are built by hand (the raftHuts stopgap): a small bamboo hut on six of the house rafts,
+     * its door toward the town's middle, with barrels on the raft and a bamboo raft boat tied up at its outer side.
+     */
+    private static void huts(WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, int cx, int cz, int y, boolean villagers) {
+        for (int i = 1; i < RAFTS.length; i++) {
+            if (FREE.contains(i)) continue;
+            int[] r = RAFTS[i];
+            int hx = cx + r[0], hz = cz + r[1];
+            Direction f = Direction.getNearest(-r[0], 0, -r[1]);
+            Huts.house(level, cp, hx, hz, y, f, Math.min(4, Math.min(r[2], r[3]) - 3), Huts.BAMBOO, villagers);
+            // barrels in the raft's back corner, the boat off its back edge
+            Direction back = f.getOpposite(), side = f.getClockWise();
+            int depth = back.getAxis() == Direction.Axis.X ? r[2] : r[3], width = side.getAxis() == Direction.Axis.X ? r[2] : r[3];
+            for (int k = 0; k < 3; k++) {
+                int bx = hx + back.getStepX() * (depth - 2) + side.getStepX() * (width - 2 - k), bz = hz + back.getStepZ() * (depth - 2) + side.getStepZ() * (width - 2 - k);
+                if (Huts.in(cp, bx, bz)) Huts.set(level, m, bx, y + 1, bz, Blocks.BARREL.defaultBlockState());
+                if (k == 0 && Huts.in(cp, bx, bz)) Huts.set(level, m, bx, y + 2, bz, Blocks.BARREL.defaultBlockState());
+            }
+            Huts.boat(level, cp, hx + back.getStepX() * (depth + 2), y, hz + back.getStepZ() * (depth + 2), side.toYRot());
+        }
     }
 
     private static BlockState log(Direction.Axis a) { return Blocks.STRIPPED_BAMBOO_BLOCK.defaultBlockState().setValue(RotatedPillarBlock.AXIS, a); }

@@ -193,6 +193,7 @@ public final class TownAssembly {
                     start = clipToTown(start, rq, town, townPlaces, s, PortDecorator.reserved(town, self, chunk, state.randomState()));
                     if (town.onWater) start = onRaft(start, town, s, templates, self, state, chunk);
                     if (town.noMart) start = withoutMart(start, rq);
+                    else start = storeForMart(start, rq);
                     inserts.addAll(missingBasics(start, rq, town));
                 }
                 int inserted = 0;
@@ -383,6 +384,19 @@ public final class TownAssembly {
         if (marts.isEmpty()) return village;
         removeWithContents(pieces, marts, centre);
         CobbleRegions.LOG.info("[Cobble Regions] {}: left out {} Poke Mart(s) its village rolled", rq.label(), marts.size());
+        return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
+    }
+
+    /** A village with a department store (COBBLEVERSE's large village) has it in place of a Poke Mart: one it rolled too is left out. */
+    private static StructureStart storeForMart(StructureStart village, CobbleRegionsState.Request rq) {
+        List<StructurePiece> pieces = new ArrayList<>(village.getPieces());
+        if (pieces.stream().noneMatch(dev.cobbleregions.world.PieceKinds::isStore)) return village;
+        StructurePiece centre = pieces.get(0);
+        List<StructurePiece> marts = new ArrayList<>(pieces.stream().filter(p -> p != centre && dev.cobbleregions.world.PieceKinds.isMart(p)
+                && !dev.cobbleregions.world.PieceKinds.isStore(p)).toList());
+        if (marts.isEmpty()) return village;
+        removeWithContents(pieces, marts, centre);
+        CobbleRegions.LOG.info("[Cobble Regions] {}: left out {} Poke Mart(s); its department store stands in for one", rq.label(), marts.size());
         return new StructureStart(village.getStructure(), village.getChunkPos(), village.getReferences(), new PiecesContainer(pieces));
     }
 

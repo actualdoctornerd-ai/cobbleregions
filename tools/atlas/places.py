@@ -62,10 +62,10 @@ class PlacesMixin:
                 for b in STORY_BUILDINGS.get(tname, []):
                     self.story.append((region, b, tname, 'on its city plot (or beside the city if too big)' if city_build(tname)
                                        else 'swapped into the village (or beside it if too big)'))
-            for sid, (tname, name, hint) in STORY_LANDMARKS.items():
+            for sid, (tname, name, hint, *flags) in STORY_LANDMARKS.items():
                 if tname in region_towns and sid not in used_structures:
                     used_structures.add(sid)
-                    self.place_near_town(name, tname, hint, sid, region, town_tiles)
+                    self.place_near_town(name, tname, hint, sid, region, town_tiles, roadside='roadside' in flags)
             # --- ruins, cave dressing and other non-legendary landmarks
             self.place_ruins(m, region, xoff, town_tiles, used_structures)
         self.used_structures = used_structures

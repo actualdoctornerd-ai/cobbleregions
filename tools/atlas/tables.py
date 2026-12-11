@@ -72,7 +72,13 @@ KIT_TOWN = ['cobbleregions:kit_shopflat', 'cobbleregions:kit_cafe', 'cobbleregio
 
 TOWN_BUILDINGS = {  # special buildings that stand inside a town in the games
     'Cinnabar': ['cobbleregions:sulfur_spring'],   # P-10
-    'Pallet': ['cobbleverse:ash'],   # Ash's house (with Ash and Delia), main COBBLEVERSE datapack
+    'Pallet': ['cobbleverse:ash', 'cobbleregions:lab_oak'],   # Ash's house (with Ash and Delia), main COBBLEVERSE datapack
+    # Stand-ins until the hand-built ones arrive (prototypes/landmarks/gen_landmarks.py, docs/BUILDINGS.md): the professors'
+    # labs, Solaceon's Day Care, and on their city plots (tools/package_cities.py PLOT_STRUCTURES) the Game Corners and Devon.
+    'New Bark': ['cobbleregions:lab_elm'], 'Littleroot': ['cobbleregions:lab_birch'], 'Sandgem': ['cobbleregions:lab_rowan'],
+    'Nuvema': ['cobbleregions:lab_juniper'], 'Solaceon': ['cobbleregions:daycare_solaceon'],
+    'Celadon': ['cobbleregions:game_corner_celadon'], 'Goldenrod': ['cobbleregions:game_corner_goldenrod'],
+    'Veilstone': ['cobbleregions:game_corner_veilstone'], 'Mauville': ['cobbleregions:game_corner_mauville'], 'Rustboro': ['cobbleregions:devon'],
     # infill_*: stand on free ground between the village's own buildings (gen/TownAssembly.infillSpot). Ecruteak gets ten more
     # houses of its own cherry village (T-06).
     'Ecruteak': ['cobbleverse:bell_tower', 'cobbleverse:burned_tower'] + ['cobbleregions:infill_cherry_%d' % i for i in range(1, 11)],
@@ -101,9 +107,16 @@ STORY_BUILDINGS = {
     'Goldenrod': ['cobbleverse:rocket_radio_tower'],   # Rocket takeover of the Radio Tower
     'Veilstone': ['cobbleverse:team_galactic_hq'],     # Galactic HQ (112x80; on the city's S1 plot, which is that size)
     'Eterna': ['cobbleverse:eterna_building'],         # Galactic Eterna Building
+    'Lavender': ['cobbleregions:pokemon_tower'],       # stand-in (prototypes/landmarks), 21x24, 43 tall
 }
 STORY_LANDMARKS = {  # structure -> (town, name, (dx, dy))
     'cobbleverse:wind_plant': ('Floaroma', 'Valley Windworks', (1, 0)),   # Route 205, just east of Floaroma
+    # The route Day Cares (stand-ins, prototypes/landmarks): Route 5 north of Saffron, Route 34 south of Goldenrod, Route 117
+    # west of Mauville.
+    # 'roadside': beside the route first.
+    'cobbleregions:daycare_route5': ('Saffron', 'Route 5 Day Care', (0, -1), 'roadside'),
+    'cobbleregions:daycare_route34': ('Goldenrod', 'Route 34 Day Care', (0, 1), 'roadside'),
+    'cobbleregions:daycare_route117': ('Mauville', 'Route 117 Day Care', (-1, 0), 'roadside'),
 }
 STORY_IDS = sorted({b for v in STORY_BUILDINGS.values() for b in v} | set(STORY_LANDMARKS))
 
@@ -342,6 +355,7 @@ LANDMARK_PADS = {
     'cobbleverse:mythical/manaphy': (20, 20, 2),
     # Points of interest (docs/research/poi-audit-2026-11.md): pack buildings set beside towns.
     'terralith:valley_lodge': (29, 19, 1),
+    'cobbleregions:daycare_route5': (23, 33, 1), 'cobbleregions:daycare_route34': (23, 33, 1), 'cobbleregions:daycare_route117': (23, 33, 1),
     'cobbleregions:sprout_tower': (23, 23, 1),   # COBBLEVERSE's Bell Tower with its gold swapped out (its plinth is template y 1)
     # Cobble Regions set pieces (prototypes/setpieces, M5): the rocket's apron is template y 1 (y 0 a stone footing), the hot
     # spring's ground top is template y 2 (its pools sink into the two layers under it).

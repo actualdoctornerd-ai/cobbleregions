@@ -27305,7 +27305,7 @@
           "note": "the burnt-out Pokémon Mansion: a 27x27 ruin fits the island (the 64x64 mansion's pad made a terrace ring in the sea)"
         },
         {
-          "name": "Pokémon Tower",
+          "name": "Lavender cemetery",
           "at": [
             "town",
             "Lavender",
@@ -27315,12 +27315,7 @@
             ]
           ],
           "structure": "cobbleverse:crown_cemetery",
-          "cluster": [
-            80,
-            [
-              "cobblemon:ruins/temperate_gimmi_tower"
-            ]
-          ]
+          "note": "Pokémon Tower itself stands in the town (cobbleregions:pokemon_tower, a stand-in); the ruined tower that stood in for it here is gone (2026-12-11)"
         },
         {
           "name": "Birth Island (Deoxys)",

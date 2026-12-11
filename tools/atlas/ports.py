@@ -459,10 +459,11 @@ class PortsMixin:
                 return max(cands, key=lambda t: (t[1] - cc) * hint[0] + (t[0] - cr) * hint[1])
         return None
 
-    def place_near_town(self, name, tname, hint, sid, region, town_tiles):
+    def place_near_town(self, name, tname, hint, sid, region, town_tiles, roadside=False):
         """Free land tile 2 tiles (else 1, 3, 4) from the town's edge in the hinted direction (dx, dy): in the biome
         family of the land around the town where possible, then as straight along the hint as possible (playtest
-        2026-12-01: Valley Windworks drifted north-east into another biome instead of standing due east of Floaroma)."""
+        2026-12-01: Valley Windworks drifted north-east into another biome instead of standing due east of Floaroma).
+        roadside: beside a road first (a route's Day Care stands on its route), before the biome."""
         cells = self.town_cells[tname]
         cr = sum(r for r, _ in cells) / len(cells)
         cc = sum(c for _, c in cells) / len(cells)
@@ -481,9 +482,18 @@ class PortsMixin:
                      and (rr, c2) not in getattr(self, 'ext_tiles', set())]
             if cands:
                 ahead = [t for t in cands if along(t) > 0] or cands
-                best = max(ahead, key=lambda t: (fam_at(*t) == home, along(t) - 1.5 * off(t)))
+                by_road = lambda t: roadside and any(0 <= t[0] + a < self.rows and 0 <= t[1] + b < self.cols and self.features[t[0] + a][t[1] + b] == 'R'
+                                                     for a in (-1, 0, 1) for b in (-1, 0, 1))
+                best = max(ahead, key=lambda t: (by_road(t) and off(t) <= 1.5, fam_at(*t) == home, along(t) - 1.5 * off(t)))
                 self.features[best[0]][best[1]] = 'L'
                 self.landmarks.append({'name': name, 'cells': [[best[0] + 1, best[1] + 1]], 'structure': [sid], 'placement': 'map', 'allow': [], 'region': region})
+                if roadside:   # the door (the template's north side) turned to face the road beside it
+                    for (a, b_), turn in (((-1, 0), None), ((0, 1), 'clockwise_90'), ((1, 0), 'clockwise_180'), ((0, -1), 'counterclockwise_90')):
+                        rr, c2 = best[0] + a, best[1] + b_
+                        if 0 <= rr < self.rows and 0 <= c2 < self.cols and self.features[rr][c2] == 'R':
+                            if turn:
+                                self.landmarks[-1]['rotation'] = turn
+                            break
                 self.story.append((region, sid, tname, f'landmark at tile [{best[0] + 1}, {best[1] + 1}], {want} tile(s) from the town edge'
                                    + ('' if fam_at(*best) == home else f', outside the town surroundings ({home})')))
                 return

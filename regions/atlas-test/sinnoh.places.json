@@ -108,7 +108,11 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:lab_rowan"
+    ]
+   ],
    "allow": []
   },
   {
@@ -759,7 +763,11 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:daycare_solaceon"
+    ]
+   ],
    "allow": []
   },
   {
@@ -981,6 +989,9 @@
     "cobbleverse:marzia"
    ],
    "buildings": [
+    [
+     "cobbleregions:game_corner_veilstone"
+    ],
     [
      "cobbleverse:team_galactic_hq"
     ]

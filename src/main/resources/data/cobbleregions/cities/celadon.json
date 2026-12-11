@@ -107,7 +107,7 @@
   {
    "id": "S4",
    "name": "Game Corner",
-   "structure": "custom",
+   "structure": "cobbleregions:game_corner_celadon",
    "as": "placeholder: meadow",
    "plot": [
     150,

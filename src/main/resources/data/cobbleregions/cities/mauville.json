@@ -84,7 +84,7 @@
   {
    "id": "S1",
    "name": "Mauville City complex",
-   "structure": "custom",
+   "structure": "cobbleregions:game_corner_mauville",
    "as": "placeholder: park: maze_small+dogrun",
    "plot": [
     48,

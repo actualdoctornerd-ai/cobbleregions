@@ -98,6 +98,25 @@ Marts, the cities, small towns' ground, the ports, Routes 22-23, 26-27, 28 and 4
 - **Where:** `gen/TreeHouses`
 - **Problem:** No tree house or bridge: the log says 0 tree platforms.
 
+### T-39 Stand-in story buildings
+- **Status:** built (claude, 2026-12-11), in-game check owed (new world). Drawn after the games' pictures (Bulbapedia): the professors' labs in Pallet, New Bark, Littleroot, Sandgem and Nuvema (each in its game's colours, with Cobblemon's lab machines and three display cases); Pokémon Tower in Lavender (seven stepped floors, graves, stairs, Mr. Fuji's altar; the ruined tower north of town is gone, the cemetery stays); Game Corners on their city plots in Celadon, Goldenrod, Veilstone and Mauville (slot machine rows, coin counter); Devon Corporation on its Rustboro plot; Day Cares with two pastures on Routes 5, 34 and 117 (beside the route, facing it) and in Solaceon. Silph Co. is COBBLEVERSE's Rocket tower, as before.
+- **Size:** M
+- **Where:** `prototypes/landmarks/gen_landmarks.py`, `tools/atlas/tables.py` (TOWN_BUILDINGS, STORY_BUILDINGS, STORY_LANDMARKS), `tools/package_cities.py` (PLOT_STRUCTURES), `tools/atlas/ports.py` (roadside landmarks)
+- **Problem:** Places players look for had nothing (docs/BUILDINGS.md). Stand-ins until the hand-built ones arrive.
+
+### T-40 A department store in place of the Poke Mart
+- **Status:** fixed in code (claude, 2026-12-11), in-game check owed (new world). COBBLEVERSE's large village (Cerulean, Fuchsia, Olivine, Petalburg, Canalave) has its department store at the middle and could roll a Poke Mart as well; the Mart is now left out there.
+- **Size:** S
+- **Where:** `gen/TownAssembly.storeForMart`
+- **Problem:** The department store should replace the town's Mart, not stand beside one.
+
+
+### T-38 Stand-in houses in Pacifidlog and Fortree
+- **Status:** built (claude, 2026-12-11), in-game check owed (new world). Pacifidlog: bamboo huts on six house rafts (two left empty), barrels and a bamboo raft boat at each; Fortree: a house on every platform in three widths and four styles; a villager in each house. Each can be turned off under `stopgaps` in the config.
+- **Size:** S
+- **Where:** `gen/Huts`, `gen/WaterDecks`, `gen/TreeHouses`
+- **Problem:** Both towns were mostly empty lots until their houses are built by hand (docs/BUILDINGS.md).
+
 ### T-34 Pacifidlog's rafts
 - **Status:** fixed in code (claude, 2026-12-10), in-game check owed (new world): no posts; smaller rafts, closer together; the Center's lawn is bamboo.
 - **Size:** S

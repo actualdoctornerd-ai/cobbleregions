@@ -2,6 +2,8 @@
 
 Cobble Regions uses only COBBLEVERSE's buildings and its own. These are the ones neither has yet, to be built by hand.
 
+Until then, simple stand-ins drawn after the games (`prototypes/landmarks/gen_landmarks.py`) fill these: the five professors' labs, Pokémon Tower, the Game Corners of Celadon, Goldenrod, Veilstone and Mauville, Devon Corporation, and the Day Cares. A hand-built one replaces its stand-in's structure id.
+
 ## General sizes
 
 A rough guide, not a rule. Build what looks right, and ask for a lot's exact size before starting on a big one in a

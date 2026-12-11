@@ -51,7 +51,11 @@
     "set:minecraft:villages"
    ],
    "gym": null,
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:lab_birch"
+    ]
+   ],
    "allow": [],
    "noMart": true,
    "noCenter": true
@@ -313,7 +317,11 @@
    "gym": [
     "cobbleverse:petra"
    ],
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:devon"
+    ]
+   ],
    "allow": [],
    "city": "rustboro"
   },
@@ -558,7 +566,11 @@
    "gym": [
     "cobbleverse:walter"
    ],
-   "buildings": [],
+   "buildings": [
+    [
+     "cobbleregions:game_corner_mauville"
+    ]
+   ],
    "allow": [],
    "city": "mauville"
   },
@@ -1969,7 +1981,7 @@
      9
     ],
     [
-     14,
+     15,
      13
     ]
    ],
@@ -2004,10 +2016,6 @@
     ],
     [
      15,
-     13
-    ],
-    [
-     14,
      13
     ]
    ],
@@ -3408,6 +3416,28 @@
    "pad": {
     "radius": 82,
     "blend": 32
+   },
+   "anchor": "pad",
+   "depth": 1,
+   "centre": true
+  },
+  {
+   "name": "Route 117 Day Care",
+   "cells": [
+    [
+     14,
+     13
+    ]
+   ],
+   "structure": [
+    "cobbleregions:daycare_route117"
+   ],
+   "placement": "map",
+   "allow": [],
+   "rotation": "clockwise_180",
+   "pad": {
+    "radius": 22,
+    "blend": 24
    },
    "anchor": "pad",
    "depth": 1,

@@ -87,6 +87,13 @@ public final class CobbleRegionsConfig {
     public final java.util.Map<String, List<String>> biomeFallbacks = new java.util.LinkedHashMap<>();
     /** Datapacks to switch on when a world is created, matched by (part of) their name. */
     public final List<String> enableDatapacks = new ArrayList<>();
+    /**
+     * Stand-ins until the hand-built buildings arrive, each on unless set to false: raftHuts (Pacifidlog's huts and boats),
+     * treeHouses (a house on every Fortree platform, each its own size and style), townVillagers (a villager in each).
+     */
+    public final Map<String, Boolean> stopgaps = new LinkedHashMap<>();
+
+    public boolean stopgap(String name) { return stopgaps.getOrDefault(name, true); }
 
     public final SkyIslandsDef skyIslands = new SkyIslandsDef();
     public final IsletsDef islets = new IsletsDef();
@@ -295,6 +302,8 @@ public final class CobbleRegionsConfig {
         }
         c.requireTerralith = bool(root, "requireTerralith", c.requireTerralith);
         if (root.has("enableDatapacks")) c.enableDatapacks.addAll(strings(root.get("enableDatapacks")));
+        JsonObject sg = obj(root, "stopgaps");
+        if (sg != null) for (var e : sg.entrySet()) c.stopgaps.put(e.getKey(), e.getValue().getAsBoolean());
         JsonObject bf = obj(root, "biomeFallbacks");
         if (bf != null) for (var e : bf.entrySet()) c.biomeFallbacks.put(e.getKey(), strings(e.getValue()));
 

@@ -35,8 +35,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * A town whose houses stand in the trees (Town.treehouses: Fortree): plank platforms, each a house's lot, held up by four
- * giant jungle trees, with a ladder up one of them and bridges to their neighbours. Two in three carry a small house; the
- * rest are left empty for houses built by hand. They fill the ground the town's village, its Center, Mart and gym and the routes leave free.
+ * giant jungle trees, with a ladder up one of them and bridges to their neighbours. Each carries a small house (gen/Huts)
+ * until the town's own are built by hand. They fill the ground the town's village, its Center, Mart and gym and the routes leave free.
  *
  * Planned once from the village's recorded layout, which every chunk within 8 of the town's start chunk already has, so
  * platforms keep within {@link #REACH} blocks of the town's centre; each chunk then builds its own blocks.
@@ -63,6 +63,7 @@ public final class TreeHouses {
         final Set<Long> rails = new HashSet<>();
         final List<int[]> links = new ArrayList<>(), spans = new ArrayList<>();   // the bridges (link) and their boxes
         int tx, tz;                                     // the town's middle, which the houses face
+        boolean stopgap, villagers;                     // CobbleRegionsConfig.stopgaps treeHouses, townVillagers
     }
 
     private static final Map<Town, Plan> PLANS = new ConcurrentHashMap<>();
@@ -97,6 +98,8 @@ public final class TreeHouses {
         Plan plan = new Plan();
         plan.source = boxes;
         plan.deck = p.townHeight(t) + HEIGHT;
+        plan.stopgap = s.mask.cfg.stopgap("treeHouses");
+        plan.villagers = s.mask.cfg.stopgap("townVillagers");
         int tx = plan.tx = (int) t.cx, tz = plan.tz = (int) t.cz;
         double reach = Math.min(REACH, t.plateR - 8);
         List<int[]> spots = new ArrayList<>();
@@ -203,56 +206,15 @@ public final class TreeHouses {
             if (c.maxX() + 8 < x0 || c.minX() - 8 > x1 || c.maxZ() + 8 < z0 || c.minZ() - 8 > z1) continue;
             for (int k = 0; k < 4; k++) tree(level, m, cp, c, (k & 1) == 0 ? -1 : 1, (k & 2) == 0 ? -1 : 1, y, k == c.ladder());
         }
-        for (int i = 0; i < plan.plats.size(); i++) if (i % LOT != LOT - 1) house(plan, level, m, cp, plan.plats.get(i));
-    }
-
-    /** Every LOTth platform is left empty, a lot for a house built by hand. */
-    private static final int LOT = 3;
-
-    private static final Block[] WALLS = {Blocks.JUNGLE_PLANKS, Blocks.OAK_PLANKS, Blocks.SPRUCE_PLANKS};
-
-    /**
-     * A small wooden house in the middle of a platform: 9 x 7, its door in a long side facing the town's middle, a gabled
-     * roof a block wider all round, a bed and a little furniture. u runs along the front, v out of it.
-     */
-    private static void house(Plan plan, WorldGenLevel level, BlockPos.MutableBlockPos m, ChunkPos cp, Plat c) {
-        if (c.cx + 6 < cp.getMinBlockX() || c.cx - 6 > cp.getMaxBlockX() || c.cz + 6 < cp.getMinBlockZ() || c.cz - 6 > cp.getMaxBlockZ()) return;
-        Direction f = Direction.getNearest(plan.tx - c.cx, 0, plan.tz - c.cz), back = f.getOpposite(), r = f.getClockWise();
-        BlockState wall = WALLS[hash(c.cx, c.cz, 6) % WALLS.length].defaultBlockState();
-        BlockState post = Blocks.STRIPPED_JUNGLE_LOG.defaultBlockState();
-        BlockState eave = Blocks.DARK_OAK_STAIRS.defaultBlockState(), ridge = Blocks.DARK_OAK_SLAB.defaultBlockState();
-        for (int u = -5; u <= 5; u++) for (int v = -4; v <= 4; v++) {
-            int x = c.cx + r.getStepX() * u + f.getStepX() * v, z = c.cz + r.getStepZ() * u + f.getStepZ() * v, y = plan.deck;
-            if (!in(cp, x, z)) continue;
-            int a = Math.abs(u), b = Math.abs(v), roof = y + 7 - b;
-            set(level, m, x, roof, z, b == 0 ? ridge : eave.setValue(StairBlock.FACING, v > 0 ? back : f));
-            if (a == 4 && b <= 3) for (int q = y + 4; q < roof; q++) set(level, m, x, q, z, wall);   // the gable
-            if (a > 4 || b > 3) continue;
-            boolean side = a == 4, front = b == 3;
-            for (int k = 1; k <= 3 && (side || front); k++) {
-                BlockState st = wall;
-                if (side && front) st = post;
-                else if (v == 3 && u == 0 && k <= 2) st = Blocks.JUNGLE_DOOR.defaultBlockState().setValue(DoorBlock.FACING, back)
-                        .setValue(DoorBlock.HALF, k == 1 ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER);
-                else if (k == 2 && (front && a == 2 || side && v == 0)) st = pane(front ? r : f);
-                set(level, m, x, y + k, z, st);
-            }
-            if (side || front) continue;
-            BlockState st = null;
-            if (u == -3 && v <= -1) st = Blocks.GREEN_BED.defaultBlockState().setValue(BedBlock.FACING, back).setValue(BedBlock.PART, v == -1 ? BedPart.FOOT : BedPart.HEAD);
-            else if (u == 3 && v == -2) st = Blocks.BOOKSHELF.defaultBlockState();
-            else if (u == 2 && v == -2) st = Blocks.CRAFTING_TABLE.defaultBlockState();
-            else if (a <= 1 && b <= 1) st = Blocks.GREEN_CARPET.defaultBlockState();
-            if (st != null) set(level, m, x, y + 1, z, st);
-            if (u == 3 && v == -2) set(level, m, x, y + 2, z, Blocks.LANTERN.defaultBlockState());
+        // Until Fortree's own houses are built by hand, a stand-in house of its own size and style on every platform (the
+        // treeHouses stopgap; off: every third platform is left empty for them, and the rest get the same house).
+        for (int i = 0; i < plan.plats.size(); i++) {
+            Plat c = plan.plats.get(i);
+            Direction f = Direction.getNearest(plan.tx - c.cx, 0, plan.tz - c.cz);
+            if (!plan.stopgap) { if (i % 3 != 2) Huts.house(level, cp, c.cx, c.cz, y, f, 4, Huts.TREE[0], plan.villagers); continue; }
+            int across = Math.min(c.hx, c.hz);   // the house runs either way: keep it a block inside the rails
+            Huts.house(level, cp, c.cx, c.cz, y, f, Math.min(3 + hash(c.cx, c.cz, 7) % 3, across - 2), Huts.TREE[hash(c.cx, c.cz, 6) % Huts.TREE.length], plan.villagers);
         }
-    }
-
-    /** A glass pane in a wall running along d. */
-    private static BlockState pane(Direction d) {
-        boolean x = d.getAxis() == Direction.Axis.X;
-        return Blocks.GLASS_PANE.defaultBlockState().setValue(CrossCollisionBlock.EAST, x).setValue(CrossCollisionBlock.WEST, x)
-                .setValue(CrossCollisionBlock.NORTH, !x).setValue(CrossCollisionBlock.SOUTH, !x);
     }
 
     /** One corner's giant jungle tree: a 2x2 trunk inside the platform's corner, its crown clear over the house's roof. */
