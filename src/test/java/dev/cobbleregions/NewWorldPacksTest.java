@@ -59,9 +59,9 @@ class NewWorldPacksTest {
 
     @Test
     void serverMarkIsReadOnce() {
-        NewWorldPacks.setServerRegionsWorld(true);
-        assertTrue(NewWorldPacks.takeServerRegionsWorld());
-        assertFalse(NewWorldPacks.takeServerRegionsWorld());
+        NewWorldPacks.setNewRegionsWorld(true);
+        assertTrue(NewWorldPacks.takeNewRegionsWorld());
+        assertFalse(NewWorldPacks.takeNewRegionsWorld());
     }
 
     @Test

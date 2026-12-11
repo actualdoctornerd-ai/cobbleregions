@@ -152,17 +152,28 @@ public final class CobbleRegions implements ModInitializer {
         /** The world preset of the "Cobble Regions" world type. */
         public static final String PRESET = MOD_ID + ":cobble_regions";
 
-        /** Set by ServerMainMixin for a new dedicated-server world of our type; read once by PackOrderMixin. */
-        private static volatile boolean serverRegionsWorld;
+        /** Set for a new dedicated-server world of our type (ServerMainMixin) or a Create World screen starting on it (CreateWorldScreenMixin); read once by PackOrderMixin. */
+        private static volatile boolean newRegionsWorld;
+
+        /** The packs PackOrderMixin last switched on, for the Create World screen to switch off with another world type. */
+        private static volatile List<String> lastAdded = List.of();
+
+        public static void setLastAdded(List<String> ids) { lastAdded = ids; }
+
+        public static List<String> takeLastAdded() {
+            List<String> v = lastAdded;
+            lastAdded = List.of();
+            return v;
+        }
 
         private NewWorldPacks() {}
 
-        public static void setServerRegionsWorld(boolean regions) { serverRegionsWorld = regions; }
+        public static void setNewRegionsWorld(boolean regions) { newRegionsWorld = regions; }
 
-        /** Whether the dedicated server is making a new Cobble Regions world; clears the mark. */
-        public static boolean takeServerRegionsWorld() {
-            boolean v = serverRegionsWorld;
-            serverRegionsWorld = false;
+        /** Whether the packs now being picked are for a new Cobble Regions world; clears the mark. */
+        public static boolean takeNewRegionsWorld() {
+            boolean v = newRegionsWorld;
+            newRegionsWorld = false;
             return v;
         }
 

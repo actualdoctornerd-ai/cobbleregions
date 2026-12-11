@@ -24,7 +24,7 @@ public abstract class ServerMainMixin {
                                                     PackRepository repo, CallbackInfoReturnable<WorldLoader.InitConfig> cir) {
         String levelType = ((SettingsAccessor) props).cobbleregions$properties().getProperty("level-type");
         boolean regions = levelData == null && NewWorldPacks.isRegionsLevelType(levelType);
-        NewWorldPacks.setServerRegionsWorld(regions);
+        NewWorldPacks.setNewRegionsWorld(regions);
         if (regions) CobbleRegions.LOG.info("[Cobble Regions] New world with level-type {}: switching on its datapacks", levelType);
     }
 }

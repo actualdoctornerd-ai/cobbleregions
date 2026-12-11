@@ -18,18 +18,18 @@ import java.util.List;
 
 /**
  * When a dedicated server makes a NEW Cobble Regions world (level-type cobbleregions:cobble_regions, seen by
- * ServerMainMixin before the packs are picked): switch on the config's datapacks (COBBLEVERSE's region packs) and
+ * ServerMainMixin before the packs are picked), or the Create World screen opens on that type (CreateWorldScreenMixin): switch on the config's datapacks (COBBLEVERSE's region packs) and
  * Terralith if installed, and load Terralith after every other datapack so its terrain wins. COBBLEVERSE's main
  * datapack carries a trimmed copy of Terralith's terrain files that would otherwise replace Terralith's. Worlds of any
- * other type, and existing worlds (their packs are in level.dat), are left alone. The client's Create World screen
- * does the same in CreateWorldScreenMixin, where the world type is chosen.
+ * other type, and existing worlds (their packs are in level.dat), are left alone. A later change of
+ * World Type on that screen is CreateWorldScreenMixin's.
  */
 @Mixin(MinecraftServer.class)
 public abstract class PackOrderMixin {
     @Inject(method = "configurePackRepository", at = @At("RETURN"), cancellable = true)
     private static void cobbleregions$terralithLast(PackRepository repo, WorldDataConfiguration in, boolean initMode, boolean safeMode,
                                                CallbackInfoReturnable<WorldDataConfiguration> cir) {
-        boolean regionsWorld = NewWorldPacks.takeServerRegionsWorld();
+        boolean regionsWorld = NewWorldPacks.takeNewRegionsWorld();
         if (!regionsWorld || !initMode || safeMode) return;
         CobbleRegionsConfig t = ConfigLoader.template();
         if (!t.enabled) return;
@@ -37,6 +37,7 @@ public abstract class PackOrderMixin {
         List<String> order = NewWorldPacks.withRegions(before, repo.getAvailableIds(), t.enableDatapacks, t.requireTerralith);
         if (order.equals(before)) return; // a missing Terralith is reported when the world starts
         repo.setSelected(order);
+        NewWorldPacks.setLastAdded(NewWorldPacks.added(before, order));
         WorldDataConfiguration out = cir.getReturnValue();
         List<String> disabled = new ArrayList<>(out.dataPacks().getDisabled());
         disabled.removeAll(order);
