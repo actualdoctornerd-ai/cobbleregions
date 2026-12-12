@@ -25,7 +25,6 @@ from atlas.tables import (
     load_region_facts,
     ELEVATION_LEVELS,
     GAP,
-    LEGENDARY_PATTERNS,
     OUTPOST_BANS,
     PACK_BANS,
     REF_TPU,
@@ -238,7 +237,7 @@ def place_landmasses(a, atlas, landmasses, legend, maps, report, tpu):
         'requireTerralith': True,
         # COBBLEVERSE ships the Johto/Hoenn/Sinnoh packs as optional; switch them on for the gyms and sites.
         'enableDatapacks': ['COBBLEVERSE-Johto-DP', 'COBBLEVERSE-Hoenn-DP', 'COBBLEVERSE-Sinnoh-DP'],
-        'structures': {'randomVillages': False, 'legendaryPatterns': LEGENDARY_PATTERNS},
+        'structures': {'randomVillages': False, 'legendaryPatterns': []},   # no copy bans: natural spawns stay (2026-12-12)
         'ocean': {'shallowMin': -0.42, 'shallowMax': -0.20, 'min': -0.85, 'max': -0.50, 'shelfWidth': 256, 'slopeWidth': 768, 'exclusions': []},
         'coast': {'width': 128, 'inlandDistance': 320, 'coastContinentalness': -0.12, 'inlandContinentalness': 0.45,
                   'variation': 0.1, 'noiseScale': 160, 'noiseAmount': 48},
@@ -287,8 +286,8 @@ def write_report(a, cfg, gaps, kj, landmasses, names, report, spawn, tpu):
         for region, sid, tname, how in lm.story:
             placed_story.add(sid)
             L.append(f"- {region}: `{sid}` → {tname}, {how}")
-    L += [f"- `{s}`: its town isn't in the atlas, so it isn't placed (random copies still banned)." for s in STORY_IDS if s not in placed_story]
-    L += ['', 'Random copies of these are banned (structures.legendaryPatterns). The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; '
+    L += [f"- `{s}`: its town isn't in the atlas, so it isn't placed (its random copies still spawn)." for s in STORY_IDS if s not in placed_story]
+    L += ['', 'Their random copies still spawn too. The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; '
           'stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.']
     L += ['', '## Ports (PORT_TOWNS)', '', 'Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/PortDecorator).', '',
           '| Town | Sea side | Was on open sea | Now | Tiles turned to sea | Inlet length | Pier at tile | Ship | Lighthouse |', '|---|---|---|---|---|---|---|---|---|']
@@ -301,12 +300,12 @@ def write_report(a, cfg, gaps, kj, landmasses, names, report, spawn, tpu):
         for l in lm.landmarks:
             L.append(f"- {l['region']}: {l['name']} → `{l['structure'][0]}` at tile {l['cells'][0]}")
     L += ['', '## Ruins, cave dressing and other landmarks', '',
-          'Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not banned unless legendary: their random copies still spawn, and one structure may stand in for several sites.', '',
+          'Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Their random copies still spawn, and one structure may stand in for several sites.', '',
           '| Region | Site | Structure | Tile | How |', '|---|---|---|---|---|']
     for _, lm in landmasses:
         for region, site, sid, tile, how in getattr(lm, 'ruins', []):
             L.append(f'| {region} | {site} | `{sid}` | {tile} | {how} |')
-    L += ['', 'Random copies of these are banned (structures.legendaryPatterns). Anything not placed (other legendaries, Unova sites, Mew, Jirachi, Deoxys, Manaphy, Darkrai…) still spawns normally where the pack puts it.',
+    L += ['', 'Random copies of these still spawn where the pack puts them, as does anything not placed.',
           '', '## Ground heights (lowlands lowered, mountains kept)', '',
           'Approximate ground Y (the middle of each tile elevation level) of land below the mountain bands (old level < 6), old → new.', '',
           '| Landmass | Tiles | p25 | Median | p75 | p90 |', '|---|---|---|---|---|---|']

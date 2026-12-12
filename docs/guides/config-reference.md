@@ -26,7 +26,7 @@ Comments (`//`, `#`) and trailing commas are allowed.
 | `legend` | `"CODE": "namespace:biome"` or `"CODE": {"biome": id, "height": 0.8, "erosion": -0.7}` (erosion optional). The words `ocean`, `natural` and `vanilla` also work as values. |
 | `structureCodes` | `"CODE": "namespace:structure"` or a fallback list. Placing accepts exact ids and `set:<structure_set>`. Deny lists may also use `#tags`, `namespace:*` and `set:`. |
 | `structures.randomVillages` | Default `false`: the only villages are the ones the maps place. |
-| `structures.legendaryPatterns` | Placed structures whose id matches one of these (`*` = anything) are legendary, and their random copies are banned. Default `*:legendary/*`, `*:mythical/*`, `legendarymonuments:*`. Every other structure, including gyms and legendaries not on a map, spawns normally. |
+| `structures.legendaryPatterns` | Placed structures whose id matches one of these (`*` = anything) have their random copies banned. Default empty: every structure, including the legendary sites, gyms and leagues a map places, also spawns naturally where its pack puts it. |
 | `requireTerralith` | Default `true`: switch Terralith on for new worlds and load it last, if installed. It is not required. See [Terralith](compatibility.md#terralith). |
 | `biomeFallbacks` | `"namespace:biome": ["minecraft:stand_in", ...]`: used when a map biome isn't in the world (its mod or datapack isn't installed). The first stand-in the world has wins; with none, the cells keep their natural biome. |
 | `structureRules` | See below. |

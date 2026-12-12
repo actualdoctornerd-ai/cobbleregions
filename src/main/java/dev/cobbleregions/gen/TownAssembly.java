@@ -85,7 +85,7 @@ public final class TownAssembly {
             if (structure.step() != net.minecraft.world.level.levelgen.GenerationStep.Decoration.SURFACE_STRUCTURES) continue;
             if (dev.cobbleregions.gen.UndergroundPois.isUnderground(structure, self, chunk)) continue; // gets the underground roll below
             ResourceLocation id = structures.getKey(structure);
-            if (id == null || !s.randomAllowed(chosen, id) || chosen.is(net.minecraft.tags.StructureTags.VILLAGE)) continue;
+            if (id == null || !s.randomAllowed(chosen, id) || s.placesOnMap(id) || chosen.is(net.minecraft.tags.StructureTags.VILLAGE)) continue;
             if (chunk.getStartForStructure(structure) != null) continue;
             StructureStart start = structure.generate(access, self, self.getBiomeSource(), state.randomState(), templates, rnd.nextLong(),
                     cp, 0, chunk, structure.biomes()::contains);

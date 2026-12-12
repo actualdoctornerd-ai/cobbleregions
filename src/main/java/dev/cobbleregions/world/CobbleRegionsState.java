@@ -89,6 +89,8 @@ public final class CobbleRegionsState {
     }
     /** Legendary structure ids the maps place; random copies of these are denied. */
     final Set<ResourceLocation> placedLegendaries = new java.util.HashSet<>();
+    /** Every structure id the maps place (sites, gyms, story buildings...): left out of the extra small-structure rolls. */
+    final Set<ResourceLocation> mapPlaced = new java.util.HashSet<>();
     /** Members of every structure set, for "set:" patterns. */
     final Map<ResourceLocation, Set<ResourceLocation>> setMembers = new HashMap<>();
     /** Every structure in the world's village structure set (minecraft:villages). */
@@ -295,6 +297,7 @@ public final class CobbleRegionsState {
     void addRequest(Request rq, long x, long z, CobbleRegionsConfig cfg, Registry<?> structReg, Registry<?> setReg) {
         boolean any = Availability.any(rq.options(), structReg, setReg);
         markPlaced(rq.options(), cfg, structReg);
+        for (List<String> ins : rq.inserts()) markPlaced(ins, cfg, structReg);
         // buildings swapped into a town (gym, story buildings) whose mod/datapack isn't installed: the town goes without
         for (List<String> ins : rq.inserts()) if (!Availability.any(ins, structReg, setReg)) Availability.skip(rq.label() + " " + ins.get(0), ins);
         if (!any) Availability.skip(rq.label(), rq.options()); // its mod or datapack isn't installed: nothing is placed there
@@ -305,7 +308,9 @@ public final class CobbleRegionsState {
         for (String o : options) {
             if (o.startsWith("set:")) continue;
             ResourceLocation id = ResourceLocation.parse(o);
-            if (structReg.containsKey(id) && isLegendary(o, cfg.legendaryPatterns)) placedLegendaries.add(id);
+            if (!structReg.containsKey(id)) continue;
+            mapPlaced.add(id);
+            if (isLegendary(o, cfg.legendaryPatterns)) placedLegendaries.add(id);
         }
     }
 
@@ -707,6 +712,10 @@ public final class CobbleRegionsState {
     /** Whether a structure may spawn at random (before area rules): no random villages, no copies of placed legendaries. */
     /** A legendary/story/gym/league structure CobbleRegions places on the map (so random copies are banned). */
     public boolean isPlacedOnMap(ResourceLocation id) { return placedLegendaries.contains(id); }
+
+    /** Whether a map places this structure itself; its natural copies still spawn, but the extra rolls
+     *  (gen/TownAssembly, gen/UndergroundPois) never add more of it. */
+    public boolean placesOnMap(ResourceLocation id) { return mapPlaced.contains(id); }
 
         public boolean randomAllowed(Holder<net.minecraft.world.level.levelgen.structure.Structure> h, ResourceLocation id) {
         // A village in another set or untagged (Terralith's fortified_village, packs' own villages) is a village too:

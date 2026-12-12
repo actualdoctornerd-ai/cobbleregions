@@ -70,11 +70,10 @@ public final class CobbleRegionsConfig {
     /** Random villages anywhere in the world. Off: the only villages are the ones the maps place. */
     public boolean randomVillages = false;
     /**
-     * Legendary structures a map places don't also spawn at random. Only placed structures whose id
-     * matches one of these patterns count as legendary (* matches anything); everything else, gyms
-     * included, keeps spawning normally.
+     * Structures a map places whose random copies are banned: only placed structures whose id matches one of these
+     * patterns (* matches anything). Empty by default, so every natural spawn stays (maintainer, 2026-12-12).
      */
-    public final List<String> legendaryPatterns = new ArrayList<>(List.of("*:legendary/*", "*:mythical/*", "legendarymonuments:*"));
+    public final List<String> legendaryPatterns = new ArrayList<>();
     /**
      * Terralith is switched on for new worlds when installed and loaded after other datapacks (its terrain wins). It is
      * optional: without it, Terralith biomes resolve through {@link #biomeFallbacks}. (The key keeps its old name.)

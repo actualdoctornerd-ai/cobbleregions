@@ -77,6 +77,18 @@ buildings from those mods, and a town waystone named after a nearby tunnel, are 
 - **Where:** `world/GridCave`, `world/Caves` (`placeGround`), `gen/HeightEstimator`, `mixin/RandomStateMixin`, `gen/ShapeFunctions`, `gen/FeatureGuard`, `mixin/RoadAquiferMixin`
 - **Problem:** A chasm breaks the way down into Mt. Moon, and water at the entrance floods all the way down.
 
+### T-47 City builds crash on a villager's trades
+- **Status:** fixed in code (claude, 2026-12-12), check owed on the next generation (no "placing the city failed" in the log): a villager in a city build is saved as it is placed (ProtoChunk.addEntity), and saving filled in its trades; a cartographer's map trade looks up a structure (StructureLocator), whose cache isn't thread-safe, and threw `ArrayIndexOutOfBoundsException` from several generation threads. Off the server thread, a merchant with no trades yet is now saved without them; Minecraft fills them in when a player first trades (`mixin/MerchantSaveMixin`).
+- **Size:** S
+- **Where:** `mixin/MerchantSaveMixin`
+- **Problem:** World 1212's log: "placing the city failed" in 39 chunks of Celadon, Saffron, Goldenrod, Veilstone, Hearthome and Jubilife; the rest of those chunks' city pieces were lost.
+
+### T-48 Don't block natural spawns of placed structures
+- **Status:** fixed in code (claude, 2026-12-12), in-game check owed (new world): `structures.legendaryPatterns` is empty in both atlases and by default, so random copies of the legendary sites, story buildings, gyms and leagues a map places spawn where the pack puts them. Cobble Regions' extra small-structure rolls (`gen/TownAssembly`, `gen/UndergroundPois`) still never add copies of a structure the map places (`CobbleRegionsState.placesOnMap`), so no random gym is dropped inside a town. Random villages and pillager outposts stay off (earlier maintainer asks).
+- **Size:** S
+- **Where:** `tools/atlas/tables.py`, `tools/convert_atlas.py`, `config/CobbleRegionsConfig`, `world/CobbleRegionsState`
+- **Problem:** Maintainer, 2026-12-12: "Don't block any natural spawns." Also from the maintainer: Arceus is reached through Spear Pillar and Mewtwo through an item, so neither needs a site of its own; Darkrai comes from LumyMon's Darkrai Shrine, and LumyMon places its own Newmoon Island.
+
 ## 2026-12-10 playtest
 
 Fresh world `Test World 2`, on the jar of 2026-12-09 (before P-03, P-04, P-10 and P-13). Confirmed good: the Surf route to the Sinnoh League, Centers and

@@ -101,7 +101,7 @@ def has_big_building(name):
 # Story locations (villain-team bases) the pack has, tied to their town in the games. STORY_BUILDINGS stand in the
 # town (swapped into its village after the gym and other buildings, like a gym); STORY_LANDMARKS stand outside
 # it, on free land a couple of tiles from the town edge in the given direction (dx = east, dy = south).
-# Every one is placed once and random copies are banned (they're added to LEGENDARY_PATTERNS below).
+# Each is placed once on the map; the pack's random copies still spawn too.
 STORY_BUILDINGS = {
     'Saffron': ['cobbleverse:team_rocket_tower'],      # Rocket-occupied tower (Silph Co.), 30x22, 60 tall
     'Goldenrod': ['cobbleverse:rocket_radio_tower'],   # Rocket takeover of the Radio Tower
@@ -209,7 +209,7 @@ LEGENDARY_MOVES = {
     # Cinnabar and Birth Island; it was inside the Victory Road cavern, underground. 'volcano' raises the islet into a peak.
     ('Kanto', 'K3'): (0.9, 7.55, 'Mt. Ember', {'volcano': True}),
 }
-# (region, atlas legendary code) -> COBBLEVERSE / Legendary Monuments structure. Each structure is placed once.
+# (region, atlas legendary code) -> COBBLEVERSE / Legendary Monuments structure. Each structure is placed once on the map.
 LEGENDARY = {
     # K1 Articuno: placed on the Seafoam Islands by a site in region-plans.json (Kanto, 2026-12-09).
     ('Kanto', 'K2'): 'cobbleverse:legendary/zapdos',
@@ -243,7 +243,7 @@ SEA_ROUTE_CLEAR = 2
 
 # ------------------------------------------------------------------------------------------------ ruins and landmarks
 # Non-legendary stand-ins from the pack for ruins, caves and other sites (docs/research/ruins-and-landmarks-proposal.md).
-# They may repeat and are never banned (not in LEGENDARY_PATTERNS), so their random copies still spawn.
+# They may repeat, and their random copies still spawn.
 # A structure is a string or a dict {'id', 'anchor', 'depth', 'without'}: anchor 'ground'/'seabed' sets the bottom on the
 # ground (or seabed) at its centre, `depth` blocks down; 'buried' sets its top `depth` blocks below the ground;
 # 'without' drops pieces (piece type id or template name), e.g. a stronghold's portal room (minecraft:shpr).
@@ -380,13 +380,8 @@ TURN = {('E', 'E'): 'none', ('E', 'S'): 'clockwise_90', ('E', 'W'): 'clockwise_1
 ELEVATION_LEVELS = [[0.02, 0.62], [0.10, 0.60], [0.17, 0.56], [0.28, 0.30], [0.40, 0.05],
                     [0.55, -0.40], [0.70, -0.55], [0.82, -0.70], [0.92, -0.82], [1.00, -0.92]]
 
-LEGENDARY_PATTERNS = ['*:legendary/*', '*:mythical/*', 'legendarymonuments:*', 'cobbleverse:whirl_island', 'cobbleverse:celebi_shrine',
-                      'cobbleverse:sky_pillar', 'cobbleverse:spear_pillar', 'cobbleverse:crescent_isle', 'cobbleverse:fullmoon_island',
-                      'cobbleverse:flower_paradise', 'cobbleverse:snowpoint_temple', 'cobbleverse:bell_tower', 'cobbleverse:burned_tower'] + STORY_IDS
-# Gyms are placed in their towns, so random copies elsewhere are banned too.
-LEGENDARY_PATTERNS += sorted(set(GYMS.values()))
-# Elite Four / leagues: placed on the map, so their random copies (Kanto's and Johto's spawn in the End) are banned everywhere.
-LEGENDARY_PATTERNS += ['cobbleverse:kanto_league', 'cobbleverse:johto_league', 'cobbleverse:hoenn_league', 'cobbleverse:sinnoh_league']
+# Random copies of the structures placed on the map (legendary sites, story buildings, gyms, leagues) are not banned: the
+# pack's natural spawns stay as they are (maintainer, 2026-12-12: "Don't block any natural spawns").
 
 # ------------------------------------------------------------------------------------------------ ports (docs/research/ports-and-coastal-towns.md)
 # Coast corrections to the atlas, so the port towns sit on the sea the way they do in the games (see

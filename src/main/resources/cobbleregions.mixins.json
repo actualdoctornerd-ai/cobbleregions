@@ -35,7 +35,8 @@
     "SinglePoolElementAccessor",
     "WorldDimensionsMixin",
     "ServerMainMixin",
-    "SettingsAccessor"
+    "SettingsAccessor",
+    "MerchantSaveMixin"
   ],
   "client": [
     "CreateWorldScreenMixin"

@@ -104,15 +104,15 @@ World spawn: Pallet Town, x=-400, z=240.
 
 - Johto: `cobbleverse:rocket_radio_tower` → Goldenrod, on its city plot (or beside the city if too big)
 - Johto: `cobbleregions:daycare_route34` → Goldenrod, landmark at tile [22, 16], 2 tile(s) from the town edge
-- Kanto: `cobbleregions:pokemon_tower` → Lavender, swapped into the village (or beside it if too big)
 - Kanto: `cobbleverse:team_rocket_tower` → Saffron, on its city plot (or beside the city if too big)
+- Kanto: `cobbleregions:pokemon_tower` → Lavender, swapped into the village (or beside it if too big)
 - Kanto: `cobbleregions:daycare_route5` → Saffron, landmark at tile [8, 47], 2 tile(s) from the town edge, outside the town surroundings (grass)
 - Hoenn: `cobbleregions:daycare_route117` → Mauville, landmark at tile [14, 13], 2 tile(s) from the town edge, outside the town surroundings (forest)
-- Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
 - Sinnoh: `cobbleverse:team_galactic_hq` → Veilstone, on its city plot (or beside the city if too big)
+- Sinnoh: `cobbleverse:eterna_building` → Eterna, swapped into the village (or beside it if too big)
 - Sinnoh: `cobbleverse:wind_plant` → Floaroma, landmark at tile [20, 13], 2 tile(s) from the town edge
 
-Random copies of these are banned (structures.legendaryPatterns). The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.
+Their random copies still spawn too. The pack has no Team Aqua/Magma, Plasma, Flare, Skull or Yell buildings; stand-ins for the Aqua and Magma hideouts, the Game Corners and the Galactic Warehouse are in TOWN_BUILDINGS and RUINS.
 
 ## Ports (PORT_TOWNS)
 
@@ -266,7 +266,7 @@ Cobble Regions builds each pier (and lighthouse) from places.json "ports" (gen/P
 
 ## Ruins, cave dressing and other landmarks
 
-Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not banned unless legendary: their random copies still spawn, and one structure may stand in for several sites.
+Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Their random copies still spawn, and one structure may stand in for several sites.
 
 | Region | Site | Structure | Tile | How |
 |---|---|---|---|---|
@@ -458,7 +458,7 @@ Stand-ins from the pack (docs/research/ruins-and-landmarks-proposal.md). Not ban
 | Unova | N's Castle | `repurposed_structures:mansion_snowy` | [6, 27] | levelled pad r=47, blend 32, sunk 1 |
 | Unova | Dreamyard | `terralith:underground/old_refinery` | [25, 33] | levelled pad r=15, blend 24, sunk 2 |
 
-Random copies of these are banned (structures.legendaryPatterns). Anything not placed (other legendaries, Unova sites, Mew, Jirachi, Deoxys, Manaphy, Darkrai…) still spawns normally where the pack puts it.
+Random copies of these still spawn where the pack puts them, as does anything not placed.
 
 ## Ground heights (lowlands lowered, mountains kept)
 
@@ -491,41 +491,41 @@ Patches 131 → 84, median 2 → 3.0 tiles, largest 25 → 26, under the minimum
 | `minecraft:flower_forest` | 13 | 6 | 16 | 5 |  |
 | `terralith:shrubland` | 11 | 3 | 13 | 1 |  |
 | `minecraft:sunflower_plains` | 10 | 8 | 7 | 3 |  |
-| `minecraft:meadow` | 9 | 4 | 14 | 2 |  |
 | `terralith:steppe` | 9 | 3 | 9 | 1 |  |
+| `minecraft:meadow` | 9 | 4 | 14 | 2 |  |
 | `minecraft:old_growth_birch_forest` | 7 | 1 | 9 | 1 |  |
-| `minecraft:snowy_slopes` | 7 | 2 | 9 | 2 |  |
 | `terralith:lavender_forest` | 7 | 4 | 9 | 2 |  |
-| `minecraft:grove` | 6 | 2 | 9 | 2 |  |
+| `minecraft:snowy_slopes` | 7 | 2 | 9 | 2 |  |
 | `minecraft:dark_forest` | 6 | 2 | 5 | 1 |  |
 | `terralith:alpine_grove` | 6 | 1 | 9 | 1 |  |
+| `minecraft:grove` | 6 | 2 | 9 | 2 |  |
 | `terralith:blooming_valley` | 6 | 2 | 8 | 1 |  |
 | `minecraft:windswept_hills` | 6 | 1 | 7 | 1 |  |
-| `terralith:lush_valley` | 5 | 2 | 6 | 1 |  |
 | `minecraft:stony_peaks` | 5 | 4 | 9 | 4 |  |
+| `terralith:lush_valley` | 5 | 2 | 6 | 1 |  |
 | `minecraft:mushroom_fields` | 4 | 1 | 9 | 2 |  |
+| `terralith:cold_shrubland` | 4 | 2 | 16 | 1 |  |
 | `terralith:yosemite_cliffs` | 4 | 1 | 5 | 1 |  |
 | `minecraft:cherry_grove` | 4 | 3 | 9 | 1 |  |
-| `terralith:volcanic_peaks` | 4 | 2 | 4 | 2 |  |
 | `minecraft:ice_spikes` | 4 | 1 | 4 | 1 |  |
-| `terralith:cold_shrubland` | 4 | 2 | 16 | 1 |  |
-| `minecraft:dappled_forest` | 3 | 2 | 3 | 1 |  |
+| `terralith:volcanic_peaks` | 4 | 2 | 4 | 2 |  |
 | `minecraft:snowy_taiga` | 3 | 2 | 3 | 1 |  |
-| `minecraft:savanna` | 2 | 1 | 2 | 1 |  |
-| `terralith:orchid_swamp` | 2 | 1 | 2 | 1 |  |
-| `terralith:sakura_valley` | 2 | 1 | 2 | 1 |  |
-| `terralith:brushland` | 2 | 1 | 1 | 1 |  |
+| `minecraft:dappled_forest` | 3 | 2 | 3 | 1 |  |
 | `minecraft:windswept_forest` | 2 | 1 | 2 | 1 |  |
+| `terralith:orchid_swamp` | 2 | 1 | 2 | 1 |  |
 | `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
-| `terralith:white_cliffs` | 1 | 1 | 1 | 1 |  |
-| `minecraft:pale_garden` | 1 | 1 | 1 | 1 |  |
-| `terralith:lavender_valley` | 1 | 1 | 1 | 1 |  |
-| `terralith:birch_taiga` | 1 | 1 | 1 | 1 |  |
-| `terralith:bryce_canyon` | 1 | 1 | 1 | 1 |  |
+| `terralith:brushland` | 2 | 1 | 1 | 1 |  |
+| `minecraft:savanna` | 2 | 1 | 2 | 1 |  |
+| `terralith:sakura_valley` | 2 | 1 | 2 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 1 | 1 | 1 | 1 |  |
 | `terralith:blooming_plateau` | 1 | 1 | 1 | 1 |  |
 | `terralith:sakura_grove` | 1 | 1 | 1 | 1 |  |
 | `minecraft:desert` | 1 | 1 | 1 | 1 |  |
+| `terralith:lavender_valley` | 1 | 1 | 1 | 1 |  |
+| `terralith:birch_taiga` | 1 | 1 | 1 | 1 |  |
+| `terralith:bryce_canyon` | 1 | 1 | 1 | 1 |  |
+| `minecraft:pale_garden` | 1 | 1 | 1 | 1 |  |
+| `terralith:white_cliffs` | 1 | 1 | 1 | 1 |  |
 
 ### Hoenn
 
@@ -537,17 +537,17 @@ Patches 31 → 27, median 2 → 2 tiles, largest 9 → 10, under the minimum pat
 | `terralith:forested_highlands` | 9 | 1 | 10 | 1 |  |
 | `minecraft:plains` | 8 | 4 | 7 | 3 |  |
 | `minecraft:windswept_savanna` | 8 | 4 | 7 | 3 |  |
-| `minecraft:dark_forest` | 6 | 1 | 9 | 2 |  |
 | `terralith:cloud_forest` | 6 | 1 | 6 | 1 |  |
-| `minecraft:desert` | 5 | 1 | 9 | 1 |  |
+| `minecraft:dark_forest` | 6 | 1 | 9 | 2 |  |
 | `minecraft:jungle` | 5 | 4 | 2 | 2 | shrank by more than half |
+| `minecraft:desert` | 5 | 1 | 9 | 1 |  |
 | `terralith:ashen_savanna` | 5 | 2 | 5 | 2 |  |
-| `minecraft:sparse_jungle` | 3 | 2 | 3 | 2 |  |
 | `terralith:rocky_jungle` | 3 | 1 | 2 | 1 |  |
+| `minecraft:sparse_jungle` | 3 | 2 | 3 | 2 |  |
 | `terralith:hot_shrubland` | 2 | 1 | 2 | 1 |  |
+| `terralith:lush_valley` | 1 | 1 | 1 | 1 |  |
 | `terralith:volcanic_peaks` | 1 | 1 | 1 | 1 |  |
 | `minecraft:mangrove_swamp` | 1 | 1 | 1 | 1 |  |
-| `terralith:lush_valley` | 1 | 1 | 1 | 1 |  |
 
 ### Sinnoh
 
@@ -560,45 +560,45 @@ Patches 111 → 77, median 2 → 3 tiles, largest 16 → 14, under the minimum p
 | `terralith:rocky_mountains` | 17 | 8 | 9 | 4 |  |
 | `minecraft:old_growth_birch_forest` | 16 | 4 | 8 | 2 |  |
 | `minecraft:old_growth_pine_taiga` | 15 | 5 | 11 | 3 |  |
-| `minecraft:taiga` | 14 | 6 | 9 | 1 |  |
 | `minecraft:birch_forest` | 14 | 3 | 9 | 1 |  |
+| `minecraft:taiga` | 14 | 6 | 9 | 1 |  |
 | `minecraft:swamp` | 13 | 2 | 13 | 2 |  |
 | `minecraft:snowy_plains` | 12 | 6 | 6 | 2 |  |
 | `minecraft:plains` | 11 | 3 | 11 | 1 |  |
-| `minecraft:snowy_slopes` | 10 | 4 | 9 | 2 |  |
 | `minecraft:old_growth_spruce_taiga` | 10 | 2 | 8 | 1 |  |
+| `minecraft:snowy_slopes` | 10 | 4 | 9 | 2 |  |
 | `minecraft:meadow` | 8 | 2 | 9 | 2 |  |
-| `terralith:red_oasis` | 7 | 2 | 12 | 2 |  |
-| `terralith:birch_taiga` | 7 | 4 | 9 | 3 |  |
 | `terralith:valley_clearing` | 7 | 2 | 9 | 3 |  |
 | `terralith:steppe` | 7 | 1 | 9 | 1 |  |
+| `terralith:birch_taiga` | 7 | 4 | 9 | 3 |  |
+| `terralith:red_oasis` | 7 | 2 | 12 | 2 |  |
 | `minecraft:beach` | 6 | 2 | 9 | 2 |  |
 | `minecraft:snowy_taiga` | 6 | 3 | 10 | 1 |  |
 | `terralith:shrubland` | 6 | 1 | 12 | 2 |  |
 | `terralith:shield` | 6 | 3 | 9 | 2 |  |
-| `minecraft:windswept_gravelly_hills` | 4 | 2 | 9 | 2 |  |
 | `terralith:siberian_taiga` | 4 | 1 | 9 | 2 |  |
-| `terralith:snowy_badlands` | 4 | 1 | 10 | 1 |  |
 | `terralith:ice_marsh` | 4 | 1 | 9 | 1 |  |
 | `terralith:temperate_highlands` | 4 | 3 | 9 | 3 |  |
-| `terralith:wintry_forest` | 3 | 2 | 3 | 1 |  |
-| `terralith:ashen_savanna` | 3 | 2 | 3 | 2 |  |
+| `terralith:snowy_badlands` | 4 | 1 | 10 | 1 |  |
+| `minecraft:windswept_gravelly_hills` | 4 | 2 | 9 | 2 |  |
+| `terralith:moonlight_valley` | 3 | 1 | 3 | 1 |  |
 | `minecraft:stony_peaks` | 3 | 2 | 3 | 2 |  |
-| `terralith:blooming_valley` | 3 | 2 | 4 | 2 |  |
-| `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
-| `terralith:wintry_lowlands` | 3 | 1 | 6 | 1 |  |
+| `minecraft:flower_forest` | 3 | 3 | 6 | 1 |  |
 | `minecraft:desert` | 3 | 1 | 3 | 1 |  |
 | `terralith:snowy_cherry_grove` | 3 | 1 | 3 | 1 |  |
-| `minecraft:flower_forest` | 3 | 3 | 6 | 1 |  |
-| `terralith:moonlight_valley` | 3 | 1 | 3 | 1 |  |
+| `terralith:blooming_valley` | 3 | 2 | 4 | 2 |  |
+| `terralith:ashen_savanna` | 3 | 2 | 3 | 2 |  |
+| `terralith:wintry_lowlands` | 3 | 1 | 6 | 1 |  |
+| `minecraft:ice_spikes` | 3 | 1 | 3 | 1 |  |
+| `terralith:wintry_forest` | 3 | 2 | 3 | 1 |  |
+| `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
+| `terralith:glacial_chasm` | 2 | 1 | 2 | 1 |  |
+| `minecraft:frozen_peaks` | 2 | 1 | 2 | 1 |  |
 | `minecraft:pale_garden` | 2 | 1 | 2 | 1 |  |
 | `terralith:volcanic_peaks` | 2 | 1 | 2 | 1 |  |
-| `terralith:glacial_chasm` | 2 | 1 | 2 | 1 |  |
-| `minecraft:jagged_peaks` | 2 | 1 | 2 | 1 |  |
-| `minecraft:frozen_peaks` | 2 | 1 | 2 | 1 |  |
 | `minecraft:dark_forest` | 1 | 1 | 1 | 1 |  |
-| `terralith:snowy_shield` | 1 | 1 | 1 | 1 |  |
 | `minecraft:jungle` | 1 | 1 | 1 | 1 |  |
+| `terralith:snowy_shield` | 1 | 1 | 1 | 1 |  |
 
 ### Unova
 
@@ -616,26 +616,26 @@ Patches 84 → 49, median 3.0 → 6 tiles, largest 48 → 60, under the minimum 
 | `minecraft:windswept_forest` | 18 | 3 | 22 | 2 |  |
 | `minecraft:flower_forest` | 16 | 1 | 19 | 1 |  |
 | `minecraft:old_growth_spruce_taiga` | 14 | 1 | 17 | 1 |  |
-| `minecraft:birch_forest` | 10 | 2 | 19 | 1 |  |
 | `terralith:valley_clearing` | 10 | 1 | 9 | 1 |  |
+| `minecraft:birch_forest` | 10 | 2 | 19 | 1 |  |
 | `terralith:lush_valley` | 8 | 1 | 9 | 1 |  |
 | `minecraft:desert` | 7 | 3 | 9 | 2 |  |
 | `minecraft:dappled_forest` | 7 | 1 | 9 | 1 |  |
 | `minecraft:old_growth_birch_forest` | 6 | 3 | 14 | 1 |  |
 | `terralith:volcanic_peaks` | 6 | 1 | 6 | 1 |  |
-| `minecraft:windswept_hills` | 5 | 1 | 13 | 2 |  |
 | `terralith:brushland` | 5 | 2 | 10 | 1 |  |
+| `minecraft:windswept_hills` | 5 | 1 | 13 | 2 |  |
 | `terralith:amethyst_canyon` | 5 | 1 | 9 | 1 |  |
 | `minecraft:dark_forest` | 3 | 1 | 3 | 1 |  |
 | `minecraft:sunflower_plains` | 3 | 2 | 3 | 1 |  |
 | `minecraft:snowy_taiga` | 3 | 1 | 6 | 1 |  |
 | `terralith:arid_highlands` | 2 | 1 | 2 | 1 |  |
-| `minecraft:wooded_badlands` | 1 | 1 | 1 | 1 |  |
+| `terralith:ice_marsh` | 1 | 1 | 1 | 1 |  |
+| `terralith:shrubland` | 1 | 1 | 1 | 1 |  |
 | `minecraft:beach` | 1 | 1 | 1 | 1 |  |
+| `minecraft:wooded_badlands` | 1 | 1 | 1 | 1 |  |
 | `terralith:desert_oasis` | 1 | 1 | 1 | 1 |  |
 | `minecraft:swamp` | 1 | 1 | 1 | 1 |  |
-| `terralith:shrubland` | 1 | 1 | 1 | 1 |  |
-| `terralith:ice_marsh` | 1 | 1 | 1 | 1 |  |
 | `terralith:sakura_grove` | 1 | 1 | 1 | 1 |  |
 | `minecraft:badlands` | 1 | 1 | 1 | 1 |  |
 | `terralith:ancient_sands` | 1 | 1 | 1 | 1 |  |

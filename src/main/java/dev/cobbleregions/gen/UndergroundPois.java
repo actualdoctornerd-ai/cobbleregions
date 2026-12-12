@@ -153,7 +153,7 @@ public final class UndergroundPois {
             Structure structure = chosen.value();
             if (!isUnderground(structure, self, chunk)) continue;
             ResourceLocation id = structures.getKey(structure);
-            if (id == null || !s.randomAllowed(chosen, id) || chosen.is(net.minecraft.tags.StructureTags.VILLAGE)) continue;
+            if (id == null || !s.randomAllowed(chosen, id) || s.placesOnMap(id) || chosen.is(net.minecraft.tags.StructureTags.VILLAGE)) continue;
             if (chunk.getStartForStructure(structure) != null) continue;
             StructureStart start = structure.generate(access, self, self.getBiomeSource(), state.randomState(), templates, rnd.nextLong(),
                     cp, 0, chunk, structure.biomes()::contains);
