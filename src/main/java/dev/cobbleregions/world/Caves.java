@@ -592,8 +592,12 @@ public final class Caves {
 
     /** The ground a mouth would open onto at (x, z): a landmark pad's level on it, else the natural ground drawn towards a
      *  town's level across its plate's blend ring (TownShape.townWeight; the strongest town there). */
-    double placeGround(double x, double z) {
-        double g = mouthFloor(x, z), w = 0, th = g;
+    double placeGround(double x, double z) { return placeGround(x, z, host.estimate(x, z)); }
+
+    /** {@link #placeGround(double, double)} with `natural` for the natural ground (a drawn cave's, which is never a chasm's
+     *  floor: GridCave.ground, C-33). */
+    double placeGround(double x, double z, double natural) {
+        double g = mouthFloor(x, z, natural), w = 0, th = g;
         for (Town tn : host.towns) {
             if (tn.onWater) continue;
             double tw = host.townShape.townWeight(tn, x, z);
@@ -626,10 +630,12 @@ public final class Caves {
     /** A town or landmark pad this close to a surface mouth (blocks past its edge) sets the mouth's height (P4). */
     static final double MOUTH_PLACE_REACH = 96;
 
-    double mouthFloor(double x, double z) {
+    double mouthFloor(double x, double z) { return mouthFloor(x, z, host.estimate(x, z)); }
+
+    private double mouthFloor(double x, double z, double natural) {
         for (LandPad lp : host.landPads) for (double[] c : lp.circles)
             if (Math.hypot(x - c[0], z - c[1]) <= c[2]) return host.padWork.landPadHeight(lp);
-        return Math.max(host.seaLevel() + 1, host.estimate(x, z));
+        return Math.max(host.seaLevel() + 1, natural);
     }
 
     /**

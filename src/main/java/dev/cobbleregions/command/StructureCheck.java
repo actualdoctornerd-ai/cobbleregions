@@ -587,7 +587,7 @@ public final class StructureCheck {
         CobbleRegionsState s = CobbleRegionsState.get();
         for (var pl : s.places) {
             for (var pad : pl.pads) {
-                if (pad.gate) continue;
+                if (!pad.center()) continue;
                 String lab = pad.road.name + " Pokemon Center";
                 if (!(inLandmass(j.landmass, pad.x, pad.z) || (j.landmass == null && j.wantedLabel.test(lab)))) continue;
                 j.extras.add(new Extra(lab, (int) pad.x, (int) pad.z, level -> {

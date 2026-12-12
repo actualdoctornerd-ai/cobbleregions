@@ -38,6 +38,29 @@ public final class ValidateRegions {
                     throw new IllegalArgumentException(def.name() + ": " + landmark.name()
                             + " must use anchor entrance, a levelled pad, and depth 0");
             }
+            // T-44: a roadside building names a route that passes near its map spot (its site is picked beside that road).
+            for (var rs : p.roadsides) {
+                double bd = Double.MAX_VALUE;
+                for (Road r : p.roads) if (r.name.equals(rs.route())) {
+                    double[] q = r.at(dev.cobbleregions.world.RoutePads.nearestArc(r, rs.x(), rs.z()));
+                    bd = Math.min(bd, Math.hypot(q[0] - rs.x(), q[1] - rs.z()));
+                }
+                if (bd > 400) throw new IllegalArgumentException(def.name() + ": roadside " + rs.name() + " names route " + rs.route()
+                        + (bd == Double.MAX_VALUE ? ", which isn't there" : String.format(", %.0f blocks from its map spot", bd)));
+                System.out.printf("  roadside %s beside %s (%.0f blocks from its map spot)%n", rs.name(), rs.route(), bd);
+            }
+            // C-32: a side mouth (on a route that runs on past it) opens beside the road, not on it or another road.
+            for (var t : p.tunnels) for (boolean atA : new boolean[]{true, false}) {
+                if (!t.isCave() || !t.surfaceEnd(atA) || !t.sideEnd(atA)) continue;
+                double[] m = t.mouth(atA);
+                for (Road r : p.roads) {
+                    if (r.name.equals(t.name + " path")) continue;
+                    double[] q = r.at(dev.cobbleregions.world.RoutePads.nearestArc(r, m[0], m[1]));
+                    double d = Math.hypot(q[0] - m[0], q[1] - m[1]) - r.halfWidth();
+                    if (d < 10) throw new IllegalArgumentException(String.format("%s: %s side mouth at %.0f, %.0f is %.0f blocks from %s's edge",
+                            def.name(), t.name, m[0], m[1], d, r.name));
+                }
+            }
             // P-01: summit sites (Spear Pillar) stand on full-strength plateau at its crown, not among the top level's crags.
             for (Landmark landmark : p.landmarks) if (landmark.structure().contains("cobbleverse:spear_pillar")) {
                 double[] at = lm.plateau(lm.gu(landmark.x()), lm.gv(landmark.z()));

@@ -404,7 +404,7 @@ public final class CobbleRegionsState {
         Places pl = placesAt(x, z);
         if (pl == null) return false;
         if (pl.nearLandPad(x, z, 12) || pl.nearCaveMouth(x, z, 4)) return true;
-        for (var pad : pl.pads) if (Math.hypot(x - pad.x, z - pad.z) <= (pad.gate ? pad.radius : 13)) return true;
+        for (var pad : pl.pads) if (Math.hypot(x - pad.x, z - pad.z) <= (pad.center() ? 13 : pad.radius)) return true;
         return false;
     }
 

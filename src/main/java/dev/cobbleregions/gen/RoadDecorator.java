@@ -62,6 +62,7 @@ public final class RoadDecorator {
         for (Places p : s.places) for (Road r : p.roads) if (r.near(x0, z0, x0 + 15, z0 + 15, r.halfWidth() + 24)) { any = true; break; }
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         joinStreets(s, level, m, x0, z0);   // (a connector can lie far from its route's own line)
+        walks(s, level, m, x0, z0);
         if (!any) return;
 
         // 1. Clear the road (this chunk only: features never put leaves, logs or plants in a road's headroom, FeatureGuard;
@@ -173,6 +174,35 @@ public final class RoadDecorator {
             if (Ground.clutter(level.getBlockState(m))) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
             m.set(x, top, z);
             level.setBlock(m, Blocks.DIRT_PATH.defaultBlockState(), 2);
+        }
+    }
+
+    /**
+     * T-44: the short path from a roadside building's door to its road (Pad.walk), three blocks wide, laid as dirt path
+     * over the grass of its pad (this chunk only; the road's own surface and the building's floor are left as they are).
+     */
+    private static void walks(CobbleRegionsState s, WorldGenLevel level, BlockPos.MutableBlockPos m, int x0, int z0) {
+        for (Places p : s.places) for (dev.cobbleregions.world.Pad pd : p.pads) {
+            double[] w = pd.walk;
+            if (w == null || Math.max(w[0], w[2]) < x0 - 2 || Math.min(w[0], w[2]) > x0 + 17
+                    || Math.max(w[1], w[3]) < z0 - 2 || Math.min(w[1], w[3]) > z0 + 17) continue;
+            int floor = Places.surfaceY(p.padLevel(pd));
+            for (int x = x0; x < x0 + 16; x++) for (int z = z0; z < z0 + 16; z++) {
+                double[] q = Places.projectOnto(w[0], w[1], w[2], w[3], x + 0.5, z + 0.5);
+                if (q[0] > 1.5) continue;
+                Column c = s.column(x, z);
+                if (c.road() != null && c.roadEdge() <= 0) continue;   // the road itself
+                int top = ground(level, m, x, z, floor + 1);
+                if (top == NONE || Math.abs(top - floor) > 1) continue;
+                m.set(x, top, z);
+                BlockState st = level.getBlockState(m);
+                if (!st.is(Blocks.GRASS_BLOCK) && !st.is(Blocks.DIRT) && !st.is(Blocks.PODZOL) && !st.is(Blocks.COARSE_DIRT)) continue;
+                m.set(x, top + 1, z);
+                if (!level.getBlockState(m).isAir() && !Ground.clutter(level.getBlockState(m))) continue;
+                if (Ground.clutter(level.getBlockState(m))) level.setBlock(m, Blocks.AIR.defaultBlockState(), 2);
+                m.set(x, top, z);
+                level.setBlock(m, Blocks.DIRT_PATH.defaultBlockState(), 2);
+            }
         }
     }
 

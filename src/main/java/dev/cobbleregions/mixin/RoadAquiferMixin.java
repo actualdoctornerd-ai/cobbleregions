@@ -43,15 +43,8 @@ public abstract class RoadAquiferMixin {
         if (c.hallStyle() != null && ctx.blockY() >= c.hallFloor() && ctx.blockY() < c.hallTop()) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
         // A cave route and the rock beside it stay dry from its floor up: the aquifer filled vanilla caves beside Mt. Moon's
         // east ramp at sea level, a lake hanging in the hillside where the route comes out (C-05, 09.14.41).
-        if (c.tunnel() != null && c.tunnel().isCave() && c.tunnelD() < CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + 8) {
-            int f = (int) Math.floor(c.tunnelFloor()), y = ctx.blockY();
-            if (y >= f - 1 && y <= f + 16) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
-            // and a second cave route crossing near it (C-02: water stood in Underground Path 5-6's passage under Diglett's Cave)
-            if (c.tunnel2() != null) {
-                int f2 = (int) Math.floor(c.tunnel2Floor());
-                if (y >= f2 - 1 && y <= f2 + 16) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
-            }
-        }
+        // (and a second cave route crossing near it; ShapeFunctions.routeDry)
+        if (dev.cobbleregions.gen.ShapeFunctions.routeDry(c, ctx.blockY())) { cir.setReturnValue(Blocks.CAVE_AIR.defaultBlockState()); return; }
         // under a map lake's bed (not a river's, nor a lava crater's): water, at the lake's level and below
         if (c.hasWater() && c.river() == null && c.flatW() >= 0.5) {
             int y = ctx.blockY();

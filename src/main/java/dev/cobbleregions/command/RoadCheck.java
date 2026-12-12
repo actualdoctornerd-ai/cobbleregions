@@ -106,7 +106,7 @@ final class RoadCheck {
 
     private static void addSpots(CobbleRegionsState s, dev.cobbleregions.world.Places p, RoadJob j) {
         for (var t : p.towns) j.queue.add(new Spot(t.name + " - town", (int) t.cx, (int) t.cz, 80));
-        for (var pad : p.pads) if (!pad.gate) j.queue.add(new Spot(pad.road.name + " - Pokemon Center", (int) pad.x, (int) pad.z, 48));
+        for (var pad : p.pads) if (pad.center()) j.queue.add(new Spot(pad.road.name + " - Pokemon Center", (int) pad.x, (int) pad.z, 48));
         for (var r : p.roads) {
             double L = r.length();
             if (L < 40) continue;

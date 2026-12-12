@@ -562,6 +562,8 @@ class PlacesMixin:
         self.cave_connectors()
         for l in self.landmarks:
             sid = l['structure'][0]
+            if l.get('roadside') is True and self.roadside_landmark(l, sid):
+                continue
             if sid not in LANDMARK_PADS or 'pad' in l or l.get('anchor') in ('buried', 'seabed'):
                 continue
             w, d, sink = LANDMARK_PADS[sid]
@@ -580,6 +582,38 @@ class PlacesMixin:
             if sid in PAD_Y:
                 l['pad']['y'] = PAD_Y[sid]
             self.ruins.append((l['region'], l['name'], sid, l['cells'][0], f'levelled pad r={r}, blend {l["pad"]["blend"]}, sunk {sink}'))
+
+    def roadside_landmark(self, l, sid):
+        """T-44: a landmark that stands right beside its route (a route's Day Care): the mod levels a pad for it beside the
+        road, its front facing the road, near its map tile (RoutePads.planRoadside). Named here: the road route whose path
+        passes nearest its tile, its footprint and its front side; no pad of its own."""
+        r0, c0 = l['cells'][0][0], l['cells'][0][1]
+        def numbers(name):   # the route numbers a route's name covers ('Route 5–6' -> 5, 6)
+            out = set()
+            for a, b in re.findall(r'(\d+)(?:\s*[\u2013-]\s*(\d+))?', name):
+                out |= set(range(int(a), int(b or a) + 1)) if not b or int(b) - int(a) < 20 else {int(a), int(b)}
+            return out
+        own = re.search(r'Route (\d+)', l['name'])
+        best, bd, mine, md = None, None, None, None
+        for rt in self.routes:
+            if rt.get('kind', 'road') != 'road' or rt.get('region', l['region']) != l['region']:
+                continue
+            for r, c in rt.get('path', []):
+                d = math.hypot(r - r0, c - c0)
+                if bd is None or d < bd:
+                    best, bd = rt['name'], d
+                if own and int(own.group(1)) in numbers(rt['name']) and (md is None or d < md):
+                    mine, md = rt['name'], d
+        if mine is not None and md <= 2:   # the route it is named after, if it passes close (a Day Care is that route's)
+            best = mine
+        w, d, sink = LANDMARK_PADS.get(sid, (16, 16, 1))
+        l.pop('roadside')
+        if best is None:
+            self.report['notes'].append(f"{l['region']}: {l['name']} ({sid}) has no route near it; levelled on its tile.")
+            return False
+        l.update({'roadside': best, 'footprint': [w, d], 'front': FRONT.get(sid, 'N'), 'depth': sink})
+        self.ruins.append((l['region'], l['name'], sid, l['cells'][0], f'beside {best} (the mod picks the site), footprint {w}x{d}'))
+        return True
 
     def summit_sites(self):
         """SUMMIT_SITES: move each summit landmark onto the broadest high ground near its atlas spot, clear of towns, and

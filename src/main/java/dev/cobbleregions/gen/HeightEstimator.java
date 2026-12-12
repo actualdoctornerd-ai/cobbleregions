@@ -8,13 +8,36 @@ import net.minecraft.world.level.levelgen.DensityFunction;
  */
 public final class HeightEstimator {
     private final DensityFunction density;
+    /** The terrain without its caves (vanilla's initial density without jaggedness), or null. */
+    private final DensityFunction terrain;
     private final int seaLevel, minY, maxY;
 
-    public HeightEstimator(DensityFunction density, int seaLevel, int minY, int maxY) {
+    public HeightEstimator(DensityFunction density, int seaLevel, int minY, int maxY) { this(density, null, seaLevel, minY, maxY); }
+
+    public HeightEstimator(DensityFunction density, DensityFunction terrain, int seaLevel, int minY, int maxY) {
         this.density = density;
+        this.terrain = terrain;
         this.seaLevel = seaLevel;
         this.minY = minY;
         this.maxY = maxY;
+    }
+
+    /** Vanilla's threshold on the initial density for its preliminary surface (NoiseChunk): it errs low. */
+    private static final double TERRAIN_SOLID = 0.390625;
+
+    /**
+     * The terrain's surface with no caves cut into it, as vanilla's preliminary surface level finds it (the initial density
+     * without jaggedness). {@link #surface} takes a cave that opens to the sky (a chasm, a cave entrance) as the ground:
+     * its floor, 90 blocks down at Mt. Moon (C-33). Not cached: for the few things that must not take a chasm's floor
+     * for the ground. {@link Integer#MIN_VALUE} without the terrain density.
+     */
+    public int terrainSurface(int x, int z) {
+        if (terrain == null) return Integer.MIN_VALUE;
+        int top = Math.min(maxY - 1, 256), y = top;
+        for (; y > minY; y -= 8) if (terrain.compute(new DensityFunction.SinglePointContext(x, y, z)) > TERRAIN_SOLID) break;
+        if (y <= minY) return seaLevel;
+        for (int yy = Math.min(top, y + 8); yy > y; yy--) if (terrain.compute(new DensityFunction.SinglePointContext(x, yy, z)) > TERRAIN_SOLID) return yy + 1;
+        return y + 1;
     }
 
     private volatile HeightStore store;

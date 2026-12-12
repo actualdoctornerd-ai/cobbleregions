@@ -41,7 +41,9 @@ public abstract class RandomStateMixin {
         if (seed == s.mask.seed) {
             // vanilla's cheese-cave noise, for the natural chambers of the caves (C-04)
             dev.cobbleregions.world.Places.cheese = ((RandomState) (Object) this).getOrCreateNoise(net.minecraft.world.level.levelgen.Noises.CAVE_CHEESE);
-            var estimator = new HeightEstimator(natural, settings.seaLevel(), minY, minY + settings.noiseSettings().height());
+            // and the terrain without its caves, for what must not take a chasm's floor for the ground (C-33)
+            DensityFunction terrain = craters.isEmpty() ? r.initialDensityWithoutJaggedness() : new dev.cobbleregions.gen.CraterDensity(r.initialDensityWithoutJaggedness(), craters);
+            var estimator = new HeightEstimator(natural, terrain, settings.seaLevel(), minY, minY + settings.noiseSettings().height());
             if (CobbleRegionsState.dataDir != null) estimator.keepIn(new dev.cobbleregions.gen.HeightStore(
                     CobbleRegionsState.dataDir.resolve(dev.cobbleregions.gen.HeightStore.FILE), dev.cobbleregions.gen.HeightStore.fingerprint(seed, CobbleRegionsState.dataDir)));
             long t0 = System.nanoTime();

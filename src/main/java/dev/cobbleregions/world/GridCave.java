@@ -512,6 +512,24 @@ public final class GridCave {
     public double doorX(Door d) { return x0 + (d.cx + 0.5) * cell; }
     public double doorZ(Door d) { return z0 + (d.cz + 0.5) * cell; }
 
+    /** How far under the cave-free terrain the ground over the cave is taken to be at least: vanilla's preliminary surface
+     *  can stand this much over the real one (its surface rules allow for 8). */
+    private static final int TERRAIN_SLACK = 8;
+
+    /**
+     * The natural ground over a column, but never a cave's floor that opens to the sky (C-33): Mt. Moon's top floor lay
+     * under a chasm 90 blocks deep, its floor taken for the ground, so the whole cave sank to the bottom of the world (Y -52)
+     * and its entrance passage ran ~150 blocks down past the chasm; and with the ground that low, none of the rock that
+     * keeps natural caves off its rooms and passages ({@link #solid}) held near the chasm, which crossed the passage.
+     * There the terrain's own surface, less a margin, is the ground: the chasm is filled round the cave like any other
+     * natural cave.
+     */
+    private static double ground(Places host, double x, double z) {
+        double g = host.estimate(x, z);
+        int t = host.estimator == null ? Integer.MIN_VALUE : host.estimator.terrainSurface((int) Math.floor(x), (int) Math.floor(z));
+        return t == Integer.MIN_VALUE ? g : Math.max(g, t - TERRAIN_SLACK);
+    }
+
     /** Deep enough that every room has COVER blocks of rock over it, and no door stands over the mouth it leads to. */
     synchronized void settle(Places host) {
         if (host.estimator == null || base != null) return;
@@ -519,7 +537,7 @@ public final class GridCave {
         for (int z = 0; z < depth(); z += 4) for (int x = 0; x < width(); x += 4) {
             Span[] s = spans[z * width() + x];
             if (s.length == 0) continue;
-            double ground = Math.min(host.estimate(x0 + x, z0 + z), host.caveWork.placeGround(x0 + x, z0 + z));
+            double gr = ground(host, x0 + x, z0 + z), ground = Math.min(gr, host.caveWork.placeGround(x0 + x, z0 + z, gr));
             double wet = host.waterWork.waterTop(x0 + x, z0 + z);
             if (!Double.isNaN(wet)) ground = Math.min(ground, wet - 12);
             b = Math.min(b, ground - COVER - s[s.length - 1].hi);
@@ -613,7 +631,7 @@ public final class GridCave {
         for (int i = 0; i < far.length; i++) far[i] = (float) (1 - smoothstep(SOLID, FREE, far[i]));
         float[] est = new float[ground.length];
         for (int z = 0; z < n[2]; z++) for (int x = 0; x < n[0]; x++) {
-            double wx = o[0] + x * STEP, wz = o[2] + z * STEP, g = Math.min(host.estimate(wx, wz), host.caveWork.placeGround(wx, wz)), wet = host.waterWork.waterTop(wx, wz);
+            double wx = o[0] + x * STEP, wz = o[2] + z * STEP, gr = ground(host, wx, wz), g = Math.min(gr, host.caveWork.placeGround(wx, wz, gr)), wet = host.waterWork.waterTop(wx, wz);
             est[z * n[0] + x] = (float) (Double.isNaN(wet) ? g : Math.min(g, wet - 12));
         }
         for (int z = 0; z < n[2]; z++) for (int x = 0; x < n[0]; x++) {   // the lowest by: a slope keeps its face

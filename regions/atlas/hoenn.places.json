@@ -566,11 +566,7 @@
    "gym": [
     "cobbleverse:walter"
    ],
-   "buildings": [
-    [
-     "cobbleregions:game_corner_mauville"
-    ]
-   ],
+   "buildings": [],
    "allow": [],
    "city": "mauville"
   },
@@ -3951,14 +3947,13 @@
    ],
    "placement": "map",
    "allow": [],
-   "rotation": "clockwise_180",
-   "pad": {
-    "radius": 22,
-    "blend": 24
-   },
-   "anchor": "pad",
-   "depth": 1,
-   "centre": true
+   "roadside": "Route 117",
+   "footprint": [
+    23,
+    33
+   ],
+   "front": "N",
+   "depth": 1
   },
   {
    "name": "Desert Ruins surroundings (1)",

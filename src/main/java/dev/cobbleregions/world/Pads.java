@@ -80,13 +80,18 @@ public final class Pads {
     }
 
     /** Adds a pad on `side` of the road at arc length s, its centre PAD_OFFSET blocks beyond the road edge. */
-    public Pad addPad(Road r, double s, int side) {
-        double[] q = r.at(s);
-        double off = r.halfWidthAt(s) + PAD_OFFSET;
-        Pad p = new Pad(r, q[0] - q[3] * side * off, q[1] + q[2] * side * off, s, PAD_RADIUS, side);
+    public Pad addPad(Road r, double s, int side) { return addPad(r, s, side, PAD_OFFSET, PAD_RADIUS, null); }
+
+    /**
+     * Adds a pad of `radius` on `side` of the road at arc length s, its centre `off` blocks beyond the road edge
+     * (RoutePads.besideRoad), for the roadside building `building` (null: a route Pokemon Center).
+     */
+    public Pad addPad(Road r, double s, int side, double off, double radius, String building) {
+        double[] c = RoutePads.besideRoad(r, s, side, off);
+        Pad p = new Pad(r, c[0], c[1], s, radius, side, false, building);
         host.pads.add(p);
         int i = host.pads.size() - 1;
-        double m = PAD_RADIUS + PAD_BLEND_MAX + 2;
+        double m = radius + PAD_BLEND_MAX + 2;
         host.addArea(new int[]{6, i, -1}, host.col(p.x - m), host.row(p.z - m), host.col(p.x + m), host.row(p.z + m));
         return p;
     }
@@ -103,11 +108,14 @@ public final class Pads {
      * four). `quick` looks only at the centre and four rim points: the cheap first pass over a route's sites, so only
      * the most promising few get the full 8-direction, two-ring look (R-05 startup cost).
      */
-    public double padRelief(Road r, double s, int side, boolean quick) {
+    public double padRelief(Road r, double s, int side, boolean quick) { return padRelief(r, s, side, quick, PAD_OFFSET, PAD_RADIUS); }
+
+    /** padRelief for a pad of `radius` whose centre stands `padOff` blocks beyond the road edge (a roadside building, T-44). */
+    public double padRelief(Road r, double s, int side, boolean quick, double padOff, double radius) {
         if (host.estimator == null) return Double.NaN;
         double[] q = r.at(s);
-        double off = r.halfWidthAt(s) + PAD_OFFSET;
-        double cx = q[0] - q[3] * side * off, cz = q[1] + q[2] * side * off;
+        double[] c = RoutePads.besideRoad(r, s, side, padOff);
+        double cx = c[0], cz = c[1];
         // the natural ground at the road point stands in for the road's grade there (the profile of every route, computed at
         // startup for this, took minutes)
         int road = (int) naturalNode(q[0], q[1], Integer.MIN_VALUE);
@@ -116,7 +124,7 @@ public final class Pads {
         // relief" against the natural ground pushed a 30-block pillar out of the slope (R-10, Route 26-27). The quick
         // pass keeps the natural ground (no road profile needed for every site).
         double lv = Math.max(host.seaLevel(), quick ? road : host.roadHeightAt(r, s)), worst = Math.abs(Math.max(host.seaLevel(), naturalNode(cx, cz, road)) - lv);
-        for (double rad : quick ? new double[]{PAD_RADIUS} : new double[]{PAD_RADIUS / 2, PAD_RADIUS})
+        for (double rad : quick ? new double[]{radius} : new double[]{radius / 2, radius})
             for (int k = 0; k < 8; k += quick ? 2 : 1) {
                 double a = k * Math.PI / 4;
                 worst = Math.max(worst, Math.abs(Math.max(host.seaLevel(), naturalNode(cx + Math.cos(a) * rad, cz + Math.sin(a) * rad, road)) - lv));

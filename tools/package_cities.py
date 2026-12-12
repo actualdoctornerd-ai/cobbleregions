@@ -44,8 +44,7 @@ import nbt_io  # noqa: E402  (the prototypes' own reader; consumed, not edited)
 PLOT_STRUCTURES = {
     ('saffron', 'S1'): 'cobbleverse:team_rocket_tower',   # Silph Co. (Rocket-occupied)
     # stand-ins until the hand-built ones arrive (prototypes/landmarks)
-    ('celadon', 'S4'): 'cobbleregions:game_corner_celadon', ('goldenrod', 'S8'): 'cobbleregions:game_corner_goldenrod',
-    ('veilstone', 'S6'): 'cobbleregions:game_corner_veilstone', ('mauville', 'S1'): 'cobbleregions:game_corner_mauville',
+    # the Game Corners (celadon S4, goldenrod S8, veilstone S6, mauville S1) are dropped for now (maintainer 2026-12-11)
     ('rustboro', 'S1'): 'cobbleregions:devon',
 }
 

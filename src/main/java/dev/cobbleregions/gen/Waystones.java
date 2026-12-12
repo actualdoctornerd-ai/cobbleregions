@@ -142,7 +142,7 @@ public final class Waystones {
         Places pl = s.placesAt(p.getX(), p.getZ());
         if (pl == null) return null;
         for (Pad pad : pl.pads)
-            if (!pad.gate && Math.hypot(p.getX() - pad.x, p.getZ() - pad.z) <= pad.radius + 24) return pad.road.name + " Pok\u00e9mon Center";
+            if (pad.center() && Math.hypot(p.getX() - pad.x, p.getZ() - pad.z) <= pad.radius + 24) return pad.road.name + " Pok\u00e9mon Center";
         Town best = null;
         double bestD = Double.MAX_VALUE;
         for (Town t : pl.towns) {

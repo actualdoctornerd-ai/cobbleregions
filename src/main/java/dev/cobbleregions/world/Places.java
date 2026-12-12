@@ -94,6 +94,8 @@ public final class Places {
     public final List<River> rivers = new ArrayList<>();
     public final List<Lake> lakes = new ArrayList<>();
     public final List<Pad> pads = new ArrayList<>();
+    /** Buildings placed beside their route once the terrain is known (T-44, RoutePads.planRoadside). */
+    public final List<Roadside> roadsides = new ArrayList<>();
     public final List<Port> ports = new ArrayList<>();
     public final List<SeaRoute> seaRoutes = new ArrayList<>();
     /** Where a route splits into branches to several buildings (e.g. the two Leagues at Indigo Plateau): a signpost there. */
@@ -137,6 +139,10 @@ public final class Places {
     public double padRelief(Road r, double s, int side) { return padWork.padRelief(r, s, side); }
 
     public double padRelief(Road r, double s, int side, boolean quick) { return padWork.padRelief(r, s, side, quick); }
+
+    public double padRelief(Road r, double s, int side, boolean quick, double off, double radius) { return padWork.padRelief(r, s, side, quick, off, radius); }
+
+    public Pad addPad(Road r, double s, int side, double off, double radius, String building) { return padWork.addPad(r, s, side, off, radius, building); }
 
     final Map<Long, Integer> padSiteHeights = new ConcurrentHashMap<>();
 
@@ -288,11 +294,13 @@ public final class Places {
         parseWork.parseLandmarks(places, placesName);
         parseWork.parseWaterfalls(places);
         parseWork.parseCraters(places);
+        routeWork.sideMouths(specs);
         routeWork.mouthsToLandPads(specs);
         routeWork.snapToLandPads(specs);
         routeWork.mouthLeads(specs);
         routeWork.caveSpurs(specs);
         routeWork.joinRoutes(specs);
+        routeWork.sideMouthPaths(specs);
         routeWork.buildForks(places);
         parseWork.parsePorts(places, placesName);
         trailWork.buildTrails();
@@ -475,6 +483,9 @@ public final class Places {
         double px = ax + dx * t, pz = az + dz * t;
         return new double[]{Math.hypot(x - px, z - pz), t};
     }
+
+    /** project, for the gen package: {distance from (x, z) to the segment, fraction along it}. */
+    public static double[] projectOnto(double ax, double az, double bx, double bz, double x, double z) { return project(ax, az, bx, bz, x, z); }
 
     // ------------------------------------------------------------------------------------ heights
 

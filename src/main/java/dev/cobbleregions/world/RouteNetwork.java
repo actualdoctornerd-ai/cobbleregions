@@ -314,7 +314,7 @@ public final class RouteNetwork {
         for (Tunnel t : host.tunnels) {
             if (!t.cave) continue;
             for (boolean atA : new boolean[]{true, false}) {
-                if (!t.surfaceEnd(atA)) continue;
+                if (!t.surfaceEnd(atA) || t.sideEnd(atA)) continue;
                 double ex = atA ? t.ax : t.bx, ez = atA ? t.az : t.bz;
                 boolean anchored = false;
                 for (Places.RouteSpec sp : specs) for (int i = 0; i < sp.anchors.size(); i++)
@@ -559,6 +559,165 @@ public final class RouteNetwork {
         for (int i = 0; i < n; i++) rebuildJoined(i, specs, target, merge, state);
     }
 
+    /** C-32: a side mouth's face stands SIDE_OFF blocks past its route's edge (its path is that long), its passage runs
+     *  straight back from the road SIDE_LEAD blocks before it bends to the old one, and its site is looked for every
+     *  SIDE_STEP blocks out to SIDE_REACH either way along the route. At least SIDE_KEEP blocks of the passage stay. */
+    static final double SIDE_OFF = 18, SIDE_LEAD = 24, SIDE_STEP = 8, SIDE_REACH = 120, SIDE_KEEP = 80;
+
+    /** Side mouths whose path is laid once the routes are joined: {tunnel, atA, route index}. */
+    private final List<Object[]> sides = new ArrayList<>();
+
+    /**
+     * C-32, first half (right after the routes are parsed): a cave mouth on a node in the middle of a route, not its first
+     * or last, is a mouth the route runs on past (Route 104 over the Meteor Falls entrance and on into Rustboro), and the
+     * road ran straight over it. It no longer pins the route: the mouth opens beside the road, facing it, with a short path
+     * to it (sideMouthPaths). A mouth at a route's end node (Mt. Moon from Routes 3 and 4, Union Cave) is the route's way
+     * in and stays there. Only where a site fits beside the road (sideSite); otherwise the mouth stays on the road.
+     */
+    void sideMouths(List<Places.RouteSpec> specs) {
+        for (int i = 0; i < specs.size(); i++) {
+            Places.RouteSpec sp = specs.get(i);
+            for (int k = 1; k < sp.nodes.size() - 1; k++) {
+                if (!(sp.anchors.get(k) instanceof Tunnel t) || !t.cave) continue;
+                double[] nd = sp.nodes.get(k);
+                boolean atA = t.nearerA(nd[0], nd[1]);
+                if (!t.surfaceEnd(atA) || t.sideEnd(atA) || endsAt(specs, t, atA)) continue;
+                sp.anchors.set(k, null);
+                Road nr = sp.build();
+                int[] why = new int[4];
+                if (sideSite(nr, t, atA, why) == null) {
+                    int at = -1;
+                    for (int j = 0; j < sp.nodes.size(); j++) if (sp.nodes.get(j) == nd) at = j;
+                    if (at >= 0) sp.anchors.set(at, t);
+                    CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} lies on {}, which runs on past it; no room beside the road, so it stays on it (C-32: sites wet or in a town {}, by another leg {}, by another road {}, passage {})",
+                            t.name, atA ? "A" : "B", sp.name, why[0], why[1], why[2], why[3]);
+                    continue;
+                }
+                Road old = host.roads.get(i);
+                host.roads.set(i, nr);
+                for (int c = 0; c < host.owner.length; c++) if (host.owner[c] == old) host.owner[c] = nr;
+                if (atA) t.sideA = true; else t.sideB = true;
+                sides.add(new Object[]{t, atA, i});
+            }
+        }
+    }
+
+    /** Whether a route's first or last node is pinned to this end of the cave route. */
+    private static boolean endsAt(List<Places.RouteSpec> specs, Tunnel t, boolean atA) {
+        for (Places.RouteSpec sp : specs) for (int k : new int[]{0, sp.nodes.size() - 1}) {
+            double[] nd = sp.nodes.get(k);
+            if (sp.anchors.get(k) == t && t.nearerA(nd[0], nd[1]) == atA) return true;
+        }
+        return false;
+    }
+
+    /**
+     * C-32, second half (once the routes are joined, on their final line): each side mouth moves to its site beside the
+     * road (sideSite), its passage running straight back from the road and on to where it ran before, and a short path
+     * joins the road there. The mouth takes the road's height (Tunnel.besideA/B, Caves.mouthFloorAt).
+     */
+    void sideMouthPaths(List<Places.RouteSpec> specs) {
+        for (Object[] e : sides) {
+            Tunnel t = (Tunnel) e[0];
+            boolean atA = (Boolean) e[1];
+            Road r = host.roads.get((Integer) e[2]);
+            double[] site = sideSite(r, t, atA);
+            if (site == null) {   // the joins moved the road off every site: the mouth opens where it is, its path to the road
+                double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
+                CobbleRegions.LOG.warn("[Cobble Regions] {}: mouth {} found no room beside {} on its final line; it opens where the map has it (C-32)",
+                        t.name, atA ? "A" : "B", r.name);
+                double s = RoutePads.nearestArc(r, mx, mz);
+                sidePath(specs, t, atA, r, s, mx, mz);
+                continue;
+            }
+            double L = t.length(), cut = site[6];
+            double was = Math.hypot((atA ? t.ax : t.bx) - site[2], (atA ? t.az : t.bz) - site[3]);
+            if (cut >= 0) {
+                t.trimEnd(atA, atA ? cut : L - cut);
+                t.extendEnd(atA, site[4], site[5]);
+                t.extendEnd(atA, site[2], site[3]);
+                host.tunnelBounds.remove(t);
+            }
+            sidePath(specs, t, atA, r, site[0], site[2], site[3]);
+            CobbleRegions.LOG.info("[Cobble Regions] {}: mouth {} opens beside {} at {} {} ({} blocks from where the map has it){}, with a {}-block path to the road (C-32)",
+                    t.name, atA ? "A" : "B", r.name, (int) site[2], (int) site[3], (int) was, cut >= 0 ? ", facing the road" : " (the freed route runs clear of it)",
+                    (int) Math.hypot(site[2] - r.at(site[0])[0], site[3] - r.at(site[0])[1]));
+        }
+        sides.clear();
+    }
+
+    /** The short path from a side mouth at (mx, mz) to its route at arc length s. */
+    private void sidePath(List<Places.RouteSpec> specs, Tunnel t, boolean atA, Road r, double s, double mx, double mz) {
+        double[] q = r.at(s);
+        List<double[]> nodes = new ArrayList<>(List.of(new double[]{mx, mz}, new double[]{q[0], q[1]}));
+        List<Object> anchors = new ArrayList<>(java.util.Arrays.asList(t, new Junction(r, s)));
+        Places.RouteSpec sp = host.new RouteSpec(t.name + " path", Places.MIN_ROAD_WIDTH / 2 + 1, null, nodes, anchors);
+        host.roads.add(sp.build());
+        specs.add(sp);
+        if (atA) t.besideA = r; else t.besideB = r;
+    }
+
+    /**
+     * The site of a side mouth beside road r (C-32): {s, side, x, z, lead x, lead z, cut}, or null. The passage decides the
+     * side: its first point (from the old mouth) at least SIDE_OFF + SIDE_LEAD past the road's edge (`cut` blocks in) is
+     * where it goes in, and on that side the mouth stands SIDE_OFF past the road's edge (RoutePads.besideRoad, the roadside
+     * site the Centers and Day Cares use), nearest the old mouth first: on dry land off towns, clear of other roads and of
+     * its own road's other legs, its passage running SIDE_LEAD straight back from the road to a lead point and on to that
+     * point, never back towards the road. A mouth the freed route no longer runs over (it was the corner the route was
+     * pinned to) stays where it is ({s, side, x, z, NaN, NaN, -1}): it only needs its path.
+     */
+    double[] sideSite(Road r, Tunnel t, boolean atA) { return sideSite(r, t, atA, null); }
+
+    /** sideSite, counting in `why` (may be null) the sites each test turned down: wet or town, road leg, other road, passage. */
+    double[] sideSite(Road r, Tunnel t, boolean atA, int[] why) {
+        if (why == null) why = new int[4];
+        double L = t.length();
+        double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
+        double s0 = RoutePads.nearestArc(r, mx, mz);
+        double[] q0 = r.at(s0);
+        double hw0 = r.halfWidthAt(s0), d0 = Math.hypot(mx - q0[0], mz - q0[1]);
+        int side0 = (mx - q0[0]) * -q0[3] + (mz - q0[1]) * q0[2] >= 0 ? 1 : -1;
+        double[] out = Places.mouthDir(t, atA);
+        boolean faces = ((q0[0] - mx) * out[2] + (q0[1] - mz) * out[3]) / Math.max(1e-6, d0) > 0.3;
+        if (d0 >= hw0 + SIDE_OFF - 4 && (d0 <= SPUR_REACH && faces || d0 > SPUR_REACH)) {
+            if (d0 > SPUR_REACH) { why[3]++; return null; }
+            return new double[]{s0, side0, mx, mz, Double.NaN, Double.NaN, -1};
+        }
+        // a passage into a cavern may be short: it keeps only a little of itself
+        boolean toCavern = (atA ? t.endB : t.endA) != null;
+        double need = hw0 + SIDE_OFF + SIDE_LEAD, cut = -1;
+        int side = 0;
+        for (double d = 0; d <= L - (toCavern ? 16 : SIDE_KEEP); d += 4) {
+            double[] pt = t.pointAt(atA ? d : L - d), pq = r.at(RoutePads.nearestArc(r, pt[0], pt[1]));
+            if (Math.hypot(pt[0] - pq[0], pt[1] - pq[1]) >= need) {
+                cut = d;
+                side = (pt[0] - pq[0]) * -pq[3] + (pt[1] - pq[1]) * pq[2] >= 0 ? 1 : -1;
+                break;
+            }
+        }
+        if (cut < 0) { why[3]++; return null; }
+        double[] pc = t.pointAt(atA ? cut : L - cut);
+        for (double s : RoutePads.around(s0, SIDE_REACH, SIDE_STEP, r.length())) {
+            double[] q = r.at(s), m = RoutePads.besideRoad(r, s, side, SIDE_OFF);
+            double ux = -q[3] * side, uz = q[2] * side, hw = r.halfWidthAt(s);
+            double[] lead = {m[0] + ux * SIDE_LEAD, m[1] + uz * SIDE_LEAD};
+            if (!dryLand(m) || !dryLand(lead)) { why[0]++; continue; }
+            if (distanceTo(r, m[0], m[1]) < hw + SIDE_OFF - 3 || distanceTo(r, lead[0], lead[1]) < hw + SIDE_OFF + SIDE_LEAD - 3) { why[1]++; continue; }
+            boolean clear = true;
+            // (not the route itself: while its mouths are freed, host.roads still holds its earlier build)
+            for (Road o : host.roads) if (o != r && !o.name.equals(r.name) && (distanceTo(o, m[0], m[1]) < o.halfWidth + 12 || distanceTo(o, lead[0], lead[1]) < o.halfWidth + 12)) { clear = false; break; }
+            if (!clear) { why[2]++; continue; }
+            if (Math.hypot(pc[0] - lead[0], pc[1] - lead[1]) > SIDE_REACH * 1.5) { why[3]++; continue; }
+            for (int k = 1; k < 8 && clear; k++) {
+                double f = k / 8.0, x = lead[0] + (pc[0] - lead[0]) * f, z = lead[1] + (pc[1] - lead[1]) * f;
+                if (distanceTo(r, x, z) < hw + SIDE_OFF + 4) clear = false;
+            }
+            if (!clear) { why[3]++; continue; }
+            return new double[]{s, side, m[0], m[1], lead[0], lead[1], cut};
+        }
+        return null;
+    }
+
     /**
      * C-14: the converter lays a cavern's entrance passage to surface beside the route it serves ("toward"), not on it,
      * and a road only meets a mouth whose tile it crosses, so Mt. Silver's entrance (and Dark Cave's, Mt. Mortar's...)
@@ -574,7 +733,7 @@ public final class RouteNetwork {
             for (Road r : host.roads) if (r.name.equals(t.toward)) to = r;
             if (to == null) continue;   // a town, an island, a sea route: nothing to join
             for (boolean atA : new boolean[]{true, false}) {
-                if (!t.surfaceEnd(atA)) continue;
+                if (!t.surfaceEnd(atA) || t.sideEnd(atA)) continue;
                 if (host.caveWork.roadAtEnd(t, atA)) continue;
                 double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
                 double bd = Double.MAX_VALUE; double[] near = null;
@@ -605,7 +764,7 @@ public final class RouteNetwork {
     private void townSpurs(Tunnel t, List<Places.RouteSpec> specs) {
         for (boolean atA : new boolean[]{true, false}) {
             if (t.lone) padSpur(t, atA, specs);
-            if (!t.surfaceEnd(atA) || t.lone || host.caveWork.roadAtEnd(t, atA)) continue;
+            if (!t.surfaceEnd(atA) || t.lone || t.sideEnd(atA) || host.caveWork.roadAtEnd(t, atA)) continue;
             double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
             int[] rc = {host.row(mz), host.col(mx)};
             Town tn = adjacentTown(rc);
@@ -626,7 +785,7 @@ public final class RouteNetwork {
      * of the site with nothing between.
      */
     private void padSpur(Tunnel t, boolean atA, List<Places.RouteSpec> specs) {
-        if (!t.surfaceEnd(atA) || host.caveWork.roadAtEnd(t, atA)) return;
+        if (!t.surfaceEnd(atA) || t.sideEnd(atA) || host.caveWork.roadAtEnd(t, atA)) return;
         double mx = atA ? t.ax : t.bx, mz = atA ? t.az : t.bz;
         for (LandPad lp : host.landPads) for (double[] c : lp.circles) {
             double d = Math.hypot(mx - c[0], mz - c[1]);

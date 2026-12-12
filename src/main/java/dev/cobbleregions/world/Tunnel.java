@@ -45,6 +45,11 @@ public final class Tunnel {
     double climb;
     /** No road leads to this cave's mouths (places.json "noRoad": a summit's pad, an island). */
     boolean lone;
+    /** C-32: this surface end lay on a route that runs on past it, and opens beside that route instead (RouteNetwork.sideMouths). */
+    boolean sideA, sideB;
+    public boolean sideEnd(boolean atA) { return atA ? sideA : sideB; }
+    /** A surface end's mouth {x, z}. */
+    public double[] mouth(boolean atA) { return atA ? new double[]{ax, az} : new double[]{bx, bz}; }
     Tunnel(String name, String style, double halfWidth, double[][] poly, double ax, double az, double bx, double bz) {
         this.name = name; this.style = style; this.halfWidth = halfWidth;
         this.px = poly[0]; this.pz = poly[1]; this.ps = poly[2];

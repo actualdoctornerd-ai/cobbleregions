@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'setpieces'))
 sys.path.insert(0, os.path.join(HERE, '..', 'skyscrapers'))
 from setpiece_kit import Build, stair, slab  # noqa: E402
-from nbt_io import Byte, List, TAG_STRING  # noqa: E402
+from nbt_io import Byte, Int, List, TAG_STRING  # noqa: E402
 
 RES = os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'data', 'cobbleregions')
 C = 'cobblemon:'
@@ -150,7 +150,7 @@ def lab(style):
     b.set(7, 2, z1 - 1, C + 'restoration_tank', {'facing': 'north', 'part': 'top', 'on': 'false'})
     for x in (10, 11, 12):
         b.set(x, 1, z1 - 1, 'white_concrete')
-        b.set(x, 2, z1 - 1, C + 'monitor', {'facing': 'north', 'screen': 'porygon_grid' if x == 11 else 'blue_progress_9'})
+        b.set(x, 2, z1 - 1, C + 'monitor', {'facing': 'south', 'screen': 'porygon_grid' if x == 11 else 'blue_progress_9'})  # screen is on the model's back
     b.set(14, 1, z1 - 1, C + 'healing_machine', {'facing': 'north', 'natural': 'false', 'charge': '0'})
     for x in (8, 9, 10):                                             # the table: the three starters' Poke Balls
         b.set(x, 1, 9, C + 'display_case', {'facing': 'north'})
@@ -160,6 +160,15 @@ def lab(style):
 
 
 # ------------------------------------------------------------------------------------------------ Pokemon Tower
+def tower_stairs(k, N, oz):
+    """Floor k's flight up to floor k+1 as [(x, z, step, facing)]: five steps, two wide, against the north wall going east
+    on even floors and the south wall going west on odd ones, so no flight runs over the one below it."""
+    a, c = k, N - 1 - k
+    if k % 2 == 0:
+        return [(a + 3 + i, a + 3 + oz + dz, i, 'east') for i in range(5) for dz in (0, 1)]
+    return [(c - 3 - i, c - 3 + oz - dz, i, 'west') for i in range(5) for dz in (0, 1)]
+
+
 def pokemon_tower():
     """Lavender's tower: a stepped grey tower of seven floors, each a block in from the one below with a light ledge
     (FRLG), dark stone and purple windows (LGPE); graves on every floor, stairs up one side, Mr. Fuji's altar on top."""
@@ -189,20 +198,18 @@ def pokemon_tower():
                     b.set(*pos, 'purple_stained_glass_pane')
         b.set(a + 1, y + H - 1, a + oz + 1, 'soul_lantern', {'hanging': 'true', 'waterlogged': 'false'})
         b.set(c - 1, y + H - 1, c + oz - 1, 'soul_lantern', {'hanging': 'true', 'waterlogged': 'false'})
-        # stairs up to the next floor along the north side, and the hole they come up through
-        sx, sz = k + 3, k + 3 + oz
+        # stairs up to the next floor, and the hole they come up through
         if k < F - 1:
-            for i in range(5):
-                for dz in (0, 1):
-                    b.set(sx + i, y + 1 + i, sz + dz, 'deepslate_tile_stairs', stair('east'))
-                    for q in range(y + 1, y + 1 + i):
-                        b.set(sx + i, q, sz + dz, 'deepslate_tiles')
-        # graves: rows of headstones with a candle, clear of the stairs, the walls and the way in
+            for x, z, i, face in tower_stairs(k, N, oz):
+                b.set(x, y + 1 + i, z, 'deepslate_tile_stairs', stair(face))
+                for q in range(y + 1, y + 1 + i):
+                    b.set(x, q, z, 'deepslate_tiles')
+        # graves: rows of headstones with a candle, clear of this floor's stairs, the stairs arriving from below, the walls
+        # and the way in
+        near = [(x, z) for x, z, _, _ in tower_stairs(k, N, oz) + (tower_stairs(k - 1, N, oz) if k > 0 else [])]
         for x in range(a + 2, c - 1, 3):
             for z in range(a + oz + 2, c + oz - 1, 3):
-                if sx - 1 <= x <= sx + 6 and sz - 1 <= z <= sz + 2:
-                    continue
-                if k > 0 and (k + 1) + 2 <= x <= (k + 1) + 8 and (k - 1) + 3 + oz <= z <= k + 3 + oz + 2:
+                if any(abs(x - sx) <= 1 and abs(z - sz) <= 1 for sx, sz in near):
                     continue
                 if k == 0 and abs(x - m) <= 1 and z < oz + 10:
                     continue
@@ -211,13 +218,11 @@ def pokemon_tower():
                 b.set(x, y + 1, z, 'mossy_stone_brick_wall' if (x + z + k) % 3 == 0 else 'stone_brick_wall')
                 if (x * 7 + z * 3 + k) % 4 == 0:
                     b.set(x, y + 2, z, 'candle', {'candles': '2', 'lit': 'true', 'waterlogged': 'false'})
-    # holes: each floor's slab is opened over the stairs from the floor below
+    # holes: each floor's slab is opened over the stairs from the floor below (all but the top step, which lands on it)
     for k in range(F - 1):
-        sx, sz, y = k + 3, k + 3 + oz, (k + 1) * H
-        for i in range(5):
-            for dz in (0, 1):
-                if i < 4:
-                    b.set(sx + i, y, sz + dz, 'air')
+        for x, z, i, _ in tower_stairs(k, N, oz):
+            if i < 4:
+                b.set(x, (k + 1) * H, z, 'air')
     # the top floor: Mr. Fuji's altar
     yt, m = (F - 1) * H, N // 2
     fill(b, m - 1, yt + 1, m + oz + 1, m + 1, yt + 1, m + oz + 1, 'polished_blackstone_bricks')
@@ -340,12 +345,17 @@ def day_care():
     wall_sign(b, 13, 2, hz0 - 1, ['POKéMON', 'DAY CARE'])
     for x in (9, 13):
         b.set(x, 1, 0, 'poppy')
-    # inside: the counter, a sofa, a table and a bed for the old couple
+    # inside: the counter, a sofa, a table, and a bed each for the old couple, who live here
     for x in range(7, 16):
         if x != 11:
             b.set(x, 1, 6, 'oak_slab', slab('top'))
     b.set(7, 1, 10, 'red_bed', {'facing': 'south', 'part': 'head', 'occupied': 'false'})
     b.set(7, 1, 9, 'red_bed', {'facing': 'south', 'part': 'foot', 'occupied': 'false'})
+    b.set(9, 1, 10, 'blue_bed', {'facing': 'south', 'part': 'head', 'occupied': 'false'})
+    b.set(9, 1, 9, 'blue_bed', {'facing': 'south', 'part': 'foot', 'occupied': 'false'})
+    for x in (8, 12):   # the Day Care couple: villagers that stay (their beds are the only ones near)
+        b.entity(x, 1, 8, {'id': 'minecraft:villager', 'PersistenceRequired': Byte(1),
+                           'VillagerData': {'type': 'minecraft:plains', 'profession': 'minecraft:none', 'level': Int(1)}})
     for z in (9, 10):
         b.set(15, 1, z, 'oak_stairs', stair('east'))
     b.set(13, 1, 10, 'oak_fence'); b.set(13, 2, 10, 'oak_pressure_plate', {'powered': 'false'})
@@ -362,8 +372,8 @@ def day_care():
             b.set(x, 1, z, 'birch_fence')
     b.set(yx0, 1, yz0 + 6, 'birch_fence_gate', {'facing': 'west', 'in_wall': 'false', 'open': 'false', 'powered': 'false'})
     for x, z in ((6, 22), (16, 22)):
-        b.set(x, 1, z, C + 'pasture', {'facing': 'north', 'part': 'bottom', 'on': 'false'})
-        b.set(x, 2, z, C + 'pasture', {'facing': 'north', 'part': 'top', 'on': 'false'})
+        b.set(x, 1, z, C + 'pasture', {'facing': 'north', 'part': 'bottom', 'on': 'false', 'waterlogged': 'false'})
+        b.set(x, 2, z, C + 'pasture', {'facing': 'north', 'part': 'top', 'on': 'false', 'waterlogged': 'false'})
     fill(b, 9, 0, 25, 13, 0, 28, 'water')
     for x, z in ((8, 25), (14, 28)):
         b.set(x, 0, z, 'moss_block')
@@ -441,7 +451,8 @@ def main():
     os.makedirs(out, exist_ok=True)
     for name, make in BUILDINGS.items():
         b = make()
-        path, n, p = b.save(os.path.join(HERE, name + '.nbt'), keep_air=False)
+        b.fill_air(1)  # saved air clears grass, flowers and saplings already standing where the building goes
+        path, n, p = b.save(os.path.join(HERE, name + '.nbt'), keep_air=True)
         shutil.copyfile(path, os.path.join(out, name + '.nbt'))
         print('%-24s %3d x %3d x %3d  %6d blocks' % (name, b.size[0], b.size[1], b.size[2], n))
     for sid, tpl in IDS.items():
@@ -453,7 +464,8 @@ def main():
         with open(os.path.join(RES, 'worldgen', 'template_pool', sid + '.json'), 'w', encoding='utf-8', newline='\n') as fh:
             json.dump({'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
                 'element_type': 'minecraft:single_pool_element', 'location': 'cobbleregions:landmarks/' + tpl,
-                'processors': 'minecraft:empty', 'projection': 'rigid'}}]}, fh, indent=2)
+                'processors': 'minecraft:empty', 'projection': 'rigid',
+                'override_liquid_settings': 'ignore_waterlogging'}}]}, fh, indent=2)
             fh.write('\n')
 
 

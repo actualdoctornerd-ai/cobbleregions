@@ -123,7 +123,7 @@ public final class PlaceIndex {
         }
         for (int i = 0; i < host.pads.size(); i++) {   // route Pokemon Center pads (a rebuild kept losing them)
             Pad pd = host.pads.get(i);
-            double m = PAD_RADIUS + PAD_BLEND_MAX + 2;
+            double m = pd.radius + PAD_BLEND_MAX + 2;
             addArea(new int[]{6, i, -1}, host.col(pd.x - m), host.row(pd.z - m), host.col(pd.x + m), host.row(pd.z + m));
         }
     }

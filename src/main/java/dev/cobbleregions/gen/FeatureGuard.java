@@ -24,6 +24,7 @@ import net.minecraft.world.level.levelgen.feature.TreeFeature;
  *   <li>air or fluid in the rock shell over one of our caves ({@link ShapeFunctions#roofShell}). A feature opened
  *       Mt. Moon's route after the terrain had rock over it, so holes were plugged after the surface and again after
  *       each chunk's features, over the 3x3 chunks round it (the old HoleCover).</li>
+ *   <li>water or lava in a cave route's dry band ({@link ShapeFunctions#routeDry}): it ran down the passage (C-33).</li>
  *   <li>anything in a road's own top block ({@link #roadTop}).</li>
  * </ul>
  */
@@ -58,7 +59,8 @@ public final class FeatureGuard {
         CobbleRegionsState s = CobbleRegionsState.get();
         if (s == null || s.places.isEmpty()) return false;
         Column c = s.column(p.getX(), p.getZ());
-        if (hollow) return c != Column.NONE && (ShapeFunctions.roofShell(c, p.getY()) || c.gridAt(p.getX(), p.getY(), p.getZ()) != dev.cobbleregions.world.GridCave.NATURAL);
+        if (hollow) return c != Column.NONE && (ShapeFunctions.roofShell(c, p.getY()) || c.gridAt(p.getX(), p.getY(), p.getZ()) != dev.cobbleregions.world.GridCave.NATURAL
+                || !st.getFluidState().isEmpty() && ShapeFunctions.routeDry(c, p.getY()));   // C-33: no water or lava to run down a passage
         if (!RoadDecorator.roadHere(c, 1.0)) return false;
         int top = c.onBridge() ? (int) c.deck() : Places.surfaceY(c.flatH());
         return p.getY() > top && p.getY() <= top + RoadDecorator.HEADROOM;

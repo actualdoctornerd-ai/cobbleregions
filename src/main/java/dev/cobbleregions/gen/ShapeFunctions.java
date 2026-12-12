@@ -53,6 +53,24 @@ public final class ShapeFunctions {
         return y >= Math.ceil(top) && y < top + ROOF_SHELL;
     }
 
+    /** How far past a cave route's side, and how high over its floor, it and the rock beside it are kept dry. */
+    public static final int DRY_SIDE = 8, DRY_UP = 16;
+
+    /**
+     * Whether a block is in a cave route's dry band: its passage and the rock beside it, from just under its floor to
+     * DRY_UP over it. No aquifer water there (RoadAquiferMixin), nor a feature's water or lava (FeatureGuard, C-33: a water
+     * source left at Mt. Moon's mouth ran down the whole descending passage once a player came by).
+     */
+    public static boolean routeDry(Column c, int y) {
+        if (c.tunnel() == null || !c.tunnel().isCave() || c.tunnelD() >= CobbleRegionsState.tunnelHalfWidth(c.tunnel()) + DRY_SIDE) return false;
+        int f = (int) Math.floor(c.tunnelFloor());
+        if (y >= f - 1 && y <= f + DRY_UP) return true;
+        // and a second cave route crossing near it (C-02: water stood in Underground Path 5-6's passage under Diglett's Cave)
+        if (c.tunnel2() == null) return false;
+        int f2 = (int) Math.floor(c.tunnel2Floor());
+        return y >= f2 - 1 && y <= f2 + DRY_UP;
+    }
+
     /** Whether the cave route here runs through a chamber's room: the chamber reaches from near its floor to over its arch. */
     static boolean inChamber(Column c) {
         if (c.hallStyle() == null || c.tunnel() == null || !c.tunnel().isCave()) return false;

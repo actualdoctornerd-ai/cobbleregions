@@ -487,13 +487,8 @@ class PortsMixin:
                 best = max(ahead, key=lambda t: (by_road(t) and off(t) <= 1.5, fam_at(*t) == home, along(t) - 1.5 * off(t)))
                 self.features[best[0]][best[1]] = 'L'
                 self.landmarks.append({'name': name, 'cells': [[best[0] + 1, best[1] + 1]], 'structure': [sid], 'placement': 'map', 'allow': [], 'region': region})
-                if roadside:   # the door (the template's north side) turned to face the road beside it
-                    for (a, b_), turn in (((-1, 0), None), ((0, 1), 'clockwise_90'), ((1, 0), 'clockwise_180'), ((0, -1), 'counterclockwise_90')):
-                        rr, c2 = best[0] + a, best[1] + b_
-                        if 0 <= rr < self.rows and 0 <= c2 < self.cols and self.features[rr][c2] == 'R':
-                            if turn:
-                                self.landmarks[-1]['rotation'] = turn
-                            break
+                if roadside:   # stands right beside its route, facing it: the mod picks the site (level_landmarks names the route)
+                    self.landmarks[-1]['roadside'] = True
                 self.story.append((region, sid, tname, f'landmark at tile [{best[0] + 1}, {best[1] + 1}], {want} tile(s) from the town edge'
                                    + ('' if fam_at(*best) == home else f', outside the town surroundings ({home})')))
                 return

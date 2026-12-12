@@ -11,7 +11,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'skyscrapers'))
 
-from nbt_io import Int, List, TAG_COMPOUND, write_file  # noqa: E402
+from nbt_io import Byte, Double, Int, List, TAG_COMPOUND, TAG_DOUBLE, write_file  # noqa: E402
 
 DATA_VERSION = 3955          # 1.21.1
 M = 'minecraft:'
@@ -59,6 +59,10 @@ class Build:
 
     def clear(self, x, y, z):
         self.b.pop((x, y, z), None)
+
+    def entity(self, x, y, z, nbt):
+        """An entity standing in block (x, y, z), e.g. {'id': 'minecraft:villager'}; saved with the template."""
+        self.__dict__.setdefault('entities', []).append(((x, y, z), nbt))
 
     def air(self, x, y, z):
         self.set(x, y, z, 'air')
@@ -155,7 +159,9 @@ class Build:
             'size': List(3, [Int(c) for c in self.size]),
             'palette': List(TAG_COMPOUND, palette),
             'blocks': List(TAG_COMPOUND, blocks),
-            'entities': List(TAG_COMPOUND, []),
+            'entities': List(TAG_COMPOUND, [{'pos': List(TAG_DOUBLE, [Double(x + 0.5), Double(y), Double(z + 0.5)]),
+                                             'blockPos': List(3, [Int(x), Int(y), Int(z)]), 'nbt': n}
+                                            for (x, y, z), n in getattr(self, 'entities', [])]),
         }
         write_file(path, root)
         return path, len(blocks), len(palette)

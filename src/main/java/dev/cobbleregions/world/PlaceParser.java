@@ -484,6 +484,15 @@ public final class PlaceParser {
             double ox = 0, oz = 0; // optional offset in blocks from the cell centre
             if (o.has("offset")) { JsonArray of = o.getAsJsonArray("offset"); ox = of.get(0).getAsDouble(); oz = of.get(1).getAsDouble(); }
             double lx = host.cx(rc[1]) + ox, lz = host.cz(rc[0]) + oz;
+            if (o.has("roadside") && o.get("roadside").isJsonPrimitive()) {
+                // T-44: it stands beside its route, where RoutePads.planRoadside finds a site once the terrain is known; its
+                // map tile only says near where, so it is left free
+                JsonArray fp = o.has("footprint") ? o.getAsJsonArray("footprint") : null;
+                host.roadsides.add(new Roadside(name, options(o.get("structure")), o.get("roadside").getAsString(), lx, lz,
+                        fp != null ? fp.get(0).getAsDouble() : 16, fp != null ? fp.get(1).getAsDouble() : 16, (int) num(o, "depth", 0), str(o, "front", "N")));
+                for (JsonElement c : cells) { int[] x = host.rc(c, name); if ("L".equals(host.tokens[x[0] * host.lm.cols + x[1]])) host.tokens[x[0] * host.lm.cols + x[1]] = "."; }
+                continue;
+            }
             {   // A land landmark whose spot falls in a lake stands on the nearest dry shore instead (L-03)
                 double reach = o.has("pad") && o.get("pad").isJsonObject() ? num(o.getAsJsonObject("pad"), "radius", 24) : 16;
                 double[] shore = host.routeWork.landmarkShore(name, options(o.get("structure")), anchor, lx, lz, reach);

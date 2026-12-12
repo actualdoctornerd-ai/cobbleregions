@@ -133,7 +133,7 @@
   {
    "id": "S6",
    "name": "Game Corner",
-   "structure": "cobbleregions:game_corner_veilstone",
+   "structure": "custom",
    "as": "placeholder: lawn",
    "plot": [
     134,

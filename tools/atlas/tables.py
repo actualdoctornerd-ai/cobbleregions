@@ -74,11 +74,11 @@ TOWN_BUILDINGS = {  # special buildings that stand inside a town in the games
     'Cinnabar': ['cobbleregions:sulfur_spring'],   # P-10
     'Pallet': ['cobbleverse:ash', 'cobbleregions:lab_oak'],   # Ash's house (with Ash and Delia), main COBBLEVERSE datapack
     # Stand-ins until the hand-built ones arrive (prototypes/landmarks/gen_landmarks.py, docs/BUILDINGS.md): the professors'
-    # labs, Solaceon's Day Care, and on their city plots (tools/package_cities.py PLOT_STRUCTURES) the Game Corners and Devon.
+    # labs, Solaceon's Day Care, and on its city plot (tools/package_cities.py PLOT_STRUCTURES) Devon.
     'New Bark': ['cobbleregions:lab_elm'], 'Littleroot': ['cobbleregions:lab_birch'], 'Sandgem': ['cobbleregions:lab_rowan'],
     'Nuvema': ['cobbleregions:lab_juniper'], 'Solaceon': ['cobbleregions:daycare_solaceon'],
-    'Celadon': ['cobbleregions:game_corner_celadon'], 'Goldenrod': ['cobbleregions:game_corner_goldenrod'],
-    'Veilstone': ['cobbleregions:game_corner_veilstone'], 'Mauville': ['cobbleregions:game_corner_mauville'], 'Rustboro': ['cobbleregions:devon'],
+    # The Game Corners are dropped for now (maintainer 2026-12-11: they looked bad); their templates stay in prototypes/landmarks.
+    'Rustboro': ['cobbleregions:devon'],
     # infill_*: stand on free ground between the village's own buildings (gen/TownAssembly.infillSpot). Ecruteak gets ten more
     # houses of its own cherry village (T-06).
     'Ecruteak': ['cobbleverse:bell_tower', 'cobbleverse:burned_tower'] + ['cobbleregions:infill_cherry_%d' % i for i in range(1, 11)],

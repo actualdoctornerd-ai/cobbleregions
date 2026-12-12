@@ -159,7 +159,7 @@
   {
    "id": "S8",
    "name": "Game Corner",
-   "structure": "cobbleregions:game_corner_goldenrod",
+   "structure": "custom",
    "as": "placeholder: pond",
    "plot": [
     124,

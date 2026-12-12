@@ -371,9 +371,6 @@
    ],
    "buildings": [
     [
-     "cobbleregions:game_corner_goldenrod"
-    ],
-    [
      "cobbleverse:rocket_radio_tower"
     ]
    ],
@@ -1412,11 +1409,7 @@
    "gym": [
     "cobbleverse:erika"
    ],
-   "buildings": [
-    [
-     "cobbleregions:game_corner_celadon"
-    ]
-   ],
+   "buildings": [],
    "allow": [],
    "city": "celadon"
   },
@@ -5137,13 +5130,13 @@
    ],
    "placement": "map",
    "allow": [],
-   "pad": {
-    "radius": 22,
-    "blend": 24
-   },
-   "anchor": "pad",
-   "depth": 1,
-   "centre": true
+   "roadside": "Route 34 / Ilex",
+   "footprint": [
+    23,
+    33
+   ],
+   "front": "N",
+   "depth": 1
   },
   {
    "name": "Ruins of Alph",
@@ -5586,13 +5579,13 @@
    ],
    "placement": "map",
    "allow": [],
-   "pad": {
-    "radius": 22,
-    "blend": 24
-   },
-   "anchor": "pad",
-   "depth": 1,
-   "centre": true
+   "roadside": "Route 9",
+   "footprint": [
+    23,
+    33
+   ],
+   "front": "N",
+   "depth": 1
   },
   {
    "name": "Safari Zone",
